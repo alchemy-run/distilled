@@ -110,25 +110,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface GoogleRpcStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Represents an amount of money with its currency type. */
 export interface GoogleTypeMoney {
@@ -150,10 +150,10 @@ export interface AdjustOrganizationsAppgroupsBalanceRequest extends GoogleCloudA
 }
 /** Wallet used to manage an account balance for a particular currency. */
 export interface GoogleCloudApigeeV1AppGroupBalanceWallet {
-  /** Output only. Time at which the AppGroup last added credit to the account in milliseconds since epoch. */
-  lastCreditTime?: string | undefined;
   /** Current remaining balance of the AppGroup for a particular currency. */
   balance?: GoogleTypeMoney | undefined;
+  /** Output only. Time at which the AppGroup last added credit to the account in milliseconds since epoch. */
+  lastCreditTime?: string | undefined;
 }
 export type GoogleCloudApigeeV1AppGroupBalanceWalletList =
   Array<GoogleCloudApigeeV1AppGroupBalanceWallet>;
@@ -173,10 +173,10 @@ export interface AdjustOrganizationsDevelopersBalanceRequest extends GoogleCloud
 }
 /** Wallet used to manage an account balance for a particular currency. */
 export interface GoogleCloudApigeeV1DeveloperBalanceWallet {
-  /** Current remaining balance of the developer for a particular currency. */
-  balance?: GoogleTypeMoney | undefined;
   /** Output only. Time at which the developer last added credit to the account in milliseconds since epoch. */
   lastCreditTime?: string | undefined;
+  /** Current remaining balance of the developer for a particular currency. */
+  balance?: GoogleTypeMoney | undefined;
 }
 export type GoogleCloudApigeeV1DeveloperBalanceWalletList =
   Array<GoogleCloudApigeeV1DeveloperBalanceWallet>;
@@ -186,12 +186,12 @@ export interface GoogleCloudApigeeV1DeveloperBalance {
   wallets?: GoogleCloudApigeeV1DeveloperBalanceWalletList | undefined;
 }
 export interface GoogleCloudApigeeV1FlowHook {
-  /** Optional. Flag that specifies whether execution should continue if the flow hook throws an exception. Set to `true` to continue execution. Set to `false` to stop execution if the flow hook throws an exception. Defaults to `true`. */
-  continueOnError?: boolean | undefined;
-  /** Description of the flow hook. */
-  description?: string | undefined;
   /** Output only. Where in the API call flow the flow hook is invoked. Must be one of `PreProxyFlowHook`, `PostProxyFlowHook`, `PreTargetFlowHook`, or `PostTargetFlowHook`. */
   flowHookPoint?: string | undefined;
+  /** Description of the flow hook. */
+  description?: string | undefined;
+  /** Optional. Flag that specifies whether execution should continue if the flow hook throws an exception. Set to `true` to continue execution. Set to `false` to stop execution if the flow hook throws an exception. Defaults to `true`. */
+  continueOnError?: boolean | undefined;
   /** Shared flow attached to this flow hook, or empty if there is none attached. */
   sharedFlow?: string | undefined;
 }
@@ -201,10 +201,10 @@ export interface AttachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooksReq
 }
 /** Key-value pair to store extra metadata. */
 export interface GoogleCloudApigeeV1Attribute {
-  /** Value of the attribute. */
-  value?: string | undefined;
   /** API key of the attribute. */
   name?: string | undefined;
+  /** Value of the attribute. */
+  value?: string | undefined;
 }
 export type GoogleCloudApigeeV1AttributeList = Array<GoogleCloudApigeeV1Attribute>;
 export interface GoogleCloudApigeeV1Attributes {
@@ -226,6 +226,17 @@ export interface AttributesOrganizationsDevelopersAppsRequest extends GoogleClou
 /** Message for include_all_resources option. */
 export type GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestIncludeAll =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
+export type StringList = Array<string>;
+/** Message for the array of API Hub APIs. */
+export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray {
+  /** Required. The array of API Hub API IDs. Format: `projects/{project}/locations/{location}/apis/{api}` */
+  apis?: StringList | undefined;
+}
+/** Message for the array of API Hub Gateways. */
+export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubGatewayArray {
+  /** Required. The array of API Hub Gateway IDs. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
+  gateways?: StringList | undefined;
+}
 export type GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestResourceArrayResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
   | "API_PROXY"
@@ -249,95 +260,41 @@ export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest
     | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestResourceArrayResourceList
     | undefined;
 }
-export type StringList = Array<string>;
-/** Message for the array of API Hub Gateways. */
-export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubGatewayArray {
-  /** Required. The array of API Hub Gateway IDs. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
-  gateways?: StringList | undefined;
-}
-/** Message for the array of API Hub APIs. */
-export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray {
-  /** Required. The array of API Hub API IDs. Format: `projects/{project}/locations/{location}/apis/{api}` */
-  apis?: StringList | undefined;
-}
 /** Request for BatchComputeSecurityAssessmentResults. */
 export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest {
+  /** Optional. Scope of the resources for the computation. When computing scores for Apigee proxies, the scope should be set to the environment of the resources. When computing scores for API Hub deployments, api_hub_scope should be set instead. */
+  scope?: string | undefined;
+  /** Optional. A page token, received from a previous `BatchComputeSecurityAssessmentResults` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Include all resources under the scope. */
   includeAllResources?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
+  /** An array of API Hub APIs to assess. A maximum of 1 API can be assessed. */
+  apiHubApis?:
+    | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray
+    | undefined;
+  /** An array of API Hub Gateways to assess. A maximum of 3 gateways can be assessed. */
+  apiHubGateways?:
+    | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubGatewayArray
+    | undefined;
+  /** Required. Name of the profile that is used for computation. */
+  profile?: string | undefined;
   /** Optional. The maximum number of results to return. The service may return fewer than this value. If unspecified, at most 50 results will be returned. */
   pageSize?: number | undefined;
   /** Include only these resources. */
   include?:
     | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestResourceArray
     | undefined;
-  /** Optional. Scope of the resources for the computation. When computing scores for Apigee proxies, the scope should be set to the environment of the resources. When computing scores for API Hub deployments, api_hub_scope should be set instead. */
-  scope?: string | undefined;
-  /** Required. Name of the profile that is used for computation. */
-  profile?: string | undefined;
-  /** An array of API Hub Gateways to assess. A maximum of 3 gateways can be assessed. */
-  apiHubGateways?:
-    | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubGatewayArray
-    | undefined;
-  /** An array of API Hub APIs to assess. A maximum of 1 API can be assessed. */
-  apiHubApis?:
-    | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray
-    | undefined;
-  /** Optional. A page token, received from a previous `BatchComputeSecurityAssessmentResults` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 export interface BatchComputeOrganizationsSecurityAssessmentResultsRequest extends GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest {
   /** Required. Name of the organization for which the score needs to be computed in the following format: `organizations/{org}/securityAssessmentResults` */
   name: string;
 }
-export type GoogleCloudApigeeV1SecurityAssessmentResultResourceTypeEnum =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "API_PROXY"
-  | "API_HUB_DEPLOYMENT";
-export type GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubGatewayTypeEnum =
-  | "API_HUB_GATEWAY_TYPE_UNSPECIFIED"
-  | "APIGEE_X"
-  | "APIGEE_HYBRID"
-  | "APIGEE_EDGE"
-  | "APIGEE_OPDK";
-export type GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetailsGatewayTypeEnum =
-  | "API_HUB_GATEWAY_TYPE_UNSPECIFIED"
-  | "APIGEE_X"
-  | "APIGEE_HYBRID"
-  | "APIGEE_EDGE"
-  | "APIGEE_OPDK";
-/** Additional details if the resource is an API Hub deployment. */
-export interface GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails {
-  /** The gateway type for the API Hub deployment. */
-  gatewayType?:
-    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetailsGatewayTypeEnum
-    | undefined;
-  /** The resource uri for the API Hub deployment. */
-  resourceUri?: string | undefined;
-  /** The display name of the API Hub deployment. */
-  displayName?: string | undefined;
-  /** The gateway for the API Hub deployment. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
-  gateway?: string | undefined;
-  /** The source project for the API Hub deployment. */
-  sourceProject?: string | undefined;
-}
-/** Resource for which we are computing security assessment. */
-export interface GoogleCloudApigeeV1SecurityAssessmentResultResource {
-  /** The revision id for the resource. In case of Apigee, this is proxy revision id. */
-  resourceRevisionId?: string | undefined;
-  /** Required. Type of this resource. */
-  type?: GoogleCloudApigeeV1SecurityAssessmentResultResourceTypeEnum | undefined;
-  /** Optional. */
-  apiHubGatewayType?:
-    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubGatewayTypeEnum
-    | undefined;
-  /** Output only. Additional details for the API Hub deployment. */
-  apiHubDeploymentDetails?:
-    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails
-    | undefined;
-  /** Required. Name of this resource. For an Apigee API Proxy, this should be the id of the API proxy. For an API Hub Deployment, this should be the id of the deployment. */
-  name?: string | undefined;
-}
 export type IntegerMap = { [key: string]: number | undefined };
+export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationWeightEnum =
+  | "WEIGHT_UNSPECIFIED"
+  | "MINOR"
+  | "MODERATE"
+  | "MAJOR";
 /** The format for a link in the recommendation. */
 export interface GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendationLink {
   /** The text of the url. (ie: "Learn more") */
@@ -356,11 +313,6 @@ export interface GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessm
 }
 export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendationList =
   Array<GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendation>;
-export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationWeightEnum =
-  | "WEIGHT_UNSPECIFIED"
-  | "MINOR"
-  | "MODERATE"
-  | "MAJOR";
 export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationVerdictEnum =
   | "VERDICT_UNSPECIFIED"
   | "PASS"
@@ -370,16 +322,16 @@ export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRe
 export interface GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendation {
   /** Score impact indicates the impact on the overall score if the assessment were to pass. */
   scoreImpact?: number | undefined;
-  /** The recommended steps of the assessment. */
-  recommendations?:
-    | GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendationList
-    | undefined;
   /** The weight of the assessment which was set in the profile. */
   weight?:
     | GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationWeightEnum
     | undefined;
   /** The display name of the assessment. */
   displayName?: string | undefined;
+  /** The recommended steps of the assessment. */
+  recommendations?:
+    | GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendationList
+    | undefined;
   /** Verdict indicates the assessment result. */
   verdict?:
     | GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationVerdictEnum
@@ -400,74 +352,122 @@ export type GoogleCloudApigeeV1SecurityAssessmentResultScoringResultSeverityEnum
 export interface GoogleCloudApigeeV1SecurityAssessmentResultScoringResult {
   /** The number of failed assessments grouped by its weight. Keys are one of the following: "MAJOR", "MODERATE", "MINOR". */
   failedAssessmentPerWeight?: IntegerMap | undefined;
+  /** The security score of the assessment. */
+  score?: number | undefined;
   /** The recommendations of the assessment. The key is the "name" of the assessment (not display_name), and the value are the recommendations. */
   assessmentRecommendations?:
     | GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationMap
     | undefined;
   severity?: GoogleCloudApigeeV1SecurityAssessmentResultScoringResultSeverityEnum | undefined;
-  /** The security score of the assessment. */
-  score?: number | undefined;
   /** The time when resource data was last fetched for this resource. This time may be different than when the resource was actually updated due to lag in data collection. */
   dataUpdateTime?: string | undefined;
 }
+export type GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubGatewayTypeEnum =
+  | "API_HUB_GATEWAY_TYPE_UNSPECIFIED"
+  | "APIGEE_X"
+  | "APIGEE_HYBRID"
+  | "APIGEE_EDGE"
+  | "APIGEE_OPDK";
+export type GoogleCloudApigeeV1SecurityAssessmentResultResourceTypeEnum =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "API_PROXY"
+  | "API_HUB_DEPLOYMENT";
+export type GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetailsGatewayTypeEnum =
+  | "API_HUB_GATEWAY_TYPE_UNSPECIFIED"
+  | "APIGEE_X"
+  | "APIGEE_HYBRID"
+  | "APIGEE_EDGE"
+  | "APIGEE_OPDK";
+/** Additional details if the resource is an API Hub deployment. */
+export interface GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails {
+  /** The display name of the API Hub deployment. */
+  displayName?: string | undefined;
+  /** The gateway for the API Hub deployment. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
+  gateway?: string | undefined;
+  /** The resource uri for the API Hub deployment. */
+  resourceUri?: string | undefined;
+  /** The gateway type for the API Hub deployment. */
+  gatewayType?:
+    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetailsGatewayTypeEnum
+    | undefined;
+  /** The source project for the API Hub deployment. */
+  sourceProject?: string | undefined;
+}
+/** Resource for which we are computing security assessment. */
+export interface GoogleCloudApigeeV1SecurityAssessmentResultResource {
+  /** Optional. */
+  apiHubGatewayType?:
+    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubGatewayTypeEnum
+    | undefined;
+  /** The revision id for the resource. In case of Apigee, this is proxy revision id. */
+  resourceRevisionId?: string | undefined;
+  /** Required. Type of this resource. */
+  type?: GoogleCloudApigeeV1SecurityAssessmentResultResourceTypeEnum | undefined;
+  /** Required. Name of this resource. For an Apigee API Proxy, this should be the id of the API proxy. For an API Hub Deployment, this should be the id of the deployment. */
+  name?: string | undefined;
+  /** Output only. Additional details for the API Hub deployment. */
+  apiHubDeploymentDetails?:
+    | GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails
+    | undefined;
+}
 /** The security assessment result for one resource. */
 export interface GoogleCloudApigeeV1SecurityAssessmentResult {
-  /** The assessed resource. */
-  resource?: GoogleCloudApigeeV1SecurityAssessmentResultResource | undefined;
   /** The result of the assessment. */
   scoringResult?: GoogleCloudApigeeV1SecurityAssessmentResultScoringResult | undefined;
   /** The error status if scoring fails. */
   error?: GoogleRpcStatus | undefined;
   /** The time of the assessment of this resource. This could lag behind `assessment_time` due to caching within the backend. */
   createTime?: string | undefined;
+  /** The assessed resource. */
+  resource?: GoogleCloudApigeeV1SecurityAssessmentResultResource | undefined;
 }
 export type GoogleCloudApigeeV1SecurityAssessmentResultList =
   Array<GoogleCloudApigeeV1SecurityAssessmentResult>;
 /** Response for BatchComputeSecurityAssessmentResults. */
 export interface GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is blank, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Default sort order is by resource name in alphabetic order. */
   securityAssessmentResults?: GoogleCloudApigeeV1SecurityAssessmentResultList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is blank, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** The time of the assessment api call. */
   assessmentTime?: string | undefined;
 }
+export type GoogleCloudApigeeV1SecurityIncidentObservabilityEnum =
+  | "OBSERVABILITY_UNSPECIFIED"
+  | "ACTIVE"
+  | "ARCHIVED";
 export type GoogleCloudApigeeV1SecurityIncidentRiskLevelEnum =
   | "RISK_LEVEL_UNSPECIFIED"
   | "LOW"
   | "MODERATE"
   | "SEVERE";
-export type GoogleCloudApigeeV1SecurityIncidentObservabilityEnum =
-  | "OBSERVABILITY_UNSPECIFIED"
-  | "ACTIVE"
-  | "ARCHIVED";
 /** Represents an SecurityIncident resource. */
 export interface GoogleCloudApigeeV1SecurityIncident {
-  /** Output only. The time when events associated with the incident were last detected. */
-  lastDetectedTime?: string | undefined;
-  /** Immutable. Name of the security incident resource. Format: organizations/{org}/environments/{environment}/securityIncidents/{incident} Example: organizations/apigee-org/environments/dev/securityIncidents/1234-5678-9101-1111 */
-  name?: string | undefined;
-  /** Output only. Risk level of the incident. */
-  riskLevel?: GoogleCloudApigeeV1SecurityIncidentRiskLevelEnum | (string & {}) | undefined;
-  /** Output only. Detection types which are part of the incident. Examples: Flooder, OAuth Abuser, Static Content Scraper, Anomaly Detection. */
-  detectionTypes?: StringList | undefined;
-  /** Output only. The time when the incident observability was last changed. */
-  lastObservabilityChangeTime?: string | undefined;
-  /** Total traffic detected as part of the incident. */
-  trafficCount?: string | undefined;
-  /** Output only. The time when events associated with the incident were first detected. */
-  firstDetectedTime?: string | undefined;
-  /** Optional. Display name of the security incident. */
-  displayName?: string | undefined;
   /** Optional. Indicates if the user archived this incident. */
   observability?: GoogleCloudApigeeV1SecurityIncidentObservabilityEnum | (string & {}) | undefined;
+  /** Immutable. Name of the security incident resource. Format: organizations/{org}/environments/{environment}/securityIncidents/{incident} Example: organizations/apigee-org/environments/dev/securityIncidents/1234-5678-9101-1111 */
+  name?: string | undefined;
+  /** Total traffic detected as part of the incident. */
+  trafficCount?: string | undefined;
+  /** Output only. Detection types which are part of the incident. Examples: Flooder, OAuth Abuser, Static Content Scraper, Anomaly Detection. */
+  detectionTypes?: StringList | undefined;
+  /** Output only. The time when events associated with the incident were first detected. */
+  firstDetectedTime?: string | undefined;
+  /** Output only. The time when the incident observability was last changed. */
+  lastObservabilityChangeTime?: string | undefined;
+  /** Optional. Display name of the security incident. */
+  displayName?: string | undefined;
+  /** Output only. The time when events associated with the incident were last detected. */
+  lastDetectedTime?: string | undefined;
+  /** Output only. Risk level of the incident. */
+  riskLevel?: GoogleCloudApigeeV1SecurityIncidentRiskLevelEnum | (string & {}) | undefined;
 }
 /** Request for UpdateSecurityIncident. */
 export interface GoogleCloudApigeeV1UpdateSecurityIncidentRequest {
-  /** Required. The list of fields to update. Allowed fields are: LINT.IfChange(allowed_update_fields_comment) - observability LINT.ThenChange() */
-  updateMask?: string | undefined;
   /** Required. The security incident to update. Must contain all existing populated fields of the current incident. */
   securityIncident?: GoogleCloudApigeeV1SecurityIncident | undefined;
+  /** Required. The list of fields to update. Allowed fields are: LINT.IfChange(allowed_update_fields_comment) - observability LINT.ThenChange() */
+  updateMask?: string | undefined;
 }
 export type GoogleCloudApigeeV1UpdateSecurityIncidentRequestList =
   Array<GoogleCloudApigeeV1UpdateSecurityIncidentRequest>;
@@ -486,13 +486,6 @@ export interface GoogleCloudApigeeV1BatchUpdateSecurityIncidentsResponse {
   /** Output only. Updated security incidents */
   securityIncidents?: GoogleCloudApigeeV1SecurityIncidentList | undefined;
 }
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface GoogleTypeInterval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-}
 /** Filter scores by component path. Used custom filter instead of AIP-160 as the use cases are highly constrained and predictable. */
 export interface GoogleCloudApigeeV1ComputeEnvironmentScoresRequestFilter {
   /** Optional. Return scores for this component. Example: "/org@myorg/envgroup@myenvgroup/env@myenv/proxies/proxy@myproxy/source" */
@@ -500,16 +493,23 @@ export interface GoogleCloudApigeeV1ComputeEnvironmentScoresRequestFilter {
 }
 export type GoogleCloudApigeeV1ComputeEnvironmentScoresRequestFilterList =
   Array<GoogleCloudApigeeV1ComputeEnvironmentScoresRequestFilter>;
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface GoogleTypeInterval {
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+}
 /** Request for ComputeEnvironmentScores. */
 export interface GoogleCloudApigeeV1ComputeEnvironmentScoresRequest {
-  /** Optional. The maximum number of subcomponents to be returned in a single page. The service may return fewer than this value. If unspecified, at most 100 subcomponents will be returned in a single page. */
-  pageSize?: number | undefined;
-  /** Required. Time range for score calculation. At most 14 days of scores will be returned, and both the start and end dates must be within the last 90 days. */
-  timeRange?: GoogleTypeInterval | undefined;
   /** Optional. Filters are used to filter scored components. Return all the components if no filter is mentioned. Example: [{ "scorePath": "/org@myorg/envgroup@myenvgroup/env@myenv/proxies/proxy@myproxy/source" }, { "scorePath": "/org@myorg/envgroup@myenvgroup/env@myenv/proxies/proxy@myproxy/target", }] This will return components with path: "/org@myorg/envgroup@myenvgroup/env@myenv/proxies/proxy@myproxy/source" OR "/org@myorg/envgroup@myenvgroup/env@myenv/proxies/proxy@myproxy/target" */
   filters?: GoogleCloudApigeeV1ComputeEnvironmentScoresRequestFilterList | undefined;
   /** Optional. A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   pageToken?: string | undefined;
+  /** Required. Time range for score calculation. At most 14 days of scores will be returned, and both the start and end dates must be within the last 90 days. */
+  timeRange?: GoogleTypeInterval | undefined;
+  /** Optional. The maximum number of subcomponents to be returned in a single page. The service may return fewer than this value. If unspecified, at most 100 subcomponents will be returned in a single page. */
+  pageSize?: number | undefined;
 }
 export interface ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsRequest extends GoogleCloudApigeeV1ComputeEnvironmentScoresRequest {
   /** Required. Name of organization and environment and profile id for which score needs to be computed. Format: organizations/{org}/securityProfiles/{profile}/environments/{env} */
@@ -522,58 +522,94 @@ export interface GoogleCloudApigeeV1ScoreComponentRecommendationActionActionCont
 }
 /** Action to improve security score. */
 export interface GoogleCloudApigeeV1ScoreComponentRecommendationAction {
-  /** Description of the action. */
-  description?: string | undefined;
   /** Action context for the action. */
   actionContext?: GoogleCloudApigeeV1ScoreComponentRecommendationActionActionContext | undefined;
+  /** Description of the action. */
+  description?: string | undefined;
 }
 export type GoogleCloudApigeeV1ScoreComponentRecommendationActionList =
   Array<GoogleCloudApigeeV1ScoreComponentRecommendationAction>;
 /** Recommendation based on security concerns and score. */
 export interface GoogleCloudApigeeV1ScoreComponentRecommendation {
-  /** Potential impact of this recommendation on the overall score. This denotes how important this recommendation is to improve the score. */
-  impact?: number | undefined;
-  /** Actions for the recommendation to improve the security score. */
-  actions?: GoogleCloudApigeeV1ScoreComponentRecommendationActionList | undefined;
-  /** Description of the recommendation. */
-  description?: string | undefined;
   /** Title represents recommendation title. */
   title?: string | undefined;
+  /** Actions for the recommendation to improve the security score. */
+  actions?: GoogleCloudApigeeV1ScoreComponentRecommendationActionList | undefined;
+  /** Potential impact of this recommendation on the overall score. This denotes how important this recommendation is to improve the score. */
+  impact?: number | undefined;
+  /** Description of the recommendation. */
+  description?: string | undefined;
 }
 export type GoogleCloudApigeeV1ScoreComponentRecommendationList =
   Array<GoogleCloudApigeeV1ScoreComponentRecommendation>;
 /** Component is an individual security element that is scored. */
 export interface GoogleCloudApigeeV1ScoreComponent {
+  /** Score for the component. */
+  score?: number | undefined;
+  /** Time when score was calculated. */
+  calculateTime?: string | undefined;
+  /** Time in the requested time period when data was last captured to compute the score. */
+  dataCaptureTime?: string | undefined;
+  /** List of paths for next components. */
+  drilldownPaths?: StringList | undefined;
   /** List of recommendations to improve API security. */
   recommendations?: GoogleCloudApigeeV1ScoreComponentRecommendationList | undefined;
   /** Path of the component. Example: /org@myorg/envgroup@myenvgroup/proxies/proxy@myproxy */
   scorePath?: string | undefined;
-  /** Time when score was calculated. */
-  calculateTime?: string | undefined;
-  /** List of paths for next components. */
-  drilldownPaths?: StringList | undefined;
-  /** Score for the component. */
-  score?: number | undefined;
-  /** Time in the requested time period when data was last captured to compute the score. */
-  dataCaptureTime?: string | undefined;
 }
 export type GoogleCloudApigeeV1ScoreComponentList = Array<GoogleCloudApigeeV1ScoreComponent>;
 /** Represents Security Score. */
 export interface GoogleCloudApigeeV1Score {
   /** List of all the drilldown score components. */
   subcomponents?: GoogleCloudApigeeV1ScoreComponentList | undefined;
-  /** Component containing score, recommendations and actions. */
-  component?: GoogleCloudApigeeV1ScoreComponent | undefined;
   /** Start and end time for the score. */
   timeRange?: GoogleTypeInterval | undefined;
+  /** Component containing score, recommendations and actions. */
+  component?: GoogleCloudApigeeV1ScoreComponent | undefined;
 }
 export type GoogleCloudApigeeV1ScoreList = Array<GoogleCloudApigeeV1Score>;
 /** Response for ComputeEnvironmentScores. */
 export interface GoogleCloudApigeeV1ComputeEnvironmentScoresResponse {
-  /** List of scores. One score per day. */
-  scores?: GoogleCloudApigeeV1ScoreList | undefined;
   /** A page token, received from a previous `ComputeScore` call. Provide this to retrieve the subsequent page. */
   nextPageToken?: string | undefined;
+  /** List of scores. One score per day. */
+  scores?: GoogleCloudApigeeV1ScoreList | undefined;
+}
+export type GoogleCloudApigeeV1OrganizationRuntimeTypeEnum =
+  | "RUNTIME_TYPE_UNSPECIFIED"
+  | "CLOUD"
+  | "HYBRID";
+export type GoogleCloudApigeeV1OrganizationSubscriptionTypeEnum =
+  | "SUBSCRIPTION_TYPE_UNSPECIFIED"
+  | "PAID"
+  | "TRIAL";
+export type GoogleCloudApigeeV1OrganizationSubscriptionPlanEnum =
+  | "SUBSCRIPTION_PLAN_UNSPECIFIED"
+  | "SUBSCRIPTION_2021"
+  | "SUBSCRIPTION_2024";
+export type GoogleCloudApigeeV1OrganizationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "UPDATING";
+/** A single property entry in the Properties message. */
+export interface GoogleCloudApigeeV1Property {
+  /** The property key */
+  name?: string | undefined;
+  /** The property value */
+  value?: string | undefined;
+}
+export type GoogleCloudApigeeV1PropertyList = Array<GoogleCloudApigeeV1Property>;
+/** Message for compatibility with legacy Edge specification for Java Properties object in JSON. */
+export interface GoogleCloudApigeeV1Properties {
+  /** List of all properties in the object */
+  property?: GoogleCloudApigeeV1PropertyList | undefined;
+}
+/** Configuration for the Advanced API Ops add-on. */
+export interface GoogleCloudApigeeV1AdvancedApiOpsConfig {
+  /** Flag that specifies whether the Advanced API Ops add-on is enabled. */
+  enabled?: boolean | undefined;
 }
 /** Configuration for the Integration add-on. */
 export interface GoogleCloudApigeeV1IntegrationConfig {
@@ -588,162 +624,126 @@ export type GoogleCloudApigeeV1AnalyticsConfigStateEnum =
   | "DISABLED";
 /** Configuration for the Analytics add-on. */
 export interface GoogleCloudApigeeV1AnalyticsConfig {
-  /** Output only. Time at which the Analytics add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
-  expireTimeMillis?: string | undefined;
   /** Whether the Analytics add-on is enabled. */
   enabled?: boolean | undefined;
   /** Output only. The state of the Analytics add-on. */
   state?: GoogleCloudApigeeV1AnalyticsConfigStateEnum | (string & {}) | undefined;
   /** Output only. The latest update time. */
   updateTime?: string | undefined;
+  /** Output only. Time at which the Analytics add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
+  expireTimeMillis?: string | undefined;
 }
 /** Configuration for the Monetization add-on. */
 export interface GoogleCloudApigeeV1MonetizationConfig {
   /** Flag that specifies whether the Monetization add-on is enabled. */
   enabled?: boolean | undefined;
 }
-/** Configuration for the Advanced API Ops add-on. */
-export interface GoogleCloudApigeeV1AdvancedApiOpsConfig {
-  /** Flag that specifies whether the Advanced API Ops add-on is enabled. */
-  enabled?: boolean | undefined;
-}
 /** Configurations of the API Security add-on. */
 export interface GoogleCloudApigeeV1ApiSecurityConfig {
-  /** Flag that specifies whether the API security add-on is enabled. */
-  enabled?: boolean | undefined;
   /** Output only. Time at which the API Security add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
   expiresAt?: string | undefined;
+  /** Flag that specifies whether the API security add-on is enabled. */
+  enabled?: boolean | undefined;
 }
 /** Configuration for the Connectors Platform add-on. */
 export interface GoogleCloudApigeeV1ConnectorsPlatformConfig {
-  /** Flag that specifies whether the Connectors Platform add-on is enabled. */
-  enabled?: boolean | undefined;
   /** Output only. Time at which the Connectors Platform add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
   expiresAt?: string | undefined;
+  /** Flag that specifies whether the Connectors Platform add-on is enabled. */
+  enabled?: boolean | undefined;
 }
 /** Add-on configurations for the Apigee organization. */
 export interface GoogleCloudApigeeV1AddonsConfig {
+  /** Configuration for the Advanced API Ops add-on. */
+  advancedApiOpsConfig?: GoogleCloudApigeeV1AdvancedApiOpsConfig | undefined;
   /** Configuration for the Integration add-on. */
   integrationConfig?: GoogleCloudApigeeV1IntegrationConfig | undefined;
   /** Configuration for the Analytics add-on. Only used in organizations.environments.addonsConfig. */
   analyticsConfig?: GoogleCloudApigeeV1AnalyticsConfig | undefined;
   /** Configuration for the Monetization add-on. */
   monetizationConfig?: GoogleCloudApigeeV1MonetizationConfig | undefined;
-  /** Configuration for the Advanced API Ops add-on. */
-  advancedApiOpsConfig?: GoogleCloudApigeeV1AdvancedApiOpsConfig | undefined;
   /** Configuration for the API Security add-on. */
   apiSecurityConfig?: GoogleCloudApigeeV1ApiSecurityConfig | undefined;
   /** Configuration for the Connectors Platform add-on. */
   connectorsPlatformConfig?: GoogleCloudApigeeV1ConnectorsPlatformConfig | undefined;
 }
-export type GoogleCloudApigeeV1OrganizationRuntimeTypeEnum =
-  | "RUNTIME_TYPE_UNSPECIFIED"
-  | "CLOUD"
-  | "HYBRID";
-export type GoogleCloudApigeeV1OrganizationTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_TRIAL"
-  | "TYPE_PAID"
-  | "TYPE_INTERNAL";
 export type GoogleCloudApigeeV1OrganizationBillingTypeEnum =
   | "BILLING_TYPE_UNSPECIFIED"
   | "SUBSCRIPTION"
   | "EVALUATION"
   | "PAYG";
-export type GoogleCloudApigeeV1OrganizationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "UPDATING";
-export type GoogleCloudApigeeV1OrganizationSubscriptionTypeEnum =
-  | "SUBSCRIPTION_TYPE_UNSPECIFIED"
-  | "PAID"
-  | "TRIAL";
-/** A single property entry in the Properties message. */
-export interface GoogleCloudApigeeV1Property {
-  /** The property key */
-  name?: string | undefined;
-  /** The property value */
-  value?: string | undefined;
-}
-export type GoogleCloudApigeeV1PropertyList = Array<GoogleCloudApigeeV1Property>;
-/** Message for compatibility with legacy Edge specification for Java Properties object in JSON. */
-export interface GoogleCloudApigeeV1Properties {
-  /** List of all properties in the object */
-  property?: GoogleCloudApigeeV1PropertyList | undefined;
-}
-export type GoogleCloudApigeeV1OrganizationSubscriptionPlanEnum =
-  | "SUBSCRIPTION_PLAN_UNSPECIFIED"
-  | "SUBSCRIPTION_2021"
-  | "SUBSCRIPTION_2024";
+export type GoogleCloudApigeeV1OrganizationTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_TRIAL"
+  | "TYPE_PAID"
+  | "TYPE_INTERNAL";
 export interface GoogleCloudApigeeV1Organization {
-  /** Optional. Addon configurations of the Apigee organization. */
-  addonsConfig?: GoogleCloudApigeeV1AddonsConfig | undefined;
-  /** Required. Runtime type of the Apigee organization based on the Apigee subscription purchased. */
-  runtimeType?: GoogleCloudApigeeV1OrganizationRuntimeTypeEnum | (string & {}) | undefined;
-  /** Output only. Base64-encoded public certificates for the root CA of the Apigee organization. Valid only when [RuntimeType](#RuntimeType) is `CLOUD`. Multiple certificates are used to support certificate rotation. */
-  caCertificates?: StringList | undefined;
-  /** Output only. Time that the Apigee organization was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Optional. This field is needed only for customers using non-default data residency regions. Apigee stores some control plane data only in single region. This field determines which single region Apigee should use. For example: "us-west1" when control plane is in US or "europe-west2" when control plane is in EU. */
-  apiConsumerDataLocation?: string | undefined;
-  /** Output only. Time that the Apigee organization was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Optional. Cloud KMS key name used for encrypting the data that is stored and replicated across runtime instances. Update is not allowed after the organization is created. If not specified or [RuntimeType](#RuntimeType) is `TRIAL`, a Google-Managed encryption key will be used. For example: "projects/foo/locations/us/keyRings/bar/cryptoKeys/baz". **Note:** Not supported for Apigee hybrid. */
-  runtimeDatabaseEncryptionKeyName?: string | undefined;
-  /** Optional. Flag that specifies whether the VPC Peering through Private Google Access should be disabled between the consumer network and Apigee. Valid only when RuntimeType is set to CLOUD. Required if an authorizedNetwork on the consumer project is not provided, in which case the flag should be set to true. The value must be set before the creation of any Apigee runtime instance and can be updated only when there are no runtime instances. **Note:** Apigee will be deprecating the vpc peering model that requires you to provide 'authorizedNetwork', by making the non-peering model as the default way of provisioning Apigee organization in future. So, this will be a temporary flag to enable the transition. Not supported for Apigee hybrid. */
-  disableVpcPeering?: boolean | undefined;
-  /** Optional. Cloud KMS key name used for encrypting control plane data that is stored in a multi region. Only used for the data residency region "US" or "EU". If not specified or [BillingType](#BillingType) is `EVALUATION`, a Google-Managed encryption key will be used. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
-  controlPlaneEncryptionKeyName?: string | undefined;
-  /** Not used by Apigee. */
-  type?: GoogleCloudApigeeV1OrganizationTypeEnum | (string & {}) | undefined;
-  /** Optional. Billing type of the Apigee organization. See [Apigee pricing](https://cloud.google.com/apigee/pricing). */
-  billingType?: GoogleCloudApigeeV1OrganizationBillingTypeEnum | (string & {}) | undefined;
-  /** Required. DEPRECATED: This field will eventually be deprecated and replaced with a differently-named field. Primary Google Cloud region for analytics data storage. For valid values, see [Create an Apigee organization](https://cloud.google.com/apigee/docs/api-platform/get-started/create-org). */
-  analyticsRegion?: string | undefined;
-  /** Output only. State of the organization. Values other than ACTIVE means the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1OrganizationStateEnum | (string & {}) | undefined;
-  /** Optional. Flag that specifies if internet egress is restricted for VPC Service Controls. Valid only when runtime_type is `CLOUD` and disable_vpc_peering is `true`. */
-  networkEgressRestricted?: boolean | undefined;
-  /** Output only. Apigee Project ID associated with the organization. Use this project to allowlist Apigee in the Service Attachment when using private service connect with Apigee. */
-  apigeeProjectId?: string | undefined;
-  /** Not used by Apigee. */
-  attributes?: StringList | undefined;
-  /** Output only. Deprecated: Use `ca_certificates` instead. Base64-encoded public certificate for the root CA of the Apigee organization. Valid only when [RuntimeType](#RuntimeType) is `CLOUD`. */
-  caCertificate?: string | undefined;
+  /** Output only. Time that the Apigee organization is scheduled for deletion. */
+  expiresAt?: string | undefined;
+  /** Output only. Name of the Apigee organization. */
+  name?: string | undefined;
   /** Optional. Display name for the Apigee organization. Unused, but reserved for future use. */
   displayName?: string | undefined;
   /** Optional. Description of the Apigee organization. */
   description?: string | undefined;
-  /** Not used by Apigee. */
-  customerName?: string | undefined;
+  /** Required. Runtime type of the Apigee organization based on the Apigee subscription purchased. */
+  runtimeType?: GoogleCloudApigeeV1OrganizationRuntimeTypeEnum | (string & {}) | undefined;
+  /** Optional. Cloud KMS key name used for encrypting API consumer data. If not specified or [BillingType](#BillingType) is `EVALUATION`, a Google-Managed encryption key will be used. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
+  apiConsumerDataEncryptionKeyName?: string | undefined;
+  /** Output only. Deprecated: Use `ca_certificates` instead. Base64-encoded public certificate for the root CA of the Apigee organization. Valid only when [RuntimeType](#RuntimeType) is `CLOUD`. */
+  caCertificate?: string | undefined;
   /** Output only. DEPRECATED: This will eventually be replaced by BillingType. Subscription type of the Apigee organization. Valid values include trial (free, limited, and for evaluation purposes only) or paid (full subscription has been purchased). See [Apigee pricing](https://cloud.google.com/apigee/pricing/). */
   subscriptionType?:
     | GoogleCloudApigeeV1OrganizationSubscriptionTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Configuration for the Portals settings. */
-  portalDisabled?: boolean | undefined;
-  /** Output only. Name of the Apigee organization. */
-  name?: string | undefined;
-  /** Optional. Cloud KMS key name used for encrypting API consumer data. If not specified or [BillingType](#BillingType) is `EVALUATION`, a Google-Managed encryption key will be used. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
-  apiConsumerDataEncryptionKeyName?: string | undefined;
-  /** Output only. Project ID associated with the Apigee organization. */
-  projectId?: string | undefined;
+  /** Required. DEPRECATED: This field will eventually be deprecated and replaced with a differently-named field. Primary Google Cloud region for analytics data storage. For valid values, see [Create an Apigee organization](https://cloud.google.com/apigee/docs/api-platform/get-started/create-org). */
+  analyticsRegion?: string | undefined;
+  /** Optional. Cloud KMS key name used for encrypting the data that is stored and replicated across runtime instances. Update is not allowed after the organization is created. If not specified or [RuntimeType](#RuntimeType) is `TRIAL`, a Google-Managed encryption key will be used. For example: "projects/foo/locations/us/keyRings/bar/cryptoKeys/baz". **Note:** Not supported for Apigee hybrid. */
+  runtimeDatabaseEncryptionKeyName?: string | undefined;
+  /** Optional. This field is needed only for customers using non-default data residency regions. Apigee stores some control plane data only in single region. This field determines which single region Apigee should use. For example: "us-west1" when control plane is in US or "europe-west2" when control plane is in EU. */
+  apiConsumerDataLocation?: string | undefined;
   /** Output only. List of environments in the Apigee organization. */
   environments?: StringList | undefined;
-  /** Optional. Compute Engine network used for Service Networking to be peered with Apigee runtime instances. See [Getting started with the Service Networking API](https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started). Valid only when [RuntimeType](#RuntimeType) is set to `CLOUD`. The value must be set before the creation of a runtime instance and can be updated only when there are no runtime instances. For example: `default`. When changing authorizedNetwork, you must reconfigure VPC peering. After VPC peering with previous network is deleted, [run the following command](https://cloud.google.com/sdk/gcloud/reference/services/vpc-peerings/delete): `gcloud services vpc-peerings delete --network=NETWORK`, where `NETWORK` is the name of the previous network. This will delete the previous Service Networking. Otherwise, you will get the following error: `The resource 'projects/...-tp' is already linked to another shared VPC host 'projects/...-tp`. Apigee also supports shared VPC (that is, the host network project is not the same as the one that is peering with Apigee). See [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc). To use a shared VPC network, use the following format: `projects/{host-project-id}/{region}/networks/{network-name}`. For example: `projects/my-sharedvpc-host/global/networks/mynetwork` **Note:** Not supported for Apigee hybrid. */
-  authorizedNetwork?: string | undefined;
-  /** Optional. Properties defined in the Apigee organization profile. */
-  properties?: GoogleCloudApigeeV1Properties | undefined;
   /** Output only. Subscription plan that the customer has purchased. Output only. */
   subscriptionPlan?:
     | GoogleCloudApigeeV1OrganizationSubscriptionPlanEnum
     | (string & {})
     | undefined;
-  /** Output only. Time that the Apigee organization is scheduled for deletion. */
-  expiresAt?: string | undefined;
+  /** Not used by Apigee. */
+  customerName?: string | undefined;
+  /** Optional. Compute Engine network used for Service Networking to be peered with Apigee runtime instances. See [Getting started with the Service Networking API](https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started). Valid only when [RuntimeType](#RuntimeType) is set to `CLOUD`. The value must be set before the creation of a runtime instance and can be updated only when there are no runtime instances. For example: `default`. When changing authorizedNetwork, you must reconfigure VPC peering. After VPC peering with previous network is deleted, [run the following command](https://cloud.google.com/sdk/gcloud/reference/services/vpc-peerings/delete): `gcloud services vpc-peerings delete --network=NETWORK`, where `NETWORK` is the name of the previous network. This will delete the previous Service Networking. Otherwise, you will get the following error: `The resource 'projects/...-tp' is already linked to another shared VPC host 'projects/...-tp`. Apigee also supports shared VPC (that is, the host network project is not the same as the one that is peering with Apigee). See [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc). To use a shared VPC network, use the following format: `projects/{host-project-id}/{region}/networks/{network-name}`. For example: `projects/my-sharedvpc-host/global/networks/mynetwork` **Note:** Not supported for Apigee hybrid. */
+  authorizedNetwork?: string | undefined;
+  /** Output only. Project ID associated with the Apigee organization. */
+  projectId?: string | undefined;
+  /** Output only. State of the organization. Values other than ACTIVE means the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1OrganizationStateEnum | (string & {}) | undefined;
+  /** Optional. Configuration for the Portals settings. */
+  portalDisabled?: boolean | undefined;
+  /** Optional. Cloud KMS key name used for encrypting control plane data that is stored in a multi region. Only used for the data residency region "US" or "EU". If not specified or [BillingType](#BillingType) is `EVALUATION`, a Google-Managed encryption key will be used. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
+  controlPlaneEncryptionKeyName?: string | undefined;
+  /** Optional. Properties defined in the Apigee organization profile. */
+  properties?: GoogleCloudApigeeV1Properties | undefined;
+  /** Output only. Base64-encoded public certificates for the root CA of the Apigee organization. Valid only when [RuntimeType](#RuntimeType) is `CLOUD`. Multiple certificates are used to support certificate rotation. */
+  caCertificates?: StringList | undefined;
+  /** Output only. Apigee Project ID associated with the organization. Use this project to allowlist Apigee in the Service Attachment when using private service connect with Apigee. */
+  apigeeProjectId?: string | undefined;
+  /** Optional. Flag that specifies if internet egress is restricted for VPC Service Controls. Valid only when runtime_type is `CLOUD` and disable_vpc_peering is `true`. */
+  networkEgressRestricted?: boolean | undefined;
+  /** Optional. Addon configurations of the Apigee organization. */
+  addonsConfig?: GoogleCloudApigeeV1AddonsConfig | undefined;
+  /** Optional. Billing type of the Apigee organization. See [Apigee pricing](https://cloud.google.com/apigee/pricing). */
+  billingType?: GoogleCloudApigeeV1OrganizationBillingTypeEnum | (string & {}) | undefined;
+  /** Not used by Apigee. */
+  attributes?: StringList | undefined;
+  /** Optional. Flag that specifies whether the VPC Peering through Private Google Access should be disabled between the consumer network and Apigee. Valid only when RuntimeType is set to CLOUD. Required if an authorizedNetwork on the consumer project is not provided, in which case the flag should be set to true. The value must be set before the creation of any Apigee runtime instance and can be updated only when there are no runtime instances. **Note:** Apigee will be deprecating the vpc peering model that requires you to provide 'authorizedNetwork', by making the non-peering model as the default way of provisioning Apigee organization in future. So, this will be a temporary flag to enable the transition. Not supported for Apigee hybrid. */
+  disableVpcPeering?: boolean | undefined;
+  /** Output only. Time that the Apigee organization was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Output only. Time that the Apigee organization was last modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Not used by Apigee. */
+  type?: GoogleCloudApigeeV1OrganizationTypeEnum | (string & {}) | undefined;
 }
 export interface CreateOrganizationsRequest extends GoogleCloudApigeeV1Organization {
   /** Required. Name of the Google Cloud project in which to associate the Apigee organization. Pass the information as a query parameter using the following structure in your request: `projects/` */
@@ -751,33 +751,33 @@ export interface CreateOrganizationsRequest extends GoogleCloudApigeeV1Organizat
 }
 /** Configuration detail for datastore */
 export interface GoogleCloudApigeeV1DatastoreConfig {
-  /** Required. Google Cloud project in which the datastore exists */
-  projectId?: string | undefined;
-  /** BigQuery dataset name Required for `bigquery` target_type. */
-  datasetName?: string | undefined;
-  /** Prefix of BigQuery table Required for `bigquery` target_type. */
-  tablePrefix?: string | undefined;
   /** Path of Cloud Storage bucket Required for `gcs` target_type. */
   path?: string | undefined;
+  /** BigQuery dataset name Required for `bigquery` target_type. */
+  datasetName?: string | undefined;
   /** Name of the Cloud Storage bucket. Required for `gcs` target_type. */
   bucketName?: string | undefined;
+  /** Prefix of BigQuery table Required for `bigquery` target_type. */
+  tablePrefix?: string | undefined;
+  /** Required. Google Cloud project in which the datastore exists */
+  projectId?: string | undefined;
 }
 /** The data store defines the connection to export data repository (Cloud Storage, BigQuery), including the credentials used to access the data repository. */
 export interface GoogleCloudApigeeV1Datastore {
-  /** Required. Display name in UI */
-  displayName?: string | undefined;
-  /** Output only. Datastore create time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
-  createTime?: string | undefined;
-  /** Output only. Datastore last update time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
-  lastUpdateTime?: string | undefined;
-  /** Output only. Resource link of Datastore. Example: `/organizations/{org}/analytics/datastores/{uuid}` */
-  self?: string | undefined;
+  /** Datastore Configurations. */
+  datastoreConfig?: GoogleCloudApigeeV1DatastoreConfig | undefined;
   /** Output only. Organization that the datastore belongs to */
   org?: string | undefined;
   /** Destination storage type. Supported types `gcs` or `bigquery`. */
   targetType?: string | undefined;
-  /** Datastore Configurations. */
-  datastoreConfig?: GoogleCloudApigeeV1DatastoreConfig | undefined;
+  /** Output only. Datastore last update time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
+  lastUpdateTime?: string | undefined;
+  /** Required. Display name in UI */
+  displayName?: string | undefined;
+  /** Output only. Datastore create time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
+  createTime?: string | undefined;
+  /** Output only. Resource link of Datastore. Example: `/organizations/{org}/analytics/datastores/{uuid}` */
+  self?: string | undefined;
 }
 export interface CreateOrganizationsAnalyticsDatastoresRequest extends GoogleCloudApigeeV1Datastore {
   /** Required. The parent organization name. Must be of the form `organizations/{org}`. */
@@ -791,10 +791,10 @@ export type GoogleCloudApigeeV1ApimServiceExtensionStateEnum =
   | "UPDATING";
 /** Network configuration for the APIM service extension. */
 export interface GoogleCloudApigeeV1ApimServiceExtensionNetworkConfig {
-  /** Required. The subnet for the PSC NEG. Format: projects/{project}/regions/{region}/subnetworks/{subnet} */
-  subnet?: string | undefined;
   /** Required. The region for the PSC NEG. */
   region?: string | undefined;
+  /** Required. The subnet for the PSC NEG. Format: projects/{project}/regions/{region}/subnetworks/{subnet} */
+  subnet?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApimServiceExtensionNetworkConfigList =
   Array<GoogleCloudApigeeV1ApimServiceExtensionNetworkConfig>;
@@ -811,8 +811,8 @@ export type GoogleCloudApigeeV1ApimServiceExtensionExtensionSupportedEventsItemE
 >;
 /** Extension configuration for Apigee extension processor service extension. */
 export interface GoogleCloudApigeeV1ApimServiceExtensionExtension {
-  /** Required. Name of the `LbTrafficExtension` resource. The name must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
-  name?: string | undefined;
+  /** Optional. Whether this request should fail open. */
+  failOpen?: boolean | undefined;
   /** Optional. Match Condition for CEL expression. Refer to https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference for more details. */
   matchCondition?: string | undefined;
   /** Required. One of the hostnames of Apigee EnvGroup where the proxy is deployed. This hostname (i.e FDQN) will be used to route traffic from the specified forwarding rule to the environment in Apigee X instance where the proxy is deployed for handling extension traffic. Format: ^([a-zA-Z0-9. _-])+$ */
@@ -821,44 +821,43 @@ export interface GoogleCloudApigeeV1ApimServiceExtensionExtension {
   supportedEvents?:
     | GoogleCloudApigeeV1ApimServiceExtensionExtensionSupportedEventsItemEnumList
     | undefined;
-  /** Optional. Whether this request should fail open. */
-  failOpen?: boolean | undefined;
+  /** Required. Name of the `LbTrafficExtension` resource. The name must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
+  name?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApimServiceExtensionExtensionList =
   Array<GoogleCloudApigeeV1ApimServiceExtensionExtension>;
 /** APIM Service Extension is a resource under an Apigee Organization that is used to create APIM Service Extension to route traffic to existing X instances. */
 export interface GoogleCloudApigeeV1ApimServiceExtension {
-  /** Output only. The time that this resource was created on the server. */
-  createTime?: string | undefined;
-  /** Required. Name of the proxy deployed in the Apigee X instance. */
-  extensionProcessor?: string | undefined;
-  /** Output only. State of the APIM service extension. Values other than `ACTIVE` mean the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1ApimServiceExtensionStateEnum | (string & {}) | undefined;
-  /** Required. List of network configurations for the APIM service extension. */
-  networkConfigs?: GoogleCloudApigeeV1ApimServiceExtensionNetworkConfigList | undefined;
   /** Identifier. unique name of the APIM service extension. The name must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
   name?: string | undefined;
   /** Required. Name of the Google Cloud LB forwarding rule. Format: projects/{project}/regions/{region}/forwardingRules/{forwarding_rule} projects/{project}/global/forwardingRules/{forwarding_rule} */
   lbForwardingRule?: string | undefined;
+  /** Output only. State of the APIM service extension. Values other than `ACTIVE` mean the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1ApimServiceExtensionStateEnum | (string & {}) | undefined;
+  /** Required. List of network configurations for the APIM service extension. */
+  networkConfigs?: GoogleCloudApigeeV1ApimServiceExtensionNetworkConfigList | undefined;
+  /** Optional. List of extensions that are part of the service extension. Refer to https://cloud.google.com/service-extensions/docs/quotas#limits for any limits. */
+  extensions?: GoogleCloudApigeeV1ApimServiceExtensionExtensionList | undefined;
+  /** Output only. The time that this resource was created on the server. */
+  createTime?: string | undefined;
   /** Required. The network where the forwarding rule is created. Format: projects/{project}/global/networks/{network} */
   network?: string | undefined;
   /** Output only. The time that this resource was updated on the server. */
   updateTime?: string | undefined;
-  /** Optional. List of extensions that are part of the service extension. Refer to https://cloud.google.com/service-extensions/docs/quotas#limits for any limits. */
-  extensions?: GoogleCloudApigeeV1ApimServiceExtensionExtensionList | undefined;
+  /** Required. Name of the proxy deployed in the Apigee X instance. */
+  extensionProcessor?: string | undefined;
 }
 export interface CreateOrganizationsApimServiceExtensionsRequest extends GoogleCloudApigeeV1ApimServiceExtension {
-  /** Optional. ID used to uniquely identify of the service extension. It must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
-  apimServiceExtensionId?: string | undefined;
   /** Required. Name of the organization in which the service extension will be created. Use the following structure in your request: `organizations/{org}` */
   parent: string;
+  /** Optional. ID used to uniquely identify of the service extension. It must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
+  apimServiceExtensionId?: string | undefined;
 }
-/** Represents a single operation identifier extracted from the request payload. */
-export interface GoogleCloudApigeeV1PayloadOperation {
-  /** Required. The operation name extracted from the request payload at runtime by the ParsePayload policy. For example, for MCP protocol requests, this could be `"tools/list"` or `"tools/call/get_weather"`. Wildcards are not supported. */
-  operation?: string | undefined;
-}
-export type GoogleCloudApigeeV1PayloadOperationList = Array<GoogleCloudApigeeV1PayloadOperation>;
+export type GoogleCloudApigeeV1ApiProductQuotaCounterScopeEnum =
+  | "QUOTA_COUNTER_SCOPE_UNSPECIFIED"
+  | "PROXY"
+  | "OPERATION"
+  | "PRODUCT";
 /** Quota contains the essential parameters needed that can be applied on the resources, methods, API source combination associated with this API product. While Quota is optional, setting it prevents requests from exceeding the provisioned parameters. */
 export interface GoogleCloudApigeeV1Quota {
   /** Required. Upper limit allowed for the time interval and time unit specified. Requests exceeding this limit will be rejected. */
@@ -868,32 +867,34 @@ export interface GoogleCloudApigeeV1Quota {
   /** Time unit defined for the `interval`. Valid values include `minute`, `hour`, `day`, or `month`. If `limit` and `interval` are valid, the default value is `hour`; otherwise, the default is null. */
   timeUnit?: string | undefined;
 }
-/** Binds the payload operations in an API proxy with the associated quota enforcement. */
-export interface GoogleCloudApigeeV1PayloadOperationConfig {
-  /** Required. List of payload operations for the API proxy to which quota will be applied. */
-  operations?: GoogleCloudApigeeV1PayloadOperationList | undefined;
-  /** Optional. Custom attributes associated with the operation. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Required. Name of the API proxy with which the payload operations and quota are associated. */
+/** Binds the resources in a proxy or remote service with the gRPC operation and its associated quota enforcement. */
+export interface GoogleCloudApigeeV1GrpcOperationConfig {
+  /** Required. Name of the API proxy with which the gRPC operation and quota are associated. */
   apiSource?: string | undefined;
-  /** Optional. Quota parameters to be enforced for the operations and API source combination. If none are specified, quota enforcement will not be done unless a quota is defined at the API product level. */
+  /** Required. gRPC Service name associated to be associated with the API proxy, on which quota rules can be applied upon. */
+  service?: string | undefined;
+  /** Custom attributes associated with the operation. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** List of unqualified gRPC method names for the proxy to which quota will be applied. If this field is empty, the Quota will apply to all operations on the gRPC service defined on the proxy. Example: Given a proxy that is configured to serve com.petstore.PetService, the methods com.petstore.PetService.ListPets and com.petstore.PetService.GetPet would be specified here as simply ["ListPets", "GetPet"]. */
+  methods?: StringList | undefined;
+  /** Quota parameters to be enforced for the methods and API source combination. If none are specified, quota enforcement will not be done. */
   quota?: GoogleCloudApigeeV1Quota | undefined;
 }
-export type GoogleCloudApigeeV1PayloadOperationConfigList =
-  Array<GoogleCloudApigeeV1PayloadOperationConfig>;
-/** List of payload operation configuration details associated with Apigee API proxies. Payload operations enable governance of protocols where operations are embedded in the request body (such as JSON-RPC) rather than defined by the URL path. */
-export interface GoogleCloudApigeeV1PayloadOperationGroup {
-  /** Required. List of payload operation configurations for Apigee API proxies that are associated with this API product. */
-  operationConfigs?: GoogleCloudApigeeV1PayloadOperationConfigList | undefined;
+export type GoogleCloudApigeeV1GrpcOperationConfigList =
+  Array<GoogleCloudApigeeV1GrpcOperationConfig>;
+/** List of gRPC operation configuration details associated with Apigee API proxies. */
+export interface GoogleCloudApigeeV1GrpcOperationGroup {
+  /** Required. List of operation configurations for either Apigee API proxies that are associated with this API product. */
+  operationConfigs?: GoogleCloudApigeeV1GrpcOperationConfigList | undefined;
 }
 /** Represents the pairing of REST resource path, model and the actions (verbs) allowed on the resource path. */
 export interface GoogleCloudApigeeV1LlmOperation {
-  /** Required. REST resource path associated with the API proxy or remote service. */
-  resource?: string | undefined;
-  /** Optional. methods refers to the REST verbs as in https://httpwg.org/specs/rfc9110.html For example: GET, POST, PUT, DELETE, etc. They need to be in uppercase. When none specified, all verb types are allowed. */
-  methods?: StringList | undefined;
   /** Required. LLM model name associated with the API proxy */
   model?: string | undefined;
+  /** Optional. methods refers to the REST verbs as in https://httpwg.org/specs/rfc9110.html For example: GET, POST, PUT, DELETE, etc. They need to be in uppercase. When none specified, all verb types are allowed. */
+  methods?: StringList | undefined;
+  /** Required. REST resource path associated with the API proxy or remote service. */
+  resource?: string | undefined;
 }
 export type GoogleCloudApigeeV1LlmOperationList = Array<GoogleCloudApigeeV1LlmOperation>;
 /** LLM Token Quota contains the essential parameters needed that can be applied on the resources, methods, models, API source combination associated with this API product. While LLM Token Quota is optional, setting it prevents requests from exceeding the provisioned parameters. */
@@ -907,12 +908,12 @@ export interface GoogleCloudApigeeV1LlmTokenQuota {
 }
 /** Binds the resources in an API proxy or remote service with the allowed REST methods and associated quota enforcement. */
 export interface GoogleCloudApigeeV1LlmOperationConfig {
+  /** Required. Name of the API proxy or remote service with which the resources, methods, and quota are associated. */
+  apiSource?: string | undefined;
   /** Optional. Custom attributes associated with the operation. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** Required. List of resource/method/model for the API proxy to which quota will applied. **Note**: Currently, you can specify only a single resource/method/model mapping. The call will fail if more than one resource/method/model mappings are provided. */
   llmOperations?: GoogleCloudApigeeV1LlmOperationList | undefined;
-  /** Required. Name of the API proxy or remote service with which the resources, methods, and quota are associated. */
-  apiSource?: string | undefined;
   /** Required. LLM token Quota parameters to be enforced for the resources, methods, and API source & LLM model combination. If none are specified, quota enforcement will not be done. */
   llmTokenQuota?: GoogleCloudApigeeV1LlmTokenQuota | undefined;
 }
@@ -925,226 +926,225 @@ export interface GoogleCloudApigeeV1LlmOperationGroup {
 }
 /** Represents the pairing of REST resource path and the actions (verbs) allowed on the resource path. */
 export interface GoogleCloudApigeeV1Operation {
-  /** Required. REST resource path associated with the API proxy or remote service. */
-  resource?: string | undefined;
   /** methods refers to the REST verbs as in https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html. When none specified, all verb types are allowed. */
   methods?: StringList | undefined;
+  /** Required. REST resource path associated with the API proxy or remote service. */
+  resource?: string | undefined;
 }
 export type GoogleCloudApigeeV1OperationList = Array<GoogleCloudApigeeV1Operation>;
 /** Binds the resources in an API proxy or remote service with the allowed REST methods and associated quota enforcement. */
 export interface GoogleCloudApigeeV1OperationConfig {
   /** Required. Name of the API proxy or remote service with which the resources, methods, and quota are associated. */
   apiSource?: string | undefined;
-  /** Custom attributes associated with the operation. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** List of resource/method pairs for the API proxy or remote service to which quota will applied. **Note**: Currently, you can specify only a single resource/method pair. The call will fail if more than one resource/method pair is provided. */
-  operations?: GoogleCloudApigeeV1OperationList | undefined;
   /** Quota parameters to be enforced for the resources, methods, and API source combination. If none are specified, quota enforcement will not be done. */
   quota?: GoogleCloudApigeeV1Quota | undefined;
+  /** List of resource/method pairs for the API proxy or remote service to which quota will applied. **Note**: Currently, you can specify only a single resource/method pair. The call will fail if more than one resource/method pair is provided. */
+  operations?: GoogleCloudApigeeV1OperationList | undefined;
+  /** Custom attributes associated with the operation. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
 }
 export type GoogleCloudApigeeV1OperationConfigList = Array<GoogleCloudApigeeV1OperationConfig>;
 /** List of operation configuration details associated with Apigee API proxies or remote services. Remote services are non-Apigee proxies, such as Istio-Envoy. */
 export interface GoogleCloudApigeeV1OperationGroup {
-  /** Required. List of operation configurations for either Apigee API proxies or other remote services that are associated with this API product. */
-  operationConfigs?: GoogleCloudApigeeV1OperationConfigList | undefined;
   /** Flag that specifes whether the configuration is for Apigee API proxy or a remote service. Valid values include `proxy` or `remoteservice`. Defaults to `proxy`. Set to `proxy` when Apigee API proxies are associated with the API product. Set to `remoteservice` when non-Apigee proxies like Istio-Envoy are associated with the API product. */
   operationConfigType?: string | undefined;
+  /** Required. List of operation configurations for either Apigee API proxies or other remote services that are associated with this API product. */
+  operationConfigs?: GoogleCloudApigeeV1OperationConfigList | undefined;
 }
 /** Represents the pairing of GraphQL operation types and the GraphQL operation name. */
 export interface GoogleCloudApigeeV1GraphQLOperation {
-  /** GraphQL operation name. The name and operation type will be used to apply quotas. If no name is specified, the quota will be applied to all GraphQL operations irrespective of their operation names in the payload. */
-  operation?: string | undefined;
   /** Required. GraphQL operation types. Valid values include `query` or `mutation`. **Note**: Apigee does not currently support `subscription` types. */
   operationTypes?: StringList | undefined;
+  /** GraphQL operation name. The name and operation type will be used to apply quotas. If no name is specified, the quota will be applied to all GraphQL operations irrespective of their operation names in the payload. */
+  operation?: string | undefined;
 }
 export type GoogleCloudApigeeV1GraphQLOperationList = Array<GoogleCloudApigeeV1GraphQLOperation>;
 /** Binds the resources in a proxy or remote service with the GraphQL operation and its associated quota enforcement. */
 export interface GoogleCloudApigeeV1GraphQLOperationConfig {
-  /** Required. Name of the API proxy endpoint or remote service with which the GraphQL operation and quota are associated. */
-  apiSource?: string | undefined;
-  /** Custom attributes associated with the operation. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** Required. List of GraphQL name/operation type pairs for the proxy or remote service to which quota will be applied. If only operation types are specified, the quota will be applied to all GraphQL requests irrespective of the GraphQL name. **Note**: Currently, you can specify only a single GraphQLOperation. Specifying more than one will cause the operation to fail. */
   operations?: GoogleCloudApigeeV1GraphQLOperationList | undefined;
+  /** Required. Name of the API proxy endpoint or remote service with which the GraphQL operation and quota are associated. */
+  apiSource?: string | undefined;
   /** Quota parameters to be enforced for the resources, methods, and API source combination. If none are specified, quota enforcement will not be done. */
   quota?: GoogleCloudApigeeV1Quota | undefined;
+  /** Custom attributes associated with the operation. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
 }
 export type GoogleCloudApigeeV1GraphQLOperationConfigList =
   Array<GoogleCloudApigeeV1GraphQLOperationConfig>;
 /** List of graphQL operation configuration details associated with Apigee API proxies or remote services. Remote services are non-Apigee proxies, such as Istio-Envoy. */
 export interface GoogleCloudApigeeV1GraphQLOperationGroup {
-  /** Flag that specifies whether the configuration is for Apigee API proxy or a remote service. Valid values include `proxy` or `remoteservice`. Defaults to `proxy`. Set to `proxy` when Apigee API proxies are associated with the API product. Set to `remoteservice` when non-Apigee proxies like Istio-Envoy are associated with the API product. */
-  operationConfigType?: string | undefined;
   /** Required. List of operation configurations for either Apigee API proxies or other remote services that are associated with this API product. */
   operationConfigs?: GoogleCloudApigeeV1GraphQLOperationConfigList | undefined;
+  /** Flag that specifies whether the configuration is for Apigee API proxy or a remote service. Valid values include `proxy` or `remoteservice`. Defaults to `proxy`. Set to `proxy` when Apigee API proxies are associated with the API product. Set to `remoteservice` when non-Apigee proxies like Istio-Envoy are associated with the API product. */
+  operationConfigType?: string | undefined;
 }
-/** Binds the resources in a proxy or remote service with the gRPC operation and its associated quota enforcement. */
-export interface GoogleCloudApigeeV1GrpcOperationConfig {
-  /** Custom attributes associated with the operation. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** List of unqualified gRPC method names for the proxy to which quota will be applied. If this field is empty, the Quota will apply to all operations on the gRPC service defined on the proxy. Example: Given a proxy that is configured to serve com.petstore.PetService, the methods com.petstore.PetService.ListPets and com.petstore.PetService.GetPet would be specified here as simply ["ListPets", "GetPet"]. */
-  methods?: StringList | undefined;
-  /** Quota parameters to be enforced for the methods and API source combination. If none are specified, quota enforcement will not be done. */
+/** Represents a single operation identifier extracted from the request payload. */
+export interface GoogleCloudApigeeV1PayloadOperation {
+  /** Required. The operation name extracted from the request payload at runtime by the ParsePayload policy. For example, for MCP protocol requests, this could be `"tools/list"` or `"tools/call/get_weather"`. Wildcards are not supported. */
+  operation?: string | undefined;
+}
+export type GoogleCloudApigeeV1PayloadOperationList = Array<GoogleCloudApigeeV1PayloadOperation>;
+/** Binds the payload operations in an API proxy with the associated quota enforcement. */
+export interface GoogleCloudApigeeV1PayloadOperationConfig {
+  /** Optional. Quota parameters to be enforced for the operations and API source combination. If none are specified, quota enforcement will not be done unless a quota is defined at the API product level. */
   quota?: GoogleCloudApigeeV1Quota | undefined;
-  /** Required. Name of the API proxy with which the gRPC operation and quota are associated. */
-  apiSource?: string | undefined;
-  /** Required. gRPC Service name associated to be associated with the API proxy, on which quota rules can be applied upon. */
-  service?: string | undefined;
-}
-export type GoogleCloudApigeeV1GrpcOperationConfigList =
-  Array<GoogleCloudApigeeV1GrpcOperationConfig>;
-/** List of gRPC operation configuration details associated with Apigee API proxies. */
-export interface GoogleCloudApigeeV1GrpcOperationGroup {
-  /** Required. List of operation configurations for either Apigee API proxies that are associated with this API product. */
-  operationConfigs?: GoogleCloudApigeeV1GrpcOperationConfigList | undefined;
-}
-export type GoogleCloudApigeeV1ApiProductQuotaCounterScopeEnum =
-  | "QUOTA_COUNTER_SCOPE_UNSPECIFIED"
-  | "PROXY"
-  | "OPERATION"
-  | "PRODUCT";
-export interface GoogleCloudApigeeV1ApiProduct {
-  /** Optional. Time interval over which the number of tokens from LLM responses is calculated. */
-  llmQuotaInterval?: string | undefined;
-  /** Flag that specifies how API keys are approved to access the APIs defined by the API product. If set to `manual`, the consumer key is generated and returned in "pending" state. In this case, the API keys won't work until they have been explicitly approved. If set to `auto`, the consumer key is generated and returned in "approved" state and can be used immediately. **Note:** Typically, `auto` is used to provide access to free or trial API products that provide limited quota or capabilities. */
-  approvalType?: string | undefined;
-  /** Response only. Creation time of this environment as milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Time unit defined for the `quotaInterval`. Valid values include `minute`, `hour`, `day`, or `month`. */
-  quotaTimeUnit?: string | undefined;
-  /** Number of request messages permitted per app by this API product for the specified `quotaInterval` and `quotaTimeUnit`. For example, a `quota` of 50, for a `quotaInterval` of 12 and a `quotaTimeUnit` of hours means 50 requests are allowed every 12 hours. */
-  quota?: string | undefined;
-  /** Comma-separated list of environment names to which the API product is bound. Requests to environments that are not listed are rejected. By specifying one or more environments, you can bind the resources listed in the API product to a specific environment, preventing developers from accessing those resources through API proxies deployed in another environment. This setting is used, for example, to prevent resources associated with API proxies in `prod` from being accessed by API proxies deployed in `test`. */
-  environments?: StringList | undefined;
-  /** Array of attributes that may be used to extend the default API product profile with customer-specific metadata. You can specify a maximum of 18 attributes. Use this property to specify the access level of the API product as either `public`, `private`, or `internal`. Only products marked `public` are available to developers in the Apigee developer portal. For example, you can set a product to `internal` while it is in development and then change access to `public` when it is ready to release on the portal. API products marked as `private` do not appear on the portal, but can be accessed by external developers. */
+  /** Optional. Custom attributes associated with the operation. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Comma-separated list of OAuth scopes that are validated at runtime. Apigee validates that the scopes in any access token presented match the scopes defined in the OAuth policy associated with the API product. */
-  scopes?: StringList | undefined;
-  /** Optional. Configuration used to group Apigee proxies with payload-based operations and quotas. Unlike `operation_group`, which matches on the URL path, this grouping matches on operation identifiers extracted from the request payload (for example, JSON-RPC method and tool names). This enables fine-grained authorization and quota enforcement for protocols such as MCP where multiple operations share a single endpoint. **Note:** The `proxies` and `api_resources` settings cannot be specified for both the API product and payload operation group; otherwise the call will fail. */
-  payloadOperationGroup?: GoogleCloudApigeeV1PayloadOperationGroup | undefined;
-  /** Optional. Configuration used to group Apigee proxies with resources, method types, LLM model and quotas. The resource refers to the resource URI (excluding the base path). With this grouping, the API product creator is able to fine-tune and give precise control over which REST methods have access to specific resources, specific LLM model and how many calls can be made (using the `quota` setting). **Note:** The `api_resources` setting cannot be specified for both the API product and llm operation group; otherwise the call will fail. */
-  llmOperationGroup?: GoogleCloudApigeeV1LlmOperationGroup | undefined;
-  /** Description of the API product. Include key information about the API product that is not captured by other fields. */
-  description?: string | undefined;
-  /** Comma-separated list of API resources to be bundled in the API product. By default, the resource paths are mapped from the `proxy.pathsuffix` variable. The proxy path suffix is defined as the URI fragment following the ProxyEndpoint base path. For example, if the `apiResources` element is defined to be `/forecastrss` and the base path defined for the API proxy is `/weather`, then only requests to `/weather/forecastrss` are permitted by the API product. You can select a specific path, or you can select all subpaths with the following wildcard: - `/**`: Indicates that all sub-URIs are included. - `/*` : Indicates that only URIs one level down are included. By default, / supports the same resources as /** as well as the base path defined by the API proxy. For example, if the base path of the API proxy is `/v1/weatherapikey`, then the API product supports requests to `/v1/weatherapikey` and to any sub-URIs, such as `/v1/weatherapikey/forecastrss`, `/v1/weatherapikey/region/CA`, and so on. For more information, see Managing API products. */
-  apiResources?: StringList | undefined;
-  /** Name displayed in the UI or developer portal to developers registering for API access. */
-  displayName?: string | undefined;
-  /** Response only. Modified time of this environment as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Configuration used to group Apigee proxies or remote services with resources, method types, and quotas. The resource refers to the resource URI (excluding the base path). With this grouping, the API product creator is able to fine-tune and give precise control over which REST methods have access to specific resources and how many calls can be made (using the `quota` setting). **Note:** The `api_resources` setting cannot be specified for both the API product and operation group; otherwise the call will fail. */
-  operationGroup?: GoogleCloudApigeeV1OperationGroup | undefined;
-  /** Configuration used to group Apigee proxies or remote services with graphQL operation name, graphQL operation type and quotas. This grouping allows us to precisely set quota for a particular combination of graphQL name and operation type for a particular proxy request. If graphQL name is not set, this would imply quota will be applied on all graphQL requests matching the operation type. */
-  graphqlOperationGroup?: GoogleCloudApigeeV1GraphQLOperationGroup | undefined;
-  /** Internal name of the API product. Characters you can use in the name are restricted to: `A-Z0-9._\-$ %`. **Note:** The internal name cannot be edited when updating the API product. */
-  name?: string | undefined;
-  /** Optional. Number of LLM tokens permitted per app by this API product for the specified `llm_quota_interval` and `llm_quota_time_unit`. For example, an `llm_quota` of 50,000, for an `llm_quota_interval` of 12 and an `llm_quota_time_unit` of hours means 50,000 llm tokens are allowed to be used every 12 hours. */
-  llmQuota?: string | undefined;
-  /** Optional. Configuration used to group Apigee proxies with gRPC services and method names. This grouping allows us to set quota for a particular proxy with the gRPC service name and method. If a method name is not set, this implies quota and authorization are applied to all gRPC methods implemented by that proxy for that particular gRPC service. */
-  grpcOperationGroup?: GoogleCloudApigeeV1GrpcOperationGroup | undefined;
-  /** Optional. Time unit defined for the `llm_quota_interval`. Valid values include `minute`, `hour`, `day`, or `month`. */
-  llmQuotaTimeUnit?: string | undefined;
+  /** Required. Name of the API proxy with which the payload operations and quota are associated. */
+  apiSource?: string | undefined;
+  /** Required. List of payload operations for the API proxy to which quota will be applied. */
+  operations?: GoogleCloudApigeeV1PayloadOperationList | undefined;
+}
+export type GoogleCloudApigeeV1PayloadOperationConfigList =
+  Array<GoogleCloudApigeeV1PayloadOperationConfig>;
+/** List of payload operation configuration details associated with Apigee API proxies. Payload operations enable governance of protocols where operations are embedded in the request body (such as JSON-RPC) rather than defined by the URL path. */
+export interface GoogleCloudApigeeV1PayloadOperationGroup {
+  /** Required. List of payload operation configurations for Apigee API proxies that are associated with this API product. */
+  operationConfigs?: GoogleCloudApigeeV1PayloadOperationConfigList | undefined;
+}
+export interface GoogleCloudApigeeV1ApiProduct {
   /** Time interval over which the number of request messages is calculated. */
   quotaInterval?: string | undefined;
-  /** Comma-separated list of API proxy names to which this API product is bound. By specifying API proxies, you can associate resources in the API product with specific API proxies, preventing developers from accessing those resources through other API proxies. Apigee rejects requests to API proxies that are not listed. **Note:** The API proxy names must already exist in the specified environment as they will be validated upon creation. */
-  proxies?: StringList | undefined;
   /** Scope of the quota decides how the quota counter gets applied and evaluate for quota violation. If the Scope is set as PROXY, then all the operations defined for the APIproduct that are associated with the same proxy will share the same quota counter set at the APIproduct level, making it a global counter at a proxy level. If the Scope is set as OPERATION, then each operations get the counter set at the API product dedicated, making it a local counter. Note that, the QuotaCounterScope applies only when an operation does not have dedicated quota set for itself. */
   quotaCounterScope?:
     | GoogleCloudApigeeV1ApiProductQuotaCounterScopeEnum
     | (string & {})
     | undefined;
+  /** Comma-separated list of environment names to which the API product is bound. Requests to environments that are not listed are rejected. By specifying one or more environments, you can bind the resources listed in the API product to a specific environment, preventing developers from accessing those resources through API proxies deployed in another environment. This setting is used, for example, to prevent resources associated with API proxies in `prod` from being accessed by API proxies deployed in `test`. */
+  environments?: StringList | undefined;
+  /** Response only. Creation time of this environment as milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Name displayed in the UI or developer portal to developers registering for API access. */
+  displayName?: string | undefined;
+  /** Description of the API product. Include key information about the API product that is not captured by other fields. */
+  description?: string | undefined;
+  /** Number of request messages permitted per app by this API product for the specified `quotaInterval` and `quotaTimeUnit`. For example, a `quota` of 50, for a `quotaInterval` of 12 and a `quotaTimeUnit` of hours means 50 requests are allowed every 12 hours. */
+  quota?: string | undefined;
+  /** Internal name of the API product. Characters you can use in the name are restricted to: `A-Z0-9._\-$ %`. **Note:** The internal name cannot be edited when updating the API product. */
+  name?: string | undefined;
+  /** Optional. Configuration used to group Apigee proxies with gRPC services and method names. This grouping allows us to set quota for a particular proxy with the gRPC service name and method. If a method name is not set, this implies quota and authorization are applied to all gRPC methods implemented by that proxy for that particular gRPC service. */
+  grpcOperationGroup?: GoogleCloudApigeeV1GrpcOperationGroup | undefined;
+  /** Optional. Time unit defined for the `llm_quota_interval`. Valid values include `minute`, `hour`, `day`, or `month`. */
+  llmQuotaTimeUnit?: string | undefined;
+  /** Optional. Number of LLM tokens permitted per app by this API product for the specified `llm_quota_interval` and `llm_quota_time_unit`. For example, an `llm_quota` of 50,000, for an `llm_quota_interval` of 12 and an `llm_quota_time_unit` of hours means 50,000 llm tokens are allowed to be used every 12 hours. */
+  llmQuota?: string | undefined;
+  /** Optional. Time interval over which the number of tokens from LLM responses is calculated. */
+  llmQuotaInterval?: string | undefined;
+  /** Array of attributes that may be used to extend the default API product profile with customer-specific metadata. You can specify a maximum of 18 attributes. Use this property to specify the access level of the API product as either `public`, `private`, or `internal`. Only products marked `public` are available to developers in the Apigee developer portal. For example, you can set a product to `internal` while it is in development and then change access to `public` when it is ready to release on the portal. API products marked as `private` do not appear on the portal, but can be accessed by external developers. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** Comma-separated list of OAuth scopes that are validated at runtime. Apigee validates that the scopes in any access token presented match the scopes defined in the OAuth policy associated with the API product. */
+  scopes?: StringList | undefined;
+  /** Optional. Configuration used to group Apigee proxies with resources, method types, LLM model and quotas. The resource refers to the resource URI (excluding the base path). With this grouping, the API product creator is able to fine-tune and give precise control over which REST methods have access to specific resources, specific LLM model and how many calls can be made (using the `quota` setting). **Note:** The `api_resources` setting cannot be specified for both the API product and llm operation group; otherwise the call will fail. */
+  llmOperationGroup?: GoogleCloudApigeeV1LlmOperationGroup | undefined;
+  /** Time unit defined for the `quotaInterval`. Valid values include `minute`, `hour`, `day`, or `month`. */
+  quotaTimeUnit?: string | undefined;
+  /** Comma-separated list of API proxy names to which this API product is bound. By specifying API proxies, you can associate resources in the API product with specific API proxies, preventing developers from accessing those resources through other API proxies. Apigee rejects requests to API proxies that are not listed. **Note:** The API proxy names must already exist in the specified environment as they will be validated upon creation. */
+  proxies?: StringList | undefined;
+  /** Comma-separated list of API resources to be bundled in the API product. By default, the resource paths are mapped from the `proxy.pathsuffix` variable. The proxy path suffix is defined as the URI fragment following the ProxyEndpoint base path. For example, if the `apiResources` element is defined to be `/forecastrss` and the base path defined for the API proxy is `/weather`, then only requests to `/weather/forecastrss` are permitted by the API product. You can select a specific path, or you can select all subpaths with the following wildcard: - `/**`: Indicates that all sub-URIs are included. - `/*` : Indicates that only URIs one level down are included. By default, / supports the same resources as /** as well as the base path defined by the API proxy. For example, if the base path of the API proxy is `/v1/weatherapikey`, then the API product supports requests to `/v1/weatherapikey` and to any sub-URIs, such as `/v1/weatherapikey/forecastrss`, `/v1/weatherapikey/region/CA`, and so on. For more information, see Managing API products. */
+  apiResources?: StringList | undefined;
+  /** Configuration used to group Apigee proxies or remote services with resources, method types, and quotas. The resource refers to the resource URI (excluding the base path). With this grouping, the API product creator is able to fine-tune and give precise control over which REST methods have access to specific resources and how many calls can be made (using the `quota` setting). **Note:** The `api_resources` setting cannot be specified for both the API product and operation group; otherwise the call will fail. */
+  operationGroup?: GoogleCloudApigeeV1OperationGroup | undefined;
+  /** Configuration used to group Apigee proxies or remote services with graphQL operation name, graphQL operation type and quotas. This grouping allows us to precisely set quota for a particular combination of graphQL name and operation type for a particular proxy request. If graphQL name is not set, this would imply quota will be applied on all graphQL requests matching the operation type. */
+  graphqlOperationGroup?: GoogleCloudApigeeV1GraphQLOperationGroup | undefined;
   /** Optional. The resource ID of the parent Space. If not set, the parent resource will be the Organization. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   space?: string | undefined;
+  /** Response only. Modified time of this environment as milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Flag that specifies how API keys are approved to access the APIs defined by the API product. If set to `manual`, the consumer key is generated and returned in "pending" state. In this case, the API keys won't work until they have been explicitly approved. If set to `auto`, the consumer key is generated and returned in "approved" state and can be used immediately. **Note:** Typically, `auto` is used to provide access to free or trial API products that provide limited quota or capabilities. */
+  approvalType?: string | undefined;
+  /** Optional. Configuration used to group Apigee proxies with payload-based operations and quotas. Unlike `operation_group`, which matches on the URL path, this grouping matches on operation identifiers extracted from the request payload (for example, JSON-RPC method and tool names). This enables fine-grained authorization and quota enforcement for protocols such as MCP where multiple operations share a single endpoint. **Note:** The `proxies` and `api_resources` settings cannot be specified for both the API product and payload operation group; otherwise the call will fail. */
+  payloadOperationGroup?: GoogleCloudApigeeV1PayloadOperationGroup | undefined;
 }
 export interface CreateOrganizationsApiproductsRequest extends GoogleCloudApigeeV1ApiProduct {
   /** Required. Name of the organization in which the API product will be created. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
-export type GoogleCloudApigeeV1RatePlanRevenueShareTypeEnum =
-  | "REVENUE_SHARE_TYPE_UNSPECIFIED"
-  | "FIXED"
-  | "VOLUME_BANDED";
+export type GoogleCloudApigeeV1RatePlanBillingPeriodEnum =
+  | "BILLING_PERIOD_UNSPECIFIED"
+  | "WEEKLY"
+  | "MONTHLY";
 export type GoogleCloudApigeeV1RatePlanConsumptionPricingTypeEnum =
   | "CONSUMPTION_PRICING_TYPE_UNSPECIFIED"
   | "FIXED_PER_UNIT"
   | "BANDED"
   | "TIERED"
   | "STAIRSTEP";
-/** API call volume range and the fees charged when the total number of API calls is within the range. */
-export interface GoogleCloudApigeeV1RateRange {
-  /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
-  start?: string | undefined;
-  /** Ending value of the range. Set to 0 or `null` for the last range of values. */
-  end?: string | undefined;
-  /** Fee to charge when total number of API calls falls within this range. */
-  fee?: GoogleTypeMoney | undefined;
-}
-export type GoogleCloudApigeeV1RateRangeList = Array<GoogleCloudApigeeV1RateRange>;
-/** API call volume range and the percentage of revenue to share with the developer when the total number of API calls is within the range. */
-export interface GoogleCloudApigeeV1RevenueShareRange {
-  /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
-  start?: string | undefined;
-  /** Percentage of the revenue to be shared with the developer. For example, to share 21 percent of the total revenue with the developer, set this value to 21. Specify a decimal number with a maximum of two digits following the decimal point. */
-  sharePercentage?: number | undefined;
-  /** Ending value of the range. Set to 0 or `null` for the last range of values. */
-  end?: string | undefined;
-}
-export type GoogleCloudApigeeV1RevenueShareRangeList = Array<GoogleCloudApigeeV1RevenueShareRange>;
-export type GoogleCloudApigeeV1RatePlanBillingPeriodEnum =
-  | "BILLING_PERIOD_UNSPECIFIED"
-  | "WEEKLY"
-  | "MONTHLY";
+export type GoogleCloudApigeeV1RatePlanStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "PUBLISHED";
 export type GoogleCloudApigeeV1RatePlanPaymentFundingModelEnum =
   | "PAYMENT_FUNDING_MODEL_UNSPECIFIED"
   | "PREPAID"
   | "POSTPAID";
-export type GoogleCloudApigeeV1RatePlanStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "PUBLISHED";
+export type GoogleCloudApigeeV1RatePlanRevenueShareTypeEnum =
+  | "REVENUE_SHARE_TYPE_UNSPECIFIED"
+  | "FIXED"
+  | "VOLUME_BANDED";
+/** API call volume range and the percentage of revenue to share with the developer when the total number of API calls is within the range. */
+export interface GoogleCloudApigeeV1RevenueShareRange {
+  /** Percentage of the revenue to be shared with the developer. For example, to share 21 percent of the total revenue with the developer, set this value to 21. Specify a decimal number with a maximum of two digits following the decimal point. */
+  sharePercentage?: number | undefined;
+  /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
+  start?: string | undefined;
+  /** Ending value of the range. Set to 0 or `null` for the last range of values. */
+  end?: string | undefined;
+}
+export type GoogleCloudApigeeV1RevenueShareRangeList = Array<GoogleCloudApigeeV1RevenueShareRange>;
+/** API call volume range and the fees charged when the total number of API calls is within the range. */
+export interface GoogleCloudApigeeV1RateRange {
+  /** Fee to charge when total number of API calls falls within this range. */
+  fee?: GoogleTypeMoney | undefined;
+  /** Ending value of the range. Set to 0 or `null` for the last range of values. */
+  end?: string | undefined;
+  /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
+  start?: string | undefined;
+}
+export type GoogleCloudApigeeV1RateRangeList = Array<GoogleCloudApigeeV1RateRange>;
 /** Rate plan details. */
 export interface GoogleCloudApigeeV1RatePlan {
-  /** Display name of the rate plan. */
-  displayName?: string | undefined;
-  /** Method used to calculate the revenue that is shared with developers. */
-  revenueShareType?: GoogleCloudApigeeV1RatePlanRevenueShareTypeEnum | (string & {}) | undefined;
-  /** Description of the rate plan. */
-  description?: string | undefined;
-  /** Output only. Time that the rate plan was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Time when the rate plan becomes active in milliseconds since epoch. */
-  startTime?: string | undefined;
-  /** Frequency at which the fixed fee is charged. */
-  fixedFeeFrequency?: number | undefined;
+  /** Frequency at which the customer will be billed. */
+  billingPeriod?: GoogleCloudApigeeV1RatePlanBillingPeriodEnum | (string & {}) | undefined;
   /** Pricing model used for consumption-based charges. */
   consumptionPricingType?:
     | GoogleCloudApigeeV1RatePlanConsumptionPricingTypeEnum
     | (string & {})
     | undefined;
+  /** Current state of the rate plan (draft or published). */
+  state?: GoogleCloudApigeeV1RatePlanStateEnum | (string & {}) | undefined;
   /** Output only. Time the rate plan was last modified in milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
-  /** Initial, one-time fee paid when purchasing the API product. */
-  setupFee?: GoogleTypeMoney | undefined;
-  /** Currency to be used for billing. Consists of a three-letter code as defined by the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) standard. */
-  currencyCode?: string | undefined;
-  /** API call volume ranges and the fees charged when the total number of API calls is within a given range. The method used to calculate the final fee depends on the selected pricing model. For example, if the pricing model is `BANDED` and the ranges are defined as follows: ``` { "start": 1, "end": 100, "fee": 2 }, { "start": 101, "end": 200, "fee": 1.50 }, { "start": 201, "end": 0, "fee": 1 }, } ``` Then the following fees would be charged based on the total number of API calls (assuming the currency selected is `USD`): * 50 calls cost 50 x $2 = $100 * 150 calls cost 100 x $2 + 50 x $1.5 = $275 * 250 calls cost 100 x $2 + 100 x $1.5 + 50 x $1 = $400 * 500 calls cost 100 x $2 + 100 x $1.5 + 300 x $1 = $650 */
-  consumptionPricingRates?: GoogleCloudApigeeV1RateRangeList | undefined;
-  /** Details of the revenue sharing model. */
-  revenueShareRates?: GoogleCloudApigeeV1RevenueShareRangeList | undefined;
-  /** Frequency at which the customer will be billed. */
-  billingPeriod?: GoogleCloudApigeeV1RatePlanBillingPeriodEnum | (string & {}) | undefined;
   /** Fixed amount that is charged at a defined interval and billed in advance of use of the API product. The fee will be prorated for the first billing period. */
   fixedRecurringFee?: GoogleTypeMoney | undefined;
-  /** Name of the API product that the rate plan is associated with. */
-  apiproduct?: string | undefined;
+  /** Currency to be used for billing. Consists of a three-letter code as defined by the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) standard. */
+  currencyCode?: string | undefined;
+  /** Time when the rate plan will expire in milliseconds since epoch. Set to 0 or `null` to indicate that the rate plan should never expire. */
+  endTime?: string | undefined;
   /** DEPRECATED: This field is no longer supported and will eventually be removed when Apigee Hybrid 1.5/1.6 is no longer supported. Instead, use the `billingType` field inside `DeveloperMonetizationConfig` resource. Flag that specifies the billing account type, prepaid or postpaid. */
   paymentFundingModel?:
     | GoogleCloudApigeeV1RatePlanPaymentFundingModelEnum
     | (string & {})
     | undefined;
-  /** Current state of the rate plan (draft or published). */
-  state?: GoogleCloudApigeeV1RatePlanStateEnum | (string & {}) | undefined;
-  /** Time when the rate plan will expire in milliseconds since epoch. Set to 0 or `null` to indicate that the rate plan should never expire. */
-  endTime?: string | undefined;
+  /** Display name of the rate plan. */
+  displayName?: string | undefined;
+  /** Description of the rate plan. */
+  description?: string | undefined;
+  /** Method used to calculate the revenue that is shared with developers. */
+  revenueShareType?: GoogleCloudApigeeV1RatePlanRevenueShareTypeEnum | (string & {}) | undefined;
+  /** Time when the rate plan becomes active in milliseconds since epoch. */
+  startTime?: string | undefined;
+  /** Initial, one-time fee paid when purchasing the API product. */
+  setupFee?: GoogleTypeMoney | undefined;
+  /** Frequency at which the fixed fee is charged. */
+  fixedFeeFrequency?: number | undefined;
+  /** Details of the revenue sharing model. */
+  revenueShareRates?: GoogleCloudApigeeV1RevenueShareRangeList | undefined;
   /** Output only. Name of the rate plan. */
   name?: string | undefined;
+  /** API call volume ranges and the fees charged when the total number of API calls is within a given range. The method used to calculate the final fee depends on the selected pricing model. For example, if the pricing model is `BANDED` and the ranges are defined as follows: ``` { "start": 1, "end": 100, "fee": 2 }, { "start": 101, "end": 200, "fee": 1.50 }, { "start": 201, "end": 0, "fee": 1 }, } ``` Then the following fees would be charged based on the total number of API calls (assuming the currency selected is `USD`): * 50 calls cost 50 x $2 = $100 * 150 calls cost 100 x $2 + 50 x $1.5 = $275 * 250 calls cost 100 x $2 + 100 x $1.5 + 50 x $1 = $400 * 500 calls cost 100 x $2 + 100 x $1.5 + 300 x $1 = $650 */
+  consumptionPricingRates?: GoogleCloudApigeeV1RateRangeList | undefined;
+  /** Name of the API product that the rate plan is associated with. */
+  apiproduct?: string | undefined;
+  /** Output only. Time that the rate plan was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
 }
 export interface CreateOrganizationsApiproductsRateplansRequest extends GoogleCloudApigeeV1RatePlan {
   /** Required. Name of the API product that is associated with the rate plan. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -1160,23 +1160,24 @@ export interface GoogleApiHttpBody {
   contentType?: string | undefined;
 }
 export interface CreateOrganizationsApisRequest extends GoogleApiHttpBody {
+  /** Name of the API proxy. Restrict the characters used to: A-Za-z0-9._- */
+  name?: string | undefined;
   /** Action to perform when importing an API proxy configuration bundle. Set this parameter to one of the following values: * `import` to import the API proxy configuration bundle. * `validate` to validate the API proxy configuration bundle without importing it. */
   action?: string | undefined;
   /** Optional. The ID of the space associated with this proxy. Any IAM policies applied to the space will affect access to this proxy. Note that this field is only respected when creating a new proxy. It has no effect when creating a new revision for an existing proxy. */
   space?: string | undefined;
-  /** Required. Name of the organization in the following format: `organizations/{org}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  parent: string;
   /** Ignored. All uploads are validated regardless of the value of this field. Maintained for compatibility with Apigee Edge API. */
   validate?: boolean | undefined;
-  /** Name of the API proxy. Restrict the characters used to: A-Za-z0-9._- */
-  name?: string | undefined;
+  /** Required. Name of the organization in the following format: `organizations/{org}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  parent: string;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** Version of the API proxy configuration schema. Currently, only 4.0 is supported. */
 export interface GoogleCloudApigeeV1ConfigVersion {
-  /** Major version of the API proxy configuration schema. */
-  majorVersion?: number | undefined;
   /** Minor version of the API proxy configuration schema. */
   minorVersion?: number | undefined;
+  /** Major version of the API proxy configuration schema. */
+  majorVersion?: number | undefined;
 }
 /** Metadata about a resource file. */
 export interface GoogleCloudApigeeV1ResourceFile {
@@ -1191,70 +1192,69 @@ export interface GoogleCloudApigeeV1ResourceFiles {
   /** List of resource files. */
   resourceFile?: GoogleCloudApigeeV1ResourceFileList | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
 /** API proxy revision. */
 export interface GoogleCloudApigeeV1ApiProxyRevision {
-  /** API proxy revision. */
-  revision?: string | undefined;
-  /** Output only. Whether this proxy revision is detected as an MCP (Model Context Protocol) proxy. A proxy revision is identified as MCP if it has a proxy endpoint with the `/mcp` base path that routes to the MCP target URL. */
-  mcp?: boolean | undefined;
-  /** Time that the API proxy revision was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Time that the API proxy revision was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Name of the API proxy. */
-  name?: string | undefined;
-  /** Output only. This field will be marked as true if revision contains any policies marked as extensible. */
-  hasExtensiblePolicy?: boolean | undefined;
-  /** Base URL of the API proxy. */
-  basepaths?: StringList | undefined;
-  /** List of IntegrationEndpoints in the '/integration-endpoints' directory of the API proxy. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
-  integrationEndpoints?: StringList | undefined;
-  /** List of the shared flows included in the API proxy revision. */
-  sharedFlows?: StringList | undefined;
-  /** Version of the API proxy configuration schema to which the API proxy conforms. Currently, the only supported value is 4.0 (`majorVersion.minorVersion`). This setting may be used in the future to track the evolution of the API proxy format. */
-  configurationVersion?: GoogleCloudApigeeV1ConfigVersion | undefined;
-  /** Output only. The archive that generated this proxy revision. This field is only present on proxy revisions that were generated by an archive. Proxies generated by archives cannot be updated, deleted, or deployed to other environments. Format: `organizations/*\/environments/*\/archiveDeployments/*` */
-  archive?: string | undefined;
-  /** List of the resources included in the API proxy revision formatted as "{type}://{name}". */
-  resources?: StringList | undefined;
-  /** List of resource files included in the API proxy revision. */
-  resourceFiles?: GoogleCloudApigeeV1ResourceFiles | undefined;
-  /** Metadata describing the API proxy revision as a key-value map. */
-  entityMetaDataAsProperties?: StringMap | undefined;
-  /** List of TargetEndpoints in the `/targets` directory of the API proxy. Typically, this element is included only when the API proxy was created using the Edge UI. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
-  targetEndpoints?: StringList | undefined;
-  /** List of TargetServers referenced in any TargetEndpoint in the API proxy. Typically, you will see this element only when the API proxy was created using the Edge UI. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
-  targetServers?: StringList | undefined;
-  /** Revision number, app name, and organization for the API proxy. */
-  contextInfo?: string | undefined;
-  /** List of the teams included in the API proxy revision. */
-  teams?: StringList | undefined;
   /** Type. Set to `Application`. Maintained for compatibility with the Apigee Edge API. */
   type?: string | undefined;
-  /** OpenAPI Specification that is associated with the API proxy. The value is set to a URL or to a path in the specification store. */
-  spec?: string | undefined;
-  /** List of policy names included in the API proxy revision.. */
-  policies?: StringList | undefined;
-  /** Human-readable name of the API proxy. */
-  displayName?: string | undefined;
   /** List of ProxyEndpoints in the `/proxies` directory of the API proxy. Typically, this element is included only when the API proxy was created using the Edge UI. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
   proxyEndpoints?: StringList | undefined;
+  /** List of policy names included in the API proxy revision.. */
+  policies?: StringList | undefined;
+  /** Metadata describing the API proxy revision as a key-value map. */
+  entityMetaDataAsProperties?: StringMap | undefined;
+  /** Human-readable name of the API proxy. */
+  displayName?: string | undefined;
   /** Description of the API proxy revision. */
   description?: string | undefined;
+  /** List of TargetServers referenced in any TargetEndpoint in the API proxy. Typically, you will see this element only when the API proxy was created using the Edge UI. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
+  targetServers?: StringList | undefined;
+  /** List of the resources included in the API proxy revision formatted as "{type}://{name}". */
+  resources?: StringList | undefined;
+  /** List of TargetEndpoints in the `/targets` directory of the API proxy. Typically, this element is included only when the API proxy was created using the Edge UI. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
+  targetEndpoints?: StringList | undefined;
+  /** Revision number, app name, and organization for the API proxy. */
+  contextInfo?: string | undefined;
+  /** List of IntegrationEndpoints in the '/integration-endpoints' directory of the API proxy. This is a 'manifest' setting designed to provide visibility into the contents of the API proxy. */
+  integrationEndpoints?: StringList | undefined;
+  /** OpenAPI Specification that is associated with the API proxy. The value is set to a URL or to a path in the specification store. */
+  spec?: string | undefined;
   /** List of proxy names included in the API proxy revision. */
   proxies?: StringList | undefined;
+  /** Output only. Whether this proxy revision is detected as an MCP (Model Context Protocol) proxy. A proxy revision is identified as MCP if it has a proxy endpoint with the `/mcp` base path that routes to the MCP target URL. */
+  mcp?: boolean | undefined;
+  /** Version of the API proxy configuration schema to which the API proxy conforms. Currently, the only supported value is 4.0 (`majorVersion.minorVersion`). This setting may be used in the future to track the evolution of the API proxy format. */
+  configurationVersion?: GoogleCloudApigeeV1ConfigVersion | undefined;
+  /** Time that the API proxy revision was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** List of the teams included in the API proxy revision. */
+  teams?: StringList | undefined;
+  /** API proxy revision. */
+  revision?: string | undefined;
+  /** List of the shared flows included in the API proxy revision. */
+  sharedFlows?: StringList | undefined;
   /** List of the targets included in the API proxy revision. */
   targets?: StringList | undefined;
+  /** List of resource files included in the API proxy revision. */
+  resourceFiles?: GoogleCloudApigeeV1ResourceFiles | undefined;
+  /** Name of the API proxy. */
+  name?: string | undefined;
+  /** Time that the API proxy revision was last modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Output only. The archive that generated this proxy revision. This field is only present on proxy revisions that were generated by an archive. Proxies generated by archives cannot be updated, deleted, or deployed to other environments. Format: `organizations/*\/environments/*\/archiveDeployments/*` */
+  archive?: string | undefined;
+  /** Base URL of the API proxy. */
+  basepaths?: StringList | undefined;
+  /** Output only. This field will be marked as true if revision contains any policies marked as extensible. */
+  hasExtensiblePolicy?: boolean | undefined;
 }
 /** Collection of key/value string pairs. */
 export interface GoogleCloudApigeeV1KeyValueMap {
-  /** Required. Flag that specifies whether entry values will be encrypted. This field is retained for backward compatibility and the value of encrypted will always be `true`. Apigee X and hybrid do not support unencrypted key value maps. */
-  encrypted?: boolean | undefined;
-  /** Optional. Flag that specifies whether entry values will be masked when returned. */
-  maskedValues?: boolean | undefined;
   /** Required. ID of the key value map. */
   name?: string | undefined;
+  /** Optional. Flag that specifies whether entry values will be masked when returned. */
+  maskedValues?: boolean | undefined;
+  /** Required. Flag that specifies whether entry values will be encrypted. This field is retained for backward compatibility and the value of encrypted will always be `true`. Apigee X and hybrid do not support unencrypted key value maps. */
+  encrypted?: boolean | undefined;
 }
 export interface CreateOrganizationsApisKeyvaluemapsRequest extends GoogleCloudApigeeV1KeyValueMap {
   /** Required. Name of the environment in which to create the key value map. Use the following structure in your request: `organizations/{org}/apis/{api}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -1262,10 +1262,10 @@ export interface CreateOrganizationsApisKeyvaluemapsRequest extends GoogleCloudA
 }
 /** Key value map pair where the value represents the data associated with the corresponding key. **Note**: Supported for Apigee hybrid 1.8.x and higher. */
 export interface GoogleCloudApigeeV1KeyValueEntry {
-  /** Required. Data or payload that is being retrieved and associated with the unique key. */
-  value?: string | undefined;
   /** Resource URI that can be used to identify the scope of the key value map entries. */
   name?: string | undefined;
+  /** Required. Data or payload that is being retrieved and associated with the unique key. */
+  value?: string | undefined;
 }
 export interface CreateOrganizationsApisKeyvaluemapsEntriesRequest extends GoogleCloudApigeeV1KeyValueEntry {
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -1273,85 +1273,85 @@ export interface CreateOrganizationsApisKeyvaluemapsEntriesRequest extends Googl
 }
 /** AppGroup contains the request/response fields representing the logical grouping of apps. Note that appgroup_id, create_time and update_time cannot be changed by the user, and gets updated by the system. The name and the organization once provided cannot be edited subsequently. */
 export interface GoogleCloudApigeeV1AppGroup {
-  /** Output only. Internal identifier that cannot be edited */
-  appGroupId?: string | undefined;
-  /** A reference to the associated storefront/marketplace. */
-  channelUri?: string | undefined;
-  /** Optional. Email of the AppGroup. */
-  email?: string | undefined;
-  /** Valid values are `active` or `inactive`. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as `active` or `inactive`. */
-  status?: string | undefined;
-  /** A list of attributes */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** channel identifier identifies the owner maintaing this grouping. */
-  channelId?: string | undefined;
-  /** Immutable. the org the app group is created */
-  organization?: string | undefined;
-  /** Output only. Created time as milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Immutable. Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9._\-$ %. */
-  name?: string | undefined;
   /** Output only. Modified time as milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
+  /** channel identifier identifies the owner maintaing this grouping. */
+  channelId?: string | undefined;
+  /** Optional. Email of the AppGroup. */
+  email?: string | undefined;
+  /** Output only. Created time as milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** A reference to the associated storefront/marketplace. */
+  channelUri?: string | undefined;
+  /** Output only. Internal identifier that cannot be edited */
+  appGroupId?: string | undefined;
+  /** Immutable. Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9._\-$ %. */
+  name?: string | undefined;
+  /** Valid values are `active` or `inactive`. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as `active` or `inactive`. */
+  status?: string | undefined;
+  /** Immutable. the org the app group is created */
+  organization?: string | undefined;
   /** app group name displayed in the UI */
   displayName?: string | undefined;
+  /** A list of attributes */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
 }
 export interface CreateOrganizationsAppgroupsRequest extends GoogleCloudApigeeV1AppGroup {
   /** Required. Name of the Apigee organization in which the AppGroup is created. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
 }
 export interface GoogleCloudApigeeV1ApiProductRef {
-  /** Name of the API product. */
-  apiproduct?: string | undefined;
   /** Status of the API product. Valid values are `approved` or `revoked`. */
   status?: string | undefined;
+  /** Name of the API product. */
+  apiproduct?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApiProductRefList = Array<GoogleCloudApigeeV1ApiProductRef>;
 export interface GoogleCloudApigeeV1Credential {
-  /** Status of the credential. Valid values include `approved` or `revoked`. */
-  status?: string | undefined;
   /** Time the credential will expire in milliseconds since epoch. */
   expiresAt?: string | undefined;
+  /** Consumer key. */
+  consumerKey?: string | undefined;
   /** Secret key. */
   consumerSecret?: string | Redacted.Redacted<string> | undefined;
-  /** List of API products this credential can be used for. */
-  apiProducts?: GoogleCloudApigeeV1ApiProductRefList | undefined;
   /** Time the credential was issued in milliseconds since epoch. */
   issuedAt?: string | undefined;
   /** List of attributes associated with this credential. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Consumer key. */
-  consumerKey?: string | undefined;
   /** List of scopes to apply to the app. Specified scopes must already exist on the API product that you associate with the app. */
   scopes?: StringList | undefined;
+  /** List of API products this credential can be used for. */
+  apiProducts?: GoogleCloudApigeeV1ApiProductRefList | undefined;
+  /** Status of the credential. Valid values include `approved` or `revoked`. */
+  status?: string | undefined;
 }
 export type GoogleCloudApigeeV1CredentialList = Array<GoogleCloudApigeeV1Credential>;
 /** Response for [GetAppGroupApp].[AppGroupApps.GetAppGroupApp], [CreateAppGroupAppRequest].[AppGroupApp.CreateAppGroupAppRequest] and [DeleteAppGroupApp].[AppGroupApp.DeleteAppGroupApp] */
 export interface GoogleCloudApigeeV1AppGroupApp {
-  /** List of API products associated with the AppGroup app. */
-  apiProducts?: StringList | undefined;
-  /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Immutable. Expiration time, in seconds, for the consumer key that is generated for the AppGroup app. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  keyExpiresIn?: string | undefined;
-  /** Output only. Time the AppGroup app was modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Immutable. Name of the parent AppGroup whose resource name format is of syntax (organizations/*\/appgroups/*). */
-  appGroup?: string | undefined;
-  /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to AppGroup apps. */
-  callbackUrl?: string | undefined;
-  /** List of attributes for the AppGroup app. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Status of the App. Valid values include `approved` or `revoked`. */
-  status?: string | undefined;
-  /** Immutable. ID of the AppGroup app. */
-  appId?: string | undefined;
-  /** Output only. Set of credentials for the AppGroup app consisting of the consumer key/secret pairs associated with the API products. */
-  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
-  /** Immutable. Name of the AppGroup app whose resource name format is of syntax (organizations/*\/appgroups/*\/apps/*). */
-  name?: string | undefined;
   /** Scopes to apply to the AppGroup app. The specified scopes must already exist for the API product that you associate with the AppGroup app. */
   scopes?: StringList | undefined;
+  /** Status of the App. Valid values include `approved` or `revoked`. */
+  status?: string | undefined;
+  /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Output only. Time the AppGroup app was modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Output only. Set of credentials for the AppGroup app consisting of the consumer key/secret pairs associated with the API products. */
+  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
+  /** Immutable. ID of the AppGroup app. */
+  appId?: string | undefined;
+  /** List of attributes for the AppGroup app. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to AppGroup apps. */
+  callbackUrl?: string | undefined;
+  /** Immutable. Name of the AppGroup app whose resource name format is of syntax (organizations/*\/appgroups/*\/apps/*). */
+  name?: string | undefined;
+  /** Immutable. Expiration time, in seconds, for the consumer key that is generated for the AppGroup app. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
+  keyExpiresIn?: string | undefined;
+  /** List of API products associated with the AppGroup app. */
+  apiProducts?: StringList | undefined;
+  /** Immutable. Name of the parent AppGroup whose resource name format is of syntax (organizations/*\/appgroups/*). */
+  appGroup?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsAppsRequest extends GoogleCloudApigeeV1AppGroupApp {
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
@@ -1359,33 +1359,33 @@ export interface CreateOrganizationsAppgroupsAppsRequest extends GoogleCloudApig
 }
 /** APIProductAssociation has the API product and its administrative state association. */
 export interface GoogleCloudApigeeV1APIProductAssociation {
-  /** The API product credential associated status. Valid values are `approved` or `revoked`. */
-  status?: string | undefined;
   /** API product to be associated with the credential. */
   apiproduct?: string | undefined;
+  /** The API product credential associated status. Valid values are `approved` or `revoked`. */
+  status?: string | undefined;
 }
 export type GoogleCloudApigeeV1APIProductAssociationList =
   Array<GoogleCloudApigeeV1APIProductAssociation>;
 /** AppGroupAppKey contains all the information associated with the credentials. */
 export interface GoogleCloudApigeeV1AppGroupAppKey {
-  /** Immutable. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  expiresInSeconds?: string | undefined;
-  /** Secret key. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Output only. List of API products and its status for which the credential can be used. **Note**: Use UpdateAppGroupAppKeyApiProductRequest API to make the association after the consumer key and secret are created. */
-  apiProducts?: GoogleCloudApigeeV1APIProductAssociationList | undefined;
-  /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
-  issuedAt?: string | undefined;
   /** Scopes to apply to the app. The specified scope names must already be defined for the API product that you associate with the app. */
   scopes?: StringList | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
   /** Output only. Time the AppGroup app expires in milliseconds since epoch. */
   expiresAt?: string | undefined;
-  /** Immutable. Consumer key. */
-  consumerKey?: string | undefined;
   /** List of attributes associated with the credential. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** Output only. List of API products and its status for which the credential can be used. **Note**: Use UpdateAppGroupAppKeyApiProductRequest API to make the association after the consumer key and secret are created. */
+  apiProducts?: GoogleCloudApigeeV1APIProductAssociationList | undefined;
+  /** Secret key. */
+  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Immutable. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
+  expiresInSeconds?: string | undefined;
+  /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
+  issuedAt?: string | undefined;
+  /** Immutable. Consumer key. */
+  consumerKey?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsAppsKeysRequest extends GoogleCloudApigeeV1AppGroupAppKey {
   /** Required. Parent of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys` */
@@ -1393,18 +1393,18 @@ export interface CreateOrganizationsAppgroupsAppsKeysRequest extends GoogleCloud
 }
 /** AppGroup Subscription details. */
 export interface GoogleCloudApigeeV1AppGroupSubscription {
-  /** Output only. Time when the API product subscription was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
   /** Output only. Name of the API product subscription. */
   name?: string | undefined;
-  /** Required. Name of the API product for which the appgroup is purchasing a subscription. */
-  apiproduct?: string | undefined;
   /** Output only. Time when the API product subscription was created in milliseconds since epoch. */
   createdAt?: string | undefined;
   /** Output only. Time when the API product subscription ends in milliseconds since epoch. */
   endTime?: string | undefined;
   /** Output only. Time when the API product subscription starts in milliseconds since epoch. */
   startTime?: string | undefined;
+  /** Required. Name of the API product for which the appgroup is purchasing a subscription. */
+  apiproduct?: string | undefined;
+  /** Output only. Time when the API product subscription was last modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
 }
 export interface CreateOrganizationsAppgroupsSubscriptionsRequest extends GoogleCloudApigeeV1AppGroupSubscription {
   /** Required. Name of the appgroup that is purchasing a subscription to the API product. Use the following structure in your request: `organizations/{org}/appgroups/{appgroup}` */
@@ -1419,16 +1419,16 @@ export type GoogleCloudApigeeV1DataCollectorTypeEnum =
   | "DATETIME";
 /** Data collector configuration. */
 export interface GoogleCloudApigeeV1DataCollector {
-  /** ID of the data collector. Must begin with `dc_`. */
-  name?: string | undefined;
   /** A description of the data collector. */
   description?: string | undefined;
-  /** Output only. The time at which the data collector was created in milliseconds since the epoch. */
-  createdAt?: string | undefined;
   /** Output only. The time at which the Data Collector was last updated in milliseconds since the epoch. */
   lastModifiedAt?: string | undefined;
+  /** ID of the data collector. Must begin with `dc_`. */
+  name?: string | undefined;
   /** Immutable. The type of data this data collector will collect. */
   type?: GoogleCloudApigeeV1DataCollectorTypeEnum | (string & {}) | undefined;
+  /** Output only. The time at which the data collector was created in milliseconds since the epoch. */
+  createdAt?: string | undefined;
 }
 export interface CreateOrganizationsDatacollectorsRequest extends GoogleCloudApigeeV1DataCollector {
   /** ID of the data collector. Overrides any ID in the data collector resource. Must be a string beginning with `dc_` that contains only letters, numbers, and underscores. */
@@ -1437,66 +1437,66 @@ export interface CreateOrganizationsDatacollectorsRequest extends GoogleCloudApi
   parent: string;
 }
 export interface GoogleCloudApigeeV1Developer {
-  /** Required. User name of the developer. Not used by Apigee hybrid. */
-  userName?: string | undefined;
   /** Developer app family. */
   appFamily?: string | undefined;
-  /** List of companies associated with the developer. */
-  companies?: StringList | undefined;
+  /** Output only. Time at which the developer was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Output only. Name of the Apigee organization in which the developer resides. */
+  organizationName?: string | undefined;
   /** List of apps associated with the developer. */
   apps?: StringList | undefined;
   /** Required. Email address of the developer. This value is used to uniquely identify the developer in Apigee hybrid. Note that the email address has to be in lowercase only. */
   email?: string | undefined;
-  /** Required. First name of the developer. */
-  firstName?: string | undefined;
-  /** Required. Last name of the developer. */
-  lastName?: string | undefined;
-  /** Optional. Developer attributes (name/value pairs). The custom attribute limit is 18. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** ID of the developer. **Note**: IDs are generated internally by Apigee and are not guaranteed to stay the same over time. */
-  developerId?: string | undefined;
   /** Output only. Status of the developer. Valid values are `active` and `inactive`. */
   status?: string | undefined;
+  /** Optional. Developer attributes (name/value pairs). The custom attribute limit is 18. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** List of companies associated with the developer. */
+  companies?: StringList | undefined;
   /** Access type. */
   accessType?: string | undefined;
-  /** Output only. Name of the Apigee organization in which the developer resides. */
-  organizationName?: string | undefined;
+  /** Required. User name of the developer. Not used by Apigee hybrid. */
+  userName?: string | undefined;
+  /** Required. Last name of the developer. */
+  lastName?: string | undefined;
+  /** ID of the developer. **Note**: IDs are generated internally by Apigee and are not guaranteed to stay the same over time. */
+  developerId?: string | undefined;
   /** Output only. Time at which the developer was last modified in milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
-  /** Output only. Time at which the developer was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  /** Required. First name of the developer. */
+  firstName?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersRequest extends GoogleCloudApigeeV1Developer {
   /** Required. Name of the Apigee organization in which the developer is created. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
 }
 export interface GoogleCloudApigeeV1DeveloperApp {
-  /** Output only. Set of credentials for the developer app consisting of the consumer key/secret pairs associated with the API products. */
-  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
-  /** Output only. Time the developer app was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** List of attributes for the developer app. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Name of the developer app. */
-  name?: string | undefined;
-  /** List of API products associated with the developer app. */
-  apiProducts?: StringList | undefined;
-  /** ID of the developer app. This ID is not user specified but is automatically generated on app creation. appId is a UUID. */
-  appId?: string | undefined;
-  /** Status of the credential. Valid values include `approved` or `revoked`. */
-  status?: string | undefined;
-  /** ID of the developer. */
-  developerId?: string | undefined;
-  /** Scopes to apply to the developer app. The specified scopes must already exist for the API product that you associate with the developer app. */
-  scopes?: StringList | undefined;
-  /** Output only. Time the developer app was modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
   /** Expiration time, in milliseconds, for the consumer key that is generated for the developer app. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
   keyExpiresIn?: string | undefined;
-  /** Developer app family. */
-  appFamily?: string | undefined;
   /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to developer apps. */
   callbackUrl?: string | undefined;
+  /** List of API products associated with the developer app. */
+  apiProducts?: StringList | undefined;
+  /** Scopes to apply to the developer app. The specified scopes must already exist for the API product that you associate with the developer app. */
+  scopes?: StringList | undefined;
+  /** List of attributes for the developer app. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** ID of the developer app. This ID is not user specified but is automatically generated on app creation. appId is a UUID. */
+  appId?: string | undefined;
+  /** ID of the developer. */
+  developerId?: string | undefined;
+  /** Output only. Set of credentials for the developer app consisting of the consumer key/secret pairs associated with the API products. */
+  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
+  /** Name of the developer app. */
+  name?: string | undefined;
+  /** Developer app family. */
+  appFamily?: string | undefined;
+  /** Output only. Time the developer app was modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Output only. Time the developer app was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Status of the credential. Valid values include `approved` or `revoked`. */
+  status?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersAppsRequest extends GoogleCloudApigeeV1DeveloperApp {
   /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
@@ -1504,24 +1504,24 @@ export interface CreateOrganizationsDevelopersAppsRequest extends GoogleCloudApi
 }
 export type DocumentList = Array<unknown>;
 export interface GoogleCloudApigeeV1DeveloperAppKey {
-  /** List of API products for which the credential can be used. **Note**: Do not specify the list of API products when creating a consumer key and secret for a developer app. Instead, use the UpdateDeveloperAppKey API to make the association after the consumer key and secret are created. */
-  apiProducts?: DocumentList | undefined;
-  /** List of attributes associated with the credential. */
-  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** Input only. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  expiresInSeconds?: string | undefined;
   /** Scopes to apply to the app. The specified scope names must already be defined for the API product that you associate with the app. */
   scopes?: StringList | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
+  /** Input only. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
+  expiresInSeconds?: string | undefined;
+  /** Time the developer app was created in milliseconds since epoch. */
+  issuedAt?: string | undefined;
+  /** List of attributes associated with the credential. */
+  attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** List of API products for which the credential can be used. **Note**: Do not specify the list of API products when creating a consumer key and secret for a developer app. Instead, use the UpdateDeveloperAppKey API to make the association after the consumer key and secret are created. */
+  apiProducts?: DocumentList | undefined;
+  /** Secret key. */
+  consumerSecret?: string | Redacted.Redacted<string> | undefined;
   /** Consumer key. */
   consumerKey?: string | undefined;
   /** Time the developer app expires in milliseconds since epoch. */
   expiresAt?: string | undefined;
-  /** Secret key. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Time the developer app was created in milliseconds since epoch. */
-  issuedAt?: string | undefined;
 }
 export interface CreateOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
   /** Parent of the developer app key. Use the following structure in your request: 'organizations/{org}/developers/{developerEmail}/apps/{appName}' */
@@ -1533,16 +1533,16 @@ export interface CreateOrganizationsDevelopersAppsKeysCreateRequest extends Goog
 }
 /** Structure of a DeveloperSubscription. */
 export interface GoogleCloudApigeeV1DeveloperSubscription {
-  /** Time when the API product subscription ends in milliseconds since epoch. */
-  endTime?: string | undefined;
-  /** Output only. Name of the API product subscription. */
-  name?: string | undefined;
-  /** Time when the API product subscription starts in milliseconds since epoch. */
-  startTime?: string | undefined;
-  /** Name of the API product for which the developer is purchasing a subscription. */
-  apiproduct?: string | undefined;
   /** Output only. Time when the API product subscription was created in milliseconds since epoch. */
   createdAt?: string | undefined;
+  /** Name of the API product for which the developer is purchasing a subscription. */
+  apiproduct?: string | undefined;
+  /** Time when the API product subscription ends in milliseconds since epoch. */
+  endTime?: string | undefined;
+  /** Time when the API product subscription starts in milliseconds since epoch. */
+  startTime?: string | undefined;
+  /** Output only. Name of the API product subscription. */
+  name?: string | undefined;
   /** Output only. Time when the API product subscription was last modified in milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
 }
@@ -1550,12 +1550,6 @@ export interface CreateOrganizationsDevelopersSubscriptionsRequest extends Googl
   /** Required. Email address of the developer that is purchasing a subscription to the API product. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
 }
-export type GoogleCloudApigeeV1DnsZoneStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "UPDATING";
 /** Fields for DNS PEERING zone. */
 export interface GoogleCloudApigeeV1DnsZonePeeringConfig {
   /** Required. The ID of the project that contains the producer VPC network. */
@@ -1563,28 +1557,34 @@ export interface GoogleCloudApigeeV1DnsZonePeeringConfig {
   /** Required. The VPC network where the records for that private DNS zone's namespace are available. Apigee will be performing DNS peering with this VPC network. */
   targetNetworkId?: string | undefined;
 }
+export type GoogleCloudApigeeV1DnsZoneStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "UPDATING";
 /** A DNS zone is a resource under an Apigee organization that is used to create a DNS peering with Apigee's network. DNS peering will let Apigee instances resolve the hostnames created in a peered network. */
 export interface GoogleCloudApigeeV1DnsZone {
-  /** Identifier. Unique name for the resource. Defined by the server Format: "organizations/{organization}/dnsZones/{dns_zone}". */
-  name?: string | undefined;
-  /** Required. The domain name for hosts in this private zone, for instance "example.com.". */
-  domain?: string | undefined;
   /** Output only. The time that this resource was created on the server. */
   createTime?: string | undefined;
-  /** Output only. State of the DNS Peering. Values other than `ACTIVE` mean the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1DnsZoneStateEnum | (string & {}) | undefined;
+  /** Required. The domain name for hosts in this private zone, for instance "example.com.". */
+  domain?: string | undefined;
+  /** Identifier. Unique name for the resource. Defined by the server Format: "organizations/{organization}/dnsZones/{dns_zone}". */
+  name?: string | undefined;
   /** DNS PEERING zone configuration. */
   peeringConfig?: GoogleCloudApigeeV1DnsZonePeeringConfig | undefined;
+  /** Output only. State of the DNS Peering. Values other than `ACTIVE` mean the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1DnsZoneStateEnum | (string & {}) | undefined;
   /** Output only. The time that this resource was updated on the server. */
   updateTime?: string | undefined;
   /** Required. Description of the resource. String of at most 1024 characters associated with this resource for the user's convenience. */
   description?: string | undefined;
 }
 export interface CreateOrganizationsDnsZonesRequest extends GoogleCloudApigeeV1DnsZone {
-  /** Required. Organization where the DNS zone will be created. */
-  parent: string;
   /** Required. User assigned ID for this resource. Must be unique within the organization. The name must be 1-63 characters long, must begin with a letter, end with a letter or digit, and only contain lowercase letters, digits or dashes. */
   dnsZoneId?: string | undefined;
+  /** Required. Organization where the DNS zone will be created. */
+  parent: string;
 }
 export type GoogleCloudApigeeV1EndpointAttachmentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1604,27 +1604,27 @@ export type GoogleCloudApigeeV1EndpointAttachmentConnectionStateEnum =
   | "ACCEPTED_LIMITED_CAPACITY";
 /** Apigee endpoint attachment. For more information, see [Southbound networking patterns] (https://cloud.google.com/apigee/docs/api-platform/architecture/southbound-networking-patterns-endpoints). */
 export interface GoogleCloudApigeeV1EndpointAttachment {
-  /** Output only. State of the endpoint attachment. Values other than `ACTIVE` mean the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1EndpointAttachmentStateEnum | (string & {}) | undefined;
+  /** Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}` */
+  name?: string | undefined;
+  /** Format: projects/*\/regions/*\/serviceAttachments/* */
+  serviceAttachment?: string | undefined;
   /** Output only. Host that can be used in either the HTTP target endpoint directly or as the host in target server. */
   host?: string | undefined;
+  /** Output only. State of the endpoint attachment. Values other than `ACTIVE` mean the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1EndpointAttachmentStateEnum | (string & {}) | undefined;
+  /** Required. Location of the endpoint attachment. */
+  location?: string | undefined;
   /** Output only. State of the endpoint attachment connection to the service attachment. */
   connectionState?:
     | GoogleCloudApigeeV1EndpointAttachmentConnectionStateEnum
     | (string & {})
     | undefined;
-  /** Format: projects/*\/regions/*\/serviceAttachments/* */
-  serviceAttachment?: string | undefined;
-  /** Required. Location of the endpoint attachment. */
-  location?: string | undefined;
-  /** Name of the endpoint attachment. Use the following structure in your request: `organizations/{org}/endpointAttachments/{endpoint_attachment}` */
-  name?: string | undefined;
 }
 export interface CreateOrganizationsEndpointAttachmentsRequest extends GoogleCloudApigeeV1EndpointAttachment {
-  /** Required. Organization the endpoint attachment will be created in. */
-  parent: string;
   /** ID to use for the endpoint attachment. ID must start with a lowercase letter followed by up to 31 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. The minimum length is 2. */
   endpointAttachmentId?: string | undefined;
+  /** Required. Organization the endpoint attachment will be created in. */
+  parent: string;
 }
 export type GoogleCloudApigeeV1EnvironmentGroupStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1634,34 +1634,34 @@ export type GoogleCloudApigeeV1EnvironmentGroupStateEnum =
   | "UPDATING";
 /** EnvironmentGroup configuration. An environment group is used to group one or more Apigee environments under a single host name. */
 export interface GoogleCloudApigeeV1EnvironmentGroup {
-  /** ID of the environment group. */
-  name?: string | undefined;
-  /** Output only. The time at which the environment group was created as milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Output only. State of the environment group. Values other than ACTIVE means the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1EnvironmentGroupStateEnum | (string & {}) | undefined;
   /** Output only. The time at which the environment group was last updated as milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
   /** Required. Host names for this environment group. */
   hostnames?: StringList | undefined;
+  /** ID of the environment group. */
+  name?: string | undefined;
+  /** Output only. State of the environment group. Values other than ACTIVE means the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1EnvironmentGroupStateEnum | (string & {}) | undefined;
+  /** Output only. The time at which the environment group was created as milliseconds since epoch. */
+  createdAt?: string | undefined;
 }
 export interface CreateOrganizationsEnvgroupsRequest extends Omit<
   GoogleCloudApigeeV1EnvironmentGroup,
   "name"
 > {
-  /** Optional. ID of the environment group. Overrides any ID in the environment_group resource. */
-  name?: string | undefined;
   /** Required. Name of the organization in which to create the environment group in the following format: `organizations/{org}`. */
   parent: string;
+  /** Optional. ID of the environment group. Overrides any ID in the environment_group resource. */
+  name?: string | undefined;
 }
 /** EnvironmentGroupAttachment is a resource which defines an attachment of an environment to an environment group. */
 export interface GoogleCloudApigeeV1EnvironmentGroupAttachment {
   /** Output only. ID of the environment group. */
   environmentGroupId?: string | undefined;
-  /** ID of the environment group attachment. */
-  name?: string | undefined;
   /** Required. ID of the attached environment. */
   environment?: string | undefined;
+  /** ID of the environment group attachment. */
+  name?: string | undefined;
   /** Output only. The time at which the environment group attachment was created as milliseconds since epoch. */
   createdAt?: string | undefined;
 }
@@ -1669,16 +1669,17 @@ export interface CreateOrganizationsEnvgroupsAttachmentsRequest extends GoogleCl
   /** Required. EnvironmentGroup under which to create the attachment in the following format: `organizations/{org}/envgroups/{envgroup}`. */
   parent: string;
 }
-export type GoogleCloudApigeeV1EnvironmentApiProxyTypeEnum =
-  | "API_PROXY_TYPE_UNSPECIFIED"
-  | "PROGRAMMABLE"
-  | "CONFIGURABLE";
+export type GoogleCloudApigeeV1EnvironmentTypeEnum =
+  | "ENVIRONMENT_TYPE_UNSPECIFIED"
+  | "BASE"
+  | "INTERMEDIATE"
+  | "COMPREHENSIVE";
 /** Resolves the client ip based on a custom header. */
 export interface GoogleCloudApigeeV1EnvironmentClientIPResolutionConfigHeaderIndexAlgorithm {
-  /** Required. The index of the ip in the header. Positive indices 0, 1, 2, 3 chooses indices from the left (first ips) Negative indices -1, -2, -3 chooses indices from the right (last ips) */
-  ipHeaderIndex?: number | undefined;
   /** Required. The name of the header to extract the client ip from. */
   ipHeaderName?: string | undefined;
+  /** Required. The index of the ip in the header. Positive indices 0, 1, 2, 3 chooses indices from the left (first ips) Negative indices -1, -2, -3 chooses indices from the right (last ips) */
+  ipHeaderIndex?: number | undefined;
 }
 /** Configuration for resolving the client ip. */
 export interface GoogleCloudApigeeV1EnvironmentClientIPResolutionConfig {
@@ -1689,85 +1690,84 @@ export interface GoogleCloudApigeeV1EnvironmentClientIPResolutionConfig {
 }
 /** NodeConfig for setting the min/max number of nodes associated with the environment. */
 export interface GoogleCloudApigeeV1NodeConfig {
-  /** Optional. The maximum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended maximum number of nodes for that gateway. */
-  maxNodeCount?: string | undefined;
-  /** Optional. The minimum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended minimum number of nodes for that gateway. */
-  minNodeCount?: string | undefined;
   /** Output only. The current total number of gateway nodes that each environment currently has across all instances. */
   currentAggregateNodeCount?: string | undefined;
+  /** Optional. The minimum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended minimum number of nodes for that gateway. */
+  minNodeCount?: string | undefined;
+  /** Optional. The maximum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended maximum number of nodes for that gateway. */
+  maxNodeCount?: string | undefined;
 }
-export type GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum =
-  | "DEPLOYMENT_TYPE_UNSPECIFIED"
-  | "PROXY"
-  | "ARCHIVE";
 export type GoogleCloudApigeeV1EnvironmentStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
   | "ACTIVE"
   | "DELETING"
   | "UPDATING";
-export type GoogleCloudApigeeV1EnvironmentTypeEnum =
-  | "ENVIRONMENT_TYPE_UNSPECIFIED"
-  | "BASE"
-  | "INTERMEDIATE"
-  | "COMPREHENSIVE";
+export type GoogleCloudApigeeV1EnvironmentApiProxyTypeEnum =
+  | "API_PROXY_TYPE_UNSPECIFIED"
+  | "PROGRAMMABLE"
+  | "CONFIGURABLE";
+export type GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum =
+  | "DEPLOYMENT_TYPE_UNSPECIFIED"
+  | "PROXY"
+  | "ARCHIVE";
 export interface GoogleCloudApigeeV1Environment {
   /** Output only. Creation time of this environment as milliseconds since epoch. */
   createdAt?: string | undefined;
-  /** Required. Name of the environment. Values must match the regular expression `^[.\\p{Alnum}-_]{1,255}$` */
-  name?: string | undefined;
-  /** Optional. API Proxy type supported by the environment. The type can be set when creating the Environment and cannot be changed. */
-  apiProxyType?: GoogleCloudApigeeV1EnvironmentApiProxyTypeEnum | (string & {}) | undefined;
+  /** Optional. Key-value pairs that may be used for customizing the environment. */
+  properties?: GoogleCloudApigeeV1Properties | undefined;
+  /** Optional. EnvironmentType selected for the environment. */
+  type?: GoogleCloudApigeeV1EnvironmentTypeEnum | (string & {}) | undefined;
+  /** Optional. URI of the forward proxy to be applied to the runtime instances in this environment. Must be in the format of {scheme}://{hostname}:{port}. Note that the only supported scheme is "http". The port must be supplied. To remove a forward proxy setting, update the field to an empty value. Note: At this time, PUT operations to add forwardProxyUri to an existing environment fail if the environment has nodeConfig set up. To successfully add the forwardProxyUri setting in this case, include the NodeConfig details with the request. */
+  forwardProxyUri?: string | undefined;
   /** Optional. The algorithm to resolve IP. This will affect Analytics, API Security, and other features that use the client ip. To remove a client ip resolution config, update the field to an empty value. Example: '{ "clientIpResolutionConfig" = {} }' For more information, see: https://cloud.google.com/apigee/docs/api-platform/system-administration/client-ip-resolution. */
   clientIpResolutionConfig?: GoogleCloudApigeeV1EnvironmentClientIPResolutionConfig | undefined;
   /** Optional. NodeConfig of the environment. */
   nodeConfig?: GoogleCloudApigeeV1NodeConfig | undefined;
-  /** Output only. Last modification time of this environment as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Optional. Key-value pairs that may be used for customizing the environment. */
-  properties?: GoogleCloudApigeeV1Properties | undefined;
-  /** Optional. Display name for this environment. */
-  displayName?: string | undefined;
-  /** Optional. Description of the environment. */
-  description?: string | undefined;
-  hasAttachedFlowHooks?: boolean | undefined;
-  /** Optional. URI of the forward proxy to be applied to the runtime instances in this environment. Must be in the format of {scheme}://{hostname}:{port}. Note that the only supported scheme is "http". The port must be supplied. To remove a forward proxy setting, update the field to an empty value. Note: At this time, PUT operations to add forwardProxyUri to an existing environment fail if the environment has nodeConfig set up. To successfully add the forwardProxyUri setting in this case, include the NodeConfig details with the request. */
-  forwardProxyUri?: string | undefined;
-  /** Optional. Deployment type supported by the environment. The deployment type can be set when creating the environment and cannot be changed. When you enable archive deployment, you will be **prevented from performing** a [subset of actions](/apigee/docs/api-platform/local-development/overview#prevented-actions) within the environment, including: * Managing the deployment of API proxy or shared flow revisions * Creating, updating, or deleting resource files * Creating, updating, or deleting target servers */
-  deploymentType?: GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum | (string & {}) | undefined;
   /** Output only. State of the environment. Values other than ACTIVE means the resource is not ready to use. */
   state?: GoogleCloudApigeeV1EnvironmentStateEnum | (string & {}) | undefined;
-  /** Optional. EnvironmentType selected for the environment. */
-  type?: GoogleCloudApigeeV1EnvironmentTypeEnum | (string & {}) | undefined;
+  /** Optional. API Proxy type supported by the environment. The type can be set when creating the Environment and cannot be changed. */
+  apiProxyType?: GoogleCloudApigeeV1EnvironmentApiProxyTypeEnum | (string & {}) | undefined;
+  /** Optional. Deployment type supported by the environment. The deployment type can be set when creating the environment and cannot be changed. When you enable archive deployment, you will be **prevented from performing** a [subset of actions](/apigee/docs/api-platform/local-development/overview#prevented-actions) within the environment, including: * Managing the deployment of API proxy or shared flow revisions * Creating, updating, or deleting resource files * Creating, updating, or deleting target servers */
+  deploymentType?: GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum | (string & {}) | undefined;
+  /** Optional. Description of the environment. */
+  description?: string | undefined;
+  /** Optional. Display name for this environment. */
+  displayName?: string | undefined;
+  hasAttachedFlowHooks?: boolean | undefined;
+  /** Output only. Last modification time of this environment as milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Required. Name of the environment. Values must match the regular expression `^[.\\p{Alnum}-_]{1,255}$` */
+  name?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1Environment,
   "name"
 > {
-  /** Required. Name of the organization in which the environment will be created. Use the following structure in your request: `organizations/{org}` */
-  parent: string;
   /** Optional. Name of the environment. */
   name?: string | undefined;
+  /** Required. Name of the organization in which the environment will be created. Use the following structure in your request: `organizations/{org}` */
+  parent: string;
 }
 /** Date range of the data to export. */
 export interface GoogleCloudApigeeV1DateRange {
-  /** Required. End date (exclusive) of the data to export in the format `yyyy-mm-dd`. The date range ends at 00:00:00 UTC on the end date- which will not be in the output. */
-  end?: string | undefined;
   /** Required. Start date of the data to export in the format `yyyy-mm-dd`. The date range begins at 00:00:00 UTC on the start date. */
   start?: string | undefined;
+  /** Required. End date (exclusive) of the data to export in the format `yyyy-mm-dd`. The date range ends at 00:00:00 UTC on the end date- which will not be in the output. */
+  end?: string | undefined;
 }
 /** Request body for [CreateExportRequest] */
 export interface GoogleCloudApigeeV1ExportRequest {
   /** Optional. Output format of the export. Valid values include: `csv` or `json`. Defaults to `json`. Note: Configure the delimiter for CSV output using the `csvDelimiter` property. */
   outputFormat?: string | undefined;
-  /** Required. Display name of the export job. */
-  name?: string | undefined;
-  /** Required. Date range of the data to export. */
-  dateRange?: GoogleCloudApigeeV1DateRange | undefined;
   /** Required. Name of the preconfigured datastore. */
   datastoreName?: string | undefined;
   /** Optional. Delimiter used in the CSV file, if `outputFormat` is set to `csv`. Defaults to the `,` (comma) character. Supported delimiter characters include comma (`,`), pipe (`|`), and tab (`\t`). */
   csvDelimiter?: string | undefined;
+  /** Required. Display name of the export job. */
+  name?: string | undefined;
+  /** Required. Date range of the data to export. */
+  dateRange?: GoogleCloudApigeeV1DateRange | undefined;
   /** Optional. Description of the export job. */
   description?: string | undefined;
 }
@@ -1779,58 +1779,58 @@ export interface CreateOrganizationsEnvironmentsAnalyticsExportsRequest extends 
 export interface GoogleCloudApigeeV1Export {
   /** Output only. Error is set when export fails */
   error?: string | undefined;
-  /** Display name of the export job. */
-  name?: string | undefined;
-  /** Output only. Time the export job was created. */
-  created?: string | undefined;
-  /** Output only. Self link of the export job. A URI that can be used to retrieve the status of an export job. Example: `/organizations/myorg/environments/myenv/analytics/exports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
-  self?: string | undefined;
-  /** Name of the datastore that is the destination of the export job [datastore] */
-  datastoreName?: string | undefined;
-  /** Description of the export job. */
-  description?: string | undefined;
   /** Output only. Execution time for this export job. If the job is still in progress, it will be set to the amount of time that has elapsed since`created`, in seconds. Else, it will set to (`updated` - `created`), in seconds. */
   executionTime?: string | undefined;
-  /** Output only. Time the export job was last updated. */
-  updated?: string | undefined;
   /** Output only. Status of the export job. Valid values include `enqueued`, `running`, `completed`, and `failed`. */
   state?: string | undefined;
+  /** Output only. Self link of the export job. A URI that can be used to retrieve the status of an export job. Example: `/organizations/myorg/environments/myenv/analytics/exports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
+  self?: string | undefined;
+  /** Output only. Time the export job was created. */
+  created?: string | undefined;
+  /** Output only. Time the export job was last updated. */
+  updated?: string | undefined;
+  /** Description of the export job. */
+  description?: string | undefined;
+  /** Display name of the export job. */
+  name?: string | undefined;
+  /** Name of the datastore that is the destination of the export job [datastore] */
+  datastoreName?: string | undefined;
 }
 export interface GoogleCloudApigeeV1DebugSession {
-  /** Optional. The length of time, in seconds, that this debug session is valid, starting from when it's received in the control plane. Min = 1, Max = 15, Default = 10. */
-  validity?: number | undefined;
+  /** Optional. The number of request to be traced. Min = 1, Max = 15, Default = 10. */
+  count?: number | undefined;
   /** Output only. The first transaction creation timestamp, recorded by UAP. */
   createTime?: string | undefined;
   /** A unique ID for this DebugSession. */
   name?: string | undefined;
-  /** Optional. The number of request to be traced. Min = 1, Max = 15, Default = 10. */
-  count?: number | undefined;
-  /** Optional. The time in seconds after which this DebugSession should end. This value will override the value in query param, if both are provided. */
-  timeout?: string | undefined;
-  /** Optional. A conditional statement which is evaluated against the request message to determine if it should be traced. Syntax matches that of on API Proxy bundle flow Condition. */
-  filter?: string | undefined;
+  /** Optional. The length of time, in seconds, that this debug session is valid, starting from when it's received in the control plane. Min = 1, Max = 15, Default = 10. */
+  validity?: number | undefined;
   /** Optional. The maximum number of bytes captured from the response payload. Min = 0, Max = 5120, Default = 5120. */
   tracesize?: number | undefined;
+  /** Optional. A conditional statement which is evaluated against the request message to determine if it should be traced. Syntax matches that of on API Proxy bundle flow Condition. */
+  filter?: string | undefined;
+  /** Optional. The time in seconds after which this DebugSession should end. This value will override the value in query param, if both are provided. */
+  timeout?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest extends Omit<
   GoogleCloudApigeeV1DebugSession,
   "timeout"
 > {
-  /** Required. The resource name of the API Proxy revision deployment for which to create the DebugSession. Must be of the form `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  parent: string;
   /** Optional. The time in seconds after which this DebugSession should end. A timeout specified in DebugSession will overwrite this value. */
   timeout?: string | undefined;
+  /** Required. The resource name of the API Proxy revision deployment for which to create the DebugSession. Must be of the form `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  parent: string;
 }
 /** Archive Deployment information. */
 export interface GoogleCloudApigeeV1ArchiveDeployment {
-  /** Output only. The time at which the Archive Deployment was updated in milliseconds since the epoch. */
-  updatedAt?: string | undefined;
-  /** Input only. The Google Cloud Storage signed URL returned from GenerateUploadUrl and used to upload the Archive zip file. */
-  gcsUri?: string | undefined;
   /** User-supplied key-value pairs used to organize ArchiveDeployments. Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: \p{Ll}\p{Lo}{0,62} Label values must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes, and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}\p{N}_-]{0,63} No more than 64 labels can be associated with a given store. */
   labels?: StringMap | undefined;
+  /** Input only. The Google Cloud Storage signed URL returned from GenerateUploadUrl and used to upload the Archive zip file. */
+  gcsUri?: string | undefined;
   /** Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name?: string | undefined;
+  /** Output only. The time at which the Archive Deployment was updated in milliseconds since the epoch. */
+  updatedAt?: string | undefined;
   /** Output only. The time at which the Archive Deployment was created in milliseconds since the epoch. */
   createdAt?: string | undefined;
   /** Output only. A reference to the LRO that created this Archive Deployment in the following format: `organizations/{org}/operations/{id}` */
@@ -1851,16 +1851,14 @@ export interface CreateOrganizationsEnvironmentsKeystoresRequest extends Omit<
   GoogleCloudApigeeV1Keystore,
   "name"
 > {
-  /** Required. Name of the environment in which to create the keystore. Use the following format in your request: `organizations/{org}/environments/{env}` */
-  parent: string;
   /** Optional. Name of the keystore. Overrides the value in Keystore. */
   name?: string | undefined;
+  /** Required. Name of the environment in which to create the keystore. Use the following format in your request: `organizations/{org}/environments/{env}` */
+  parent: string;
 }
 export interface CreateOrganizationsEnvironmentsKeystoresAliasesRequest extends GoogleApiHttpBody {
   /** Flag that specifies whether to ignore expiry validation. If set to `true`, no expiry validation will be performed. */
   ignoreExpiryValidation?: boolean | undefined;
-  /** Flag that specifies whether to ignore newline validation. If set to `true`, no error is thrown when the file contains a certificate chain with no newline between each certificate. Defaults to `false`. */
-  ignoreNewlineValidation?: boolean | undefined;
   /** Required. Name of the keystore. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}`. */
   parent: string;
   /** Required. Format of the data. Valid values include: `selfsignedcert`, `keycertfile`, or `pkcs12` */
@@ -1869,46 +1867,48 @@ export interface CreateOrganizationsEnvironmentsKeystoresAliasesRequest extends 
   _password?: string | Redacted.Redacted<string> | undefined;
   /** Alias for the key/certificate pair. Values must match the regular expression `[\w\s-.]{1,255}`. This must be provided for all formats except `selfsignedcert`; self-signed certs may specify the alias in either this parameter or the JSON body. */
   alias?: string | undefined;
+  /** Flag that specifies whether to ignore newline validation. If set to `true`, no error is thrown when the file contains a certificate chain with no newline between each certificate. Defaults to `false`. */
+  ignoreNewlineValidation?: boolean | undefined;
 }
+export type GoogleCloudApigeeV1AliasTypeEnum = "ALIAS_TYPE_UNSPECIFIED" | "CERT" | "KEY_CERT";
 /** X.509 certificate as defined in RFC 5280. */
 export interface GoogleCloudApigeeV1CertInfo {
-  /** Public key component of the X.509 subject public key info. */
-  publicKey?: string | undefined;
-  /** X.509 signatureAlgorithm. */
-  sigAlgName?: string | undefined;
-  /** X.509 basic constraints extension. */
-  basicConstraints?: string | undefined;
-  /** X.509 `notBefore` validity period in milliseconds since epoch. */
-  validFrom?: string | undefined;
-  /** Flag that specifies whether the certificate is valid. Flag is set to `Yes` if the certificate is valid, `No` if expired, or `Not yet` if not yet valid. */
-  isValid?: string | undefined;
-  /** X.509 issuer. */
-  issuer?: string | undefined;
-  /** X.509 version. */
-  version?: number | undefined;
-  /** X.509 `notAfter` validity period in milliseconds since epoch. */
-  expiryDate?: string | undefined;
-  /** X.509 serial number. */
-  serialNumber?: string | undefined;
   /** X.509 subject. */
   subject?: string | undefined;
+  /** Flag that specifies whether the certificate is valid. Flag is set to `Yes` if the certificate is valid, `No` if expired, or `Not yet` if not yet valid. */
+  isValid?: string | undefined;
+  /** X.509 `notBefore` validity period in milliseconds since epoch. */
+  validFrom?: string | undefined;
   /** X.509 subject alternative names (SANs) extension. */
   subjectAlternativeNames?: StringList | undefined;
+  /** X.509 version. */
+  version?: number | undefined;
+  /** X.509 signatureAlgorithm. */
+  sigAlgName?: string | undefined;
+  /** X.509 serial number. */
+  serialNumber?: string | undefined;
+  /** X.509 basic constraints extension. */
+  basicConstraints?: string | undefined;
+  /** Public key component of the X.509 subject public key info. */
+  publicKey?: string | undefined;
+  /** X.509 `notAfter` validity period in milliseconds since epoch. */
+  expiryDate?: string | undefined;
+  /** X.509 issuer. */
+  issuer?: string | undefined;
 }
 export type GoogleCloudApigeeV1CertInfoList = Array<GoogleCloudApigeeV1CertInfo>;
 export interface GoogleCloudApigeeV1Certificate {
   /** Chain of certificates under this name. */
   certInfo?: GoogleCloudApigeeV1CertInfoList | undefined;
 }
-export type GoogleCloudApigeeV1AliasTypeEnum = "ALIAS_TYPE_UNSPECIFIED" | "CERT" | "KEY_CERT";
 /** Reference to a certificate or key/certificate pair. */
 export interface GoogleCloudApigeeV1Alias {
-  /** Chain of certificates under this alias. */
-  certsInfo?: GoogleCloudApigeeV1Certificate | undefined;
-  /** Resource ID for this alias. Values must match the regular expression `[^/]{1,255}`. */
-  alias?: string | undefined;
   /** Type of alias. */
   type?: GoogleCloudApigeeV1AliasTypeEnum | undefined;
+  /** Resource ID for this alias. Values must match the regular expression `[^/]{1,255}`. */
+  alias?: string | undefined;
+  /** Chain of certificates under this alias. */
+  certsInfo?: GoogleCloudApigeeV1Certificate | undefined;
 }
 export interface CreateOrganizationsEnvironmentsKeyvaluemapsRequest extends GoogleCloudApigeeV1KeyValueMap {
   /** Required. Name of the environment in which to create the key value map. Use the following structure in your request: `organizations/{org}/environments/{env}` */
@@ -1920,45 +1920,59 @@ export interface CreateOrganizationsEnvironmentsKeyvaluemapsEntriesRequest exten
 }
 /** More info about Metric: https://docs.apigee.com/api-platform/analytics/analytics-reference#metrics */
 export interface GoogleCloudApigeeV1QueryMetric {
-  /** Operand value should be provided when operator is set. */
-  value?: string | undefined;
-  /** Required. Metric name. */
-  name?: string | undefined;
   /** Aggregation function: avg, min, max, or sum. */
   function?: string | undefined;
   /** One of `+`, `-`, `/`, `%`, `*`. */
   operator?: string | undefined;
+  /** Required. Metric name. */
+  name?: string | undefined;
   /** Alias for the metric. Alias will be used to replace metric name in query results. */
   alias?: string | undefined;
+  /** Operand value should be provided when operator is set. */
+  value?: string | undefined;
 }
 export type GoogleCloudApigeeV1QueryMetricList = Array<GoogleCloudApigeeV1QueryMetric>;
 export interface GoogleCloudApigeeV1Query {
-  /** Required. Time range for the query. Can use the following predefined strings to specify the time range: `last60minutes` `last24hours` `last7days` Or, specify the timeRange as a structure describing start and end timestamps in the ISO format: yyyy-mm-ddThh:mm:ssZ. Example: "timeRange": { "start": "2018-07-29T00:13:00Z", "end": "2018-08-01T00:18:00Z" } */
-  timeRange?: unknown | undefined;
-  /** Maximum number of rows that can be returned in the result. */
-  limit?: number | undefined;
+  /** Time unit used to group the result set. Valid values include: second, minute, hour, day, week, or month. If a query includes groupByTimeUnit, then the result is an aggregation based on the specified time unit and the resultant timestamp does not include milliseconds precision. If a query omits groupByTimeUnit, then the resultant timestamp includes milliseconds precision. */
+  groupByTimeUnit?: string | undefined;
   /** Asynchronous Query Name. */
   name?: string | undefined;
   /** Boolean expression that can be used to filter data. Filter expressions can be combined using AND/OR terms and should be fully parenthesized to avoid ambiguity. See Analytics metrics, dimensions, and filters reference https://docs.apigee.com/api-platform/analytics/analytics-reference for more information on the fields available to filter on. For more information on the tokens that you use to build filter expressions, see Filter expression syntax. https://docs.apigee.com/api-platform/analytics/asynch-reports-api#filter-expression-syntax */
   filter?: string | undefined;
-  /** Hostname needs to be specified if query intends to run at host level. This field is only allowed when query is submitted by CreateHostAsyncQuery where analytics data will be grouped by organization and hostname. */
-  envgroupHostname?: string | undefined;
-  /** A list of dimensions. https://docs.apigee.com/api-platform/analytics/analytics-reference#dimensions */
-  dimensions?: StringList | undefined;
-  /** Asynchronous Report ID. */
-  reportDefinitionId?: string | undefined;
-  /** Valid values include: `csv` or `json`. Defaults to `json`. Note: Configure the delimiter for CSV output using the csvDelimiter property. */
-  outputFormat?: string | undefined;
-  /** Delimiter used in the CSV file, if `outputFormat` is set to `csv`. Defaults to the `,` (comma) character. Supported delimiter characters include comma (`,`), pipe (`|`), and tab (`\t`). */
-  csvDelimiter?: string | undefined;
+  /** Maximum number of rows that can be returned in the result. */
+  limit?: number | undefined;
   /** A list of Metrics. */
   metrics?: GoogleCloudApigeeV1QueryMetricList | undefined;
-  /** Time unit used to group the result set. Valid values include: second, minute, hour, day, week, or month. If a query includes groupByTimeUnit, then the result is an aggregation based on the specified time unit and the resultant timestamp does not include milliseconds precision. If a query omits groupByTimeUnit, then the resultant timestamp includes milliseconds precision. */
-  groupByTimeUnit?: string | undefined;
+  /** A list of dimensions. https://docs.apigee.com/api-platform/analytics/analytics-reference#dimensions */
+  dimensions?: StringList | undefined;
+  /** Delimiter used in the CSV file, if `outputFormat` is set to `csv`. Defaults to the `,` (comma) character. Supported delimiter characters include comma (`,`), pipe (`|`), and tab (`\t`). */
+  csvDelimiter?: string | undefined;
+  /** Hostname needs to be specified if query intends to run at host level. This field is only allowed when query is submitted by CreateHostAsyncQuery where analytics data will be grouped by organization and hostname. */
+  envgroupHostname?: string | undefined;
+  /** Required. Time range for the query. Can use the following predefined strings to specify the time range: `last60minutes` `last24hours` `last7days` Or, specify the timeRange as a structure describing start and end timestamps in the ISO format: yyyy-mm-ddThh:mm:ssZ. Example: "timeRange": { "start": "2018-07-29T00:13:00Z", "end": "2018-08-01T00:18:00Z" } */
+  timeRange?: unknown | undefined;
+  /** Valid values include: `csv` or `json`. Defaults to `json`. Note: Configure the delimiter for CSV output using the csvDelimiter property. */
+  outputFormat?: string | undefined;
+  /** Asynchronous Report ID. */
+  reportDefinitionId?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsQueriesRequest extends GoogleCloudApigeeV1Query {
   /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
+}
+export interface GoogleCloudApigeeV1QueryMetadata {
+  /** Query GroupBy time unit. */
+  timeUnit?: string | undefined;
+  /** Start timestamp of the query range. */
+  startTimestamp?: string | undefined;
+  /** Metrics of the AsyncQuery. Example: ["name:message_count,func:sum,alias:sum_message_count"] */
+  metrics?: StringList | undefined;
+  /** Dimensions of the AsyncQuery. */
+  dimensions?: StringList | undefined;
+  /** Output format. */
+  outputFormat?: string | undefined;
+  /** End timestamp of the query range. */
+  endTimestamp?: string | undefined;
 }
 export interface GoogleCloudApigeeV1AsyncQueryResult {
   /** Self link of the query results. Example: `/organizations/myorg/environments/myenv/queries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd/result` or following format if query is running at host level: `/organizations/myorg/hostQueries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd/result` */
@@ -1966,43 +1980,29 @@ export interface GoogleCloudApigeeV1AsyncQueryResult {
   /** Query result will be unaccessable after this time. */
   expires?: string | undefined;
 }
-export interface GoogleCloudApigeeV1QueryMetadata {
-  /** Start timestamp of the query range. */
-  startTimestamp?: string | undefined;
-  /** End timestamp of the query range. */
-  endTimestamp?: string | undefined;
-  /** Dimensions of the AsyncQuery. */
-  dimensions?: StringList | undefined;
-  /** Query GroupBy time unit. */
-  timeUnit?: string | undefined;
-  /** Output format. */
-  outputFormat?: string | undefined;
-  /** Metrics of the AsyncQuery. Example: ["name:message_count,func:sum,alias:sum_message_count"] */
-  metrics?: StringList | undefined;
-}
 export interface GoogleCloudApigeeV1AsyncQuery {
-  /** Self link of the query. Example: `/organizations/myorg/environments/myenv/queries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` or following format if query is running at host level: `/organizations/myorg/hostQueries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
-  self?: string | undefined;
+  /** Asynchronous Query Name. */
+  name?: string | undefined;
+  /** Contains information like metrics, dimenstions etc of the AsyncQuery. */
+  queryParams?: GoogleCloudApigeeV1QueryMetadata | undefined;
   /** Query state could be "enqueued", "running", "completed", "failed". */
   state?: string | undefined;
-  /** Creation time of the query. */
-  created?: string | undefined;
+  /** ResultFileSize is available only after the query is completed. */
+  resultFileSize?: string | undefined;
+  /** Last updated timestamp for the query. */
+  updated?: string | undefined;
   /** ResultRows is available only after the query is completed. */
   resultRows?: string | undefined;
-  /** Hostname is available only when query is executed at host level. */
-  envgroupHostname?: string | undefined;
   /** ExecutionTime is available only after the query is completed. */
   executionTime?: string | undefined;
   /** Result is available only after the query is completed. */
   result?: GoogleCloudApigeeV1AsyncQueryResult | undefined;
-  /** Last updated timestamp for the query. */
-  updated?: string | undefined;
-  /** ResultFileSize is available only after the query is completed. */
-  resultFileSize?: string | undefined;
-  /** Contains information like metrics, dimenstions etc of the AsyncQuery. */
-  queryParams?: GoogleCloudApigeeV1QueryMetadata | undefined;
-  /** Asynchronous Query Name. */
-  name?: string | undefined;
+  /** Hostname is available only when query is executed at host level. */
+  envgroupHostname?: string | undefined;
+  /** Self link of the query. Example: `/organizations/myorg/environments/myenv/queries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` or following format if query is running at host level: `/organizations/myorg/hostQueries/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
+  self?: string | undefined;
+  /** Creation time of the query. */
+  created?: string | undefined;
   /** Asynchronous Report ID. */
   reportDefinitionId?: string | undefined;
   /** Error is set when query fails. */
@@ -2010,12 +2010,12 @@ export interface GoogleCloudApigeeV1AsyncQuery {
 }
 /** A Reference configuration. References must refer to a keystore that also exists in the parent environment. */
 export interface GoogleCloudApigeeV1Reference {
-  /** Required. The resource id of this reference. Values must match the regular expression [\w\s\-.]+. */
-  name?: string | undefined;
-  /** Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resource_type. */
-  refers?: string | undefined;
   /** Optional. A human-readable description of this reference. */
   description?: string | undefined;
+  /** Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resource_type. */
+  refers?: string | undefined;
+  /** Required. The resource id of this reference. Values must match the regular expression [\w\s\-.]+. */
+  name?: string | undefined;
   /** The type of resource referred to by this reference. Valid values are 'KeyStore' or 'TrustStore'. */
   resourceType?: string | undefined;
 }
@@ -2026,11 +2026,15 @@ export interface CreateOrganizationsEnvironmentsReferencesRequest extends Google
 export interface CreateOrganizationsEnvironmentsResourcefilesRequest extends GoogleApiHttpBody {
   /** Required. Name of the environment in which to create the resource file in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
-  /** Required. Name of the resource file. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
-  name?: string | undefined;
   /** Required. Resource file type. {{ resource_file_type }} */
   type?: string | undefined;
+  /** Required. Name of the resource file. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
+  name?: string | undefined;
 }
+export type GoogleCloudApigeeV1SecurityActionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
 /** Message that should be set in case of a Deny Action. */
 export interface GoogleCloudApigeeV1SecurityActionDeny {
   /** Optional. The HTTP response code if the Action = DENY. */
@@ -2038,29 +2042,31 @@ export interface GoogleCloudApigeeV1SecurityActionDeny {
 }
 /** The following are a list of conditions. A valid SecurityAction must contain at least one condition. Within a condition, each element is ORed. Across conditions elements are ANDed. For example if a SecurityAction has the following: ip_address_ranges: ["ip1", "ip2"] and bot_reasons: ["Flooder", "Robot Abuser"] then this is interpreted as: enforce the action if the incoming request has ((ip_address_ranges = "ip1" OR ip_address_ranges = "ip2") AND (bot_reasons="Flooder" OR bot_reasons="Robot Abuser")). Conditions other than ip_address_ranges and bot_reasons cannot be ANDed. */
 export interface GoogleCloudApigeeV1SecurityActionConditionConfig {
-  /** Optional. A list of access_tokens. Limit 1000 per action. */
-  accessTokens?: StringList | undefined;
-  /** Optional. A list of API Products. Limit 1000 per action. */
-  apiProducts?: StringList | undefined;
-  /** Optional. A list of developer apps. Limit 1000 per action. */
-  developerApps?: StringList | undefined;
-  /** Optional. A list of Bot Reasons. Current options: Flooder, Brute Guessor, Static Content Scraper, OAuth Abuser, Robot Abuser, TorListRule, Advanced Anomaly Detection, Advanced API Scraper, Search Engine Crawlers, Public Clouds, Public Cloud AWS, Public Cloud Azure, and Public Cloud Google. */
-  botReasons?: StringList | undefined;
-  /** Optional. Act only on particular HTTP methods. E.g. A read-only API can block POST/PUT/DELETE methods. Accepted values are: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE and PATCH. */
-  httpMethods?: StringList | undefined;
   /** Optional. A list of countries/region codes to act on, e.g. US. This follows https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2. */
   regionCodes?: StringList | undefined;
-  /** Optional. A list of IP addresses. This could be either IPv4 or IPv6. Limited to 100 per action. */
-  ipAddressRanges?: StringList | undefined;
+  /** Optional. A list of developer apps. Limit 1000 per action. */
+  developerApps?: StringList | undefined;
+  /** Optional. A list of developers. Limit 1000 per action. */
+  developers?: StringList | undefined;
+  /** Optional. Act only on particular HTTP methods. E.g. A read-only API can block POST/PUT/DELETE methods. Accepted values are: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE and PATCH. */
+  httpMethods?: StringList | undefined;
+  /** Optional. A list of API Products. Limit 1000 per action. */
+  apiProducts?: StringList | undefined;
   /** Optional. A list of ASN numbers to act on, e.g. 23. https://en.wikipedia.org/wiki/Autonomous_system_(Internet) This uses int64 instead of uint32 because of https://linter.aip.dev/141/forbidden-types. */
   asns?: StringList | undefined;
+  /** Optional. A list of Bot Reasons. Current options: Flooder, Brute Guessor, Static Content Scraper, OAuth Abuser, Robot Abuser, TorListRule, Advanced Anomaly Detection, Advanced API Scraper, Search Engine Crawlers, Public Clouds, Public Cloud AWS, Public Cloud Azure, and Public Cloud Google. */
+  botReasons?: StringList | undefined;
+  /** Optional. A list of IP addresses. This could be either IPv4 or IPv6. Limited to 100 per action. */
+  ipAddressRanges?: StringList | undefined;
+  /** Optional. A list of access_tokens. Limit 1000 per action. */
+  accessTokens?: StringList | undefined;
   /** Optional. A list of API keys. Limit 1000 per action. */
   apiKeys?: StringList | undefined;
   /** Optional. A list of user agents to deny. We look for exact matches. Limit 50 per action. */
   userAgents?: StringList | undefined;
-  /** Optional. A list of developers. Limit 1000 per action. */
-  developers?: StringList | undefined;
 }
+/** Message that should be set in case of an Allow Action. This does not have any fields. */
+export type GoogleCloudApigeeV1SecurityActionAllow = GoogleCloudApigeeV1ActivateNatAddressRequest;
 /** An HTTP header. */
 export interface GoogleCloudApigeeV1SecurityActionHttpHeader {
   /** The header value to be sent to the target. */
@@ -2075,38 +2081,32 @@ export interface GoogleCloudApigeeV1SecurityActionFlag {
   /** Optional. A list of HTTP headers to be sent to the target in case of a FLAG SecurityAction. Limit 5 headers per SecurityAction. At least one is mandatory. */
   headers?: GoogleCloudApigeeV1SecurityActionHttpHeaderList | undefined;
 }
-export type GoogleCloudApigeeV1SecurityActionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-/** Message that should be set in case of an Allow Action. This does not have any fields. */
-export type GoogleCloudApigeeV1SecurityActionAllow = GoogleCloudApigeeV1ActivateNatAddressRequest;
 /** A SecurityAction is rule that can be enforced at an environment level. The result is one of: - A denied API call - An explicitly allowed API call - A flagged API call (HTTP headers added before the target receives it) At least one condition is required to create a SecurityAction. */
 export interface GoogleCloudApigeeV1SecurityAction {
-  /** Deny a request through if it matches this SecurityAction. */
-  deny?: GoogleCloudApigeeV1SecurityActionDeny | undefined;
-  /** Required. A valid SecurityAction must contain at least one condition. */
-  conditionConfig?: GoogleCloudApigeeV1SecurityActionConditionConfig | undefined;
-  /** Immutable. This field is ignored during creation as per AIP-133. Please set the `security_action_id` field in the CreateSecurityActionRequest when creating a new SecurityAction. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
-  name?: string | undefined;
-  /** Output only. The update time for this SecurityAction. This reflects when this SecurityAction changed states. */
-  updateTime?: string | undefined;
-  /** Flag a request through if it matches this SecurityAction. */
-  flag?: GoogleCloudApigeeV1SecurityActionFlag | undefined;
   /** Required. Only an ENABLED SecurityAction is enforced. An ENABLED SecurityAction past its expiration time will not be enforced. */
   state?: GoogleCloudApigeeV1SecurityActionStateEnum | (string & {}) | undefined;
-  /** Input only. The TTL for this SecurityAction. */
-  ttl?: string | undefined;
+  /** Immutable. This field is ignored during creation as per AIP-133. Please set the `security_action_id` field in the CreateSecurityActionRequest when creating a new SecurityAction. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
+  name?: string | undefined;
+  /** Deny a request through if it matches this SecurityAction. */
+  deny?: GoogleCloudApigeeV1SecurityActionDeny | undefined;
   /** Output only. The create time for this SecurityAction. */
   createTime?: string | undefined;
-  /** Optional. An optional user provided description of the SecurityAction. */
-  description?: string | undefined;
+  /** Required. A valid SecurityAction must contain at least one condition. */
+  conditionConfig?: GoogleCloudApigeeV1SecurityActionConditionConfig | undefined;
+  /** Output only. The update time for this SecurityAction. This reflects when this SecurityAction changed states. */
+  updateTime?: string | undefined;
   /** Optional. If unset, this would apply to all proxies in the environment. If set, this action is enforced only if at least one proxy in the repeated list is deployed at the time of enforcement. If set, several restrictions are enforced on SecurityActions. There can be at most 100 enabled actions with proxies set in an env. Several other restrictions apply on conditions and are detailed later. */
   apiProxies?: StringList | undefined;
-  /** The expiration for this SecurityAction. */
-  expireTime?: string | undefined;
   /** Allow a request through if it matches this SecurityAction. */
   allow?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
+  /** Input only. The TTL for this SecurityAction. */
+  ttl?: string | undefined;
+  /** Flag a request through if it matches this SecurityAction. */
+  flag?: GoogleCloudApigeeV1SecurityActionFlag | undefined;
+  /** The expiration for this SecurityAction. */
+  expireTime?: string | undefined;
+  /** Optional. An optional user provided description of the SecurityAction. */
+  description?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsSecurityActionsRequest extends GoogleCloudApigeeV1SecurityAction {
   /** Required. The ID to use for the SecurityAction, which will become the final component of the action's resource name. This value should be 0-61 characters, and valid format is (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$). */
@@ -2116,62 +2116,47 @@ export interface CreateOrganizationsEnvironmentsSecurityActionsRequest extends G
 }
 /** Metric of the Query */
 export interface GoogleCloudApigeeV1SecurityReportQueryMetric {
-  /** One of `+`, `-`, `/`, `%`, `*`. */
-  operator?: string | undefined;
-  /** Required. Metric name. */
-  name?: string | undefined;
-  /** Operand value should be provided when operator is set. */
-  value?: string | undefined;
-  /** Aggregation function: avg, min, max, or sum. */
-  aggregationFunction?: string | undefined;
   /** Alias for the metric. Alias will be used to replace metric name in query results. */
   alias?: string | undefined;
+  /** One of `+`, `-`, `/`, `%`, `*`. */
+  operator?: string | undefined;
+  /** Aggregation function: avg, min, max, or sum. */
+  aggregationFunction?: string | undefined;
+  /** Operand value should be provided when operator is set. */
+  value?: string | undefined;
+  /** Required. Metric name. */
+  name?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityReportQueryMetricList =
   Array<GoogleCloudApigeeV1SecurityReportQueryMetric>;
 /** Body structure when user makes a request to create a security report. */
 export interface GoogleCloudApigeeV1SecurityReportQuery {
-  /** Valid values include: `csv` or `json`. Defaults to `json`. Note: Configure the delimiter for CSV output using the csvDelimiter property. */
-  mimeType?: string | undefined;
   /** Security Report display name which users can specify. */
   displayName?: string | undefined;
-  /** Report Definition ID. */
-  reportDefinitionId?: string | undefined;
-  /** Hostname needs to be specified if query intends to run at host level. This field is only allowed when query is submitted by CreateHostSecurityReport where analytics data will be grouped by organization and hostname. */
-  envgroupHostname?: string | undefined;
-  /** Time unit used to group the result set. Valid values include: second, minute, hour, day, week, or month. If a query includes groupByTimeUnit, then the result is an aggregation based on the specified time unit and the resultant timestamp does not include milliseconds precision. If a query omits groupByTimeUnit, then the resultant timestamp includes milliseconds precision. */
-  groupByTimeUnit?: string | undefined;
   /** Delimiter used in the CSV file, if `outputFormat` is set to `csv`. Defaults to the `,` (comma) character. Supported delimiter characters include comma (`,`), pipe (`|`), and tab (`\t`). */
   csvDelimiter?: string | undefined;
   /** Required. Time range for the query. Can use the following predefined strings to specify the time range: `last60minutes` `last24hours` `last7days` Or, specify the timeRange as a structure describing start and end timestamps in the ISO format: yyyy-mm-ddThh:mm:ssZ. Example: "timeRange": { "start": "2018-07-29T00:13:00Z", "end": "2018-08-01T00:18:00Z" } */
   timeRange?: unknown | undefined;
+  /** Hostname needs to be specified if query intends to run at host level. This field is only allowed when query is submitted by CreateHostSecurityReport where analytics data will be grouped by organization and hostname. */
+  envgroupHostname?: string | undefined;
+  /** Time unit used to group the result set. Valid values include: second, minute, hour, day, week, or month. If a query includes groupByTimeUnit, then the result is an aggregation based on the specified time unit and the resultant timestamp does not include milliseconds precision. If a query omits groupByTimeUnit, then the resultant timestamp includes milliseconds precision. */
+  groupByTimeUnit?: string | undefined;
+  /** Boolean expression that can be used to filter data. Filter expressions can be combined using AND/OR terms and should be fully parenthesized to avoid ambiguity. See Analytics metrics, dimensions, and filters reference https://docs.apigee.com/api-platform/analytics/analytics-reference for more information on the fields available to filter on. For more information on the tokens that you use to build filter expressions, see Filter expression syntax. https://docs.apigee.com/api-platform/analytics/asynch-reports-api#filter-expression-syntax */
+  filter?: string | undefined;
+  /** Valid values include: `csv` or `json`. Defaults to `json`. Note: Configure the delimiter for CSV output using the csvDelimiter property. */
+  mimeType?: string | undefined;
+  /** A list of dimensions. https://docs.apigee.com/api-platform/analytics/analytics-reference#dimensions */
+  dimensions?: StringList | undefined;
+  /** Report Definition ID. */
+  reportDefinitionId?: string | undefined;
   /** Maximum number of rows that can be returned in the result. */
   limit?: number | undefined;
   /** A list of Metrics. */
   metrics?: GoogleCloudApigeeV1SecurityReportQueryMetricList | undefined;
-  /** A list of dimensions. https://docs.apigee.com/api-platform/analytics/analytics-reference#dimensions */
-  dimensions?: StringList | undefined;
-  /** Boolean expression that can be used to filter data. Filter expressions can be combined using AND/OR terms and should be fully parenthesized to avoid ambiguity. See Analytics metrics, dimensions, and filters reference https://docs.apigee.com/api-platform/analytics/analytics-reference for more information on the fields available to filter on. For more information on the tokens that you use to build filter expressions, see Filter expression syntax. https://docs.apigee.com/api-platform/analytics/asynch-reports-api#filter-expression-syntax */
-  filter?: string | undefined;
 }
 export interface CreateOrganizationsEnvironmentsSecurityReportsRequest extends GoogleCloudApigeeV1SecurityReportQuery {
   /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
   parent: string;
-}
-/** Metadata for the security report. */
-export interface GoogleCloudApigeeV1SecurityReportMetadata {
-  /** End timestamp of the query range. */
-  endTimestamp?: string | undefined;
-  /** Start timestamp of the query range. */
-  startTimestamp?: string | undefined;
-  /** Dimensions of the SecurityReport. */
-  dimensions?: StringList | undefined;
-  /** Query GroupBy time unit. Example: "seconds", "minute", "hour" */
-  timeUnit?: string | undefined;
-  /** Metrics of the SecurityReport. Example: ["name:bot_count,func:sum,alias:sum_bot_count"] */
-  metrics?: StringList | undefined;
-  /** MIME type / Output format. */
-  mimeType?: string | undefined;
 }
 /** Contains informations about the security report results. */
 export interface GoogleCloudApigeeV1SecurityReportResultMetadata {
@@ -2180,63 +2165,49 @@ export interface GoogleCloudApigeeV1SecurityReportResultMetadata {
   /** Self link of the query results. Example: `/organizations/myorg/environments/myenv/securityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd/result` or following format if query is running at host level: `/organizations/myorg/hostSecurityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd/result` */
   self?: string | undefined;
 }
+/** Metadata for the security report. */
+export interface GoogleCloudApigeeV1SecurityReportMetadata {
+  /** Metrics of the SecurityReport. Example: ["name:bot_count,func:sum,alias:sum_bot_count"] */
+  metrics?: StringList | undefined;
+  /** Query GroupBy time unit. Example: "seconds", "minute", "hour" */
+  timeUnit?: string | undefined;
+  /** End timestamp of the query range. */
+  endTimestamp?: string | undefined;
+  /** Start timestamp of the query range. */
+  startTimestamp?: string | undefined;
+  /** Dimensions of the SecurityReport. */
+  dimensions?: StringList | undefined;
+  /** MIME type / Output format. */
+  mimeType?: string | undefined;
+}
 /** SecurityReport saves all the information about the created security report. */
 export interface GoogleCloudApigeeV1SecurityReport {
-  /** Display Name specified by the user. */
-  displayName?: string | undefined;
-  /** Creation time of the query. */
-  created?: string | undefined;
-  /** ResultFileSize is available only after the query is completed. */
-  resultFileSize?: string | undefined;
-  /** Error is set when query fails. */
-  error?: string | undefined;
-  /** Contains information like metrics, dimenstions etc of the Security Report. */
-  queryParams?: GoogleCloudApigeeV1SecurityReportMetadata | undefined;
-  /** Output only. Last updated timestamp for the query. */
-  updated?: string | undefined;
-  /** Self link of the query. Example: `/organizations/myorg/environments/myenv/securityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` or following format if query is running at host level: `/organizations/myorg/hostSecurityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
-  self?: string | undefined;
-  /** ResultRows is available only after the query is completed. */
-  resultRows?: string | undefined;
-  /** ExecutionTime is available only after the query is completed. */
-  executionTime?: string | undefined;
-  /** Hostname is available only when query is executed at host level. */
-  envgroupHostname?: string | undefined;
-  /** Report Definition ID. */
-  reportDefinitionId?: string | undefined;
-  /** Query state could be "enqueued", "running", "completed", "expired" and "failed". */
-  state?: string | undefined;
   /** Result is available only after the query is completed. */
   result?: GoogleCloudApigeeV1SecurityReportResultMetadata | undefined;
-}
-export interface GoogleCloudApigeeV1TlsInfoCommonName {
-  /** Indicates whether the cert should be matched against as a wildcard cert. */
-  wildcardMatch?: boolean | undefined;
-  /** The TLS Common Name string of the certificate. */
-  value?: string | undefined;
-}
-/** TLS configuration information for virtual hosts and TargetServers. */
-export interface GoogleCloudApigeeV1TlsInfo {
-  /** The TLS versioins to be used. */
-  protocols?: StringList | undefined;
-  /** The TLS Common Name of the certificate. */
-  commonName?: GoogleCloudApigeeV1TlsInfoCommonName | undefined;
-  /** The resource ID of the truststore. */
-  trustStore?: string | undefined;
-  /** Required if `client_auth_enabled` is true. The resource ID of the keystore. */
-  keyStore?: string | undefined;
-  /** Optional. Enables two-way TLS. */
-  clientAuthEnabled?: boolean | undefined;
-  /** The SSL/TLS cipher suites to be used. For programmable proxies, it must be one of the cipher suite names listed in: http://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#ciphersuites. For configurable proxies, it must follow the configuration specified in: https://commondatastorage.googleapis.com/chromium-boringssl-docs/ssl.h.html#Cipher-suite-configuration. This setting has no effect for configurable proxies when negotiating TLS 1.3. */
-  ciphers?: StringList | undefined;
-  /** If true, Edge ignores TLS certificate errors. Valid when configuring TLS for target servers and target endpoints, and when configuring virtual hosts that use 2-way TLS. When used with a target endpoint/target server, if the backend system uses SNI and returns a cert with a subject Distinguished Name (DN) that does not match the hostname, there is no way to ignore the error and the connection fails. */
-  ignoreValidationErrors?: boolean | undefined;
-  /** Required if `client_auth_enabled` is true. The resource ID for the alias containing the private key and cert. */
-  keyAlias?: string | undefined;
-  /** Required. Enables TLS. If false, neither one-way nor two-way TLS will be enabled. */
-  enabled?: boolean | undefined;
-  /** TLS is strictly enforced. */
-  enforce?: boolean | undefined;
+  /** Contains information like metrics, dimenstions etc of the Security Report. */
+  queryParams?: GoogleCloudApigeeV1SecurityReportMetadata | undefined;
+  /** ExecutionTime is available only after the query is completed. */
+  executionTime?: string | undefined;
+  /** Query state could be "enqueued", "running", "completed", "expired" and "failed". */
+  state?: string | undefined;
+  /** Report Definition ID. */
+  reportDefinitionId?: string | undefined;
+  /** ResultFileSize is available only after the query is completed. */
+  resultFileSize?: string | undefined;
+  /** Creation time of the query. */
+  created?: string | undefined;
+  /** ResultRows is available only after the query is completed. */
+  resultRows?: string | undefined;
+  /** Display Name specified by the user. */
+  displayName?: string | undefined;
+  /** Hostname is available only when query is executed at host level. */
+  envgroupHostname?: string | undefined;
+  /** Output only. Last updated timestamp for the query. */
+  updated?: string | undefined;
+  /** Error is set when query fails. */
+  error?: string | undefined;
+  /** Self link of the query. Example: `/organizations/myorg/environments/myenv/securityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` or following format if query is running at host level: `/organizations/myorg/hostSecurityReports/9cfc0d85-0f30-46d6-ae6f-318d0cb961bd` */
+  self?: string | undefined;
 }
 export type GoogleCloudApigeeV1TargetServerProtocolEnum =
   | "PROTOCOL_UNSPECIFIED"
@@ -2245,31 +2216,60 @@ export type GoogleCloudApigeeV1TargetServerProtocolEnum =
   | "GRPC_TARGET"
   | "GRPC"
   | "EXTERNAL_CALLOUT";
+export interface GoogleCloudApigeeV1TlsInfoCommonName {
+  /** Indicates whether the cert should be matched against as a wildcard cert. */
+  wildcardMatch?: boolean | undefined;
+  /** The TLS Common Name string of the certificate. */
+  value?: string | undefined;
+}
+/** TLS configuration information for virtual hosts and TargetServers. */
+export interface GoogleCloudApigeeV1TlsInfo {
+  /** The resource ID of the truststore. */
+  trustStore?: string | undefined;
+  /** If true, Edge ignores TLS certificate errors. Valid when configuring TLS for target servers and target endpoints, and when configuring virtual hosts that use 2-way TLS. When used with a target endpoint/target server, if the backend system uses SNI and returns a cert with a subject Distinguished Name (DN) that does not match the hostname, there is no way to ignore the error and the connection fails. */
+  ignoreValidationErrors?: boolean | undefined;
+  /** TLS is strictly enforced. */
+  enforce?: boolean | undefined;
+  /** Optional. Enables two-way TLS. */
+  clientAuthEnabled?: boolean | undefined;
+  /** The TLS versioins to be used. */
+  protocols?: StringList | undefined;
+  /** Required if `client_auth_enabled` is true. The resource ID for the alias containing the private key and cert. */
+  keyAlias?: string | undefined;
+  /** Required if `client_auth_enabled` is true. The resource ID of the keystore. */
+  keyStore?: string | undefined;
+  /** Required. Enables TLS. If false, neither one-way nor two-way TLS will be enabled. */
+  enabled?: boolean | undefined;
+  /** The TLS Common Name of the certificate. */
+  commonName?: GoogleCloudApigeeV1TlsInfoCommonName | undefined;
+  /** The SSL/TLS cipher suites to be used. For programmable proxies, it must be one of the cipher suite names listed in: http://docs.oracle.com/javase/8/docs/technotes/guides/security/StandardNames.html#ciphersuites. For configurable proxies, it must follow the configuration specified in: https://commondatastorage.googleapis.com/chromium-boringssl-docs/ssl.h.html#Cipher-suite-configuration. This setting has no effect for configurable proxies when negotiating TLS 1.3. */
+  ciphers?: StringList | undefined;
+}
 /** TargetServer configuration. TargetServers are used to decouple a proxy TargetEndpoint HTTPTargetConnections from concrete URLs for backend services. */
 export interface GoogleCloudApigeeV1TargetServer {
-  /** Optional. Specifies TLS configuration info for this TargetServer. The JSON name is `sSLInfo` for legacy/backwards compatibility reasons -- Edge originally supported SSL, and the name is still used for TLS configuration. */
-  sSLInfo?: GoogleCloudApigeeV1TlsInfo | undefined;
-  /** Required. The resource id of this target server. */
-  name?: string | undefined;
+  /** Immutable. The protocol used by this TargetServer. */
+  protocol?: GoogleCloudApigeeV1TargetServerProtocolEnum | (string & {}) | undefined;
   /** Required. The host name this target connects to. Value must be a valid hostname as described by RFC-1123. */
   host?: string | undefined;
   /** Required. The port number this target connects to on the given host. Value must be between 1 and 65535, inclusive. */
   port?: number | undefined;
-  /** Optional. Enabling/disabling a TargetServer is useful when TargetServers are used in load balancing configurations, and one or more TargetServers need to taken out of rotation periodically. Defaults to true. */
-  isEnabled?: boolean | undefined;
-  /** Immutable. The protocol used by this TargetServer. */
-  protocol?: GoogleCloudApigeeV1TargetServerProtocolEnum | (string & {}) | undefined;
   /** Optional. A human-readable description of this TargetServer. */
   description?: string | undefined;
+  /** Required. The resource id of this target server. */
+  name?: string | undefined;
+  /** Optional. Enabling/disabling a TargetServer is useful when TargetServers are used in load balancing configurations, and one or more TargetServers need to taken out of rotation periodically. Defaults to true. */
+  isEnabled?: boolean | undefined;
+  /** Optional. Specifies TLS configuration info for this TargetServer. The JSON name is `sSLInfo` for legacy/backwards compatibility reasons -- Edge originally supported SSL, and the name is still used for TLS configuration. */
+  sSLInfo?: GoogleCloudApigeeV1TlsInfo | undefined;
 }
 export interface CreateOrganizationsEnvironmentsTargetserversRequest extends Omit<
   GoogleCloudApigeeV1TargetServer,
   "name"
 > {
-  /** Required. The parent environment name under which the TargetServer will be created. Must be of the form `organizations/{org}/environments/{env}`. */
-  parent: string;
   /** Optional. The ID to give the TargetServer. This will overwrite the value in TargetServer. */
   name?: string | undefined;
+  /** Required. The parent environment name under which the TargetServer will be created. Must be of the form `organizations/{org}/environments/{env}`. */
+  parent: string;
 }
 export type GoogleCloudApigeeV1TraceSamplingConfigSamplerEnum =
   | "SAMPLER_UNSPECIFIED"
@@ -2277,10 +2277,10 @@ export type GoogleCloudApigeeV1TraceSamplingConfigSamplerEnum =
   | "PROBABILITY";
 /** TraceSamplingConfig represents the detail settings of distributed tracing. Only the fields that are defined in the distributed trace configuration can be overridden using the distribute trace configuration override APIs. */
 export interface GoogleCloudApigeeV1TraceSamplingConfig {
-  /** Field sampling rate. This value is only applicable when using the PROBABILITY sampler. The supported values are > 0 and <= 0.5. */
-  samplingRate?: number | undefined;
   /** Sampler of distributed tracing. OFF is the default value. */
   sampler?: GoogleCloudApigeeV1TraceSamplingConfigSamplerEnum | (string & {}) | undefined;
+  /** Field sampling rate. This value is only applicable when using the PROBABILITY sampler. The supported values are > 0 and <= 0.5. */
+  samplingRate?: number | undefined;
 }
 /** A representation of a configuration override. */
 export interface GoogleCloudApigeeV1TraceConfigOverride {
@@ -2303,16 +2303,6 @@ export interface CreateOrganizationsHostSecurityReportsRequest extends GoogleClo
   /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
   parent: string;
 }
-export type GoogleCloudApigeeV1InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "UPDATING";
-export type GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceChannelEnum =
-  | "MAINTENANCE_CHANNEL_UNSPECIFIED"
-  | "WEEK1"
-  | "WEEK2";
 export type GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -2324,14 +2314,14 @@ export type GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindowDayEnum =
   | "SUNDAY";
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface GoogleTypeTimeOfDay {
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
   /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
   minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
 }
 /** MaintenanceWindow specifies the preferred day of the week and time of day to perform maintenance. */
 export interface GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindow {
@@ -2345,21 +2335,26 @@ export interface GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindow {
 }
 export type GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindowList =
   Array<GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindow>;
+export type GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceChannelEnum =
+  | "MAINTENANCE_CHANNEL_UNSPECIFIED"
+  | "WEEK1"
+  | "WEEK2";
 /** MaintenanceUpdatePolicy specifies the preferred window to perform maintenance on the instance (day of the week and time of day). */
 export interface GoogleCloudApigeeV1MaintenanceUpdatePolicy {
+  /** Optional. Preferred windows to perform maintenance. Currently limited to 1. */
+  maintenanceWindows?: GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindowList | undefined;
   /** Optional. Maintenance channel to specify relative scheduling for maintenance. */
   maintenanceChannel?:
     | GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceChannelEnum
     | (string & {})
     | undefined;
-  /** Optional. Preferred windows to perform maintenance. Currently limited to 1. */
-  maintenanceWindows?: GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindowList | undefined;
 }
-/** Scheduled maintenance information for an instance. */
-export interface GoogleCloudApigeeV1ScheduledMaintenance {
-  /** Output only. The start time (UTC) of the scheduled maintenance. */
-  startTime?: string | undefined;
-}
+export type GoogleCloudApigeeV1InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "UPDATING";
 export type GoogleCloudApigeeV1InstancePeeringCidrRangeEnum =
   | "CIDR_RANGE_UNSPECIFIED"
   | "SLASH_16"
@@ -2369,53 +2364,58 @@ export type GoogleCloudApigeeV1InstancePeeringCidrRangeEnum =
   | "SLASH_20"
   | "SLASH_22"
   | "SLASH_23";
+/** Scheduled maintenance information for an instance. */
+export interface GoogleCloudApigeeV1ScheduledMaintenance {
+  /** Output only. The start time (UTC) of the scheduled maintenance. */
+  startTime?: string | undefined;
+}
 /** Access logging configuration enables customers to ship the access logs from the tenant projects to their own project's cloud logging. The feature is at the instance level ad disabled by default. It can be enabled during CreateInstance or UpdateInstance. */
 export interface GoogleCloudApigeeV1AccessLoggingConfig {
-  /** Optional. Ship the access log entries that match the status_code defined in the filter. The status_code is the only expected/supported filter field. (Ex: status_code) The filter will parse it to the Common Expression Language semantics for expression evaluation to build the filter condition. (Ex: "filter": status_code >= 200 && status_code < 300 ) */
-  filter?: string | undefined;
   /** Optional. Boolean flag that specifies whether the customer access log feature is enabled. */
   enabled?: boolean | undefined;
+  /** Optional. Ship the access log entries that match the status_code defined in the filter. The status_code is the only expected/supported filter field. (Ex: status_code) The filter will parse it to the Common Expression Language semantics for expression evaluation to build the filter condition. (Ex: "filter": status_code >= 200 && status_code < 300 ) */
+  filter?: string | undefined;
 }
 /** Apigee runtime instance. */
 export interface GoogleCloudApigeeV1Instance {
-  /** Output only. Port number of the exposed Apigee endpoint. */
-  port?: string | undefined;
-  /** Output only. State of the instance. Values other than `ACTIVE` means the resource is not ready to use. */
-  state?: GoogleCloudApigeeV1InstanceStateEnum | (string & {}) | undefined;
-  /** Optional. Apigee customers can set the preferred window to perform maintenance on the instance (day of the week and time of day). */
-  maintenanceUpdatePolicy?: GoogleCloudApigeeV1MaintenanceUpdatePolicy | undefined;
-  /** Optional. Display name for the instance. */
-  displayName?: string | undefined;
-  /** Optional. Description of the instance. */
-  description?: string | undefined;
-  /** Output only. Version of the runtime system running in the instance. The runtime system is the set of components that serve the API Proxy traffic in your Environments. */
-  runtimeVersion?: string | undefined;
-  /** Optional. Customer Managed Encryption Key (CMEK) used for disk and volume encryption. If not specified, a Google-Managed encryption key will be used. Use the following format: `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)` */
-  diskEncryptionKeyName?: string | undefined;
-  /** Output only. Indicates whether the instance is version locked. If true, the instance will not be updated by automated runtime rollouts. This is only supported for Apigee X instances. */
-  isVersionLocked?: boolean | undefined;
-  /** Output only. Time and date of the scheduled maintenance for this instance. This field is only populated for instances that have opted into Maintenance Window and if there is an upcoming maintenance. Cleared once the maintenance is complete. */
-  scheduledMaintenance?: GoogleCloudApigeeV1ScheduledMaintenance | undefined;
-  /** Output only. Time the instance was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** Optional. Comma-separated list of CIDR blocks of length 22 and/or 28 used to create the Apigee instance. Providing CIDR ranges is optional. You can provide just /22 or /28 or both (or neither). Ranges you provide should be freely available as part of a larger named range you have allocated to the Service Networking peering. If this parameter is not provided, Apigee automatically requests an available /22 and /28 CIDR block from Service Networking. Use the /22 CIDR block for configuring your firewall needs to allow traffic from Apigee. Input formats: `a.b.c.d/22` or `e.f.g.h/28` or `a.b.c.d/22,e.f.g.h/28` */
-  ipRange?: string | undefined;
-  /** Optional. Size of the CIDR block range that will be reserved by the instance. PAID organizations support `SLASH_16` to `SLASH_20` and defaults to `SLASH_16`. Evaluation organizations support only `SLASH_23`. */
-  peeringCidrRange?: GoogleCloudApigeeV1InstancePeeringCidrRangeEnum | (string & {}) | undefined;
-  /** Optional. Customer accept list represents the list of projects (id/number) on customer side that can privately connect to the service attachment. It is an optional field which the customers can provide during the instance creation. By default, the customer project associated with the Apigee organization will be included to the list. */
-  consumerAcceptList?: StringList | undefined;
-  /** Output only. Time the instance was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Output only. Resource name of the service attachment created for the instance in the format: `projects/*\/regions/*\/serviceAttachments/*` Apigee customers can privately forward traffic to this service attachment using the PSC endpoints. */
-  serviceAttachment?: string | undefined;
   /** Required. Compute Engine location where the instance resides. */
   location?: string | undefined;
   /** Output only. Internal hostname or IP address of the Apigee endpoint used by clients to connect to the service. */
   host?: string | undefined;
+  /** Output only. Resource name of the service attachment created for the instance in the format: `projects/*\/regions/*\/serviceAttachments/*` Apigee customers can privately forward traffic to this service attachment using the PSC endpoints. */
+  serviceAttachment?: string | undefined;
+  /** Output only. Indicates whether the instance is version locked. If true, the instance will not be updated by automated runtime rollouts. This is only supported for Apigee X instances. */
+  isVersionLocked?: boolean | undefined;
   /** Required. Resource ID of the instance. Values must match the regular expression `^a-z{0,30}[a-z\d]$`. */
   name?: string | undefined;
+  /** Output only. Time the instance was last modified in milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
+  /** Optional. Apigee customers can set the preferred window to perform maintenance on the instance (day of the week and time of day). */
+  maintenanceUpdatePolicy?: GoogleCloudApigeeV1MaintenanceUpdatePolicy | undefined;
+  /** Output only. State of the instance. Values other than `ACTIVE` means the resource is not ready to use. */
+  state?: GoogleCloudApigeeV1InstanceStateEnum | (string & {}) | undefined;
+  /** Optional. Customer Managed Encryption Key (CMEK) used for disk and volume encryption. If not specified, a Google-Managed encryption key will be used. Use the following format: `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)` */
+  diskEncryptionKeyName?: string | undefined;
+  /** Optional. Customer accept list represents the list of projects (id/number) on customer side that can privately connect to the service attachment. It is an optional field which the customers can provide during the instance creation. By default, the customer project associated with the Apigee organization will be included to the list. */
+  consumerAcceptList?: StringList | undefined;
+  /** Optional. Description of the instance. */
+  description?: string | undefined;
+  /** Optional. Display name for the instance. */
+  displayName?: string | undefined;
+  /** Output only. Version of the runtime system running in the instance. The runtime system is the set of components that serve the API Proxy traffic in your Environments. */
+  runtimeVersion?: string | undefined;
+  /** Optional. Size of the CIDR block range that will be reserved by the instance. PAID organizations support `SLASH_16` to `SLASH_20` and defaults to `SLASH_16`. Evaluation organizations support only `SLASH_23`. */
+  peeringCidrRange?: GoogleCloudApigeeV1InstancePeeringCidrRangeEnum | (string & {}) | undefined;
+  /** Output only. Time and date of the scheduled maintenance for this instance. This field is only populated for instances that have opted into Maintenance Window and if there is an upcoming maintenance. Cleared once the maintenance is complete. */
+  scheduledMaintenance?: GoogleCloudApigeeV1ScheduledMaintenance | undefined;
+  /** Output only. Port number of the exposed Apigee endpoint. */
+  port?: string | undefined;
   /** Optional. Access logging configuration enables the access logging feature at the instance. Apigee customers can enable access logging to ship the access logs to their own project's cloud logging. */
   accessLoggingConfig?: GoogleCloudApigeeV1AccessLoggingConfig | undefined;
+  /** Output only. Time the instance was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** Optional. Comma-separated list of CIDR blocks of length 22 and/or 28 used to create the Apigee instance. Providing CIDR ranges is optional. You can provide just /22 or /28 or both (or neither). Ranges you provide should be freely available as part of a larger named range you have allocated to the Service Networking peering. If this parameter is not provided, Apigee automatically requests an available /22 and /28 CIDR block from Service Networking. Use the /22 CIDR block for configuring your firewall needs to allow traffic from Apigee. Input formats: `a.b.c.d/22` or `e.f.g.h/28` or `a.b.c.d/22,e.f.g.h/28` */
+  ipRange?: string | undefined;
 }
 export interface CreateOrganizationsInstancesRequest extends GoogleCloudApigeeV1Instance {
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
@@ -2423,17 +2423,26 @@ export interface CreateOrganizationsInstancesRequest extends GoogleCloudApigeeV1
 }
 /** InstanceAttachment represents the installation of an environment onto an instance. */
 export interface GoogleCloudApigeeV1InstanceAttachment {
+  /** Output only. Time the attachment was created in milliseconds since epoch. */
+  createdAt?: string | undefined;
   /** Output only. ID of the attachment. */
   name?: string | undefined;
   /** ID of the attached environment. */
   environment?: string | undefined;
-  /** Output only. Time the attachment was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
 }
 export interface CreateOrganizationsInstancesAttachmentsRequest extends GoogleCloudApigeeV1InstanceAttachment {
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
   parent: string;
 }
+export type GoogleCloudApigeeV1CanaryEvaluationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "SUCCEEDED";
+export type GoogleCloudApigeeV1CanaryEvaluationVerdictEnum =
+  | "VERDICT_UNSPECIFIED"
+  | "NONE"
+  | "FAIL"
+  | "PASS";
 /** Labels that can be used to filter Apigee metrics. */
 export interface GoogleCloudApigeeV1CanaryEvaluationMetricLabels {
   /** The environment ID associated with the metrics. */
@@ -2443,35 +2452,26 @@ export interface GoogleCloudApigeeV1CanaryEvaluationMetricLabels {
   /** Required. The location associated with the metrics. */
   location?: string | undefined;
 }
-export type GoogleCloudApigeeV1CanaryEvaluationVerdictEnum =
-  | "VERDICT_UNSPECIFIED"
-  | "NONE"
-  | "FAIL"
-  | "PASS";
-export type GoogleCloudApigeeV1CanaryEvaluationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "SUCCEEDED";
 /** CanaryEvaluation represents the canary analysis between two versions of the runtime that is serving requests. */
 export interface GoogleCloudApigeeV1CanaryEvaluation {
-  /** Required. Labels used to filter the metrics used for a canary evaluation. */
-  metricLabels?: GoogleCloudApigeeV1CanaryEvaluationMetricLabels | undefined;
-  /** Output only. Name of the canary evalution. */
-  name?: string | undefined;
-  /** Required. Start time for the canary evaluation's analysis. */
-  startTime?: string | undefined;
-  /** Output only. The resulting verdict of the canary evaluations: NONE, PASS, or FAIL. */
-  verdict?: GoogleCloudApigeeV1CanaryEvaluationVerdictEnum | (string & {}) | undefined;
+  /** Required. The newer version that is serving requests. */
+  treatment?: string | undefined;
   /** Required. The stable version that is serving requests. */
   control?: string | undefined;
   /** Output only. The current state of the canary evaluation. */
   state?: GoogleCloudApigeeV1CanaryEvaluationStateEnum | (string & {}) | undefined;
   /** Output only. Create time of the canary evaluation. */
   createTime?: string | undefined;
+  /** Output only. The resulting verdict of the canary evaluations: NONE, PASS, or FAIL. */
+  verdict?: GoogleCloudApigeeV1CanaryEvaluationVerdictEnum | (string & {}) | undefined;
+  /** Output only. Name of the canary evalution. */
+  name?: string | undefined;
+  /** Required. Labels used to filter the metrics used for a canary evaluation. */
+  metricLabels?: GoogleCloudApigeeV1CanaryEvaluationMetricLabels | undefined;
   /** Required. End time for the evaluation's analysis. */
   endTime?: string | undefined;
-  /** Required. The newer version that is serving requests. */
-  treatment?: string | undefined;
+  /** Required. Start time for the canary evaluation's analysis. */
+  startTime?: string | undefined;
 }
 export interface CreateOrganizationsInstancesCanaryevaluationsRequest extends GoogleCloudApigeeV1CanaryEvaluation {
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
@@ -2485,12 +2485,12 @@ export type GoogleCloudApigeeV1NatAddressStateEnum =
   | "DELETING";
 /** Apigee NAT(network address translation) address. A NAT address is a static external IP address used for Internet egress traffic. */
 export interface GoogleCloudApigeeV1NatAddress {
+  /** Output only. State of the nat address. */
+  state?: GoogleCloudApigeeV1NatAddressStateEnum | (string & {}) | undefined;
   /** Output only. The static IPV4 address. */
   ipAddress?: string | undefined;
   /** Required. Resource ID of the NAT address. */
   name?: string | undefined;
-  /** Output only. State of the nat address. */
-  state?: GoogleCloudApigeeV1NatAddressStateEnum | (string & {}) | undefined;
 }
 export interface CreateOrganizationsInstancesNatAddressesRequest extends GoogleCloudApigeeV1NatAddress {
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}` */
@@ -2504,6 +2504,13 @@ export interface CreateOrganizationsKeyvaluemapsEntriesRequest extends GoogleClo
   /** Required. Scope as indicated by the URI in which to create the key value map entry. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
+export interface GoogleCloudApigeeV1ReportProperty {
+  /** name of the property */
+  property?: string | undefined;
+  /** property values */
+  value?: GoogleCloudApigeeV1AttributeList | undefined;
+}
+export type GoogleCloudApigeeV1ReportPropertyList = Array<GoogleCloudApigeeV1ReportProperty>;
 /** This encapsulates a metric property of the form sum(message_count) where name is message_count and function is sum */
 export interface GoogleCloudApigeeV1CustomReportMetric {
   /** name of the metric */
@@ -2513,66 +2520,56 @@ export interface GoogleCloudApigeeV1CustomReportMetric {
 }
 export type GoogleCloudApigeeV1CustomReportMetricList =
   Array<GoogleCloudApigeeV1CustomReportMetric>;
-export interface GoogleCloudApigeeV1ReportProperty {
-  /** property values */
-  value?: GoogleCloudApigeeV1AttributeList | undefined;
-  /** name of the property */
-  property?: string | undefined;
-}
-export type GoogleCloudApigeeV1ReportPropertyList = Array<GoogleCloudApigeeV1ReportProperty>;
 export interface GoogleCloudApigeeV1CustomReport {
-  /** Legacy field: not used much. Contains the sort order for the sort columns */
-  sortOrder?: string | undefined;
-  /** Legacy field: not used. Contains the from time for the report */
-  fromTime?: string | undefined;
-  /** Required. This contains the list of metrics */
-  metrics?: GoogleCloudApigeeV1CustomReportMetricList | undefined;
-  /** This field contains the filter expression */
-  filter?: string | undefined;
-  /** This field contains the time unit of aggregation for the report */
-  timeUnit?: string | undefined;
-  /** Output only. Organization name */
-  organization?: string | undefined;
-  /** This field contains report properties such as ui metadata etc. */
-  properties?: GoogleCloudApigeeV1ReportPropertyList | undefined;
-  /** Legacy field: not used. This field contains a list of comments associated with custom report */
-  comments?: StringList | undefined;
-  /** This field contains the chart type for the report */
-  chartType?: string | undefined;
-  /** Legacy field: not used much. Contains the list of sort by columns */
-  sortByCols?: StringList | undefined;
-  /** This is the display name for the report */
-  displayName?: string | undefined;
-  /** Output only. Modified time of this entity as milliseconds since epoch. json key: lastModifiedAt */
-  lastModifiedAt?: string | undefined;
-  /** Legacy field: not used. This field contains the top k parameter value for restricting the result */
-  topk?: string | undefined;
-  /** Legacy field: not used. Contains the end time for the report */
-  toTime?: string | undefined;
-  /** Legacy field: not used. This field contains the offset for the data */
-  offset?: string | undefined;
-  /** Required. Unique identifier for the report T his is a legacy field used to encode custom report unique id */
-  name?: string | undefined;
-  /** This contains the list of dimensions for the report */
-  dimensions?: StringList | undefined;
-  /** Output only. Unix time when the app was created json key: createdAt */
-  createdAt?: string | undefined;
-  /** Legacy field: not used This field contains the limit for the result retrieved */
-  limit?: string | undefined;
   /** Output only. Last viewed time of this entity as milliseconds since epoch */
   lastViewedAt?: string | undefined;
-  /** Output only. Environment name */
-  environment?: string | undefined;
+  /** Output only. Organization name */
+  organization?: string | undefined;
+  /** Legacy field: not used. This field contains the top k parameter value for restricting the result */
+  topk?: string | undefined;
+  /** This field contains the time unit of aggregation for the report */
+  timeUnit?: string | undefined;
+  /** Legacy field: not used. Contains the from time for the report */
+  fromTime?: string | undefined;
+  /** Legacy field: not used. This field contains the offset for the data */
+  offset?: string | undefined;
+  /** This field contains the filter expression */
+  filter?: string | undefined;
+  /** This field contains report properties such as ui metadata etc. */
+  properties?: GoogleCloudApigeeV1ReportPropertyList | undefined;
+  /** Legacy field: not used. Contains the end time for the report */
+  toTime?: string | undefined;
+  /** Required. This contains the list of metrics */
+  metrics?: GoogleCloudApigeeV1CustomReportMetricList | undefined;
+  /** Legacy field: not used. This field contains a list of comments associated with custom report */
+  comments?: StringList | undefined;
+  /** This is the display name for the report */
+  displayName?: string | undefined;
   /** Legacy field: not used. This field contains a list of tags associated with custom report */
   tags?: StringList | undefined;
+  /** This contains the list of dimensions for the report */
+  dimensions?: StringList | undefined;
+  /** This field contains the chart type for the report */
+  chartType?: string | undefined;
+  /** Output only. Modified time of this entity as milliseconds since epoch. json key: lastModifiedAt */
+  lastModifiedAt?: string | undefined;
+  /** Required. Unique identifier for the report T his is a legacy field used to encode custom report unique id */
+  name?: string | undefined;
+  /** Output only. Unix time when the app was created json key: createdAt */
+  createdAt?: string | undefined;
+  /** Output only. Environment name */
+  environment?: string | undefined;
+  /** Legacy field: not used much. Contains the sort order for the sort columns */
+  sortOrder?: string | undefined;
+  /** Legacy field: not used much. Contains the list of sort by columns */
+  sortByCols?: StringList | undefined;
+  /** Legacy field: not used This field contains the limit for the result retrieved */
+  limit?: string | undefined;
 }
 export interface CreateOrganizationsReportsRequest extends GoogleCloudApigeeV1CustomReport {
   /** Required. The parent organization name under which the Custom Report will be created. Must be of the form: `organizations/{organization_id}/reports` */
   parent: string;
 }
-export type GoogleCloudApigeeV1SecurityFeedbackFeedbackTypeEnum =
-  | "FEEDBACK_TYPE_UNSPECIFIED"
-  | "EXCLUDED_DETECTION";
 export type GoogleCloudApigeeV1SecurityFeedbackFeedbackContextAttributeEnum =
   | "ATTRIBUTE_UNSPECIFIED"
   | "ATTRIBUTE_ENVIRONMENTS"
@@ -2589,6 +2586,9 @@ export interface GoogleCloudApigeeV1SecurityFeedbackFeedbackContext {
 }
 export type GoogleCloudApigeeV1SecurityFeedbackFeedbackContextList =
   Array<GoogleCloudApigeeV1SecurityFeedbackFeedbackContext>;
+export type GoogleCloudApigeeV1SecurityFeedbackFeedbackTypeEnum =
+  | "FEEDBACK_TYPE_UNSPECIFIED"
+  | "EXCLUDED_DETECTION";
 export type GoogleCloudApigeeV1SecurityFeedbackReasonEnum =
   | "REASON_UNSPECIFIED"
   | "INTERNAL_SYSTEM"
@@ -2598,28 +2598,28 @@ export type GoogleCloudApigeeV1SecurityFeedbackReasonEnum =
   | "OTHER";
 /** Represents a feedback report from an Advanced API Security customer. */
 export interface GoogleCloudApigeeV1SecurityFeedback {
-  /** Output only. Identifier. The feedback name is intended to be a system-generated uuid. */
-  name?: string | undefined;
-  /** Output only. The time when this specific feedback id was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The time when this specific feedback id was created. */
-  createTime?: string | undefined;
-  /** Required. The type of feedback being submitted. */
-  feedbackType?: GoogleCloudApigeeV1SecurityFeedbackFeedbackTypeEnum | (string & {}) | undefined;
-  /** Optional. The display name of the feedback. */
-  displayName?: string | undefined;
   /** Required. One or more attribute/value pairs for constraining the feedback. */
   feedbackContexts?: GoogleCloudApigeeV1SecurityFeedbackFeedbackContextList | undefined;
+  /** Output only. The time when this specific feedback id was created. */
+  createTime?: string | undefined;
+  /** Output only. Identifier. The feedback name is intended to be a system-generated uuid. */
+  name?: string | undefined;
+  /** Required. The type of feedback being submitted. */
+  feedbackType?: GoogleCloudApigeeV1SecurityFeedbackFeedbackTypeEnum | (string & {}) | undefined;
+  /** Output only. The time when this specific feedback id was updated. */
+  updateTime?: string | undefined;
   /** Optional. Optional text the user can provide for additional, unstructured context. */
   comment?: string | undefined;
+  /** Optional. The display name of the feedback. */
+  displayName?: string | undefined;
   /** Optional. The reason for the feedback. */
   reason?: GoogleCloudApigeeV1SecurityFeedbackReasonEnum | (string & {}) | undefined;
 }
 export interface CreateOrganizationsSecurityFeedbackRequest extends GoogleCloudApigeeV1SecurityFeedback {
-  /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
-  parent: string;
   /** Optional. The id for this feedback report. If not provided, it will be set to a system-generated UUID. */
   securityFeedbackId?: string | undefined;
+  /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
+  parent: string;
 }
 export type GoogleCloudApigeeV1SecurityMonitoringConditionRiskAssessmentTypeEnum =
   | "RISK_ASSESSMENT_TYPE_UNSPECIFIED"
@@ -2627,16 +2627,10 @@ export type GoogleCloudApigeeV1SecurityMonitoringConditionRiskAssessmentTypeEnum
   | "API_HUB";
 /** Security monitoring condition for risk assessment version 2. */
 export interface GoogleCloudApigeeV1SecurityMonitoringCondition {
-  /** Output only. Total number of deployed resources within scope. */
-  totalDeployedResources?: number | undefined;
-  /** Optional. Scope of the security monitoring condition. When RiskAssessmentType is APIGEE, the scope should be set to the environment of the resources. When RiskAssessmentType is API_HUB, the scope should not be set. */
-  scope?: string | undefined;
   /** Include only these resources. */
   include?:
     | GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestResourceArray
     | undefined;
-  /** Include all resources under the scope. */
-  includeAllResources?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
   /** Output only. Total number of monitored resources within this condition. */
   totalMonitoredResources?: number | undefined;
   /** Optional. The risk assessment type of the security monitoring condition. Defaults to ADVANCED_API_SECURITY. */
@@ -2644,29 +2638,35 @@ export interface GoogleCloudApigeeV1SecurityMonitoringCondition {
     | GoogleCloudApigeeV1SecurityMonitoringConditionRiskAssessmentTypeEnum
     | (string & {})
     | undefined;
-  /** Output only. The time of the security monitoring condition creation. */
-  createTime?: string | undefined;
-  /** Output only. The time of the security monitoring condition update. */
-  updateTime?: string | undefined;
-  /** Identifier. Name of the security monitoring condition resource. Format: organizations/{org}/securityMonitoringConditions/{security_monitoring_condition} */
-  name?: string | undefined;
   /** Required. ID of security profile of the security monitoring condition. */
   profile?: string | undefined;
+  /** Identifier. Name of the security monitoring condition resource. Format: organizations/{org}/securityMonitoringConditions/{security_monitoring_condition} */
+  name?: string | undefined;
+  /** Output only. The time of the security monitoring condition update. */
+  updateTime?: string | undefined;
+  /** Output only. The time of the security monitoring condition creation. */
+  createTime?: string | undefined;
+  /** Output only. Total number of deployed resources within scope. */
+  totalDeployedResources?: number | undefined;
+  /** Optional. Scope of the security monitoring condition. When RiskAssessmentType is APIGEE, the scope should be set to the environment of the resources. When RiskAssessmentType is API_HUB, the scope should not be set. */
+  scope?: string | undefined;
+  /** Include all resources under the scope. */
+  includeAllResources?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
   /** Optional. The API Hub gateway monitored by the security monitoring condition. This should only be set if risk_assessment_type is API_HUB. Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}` */
   apiHubGateway?: string | undefined;
 }
 export interface CreateOrganizationsSecurityMonitoringConditionsRequest extends GoogleCloudApigeeV1SecurityMonitoringCondition {
-  /** Optional. Optional: The security monitoring condition id. If not specified, a monitoring condition uuid will be generated by the backend. This value should be 4-63 characters, and valid characters are /a-z-/. */
-  securityMonitoringConditionId?: string | undefined;
   /** Required. The parent resource name. Format: `organizations/{org}` */
   parent: string;
+  /** Optional. Optional: The security monitoring condition id. If not specified, a monitoring condition uuid will be generated by the backend. This value should be 4-63 characters, and valid characters are /a-z-/. */
+  securityMonitoringConditionId?: string | undefined;
 }
 /** Security configurations to manage scoring. */
 export interface GoogleCloudApigeeV1SecurityProfileScoringConfig {
-  /** Path of the component config used for scoring. */
-  scorePath?: string | undefined;
   /** Title of the config. */
   title?: string | undefined;
+  /** Path of the component config used for scoring. */
+  scorePath?: string | undefined;
   /** Description of the config. */
   description?: string | undefined;
 }
@@ -2674,41 +2674,41 @@ export type GoogleCloudApigeeV1SecurityProfileScoringConfigList =
   Array<GoogleCloudApigeeV1SecurityProfileScoringConfig>;
 /** Environment information of attached environments. Scoring an environment is enabled only if it is attached to a security profile. */
 export interface GoogleCloudApigeeV1SecurityProfileEnvironment {
-  /** Output only. Time at which environment was attached to the security profile. */
-  attachTime?: string | undefined;
   /** Output only. Name of the environment. */
   environment?: string | undefined;
+  /** Output only. Time at which environment was attached to the security profile. */
+  attachTime?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityProfileEnvironmentList =
   Array<GoogleCloudApigeeV1SecurityProfileEnvironment>;
 /** By default, following policies will be included: - OASValidation - SOAPMessageValidation */
 export type GoogleCloudApigeeV1ProfileConfigMediation =
   GoogleCloudApigeeV1ActivateNatAddressRequest;
-/** Checks to see if you have configured mTLS for the target server. */
-export type GoogleCloudApigeeV1ProfileConfigMTLS = GoogleCloudApigeeV1ActivateNatAddressRequest;
+/** By default, following policies will be included: - JWS - JWT - OAuth - BasicAuth - APIKey */
+export type GoogleCloudApigeeV1ProfileConfigAuthorization =
+  GoogleCloudApigeeV1ActivateNatAddressRequest;
+/** By default, following policies will be included: - XMLThreatProtection - JSONThreatProtection */
+export type GoogleCloudApigeeV1ProfileConfigThreat = GoogleCloudApigeeV1ActivateNatAddressRequest;
 /** Checks for abuse, which includes any requests sent to the API for purposes other than what it is intended for, such as high volumes of requests, data scraping, and abuse related to authorization. */
 export type GoogleCloudApigeeV1ProfileConfigAbuse = GoogleCloudApigeeV1ActivateNatAddressRequest;
 /** Checks to see if you have CORS policy in place. */
 export type GoogleCloudApigeeV1ProfileConfigCORS = GoogleCloudApigeeV1ActivateNatAddressRequest;
-/** By default, following policies will be included: - XMLThreatProtection - JSONThreatProtection */
-export type GoogleCloudApigeeV1ProfileConfigThreat = GoogleCloudApigeeV1ActivateNatAddressRequest;
-/** By default, following policies will be included: - JWS - JWT - OAuth - BasicAuth - APIKey */
-export type GoogleCloudApigeeV1ProfileConfigAuthorization =
-  GoogleCloudApigeeV1ActivateNatAddressRequest;
+/** Checks to see if you have configured mTLS for the target server. */
+export type GoogleCloudApigeeV1ProfileConfigMTLS = GoogleCloudApigeeV1ActivateNatAddressRequest;
 /** Advanced API Security provides security profile that scores the following categories. */
 export interface GoogleCloudApigeeV1ProfileConfigCategory {
   /** Checks to see if you have a mediation policy in place. */
   mediation?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
-  /** Checks to see if you have configured mTLS for the target server. */
-  mtls?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
+  /** Checks to see if you have an authorization policy in place. */
+  authorization?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
+  /** Checks to see if you have a threat protection policy in place. */
+  threat?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
   /** Checks for abuse, which includes any requests sent to the API for purposes other than what it is intended for, such as high volumes of requests, data scraping, and abuse related to authorization. */
   abuse?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
   /** Checks to see if you have CORS policy in place. */
   cors?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
-  /** Checks to see if you have a threat protection policy in place. */
-  threat?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
-  /** Checks to see if you have an authorization policy in place. */
-  authorization?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
+  /** Checks to see if you have configured mTLS for the target server. */
+  mtls?: GoogleCloudApigeeV1ActivateNatAddressRequest | undefined;
 }
 export type GoogleCloudApigeeV1ProfileConfigCategoryList =
   Array<GoogleCloudApigeeV1ProfileConfigCategory>;
@@ -2719,30 +2719,30 @@ export interface GoogleCloudApigeeV1ProfileConfig {
 }
 /** Represents a SecurityProfile resource. */
 export interface GoogleCloudApigeeV1SecurityProfile {
-  /** List of profile scoring configs in this revision. */
-  scoringConfigs?: GoogleCloudApigeeV1SecurityProfileScoringConfigList | undefined;
-  /** List of environments attached to security profile. */
-  environments?: GoogleCloudApigeeV1SecurityProfileEnvironmentList | undefined;
-  /** Output only. The time when revision was updated. */
-  revisionUpdateTime?: string | undefined;
-  /** Output only. Maximum security score that can be generated by this profile. */
-  maxScore?: number | undefined;
-  /** Required. Customized profile configuration that computes the security score. */
-  profileConfig?: GoogleCloudApigeeV1ProfileConfig | undefined;
-  /** Output only. Revision ID of the security profile. */
-  revisionId?: string | undefined;
-  /** Description of the security profile. */
-  description?: string | undefined;
-  /** DEPRECATED: DO NOT USE Display name of the security profile. */
-  displayName?: string | undefined;
-  /** Output only. Minimum security score that can be generated by this profile. */
-  minScore?: number | undefined;
-  /** Immutable. Name of the security profile resource. Format: organizations/{org}/securityProfiles/{profile} */
-  name?: string | undefined;
-  /** Output only. The time when revision was created. */
-  revisionCreateTime?: string | undefined;
   /** Output only. DEPRECATED: DO NOT USE The time when revision was published. Once published, the security profile revision cannot be updated further and can be attached to environments. */
   revisionPublishTime?: string | undefined;
+  /** Output only. The time when revision was created. */
+  revisionCreateTime?: string | undefined;
+  /** Immutable. Name of the security profile resource. Format: organizations/{org}/securityProfiles/{profile} */
+  name?: string | undefined;
+  /** List of profile scoring configs in this revision. */
+  scoringConfigs?: GoogleCloudApigeeV1SecurityProfileScoringConfigList | undefined;
+  /** Output only. Revision ID of the security profile. */
+  revisionId?: string | undefined;
+  /** Output only. The time when revision was updated. */
+  revisionUpdateTime?: string | undefined;
+  /** List of environments attached to security profile. */
+  environments?: GoogleCloudApigeeV1SecurityProfileEnvironmentList | undefined;
+  /** DEPRECATED: DO NOT USE Display name of the security profile. */
+  displayName?: string | undefined;
+  /** Description of the security profile. */
+  description?: string | undefined;
+  /** Required. Customized profile configuration that computes the security score. */
+  profileConfig?: GoogleCloudApigeeV1ProfileConfig | undefined;
+  /** Output only. Maximum security score that can be generated by this profile. */
+  maxScore?: number | undefined;
+  /** Output only. Minimum security score that can be generated by this profile. */
+  minScore?: number | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesRequest extends GoogleCloudApigeeV1SecurityProfile {
   /** Required. Name of organization. Format: organizations/{org} */
@@ -2752,21 +2752,22 @@ export interface CreateOrganizationsSecurityProfilesRequest extends GoogleCloudA
 }
 /** Represents a SecurityProfileEnvironmentAssociation resource. */
 export interface GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation {
+  /** DEPRECATED: DO NOT USE Revision ID of the security profile. */
+  securityProfileRevisionId?: string | undefined;
   /** Immutable. The environment ID that the profile is attached to, e.g. `prod`. This is the bare environment ID, not a full resource name; see b/288477507. */
   name?: string | undefined;
   /** Output only. The time when environment was attached to the security profile. */
   attachTime?: string | undefined;
-  /** DEPRECATED: DO NOT USE Revision ID of the security profile. */
-  securityProfileRevisionId?: string | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesEnvironmentsRequest extends GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation {
   /** Required. Name of organization and security profile ID. Format: organizations/{org}/securityProfiles/{profile} */
   parent: string;
 }
-export type GoogleCloudApigeeV1SecurityProfileV2RiskAssessmentTypeEnum =
-  | "RISK_ASSESSMENT_TYPE_UNSPECIFIED"
-  | "APIGEE"
-  | "API_HUB";
+export type GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigWeightEnum =
+  | "WEIGHT_UNSPECIFIED"
+  | "MINOR"
+  | "MODERATE"
+  | "MAJOR";
 export type GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigApiHubGatewayTypeArrayGatewayTypesItemEnum =
   | "API_HUB_GATEWAY_TYPE_UNSPECIFIED"
   | "APIGEE_X"
@@ -2785,32 +2786,39 @@ export interface GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigApiH
     | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigApiHubGatewayTypeArrayGatewayTypesItemEnumList
     | undefined;
 }
-export type GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigWeightEnum =
-  | "WEIGHT_UNSPECIFIED"
-  | "MINOR"
-  | "MODERATE"
-  | "MAJOR";
 /** The configuration definition for a specific assessment. */
 export interface GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfig {
-  /** Include only these Gateway Types. */
-  include?:
-    | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigApiHubGatewayTypeArray
-    | undefined;
   /** The weight of the assessment. */
   weight?:
     | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigWeightEnum
     | (string & {})
     | undefined;
+  /** Include only these Gateway Types. */
+  include?:
+    | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigApiHubGatewayTypeArray
+    | undefined;
 }
 export type GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigMap = {
   [key: string]: GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfig | undefined;
 };
+export type GoogleCloudApigeeV1SecurityProfileV2RiskAssessmentTypeEnum =
+  | "RISK_ASSESSMENT_TYPE_UNSPECIFIED"
+  | "APIGEE"
+  | "API_HUB";
 /** Security profile for risk assessment version 2. */
 export interface GoogleCloudApigeeV1SecurityProfileV2 {
-  /** Output only. Whether the security profile is google defined. */
-  googleDefined?: boolean | undefined;
   /** Output only. The time of the security profile creation. */
   createTime?: string | undefined;
+  /** Identifier. Name of the security profile v2 resource. Format: organizations/{org}/securityProfilesV2/{profile} */
+  name?: string | undefined;
+  /** Optional. The description of the security profile. */
+  description?: string | undefined;
+  /** Output only. Whether the security profile is google defined. */
+  googleDefined?: boolean | undefined;
+  /** Required. The configuration for each assessment in this profile. Key is the name/id of the assessment. */
+  profileAssessmentConfigs?:
+    | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigMap
+    | undefined;
   /** Optional. The risk assessment type of the security profile. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | GoogleCloudApigeeV1SecurityProfileV2RiskAssessmentTypeEnum
@@ -2818,14 +2826,6 @@ export interface GoogleCloudApigeeV1SecurityProfileV2 {
     | undefined;
   /** Output only. The time of the security profile update. */
   updateTime?: string | undefined;
-  /** Required. The configuration for each assessment in this profile. Key is the name/id of the assessment. */
-  profileAssessmentConfigs?:
-    | GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfigMap
-    | undefined;
-  /** Identifier. Name of the security profile v2 resource. Format: organizations/{org}/securityProfilesV2/{profile} */
-  name?: string | undefined;
-  /** Optional. The description of the security profile. */
-  description?: string | undefined;
 }
 export interface CreateOrganizationsSecurityProfilesV2Request extends GoogleCloudApigeeV1SecurityProfileV2 {
   /** Required. The security profile id. */
@@ -2834,54 +2834,54 @@ export interface CreateOrganizationsSecurityProfilesV2Request extends GoogleClou
   parent: string;
 }
 export interface CreateOrganizationsSharedflowsRequest extends GoogleApiHttpBody {
-  /** Optional. The ID of the space to associated with this shared flow. Any IAM policies applied to the space will affect access to this shared flow. Note that this field is only respected when creating a new shared flow. It has no effect when creating a new revision for an existing shared flow. */
-  space?: string | undefined;
-  /** Required. Must be set to either `import` or `validate`. */
-  action?: string | undefined;
   /** Required. The name of the parent organization under which to create the shared flow. Must be of the form: `organizations/{organization_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Required. The name to give the shared flow */
   name?: string | undefined;
+  /** Optional. The ID of the space to associated with this shared flow. Any IAM policies applied to the space will affect access to this shared flow. Note that this field is only respected when creating a new shared flow. It has no effect when creating a new revision for an existing shared flow. */
+  space?: string | undefined;
+  /** Required. Must be set to either `import` or `validate`. */
+  action?: string | undefined;
 }
 /** The metadata describing a shared flow revision. */
 export interface GoogleCloudApigeeV1SharedFlowRevision {
-  /** The resource ID of this revision. */
-  revision?: string | undefined;
+  /** Time at which this shared flow revision was created, in milliseconds since epoch. */
+  createdAt?: string | undefined;
+  /** A textual description of the shared flow revision. */
+  contextInfo?: string | undefined;
   /** Time at which this shared flow revision was most recently modified, in milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
+  /** A Key-Value map of metadata about this shared flow revision. */
+  entityMetaDataAsProperties?: StringMap | undefined;
+  /** The string "Application" */
+  type?: string | undefined;
+  /** The resource ID of this revision. */
+  revision?: string | undefined;
+  /** A list of the shared flow names included in this shared flow revision. */
+  sharedFlows?: StringList | undefined;
   /** The resource ID of the parent shared flow. */
   name?: string | undefined;
+  /** The version of the configuration schema to which this shared flow conforms. The only supported value currently is majorVersion 4 and minorVersion 0. This setting may be used in the future to enable evolution of the shared flow format. */
+  configurationVersion?: GoogleCloudApigeeV1ConfigVersion | undefined;
+  /** A list of the resources included in this shared flow revision formatted as "{type}://{name}". */
+  resources?: StringList | undefined;
+  /** The resource files included in this shared flow revision. */
+  resourceFiles?: GoogleCloudApigeeV1ResourceFiles | undefined;
+  /** A list of policy names included in this shared flow revision. */
+  policies?: StringList | undefined;
   /** The human readable name of this shared flow. */
   displayName?: string | undefined;
   /** Description of the shared flow revision. */
   description?: string | undefined;
-  /** The version of the configuration schema to which this shared flow conforms. The only supported value currently is majorVersion 4 and minorVersion 0. This setting may be used in the future to enable evolution of the shared flow format. */
-  configurationVersion?: GoogleCloudApigeeV1ConfigVersion | undefined;
-  /** A list of the shared flow names included in this shared flow revision. */
-  sharedFlows?: StringList | undefined;
-  /** A Key-Value map of metadata about this shared flow revision. */
-  entityMetaDataAsProperties?: StringMap | undefined;
-  /** Time at which this shared flow revision was created, in milliseconds since epoch. */
-  createdAt?: string | undefined;
-  /** The resource files included in this shared flow revision. */
-  resourceFiles?: GoogleCloudApigeeV1ResourceFiles | undefined;
-  /** The string "Application" */
-  type?: string | undefined;
-  /** A textual description of the shared flow revision. */
-  contextInfo?: string | undefined;
-  /** A list of policy names included in this shared flow revision. */
-  policies?: StringList | undefined;
-  /** A list of the resources included in this shared flow revision formatted as "{type}://{name}". */
-  resources?: StringList | undefined;
 }
 /** `ApiCategory` represents an API category. [Catalog items](/apigee/docs/reference/apis/apigee/rest/v1/organizations.sites.apidocs) can be tagged with API categories; users viewing the API catalog in the portal will have the option to browse the catalog by category. */
 export interface GoogleCloudApigeeV1ApiCategory {
-  /** Name of the category. */
-  name?: string | undefined;
   /** ID of the category (a UUID). */
   id?: string | undefined;
   /** Name of the portal. */
   siteId?: string | undefined;
+  /** Name of the category. */
+  name?: string | undefined;
   /** Time the category was last modified in milliseconds since epoch. */
   updateTime?: string | undefined;
 }
@@ -2891,53 +2891,53 @@ export interface CreateOrganizationsSitesApicategoriesRequest extends GoogleClou
 }
 /** The API category resource wrapped with response status, error_code, etc. */
 export interface GoogleCloudApigeeV1ApiCategoryResponse {
-  /** Description of the operation. */
-  message?: string | undefined;
-  /** The API category resource. */
-  data?: GoogleCloudApigeeV1ApiCategory | undefined;
   /** Unique error code for the request, if any. */
   errorCode?: string | undefined;
-  /** Unique ID of the request. */
-  requestId?: string | undefined;
+  /** The API category resource. */
+  data?: GoogleCloudApigeeV1ApiCategory | undefined;
   /** Status of the operation. */
   status?: string | undefined;
+  /** Unique ID of the request. */
+  requestId?: string | undefined;
+  /** Description of the operation. */
+  message?: string | undefined;
 }
 /** `ApiDoc` represents an API catalog item. Catalog items are used in two ways in a portal: - Users can browse and interact with a visual representation of the API documentation - The `api_product_name` field provides a link to a backing [API product] (/apigee/docs/reference/apis/apigee/rest/v1/organizations.apiproducts). Through this link, portal users can create and manage developer apps linked to one or more API products. */
 export interface GoogleCloudApigeeV1ApiDoc {
-  /** Optional. Whether a callback URL is required when this catalog item's API product is enabled in a developer app. When true, a portal user will be required to input a URL when managing the app (this is typically used for the app's OAuth flow). */
-  requireCallbackUrl?: boolean | undefined;
-  /** Optional. Location of the image used for the catalog item in the catalog. This can be either an image with an external URL or a file path for [image files stored in the portal](/apigee/docs/api-platform/publish/portal/portal-files"), for example, `/files/book-tree.jpg`. When specifying the URL of an external image, the image won't be uploaded to your assets; additionally, loading the image in the integrated portal will be subject to its availability, which may be blocked or restricted by [content security policies](/apigee/docs/api-platform/publish/portal/csp). Max length of file path is 2,083 characters. */
-  imageUrl?: string | undefined;
-  /** Output only. The ID of the catalog item. */
-  id?: string | undefined;
-  /** Optional. Boolean flag that manages user access to the catalog item. When true, the catalog item has public visibility and can be viewed anonymously; otherwise, only registered users may view it. Note: when the parent portal is enrolled in the [audience management feature](https://cloud.google.com/apigee/docs/api-platform/publish/portal/portal-audience#enrolling_in_the_beta_release_of_the_audience_management_feature), and this flag is set to false, visibility is set to an indeterminate state and must be explicitly specified in the management UI (see [Manage the visibility of an API in your portal](https://cloud.google.com/apigee/docs/api-platform/publish/portal/publish-apis#visibility)). Additionally, when enrolled in the audience management feature, updates to this flag will be ignored as visibility permissions must be updated in the management UI. */
-  anonAllowed?: boolean | undefined;
-  /** Optional. The IDs of the API categories to which this catalog item belongs. */
-  categoryIds?: StringList | undefined;
-  /** Optional. Denotes whether the catalog item is published to the portal or is in a draft state. When the parent portal is enrolled in the [audience management feature](https://cloud.google.com/apigee/docs/api-platform/publish/portal/portal-audience#enrolling_in_the_beta_release_of_the_audience_management_feature), the visibility can be set to public on creation by setting the anonAllowed flag to true or further managed in the management UI (see [Manage the visibility of an API in your portal](https://cloud.google.com/apigee/docs/api-platform/publish/portal/publish-apis#visibility)) before it can be visible to any users. If not enrolled in the audience management feature, the visibility is managed by the `anonAllowed` flag. */
-  published?: boolean | undefined;
-  /** Optional. DEPRECATED: use the `published` field instead */
-  visibility?: boolean | undefined;
   /** Required. Immutable. The `name` field of the associated [API product](/apigee/docs/reference/apis/apigee/rest/v1/organizations.apiproducts). A portal may have only one catalog item associated with a given API product. */
   apiProductName?: string | undefined;
-  /** Optional. Immutable. DEPRECATED: use the `apiProductName` field instead */
-  edgeAPIProductName?: string | undefined;
-  /** Output only. Time the catalog item was last modified in milliseconds since epoch. */
-  modified?: string | undefined;
+  /** Output only. The ID of the catalog item. */
+  id?: string | undefined;
   /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
   graphqlSchemaDisplayName?: string | undefined;
+  /** Optional. DEPRECATED: use the `published` field instead */
+  visibility?: boolean | undefined;
+  /** Output only. The ID of the parent portal. */
+  siteId?: string | undefined;
+  /** Optional. Denotes whether the catalog item is published to the portal or is in a draft state. When the parent portal is enrolled in the [audience management feature](https://cloud.google.com/apigee/docs/api-platform/publish/portal/portal-audience#enrolling_in_the_beta_release_of_the_audience_management_feature), the visibility can be set to public on creation by setting the anonAllowed flag to true or further managed in the management UI (see [Manage the visibility of an API in your portal](https://cloud.google.com/apigee/docs/api-platform/publish/portal/publish-apis#visibility)) before it can be visible to any users. If not enrolled in the audience management feature, the visibility is managed by the `anonAllowed` flag. */
+  published?: boolean | undefined;
+  /** Optional. Whether a callback URL is required when this catalog item's API product is enabled in a developer app. When true, a portal user will be required to input a URL when managing the app (this is typically used for the app's OAuth flow). */
+  requireCallbackUrl?: boolean | undefined;
+  /** Optional. Immutable. DEPRECATED: use the `apiProductName` field instead */
+  edgeAPIProductName?: string | undefined;
+  /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
+  graphqlEndpointUrl?: string | undefined;
+  /** Optional. Boolean flag that manages user access to the catalog item. When true, the catalog item has public visibility and can be viewed anonymously; otherwise, only registered users may view it. Note: when the parent portal is enrolled in the [audience management feature](https://cloud.google.com/apigee/docs/api-platform/publish/portal/portal-audience#enrolling_in_the_beta_release_of_the_audience_management_feature), and this flag is set to false, visibility is set to an indeterminate state and must be explicitly specified in the management UI (see [Manage the visibility of an API in your portal](https://cloud.google.com/apigee/docs/api-platform/publish/portal/publish-apis#visibility)). Additionally, when enrolled in the audience management feature, updates to this flag will be ignored as visibility permissions must be updated in the management UI. */
+  anonAllowed?: boolean | undefined;
+  /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
+  graphqlSchema?: string | undefined;
+  /** Optional. Location of the image used for the catalog item in the catalog. This can be either an image with an external URL or a file path for [image files stored in the portal](/apigee/docs/api-platform/publish/portal/portal-files"), for example, `/files/book-tree.jpg`. When specifying the URL of an external image, the image won't be uploaded to your assets; additionally, loading the image in the integrated portal will be subject to its availability, which may be blocked or restricted by [content security policies](/apigee/docs/api-platform/publish/portal/csp). Max length of file path is 2,083 characters. */
+  imageUrl?: string | undefined;
+  /** Output only. Time the catalog item was last modified in milliseconds since epoch. */
+  modified?: string | undefined;
+  /** Optional. DEPRECATED: DO NOT USE */
+  specId?: string | undefined;
+  /** Optional. The IDs of the API categories to which this catalog item belongs. */
+  categoryIds?: StringList | undefined;
   /** Optional. Description of the catalog item. Max length is 10,000 characters. */
   description?: string | undefined;
   /** Required. The user-facing name of the catalog item. `title` must be a non-empty string with a max length of 255 characters. */
   title?: string | undefined;
-  /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
-  graphqlEndpointUrl?: string | undefined;
-  /** Output only. The ID of the parent portal. */
-  siteId?: string | undefined;
-  /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
-  graphqlSchema?: string | undefined;
-  /** Optional. DEPRECATED: DO NOT USE */
-  specId?: string | undefined;
 }
 export interface CreateOrganizationsSitesApidocsRequest extends GoogleCloudApigeeV1ApiDoc {
   /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
@@ -2945,40 +2945,40 @@ export interface CreateOrganizationsSitesApidocsRequest extends GoogleCloudApige
 }
 /** The catalog item resource wrapped with response status, error_code, etc. */
 export interface GoogleCloudApigeeV1ApiDocResponse {
-  /** Unique error code for the request, if any. */
-  errorCode?: string | undefined;
-  /** Status of the operation. */
-  status?: string | undefined;
-  /** The catalog item resource. */
-  data?: GoogleCloudApigeeV1ApiDoc | undefined;
   /** Unique ID of the request. */
   requestId?: string | undefined;
+  /** The catalog item resource. */
+  data?: GoogleCloudApigeeV1ApiDoc | undefined;
+  /** Status of the operation. */
+  status?: string | undefined;
+  /** Unique error code for the request, if any. */
+  errorCode?: string | undefined;
   /** Description of the operation. */
   message?: string | undefined;
 }
 /** Organization space resource. */
 export interface GoogleCloudApigeeV1Space {
+  /** Optional. Display name of the space. */
+  displayName?: string | undefined;
+  /** Output only. Last modified timestamp of the space. */
+  updateTime?: string | undefined;
   /** Output only. Create timestamp of the space. */
   createTime?: string | undefined;
   /** Output only. Identifier. Id of the space. This field is used as the resource name, and must follow [AIP-122](https://google.aip.dev/122) guidelines. */
   name?: string | undefined;
-  /** Output only. Last modified timestamp of the space. */
-  updateTime?: string | undefined;
-  /** Optional. Display name of the space. */
-  displayName?: string | undefined;
 }
 export interface CreateOrganizationsSpacesRequest extends GoogleCloudApigeeV1Space {
-  /** Required. Resource ID of the space. */
-  spaceId?: string | undefined;
   /** Required. Name of the Google Cloud project in which to associate the Apigee space. Pass the information as a query parameter using the following structure in your request: `organizations/` */
   parent: string;
+  /** Required. Resource ID of the space. */
+  spaceId?: string | undefined;
 }
 /** Request for CreditAppGroupBalance. */
 export interface GoogleCloudApigeeV1CreditAppGroupBalanceRequest {
-  /** Required. Each transaction_id uniquely identifies a credit balance request. If multiple requests are received with the same transaction_id, only one of them will be considered. */
-  transactionId?: string | undefined;
   /** Required. The amount of money to be credited. The wallet corresponding to the currency specified within `transaction_amount` will be updated. For example, if you specified `currency_code` within `transaction_amount` as "USD", then the amount would be added to the wallet which has the "USD" currency or if no such wallet exists, a new wallet will be created with the "USD" currency. */
   transactionAmount?: GoogleTypeMoney | undefined;
+  /** Required. Each transaction_id uniquely identifies a credit balance request. If multiple requests are received with the same transaction_id, only one of them will be considered. */
+  transactionId?: string | undefined;
 }
 export interface CreditOrganizationsAppgroupsBalanceRequest extends GoogleCloudApigeeV1CreditAppGroupBalanceRequest {
   /** Required. Account balance for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/balance` */
@@ -3041,12 +3041,12 @@ export interface DeleteOrganizationsApisRequest {
 }
 /** Metadata common to many entities in this API. */
 export interface GoogleCloudApigeeV1EntityMetadata {
+  /** The type of entity described */
+  subType?: string | undefined;
   /** Time at which the API proxy was created, in milliseconds since epoch. */
   createdAt?: string | undefined;
   /** Time at which the API proxy was most recently modified, in milliseconds since epoch. */
   lastModifiedAt?: string | undefined;
-  /** The type of entity described */
-  subType?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApiProxyApiProxyTypeEnum =
   | "API_PROXY_TYPE_UNSPECIFIED"
@@ -3054,22 +3054,22 @@ export type GoogleCloudApigeeV1ApiProxyApiProxyTypeEnum =
   | "CONFIGURABLE";
 /** Metadata describing the API proxy */
 export interface GoogleCloudApigeeV1ApiProxy {
+  /** Output only. Name of the API proxy. */
+  name?: string | undefined;
+  /** Output only. The id of the most recently created revision for this api proxy. */
+  latestRevisionId?: string | undefined;
+  /** Output only. Metadata describing the API proxy. */
+  metaData?: GoogleCloudApigeeV1EntityMetadata | undefined;
   /** Output only. List of revisions defined for the API proxy. */
   revision?: StringList | undefined;
   /** Output only. Whether this proxy is read-only. A read-only proxy cannot have new revisions created through calls to CreateApiProxyRevision. A proxy is read-only if it was generated by an archive. */
   readOnly?: boolean | undefined;
-  /** Output only. Name of the API proxy. */
-  name?: string | undefined;
-  /** Output only. Metadata describing the API proxy. */
-  metaData?: GoogleCloudApigeeV1EntityMetadata | undefined;
-  /** Optional. The id of the space this proxy is associated with. Any IAM policies applied to the space will control access to this proxy. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  space?: string | undefined;
-  /** Output only. The id of the most recently created revision for this api proxy. */
-  latestRevisionId?: string | undefined;
   /** Output only. The type of the API proxy. */
   apiProxyType?: GoogleCloudApigeeV1ApiProxyApiProxyTypeEnum | (string & {}) | undefined;
   /** User labels applied to this API Proxy. */
   labels?: StringMap | undefined;
+  /** Optional. The id of the space this proxy is associated with. Any IAM policies applied to the space will control access to this proxy. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  space?: string | undefined;
 }
 export interface DeleteOrganizationsApisKeyvaluemapsRequest {
   /** Required. Name of the key value map. Use the following structure in your request: `organizations/{org}/apis/{api}/keyvaluemaps/{keyvaluemap}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -3176,12 +3176,12 @@ export interface DeleteOrganizationsEnvironmentsReferencesRequest {
   name: string;
 }
 export interface DeleteOrganizationsEnvironmentsResourcefilesRequest {
-  /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
-  parent: string;
-  /** Required. ID of the resource file to delete. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
-  name: string;
   /** Required. Resource file type. {{ resource_file_type }} */
   type: string;
+  /** Required. ID of the resource file to delete. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
+  name: string;
+  /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
+  parent: string;
 }
 export interface DeleteOrganizationsEnvironmentsSecurityActionsRequest {
   /** Required. The name of the security action to delete. Format: `organizations/{org}/environment/{env}/securityActions/{security_action}` */
@@ -3253,13 +3253,13 @@ export type DeleteOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface DeleteOrganizationsSecurityProfilesV2Request {
+  /** Required. The name of the security profile v2 to delete. Format: `organizations/{org}/securityProfilesV2/{profile}` */
+  name: string;
   /** Optional. The risk assessment type of the security profile. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | DeleteOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum
     | (string & {})
     | undefined;
-  /** Required. The name of the security profile v2 to delete. Format: `organizations/{org}/securityProfilesV2/{profile}` */
-  name: string;
 }
 export interface DeleteOrganizationsSharedflowsRequest {
   /** Required. shared flow name of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -3269,14 +3269,14 @@ export interface DeleteOrganizationsSharedflowsRequest {
 export interface GoogleCloudApigeeV1SharedFlow {
   /** The id of the most recently created revision for this shared flow. */
   latestRevisionId?: string | undefined;
-  /** A list of revisions of this shared flow. */
-  revision?: StringList | undefined;
-  /** The ID of the shared flow. */
-  name?: string | undefined;
-  /** Optional. The ID of the space associated with this shared flow. Any IAM policies applied to the space will control access to this shared flow. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  space?: string | undefined;
   /** Metadata describing the shared flow. */
   metaData?: GoogleCloudApigeeV1EntityMetadata | undefined;
+  /** A list of revisions of this shared flow. */
+  revision?: StringList | undefined;
+  /** Optional. The ID of the space associated with this shared flow. Any IAM policies applied to the space will control access to this shared flow. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  space?: string | undefined;
+  /** The ID of the shared flow. */
+  name?: string | undefined;
 }
 export interface DeleteOrganizationsSharedflowsRevisionsRequest {
   /** Required. The name of the shared flow revision to delete. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the Shared Flow resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -3288,14 +3288,14 @@ export interface DeleteOrganizationsSitesApicategoriesRequest {
 }
 /** Response for certain delete operations. */
 export interface GoogleCloudApigeeV1DeleteResponse {
-  /** Unique error code for the request, if any. */
-  errorCode?: string | undefined;
-  /** Google Cloud name of deleted resource. */
-  gcpResource?: string | undefined;
   /** Unique ID of the request. */
   requestId?: string | undefined;
   /** Status of the operation. */
   status?: string | undefined;
+  /** Unique error code for the request, if any. */
+  errorCode?: string | undefined;
+  /** Google Cloud name of deleted resource. */
+  gcpResource?: string | undefined;
   /** Description of the operation. */
   message?: string | undefined;
 }
@@ -3308,34 +3308,51 @@ export interface DeleteOrganizationsSpacesRequest {
   name: string;
 }
 export interface DeployOrganizationsEnvironmentsApisRevisionsRequest {
+  /** Flag that specifies whether the new deployment replaces other deployed revisions of the API proxy in the environment. Set `override` to `true` to replace other deployed revisions. By default, `override` is `false` and the deployment is rejected if other revisions of the API proxy are deployed in the environment. */
+  override?: boolean | undefined;
+  /** Required. Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource being deployed has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  name: string;
   /** Google Cloud IAM service account. The service account represents the identity of the deployed proxy, and determines what permissions it has. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`. */
   serviceAccount?: string | undefined;
   /** Flag that specifies whether to enable sequenced rollout. If set to `true`, the routing rules for this deployment and the environment changes to add the deployment will be rolled out in a safe order. This reduces the risk of downtime that could be caused by changing the environment group's routing before the new destination for the affected traffic is ready to receive it. This should only be necessary if the new deployment will be capturing traffic from another environment under a shared environment group or if traffic will be rerouted to a different environment due to a base path removal. The generateDeployChangeReport API may be used to examine routing changes before issuing the deployment request, and its response will indicate if a sequenced rollout is recommended for the deployment. */
   sequencedRollout?: boolean | undefined;
-  /** Required. Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource being deployed has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  name: string;
-  /** Flag that specifies whether the new deployment replaces other deployed revisions of the API proxy in the environment. Set `override` to `true` to replace other deployed revisions. By default, `override` is `false` and the deployment is rejected if other revisions of the API proxy are deployed in the environment. */
-  override?: boolean | undefined;
 }
-export type GoogleCloudApigeeV1DeploymentProxyDeploymentTypeEnum =
-  | "PROXY_DEPLOYMENT_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "EXTENSIBLE";
 export type GoogleCloudApigeeV1DeploymentStateEnum =
   | "RUNTIME_STATE_UNSPECIFIED"
   | "READY"
   | "PROGRESSING"
   | "ERROR";
+export interface GoogleCloudApigeeV1PodStatus {
+  /** Human-readable message associated with the status code. */
+  statusCodeDetails?: string | undefined;
+  /** Time the deployment status was reported in milliseconds since epoch. */
+  deploymentStatusTime?: string | undefined;
+  /** Version of the application running in the pod. */
+  appVersion?: string | undefined;
+  /** Code associated with the deployment status. */
+  statusCode?: string | undefined;
+  /** Name of the pod which is reporting the status. */
+  podName?: string | undefined;
+  /** Overall status of the pod (not this specific deployment). Valid values include: - `active`: Up to date. - `stale` : Recently out of date. Pods that have not reported status in a long time are excluded from the output. */
+  podStatus?: string | undefined;
+  /** Status of the deployment. Valid values include: - `deployed`: Successful. - `error` : Failed. - `pending` : Pod has not yet reported on the deployment. */
+  deploymentStatus?: string | undefined;
+  /** Time the proxy was deployed in milliseconds since epoch. */
+  deploymentTime?: string | undefined;
+  /** Time the pod status was reported in milliseconds since epoch. */
+  podStatusTime?: string | undefined;
+}
+export type GoogleCloudApigeeV1PodStatusList = Array<GoogleCloudApigeeV1PodStatus>;
 /** Route deployed in the ingress routing table. */
 export interface GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRoute {
+  /** Base path in the routing table. */
+  basepath?: string | undefined;
   /** Environment group where this route is installed. */
   envgroup?: string | undefined;
   /** Percentage of ingress replicas reporting this route. */
   percentage?: number | undefined;
   /** Destination environment. This will be empty if the route is not yet reported. */
   environment?: string | undefined;
-  /** Base path in the routing table. */
-  basepath?: string | undefined;
 }
 export type GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRouteList =
   Array<GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRoute>;
@@ -3350,47 +3367,29 @@ export type GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRevisionList =
   Array<GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRevision>;
 /** The status of a deployment as reported by a single instance. */
 export interface GoogleCloudApigeeV1InstanceDeploymentStatus {
-  /** ID of the instance reporting the status. */
-  instance?: string | undefined;
   /** Current routes deployed in the ingress routing table. A route which is missing will appear in `missing_routes`. */
   deployedRoutes?: GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRouteList | undefined;
+  /** ID of the instance reporting the status. */
+  instance?: string | undefined;
   /** Revisions currently deployed in MPs. */
   deployedRevisions?: GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRevisionList | undefined;
 }
 export type GoogleCloudApigeeV1InstanceDeploymentStatusList =
   Array<GoogleCloudApigeeV1InstanceDeploymentStatus>;
-export type GoogleRpcStatusList = Array<GoogleRpcStatus>;
-export interface GoogleCloudApigeeV1PodStatus {
-  /** Status of the deployment. Valid values include: - `deployed`: Successful. - `error` : Failed. - `pending` : Pod has not yet reported on the deployment. */
-  deploymentStatus?: string | undefined;
-  /** Code associated with the deployment status. */
-  statusCode?: string | undefined;
-  /** Version of the application running in the pod. */
-  appVersion?: string | undefined;
-  /** Overall status of the pod (not this specific deployment). Valid values include: - `active`: Up to date. - `stale` : Recently out of date. Pods that have not reported status in a long time are excluded from the output. */
-  podStatus?: string | undefined;
-  /** Time the pod status was reported in milliseconds since epoch. */
-  podStatusTime?: string | undefined;
-  /** Human-readable message associated with the status code. */
-  statusCodeDetails?: string | undefined;
-  /** Time the deployment status was reported in milliseconds since epoch. */
-  deploymentStatusTime?: string | undefined;
-  /** Name of the pod which is reporting the status. */
-  podName?: string | undefined;
-  /** Time the proxy was deployed in milliseconds since epoch. */
-  deploymentTime?: string | undefined;
-}
-export type GoogleCloudApigeeV1PodStatusList = Array<GoogleCloudApigeeV1PodStatus>;
+export type GoogleCloudApigeeV1DeploymentProxyDeploymentTypeEnum =
+  | "PROXY_DEPLOYMENT_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "EXTENSIBLE";
 /** Tuple representing a base path and the deployment containing it. */
 export interface GoogleCloudApigeeV1DeploymentChangeReportRoutingDeployment {
   /** Name of the deployed API proxy revision containing the base path. */
   apiProxy?: string | undefined;
   /** Base path receiving traffic. */
   basepath?: string | undefined;
-  /** Name of the environment in which the proxy is deployed. */
-  environment?: string | undefined;
   /** Name of the deployed API proxy revision containing the base path. */
   revision?: string | undefined;
+  /** Name of the environment in which the proxy is deployed. */
+  environment?: string | undefined;
 }
 /** Describes a routing conflict that may cause a deployment not to receive traffic at some base path. */
 export interface GoogleCloudApigeeV1DeploymentChangeReportRoutingConflict {
@@ -3403,38 +3402,39 @@ export interface GoogleCloudApigeeV1DeploymentChangeReportRoutingConflict {
 }
 export type GoogleCloudApigeeV1DeploymentChangeReportRoutingConflictList =
   Array<GoogleCloudApigeeV1DeploymentChangeReportRoutingConflict>;
+export type GoogleRpcStatusList = Array<GoogleRpcStatus>;
 /** Deployment represents a deployment of an API proxy or shared flow. */
 export interface GoogleCloudApigeeV1Deployment {
-  /** The full resource name of Cloud IAM Service Account that this deployment is using, eg, `projects/-/serviceAccounts/{email}`. */
-  serviceAccount?: string | undefined;
-  /** Output only. The type of the deployment (standard or extensible) Deployed proxy revision will be marked as extensible in following 2 cases. 1. The deployed proxy revision uses extensible policies. 2. If a environment supports flowhooks and flow hook is configured. */
-  proxyDeploymentType?: GoogleCloudApigeeV1DeploymentProxyDeploymentTypeEnum | undefined;
   /** Current state of the deployment. **Note**: This field is displayed only when viewing deployment status. */
   state?: GoogleCloudApigeeV1DeploymentStateEnum | undefined;
-  /** Status reported by each runtime instance. **Note**: This field is displayed only when viewing deployment status. */
-  instances?: GoogleCloudApigeeV1InstanceDeploymentStatusList | undefined;
+  /** Status reported by runtime pods. **Note**: **This field is deprecated**. Runtime versions 1.3 and above report instance level status rather than pod status. */
+  pods?: GoogleCloudApigeeV1PodStatusList | undefined;
+  /** Time the API proxy was marked `deployed` in the control plane in millisconds since epoch. */
+  deployStartTime?: string | undefined;
   /** Environment. */
   environment?: string | undefined;
+  /** The full resource name of Cloud IAM Service Account that this deployment is using, eg, `projects/-/serviceAccounts/{email}`. */
+  serviceAccount?: string | undefined;
+  /** Status reported by each runtime instance. **Note**: This field is displayed only when viewing deployment status. */
+  instances?: GoogleCloudApigeeV1InstanceDeploymentStatusList | undefined;
+  /** Output only. The type of the deployment (standard or extensible) Deployed proxy revision will be marked as extensible in following 2 cases. 1. The deployed proxy revision uses extensible policies. 2. If a environment supports flowhooks and flow hook is configured. */
+  proxyDeploymentType?: GoogleCloudApigeeV1DeploymentProxyDeploymentTypeEnum | undefined;
+  /** Conflicts in the desired state routing configuration. The presence of conflicts does not cause the state to be `ERROR`, but it will mean that some of the deployment's base paths are not routed to its environment. If the conflicts change, the state will transition to `PROGRESSING` until the latest configuration is rolled out to all instances. **Note**: This field is displayed only when viewing deployment status. */
+  routeConflicts?: GoogleCloudApigeeV1DeploymentChangeReportRoutingConflictList | undefined;
+  /** API proxy. */
+  apiProxy?: string | undefined;
   /** API proxy revision. */
   revision?: string | undefined;
   /** Errors reported for this deployment. Populated only when state == ERROR. **Note**: This field is displayed only when viewing deployment status. */
   errors?: GoogleRpcStatusList | undefined;
-  /** Time the API proxy was marked `deployed` in the control plane in millisconds since epoch. */
-  deployStartTime?: string | undefined;
-  /** Status reported by runtime pods. **Note**: **This field is deprecated**. Runtime versions 1.3 and above report instance level status rather than pod status. */
-  pods?: GoogleCloudApigeeV1PodStatusList | undefined;
-  /** API proxy. */
-  apiProxy?: string | undefined;
-  /** Conflicts in the desired state routing configuration. The presence of conflicts does not cause the state to be `ERROR`, but it will mean that some of the deployment's base paths are not routed to its environment. If the conflicts change, the state will transition to `PROGRESSING` until the latest configuration is rolled out to all instances. **Note**: This field is displayed only when viewing deployment status. */
-  routeConflicts?: GoogleCloudApigeeV1DeploymentChangeReportRoutingConflictList | undefined;
 }
 export interface DeployOrganizationsEnvironmentsSharedflowsRevisionsRequest {
   /** Flag that specifies whether the new deployment replaces other deployed revisions of the shared flow in the environment. Set `override` to `true` to replace other deployed revisions. By default, `override` is `false` and the deployment is rejected if other revisions of the shared flow are deployed in the environment. */
   override?: boolean | undefined;
-  /** Google Cloud IAM service account. The service account represents the identity of the deployed proxy, and determines what permissions it has. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`. */
-  serviceAccount?: string | undefined;
   /** Required. Name of the shared flow revision to deploy in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}/revisions/{rev}` If the shared flow resource being deployed has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
+  /** Google Cloud IAM service account. The service account represents the identity of the deployed proxy, and determines what permissions it has. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`. */
+  serviceAccount?: string | undefined;
 }
 export interface DetachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooksRequest {
   /** Required. Name of the flow hook to detach in the following format: `organizations/{org}/environments/{env}/flowhooks/{flowhook}` */
@@ -3484,12 +3484,12 @@ export interface GenerateDeployChangeReportOrganizationsEnvironmentsApisRevision
 }
 /** A message type used to describe a single precondition failure. */
 export interface GoogleRpcPreconditionFailureViolation {
-  /** The type of PreconditionFailure. We recommend using a service-specific enum type to define the supported precondition violation subjects. For example, "TOS" for "Terms of Service violation". */
-  type?: string | undefined;
   /** The subject, relative to the type, that failed. For example, "google.com/cloud" relative to the "TOS" type would indicate which terms of service is being referenced. */
   subject?: string | undefined;
   /** A description of how the precondition failed. Developers can use this description to understand how to fix the failure. For example: "Terms of service not accepted". */
   description?: string | undefined;
+  /** The type of PreconditionFailure. We recommend using a service-specific enum type to define the supported precondition violation subjects. For example, "TOS" for "Terms of Service violation". */
+  type?: string | undefined;
 }
 export type GoogleRpcPreconditionFailureViolationList =
   Array<GoogleRpcPreconditionFailureViolation>;
@@ -3502,14 +3502,14 @@ export interface GoogleRpcPreconditionFailure {
 export interface GoogleCloudApigeeV1DeploymentChangeReportRoutingChange {
   /** Base path/deployment that may stop receiving some traffic. */
   fromDeployment?: GoogleCloudApigeeV1DeploymentChangeReportRoutingDeployment | undefined;
-  /** Set to `true` if using sequenced rollout would make this routing change safer. **Note**: This does not necessarily imply that automated sequenced rollout mode is supported for the operation. */
-  shouldSequenceRollout?: boolean | undefined;
-  /** Human-readable description of this routing change. */
-  description?: string | undefined;
   /** Name of the environment group affected by this routing change. */
   environmentGroup?: string | undefined;
   /** Base path/deployment that may start receiving that traffic. May be null if no deployment is able to receive the traffic. */
   toDeployment?: GoogleCloudApigeeV1DeploymentChangeReportRoutingDeployment | undefined;
+  /** Set to `true` if using sequenced rollout would make this routing change safer. **Note**: This does not necessarily imply that automated sequenced rollout mode is supported for the operation. */
+  shouldSequenceRollout?: boolean | undefined;
+  /** Human-readable description of this routing change. */
+  description?: string | undefined;
 }
 export type GoogleCloudApigeeV1DeploymentChangeReportRoutingChangeList =
   Array<GoogleCloudApigeeV1DeploymentChangeReportRoutingChange>;
@@ -3573,16 +3573,16 @@ export interface GetApiSecurityRuntimeConfigOrganizationsEnvironmentsRequest {
 }
 /** Response for GetApiSecurityRuntimeConfig[EnvironmentService.GetApiSecurityRuntimeConfig]. */
 export interface GoogleCloudApigeeV1ApiSecurityRuntimeConfig {
-  /** Name of the environment API Security Runtime configuration resource. Format: `organizations/{org}/environments/{env}/apiSecurityRuntimeConfig` */
-  name?: string | undefined;
-  /** Time that the API Security Runtime configuration was updated. */
-  updateTime?: string | undefined;
   /** Unique ID for the API Security Runtime configuration. The ID will only change if the environment is deleted and recreated. */
   uid?: string | undefined;
-  /** A list of up to 5 Cloud Storage Blobs that contain SecurityActions. */
-  location?: StringList | undefined;
+  /** Time that the API Security Runtime configuration was updated. */
+  updateTime?: string | undefined;
+  /** Name of the environment API Security Runtime configuration resource. Format: `organizations/{org}/environments/{env}/apiSecurityRuntimeConfig` */
+  name?: string | undefined;
   /** Revision ID of the API Security Runtime configuration. The higher the value, the more recently the configuration was deployed. */
   revisionId?: string | undefined;
+  /** A list of up to 5 Cloud Storage Blobs that contain SecurityActions. */
+  location?: StringList | undefined;
 }
 export interface GetBalanceOrganizationsAppgroupsRequest {
   /** Required. Account balance for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/balance` */
@@ -3606,55 +3606,39 @@ export interface GoogleCloudApigeeV1ControlPlaneAccess {
   name?: string | undefined;
   /** Optional. Array of service accounts to grant access to control plane resources (for the Synchronizer component). The service accounts must have **Apigee Synchronizer Manager** role. See also [Create service accounts](https://cloud.google.com/apigee/docs/hybrid/latest/sa-about#create-the-service-accounts). */
   synchronizerIdentities?: StringList | undefined;
-  /** Optional. Array of service accounts authorized to publish analytics data to the control plane (for the Message Processor component). */
-  analyticsPublisherIdentities?: StringList | undefined;
   /** Optional. Service accounts granted access to control plane resources for the apigee-watcher component. */
   watcherIdentities?: StringList | undefined;
+  /** Optional. Array of service accounts authorized to publish analytics data to the control plane (for the Message Processor component). */
+  analyticsPublisherIdentities?: StringList | undefined;
 }
 export interface GetDebugmaskOrganizationsEnvironmentsRequest {
   /** Required. Name of the debug mask. Use the following structure in your request: `organizations/{org}/environments/{env}/debugmask`. */
   name: string;
 }
 export interface GoogleCloudApigeeV1DebugMask {
-  /** List of XPaths that specify the XML elements to be filtered from XML request message payloads. */
-  requestXPaths?: StringList | undefined;
-  /** List of JSON paths that specify the JSON elements to be filtered from JSON payloads in error flows. */
-  faultJSONPaths?: StringList | undefined;
-  /** List of JSON paths that specify the JSON elements to be filtered from JSON request message payloads. */
-  requestJSONPaths?: StringList | undefined;
   /** List of variables that should be masked from the debug output. */
   variables?: StringList | undefined;
-  /** List of JSON paths that specify the JSON elements to be filtered from JSON response message payloads. */
-  responseJSONPaths?: StringList | undefined;
-  /** List of XPaths that specify the XML elements to be filtered from XML payloads in error flows. */
-  faultXPaths?: StringList | undefined;
-  /** List of XPaths that specify the XML elements to be filtered from XML response message payloads. */
-  responseXPaths?: StringList | undefined;
   /** Name of the debug mask. */
   name?: string | undefined;
+  /** List of JSON paths that specify the JSON elements to be filtered from JSON response message payloads. */
+  responseJSONPaths?: StringList | undefined;
+  /** List of JSON paths that specify the JSON elements to be filtered from JSON payloads in error flows. */
+  faultJSONPaths?: StringList | undefined;
+  /** List of XPaths that specify the XML elements to be filtered from XML response message payloads. */
+  responseXPaths?: StringList | undefined;
+  /** List of JSON paths that specify the JSON elements to be filtered from JSON request message payloads. */
+  requestJSONPaths?: StringList | undefined;
   /** Map of namespaces to URIs. */
   namespaces?: StringMap | undefined;
+  /** List of XPaths that specify the XML elements to be filtered from XML payloads in error flows. */
+  faultXPaths?: StringList | undefined;
+  /** List of XPaths that specify the XML elements to be filtered from XML request message payloads. */
+  requestXPaths?: StringList | undefined;
 }
 export interface GetDeployedConfigOrganizationsEnvironmentsRequest {
   /** Required. Name of the environment deployed configuration resource. Use the following structure in your request: `organizations/{org}/environments/{env}/deployedConfig` */
   name: string;
 }
-export interface GoogleCloudApigeeV1FlowHookConfig {
-  /** Name of the shared flow to invoke in the following format: `organizations/{org}/sharedflows/{sharedflow}` */
-  sharedFlowName?: string | undefined;
-  /** Name of the flow hook in the following format: `organizations/{org}/environments/{env}/flowhooks/{point}`. Valid `point` values include: `PreProxyFlowHook`, `PostProxyFlowHook`, `PreTargetFlowHook`, and `PostTargetFlowHook` */
-  name?: string | undefined;
-  /** Flag that specifies whether the flow should abort after an error in the flow hook. Defaults to `true` (continue on error). */
-  continueOnError?: boolean | undefined;
-}
-export type GoogleCloudApigeeV1FlowHookConfigList = Array<GoogleCloudApigeeV1FlowHookConfig>;
-export interface GoogleCloudApigeeV1ReferenceConfig {
-  /** Name of the reference in the following format: `organizations/{org}/environments/{env}/references/{reference}` */
-  name?: string | undefined;
-  /** Name of the referenced resource in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` Only references to keystore resources are supported. */
-  resourceName?: string | undefined;
-}
-export type GoogleCloudApigeeV1ReferenceConfigList = Array<GoogleCloudApigeeV1ReferenceConfig>;
 export interface GoogleCloudApigeeV1ResourceConfig {
   /** Resource name in the following format: `organizations/{org}/environments/{env}/resourcefiles/{type}/{file}/revisions/{rev}` Only environment-scoped resource files are supported. */
   name?: string | undefined;
@@ -3662,6 +3646,168 @@ export interface GoogleCloudApigeeV1ResourceConfig {
   location?: string | undefined;
 }
 export type GoogleCloudApigeeV1ResourceConfigList = Array<GoogleCloudApigeeV1ResourceConfig>;
+/** Runtime configuration for the API Security add-on. */
+export interface GoogleCloudApigeeV1RuntimeApiSecurityConfig {
+  /** If the API Security is enabled or not. */
+  enabled?: boolean | undefined;
+}
+/** Runtime configuration for the Spec Generation add-on. All fields are proto3 primitives (bool, string, double) rather than google.protobuf.*Value wrappers because the runtime consumer deserializes the JSON via Gson field reflection with no registered type adapters. Wrapper types would serialize as JSON objects/null that Gson cannot bind to Java primitive fields. */
+export interface GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig {
+  /** ISO-8601 timestamp until which Spec Generation remains active (e.g. "2026-12-31T23:59:59Z"). Empty string is the canonical "not configured" sentinel and MUST be treated by the consumer as "expired" (short-circuit before parsing). Default: empty string. */
+  enabledUntil?: string | undefined;
+  /** Full Pub/Sub topic path in the Apigee Runtime Tenant Project where the Schema Inferring Engine publishes inferred ApiObservation messages. Format: projects/{project}/topics/{topic}. Same sentinel semantics as raw_observations_pubsub_topic. Default: empty string. */
+  apiObservationsPubsubTopic?: string | undefined;
+  /** Fraction of eligible transactions to capture, in [0.0, 1.0]. The consumer enforces an internal upper-bound clamp independently of this field. Default: 0.0 (omitted from JSON per proto3 default-scalar-omission; the consumer's field initializer supplies the effective 0.01 fallback). */
+  samplingRate?: number | undefined;
+  /** Full Pub/Sub topic path in the Apigee Runtime Tenant Project where the message processor publishes captured RawObservation messages. Format: projects/{project}/topics/{topic}. Empty string is the "not configured" sentinel; the consumer short-circuits publishing when empty. Default: empty string. */
+  rawObservationsPubsubTopic?: string | undefined;
+  /** Whether the Spec Generation add-on is active for this environment. Default: false. */
+  enabled?: boolean | undefined;
+}
+/** Runtime configuration for the Analytics add-on. */
+export interface GoogleCloudApigeeV1RuntimeAnalyticsConfig {
+  /** If Runtime should send billing data to AX or not. */
+  billingPipelineEnabled?: boolean | undefined;
+  /** If the Analytics is enabled or not. */
+  enabled?: boolean | undefined;
+}
+/** RuntimeAddonsConfig defines the runtime configurations for add-ons in an environment. */
+export interface GoogleCloudApigeeV1RuntimeAddonsConfig {
+  /** Name of the addons config in the format: `organizations/{org}/environments/{env}/addonsConfig` */
+  name?: string | undefined;
+  /** UID is to detect if config is recreated after deletion. The add-on config will only be deleted when the environment itself gets deleted, thus it will always be the same as the UID of EnvironmentConfig. */
+  uid?: string | undefined;
+  /** Runtime configuration for API Security add-on. */
+  apiSecurityConfig?: GoogleCloudApigeeV1RuntimeApiSecurityConfig | undefined;
+  /** Runtime configuration for Spec Generation add-on. */
+  specGenerationConfig?: GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig | undefined;
+  /** Revision number used by the runtime to detect config changes. */
+  revisionId?: string | undefined;
+  /** Runtime configuration for Analytics add-on. */
+  analyticsConfig?: GoogleCloudApigeeV1RuntimeAnalyticsConfig | undefined;
+}
+export interface GoogleCloudApigeeV1ReferenceConfig {
+  /** Name of the reference in the following format: `organizations/{org}/environments/{env}/references/{reference}` */
+  name?: string | undefined;
+  /** Name of the referenced resource in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` Only references to keystore resources are supported. */
+  resourceName?: string | undefined;
+}
+export type GoogleCloudApigeeV1ReferenceConfigList = Array<GoogleCloudApigeeV1ReferenceConfig>;
+export type GoogleCloudApigeeV1TargetServerConfigProtocolEnum =
+  | "PROTOCOL_UNSPECIFIED"
+  | "HTTP"
+  | "HTTP2"
+  | "GRPC_TARGET"
+  | "GRPC"
+  | "EXTERNAL_CALLOUT";
+export interface GoogleCloudApigeeV1KeyAliasReference {
+  /** Reference name in the following format: `organizations/{org}/environments/{env}/references/{reference}` */
+  reference?: string | undefined;
+  /** Alias ID. Must exist in the keystore referred to by the reference. */
+  aliasId?: string | undefined;
+}
+export interface GoogleCloudApigeeV1CommonNameConfig {
+  matchWildCards?: boolean | undefined;
+  name?: string | undefined;
+}
+export interface GoogleCloudApigeeV1TlsInfoConfig {
+  /** Reference name and alias pair to use for client-side authentication. */
+  keyAliasReference?: GoogleCloudApigeeV1KeyAliasReference | undefined;
+  /** Name of the keystore or keystore reference containing trusted certificates for the server in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` or `organizations/{org}/environments/{env}/references/{reference}` */
+  trustStore?: string | undefined;
+  /** List of ciphers that are granted access. */
+  ciphers?: StringList | undefined;
+  /** Flag that specifies whether one-way TLS is enabled. Set to `true` to enable one-way TLS. */
+  enabled?: boolean | undefined;
+  /** Name of the alias used for client-side authentication in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` */
+  keyAlias?: string | undefined;
+  /** Flag that specifies whether client-side authentication is enabled for the target server. Enables two-way TLS. */
+  clientAuthEnabled?: boolean | undefined;
+  /** List of TLS protocols that are granted access. */
+  protocols?: StringList | undefined;
+  /** Flag that specifies whether to ignore TLS certificate validation errors. Set to `true` to ignore errors. */
+  ignoreValidationErrors?: boolean | undefined;
+  /** Common name to validate the target server against. */
+  commonName?: GoogleCloudApigeeV1CommonNameConfig | undefined;
+  /** Flag that enforces TLS settings */
+  enforce?: boolean | undefined;
+}
+export interface GoogleCloudApigeeV1TargetServerConfig {
+  /** Whether the target server is enabled. An empty/omitted value for this field should be interpreted as true. */
+  enabled?: boolean | undefined;
+  /** Host name of the target server. */
+  host?: string | undefined;
+  /** Port number for the target server. */
+  port?: number | undefined;
+  /** The protocol used by this target server. */
+  protocol?: GoogleCloudApigeeV1TargetServerConfigProtocolEnum | undefined;
+  /** Target server revision name in the following format: `organizations/{org}/environments/{env}/targetservers/{targetserver}/revisions/{rev}` */
+  name?: string | undefined;
+  /** TLS settings for the target server. */
+  tlsInfo?: GoogleCloudApigeeV1TlsInfoConfig | undefined;
+}
+export type GoogleCloudApigeeV1TargetServerConfigList =
+  Array<GoogleCloudApigeeV1TargetServerConfig>;
+export interface GoogleCloudApigeeV1FlowHookConfig {
+  /** Flag that specifies whether the flow should abort after an error in the flow hook. Defaults to `true` (continue on error). */
+  continueOnError?: boolean | undefined;
+  /** Name of the shared flow to invoke in the following format: `organizations/{org}/sharedflows/{sharedflow}` */
+  sharedFlowName?: string | undefined;
+  /** Name of the flow hook in the following format: `organizations/{org}/environments/{env}/flowhooks/{point}`. Valid `point` values include: `PreProxyFlowHook`, `PostProxyFlowHook`, `PreTargetFlowHook`, and `PostTargetFlowHook` */
+  name?: string | undefined;
+}
+export type GoogleCloudApigeeV1FlowHookConfigList = Array<GoogleCloudApigeeV1FlowHookConfig>;
+export type GoogleCloudApigeeV1DeploymentGroupConfigDeploymentGroupTypeEnum =
+  | "DEPLOYMENT_GROUP_TYPE_UNSPECIFIED"
+  | "STANDARD"
+  | "EXTENSIBLE";
+/** DeploymentGroupConfig represents a deployment group that should be present in a particular environment. */
+export interface GoogleCloudApigeeV1DeploymentGroupConfig {
+  /** Name of the deployment group in the following format: `organizations/{org}/environments/{env}/deploymentGroups/{group}`. */
+  name?: string | undefined;
+  /** Type of the deployment group, which will be either Standard or Extensible. */
+  deploymentGroupType?: GoogleCloudApigeeV1DeploymentGroupConfigDeploymentGroupTypeEnum | undefined;
+  /** Unique ID. The ID will only change if the deployment group is deleted and recreated. */
+  uid?: string | undefined;
+  /** Revision number which can be used by the runtime to detect if the deployment group has changed between two versions. */
+  revisionId?: string | undefined;
+}
+export type GoogleCloudApigeeV1DeploymentGroupConfigList =
+  Array<GoogleCloudApigeeV1DeploymentGroupConfig>;
+/** Resolves the client ip based on a custom header. */
+export interface GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfigHeaderIndexAlgorithm {
+  /** The name of the header to extract the client ip from. */
+  ipHeaderName?: string | undefined;
+  /** The index of the ip in the header. (By default, value is 0 if missing) */
+  ipHeaderIndex?: number | undefined;
+}
+/** Configuration for resolving the client ip. */
+export interface GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfig {
+  /** Resolves the client ip based on a custom header. */
+  headerIndexAlgorithm?:
+    | GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfigHeaderIndexAlgorithm
+    | undefined;
+}
+export type GoogleCloudApigeeV1AliasRevisionConfigTypeEnum =
+  | "ALIAS_TYPE_UNSPECIFIED"
+  | "CERT"
+  | "KEY_CERT";
+export interface GoogleCloudApigeeV1AliasRevisionConfig {
+  /** Name of the alias revision included in the keystore in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}/revisions/{rev}` */
+  name?: string | undefined;
+  type?: GoogleCloudApigeeV1AliasRevisionConfigTypeEnum | undefined;
+  /** Location of the alias file. For example, a Google Cloud Storage URI. */
+  location?: string | undefined;
+}
+export type GoogleCloudApigeeV1AliasRevisionConfigList =
+  Array<GoogleCloudApigeeV1AliasRevisionConfig>;
+export interface GoogleCloudApigeeV1KeystoreConfig {
+  /** Resource name in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` */
+  name?: string | undefined;
+  /** Aliases in the keystore. */
+  aliases?: GoogleCloudApigeeV1AliasRevisionConfigList | undefined;
+}
+export type GoogleCloudApigeeV1KeystoreConfigList = Array<GoogleCloudApigeeV1KeystoreConfig>;
 export type GoogleCloudApigeeV1DataCollectorConfigTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "INTEGER"
@@ -3678,47 +3824,7 @@ export interface GoogleCloudApigeeV1DataCollectorConfig {
 }
 export type GoogleCloudApigeeV1DataCollectorConfigList =
   Array<GoogleCloudApigeeV1DataCollectorConfig>;
-export type GoogleCloudApigeeV1RuntimeTraceConfigExporterEnum =
-  | "EXPORTER_UNSPECIFIED"
-  | "JAEGER"
-  | "CLOUD_TRACE"
-  | "OPEN_TELEMETRY_COLLECTOR"
-  | "OPEN_TELEMETRY_CLOUD_TRACE";
-export type GoogleCloudApigeeV1RuntimeTraceSamplingConfigSamplerEnum =
-  | "SAMPLER_UNSPECIFIED"
-  | "OFF"
-  | "PROBABILITY";
-/** NEXT ID: 3 RuntimeTraceSamplingConfig represents the detail settings of distributed tracing. Only the fields that are defined in the distributed trace configuration can be overridden using the distribute trace configuration override APIs. */
-export interface GoogleCloudApigeeV1RuntimeTraceSamplingConfig {
-  /** Sampler of distributed tracing. OFF is the default value. */
-  sampler?: GoogleCloudApigeeV1RuntimeTraceSamplingConfigSamplerEnum | undefined;
-  /** Field sampling rate. This value is only applicable when using the PROBABILITY sampler. The supported values are > 0 and <= 0.5. */
-  samplingRate?: number | undefined;
-}
-export type GoogleCloudApigeeV1RuntimeTraceConfigOtelCollectorSecuritySchemeEnum =
-  | "OTEL_COLLECTOR_SECURITY_SCHEME_UNSPECIFIED"
-  | "NONE"
-  | "MTLS";
-export interface GoogleCloudApigeeV1KeyAliasReference {
-  /** Alias ID. Must exist in the keystore referred to by the reference. */
-  aliasId?: string | undefined;
-  /** Reference name in the following format: `organizations/{org}/environments/{env}/references/{reference}` */
-  reference?: string | undefined;
-}
-/** Runtime-side view of `TraceConfig.OtelMtlsConfig` for the outbound OTel Collector mTLS connection. Shape mirrors `TlsInfoConfig` (in this same file, above) exactly. The oneof discriminates between a direct keystore reference and a `ref://`-indirected reference; both are surfaced on the wire without flattening. The referenced keystore must also appear in `EnvironmentConfig.keystores[]` so the underlying alias bytes are available at runtime. Referential integrity is enforced at trace-config update time: any PATCH that references a keystore not already present is rejected in the same transaction that would persist the update, and keystore/alias/reference deletion is blocked while a trace-config references it. */
-export interface GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig {
-  /** Reference name and alias-id pair. Set when the customer supplied a `ref://{referenceID}` URI in `TraceConfig.OtelMtlsConfig.key_store`. Resolved via the References catalog the same way as `TlsInfoConfig.key_alias_reference` in target-server TLS. Reuses the top-level `KeyAliasReference` message defined for `TlsInfoConfig` above; no new message. */
-  keyAliasReference?: GoogleCloudApigeeV1KeyAliasReference | undefined;
-  /** Full alias resource name of the client-side key/cert alias. Format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` Set when the customer supplied a plain keystore ID in `TraceConfig.OtelMtlsConfig.key_store`. */
-  keyAlias?: string | undefined;
-  /** Full resource name of the truststore holding the CA(s) that signed the OTel Collector's server certificate. Either a keystore or a reference resource name, mirroring `TlsInfoConfig.trust_store` above: `organizations/{org}/environments/{env}/keystores/{keystore}` `organizations/{org}/environments/{env}/references/{reference}` */
-  trustStore?: string | undefined;
-}
 export type GoogleCloudApigeeV1RuntimeTraceConfigSpanSemanticsEnum =
-  | "SPAN_SEMANTICS_UNSPECIFIED"
-  | "LEGACY"
-  | "OTEL";
-export type GoogleCloudApigeeV1RuntimeTraceConfigOverrideSpanSemanticsEnum =
   | "SPAN_SEMANTICS_UNSPECIFIED"
   | "LEGACY"
   | "OTEL";
@@ -3726,275 +3832,169 @@ export type GoogleCloudApigeeV1RuntimeTraceConfigOverrideTraceProtocolEnum =
   | "TRACE_PROTOCOL_UNSPECIFIED"
   | "OPEN_CENSUS"
   | "OTLP";
+export type GoogleCloudApigeeV1RuntimeTraceConfigOverrideSpanSemanticsEnum =
+  | "SPAN_SEMANTICS_UNSPECIFIED"
+  | "LEGACY"
+  | "OTEL";
+export type GoogleCloudApigeeV1RuntimeTraceSamplingConfigSamplerEnum =
+  | "SAMPLER_UNSPECIFIED"
+  | "OFF"
+  | "PROBABILITY";
+/** NEXT ID: 3 RuntimeTraceSamplingConfig represents the detail settings of distributed tracing. Only the fields that are defined in the distributed trace configuration can be overridden using the distribute trace configuration override APIs. */
+export interface GoogleCloudApigeeV1RuntimeTraceSamplingConfig {
+  /** Field sampling rate. This value is only applicable when using the PROBABILITY sampler. The supported values are > 0 and <= 0.5. */
+  samplingRate?: number | undefined;
+  /** Sampler of distributed tracing. OFF is the default value. */
+  sampler?: GoogleCloudApigeeV1RuntimeTraceSamplingConfigSamplerEnum | undefined;
+}
 /** NEXT ID: 10 Trace configuration override for a specific API proxy in an environment. */
 export interface GoogleCloudApigeeV1RuntimeTraceConfigOverride {
   /** Unique ID for the configuration override. The ID will only change if the override is deleted and recreated. Corresponds to name's "override" field. */
   uid?: string | undefined;
-  /** The timestamp that the revision was created or updated. */
-  revisionCreateTime?: string | undefined;
-  /** Optional. If `true`, the runtime uses OpenTelemetry Protocol (OTLP) to send trace data. Configuration Requirements (if `open_telemetry_protocol_enabled` is `true`): - Allowed `Exporter`s: `CLOUD_TRACE` or `OPEN_TELEMETRY_COLLECTOR`. - If `Exporter` is `OPEN_TELEMETRY_COLLECTOR`: - `endpoint` refers to a valid OTLP collector URL. - If `Exporter` is `CLOUD_TRACE`: - `endpoint` refers to a valid project ID Deprecated: Use trace_protocol instead. */
-  openTelemetryProtocolEnabled?: boolean | undefined;
-  /** Trace configuration override for a specific API proxy in an environment. */
-  samplingConfig?: GoogleCloudApigeeV1RuntimeTraceSamplingConfig | undefined;
-  /** Optional. The span semantics to use. Configuration Requirements (if `span_semantics` is `OTEL`): - `trace_protocol` must be `OTLP`. */
-  spanSemantics?: GoogleCloudApigeeV1RuntimeTraceConfigOverrideSpanSemanticsEnum | undefined;
-  /** Name of the API proxy that will have its trace configuration overridden following format: `organizations/{org}/apis/{api}` */
-  apiProxy?: string | undefined;
-  /** Revision number which can be used by the runtime to detect if the trace config override has changed between two versions. */
-  revisionId?: string | undefined;
   /** Optional. The trace protocol to use. */
   traceProtocol?: GoogleCloudApigeeV1RuntimeTraceConfigOverrideTraceProtocolEnum | undefined;
+  /** Optional. If `true`, the runtime uses OpenTelemetry Protocol (OTLP) to send trace data. Configuration Requirements (if `open_telemetry_protocol_enabled` is `true`): - Allowed `Exporter`s: `CLOUD_TRACE` or `OPEN_TELEMETRY_COLLECTOR`. - If `Exporter` is `OPEN_TELEMETRY_COLLECTOR`: - `endpoint` refers to a valid OTLP collector URL. - If `Exporter` is `CLOUD_TRACE`: - `endpoint` refers to a valid project ID Deprecated: Use trace_protocol instead. */
+  openTelemetryProtocolEnabled?: boolean | undefined;
+  /** Revision number which can be used by the runtime to detect if the trace config override has changed between two versions. */
+  revisionId?: string | undefined;
+  /** Name of the API proxy that will have its trace configuration overridden following format: `organizations/{org}/apis/{api}` */
+  apiProxy?: string | undefined;
+  /** Optional. The span semantics to use. Configuration Requirements (if `span_semantics` is `OTEL`): - `trace_protocol` must be `OTLP`. */
+  spanSemantics?: GoogleCloudApigeeV1RuntimeTraceConfigOverrideSpanSemanticsEnum | undefined;
   /** Name of the trace config override in the following format: `organizations/{org}/environment/{env}/traceConfig/overrides/{override}` */
   name?: string | undefined;
+  /** The timestamp that the revision was created or updated. */
+  revisionCreateTime?: string | undefined;
+  /** Trace configuration override for a specific API proxy in an environment. */
+  samplingConfig?: GoogleCloudApigeeV1RuntimeTraceSamplingConfig | undefined;
 }
 export type GoogleCloudApigeeV1RuntimeTraceConfigOverrideList =
   Array<GoogleCloudApigeeV1RuntimeTraceConfigOverride>;
+/** Runtime-side view of `TraceConfig.OtelMtlsConfig` for the outbound OTel Collector mTLS connection. Shape mirrors `TlsInfoConfig` (in this same file, above) exactly. The oneof discriminates between a direct keystore reference and a `ref://`-indirected reference; both are surfaced on the wire without flattening. The referenced keystore must also appear in `EnvironmentConfig.keystores[]` so the underlying alias bytes are available at runtime. Referential integrity is enforced at trace-config update time: any PATCH that references a keystore not already present is rejected in the same transaction that would persist the update, and keystore/alias/reference deletion is blocked while a trace-config references it. */
+export interface GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig {
+  /** Full resource name of the truststore holding the CA(s) that signed the OTel Collector's server certificate. Either a keystore or a reference resource name, mirroring `TlsInfoConfig.trust_store` above: `organizations/{org}/environments/{env}/keystores/{keystore}` `organizations/{org}/environments/{env}/references/{reference}` */
+  trustStore?: string | undefined;
+  /** Full alias resource name of the client-side key/cert alias. Format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` Set when the customer supplied a plain keystore ID in `TraceConfig.OtelMtlsConfig.key_store`. */
+  keyAlias?: string | undefined;
+  /** Reference name and alias-id pair. Set when the customer supplied a `ref://{referenceID}` URI in `TraceConfig.OtelMtlsConfig.key_store`. Resolved via the References catalog the same way as `TlsInfoConfig.key_alias_reference` in target-server TLS. Reuses the top-level `KeyAliasReference` message defined for `TlsInfoConfig` above; no new message. */
+  keyAliasReference?: GoogleCloudApigeeV1KeyAliasReference | undefined;
+}
+export type GoogleCloudApigeeV1RuntimeTraceConfigExporterEnum =
+  | "EXPORTER_UNSPECIFIED"
+  | "JAEGER"
+  | "CLOUD_TRACE"
+  | "OPEN_TELEMETRY_COLLECTOR"
+  | "OPEN_TELEMETRY_CLOUD_TRACE";
+export type GoogleCloudApigeeV1RuntimeTraceConfigOtelCollectorSecuritySchemeEnum =
+  | "OTEL_COLLECTOR_SECURITY_SCHEME_UNSPECIFIED"
+  | "NONE"
+  | "MTLS";
 export type GoogleCloudApigeeV1RuntimeTraceConfigTraceProtocolEnum =
   | "TRACE_PROTOCOL_UNSPECIFIED"
   | "OPEN_CENSUS"
   | "OTLP";
 /** NEXT ID: 13 RuntimeTraceConfig defines the configurations for distributed trace in an environment. */
 export interface GoogleCloudApigeeV1RuntimeTraceConfig {
+  /** Optional. The span semantics to use. Configuration Requirements (if `span_semantics` is `OTEL`): - `trace_protocol` must be `OTLP`. */
+  spanSemantics?: GoogleCloudApigeeV1RuntimeTraceConfigSpanSemanticsEnum | undefined;
+  /** List of trace configuration overrides for spicific API proxies. */
+  overrides?: GoogleCloudApigeeV1RuntimeTraceConfigOverrideList | undefined;
+  /** Optional. mTLS configuration for the OTel Collector endpoint. Required when `otel_collector_security_scheme` is `MTLS`; must be absent otherwise. */
+  mTlsConfig?: GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig | undefined;
+  /** Optional. If `true`, the runtime uses OpenTelemetry Protocol (OTLP) to send trace data. Configuration Requirements (if `open_telemetry_protocol_enabled` is `true`): - Allowed `Exporter`s: `CLOUD_TRACE` or `OPEN_TELEMETRY_COLLECTOR`. - If `Exporter` is `OPEN_TELEMETRY_COLLECTOR`: - `endpoint` refers to a valid OTLP collector URL. - If `Exporter` is `CLOUD_TRACE`: - `endpoint` refers to a valid project ID Deprecated: Use trace_protocol instead. */
+  openTelemetryProtocolEnabled?: boolean | undefined;
+  /** The timestamp that the revision was created or updated. */
+  revisionCreateTime?: string | undefined;
   /** Exporter that is used to view the distributed trace captured using OpenCensus. An exporter sends traces to any backend that is capable of consuming them. Recorded spans can be exported by registered exporters. */
   exporter?: GoogleCloudApigeeV1RuntimeTraceConfigExporterEnum | undefined;
-  /** Trace configuration for all API proxies in an environment. */
-  samplingConfig?: GoogleCloudApigeeV1RuntimeTraceSamplingConfig | undefined;
+  /** Name of the trace config in the following format: `organizations/{org}/environment/{env}/traceConfig` */
+  name?: string | undefined;
   /** Optional. Security scheme for the outbound connection to the customer-owned OpenTelemetry Collector. Only meaningful when `exporter` is `OPEN_TELEMETRY_COLLECTOR`. Runtime consumers unaware of a value should treat it as `OTEL_COLLECTOR_SECURITY_SCHEME_UNSPECIFIED` (== NONE). */
   otelCollectorSecurityScheme?:
     | GoogleCloudApigeeV1RuntimeTraceConfigOtelCollectorSecuritySchemeEnum
     | undefined;
-  /** Optional. mTLS configuration for the OTel Collector endpoint. Required when `otel_collector_security_scheme` is `MTLS`; must be absent otherwise. */
-  mTlsConfig?: GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig | undefined;
-  /** The timestamp that the revision was created or updated. */
-  revisionCreateTime?: string | undefined;
-  /** Optional. If `true`, the runtime uses OpenTelemetry Protocol (OTLP) to send trace data. Configuration Requirements (if `open_telemetry_protocol_enabled` is `true`): - Allowed `Exporter`s: `CLOUD_TRACE` or `OPEN_TELEMETRY_COLLECTOR`. - If `Exporter` is `OPEN_TELEMETRY_COLLECTOR`: - `endpoint` refers to a valid OTLP collector URL. - If `Exporter` is `CLOUD_TRACE`: - `endpoint` refers to a valid project ID Deprecated: Use trace_protocol instead. */
-  openTelemetryProtocolEnabled?: boolean | undefined;
-  /** Optional. The span semantics to use. Configuration Requirements (if `span_semantics` is `OTEL`): - `trace_protocol` must be `OTLP`. */
-  spanSemantics?: GoogleCloudApigeeV1RuntimeTraceConfigSpanSemanticsEnum | undefined;
-  /** Revision number which can be used by the runtime to detect if the trace config has changed between two versions. */
-  revisionId?: string | undefined;
-  /** List of trace configuration overrides for spicific API proxies. */
-  overrides?: GoogleCloudApigeeV1RuntimeTraceConfigOverrideList | undefined;
-  /** Endpoint of the exporter. */
-  endpoint?: string | undefined;
   /** Optional. The trace protocol to use. */
   traceProtocol?: GoogleCloudApigeeV1RuntimeTraceConfigTraceProtocolEnum | undefined;
-  /** Name of the trace config in the following format: `organizations/{org}/environment/{env}/traceConfig` */
-  name?: string | undefined;
+  /** Revision number which can be used by the runtime to detect if the trace config has changed between two versions. */
+  revisionId?: string | undefined;
+  /** Endpoint of the exporter. */
+  endpoint?: string | undefined;
+  /** Trace configuration for all API proxies in an environment. */
+  samplingConfig?: GoogleCloudApigeeV1RuntimeTraceSamplingConfig | undefined;
 }
-export interface GoogleCloudApigeeV1CommonNameConfig {
-  name?: string | undefined;
-  matchWildCards?: boolean | undefined;
-}
-export interface GoogleCloudApigeeV1TlsInfoConfig {
-  /** Flag that specifies whether one-way TLS is enabled. Set to `true` to enable one-way TLS. */
-  enabled?: boolean | undefined;
-  /** Flag that enforces TLS settings */
-  enforce?: boolean | undefined;
-  /** Flag that specifies whether client-side authentication is enabled for the target server. Enables two-way TLS. */
-  clientAuthEnabled?: boolean | undefined;
-  /** Flag that specifies whether to ignore TLS certificate validation errors. Set to `true` to ignore errors. */
-  ignoreValidationErrors?: boolean | undefined;
-  /** List of ciphers that are granted access. */
-  ciphers?: StringList | undefined;
-  /** Name of the keystore or keystore reference containing trusted certificates for the server in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` or `organizations/{org}/environments/{env}/references/{reference}` */
-  trustStore?: string | undefined;
-  /** Common name to validate the target server against. */
-  commonName?: GoogleCloudApigeeV1CommonNameConfig | undefined;
-  /** Reference name and alias pair to use for client-side authentication. */
-  keyAliasReference?: GoogleCloudApigeeV1KeyAliasReference | undefined;
-  /** Name of the alias used for client-side authentication in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` */
-  keyAlias?: string | undefined;
-  /** List of TLS protocols that are granted access. */
-  protocols?: StringList | undefined;
-}
-export type GoogleCloudApigeeV1TargetServerConfigProtocolEnum =
-  | "PROTOCOL_UNSPECIFIED"
-  | "HTTP"
-  | "HTTP2"
-  | "GRPC_TARGET"
-  | "GRPC"
-  | "EXTERNAL_CALLOUT";
-export interface GoogleCloudApigeeV1TargetServerConfig {
-  /** Target server revision name in the following format: `organizations/{org}/environments/{env}/targetservers/{targetserver}/revisions/{rev}` */
-  name?: string | undefined;
-  /** TLS settings for the target server. */
-  tlsInfo?: GoogleCloudApigeeV1TlsInfoConfig | undefined;
-  /** Host name of the target server. */
-  host?: string | undefined;
-  /** Port number for the target server. */
-  port?: number | undefined;
-  /** Whether the target server is enabled. An empty/omitted value for this field should be interpreted as true. */
-  enabled?: boolean | undefined;
-  /** The protocol used by this target server. */
-  protocol?: GoogleCloudApigeeV1TargetServerConfigProtocolEnum | undefined;
-}
-export type GoogleCloudApigeeV1TargetServerConfigList =
-  Array<GoogleCloudApigeeV1TargetServerConfig>;
-export type GoogleCloudApigeeV1AliasRevisionConfigTypeEnum =
-  | "ALIAS_TYPE_UNSPECIFIED"
-  | "CERT"
-  | "KEY_CERT";
-export interface GoogleCloudApigeeV1AliasRevisionConfig {
-  /** Name of the alias revision included in the keystore in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}/revisions/{rev}` */
-  name?: string | undefined;
-  type?: GoogleCloudApigeeV1AliasRevisionConfigTypeEnum | undefined;
-  /** Location of the alias file. For example, a Google Cloud Storage URI. */
-  location?: string | undefined;
-}
-export type GoogleCloudApigeeV1AliasRevisionConfigList =
-  Array<GoogleCloudApigeeV1AliasRevisionConfig>;
-export interface GoogleCloudApigeeV1KeystoreConfig {
-  /** Aliases in the keystore. */
-  aliases?: GoogleCloudApigeeV1AliasRevisionConfigList | undefined;
-  /** Resource name in the following format: `organizations/{org}/environments/{env}/keystores/{keystore}` */
-  name?: string | undefined;
-}
-export type GoogleCloudApigeeV1KeystoreConfigList = Array<GoogleCloudApigeeV1KeystoreConfig>;
 /** NEXT ID: 11 */
 export interface GoogleCloudApigeeV1DeploymentConfig {
-  /** The list of deployment groups in which this proxy should be deployed. Not currently populated for shared flows. */
-  deploymentGroups?: StringList | undefined;
-  /** Base path where the application will be hosted. Defaults to "/". */
-  basePath?: string | undefined;
-  /** A mapping from basepaths to proxy endpoint names in this proxy. Not populated for shared flows. */
-  endpoints?: StringMap | undefined;
-  /** Unique ID. The ID will only change if the deployment is deleted and recreated. */
-  uid?: string | undefined;
-  /** Name of the API or shared flow revision to be deployed in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` or `organizations/{org}/sharedflows/{sharedflow}/revisions/{rev}` */
-  name?: string | undefined;
-  /** Location of the API proxy bundle as a URI. */
-  location?: string | undefined;
-  /** The service account identity associated with this deployment. If non-empty, will be in the following format: `projects/-/serviceAccounts/{account_email}` */
-  serviceAccount?: string | undefined;
-  /** Unique ID of the API proxy revision. */
-  proxyUid?: string | undefined;
   /** Additional key-value metadata for the deployment. */
   attributes?: StringMap | undefined;
+  /** Name of the API or shared flow revision to be deployed in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` or `organizations/{org}/sharedflows/{sharedflow}/revisions/{rev}` */
+  name?: string | undefined;
+  /** Base path where the application will be hosted. Defaults to "/". */
+  basePath?: string | undefined;
+  /** Unique ID of the API proxy revision. */
+  proxyUid?: string | undefined;
+  /** The service account identity associated with this deployment. If non-empty, will be in the following format: `projects/-/serviceAccounts/{account_email}` */
+  serviceAccount?: string | undefined;
+  /** A mapping from basepaths to proxy endpoint names in this proxy. Not populated for shared flows. */
+  endpoints?: StringMap | undefined;
+  /** Location of the API proxy bundle as a URI. */
+  location?: string | undefined;
+  /** The list of deployment groups in which this proxy should be deployed. Not currently populated for shared flows. */
+  deploymentGroups?: StringList | undefined;
+  /** Unique ID. The ID will only change if the deployment is deleted and recreated. */
+  uid?: string | undefined;
 }
 export type GoogleCloudApigeeV1DeploymentConfigList = Array<GoogleCloudApigeeV1DeploymentConfig>;
-export type GoogleCloudApigeeV1DeploymentGroupConfigDeploymentGroupTypeEnum =
-  | "DEPLOYMENT_GROUP_TYPE_UNSPECIFIED"
-  | "STANDARD"
-  | "EXTENSIBLE";
-/** DeploymentGroupConfig represents a deployment group that should be present in a particular environment. */
-export interface GoogleCloudApigeeV1DeploymentGroupConfig {
-  /** Type of the deployment group, which will be either Standard or Extensible. */
-  deploymentGroupType?: GoogleCloudApigeeV1DeploymentGroupConfigDeploymentGroupTypeEnum | undefined;
-  /** Unique ID. The ID will only change if the deployment group is deleted and recreated. */
-  uid?: string | undefined;
-  /** Name of the deployment group in the following format: `organizations/{org}/environments/{env}/deploymentGroups/{group}`. */
-  name?: string | undefined;
-  /** Revision number which can be used by the runtime to detect if the deployment group has changed between two versions. */
-  revisionId?: string | undefined;
-}
-export type GoogleCloudApigeeV1DeploymentGroupConfigList =
-  Array<GoogleCloudApigeeV1DeploymentGroupConfig>;
-/** Runtime configuration for the API Security add-on. */
-export interface GoogleCloudApigeeV1RuntimeApiSecurityConfig {
-  /** If the API Security is enabled or not. */
-  enabled?: boolean | undefined;
-}
-/** Runtime configuration for the Analytics add-on. */
-export interface GoogleCloudApigeeV1RuntimeAnalyticsConfig {
-  /** If the Analytics is enabled or not. */
-  enabled?: boolean | undefined;
-  /** If Runtime should send billing data to AX or not. */
-  billingPipelineEnabled?: boolean | undefined;
-}
-/** Runtime configuration for the Spec Generation add-on. All fields are proto3 primitives (bool, string, double) rather than google.protobuf.*Value wrappers because the runtime consumer deserializes the JSON via Gson field reflection with no registered type adapters. Wrapper types would serialize as JSON objects/null that Gson cannot bind to Java primitive fields. */
-export interface GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig {
-  /** Fraction of eligible transactions to capture, in [0.0, 1.0]. The consumer enforces an internal upper-bound clamp independently of this field. Default: 0.0 (omitted from JSON per proto3 default-scalar-omission; the consumer's field initializer supplies the effective 0.01 fallback). */
-  samplingRate?: number | undefined;
-  /** Full Pub/Sub topic path in the Apigee Runtime Tenant Project where the message processor publishes captured RawObservation messages. Format: projects/{project}/topics/{topic}. Empty string is the "not configured" sentinel; the consumer short-circuits publishing when empty. Default: empty string. */
-  rawObservationsPubsubTopic?: string | undefined;
-  /** Whether the Spec Generation add-on is active for this environment. Default: false. */
-  enabled?: boolean | undefined;
-  /** ISO-8601 timestamp until which Spec Generation remains active (e.g. "2026-12-31T23:59:59Z"). Empty string is the canonical "not configured" sentinel and MUST be treated by the consumer as "expired" (short-circuit before parsing). Default: empty string. */
-  enabledUntil?: string | undefined;
-  /** Full Pub/Sub topic path in the Apigee Runtime Tenant Project where the Schema Inferring Engine publishes inferred ApiObservation messages. Format: projects/{project}/topics/{topic}. Same sentinel semantics as raw_observations_pubsub_topic. Default: empty string. */
-  apiObservationsPubsubTopic?: string | undefined;
-}
-/** RuntimeAddonsConfig defines the runtime configurations for add-ons in an environment. */
-export interface GoogleCloudApigeeV1RuntimeAddonsConfig {
-  /** Runtime configuration for API Security add-on. */
-  apiSecurityConfig?: GoogleCloudApigeeV1RuntimeApiSecurityConfig | undefined;
-  /** Revision number used by the runtime to detect config changes. */
-  revisionId?: string | undefined;
-  /** UID is to detect if config is recreated after deletion. The add-on config will only be deleted when the environment itself gets deleted, thus it will always be the same as the UID of EnvironmentConfig. */
-  uid?: string | undefined;
-  /** Runtime configuration for Analytics add-on. */
-  analyticsConfig?: GoogleCloudApigeeV1RuntimeAnalyticsConfig | undefined;
-  /** Runtime configuration for Spec Generation add-on. */
-  specGenerationConfig?: GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig | undefined;
-  /** Name of the addons config in the format: `organizations/{org}/environments/{env}/addonsConfig` */
-  name?: string | undefined;
-}
-/** Resolves the client ip based on a custom header. */
-export interface GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfigHeaderIndexAlgorithm {
-  /** The index of the ip in the header. (By default, value is 0 if missing) */
-  ipHeaderIndex?: number | undefined;
-  /** The name of the header to extract the client ip from. */
-  ipHeaderName?: string | undefined;
-}
-/** Configuration for resolving the client ip. */
-export interface GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfig {
-  /** Resolves the client ip based on a custom header. */
-  headerIndexAlgorithm?:
-    | GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfigHeaderIndexAlgorithm
-    | undefined;
-}
 export interface GoogleCloudApigeeV1EnvironmentConfig {
-  /** List of flow hooks in the environment. */
-  flowhooks?: GoogleCloudApigeeV1FlowHookConfigList | undefined;
-  /** DEPRECATED: Use revision_id. */
-  sequenceNumber?: string | undefined;
-  /** List of resource references in the environment. */
-  resourceReferences?: GoogleCloudApigeeV1ReferenceConfigList | undefined;
   /** List of resource versions in the environment. */
   resources?: GoogleCloudApigeeV1ResourceConfigList | undefined;
-  /** List of data collectors used by the deployments in the environment. */
-  dataCollectors?: GoogleCloudApigeeV1DataCollectorConfigList | undefined;
   /** Revision ID for environment-scoped resources (e.g. target servers, keystores) in this config. This ID will increment any time a resource not scoped to a deployment group changes. */
   envScopedRevisionId?: string | undefined;
-  /** Trace configurations. Contains config for the environment and config overrides for specific API proxies. */
-  traceConfig?: GoogleCloudApigeeV1RuntimeTraceConfig | undefined;
-  /** List of target servers in the environment. Disabled target servers are not displayed. */
-  targets?: GoogleCloudApigeeV1TargetServerConfigList | undefined;
   /** The forward proxy's url to be used by the runtime. When set, runtime will send requests to the target via the given forward proxy. This is only used by programmable gateways. */
   forwardProxyUri?: string | undefined;
-  /** The location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways. */
-  gatewayConfigLocation?: string | undefined;
-  /** List of keystores in the environment. */
-  keystores?: GoogleCloudApigeeV1KeystoreConfigList | undefined;
-  /** Feature flags inherited from the organization and environment. */
-  featureFlags?: StringMap | undefined;
-  /** List of deployments in the environment. */
-  deployments?: GoogleCloudApigeeV1DeploymentConfigList | undefined;
-  /** Revision ID of the environment configuration. The higher the value, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
-  /** Unique ID for the environment configuration. The ID will only change if the environment is deleted and recreated. */
-  uid?: string | undefined;
-  /** List of deployment groups in the environment. */
-  deploymentGroups?: GoogleCloudApigeeV1DeploymentGroupConfigList | undefined;
-  /** Used by the Control plane to add context information to help detect the source of the document during diagnostics and debugging. */
-  provider?: string | undefined;
-  /** Time that the environment configuration was created. */
-  createTime?: string | undefined;
-  /** Debug mask that applies to all deployments in the environment. */
-  debugMask?: GoogleCloudApigeeV1DebugMask | undefined;
-  /** Name of the environment configuration in the following format: `organizations/{org}/environments/{env}/configs/{config}` */
-  name?: string | undefined;
+  /** Name of the PubSub topic for the environment. */
+  pubsubTopic?: string | undefined;
   /** The latest runtime configurations for add-ons. */
   addonsConfig?: GoogleCloudApigeeV1RuntimeAddonsConfig | undefined;
+  /** Revision ID of the environment configuration. The higher the value, the more recently the configuration was deployed. */
+  revisionId?: string | undefined;
+  /** List of resource references in the environment. */
+  resourceReferences?: GoogleCloudApigeeV1ReferenceConfigList | undefined;
+  /** List of target servers in the environment. Disabled target servers are not displayed. */
+  targets?: GoogleCloudApigeeV1TargetServerConfigList | undefined;
+  /** Name of the environment configuration in the following format: `organizations/{org}/environments/{env}/configs/{config}` */
+  name?: string | undefined;
+  /** List of flow hooks in the environment. */
+  flowhooks?: GoogleCloudApigeeV1FlowHookConfigList | undefined;
+  /** List of deployment groups in the environment. */
+  deploymentGroups?: GoogleCloudApigeeV1DeploymentGroupConfigList | undefined;
+  /** Time that the environment configuration was created. */
+  createTime?: string | undefined;
+  /** Feature flags inherited from the organization and environment. */
+  featureFlags?: StringMap | undefined;
   /** The location for the config blob of API Runtime Control, aka Envoy Adapter, for op-based authentication as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways. */
   arcConfigLocation?: string | undefined;
+  /** DEPRECATED: Use revision_id. */
+  sequenceNumber?: string | undefined;
+  /** The location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways. */
+  gatewayConfigLocation?: string | undefined;
   /** The algorithm to resolve IP. */
   clientIpResolutionConfig?:
     | GoogleCloudApigeeV1EnvironmentConfigClientIPResolutionConfig
     | undefined;
-  /** Name of the PubSub topic for the environment. */
-  pubsubTopic?: string | undefined;
+  /** Debug mask that applies to all deployments in the environment. */
+  debugMask?: GoogleCloudApigeeV1DebugMask | undefined;
+  /** List of keystores in the environment. */
+  keystores?: GoogleCloudApigeeV1KeystoreConfigList | undefined;
+  /** List of data collectors used by the deployments in the environment. */
+  dataCollectors?: GoogleCloudApigeeV1DataCollectorConfigList | undefined;
+  /** Trace configurations. Contains config for the environment and config overrides for specific API proxies. */
+  traceConfig?: GoogleCloudApigeeV1RuntimeTraceConfig | undefined;
+  /** Used by the Control plane to add context information to help detect the source of the document during diagnostics and debugging. */
+  provider?: string | undefined;
+  /** Unique ID for the environment configuration. The ID will only change if the environment is deleted and recreated. */
+  uid?: string | undefined;
+  /** List of deployments in the environment. */
+  deployments?: GoogleCloudApigeeV1DeploymentConfigList | undefined;
 }
 export type GetDeployedIngressConfigOrganizationsViewEnum =
   | "INGRESS_CONFIG_VIEW_UNSPECIFIED"
@@ -4008,70 +4008,70 @@ export interface GetDeployedIngressConfigOrganizationsRequest {
 }
 /** EndpointChainingRule specifies the proxies contained in a particular deployment group, so that other deployment groups can find them in chaining calls. */
 export interface GoogleCloudApigeeV1EndpointChainingRule {
-  /** List of proxy ids which may be found in the given deployment group. */
-  proxyIds?: StringList | undefined;
   /** The deployment group to target for cross-shard chaining calls to these proxies. */
   deploymentGroup?: string | undefined;
+  /** List of proxy ids which may be found in the given deployment group. */
+  proxyIds?: StringList | undefined;
 }
 export type GoogleCloudApigeeV1EndpointChainingRuleList =
   Array<GoogleCloudApigeeV1EndpointChainingRule>;
 export interface GoogleCloudApigeeV1RoutingRule {
-  /** Conflicting targets, which will be resource names specifying either deployment groups or environments. */
-  otherTargets?: StringList | undefined;
-  /** URI path prefix used to route to the specified environment. May contain one or more wildcards. For example, path segments consisting of a single `*` character will match any string. */
-  basepath?: string | undefined;
-  /** Name of an environment bound to the environment group in the following format: `organizations/{org}/environments/{env}`. Only one of environment or deployment_group will be set. */
-  environment?: string | undefined;
-  /** The unix timestamp when this rule was updated. This is updated whenever env_group_revision is updated. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
-  updateTime?: string | undefined;
   /** The resource name of the proxy revision that is receiving this basepath in the following format: `organizations/{org}/apis/{api}/revisions/{rev}`. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
   receiver?: string | undefined;
   /** Name of a deployment group in an environment bound to the environment group in the following format: `organizations/{org}/environment/{env}/deploymentGroups/{group}` Only one of environment or deployment_group will be set. */
   deploymentGroup?: string | undefined;
+  /** Conflicting targets, which will be resource names specifying either deployment groups or environments. */
+  otherTargets?: StringList | undefined;
   /** The env group config revision_id when this rule was added or last updated. This value is set when the rule is created and will only update if the the environment_id changes. It is used to determine if the runtime is up to date with respect to this rule. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
   envGroupRevision?: string | undefined;
+  /** The unix timestamp when this rule was updated. This is updated whenever env_group_revision is updated. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
+  updateTime?: string | undefined;
+  /** Name of an environment bound to the environment group in the following format: `organizations/{org}/environments/{env}`. Only one of environment or deployment_group will be set. */
+  environment?: string | undefined;
+  /** URI path prefix used to route to the specified environment. May contain one or more wildcards. For example, path segments consisting of a single `*` character will match any string. */
+  basepath?: string | undefined;
 }
 export type GoogleCloudApigeeV1RoutingRuleList = Array<GoogleCloudApigeeV1RoutingRule>;
 /** EnvironmentGroupConfig is a revisioned snapshot of an EnvironmentGroup and its associated routing rules. */
 export interface GoogleCloudApigeeV1EnvironmentGroupConfig {
+  /** Host names for the environment group. */
+  hostnames?: StringList | undefined;
+  /** Revision id that defines the ordering of the EnvironmentGroupConfig resource. The higher the revision, the more recently the configuration was deployed. */
+  revisionId?: string | undefined;
   /** Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
   name?: string | undefined;
   /** A list of proxies in each deployment group for proxy chaining calls. */
   endpointChainingRules?: GoogleCloudApigeeV1EndpointChainingRuleList | undefined;
-  /** A unique id for the environment group config that will only change if the environment group is deleted and recreated. */
-  uid?: string | undefined;
-  /** When this message appears in the top-level IngressConfig, this field will be populated in lieu of the inlined routing_rules and hostnames fields. Some URL for downloading the full EnvironmentGroupConfig for this group. */
-  location?: string | undefined;
   /** Ordered list of routing rules defining how traffic to this environment group's hostnames should be routed to different environments. */
   routingRules?: GoogleCloudApigeeV1RoutingRuleList | undefined;
-  /** Revision id that defines the ordering of the EnvironmentGroupConfig resource. The higher the revision, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
-  /** Host names for the environment group. */
-  hostnames?: StringList | undefined;
+  /** When this message appears in the top-level IngressConfig, this field will be populated in lieu of the inlined routing_rules and hostnames fields. Some URL for downloading the full EnvironmentGroupConfig for this group. */
+  location?: string | undefined;
+  /** A unique id for the environment group config that will only change if the environment group is deleted and recreated. */
+  uid?: string | undefined;
 }
 export type GoogleCloudApigeeV1EnvironmentGroupConfigList =
   Array<GoogleCloudApigeeV1EnvironmentGroupConfig>;
 export interface GoogleCloudApigeeV1IngressConfig {
-  /** A unique id for the ingress config that will only change if the organization is deleted and recreated. */
-  uid?: string | undefined;
   /** Revision id that defines the ordering on IngressConfig resources. The higher the revision, the more recently the configuration was deployed. */
   revisionId?: string | undefined;
-  /** Name of the resource in the following format: `organizations/{org}/deployedIngressConfig`. */
-  name?: string | undefined;
   /** Time at which the IngressConfig revision was created. */
   revisionCreateTime?: string | undefined;
   /** List of environment groups in the organization. */
   environmentGroups?: GoogleCloudApigeeV1EnvironmentGroupConfigList | undefined;
+  /** Name of the resource in the following format: `organizations/{org}/deployedIngressConfig`. */
+  name?: string | undefined;
+  /** A unique id for the ingress config that will only change if the organization is deleted and recreated. */
+  uid?: string | undefined;
 }
 export type GetDeployedIngressConfigOrganizationsEnvgroupsViewEnum =
   | "INGRESS_CONFIG_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface GetDeployedIngressConfigOrganizationsEnvgroupsRequest {
-  /** When set to FULL, additional details about the specific deployments receiving traffic will be included in the IngressConfig response's RoutingRules. */
-  view?: GetDeployedIngressConfigOrganizationsEnvgroupsViewEnum | (string & {}) | undefined;
   /** Required. Name of the deployed configuration for the environment group in the following format: 'organizations/{org}/envgroups/{envgroup}/deployedIngressConfig'. */
   name: string;
+  /** When set to FULL, additional details about the specific deployments receiving traffic will be included in the IngressConfig response's RoutingRules. */
+  view?: GetDeployedIngressConfigOrganizationsEnvgroupsViewEnum | (string & {}) | undefined;
 }
 export interface GetDeploymentsOrganizationsEnvironmentsApisRevisionsRequest {
   /** Required. Name representing an API proxy revision in an environment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -4085,20 +4085,20 @@ export interface GetDocumentationOrganizationsSitesApidocsRequest {
   /** Required. Resource name of the catalog item documentation. Use the following structure in your request: `organizations/{org}/sites/{site}/apidocs/{apidoc}/documentation` */
   name: string;
 }
+export type GoogleCloudApigeeV1OASDocumentationFormatEnum = "FORMAT_UNSPECIFIED" | "YAML" | "JSON";
 /** Documentation file contents for a catalog item. */
 export interface GoogleCloudApigeeV1DocumentationFile {
-  /** Required. The file contents. The max size is 4 MB. */
-  contents?: string | undefined;
   /** Required. A display name for the file, shown in the management UI. Max length is 255 characters. */
   displayName?: string | undefined;
+  /** Required. The file contents. The max size is 4 MB. */
+  contents?: string | undefined;
 }
-export type GoogleCloudApigeeV1OASDocumentationFormatEnum = "FORMAT_UNSPECIFIED" | "YAML" | "JSON";
 /** OpenAPI Specification documentation for a catalog item. */
 export interface GoogleCloudApigeeV1OASDocumentation {
-  /** Required. The documentation file contents for the OpenAPI Specification. JSON and YAML file formats are supported. */
-  spec?: GoogleCloudApigeeV1DocumentationFile | undefined;
   /** Output only. The format of the input specification file contents. */
   format?: GoogleCloudApigeeV1OASDocumentationFormatEnum | (string & {}) | undefined;
+  /** Required. The documentation file contents for the OpenAPI Specification. JSON and YAML file formats are supported. */
+  spec?: GoogleCloudApigeeV1DocumentationFile | undefined;
 }
 /** AsyncAPI Specification documentation for a catalog item. */
 export interface GoogleCloudApigeeV1AsyncApiDocumentation {
@@ -4123,10 +4123,10 @@ export interface GoogleCloudApigeeV1ApiDocDocumentation {
 }
 /** The catalog item documentation wrapped with response status, error_code, etc. */
 export interface GoogleCloudApigeeV1ApiDocDocumentationResponse {
-  /** Output only. Description of the operation. */
-  message?: string | undefined;
   /** Output only. Unique ID of the request. */
   requestId?: string | undefined;
+  /** Output only. Description of the operation. */
+  message?: string | undefined;
   /** Output only. Unique error code for the request, if any. */
   errorCode?: string | undefined;
   /** Output only. The documentation resource. */
@@ -4135,10 +4135,10 @@ export interface GoogleCloudApigeeV1ApiDocDocumentationResponse {
   status?: string | undefined;
 }
 export interface GetIamPolicyOrganizationsEnvironmentsRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export type GoogleIamV1AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
@@ -4155,22 +4155,22 @@ export interface GoogleIamV1AuditLogConfig {
 export type GoogleIamV1AuditLogConfigList = Array<GoogleIamV1AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface GoogleIamV1AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
   /** The configuration for logging of each type of permission. */
   auditLogConfigs?: GoogleIamV1AuditLogConfigList | undefined;
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
 }
 export type GoogleIamV1AuditConfigList = Array<GoogleIamV1AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface GoogleTypeExpr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface GoogleIamV1Binding {
@@ -4184,20 +4184,20 @@ export interface GoogleIamV1Binding {
 export type GoogleIamV1BindingList = Array<GoogleIamV1Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface GoogleIamV1Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: GoogleIamV1AuditConfigList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: GoogleIamV1BindingList | undefined;
 }
 export interface GetIamPolicyOrganizationsEnvironmentsDeploymentsRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyOrganizationsSpacesRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -4211,16 +4211,16 @@ export interface GetMcpServerConfigOrganizationsRequest {
 }
 /** Deployed MCP server configuration for an organization. Response for GetMcpServerConfig. Org-scoped singleton: each organization has exactly one McpServerConfig. Multiple logical MCP servers within the same org are expressed inside the Cloud Storage blob (McpServerConfigData.hosts map), not as multiple McpServerConfig resources. */
 export interface GoogleCloudApigeeV1McpServerConfig {
-  /** Output only. Revision ID that defines the ordering on McpServerConfig revisions. Higher values indicate more recently deployed configurations. Monotonically non-decreasing per organization. Mirrors IngressConfig.revision_id. */
-  revisionId?: string | undefined;
-  /** Identifier. Resource name in the singleton form: organizations/{org}/mcpServerConfig */
-  name?: string | undefined;
-  /** Output only. Unique ID for the McpServerConfig that will only change if the organization is deleted and recreated. */
-  uid?: string | undefined;
   /** Output only. Cloud Storage URI to the McpServerConfigData blob in the Apigee tenant project bucket. The sidecar fetches this URI using Cloud Storage, and deserializes the. protojson blob to McpServerConfigData. Treat this as an opaque URI -- its format may change. Example: gs://{apigee-tp-bucket}/apigee-mcp-config-{org}-{revision_id}.json */
   mcpServerConfigDataLocation?: string | undefined;
+  /** Identifier. Resource name in the singleton form: organizations/{org}/mcpServerConfig */
+  name?: string | undefined;
+  /** Output only. Revision ID that defines the ordering on McpServerConfig revisions. Higher values indicate more recently deployed configurations. Monotonically non-decreasing per organization. Mirrors IngressConfig.revision_id. */
+  revisionId?: string | undefined;
   /** Output only. Time at which this McpServerConfig revision was created. Mirrors IngressConfig.revision_create_time. */
   revisionCreateTime?: string | undefined;
+  /** Output only. Unique ID for the McpServerConfig that will only change if the organization is deleted and recreated. */
+  uid?: string | undefined;
 }
 export interface GetMonetizationConfigOrganizationsAppgroupsRequest {
   /** Required. Monetization configuration for the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group}/monetizationConfig` */
@@ -4291,10 +4291,10 @@ export interface GetOrganizationsApisKeyvaluemapsEntriesRequest {
   name: string;
 }
 export interface GetOrganizationsApisRevisionsRequest {
-  /** Required. API proxy revision in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  name: string;
   /** Format used when downloading the API proxy configuration revision. Set to `bundle` to download the API proxy configuration revision as a zip file. */
   format?: string | undefined;
+  /** Required. API proxy revision in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  name: string;
 }
 export interface GetOrganizationsAppgroupsRequest {
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
@@ -4317,54 +4317,54 @@ export interface GetOrganizationsAppsRequest {
   name: string;
 }
 export interface GoogleCloudApigeeV1App {
-  /** List of API products associated with the app. */
-  apiProducts?: GoogleCloudApigeeV1ApiProductRefList | undefined;
-  /** Output only. Set of credentials for the app. Credentials are API key/secret pairs associated with API products. */
-  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
-  /** Output only. Unix time when the app was created. */
-  createdAt?: string | undefined;
-  /** Output only. Last modified time as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
-  /** Email of the developer. */
-  developerEmail?: string | undefined;
-  /** ID of the app. */
-  appId?: string | undefined;
-  /** Name of the app. */
-  name?: string | undefined;
   /** Duration, in milliseconds, of the consumer key that will be generated for the app. The default value, -1, indicates an infinite validity period. Once set, the expiration can't be updated. json key: keyExpiresIn */
   keyExpiresIn?: string | undefined;
-  /** Name of the company that owns the app. */
-  companyName?: string | undefined;
-  /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to apps. */
-  callbackUrl?: string | undefined;
+  /** Output only. Set of credentials for the app. Credentials are API key/secret pairs associated with API products. */
+  credentials?: GoogleCloudApigeeV1CredentialList | undefined;
   /** Scopes to apply to the app. The specified scope names must already exist on the API product that you associate with the app. */
   scopes?: StringList | undefined;
-  /** Status of the credential. */
-  status?: string | undefined;
-  /** Name of the AppGroup */
-  appGroup?: string | undefined;
+  /** Output only. Unix time when the app was created. */
+  createdAt?: string | undefined;
   /** ID of the developer. */
   developerId?: string | undefined;
+  /** ID of the app. */
+  appId?: string | undefined;
+  /** List of API products associated with the app. */
+  apiProducts?: GoogleCloudApigeeV1ApiProductRefList | undefined;
+  /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to apps. */
+  callbackUrl?: string | undefined;
+  /** Email of the developer. */
+  developerEmail?: string | undefined;
+  /** Name of the AppGroup */
+  appGroup?: string | undefined;
+  /** Name of the company that owns the app. */
+  companyName?: string | undefined;
+  /** Status of the credential. */
+  status?: string | undefined;
   /** List of attributes. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
+  /** Name of the app. */
+  name?: string | undefined;
+  /** Output only. Last modified time as milliseconds since epoch. */
+  lastModifiedAt?: string | undefined;
 }
 export interface GetOrganizationsDatacollectorsRequest {
   /** Required. Name of the data collector in the following format: `organizations/{org}/datacollectors/{data_collector_id}`. */
   name: string;
 }
 export interface GetOrganizationsDevelopersRequest {
-  /** Status of the developer. Valid values are `active` or `inactive`. */
-  action?: string | undefined;
   /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   name: string;
+  /** Status of the developer. Valid values are `active` or `inactive`. */
+  action?: string | undefined;
 }
 export interface GetOrganizationsDevelopersAppsRequest {
-  /** **Note**: Must be used in conjunction with the `entity` parameter. Set to `count` to return the number of API resources that have been approved for access by a developer app in the specified Apigee organization. */
-  query?: string | undefined;
-  /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
-  name: string;
   /** **Note**: Must be used in conjunction with the `query` parameter. Set to `apiresources` to return the number of API resources that have been approved for access by a developer app in the specified Apigee organization. */
   entity?: string | undefined;
+  /** Required. Name of the developer app. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}` */
+  name: string;
+  /** **Note**: Must be used in conjunction with the `entity` parameter. Set to `count` to return the number of API resources that have been approved for access by a developer app in the specified Apigee organization. */
+  query?: string | undefined;
 }
 export interface GetOrganizationsDevelopersAppsAttributesRequest {
   /** Required. Name of the developer app attribute. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/attributes/{attribute}` */
@@ -4414,6 +4414,12 @@ export interface GetOrganizationsEnvironmentsApisRevisionsDebugsessionsDataReque
   /** Required. The name of the debug session transaction. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}/debugsessions/{debug_session}/data/{transaction}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
 }
+/** Set action. For example, "Set" : { "name" : "target.name", "success" : true, "value" : "default" } */
+export interface GoogleCloudApigeeV1AccessSet {
+  success?: boolean | undefined;
+  value?: string | undefined;
+  name?: string | undefined;
+}
 /** Remove action. For example, "Remove" : { "name" : "target.name", "success" : true } */
 export interface GoogleCloudApigeeV1AccessRemove {
   success?: boolean | undefined;
@@ -4424,40 +4430,34 @@ export interface GoogleCloudApigeeV1AccessGet {
   name?: string | undefined;
   value?: string | undefined;
 }
-/** Set action. For example, "Set" : { "name" : "target.name", "success" : true, "value" : "default" } */
-export interface GoogleCloudApigeeV1AccessSet {
-  name?: string | undefined;
-  success?: boolean | undefined;
-  value?: string | undefined;
-}
 export interface GoogleCloudApigeeV1Access {
+  Set?: GoogleCloudApigeeV1AccessSet | undefined;
   Remove?: GoogleCloudApigeeV1AccessRemove | undefined;
   Get?: GoogleCloudApigeeV1AccessGet | undefined;
-  Set?: GoogleCloudApigeeV1AccessSet | undefined;
 }
 export type GoogleCloudApigeeV1AccessList = Array<GoogleCloudApigeeV1Access>;
 /** Result is short for "action result", could be different types identified by "action_result" field. Supported types: 1. DebugInfo : generic debug info collected by runtime recorded as a list of properties. For example, the contents could be virtual host info, state change result, or execution metadata. Required fields : properties, timestamp 2. RequestMessage: information of a http request. Contains headers, request URI and http methods type.Required fields : headers, uri, verb 3. ResponseMessage: information of a http response. Contains headers, reason phrase and http status code. Required fields : headers, reasonPhrase, statusCode 4. ErrorMessage: information of a http error message. Contains detail error message, reason phrase and status code. Required fields : content, headers, reasonPhrase, statusCode 5. VariableAccess: a list of variable access actions, can be Get, Set and Remove. Required fields : accessList */
 export interface GoogleCloudApigeeV1Result {
   /** HTTP response code */
   statusCode?: string | undefined;
-  /** Timestamp of when the result is recorded. Its format is dd-mm-yy hh:mm:ss:xxx. For example, `"timestamp" : "12-08-19 00:31:59:960"` */
-  timestamp?: string | undefined;
+  /** Type of the action result. Can be one of the five: DebugInfo, RequestMessage, ResponseMessage, ErrorMessage, VariableAccess */
+  ActionResult?: string | undefined;
+  /** HTTP method verb */
+  verb?: string | undefined;
   /** HTTP response phrase */
   reasonPhrase?: string | undefined;
   /** Name value pairs used for DebugInfo ActionResult. */
   properties?: GoogleCloudApigeeV1Properties | undefined;
   /** A list of variable access actions agaist the api proxy. Supported values: Get, Set, Remove. */
   accessList?: GoogleCloudApigeeV1AccessList | undefined;
+  /** Timestamp of when the result is recorded. Its format is dd-mm-yy hh:mm:ss:xxx. For example, `"timestamp" : "12-08-19 00:31:59:960"` */
+  timestamp?: string | undefined;
   /** Error message content. for example, "content" : "{\"fault\":{\"faultstring\":\"API timed out\",\"detail\":{\"errorcode\":\"flow.APITimedOut\"}}}" */
   content?: string | undefined;
-  /** HTTP method verb */
-  verb?: string | undefined;
-  /** Type of the action result. Can be one of the five: DebugInfo, RequestMessage, ResponseMessage, ErrorMessage, VariableAccess */
-  ActionResult?: string | undefined;
-  /** A list of HTTP headers. for example, '"headers" : [ { "name" : "Content-Length", "value" : "83" }, { "name" : "Content-Type", "value" : "application/json" } ]' */
-  headers?: GoogleCloudApigeeV1PropertyList | undefined;
   /** The relative path of the api proxy. for example, `"uRI" : "/iloveapis"` */
   uRI?: string | undefined;
+  /** A list of HTTP headers. for example, '"headers" : [ { "name" : "Content-Length", "value" : "83" }, { "name" : "Content-Type", "value" : "application/json" } ]' */
+  headers?: GoogleCloudApigeeV1PropertyList | undefined;
 }
 export type GoogleCloudApigeeV1ResultList = Array<GoogleCloudApigeeV1Result>;
 /** Point is a group of information collected by runtime plane at critical points of the message flow of the processed API request. This is a list of supported point IDs, categorized to three major buckets. For each category, debug points that we are currently supporting are listed below: - Flow status debug points: StateChange FlowInfo Condition Execution DebugMask Error - Flow control debug points: FlowCallout Paused Resumed FlowReturn BreakFlow Error - Runtime debug points: ScriptExecutor FlowCalloutStepDefinition CustomTarget StepDefinition Oauth2ServicePoint RaiseFault NodeJS The detail information of the given debug point is stored in a list of results. */
@@ -4504,38 +4504,43 @@ export interface GetOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
   name: string;
 }
 export interface GetOrganizationsEnvironmentsOptimizedStatsRequest {
-  /** Timezone offset value. */
-  tzo?: string | undefined;
+  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/environments/{env}/optimizedStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of `dimensions` should be a comma-separated list as shown below: `organizations/{org}/environments/{env}/optimizedStats/apiproxy,request_verb` */
+  name: string;
   /** Required. Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
   select?: string | undefined;
-  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
-  offset?: string | undefined;
+  /** Timezone offset value. */
+  tzo?: string | undefined;
+  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends setting this value to `true` if you are using `sortby` with `sort=DESC`. */
+  tsAscending?: boolean | undefined;
+  /** Maximum number of result items to return. */
+  limit?: string | undefined;
   /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or `month`. */
   timeUnit?: string | undefined;
-  /** Comma-separated list of metrics to sort the final result. */
-  sortby?: string | undefined;
+  /** No longer used by Apigee. Supported for backwards compatibility. */
+  accuracy?: string | undefined;
+  /** Required. Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59` */
+  timeRange?: string | undefined;
+  /** Routes the query to API Monitoring for the last hour. */
+  sonar?: boolean | undefined;
+  /** Filter that enables you to drill-down on specific dimension values. */
+  filter?: string | undefined;
+  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
+  offset?: string | undefined;
+  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include `DESC` and `ASC`. */
+  sort?: string | undefined;
   /** Table name used to query custom aggregate tables. If this parameter is skipped, then Apigee will try to retrieve the data from fact tables which will be expensive. */
   aggTable?: string | undefined;
   /** No longer used by Apigee. Supported for backwards compatibility. */
-  accuracy?: string | undefined;
-  /** No longer used by Apigee. Supported for backwards compatibility. */
   realtime?: boolean | undefined;
-  /** Filter that enables you to drill-down on specific dimension values. */
-  filter?: string | undefined;
-  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include `DESC` and `ASC`. */
-  sort?: string | undefined;
-  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/environments/{env}/optimizedStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of `dimensions` should be a comma-separated list as shown below: `organizations/{org}/environments/{env}/optimizedStats/apiproxy,request_verb` */
-  name: string;
-  /** Required. Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59` */
-  timeRange?: string | undefined;
   /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
   topk?: string | undefined;
-  /** Maximum number of result items to return. */
-  limit?: string | undefined;
-  /** Routes the query to API Monitoring for the last hour. */
-  sonar?: boolean | undefined;
-  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends setting this value to `true` if you are using `sortby` with `sort=DESC`. */
-  tsAscending?: boolean | undefined;
+  /** Comma-separated list of metrics to sort the final result. */
+  sortby?: string | undefined;
+}
+/** Encapsulates a data node as represented below: ``` { "identifier": { "names": [ "apiproxy" ], "values": [ "sirjee" ] }, "metric": [ { "env": "prod", "name": "sum(message_count)", "values": [ 36.0 ] } ] }``` or ``` { "env": "prod", "name": "sum(message_count)", "values": [ 36.0 ] }``` Depending on whether a dimension is present in the query or not the data node type can be a simple metric value or dimension identifier with list of metrics. */
+export interface GoogleCloudApigeeV1OptimizedStatsNode {
+  /** List of data values. */
+  data?: DocumentList | undefined;
 }
 /** Encapsulates additional information about query execution. */
 export interface GoogleCloudApigeeV1Metadata {
@@ -4544,21 +4549,16 @@ export interface GoogleCloudApigeeV1Metadata {
   /** List of error messages as strings. */
   errors?: StringList | undefined;
 }
-/** Encapsulates a data node as represented below: ``` { "identifier": { "names": [ "apiproxy" ], "values": [ "sirjee" ] }, "metric": [ { "env": "prod", "name": "sum(message_count)", "values": [ 36.0 ] } ] }``` or ``` { "env": "prod", "name": "sum(message_count)", "values": [ 36.0 ] }``` Depending on whether a dimension is present in the query or not the data node type can be a simple metric value or dimension identifier with list of metrics. */
-export interface GoogleCloudApigeeV1OptimizedStatsNode {
-  /** List of data values. */
-  data?: DocumentList | undefined;
-}
 /** Encapsulates a response format for JavaScript Optimized Scenario. */
 export interface GoogleCloudApigeeV1OptimizedStatsResponse {
   /** Boolean flag that indicates whether the results were truncated based on the limit parameter. */
   resultTruncated?: boolean | undefined;
-  /** Metadata information about the query executed. */
-  metaData?: GoogleCloudApigeeV1Metadata | undefined;
   /** List of time unit values. Time unit refers to an epoch timestamp value. */
   TimeUnit?: StringList | undefined;
   /** `stats` results. */
   stats?: GoogleCloudApigeeV1OptimizedStatsNode | undefined;
+  /** Metadata information about the query executed. */
+  metaData?: GoogleCloudApigeeV1Metadata | undefined;
 }
 /** Encapsulates a response format for JavaScript Optimized Scenario. */
 export interface GoogleCloudApigeeV1OptimizedStats {
@@ -4574,12 +4574,12 @@ export interface GetOrganizationsEnvironmentsReferencesRequest {
   name: string;
 }
 export interface GetOrganizationsEnvironmentsResourcefilesRequest {
+  /** Required. Resource file type. {{ resource_file_type }} */
+  type: string;
   /** Required. ID of the resource file. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
   name: string;
   /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
   parent: string;
-  /** Required. Resource file type. {{ resource_file_type }} */
-  type: string;
 }
 export interface GetOrganizationsEnvironmentsSecurityActionsRequest {
   /** Required. The fully qualified name of the SecurityAction to retrieve. Format: organizations/{org}/environments/{env}/securityActions/{security_action} */
@@ -4596,84 +4596,84 @@ export interface GetOrganizationsEnvironmentsSecurityReportsRequest {
 export interface GetOrganizationsEnvironmentsStatsRequest {
   /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
   topk?: string | undefined;
-  /** Filter that enables you to drill down on specific dimension values. */
-  filter?: string | undefined;
-  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/environments/{env}/stats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy` or `target_host`. The value of dimensions should be a comma-separated list, as shown below: `organizations/{org}/environments/{env}/stats/apiproxy,request_verb` */
-  name: string;
-  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include: `DESC` and `ASC`. */
-  sort?: string | undefined;
-  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
-  tsAscending?: boolean | undefined;
-  /** Maximum number of result items to return. */
-  limit?: string | undefined;
-  /** Routes the query to API Monitoring for the last hour. */
-  sonar?: boolean | undefined;
-  /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or` month`. */
-  timeUnit?: string | undefined;
-  /** Timezone offset value. */
-  tzo?: string | undefined;
-  /** Table name used to query custom aggregate tables. If this parameter is skipped, then Apigee will try to retrieve the data from fact tables which will be expensive. */
-  aggTable?: string | undefined;
-  /** Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59` */
-  timeRange?: string | undefined;
-  /** Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
-  select?: string | undefined;
   /** No longer used by Apigee. Supported for backwards compatibility. */
   realtime?: boolean | undefined;
-  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
-  offset?: string | undefined;
-  /** No longer used by Apigee. Supported for backwards compatibility. */
-  accuracy?: string | undefined;
+  /** Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59` */
+  timeRange?: string | undefined;
+  /** Routes the query to API Monitoring for the last hour. */
+  sonar?: boolean | undefined;
   /** Comma-separated list of metrics to sort the final result. */
   sortby?: string | undefined;
+  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include: `DESC` and `ASC`. */
+  sort?: string | undefined;
+  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
+  offset?: string | undefined;
+  /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or` month`. */
+  timeUnit?: string | undefined;
+  /** No longer used by Apigee. Supported for backwards compatibility. */
+  accuracy?: string | undefined;
+  /** Filter that enables you to drill down on specific dimension values. */
+  filter?: string | undefined;
+  /** Table name used to query custom aggregate tables. If this parameter is skipped, then Apigee will try to retrieve the data from fact tables which will be expensive. */
+  aggTable?: string | undefined;
+  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
+  tsAscending?: boolean | undefined;
+  /** Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
+  select?: string | undefined;
+  /** Timezone offset value. */
+  tzo?: string | undefined;
+  /** Maximum number of result items to return. */
+  limit?: string | undefined;
+  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/environments/{env}/stats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy` or `target_host`. The value of dimensions should be a comma-separated list, as shown below: `organizations/{org}/environments/{env}/stats/apiproxy,request_verb` */
+  name: string;
 }
 /** Encapsulates the metric data point. For example: ```{ "name": "sum(message_count)", "values" : [ { "timestamp": 1549004400000, "value": "39.0" }, { "timestamp" : 1548997200000, "value" : "0.0" } ] }``` or ```{ "name": "sum(message_count)", "values" : ["39.0"] }``` */
 export interface GoogleCloudApigeeV1Metric {
-  /** Metric name. */
-  name?: string | undefined;
   /** List of metric values. Possible value formats include: `"values":["39.0"]` or `"values":[ { "value": "39.0", "timestamp": 1232434354} ]` */
   values?: DocumentList | undefined;
+  /** Metric name. */
+  name?: string | undefined;
 }
 export type GoogleCloudApigeeV1MetricList = Array<GoogleCloudApigeeV1Metric>;
 /** Encapsulates a metric grouped by dimension. */
 export interface GoogleCloudApigeeV1DimensionMetric {
+  /** List of metrics. */
+  metrics?: GoogleCloudApigeeV1MetricList | undefined;
   /** Individual dimension names. E.g. ["dim1_name", "dim2_name"]. */
   individualNames?: StringList | undefined;
   /** Comma joined dimension names. E.g. "dim1_name,dim2_name". Deprecated. If name already has comma before join, we may get wrong splits. Please use individual_names. */
   name?: string | undefined;
-  /** List of metrics. */
-  metrics?: GoogleCloudApigeeV1MetricList | undefined;
 }
 export type GoogleCloudApigeeV1DimensionMetricList = Array<GoogleCloudApigeeV1DimensionMetric>;
-/** Encapsulates the environment wrapper: ``` "environments": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.52056245E8" ] } ], "name": "prod" } ]``` */
-export interface GoogleCloudApigeeV1StatsEnvironmentStats {
-  /** Name of the environment. */
-  name?: string | undefined;
-  /** List of metrics grouped under dimensions. */
-  dimensions?: GoogleCloudApigeeV1DimensionMetricList | undefined;
-  /** In the final response, only one of the following fields will be present based on the dimensions provided. If no dimensions are provided, then only top-level metrics is provided. If dimensions are included, then there will be a top-level dimensions field under environments which will contain metrics values and the dimension name. Example: ``` "environments": [ { "dimensions": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.14049521E8" ] } ], "name": "nit_proxy" } ], "name": "prod" } ]``` or ```"environments": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.19026331E8" ] } ], "name": "prod" } ]``` List of metric values. */
-  metrics?: GoogleCloudApigeeV1MetricList | undefined;
-}
-export type GoogleCloudApigeeV1StatsEnvironmentStatsList =
-  Array<GoogleCloudApigeeV1StatsEnvironmentStats>;
 /** Encapsulates the hostname wrapper: ``` "hosts": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.52056245E8" ] } ], "name": "example.com" } ]``` */
 export interface GoogleCloudApigeeV1StatsHostStats {
-  /** List of metrics grouped under dimensions. */
-  dimensions?: GoogleCloudApigeeV1DimensionMetricList | undefined;
   /** In the final response, only one of the following fields will be present based on the dimensions provided. If no dimensions are provided, then only the top-level metrics are provided. If dimensions are included, then there will be a top-level dimensions field under hostnames which will contain metrics values and the dimension name. Example: ``` "hosts": [ { "dimensions": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.14049521E8" ] } ], "name": "nit_proxy" } ], "name": "example.com" } ]``` OR ```"hosts": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.19026331E8" ] } ], "name": "example.com" } ]``` List of metric values. */
   metrics?: GoogleCloudApigeeV1MetricList | undefined;
   /** Hostname used in query. */
   name?: string | undefined;
+  /** List of metrics grouped under dimensions. */
+  dimensions?: GoogleCloudApigeeV1DimensionMetricList | undefined;
 }
 export type GoogleCloudApigeeV1StatsHostStatsList = Array<GoogleCloudApigeeV1StatsHostStats>;
+/** Encapsulates the environment wrapper: ``` "environments": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.52056245E8" ] } ], "name": "prod" } ]``` */
+export interface GoogleCloudApigeeV1StatsEnvironmentStats {
+  /** In the final response, only one of the following fields will be present based on the dimensions provided. If no dimensions are provided, then only top-level metrics is provided. If dimensions are included, then there will be a top-level dimensions field under environments which will contain metrics values and the dimension name. Example: ``` "environments": [ { "dimensions": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.14049521E8" ] } ], "name": "nit_proxy" } ], "name": "prod" } ]``` or ```"environments": [ { "metrics": [ { "name": "sum(message_count)", "values": [ "2.19026331E8" ] } ], "name": "prod" } ]``` List of metric values. */
+  metrics?: GoogleCloudApigeeV1MetricList | undefined;
+  /** Name of the environment. */
+  name?: string | undefined;
+  /** List of metrics grouped under dimensions. */
+  dimensions?: GoogleCloudApigeeV1DimensionMetricList | undefined;
+}
+export type GoogleCloudApigeeV1StatsEnvironmentStatsList =
+  Array<GoogleCloudApigeeV1StatsEnvironmentStats>;
 /** Encapsulates a `stats` response. */
 export interface GoogleCloudApigeeV1Stats {
   /** Metadata information. */
   metaData?: GoogleCloudApigeeV1Metadata | undefined;
-  /** List of query results on the environment level. */
-  environments?: GoogleCloudApigeeV1StatsEnvironmentStatsList | undefined;
   /** List of query results grouped by host. */
   hosts?: GoogleCloudApigeeV1StatsHostStatsList | undefined;
+  /** List of query results on the environment level. */
+  environments?: GoogleCloudApigeeV1StatsEnvironmentStatsList | undefined;
 }
 export interface GetOrganizationsEnvironmentsTargetserversRequest {
   /** Required. The name of the TargetServer to get. Must be of the form `organizations/{org}/environments/{env}/targetservers/{target_server_id}`. */
@@ -4692,36 +4692,36 @@ export interface GetOrganizationsHostSecurityReportsRequest {
   name: string;
 }
 export interface GetOrganizationsHostStatsRequest {
+  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/hostStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of dimensions should be a comma-separated list as shown below `organizations/{org}/hostStats/apiproxy,request_verb` */
+  name: string;
+  /** Maximum number of result items to return. */
+  limit?: string | undefined;
+  /** Comma-separated list of metrics to sort the final result. */
+  sortby?: string | undefined;
+  /** Required. Hostname for which the interactive query will be executed. */
+  envgroupHostname?: string | undefined;
+  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
+  offset?: string | undefined;
   /** Flag that enables drill-down on specific dimension values. */
   filter?: string | undefined;
   /** Timezone offset value. */
   tzo?: string | undefined;
   /** Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59` */
   timeRange?: string | undefined;
-  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
-  tsAscending?: boolean | undefined;
-  /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
-  topk?: string | undefined;
-  /** Flag that specifies if the sort order should be ascending or descending. Valid values are `DESC` and `ASC`. */
-  sort?: string | undefined;
-  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{org}/hostStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of dimensions should be a comma-separated list as shown below `organizations/{org}/hostStats/apiproxy,request_verb` */
-  name: string;
   /** Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
   select?: string | undefined;
-  /** No longer used by Apigee. Supported for backwards compatibility. */
-  accuracy?: string | undefined;
-  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
-  offset?: string | undefined;
+  /** Flag that specifies if the sort order should be ascending or descending. Valid values are `DESC` and `ASC`. */
+  sort?: string | undefined;
+  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
+  tsAscending?: boolean | undefined;
   /** No longer used by Apigee. Supported for backwards compatibility. */
   realtime?: boolean | undefined;
-  /** Comma-separated list of metrics to sort the final result. */
-  sortby?: string | undefined;
-  /** Required. Hostname for which the interactive query will be executed. */
-  envgroupHostname?: string | undefined;
-  /** Maximum number of result items to return. */
-  limit?: string | undefined;
+  /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
+  topk?: string | undefined;
   /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or `month`. */
   timeUnit?: string | undefined;
+  /** No longer used by Apigee. Supported for backwards compatibility. */
+  accuracy?: string | undefined;
 }
 export interface GetOrganizationsInstancesRequest {
   /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
@@ -4752,36 +4752,36 @@ export interface GetOrganizationsOperationsRequest {
   name: string;
 }
 export interface GetOrganizationsOptimizedHostStatsRequest {
-  /** Filter that enables you to drill-down on specific dimension values. */
-  filter?: string | undefined;
-  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include `DESC` and `ASC`. */
-  sort?: string | undefined;
-  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{organization_id}/optimizedHostStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of dimensions should be a comma-separated list as shown below: `organizations/{org}/optimizedHostStats/apiproxy,request_verb` */
-  name: string;
-  /** Required. Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59`. */
-  timeRange?: string | undefined;
-  /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
-  topk?: string | undefined;
-  /** Timezone offset value. */
-  tzo?: string | undefined;
-  /** No longer used by Apigee. Supported for backwards compatibility. */
-  realtime?: boolean | undefined;
   /** Required. Hostname for which the interactive query will be executed. */
   envgroupHostname?: string | undefined;
-  /** No longer used by Apigee. Supported for backwards compatibility. */
-  accuracy?: string | undefined;
-  /** Required. Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
-  select?: string | undefined;
-  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
-  offset?: string | undefined;
-  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
-  tsAscending?: boolean | undefined;
+  /** Top number of results to return. For example, to return the top 5 results, set `topk=5`. */
+  topk?: string | undefined;
+  /** Required. Time interval for the interactive query. Time range is specified in GMT as `start~end`. For example: `04/15/2017 00:00~05/15/2017 23:59`. */
+  timeRange?: string | undefined;
   /** Comma-separated list of metrics used to sort the final result. */
   sortby?: string | undefined;
+  /** Filter that enables you to drill-down on specific dimension values. */
+  filter?: string | undefined;
+  /** Offset value. Use `offset` with `limit` to enable pagination of results. For example, to display results 11-20, set limit to `10` and offset to `10`. */
+  offset?: string | undefined;
+  /** Flag that specifies whether the sort order should be ascending or descending. Valid values include `DESC` and `ASC`. */
+  sort?: string | undefined;
+  /** Required. Comma-separated list of metrics. For example: `sum(message_count),sum(error_count)` */
+  select?: string | undefined;
+  /** No longer used by Apigee. Supported for backwards compatibility. */
+  realtime?: boolean | undefined;
   /** Maximum number of result items to return. */
   limit?: string | undefined;
+  /** Timezone offset value. */
+  tzo?: string | undefined;
   /** Granularity of metrics returned. Valid values include: `second`, `minute`, `hour`, `day`, `week`, or `month`. */
   timeUnit?: string | undefined;
+  /** No longer used by Apigee. Supported for backwards compatibility. */
+  accuracy?: string | undefined;
+  /** Required. Resource name for which the interactive query will be executed. Use the following format in your request: `organizations/{organization_id}/optimizedHostStats/{dimensions}` Dimensions let you view metrics in meaningful groupings, such as `apiproxy`, `target_host`. The value of dimensions should be a comma-separated list as shown below: `organizations/{org}/optimizedHostStats/apiproxy,request_verb` */
+  name: string;
+  /** Flag that specifies whether to list timestamps in ascending (`true`) or descending (`false`) order. Apigee recommends that you set this value to `true` if you are using `sortby` with `sort=DESC`. */
+  tsAscending?: boolean | undefined;
 }
 export interface GetOrganizationsReportsRequest {
   /** Required. Custom Report name of the form: `organizations/{organization_id}/reports/{report_name}` */
@@ -4796,13 +4796,13 @@ export type GetOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum =
   | "APIGEE"
   | "API_HUB";
 export interface GetOrganizationsSecurityMonitoringConditionsRequest {
+  /** Required. The name of the security monitoring condition to get. Format: `organizations/{org}/securityMonitoringConditions/{security_monitoring_condition}` */
+  name: string;
   /** Optional. The risk assessment type of the security monitoring condition. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | GetOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum
     | (string & {})
     | undefined;
-  /** Required. The name of the security monitoring condition to get. Format: `organizations/{org}/securityMonitoringConditions/{security_monitoring_condition}` */
-  name: string;
 }
 export interface GetOrganizationsSecurityProfilesRequest {
   /** Required. Security profile in the following format: `organizations/{org}/securityProfiles/{profile}'. Profile may optionally contain revision ID. If revision ID is not provided, the response will contain latest revision by default. Example: organizations/testOrg/securityProfiles/testProfile@5 */
@@ -4826,10 +4826,10 @@ export interface GetOrganizationsSharedflowsRequest {
   name: string;
 }
 export interface GetOrganizationsSharedflowsRevisionsRequest {
-  /** Specify `bundle` to export the contents of the shared flow bundle. Otherwise, the bundle metadata is returned. */
-  format?: string | undefined;
   /** Required. The name of the shared flow revision to get. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the Shared Flow resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   name: string;
+  /** Specify `bundle` to export the contents of the shared flow bundle. Otherwise, the bundle metadata is returned. */
+  format?: string | undefined;
 }
 export interface GetOrganizationsSitesApicategoriesRequest {
   /** Required. Name of the category. Use the following structure in your request: `organizations/{org}/sites/{site}/apicategories/{apicategory}` */
@@ -4848,12 +4848,12 @@ export interface GetProjectMappingOrganizationsRequest {
   name: string;
 }
 export interface GoogleCloudApigeeV1OrganizationProjectMapping {
-  /** Google Cloud project associated with the Apigee organization */
-  projectId?: string | undefined;
-  /** Name of the Apigee organization. */
-  organization?: string | undefined;
   /** Output only. The Google Cloud region where control plane data is located. For more information, see https://cloud.google.com/about/locations/. */
   location?: string | undefined;
+  /** Name of the Apigee organization. */
+  organization?: string | undefined;
+  /** Google Cloud project associated with the Apigee organization */
+  projectId?: string | undefined;
   /** DEPRECATED: Use `project_id`. An Apigee Organization is mapped to a single project. */
   projectIds?: StringList | undefined;
 }
@@ -4879,12 +4879,12 @@ export interface GetResulturlOrganizationsEnvironmentsQueriesRequest {
 }
 /** A Signed URL and the relevant metadata associated with it. */
 export interface GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo {
+  /** The signed URL of the JSON data. Will be of the form `https://storage.googleapis.com/example-bucket/cat.jpeg?X-Goog-Algorithm= GOOG4-RSA-SHA256&X-Goog-Credential=example%40example-project.iam.gserviceaccount .com%2F20181026%2Fus-central1%2Fstorage%2Fgoog4_request&X-Goog-Date=20181026T18 1309Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=247a2aa45f16 9edf4d187d54e7cc46e4731b1e6273242c4f4c39a1d2507a0e58706e25e3a85a7dbb891d62afa849 6def8e260c1db863d9ace85ff0a184b894b117fe46d1225c82f2aa19efd52cf21d3e2022b3b868dc c1aca2741951ed5bf3bb25a34f5e9316a2841e8ff4c530b22ceaa1c5ce09c7cbb5732631510c2058 0e61723f5594de3aea497f195456a2ff2bdd0d13bad47289d8611b6f9cfeef0c46c91a455b94e90a 66924f722292d21e24d31dcfb38ce0c0f353ffa5a9756fc2a9f2b40bc2113206a81e324fc4fd6823 a29163fa845c8ae7eca1fcf6e5bb48b3200983c56c5ca81fffb151cca7402beddfc4a76b13344703 2ea7abedc098d2eb14a7` */
+  uri?: string | undefined;
   /** The size of the returned file in bytes */
   sizeBytes?: string | undefined;
   /** The MD5 Hash of the JSON data */
   md5?: string | undefined;
-  /** The signed URL of the JSON data. Will be of the form `https://storage.googleapis.com/example-bucket/cat.jpeg?X-Goog-Algorithm= GOOG4-RSA-SHA256&X-Goog-Credential=example%40example-project.iam.gserviceaccount .com%2F20181026%2Fus-central1%2Fstorage%2Fgoog4_request&X-Goog-Date=20181026T18 1309Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=247a2aa45f16 9edf4d187d54e7cc46e4731b1e6273242c4f4c39a1d2507a0e58706e25e3a85a7dbb891d62afa849 6def8e260c1db863d9ace85ff0a184b894b117fe46d1225c82f2aa19efd52cf21d3e2022b3b868dc c1aca2741951ed5bf3bb25a34f5e9316a2841e8ff4c530b22ceaa1c5ce09c7cbb5732631510c2058 0e61723f5594de3aea497f195456a2ff2bdd0d13bad47289d8611b6f9cfeef0c46c91a455b94e90a 66924f722292d21e24d31dcfb38ce0c0f353ffa5a9756fc2a9f2b40bc2113206a81e324fc4fd6823 a29163fa845c8ae7eca1fcf6e5bb48b3200983c56c5ca81fffb151cca7402beddfc4a76b13344703 2ea7abedc098d2eb14a7` */
-  uri?: string | undefined;
 }
 export type GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfoList =
   Array<GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo>;
@@ -4903,28 +4903,28 @@ export interface GoogleCloudApigeeV1SecurityReportResultView {
   rows?: DocumentList | undefined;
   /** State of retrieving ResultView. */
   state?: string | undefined;
+  /** Metadata contains information like metrics, dimenstions etc of the security report. */
+  metadata?: GoogleCloudApigeeV1SecurityReportMetadata | undefined;
   /** Error message when there is a failure. */
   error?: string | undefined;
   /** Error code when there is a failure. */
   code?: number | undefined;
-  /** Metadata contains information like metrics, dimenstions etc of the security report. */
-  metadata?: GoogleCloudApigeeV1SecurityReportMetadata | undefined;
 }
 export interface GetResultViewOrganizationsHostQueriesRequest {
   /** Required. Name of the asynchronous query result view to get. Must be of the form `organizations/{org}/queries/{queryId}/resultView`. */
   name: string;
 }
 export interface GoogleCloudApigeeV1AsyncQueryResultView {
-  /** State of retrieving ResultView. */
-  state?: string | undefined;
   /** Error code when there is a failure. */
   code?: number | undefined;
-  /** Rows of query result. Each row is a JSON object. Example: {sum(message_count): 1, developer_app: "(not set)",...} */
-  rows?: DocumentList | undefined;
   /** Metadata contains information like metrics, dimenstions etc of the AsyncQuery. */
   metadata?: GoogleCloudApigeeV1QueryMetadata | undefined;
+  /** State of retrieving ResultView. */
+  state?: string | undefined;
   /** Error message when there is a failure. */
   error?: string | undefined;
+  /** Rows of query result. Each row is a JSON object. Example: {sum(message_count): 1, developer_app: "(not set)",...} */
+  rows?: DocumentList | undefined;
 }
 export interface GetResultViewOrganizationsHostSecurityReportsRequest {
   /** Required. Name of the security report result view to get. Must be of the form `organizations/{org}/securityReports/{reportId}/resultView`. */
@@ -4936,38 +4936,38 @@ export interface GetRuntimeConfigOrganizationsRequest {
 }
 /** Runtime configuration for the organization. Response for GetRuntimeConfig. */
 export interface GoogleCloudApigeeV1RuntimeConfig {
-  /** Cloud Storage bucket used for uploading Trace records. */
-  traceBucket?: string | undefined;
-  /** Cloud Storage bucket used for uploading Analytics records. */
-  analyticsBucket?: string | undefined;
   /** Output only. Tenant project ID associated with the Apigee organization. The tenant project is used to host Google-managed resources that are dedicated to this Apigee organization. Clients have limited access to resources within the tenant project used to support Apigee runtime instances. Access to the tenant project is managed using SetSyncAuthorization. It can be empty if the tenant project hasn't been created yet. */
   tenantProjectId?: string | undefined;
   /** Name of the resource in the following format: `organizations/{org}/runtimeConfig`. */
   name?: string | undefined;
+  /** Cloud Storage bucket used for uploading Trace records. */
+  traceBucket?: string | undefined;
+  /** Cloud Storage bucket used for uploading Analytics records. */
+  analyticsBucket?: string | undefined;
 }
 export interface GetSchemav2OrganizationsEnvironmentsAnalyticsAdminRequest {
+  /** Required. Path to the schema. Use the following structure in your request: `organizations/{org}/environments/{env}/analytics/admin/schemav2`. */
+  name: string;
   /** Required. Name of the dataset for which you want to retrieve the schema. For example: `fact` or `agg_cus1` */
   type?: string | undefined;
   /** Flag that specifies whether the schema is be read from the database or cache. Set to `true` to read the schema from the database. Defaults to cache. */
   disableCache?: boolean | undefined;
-  /** Required. Path to the schema. Use the following structure in your request: `organizations/{org}/environments/{env}/analytics/admin/schemav2`. */
-  name: string;
 }
 /** Properties for the schema field. */
 export interface GoogleCloudApigeeV1SchemaSchemaProperty {
-  /** Data type of the field. */
-  type?: string | undefined;
-  /** Flag that specifies whether the field is standard in the dataset or a custom field created by the customer. `true` indicates that it is a custom field. */
-  custom?: string | undefined;
   /** Time the field was created in RFC3339 string form. For example: `2016-02-26T10:23:09.592Z`. */
   createTime?: string | undefined;
+  /** Flag that specifies whether the field is standard in the dataset or a custom field created by the customer. `true` indicates that it is a custom field. */
+  custom?: string | undefined;
+  /** Data type of the field. */
+  type?: string | undefined;
 }
 /** Message type for the schema element */
 export interface GoogleCloudApigeeV1SchemaSchemaElement {
-  /** Name of the field. */
-  name?: string | undefined;
   /** Properties for the schema field. For example: { "createTime": "2016-02-26T10:23:09.592Z", "custom": "false", "type": "string" } */
   properties?: GoogleCloudApigeeV1SchemaSchemaProperty | undefined;
+  /** Name of the field. */
+  name?: string | undefined;
 }
 export type GoogleCloudApigeeV1SchemaSchemaElementList =
   Array<GoogleCloudApigeeV1SchemaSchemaElement>;
@@ -4986,12 +4986,12 @@ export interface GetSecurityActionsConfigOrganizationsEnvironmentsRequest {
 }
 /** SecurityActionsConfig reflects the current state of the SecurityActions feature. This is a singleton resource: https://google.aip.dev/156 */
 export interface GoogleCloudApigeeV1SecurityActionsConfig {
-  /** This is a singleton resource, the name will always be set by SecurityActions and any user input will be ignored. The name is always: `organizations/{org}/environments/{env}/security_actions_config` */
-  name?: string | undefined;
   /** The flag that controls whether this feature is enabled. This is `unset` by default. When this flag is `false`, even if individual rules are enabled, no SecurityActions will be enforced. */
   enabled?: boolean | undefined;
   /** Output only. The update time for configuration. */
   updateTime?: string | undefined;
+  /** This is a singleton resource, the name will always be set by SecurityActions and any user input will be ignored. The name is always: `organizations/{org}/environments/{env}/security_actions_config` */
+  name?: string | undefined;
 }
 export interface GetSecuritySettingsOrganizationsRequest {
   /** Required. The name of the SecuritySettings to retrieve. This will always be: 'organizations/{org}/securitySettings'. */
@@ -4999,10 +4999,10 @@ export interface GetSecuritySettingsOrganizationsRequest {
 }
 /** SecuritySettings reflects the current state of the SecuritySettings feature. */
 export interface GoogleCloudApigeeV1SecuritySettings {
-  /** Optional. If true the user consents to the use of ML models for Abuse detection. */
-  mlRetrainingFeedbackEnabled?: boolean | undefined;
   /** Identifier. Full resource name is always `organizations/{org}/securitySettings`. */
   name?: string | undefined;
+  /** Optional. If true the user consents to the use of ML models for Abuse detection. */
+  mlRetrainingFeedbackEnabled?: boolean | undefined;
 }
 /** Request for GetSyncAuthorization. */
 export type GoogleCloudApigeeV1GetSyncAuthorizationRequest =
@@ -5023,25 +5023,6 @@ export interface GetTraceConfigOrganizationsEnvironmentsRequest {
   /** Required. Name of the trace configuration. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
   name: string;
 }
-/** OtelMtlsConfig configures mutual TLS for the outbound OTel Collector connection by referencing already-uploaded Keystore/Truststore aliases. Key/cert material is uploaded via the existing Keystore Alias APIs (POST .../keystores/{ks}/aliases), the same APIs used to configure mTLS for `TargetServer.tls_info`. Only the resource IDs of those aliases live in this message; no secret material is inlined into TraceConfig. Field shape mirrors `TlsInfo` used by `TargetServer.tls_info`: - `key_store` and `trust_store` accept either a plain keystore ID or a `ref://{referenceID}` URI (an environment-scoped Reference whose `resource_type` is `KeyStore`/`TrustStore`). References enable rotation without editing the TraceConfig itself. - `key_alias` is the plain alias ID within `key_store`. Fields that would normally appear on `TlsInfo` (enabled, client_auth_enabled, protocols, enforce, ignore_validation_errors) are intentionally omitted from this customer surface. The runtime enforces secure defaults: - Mutual TLS is always required (both server AND client cert exchanged). - Server certificate validation is always strict (no ignoring errors). - TLS 1.2 and TLS 1.3 are enabled; older versions are rejected. */
-export interface GoogleCloudApigeeV1TraceConfigOtelMtlsConfig {
-  /** Required. Truststore holding the CA(s) that signed the OTel Collector's server certificate. Accepts either a plain keystore ID (e.g. `my-truststore`) resolving to `organizations/{org}/environments/{env}/keystores/{trust_store}`, or a reference URI of the form `ref://{referenceID}` that points to a Reference whose `resource_type` is `KeyStore` (used as a truststore). */
-  trustStore?: string | undefined;
-  /** Required. Plain alias ID within `key_store` that contains the client key/cert used for mTLS. */
-  keyAlias?: string | undefined;
-  /** Required. Keystore holding the client-side key/cert alias. Accepts either a plain keystore ID (e.g. `my-keystore`) resolving to `organizations/{org}/environments/{env}/keystores/{key_store}`, or a reference URI of the form `ref://{referenceID}` that points to a Reference whose `resource_type` is `KeyStore`. */
-  keyStore?: string | undefined;
-}
-export type GoogleCloudApigeeV1TraceConfigTraceProtocolEnum =
-  | "TRACE_PROTOCOL_UNSPECIFIED"
-  | "OPEN_CENSUS"
-  | "OTLP";
-export type GoogleCloudApigeeV1TraceConfigExporterEnum =
-  | "EXPORTER_UNSPECIFIED"
-  | "JAEGER"
-  | "CLOUD_TRACE"
-  | "OPEN_TELEMETRY_COLLECTOR"
-  | "OPEN_TELEMETRY_CLOUD_TRACE";
 export type GoogleCloudApigeeV1TraceConfigOtelCollectorSecuritySchemeEnum =
   | "OTEL_COLLECTOR_SECURITY_SCHEME_UNSPECIFIED"
   | "NONE"
@@ -5050,18 +5031,29 @@ export type GoogleCloudApigeeV1TraceConfigSpanSemanticsEnum =
   | "SPAN_SEMANTICS_UNSPECIFIED"
   | "LEGACY"
   | "OTEL";
+export type GoogleCloudApigeeV1TraceConfigExporterEnum =
+  | "EXPORTER_UNSPECIFIED"
+  | "JAEGER"
+  | "CLOUD_TRACE"
+  | "OPEN_TELEMETRY_COLLECTOR"
+  | "OPEN_TELEMETRY_CLOUD_TRACE";
+export type GoogleCloudApigeeV1TraceConfigTraceProtocolEnum =
+  | "TRACE_PROTOCOL_UNSPECIFIED"
+  | "OPEN_CENSUS"
+  | "OTLP";
+/** OtelMtlsConfig configures mutual TLS for the outbound OTel Collector connection by referencing already-uploaded Keystore/Truststore aliases. Key/cert material is uploaded via the existing Keystore Alias APIs (POST .../keystores/{ks}/aliases), the same APIs used to configure mTLS for `TargetServer.tls_info`. Only the resource IDs of those aliases live in this message; no secret material is inlined into TraceConfig. Field shape mirrors `TlsInfo` used by `TargetServer.tls_info`: - `key_store` and `trust_store` accept either a plain keystore ID or a `ref://{referenceID}` URI (an environment-scoped Reference whose `resource_type` is `KeyStore`/`TrustStore`). References enable rotation without editing the TraceConfig itself. - `key_alias` is the plain alias ID within `key_store`. Fields that would normally appear on `TlsInfo` (enabled, client_auth_enabled, protocols, enforce, ignore_validation_errors) are intentionally omitted from this customer surface. The runtime enforces secure defaults: - Mutual TLS is always required (both server AND client cert exchanged). - Server certificate validation is always strict (no ignoring errors). - TLS 1.2 and TLS 1.3 are enabled; older versions are rejected. */
+export interface GoogleCloudApigeeV1TraceConfigOtelMtlsConfig {
+  /** Required. Plain alias ID within `key_store` that contains the client key/cert used for mTLS. */
+  keyAlias?: string | undefined;
+  /** Required. Keystore holding the client-side key/cert alias. Accepts either a plain keystore ID (e.g. `my-keystore`) resolving to `organizations/{org}/environments/{env}/keystores/{key_store}`, or a reference URI of the form `ref://{referenceID}` that points to a Reference whose `resource_type` is `KeyStore`. */
+  keyStore?: string | undefined;
+  /** Required. Truststore holding the CA(s) that signed the OTel Collector's server certificate. Accepts either a plain keystore ID (e.g. `my-truststore`) resolving to `organizations/{org}/environments/{env}/keystores/{trust_store}`, or a reference URI of the form `ref://{referenceID}` that points to a Reference whose `resource_type` is `KeyStore` (used as a truststore). */
+  trustStore?: string | undefined;
+}
 /** TraceConfig defines the configurations in an environment of distributed trace. */
 export interface GoogleCloudApigeeV1TraceConfig {
   /** Distributed trace configuration for all API proxies in an environment. You can also override the configuration for a specific API proxy using the distributed trace configuration overrides API. */
   samplingConfig?: GoogleCloudApigeeV1TraceSamplingConfig | undefined;
-  /** Required. Endpoint of the exporter. */
-  endpoint?: string | undefined;
-  /** Optional. mTLS configuration for the OTel Collector endpoint. Required when `otel_collector_security_scheme` == MTLS; must not be set otherwise. */
-  mtlsConfig?: GoogleCloudApigeeV1TraceConfigOtelMtlsConfig | undefined;
-  /** Optional. The trace protocol to use. Configuration Requirements (if trace_protocol is OTLP): - Allowed Exporters: CLOUD_TRACE or OPEN_TELEMETRY_COLLECTOR. - If Exporter is OPEN_TELEMETRY_COLLECTOR: - endpoint refers to a valid OTLP collector URL. - If Exporter is CLOUD_TRACE: - endpoint refers to a valid project ID. */
-  traceProtocol?: GoogleCloudApigeeV1TraceConfigTraceProtocolEnum | (string & {}) | undefined;
-  /** Required. Exporter that is used to view the distributed trace captured using the chosen trace protocol. An exporter sends traces to any backend that is capable of consuming them. Recorded spans can be exported by registered exporters. */
-  exporter?: GoogleCloudApigeeV1TraceConfigExporterEnum | (string & {}) | undefined;
   /** Optional. The security scheme for the OTel Collector endpoint. Defaults to NONE (unauthenticated OTLP/HTTP), preserving today's behavior for existing configurations. Only applicable when `exporter` == OPEN_TELEMETRY_COLLECTOR. */
   otelCollectorSecurityScheme?:
     | GoogleCloudApigeeV1TraceConfigOtelCollectorSecuritySchemeEnum
@@ -5069,6 +5061,14 @@ export interface GoogleCloudApigeeV1TraceConfig {
     | undefined;
   /** Optional. The span semantics to use. Configuration Requirements (if span_semantics is OTEL): - trace_protocol must be OTLP. */
   spanSemantics?: GoogleCloudApigeeV1TraceConfigSpanSemanticsEnum | (string & {}) | undefined;
+  /** Required. Exporter that is used to view the distributed trace captured using the chosen trace protocol. An exporter sends traces to any backend that is capable of consuming them. Recorded spans can be exported by registered exporters. */
+  exporter?: GoogleCloudApigeeV1TraceConfigExporterEnum | (string & {}) | undefined;
+  /** Required. Endpoint of the exporter. */
+  endpoint?: string | undefined;
+  /** Optional. The trace protocol to use. Configuration Requirements (if trace_protocol is OTLP): - Allowed Exporters: CLOUD_TRACE or OPEN_TELEMETRY_COLLECTOR. - If Exporter is OPEN_TELEMETRY_COLLECTOR: - endpoint refers to a valid OTLP collector URL. - If Exporter is CLOUD_TRACE: - endpoint refers to a valid project ID. */
+  traceProtocol?: GoogleCloudApigeeV1TraceConfigTraceProtocolEnum | (string & {}) | undefined;
+  /** Optional. mTLS configuration for the OTel Collector endpoint. Required when `otel_collector_security_scheme` == MTLS; must not be set otherwise. */
+  mtlsConfig?: GoogleCloudApigeeV1TraceConfigOtelMtlsConfig | undefined;
 }
 export interface ListEnvironmentResourcesOrganizationsEnvironmentsResourcefilesRequest {
   /** Optional. Type of resource files to list. {{ resource_file_type }} */
@@ -5086,10 +5086,10 @@ export interface ListHybridIssuersRequest {
   name: string;
 }
 export interface GoogleCloudApigeeV1ServiceIssuersMapping {
-  /** List of trusted issuer email ids. */
-  emailIds?: StringList | undefined;
   /** String indicating the Apigee service name. */
   service?: string | undefined;
+  /** List of trusted issuer email ids. */
+  emailIds?: StringList | undefined;
 }
 export type GoogleCloudApigeeV1ServiceIssuersMappingList =
   Array<GoogleCloudApigeeV1ServiceIssuersMapping>;
@@ -5108,10 +5108,10 @@ export interface GoogleCloudApigeeV1ListOrganizationsResponse {
   organizations?: GoogleCloudApigeeV1OrganizationProjectMappingList | undefined;
 }
 export interface ListOrganizationsAnalyticsDatastoresRequest {
-  /** Required. The parent organization name. Must be of the form `organizations/{org}`. */
-  parent: string;
   /** Optional. TargetType is used to fetch all Datastores that match the type */
   targetType?: string | undefined;
+  /** Required. The parent organization name. Must be of the form `organizations/{org}`. */
+  parent: string;
 }
 export type GoogleCloudApigeeV1DatastoreList = Array<GoogleCloudApigeeV1Datastore>;
 /** The response for ListDatastores */
@@ -5120,37 +5120,37 @@ export interface GoogleCloudApigeeV1ListDatastoresResponse {
   datastores?: GoogleCloudApigeeV1DatastoreList | undefined;
 }
 export interface ListOrganizationsApimServiceExtensionsRequest {
+  /** Optional. Maximum number of items to return. If unspecified, at most 25 service extension will be returned. */
+  pageSize?: number | undefined;
   /** Required. Name of the organization for which to list the service extension. Use the following structure in your request: `organizations/{org}/apimServiceExtensions` */
   parent: string;
   /** Optional. Page token, returned from a previous `ListApimServiceExtensions` call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of items to return. If unspecified, at most 25 service extension will be returned. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1ApimServiceExtensionList =
   Array<GoogleCloudApigeeV1ApimServiceExtension>;
 /** Response for list service extensions. */
 export interface GoogleCloudApigeeV1ListApimServiceExtensionsResponse {
-  /** Page token that you can include in an `ListApimServiceExtensions` request to retrieve the next page. If omitted, no subsequent pages exist. */
-  nextPageToken?: string | undefined;
   /** service extension in a given organization. */
   apimServiceExtensions?: GoogleCloudApigeeV1ApimServiceExtensionList | undefined;
+  /** Page token that you can include in an `ListApimServiceExtensions` request to retrieve the next page. If omitted, no subsequent pages exist. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsApiproductsRequest {
-  /** Flag that specifies whether to expand the results. Set to `true` to get expanded details about each API. */
-  expand?: boolean | undefined;
-  /** Value of the attribute used to filter the search. */
-  attributevalue?: string | undefined;
   /** Optional. The Space to list API products for. When none provided, all the spaces the user has list access, will be used implicitly, and the same following rules will apply. Can be used in conjunction with start_key, expand and count for paginated response. Composite queries with attributename and attributevalue are not supported yet. */
   space?: string | undefined;
-  /** Gets a list of API products starting with a specific API product in the list. For example, if you're returning 50 API products at a time (using the `count` query parameter), you can view products 50-99 by entering the name of the 50th API product in the first API (without using `startKey`). Product name is case sensitive. */
-  startKey?: string | undefined;
-  /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  parent: string;
+  /** Value of the attribute used to filter the search. */
+  attributevalue?: string | undefined;
   /** Enter the number of API products you want returned in the API call. The limit is 1000. */
   count?: string | undefined;
+  /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  parent: string;
+  /** Flag that specifies whether to expand the results. Set to `true` to get expanded details about each API. */
+  expand?: boolean | undefined;
   /** Name of the attribute used to filter the search. */
   attributename?: string | undefined;
+  /** Gets a list of API products starting with a specific API product in the list. For example, if you're returning 50 API products at a time (using the `count` query parameter), you can view products 50-99 by entering the name of the 50th API product in the first API (without using `startKey`). Product name is case sensitive. */
+  startKey?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApiProductList = Array<GoogleCloudApigeeV1ApiProduct>;
 export interface GoogleCloudApigeeV1ListApiProductsResponse {
@@ -5166,18 +5166,18 @@ export type ListOrganizationsApiproductsRateplansStateEnum =
   | "DRAFT"
   | "PUBLISHED";
 export interface ListOrganizationsApiproductsRateplansRequest {
-  /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` Use `organizations/{org}/apiproducts/-` to return rate plans for all API products within the organization. If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  parent: string;
-  /** State of the rate plans (`DRAFT`, `PUBLISHED`) that you want to display. */
-  state?: ListOrganizationsApiproductsRateplansStateEnum | (string & {}) | undefined;
-  /** Flag that specifies whether to expand the results. Set to `true` to get expanded details about each API. Defaults to `false`. */
-  expand?: boolean | undefined;
   /** Number of rate plans to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The maximum limit is 1000. Defaults to 100. */
   count?: number | undefined;
-  /** Name of the attribute used for sorting. Valid values include: * `name`: Name of the rate plan. * `state`: State of the rate plan (`DRAFT`, `PUBLISHED`). * `startTime`: Time when the rate plan becomes active. * `endTime`: Time when the rate plan expires. **Note**: Not supported by Apigee at this time. */
-  orderBy?: string | undefined;
+  /** State of the rate plans (`DRAFT`, `PUBLISHED`) that you want to display. */
+  state?: ListOrganizationsApiproductsRateplansStateEnum | (string & {}) | undefined;
   /** Name of the rate plan from which to start displaying the list of rate plans. If omitted, the list starts from the first item. For example, to view the rate plans from 51-150, set the value of `startKey` to the name of the 51st rate plan and set the value of `count` to 100. */
   startKey?: string | undefined;
+  /** Name of the attribute used for sorting. Valid values include: * `name`: Name of the rate plan. * `state`: State of the rate plan (`DRAFT`, `PUBLISHED`). * `startTime`: Time when the rate plan becomes active. * `endTime`: Time when the rate plan expires. **Note**: Not supported by Apigee at this time. */
+  orderBy?: string | undefined;
+  /** Flag that specifies whether to expand the results. Set to `true` to get expanded details about each API. Defaults to `false`. */
+  expand?: boolean | undefined;
+  /** Required. Name of the API product. Use the following structure in your request: `organizations/{org}/apiproducts/{apiproduct}` Use `organizations/{org}/apiproducts/-` to return rate plans for all API products within the organization. If the API Product resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  parent: string;
 }
 export type GoogleCloudApigeeV1RatePlanList = Array<GoogleCloudApigeeV1RatePlan>;
 /** Response for ListRatePlans. */
@@ -5202,31 +5202,31 @@ export interface GoogleCloudApigeeV1ListApiProxiesResponse {
   proxies?: GoogleCloudApigeeV1ApiProxyList | undefined;
 }
 export interface ListOrganizationsApisDebugsessionsRequest {
-  /** Optional. Maximum number of debug sessions to return. The page size defaults to 25. */
-  pageSize?: number | undefined;
   /** Required. The name of the API Proxy for which to list debug sessions. Must be of the form: `organizations/{organization}/apis/{api}`. */
   parent: string;
+  /** Optional. Maximum number of debug sessions to return. The page size defaults to 25. */
+  pageSize?: number | undefined;
   /** Optional. Page token, returned from a previous ListApiDebugSessions call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
 }
 /** Session carries the debug session id and its creation time. */
 export interface GoogleCloudApigeeV1ApiDebugSession {
-  /** The environment ID of the deployed API proxy. */
-  environmentId?: string | undefined;
   /** The first transaction creation timestamp in millisecond, recorded by UAP. */
   createTime?: string | undefined;
   /** The debug session ID. */
   id?: string | undefined;
   /** The revision ID of the deployed API proxy. */
   apiProxyRevisionId?: string | undefined;
+  /** The environment ID of the deployed API proxy. */
+  environmentId?: string | undefined;
 }
 export type GoogleCloudApigeeV1ApiDebugSessionList = Array<GoogleCloudApigeeV1ApiDebugSession>;
 /** Response for ListApiDebugSessions. */
 export interface GoogleCloudApigeeV1ListApiDebugSessionsResponse {
-  /** Session info that includes debug session ID, environment ID, api proxy revision ID and the first transaction creation timestamp. */
-  sessions?: GoogleCloudApigeeV1ApiDebugSessionList | undefined;
   /** Page token that you can include in a ListApiDebugSessionsRequest to retrieve the next page. If omitted, no subsequent pages exist. */
   nextPageToken?: string | undefined;
+  /** Session info that includes debug session ID, environment ID, api proxy revision ID and the first transaction creation timestamp. */
+  sessions?: GoogleCloudApigeeV1ApiDebugSessionList | undefined;
 }
 export interface ListOrganizationsApisDeploymentsRequest {
   /** Required. Name of the API proxy for which to return deployment information in the following format: `organizations/{org}/apis/{api}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -5248,58 +5248,58 @@ export interface ListOrganizationsApisKeyvaluemapsEntriesRequest {
 export type GoogleCloudApigeeV1KeyValueEntryList = Array<GoogleCloudApigeeV1KeyValueEntry>;
 /** The request structure for listing key value map keys and its corresponding values. */
 export interface GoogleCloudApigeeV1ListKeyValueEntriesResponse {
-  /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** One or more key value map keys and values. */
   keyValueEntries?: GoogleCloudApigeeV1KeyValueEntryList | undefined;
+  /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsApisRevisionsDeploymentsRequest {
   /** Required. Name of the API proxy revision for which to return deployment information in the following format: `organizations/{org}/apis/{api}/revisions/{rev}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
 }
 export interface ListOrganizationsAppgroupsRequest {
-  /** The starting index record for listing the AppGroups. */
-  pageToken?: string | undefined;
-  /** Count of AppGroups a single page can have in the response. If unspecified, at most 1000 AppGroups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** The filter expression to be used to get the list of AppGroups, where filtering can be done on status, channelId or channelUri of the app group. Examples: filter=status=active", filter=channelId=, filter=channelUri= */
-  filter?: string | undefined;
   /** Required. Name of the Apigee organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
+  /** The filter expression to be used to get the list of AppGroups, where filtering can be done on status, channelId or channelUri of the app group. Examples: filter=status=active", filter=channelId=, filter=channelUri= */
+  filter?: string | undefined;
+  /** Count of AppGroups a single page can have in the response. If unspecified, at most 1000 AppGroups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** The starting index record for listing the AppGroups. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1AppGroupList = Array<GoogleCloudApigeeV1AppGroup>;
 /** ListAppGroupsResponse contains the 0 or more AppGroups, along with the optional page token and the total count of apps. */
 export interface GoogleCloudApigeeV1ListAppGroupsResponse {
   /** List of AppGroups. */
   appGroups?: GoogleCloudApigeeV1AppGroupList | undefined;
-  /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Total count of AppGroups. */
   totalSize?: number | undefined;
+  /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAppgroupsAppsRequest {
-  /** Optional. Page token. If provides, must be a valid AppGroup app returned from a previous call that can be used to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
   parent: string;
+  /** Optional. Page token. If provides, must be a valid AppGroup app returned from a previous call that can be used to retrieve the next page. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number entries to return. If unspecified, at most 1000 entries will be returned. */
   pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1AppGroupAppList = Array<GoogleCloudApigeeV1AppGroupApp>;
 /** Response for ListAppGroupApps */
 export interface GoogleCloudApigeeV1ListAppGroupAppsResponse {
-  /** List of AppGroup apps and their credentials. */
-  appGroupApps?: GoogleCloudApigeeV1AppGroupAppList | undefined;
   /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of AppGroup apps and their credentials. */
+  appGroupApps?: GoogleCloudApigeeV1AppGroupAppList | undefined;
 }
 export interface ListOrganizationsAppgroupsSubscriptionsRequest {
+  /** Optional. A page token, received from a previous `ListAppGroupSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAppGroupSubscriptions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. Name of the appgroup. Use the following structure in your request: `organizations/{org}/appgroups/{appgroup}` */
   parent: string;
   /** Optional. The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 100 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListAppGroupSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAppGroupSubscriptions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1AppGroupSubscriptionList =
   Array<GoogleCloudApigeeV1AppGroupSubscription>;
@@ -5311,40 +5311,40 @@ export interface GoogleCloudApigeeV1ListAppGroupSubscriptionsResponse {
   appGroupSubscriptions?: GoogleCloudApigeeV1AppGroupSubscriptionList | undefined;
 }
 export interface ListOrganizationsAppsRequest {
-  /** Optional. Comma-separated list of app IDs on which to filter. */
-  ids?: string | undefined;
   /** Optional. The starting index record for listing the developers. "page_token" is supported from ver 1.10.0 and above. */
   pageToken?: string | undefined;
   /** Optional. Flag that specifies whether to return an expanded list of apps for the organization. Defaults to `false`. */
   expand?: boolean | undefined;
+  /** Optional. Maximum number of app IDs to return. Defaults to 1000, which is also the upper limit. To get more than 1000, use pagination with 'pageSize' and 'pageToken' parameters. */
+  rows?: string | undefined;
+  /** Returns the list of apps starting from the specified app ID. */
+  startKey?: string | undefined;
+  /** Optional. The filter expression to be used to get the list of apps, where filtering can be done on developerEmail, apiProduct, consumerKey, status, appId, appName, appType and appGroup. Examples: "developerEmail=foo@bar.com", "appType=AppGroup", or "appType=Developer" "filter" is supported from ver 1.10.0 and above. */
+  filter?: string | undefined;
   /** Optional. Flag that specifies whether to include credentials in the response. */
   includeCred?: boolean | undefined;
-  /** Required. Resource path of the parent in the following format: `organizations/{org}` */
-  parent: string;
+  /** Optional. Comma-separated list of app IDs on which to filter. */
+  ids?: string | undefined;
+  /** Optional. Filter by the status of the app. Valid values are `approved` or `revoked`. Defaults to `approved`. */
+  status?: string | undefined;
+  /** Optional. Key status of the app. Valid values include `approved` or `revoked`. Defaults to `approved`. */
+  keyStatus?: string | undefined;
   /** Optional. Count of apps a single page can have in the response. If unspecified, at most 1000 apps will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. "page_size" is supported from ver 1.10.0 and above. */
   pageSize?: number | undefined;
   /** Optional. 'apptype' is no longer available. Use a 'filter' instead. */
   apptype?: string | undefined;
-  /** Optional. The filter expression to be used to get the list of apps, where filtering can be done on developerEmail, apiProduct, consumerKey, status, appId, appName, appType and appGroup. Examples: "developerEmail=foo@bar.com", "appType=AppGroup", or "appType=Developer" "filter" is supported from ver 1.10.0 and above. */
-  filter?: string | undefined;
+  /** Required. Resource path of the parent in the following format: `organizations/{org}` */
+  parent: string;
   /** API product. */
   apiProduct?: string | undefined;
-  /** Returns the list of apps starting from the specified app ID. */
-  startKey?: string | undefined;
-  /** Optional. Maximum number of app IDs to return. Defaults to 1000, which is also the upper limit. To get more than 1000, use pagination with 'pageSize' and 'pageToken' parameters. */
-  rows?: string | undefined;
-  /** Optional. Key status of the app. Valid values include `approved` or `revoked`. Defaults to `approved`. */
-  keyStatus?: string | undefined;
-  /** Optional. Filter by the status of the app. Valid values are `approved` or `revoked`. Defaults to `approved`. */
-  status?: string | undefined;
 }
 export type GoogleCloudApigeeV1AppList = Array<GoogleCloudApigeeV1App>;
 export interface GoogleCloudApigeeV1ListAppsResponse {
-  app?: GoogleCloudApigeeV1AppList | undefined;
-  /** Total count of Apps. */
-  totalSize?: number | undefined;
   /** Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Total count of Apps. */
+  totalSize?: number | undefined;
+  app?: GoogleCloudApigeeV1AppList | undefined;
 }
 export interface ListOrganizationsDatacollectorsRequest {
   /** Required. Name of the organization for which to list data collectors in the following format: `organizations/{org}`. */
@@ -5369,20 +5369,20 @@ export interface ListOrganizationsDeploymentsRequest {
   parent: string;
 }
 export interface ListOrganizationsDevelopersRequest {
-  /** Optional. Number of developers to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
-  count?: string | undefined;
   /** Flag that specifies whether to include company details in the response. */
   includeCompany?: boolean | undefined;
-  /** Specifies whether to expand the results. Set to `true` to expand the results. This query parameter is not valid if you use the `count` or `startKey` query parameters. */
-  expand?: boolean | undefined;
+  /** Optional. Number of developers to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
+  count?: string | undefined;
   /** Optional. List of IDs to include, separated by commas. */
   ids?: string | undefined;
-  /** **Note**: Must be used in conjunction with the `count` parameter. Email address of the developer from which to start displaying the list of developers. For example, if the an unfiltered list returns: ``` westley@example.com fezzik@example.com buttercup@example.com ``` and your `startKey` is `fezzik@example.com`, the list returned will be ``` fezzik@example.com buttercup@example.com ``` */
-  startKey?: string | undefined;
   /** Optional. List only Developers that are associated with the app. Note that start_key, count are not applicable for this filter criteria. */
   app?: string | undefined;
   /** Required. Name of the Apigee organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
+  /** Specifies whether to expand the results. Set to `true` to expand the results. This query parameter is not valid if you use the `count` or `startKey` query parameters. */
+  expand?: boolean | undefined;
+  /** **Note**: Must be used in conjunction with the `count` parameter. Email address of the developer from which to start displaying the list of developers. For example, if the an unfiltered list returns: ``` westley@example.com fezzik@example.com buttercup@example.com ``` and your `startKey` is `fezzik@example.com`, the list returned will be ``` fezzik@example.com buttercup@example.com ``` */
+  startKey?: string | undefined;
 }
 export type GoogleCloudApigeeV1DeveloperList = Array<GoogleCloudApigeeV1Developer>;
 export interface GoogleCloudApigeeV1ListOfDevelopersResponse {
@@ -5390,16 +5390,16 @@ export interface GoogleCloudApigeeV1ListOfDevelopersResponse {
   developer?: GoogleCloudApigeeV1DeveloperList | undefined;
 }
 export interface ListOrganizationsDevelopersAppsRequest {
+  /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
+  parent: string;
+  /** **Note**: Must be used in conjunction with the `count` parameter. Name of the developer app from which to start displaying the list of developer apps. For example, if you're returning 50 developer apps at a time (using the `count` query parameter), you can view developer apps 50-99 by entering the name of the 50th developer app. The developer app name is case sensitive. */
+  startKey?: string | undefined;
+  /** Optional. Specifies whether to expand the results. Set to `true` to expand the results. This query parameter is not valid if you use the `count` or `startKey` query parameters. **Note**: If set to `true`, the `apigee.developerapps.get` permission is required. */
+  expand?: boolean | undefined;
   /** Number of developer apps to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
   count?: string | undefined;
   /** Optional. Specifies whether to expand the results in shallow mode. Set to `true` to expand the results in shallow mode. **Note**: If set to `true`, the `apigee.developerapps.get` permission is required. */
   shallowExpand?: boolean | undefined;
-  /** Optional. Specifies whether to expand the results. Set to `true` to expand the results. This query parameter is not valid if you use the `count` or `startKey` query parameters. **Note**: If set to `true`, the `apigee.developerapps.get` permission is required. */
-  expand?: boolean | undefined;
-  /** **Note**: Must be used in conjunction with the `count` parameter. Name of the developer app from which to start displaying the list of developer apps. For example, if you're returning 50 developer apps at a time (using the `count` query parameter), you can view developer apps 50-99 by entering the name of the 50th developer app. The developer app name is case sensitive. */
-  startKey?: string | undefined;
-  /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
-  parent: string;
 }
 export type GoogleCloudApigeeV1DeveloperAppList = Array<GoogleCloudApigeeV1DeveloperApp>;
 export interface GoogleCloudApigeeV1ListDeveloperAppsResponse {
@@ -5417,19 +5417,19 @@ export interface ListOrganizationsDevelopersAttributesRequest {
 export interface ListOrganizationsDevelopersSubscriptionsRequest {
   /** Name of the API product subscription from which to start displaying the list of subscriptions. If omitted, the list starts from the first item. For example, to view the API product subscriptions from 51-150, set the value of `startKey` to the name of the 51st subscription and set the value of `count` to 100. */
   startKey?: string | undefined;
-  /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
-  parent: string;
   /** Number of API product subscriptions to return in the API call. Use with `startKey` to provide more targeted filtering. Defaults to 100. The maximum limit is 1000. */
   count?: number | undefined;
+  /** Required. Email address of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
+  parent: string;
 }
 export type GoogleCloudApigeeV1DeveloperSubscriptionList =
   Array<GoogleCloudApigeeV1DeveloperSubscription>;
 /** Response for ListDeveloperSubscriptions. */
 export interface GoogleCloudApigeeV1ListDeveloperSubscriptionsResponse {
-  /** Value that can be sent as `startKey` to retrieve the next page of content. If this field is omitted, there are no subsequent pages. */
-  nextStartKey?: string | undefined;
   /** List of all subscriptions. */
   developerSubscriptions?: GoogleCloudApigeeV1DeveloperSubscriptionList | undefined;
+  /** Value that can be sent as `startKey` to retrieve the next page of content. If this field is omitted, there are no subsequent pages. */
+  nextStartKey?: string | undefined;
 }
 export interface ListOrganizationsDnsZonesRequest {
   /** Optional. Page token, returned from a previous `ListDnsZones` call, that you can use to retrieve the next page. */
@@ -5442,16 +5442,16 @@ export interface ListOrganizationsDnsZonesRequest {
 export type GoogleCloudApigeeV1DnsZoneList = Array<GoogleCloudApigeeV1DnsZone>;
 /** Response for list DNS zones. */
 export interface GoogleCloudApigeeV1ListDnsZonesResponse {
-  /** Page token that you can include in an `ListDnsZones` request to retrieve the next page. If omitted, no subsequent pages exist. */
-  nextPageToken?: string | undefined;
   /** DNS zones in a given organization. */
   dnsZones?: GoogleCloudApigeeV1DnsZoneList | undefined;
+  /** Page token that you can include in an `ListDnsZones` request to retrieve the next page. If omitted, no subsequent pages exist. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsEndpointAttachmentsRequest {
-  /** Optional. Page token, returned from a previous `ListEndpointAttachments` call, that you can use to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Required. Name of the organization for which to list endpoint attachments. Use the following structure in your request: `organizations/{org}` */
   parent: string;
+  /** Optional. Page token, returned from a previous `ListEndpointAttachments` call, that you can use to retrieve the next page. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of endpoint attachments to return. If unspecified, at most 25 attachments will be returned. */
   pageSize?: number | undefined;
 }
@@ -5459,16 +5459,16 @@ export type GoogleCloudApigeeV1EndpointAttachmentList =
   Array<GoogleCloudApigeeV1EndpointAttachment>;
 /** Response for ListEndpointAttachments method. */
 export interface GoogleCloudApigeeV1ListEndpointAttachmentsResponse {
-  /** Endpoint attachments in the specified organization. */
-  endpointAttachments?: GoogleCloudApigeeV1EndpointAttachmentList | undefined;
   /** Page token that you can include in an `ListEndpointAttachments` request to retrieve the next page. If omitted, no subsequent pages exist. */
   nextPageToken?: string | undefined;
+  /** Endpoint attachments in the specified organization. */
+  endpointAttachments?: GoogleCloudApigeeV1EndpointAttachmentList | undefined;
 }
 export interface ListOrganizationsEnvgroupsRequest {
-  /** Page token, returned from a previous ListEnvironmentGroups call, that you can use to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Required. Name of the organization for which to list environment groups in the following format: `organizations/{org}`. */
   parent: string;
+  /** Page token, returned from a previous ListEnvironmentGroups call, that you can use to retrieve the next page. */
+  pageToken?: string | undefined;
   /** Maximum number of environment groups to return. The page size defaults to 25. */
   pageSize?: number | undefined;
 }
@@ -5481,12 +5481,12 @@ export interface GoogleCloudApigeeV1ListEnvironmentGroupsResponse {
   environmentGroups?: GoogleCloudApigeeV1EnvironmentGroupList | undefined;
 }
 export interface ListOrganizationsEnvgroupsAttachmentsRequest {
+  /** Required. Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
+  parent: string;
   /** Maximum number of environment group attachments to return. The page size defaults to 25. */
   pageSize?: number | undefined;
   /** Page token, returned by a previous ListEnvironmentGroupAttachments call, that you can use to retrieve the next page. */
   pageToken?: string | undefined;
-  /** Required. Name of the environment group in the following format: `organizations/{org}/envgroups/{envgroup}`. */
-  parent: string;
 }
 export type GoogleCloudApigeeV1EnvironmentGroupAttachmentList =
   Array<GoogleCloudApigeeV1EnvironmentGroupAttachment>;
@@ -5512,19 +5512,19 @@ export interface ListOrganizationsEnvironmentsApisDeploymentsRequest {
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest {
-  /** Optional. Maximum number of debug sessions to return. The page size defaults to 25. */
-  pageSize?: number | undefined;
-  /** Optional. Page token, returned from a previous ListDebugSessions call, that you can use to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Required. The name of the API Proxy revision deployment for which to list debug sessions. Must be of the form: `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
+  /** Optional. Page token, returned from a previous ListDebugSessions call, that you can use to retrieve the next page. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of debug sessions to return. The page size defaults to 25. */
+  pageSize?: number | undefined;
 }
 /** Session carries the debug session id and its creation time. */
 export interface GoogleCloudApigeeV1Session {
-  /** The first transaction creation timestamp in millisecond, recorded by UAP. */
-  timestampMs?: string | undefined;
   /** The debug session ID. */
   id?: string | undefined;
+  /** The first transaction creation timestamp in millisecond, recorded by UAP. */
+  timestampMs?: string | undefined;
 }
 export type GoogleCloudApigeeV1SessionList = Array<GoogleCloudApigeeV1Session>;
 export interface GoogleCloudApigeeV1ListDebugSessionsResponse {
@@ -5536,20 +5536,20 @@ export interface GoogleCloudApigeeV1ListDebugSessionsResponse {
 export interface ListOrganizationsEnvironmentsArchiveDeploymentsRequest {
   /** Required. Name of the Environment for which to list Archive Deployments in the format: `organizations/{org}/environments/{env}`. */
   parent: string;
-  /** Optional. Maximum number of Archive Deployments to return. If unspecified, at most 25 deployments will be returned. */
-  pageSize?: number | undefined;
-  /** Optional. Page token, returned from a previous ListArchiveDeployments call, that you can use to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Optional. An optional query used to return a subset of Archive Deployments using the semantics defined in https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** Optional. Page token, returned from a previous ListArchiveDeployments call, that you can use to retrieve the next page. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of Archive Deployments to return. If unspecified, at most 25 deployments will be returned. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1ArchiveDeploymentList = Array<GoogleCloudApigeeV1ArchiveDeployment>;
 /** Response for ListArchiveDeployments method. */
 export interface GoogleCloudApigeeV1ListArchiveDeploymentsResponse {
-  /** Page token that you can include in a ListArchiveDeployments request to retrieve the next page. If omitted, no subsequent pages exist. */
-  nextPageToken?: string | undefined;
   /** Archive Deployments in the specified environment. */
   archiveDeployments?: GoogleCloudApigeeV1ArchiveDeploymentList | undefined;
+  /** Page token that you can include in a ListArchiveDeployments request to retrieve the next page. If omitted, no subsequent pages exist. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsEnvironmentsDeploymentsRequest {
   /** Required. Name of the environment for which to return deployment information in the following format: `organizations/{org}/environments/{env}` */
@@ -5558,28 +5558,28 @@ export interface ListOrganizationsEnvironmentsDeploymentsRequest {
   sharedFlows?: boolean | undefined;
 }
 export interface ListOrganizationsEnvironmentsKeyvaluemapsEntriesRequest {
-  /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
-  pageSize?: number | undefined;
   /** Required. Scope as indicated by the URI in which to list key value maps. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
+  /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
+  pageSize?: number | undefined;
   /** Optional. Page token. If provides, must be a valid key value entry returned from a previous call that can be used to retrieve the next page. */
   pageToken?: string | undefined;
 }
 export interface ListOrganizationsEnvironmentsQueriesRequest {
-  /** Filter response list by returning asynchronous queries that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
-  from?: string | undefined;
-  /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
-  parent: string;
-  /** Flag to include asynchronous queries that don't have a report denifition. */
-  inclQueriesWithoutReport?: string | undefined;
-  /** Filter response list by returning asynchronous queries that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
-  to?: string | undefined;
-  /** Filter response list by user who submitted queries. */
-  submittedBy?: string | undefined;
   /** Filter response list by asynchronous query status. */
   status?: string | undefined;
   /** Filter response list by dataset. Example: `api`, `mint` */
   dataset?: string | undefined;
+  /** Filter response list by returning asynchronous queries that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
+  to?: string | undefined;
+  /** Filter response list by returning asynchronous queries that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
+  from?: string | undefined;
+  /** Flag to include asynchronous queries that don't have a report denifition. */
+  inclQueriesWithoutReport?: string | undefined;
+  /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
+  parent: string;
+  /** Filter response list by user who submitted queries. */
+  submittedBy?: string | undefined;
 }
 export type GoogleCloudApigeeV1AsyncQueryList = Array<GoogleCloudApigeeV1AsyncQuery>;
 /** The response for ListAsyncQueries. */
@@ -5594,14 +5594,14 @@ export interface ListOrganizationsEnvironmentsResourcefilesRequest {
   type?: string | undefined;
 }
 export interface ListOrganizationsEnvironmentsSecurityActionsRequest {
-  /** The maximum number of SecurityActions to return. If unspecified, at most 50 SecurityActions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** The filter expression to filter List results. https://google.aip.dev/160. Allows for filtering over: state and api_proxies. E.g.: state = ACTIVE AND apiProxies:foo. Filtering by action is not supported https://github.com/aip-dev/google.aip.dev/issues/624 */
-  filter?: string | undefined;
-  /** A page token, received from a previous `ListSecurityActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityActions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of SecurityActions. Format: organizations/{org}/environments/{env} */
   parent: string;
+  /** The filter expression to filter List results. https://google.aip.dev/160. Allows for filtering over: state and api_proxies. E.g.: state = ACTIVE AND apiProxies:foo. Filtering by action is not supported https://github.com/aip-dev/google.aip.dev/issues/624 */
+  filter?: string | undefined;
+  /** The maximum number of SecurityActions to return. If unspecified, at most 50 SecurityActions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListSecurityActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityActions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityActionList = Array<GoogleCloudApigeeV1SecurityAction>;
 /** Contains a list of SecurityActions in response to a ListSecurityActionRequest. */
@@ -5614,10 +5614,10 @@ export interface GoogleCloudApigeeV1ListSecurityActionsResponse {
 export interface ListOrganizationsEnvironmentsSecurityIncidentsRequest {
   /** Required. For a specific organization, list of all the security incidents. Format: `organizations/{org}/environments/{environment}` */
   parent: string;
-  /** Optional. A page token, received from a previous `ListSecurityIncident` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** The filter expression to be used to get the list of security incidents, where filtering can be done on API Proxies. Example: filter = "api_proxy = /", "first_detected_time >", "last_detected_time <" */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListSecurityIncident` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of incidents to return. The service may return fewer than this value. If unspecified, at most 50 incidents will be returned. */
   pageSize?: number | undefined;
 }
@@ -5629,22 +5629,22 @@ export interface GoogleCloudApigeeV1ListSecurityIncidentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsEnvironmentsSecurityReportsRequest {
-  /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
-  parent: string;
-  /** The maximum number of security report to return in the list response. */
-  pageSize?: number | undefined;
-  /** Token returned from the previous list response to fetch the next page. */
-  pageToken?: string | undefined;
   /** Filter response list by user who submitted queries. */
   submittedBy?: string | undefined;
-  /** Filter response list by returning security reports that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
-  from?: string | undefined;
-  /** Filter response list by dataset. Example: `api`, `mint` */
-  dataset?: string | undefined;
-  /** Filter response list by security reports status. */
-  status?: string | undefined;
+  /** The maximum number of security report to return in the list response. */
+  pageSize?: number | undefined;
+  /** Required. The parent resource name. Must be of the form `organizations/{org}/environments/{env}`. */
+  parent: string;
   /** Filter response list by returning security reports that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
   to?: string | undefined;
+  /** Filter response list by dataset. Example: `api`, `mint` */
+  dataset?: string | undefined;
+  /** Filter response list by returning security reports that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
+  from?: string | undefined;
+  /** Filter response list by security reports status. */
+  status?: string | undefined;
+  /** Token returned from the previous list response to fetch the next page. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityReportList = Array<GoogleCloudApigeeV1SecurityReport>;
 /** The response for SecurityReports. */
@@ -5659,83 +5659,83 @@ export interface ListOrganizationsEnvironmentsSharedflowsDeploymentsRequest {
   parent: string;
 }
 export interface ListOrganizationsEnvironmentsTraceConfigOverridesRequest {
-  /** A page token, returned from a previous `ListTraceConfigOverrides` call. Token value that can be used to retrieve the subsequent page. When paginating, all other parameters provided to `ListTraceConfigOverrides` must match those specified in the call to obtain the page token. */
-  pageToken?: string | undefined;
-  /** Maximum number of trace configuration overrides to return. If not specified, the maximum number returned is 25. The maximum number cannot exceed 100. */
-  pageSize?: number | undefined;
   /** Required. Parent resource of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
   parent: string;
+  /** Maximum number of trace configuration overrides to return. If not specified, the maximum number returned is 25. The maximum number cannot exceed 100. */
+  pageSize?: number | undefined;
+  /** A page token, returned from a previous `ListTraceConfigOverrides` call. Token value that can be used to retrieve the subsequent page. When paginating, all other parameters provided to `ListTraceConfigOverrides` must match those specified in the call to obtain the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1TraceConfigOverrideList =
   Array<GoogleCloudApigeeV1TraceConfigOverride>;
 /** Response for ListTraceConfigOverrides. */
 export interface GoogleCloudApigeeV1ListTraceConfigOverridesResponse {
-  /** List all trace configuration overrides in an environment. */
-  traceConfigOverrides?: GoogleCloudApigeeV1TraceConfigOverrideList | undefined;
   /** Token value that can be passed as `page_token` to retrieve the next page of content. */
   nextPageToken?: string | undefined;
+  /** List all trace configuration overrides in an environment. */
+  traceConfigOverrides?: GoogleCloudApigeeV1TraceConfigOverrideList | undefined;
 }
 export interface ListOrganizationsHostQueriesRequest {
-  /** Filter response list by returning asynchronous queries that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
-  to?: string | undefined;
-  /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
-  parent: string;
-  /** Filter response list by user who submitted queries. */
-  submittedBy?: string | undefined;
-  /** Filter response list by returning asynchronous queries that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
-  from?: string | undefined;
   /** Filter response list by asynchronous query status. */
   status?: string | undefined;
+  /** Filter response list by returning asynchronous queries that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
+  to?: string | undefined;
   /** Required. Filter response list by hostname. */
   envgroupHostname?: string | undefined;
   /** Flag to include asynchronous queries that don't have a report denifition. */
   inclQueriesWithoutReport?: string | undefined;
-  /** Filter response list by dataset. Example: `api`, `mint` */
-  dataset?: string | undefined;
-}
-export interface ListOrganizationsHostSecurityReportsRequest {
-  /** Filter response list by returning security reports that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
+  /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
+  parent: string;
+  /** Filter response list by returning asynchronous queries that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
   from?: string | undefined;
-  /** Filter response list by returning security reports that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
-  to?: string | undefined;
-  /** Required. Filter response list by hostname. */
-  envgroupHostname?: string | undefined;
-  /** Filter response list by security report status. */
-  status?: string | undefined;
-  /** The maximum number of security report to return in the list response. */
-  pageSize?: number | undefined;
   /** Filter response list by dataset. Example: `api`, `mint` */
   dataset?: string | undefined;
   /** Filter response list by user who submitted queries. */
   submittedBy?: string | undefined;
+}
+export interface ListOrganizationsHostSecurityReportsRequest {
+  /** The maximum number of security report to return in the list response. */
+  pageSize?: number | undefined;
+  /** Filter response list by dataset. Example: `api`, `mint` */
+  dataset?: string | undefined;
+  /** Required. Filter response list by hostname. */
+  envgroupHostname?: string | undefined;
+  /** Filter response list by security report status. */
+  status?: string | undefined;
   /** Token returned from the previous list response to fetch the next page. */
   pageToken?: string | undefined;
   /** Required. The parent resource name. Must be of the form `organizations/{org}`. */
   parent: string;
+  /** Filter response list by returning security reports that created after this date time. Time must be in ISO date-time format like '2011-12-03T10:15:30Z'. */
+  from?: string | undefined;
+  /** Filter response list by user who submitted queries. */
+  submittedBy?: string | undefined;
+  /** Filter response list by returning security reports that created before this date time. Time must be in ISO date-time format like '2011-12-03T10:16:30Z'. */
+  to?: string | undefined;
 }
 export interface ListOrganizationsInstancesRequest {
-  /** Page token, returned from a previous ListInstances call, that you can use to retrieve the next page of content. */
-  pageToken?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
+  /** Page token, returned from a previous ListInstances call, that you can use to retrieve the next page of content. */
+  pageToken?: string | undefined;
   /** Maximum number of instances to return. Defaults to 25. */
   pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1InstanceList = Array<GoogleCloudApigeeV1Instance>;
 /** Response for ListInstances. */
 export interface GoogleCloudApigeeV1ListInstancesResponse {
-  /** Page token that you can include in a ListInstance request to retrieve the next page of content. If omitted, no subsequent pages exist. */
-  nextPageToken?: string | undefined;
   /** Instances in the specified organization. */
   instances?: GoogleCloudApigeeV1InstanceList | undefined;
+  /** Page token that you can include in a ListInstance request to retrieve the next page of content. If omitted, no subsequent pages exist. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsInstancesAttachmentsRequest {
-  /** Maximum number of instance attachments to return. Defaults to 25. */
-  pageSize?: number | undefined;
   /** Page token, returned by a previous ListInstanceAttachments call, that you can use to retrieve the next page of content. */
   pageToken?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}/instances/{instance}` */
   parent: string;
+  /** Maximum number of instance attachments to return. Defaults to 25. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1InstanceAttachmentList =
   Array<GoogleCloudApigeeV1InstanceAttachment>;
@@ -5747,10 +5747,10 @@ export interface GoogleCloudApigeeV1ListInstanceAttachmentsResponse {
   attachments?: GoogleCloudApigeeV1InstanceAttachmentList | undefined;
 }
 export interface ListOrganizationsInstancesNatAddressesRequest {
-  /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}` */
-  parent: string;
   /** Maximum number of natAddresses to return. Defaults to 25. */
   pageSize?: number | undefined;
+  /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}` */
+  parent: string;
   /** Page token, returned from a previous ListNatAddresses call, that you can use to retrieve the next page of content. */
   pageToken?: string | undefined;
 }
@@ -5763,40 +5763,40 @@ export interface GoogleCloudApigeeV1ListNatAddressesResponse {
   natAddresses?: GoogleCloudApigeeV1NatAddressList | undefined;
 }
 export interface ListOrganizationsKeyvaluemapsEntriesRequest {
+  /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
+  pageSize?: number | undefined;
   /** Required. Scope as indicated by the URI in which to list key value maps. Use **one** of the following structures in your request: * `organizations/{organization}/apis/{api}/keyvaluemaps/{keyvaluemap}`. * `organizations/{organization}/environments/{environment}/keyvaluemaps/{keyvaluemap}` * `organizations/{organization}/keyvaluemaps/{keyvaluemap}`. If the KeyValueMap is under an API Proxy resource that has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Optional. Page token. If provides, must be a valid key value entry returned from a previous call that can be used to retrieve the next page. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of key value entries to return. If unspecified, at most 100 entries will be returned. */
-  pageSize?: number | undefined;
 }
 export interface ListOrganizationsOperationsRequest {
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsReportsRequest {
-  /** Required. The parent organization name under which the API product will be listed `organizations/{organization_id}/reports` */
-  parent: string;
   /** Set to 'true' to get expanded details about each custom report. */
   expand?: boolean | undefined;
+  /** Required. The parent organization name under which the API product will be listed `organizations/{organization_id}/reports` */
+  parent: string;
 }
 export type GoogleCloudApigeeV1CustomReportList = Array<GoogleCloudApigeeV1CustomReport>;
 /** This message encapsulates a list of custom report definitions */
@@ -5806,10 +5806,10 @@ export interface GoogleCloudApigeeV1ListCustomReportsResponse {
 export interface ListOrganizationsSecurityFeedbackRequest {
   /** Optional. The maximum number of feedback reports to return. The service may return fewer than this value. LINT.IfChange(documented_page_size_limits) If unspecified, at most 10 feedback reports will be returned. The maximum value is 100; values above 100 will be coerced to 100. LINT.ThenChange( //depot/google3/edge/sense/boq/service/v1/securityfeedback/securityfeedback_rpc.go:page_size_limits ) */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSecurityFeedback` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityFeedback` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Name of the organization. Format: `organizations/{org}`. Example: organizations/apigee-organization-name/securityFeedback */
   parent: string;
+  /** Optional. A page token, received from a previous `ListSecurityFeedback` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSecurityFeedback` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityFeedbackList = Array<GoogleCloudApigeeV1SecurityFeedback>;
 /** Response for ListSecurityFeedback */
@@ -5824,19 +5824,19 @@ export type ListOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum 
   | "APIGEE"
   | "API_HUB";
 export interface ListOrganizationsSecurityMonitoringConditionsRequest {
+  /** Optional. A page token, received from a previous `ListSecurityMonitoringConditions` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. For a specific organization, list all the security monitoring conditions. Format: `organizations/{org}` */
+  parent: string;
+  /** Optional. Filter for the monitoring conditions. When RiskAssessmentType is APIGEE, monitoring conditions can be filtered by profile and scope. For example: `profile=profile1 AND scope=env1` When RiskAssessmentType is API_HUB, monitoring conditions can be filtered by profile and api_hub_gateway. For example: `profile=profile1 AND api_hub_gateway=gateway1` */
+  filter?: string | undefined;
+  /** Optional. The maximum number of monitoring conditions to return. */
+  pageSize?: number | undefined;
   /** Optional. The risk assessment type of the security monitoring condition. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | ListOrganizationsSecurityMonitoringConditionsRiskAssessmentTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Filter for the monitoring conditions. When RiskAssessmentType is APIGEE, monitoring conditions can be filtered by profile and scope. For example: `profile=profile1 AND scope=env1` When RiskAssessmentType is API_HUB, monitoring conditions can be filtered by profile and api_hub_gateway. For example: `profile=profile1 AND api_hub_gateway=gateway1` */
-  filter?: string | undefined;
-  /** Required. For a specific organization, list all the security monitoring conditions. Format: `organizations/{org}` */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListSecurityMonitoringConditions` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of monitoring conditions to return. */
-  pageSize?: number | undefined;
 }
 export type GoogleCloudApigeeV1SecurityMonitoringConditionList =
   Array<GoogleCloudApigeeV1SecurityMonitoringCondition>;
@@ -5848,55 +5848,55 @@ export interface GoogleCloudApigeeV1ListSecurityMonitoringConditionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSecurityProfilesRequest {
-  /** The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. */
-  pageSize?: number | undefined;
   /** Required. For a specific organization, list of all the security profiles. Format: `organizations/{org}` */
   parent: string;
+  /** The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous `ListSecurityProfiles` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1SecurityProfileList = Array<GoogleCloudApigeeV1SecurityProfile>;
 /** Response for ListSecurityProfiles. */
 export interface GoogleCloudApigeeV1ListSecurityProfilesResponse {
-  /** List of security profiles in the organization. The profiles may be attached or unattached to any environment. This will return latest revision of each profile. */
-  securityProfiles?: GoogleCloudApigeeV1SecurityProfileList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of security profiles in the organization. The profiles may be attached or unattached to any environment. This will return latest revision of each profile. */
+  securityProfiles?: GoogleCloudApigeeV1SecurityProfileList | undefined;
 }
 export type ListOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum =
   | "RISK_ASSESSMENT_TYPE_UNSPECIFIED"
   | "APIGEE"
   | "API_HUB";
 export interface ListOrganizationsSecurityProfilesV2Request {
-  /** Required. For a specific organization, list of all the security profiles. Format: `organizations/{org}` */
-  parent: string;
+  /** Optional. A page token, received from a previous `ListSecurityProfilesV2` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of profiles to return */
+  pageSize?: number | undefined;
   /** Optional. The risk assessment type of the security profiles. Defaults to ADVANCED_API_SECURITY. */
   riskAssessmentType?:
     | ListOrganizationsSecurityProfilesV2RiskAssessmentTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. The maximum number of profiles to return */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSecurityProfilesV2` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Required. For a specific organization, list of all the security profiles. Format: `organizations/{org}` */
+  parent: string;
 }
 export type GoogleCloudApigeeV1SecurityProfileV2List = Array<GoogleCloudApigeeV1SecurityProfileV2>;
 /** Response for ListSecurityProfilesV2. */
 export interface GoogleCloudApigeeV1ListSecurityProfilesV2Response {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of security profiles in the organization. */
   securityProfilesV2?: GoogleCloudApigeeV1SecurityProfileV2List | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsSharedflowsRequest {
-  /** Optional. The space ID used to filter the list of shared flows (optional). If unspecified, all shared flows in the organization will be listed. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  space?: string | undefined;
-  /** Indicates whether to include a list of revisions in the response. */
-  includeRevisions?: boolean | undefined;
-  /** Indicates whether to include shared flow metadata in the response. */
-  includeMetaData?: boolean | undefined;
   /** Required. The name of the parent organization under which to get shared flows. Must be of the form: `organizations/{organization_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
+  /** Indicates whether to include a list of revisions in the response. */
+  includeRevisions?: boolean | undefined;
+  /** Optional. The space ID used to filter the list of shared flows (optional). If unspecified, all shared flows in the organization will be listed. To learn how Spaces can be used to manage resources, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  space?: string | undefined;
+  /** Indicates whether to include shared flow metadata in the response. */
+  includeMetaData?: boolean | undefined;
 }
 export type GoogleCloudApigeeV1SharedFlowList = Array<GoogleCloudApigeeV1SharedFlow>;
 export interface GoogleCloudApigeeV1ListSharedFlowsResponse {
@@ -5917,61 +5917,61 @@ export interface ListOrganizationsSitesApicategoriesRequest {
 export type GoogleCloudApigeeV1ApiCategoryList = Array<GoogleCloudApigeeV1ApiCategory>;
 /** The response for `ListApiCategoriesRequest`. Next ID: 6 */
 export interface GoogleCloudApigeeV1ListApiCategoriesResponse {
-  /** Unique error code for the request, if any. */
-  errorCode?: string | undefined;
+  /** Status of the operation. */
+  status?: string | undefined;
+  /** Unique ID of the request. */
+  requestId?: string | undefined;
   /** Description of the operation. */
   message?: string | undefined;
   /** The API category resources. */
   data?: GoogleCloudApigeeV1ApiCategoryList | undefined;
-  /** Status of the operation. */
-  status?: string | undefined;
-  /** Unique ID of the request. */
-  requestId?: string | undefined;
+  /** Unique error code for the request, if any. */
+  errorCode?: string | undefined;
 }
 export interface ListOrganizationsSitesApidocsRequest {
-  /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
-  parent: string;
   /** Optional. The maximum number of items to return. The service may return fewer than this value. If unspecified, at most 25 books will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListApiDocs` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. Name of the portal. Use the following structure in your request: `organizations/{org}/sites/{site}` */
+  parent: string;
 }
 export type GoogleCloudApigeeV1ApiDocList = Array<GoogleCloudApigeeV1ApiDoc>;
 export interface GoogleCloudApigeeV1ListApiDocsResponse {
+  /** The catalog item resources. */
+  data?: GoogleCloudApigeeV1ApiDocList | undefined;
   /** Unique error code for the request, if any. */
   errorCode?: string | undefined;
   /** Status of the operation. */
   status?: string | undefined;
-  /** Description of the operation. */
-  message?: string | undefined;
-  /** The catalog item resources. */
-  data?: GoogleCloudApigeeV1ApiDocList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Unique ID of the request. */
   requestId?: string | undefined;
+  /** Description of the operation. */
+  message?: string | undefined;
 }
 export interface ListOrganizationsSpacesRequest {
+  /** Optional. A page token, received from a previous `ListSpaces` call. Provide this to retrieve the subsequent page. When paginating, all parameters must match the original call. */
+  pageToken?: string | undefined;
   /** Required. Use the following structure in your request: `organizations` */
   parent: string;
   /** Optional. The maximum number of spaces to return. The service may return fewer than this value. If unspecified, at most 50 spaces will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSpaces` call. Provide this to retrieve the subsequent page. When paginating, all parameters must match the original call. */
-  pageToken?: string | undefined;
 }
 export type GoogleCloudApigeeV1SpaceList = Array<GoogleCloudApigeeV1Space>;
 /** A response to a ListSpaces request containing the list of organization spaces and a page token for the next page. */
 export interface GoogleCloudApigeeV1ListSpacesResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of Apigee organization spaces. */
   spaces?: GoogleCloudApigeeV1SpaceList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListRevisionsOrganizationsSecurityProfilesRequest {
-  /** The maximum number of profile revisions to return. The service may return fewer than this value. If unspecified, at most 50 revisions will be returned. */
-  pageSize?: number | undefined;
   /** Required. For a specific profile, list all the revisions. Format: `organizations/{org}/securityProfiles/{profile}` */
   name: string;
+  /** The maximum number of profile revisions to return. The service may return fewer than this value. If unspecified, at most 50 revisions will be returned. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous `ListSecurityProfileRevisions` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
 }
@@ -6048,19 +6048,19 @@ export interface PatchOrganizationsEnvgroupsRequest extends Omit<
   GoogleCloudApigeeV1EnvironmentGroup,
   "name"
 > {
-  /** Optional. List of fields to be updated. */
-  updateMask?: string | undefined;
   /** Required. Name of the environment group to update in the format: `organizations/{org}/envgroups/{envgroup}. */
   name: string;
+  /** Optional. List of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsEnvironmentsArchiveDeploymentsRequest extends Omit<
   GoogleCloudApigeeV1ArchiveDeployment,
   "name"
 > {
-  /** Required. The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name: string;
+  /** Required. The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsEnvironmentsSecurityActionsRequest extends Omit<
   GoogleCloudApigeeV1SecurityAction,
@@ -6084,28 +6084,28 @@ export interface PatchOrganizationsEnvironmentsTraceConfigOverridesRequest exten
   GoogleCloudApigeeV1TraceConfigOverride,
   "name"
 > {
-  /** List of fields to be updated. */
-  updateMask?: string | undefined;
   /** Required. Name of the trace configuration override. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig/overrides/*". */
   name: string;
+  /** List of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsInstancesRequest extends Omit<
   GoogleCloudApigeeV1Instance,
   "name"
 > {
-  /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
-  name: string;
   /** List of fields to be updated. */
   updateMask?: string | undefined;
+  /** Required. Name of the instance. Use the following structure in your request: `organizations/{org}/instances/{instance}`. */
+  name: string;
 }
 export interface PatchOrganizationsSecurityFeedbackRequest extends Omit<
   GoogleCloudApigeeV1SecurityFeedback,
   "name"
 > {
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The feedback name is intended to be a system-generated uuid. */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsSecurityMonitoringConditionsRequest extends Omit<
   GoogleCloudApigeeV1SecurityMonitoringCondition,
@@ -6129,10 +6129,10 @@ export interface PatchOrganizationsSecurityProfilesV2Request extends Omit<
   GoogleCloudApigeeV1SecurityProfileV2,
   "name"
 > {
-  /** Identifier. Name of the security profile v2 resource. Format: organizations/{org}/securityProfilesV2/{profile} */
-  name: string;
   /** Optional. The list of fields to update. Valid fields to update are `description` and `profileAssessmentConfigs`. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the security profile v2 resource. Format: organizations/{org}/securityProfilesV2/{profile} */
+  name: string;
 }
 export interface PatchOrganizationsSitesApicategoriesRequest extends Omit<
   GoogleCloudApigeeV1ApiCategory,
@@ -6142,30 +6142,26 @@ export interface PatchOrganizationsSitesApicategoriesRequest extends Omit<
   name: string;
 }
 export interface PatchOrganizationsSpacesRequest extends Omit<GoogleCloudApigeeV1Space, "name"> {
-  /** Required. Name of the space in the following format: `organizations/{org}/spaces/{space_id}`. */
-  name: string;
   /** Required. List of fields to be updated. Fields that can be updated: display_name. */
   updateMask?: string | undefined;
+  /** Required. Name of the space in the following format: `organizations/{org}/spaces/{space_id}`. */
+  name: string;
 }
 /** Request for ProvisionOrganization. */
 export interface GoogleCloudApigeeV1ProvisionOrganizationRequest {
-  /** Optional. Flag that specifies whether the VPC Peering through Private Google Access should be disabled between the consumer network and Apigee. Required if an authorizedNetwork on the consumer project is not provided, in which case the flag should be set to true. The value must be set before the creation of any Apigee runtime instance and can be updated only when there are no runtime instances. **Note:** Apigee will be deprecating the vpc peering model that requires you to provide 'authorizedNetwork', by making the non-peering model as the default way of provisioning Apigee organization in future. So, this will be a temporary flag to enable the transition. Not supported for Apigee hybrid. */
-  disableVpcPeering?: boolean | undefined;
   /** Cloud Platform location for the runtime instance. Defaults to zone `us-west1-a`. If a region is provided, `EVAL` organizations will use the region for automatically selecting a zone for the runtime instance. */
   runtimeLocation?: string | undefined;
-  /** Compute Engine network used for Service Networking to be peered with Apigee runtime instances. See [Getting started with the Service Networking API](https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started). Apigee also supports shared VPC (that is, the host network project is not the same as the one that is peering with Apigee). See [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc). To use a shared VPC network, use the following format: `projects/{host-project-id}/{region}/networks/{network-name}`. For example: `projects/my-sharedvpc-host/global/networks/mynetwork` */
-  authorizedNetwork?: string | undefined;
+  /** Optional. Flag that specifies whether the VPC Peering through Private Google Access should be disabled between the consumer network and Apigee. Required if an authorizedNetwork on the consumer project is not provided, in which case the flag should be set to true. The value must be set before the creation of any Apigee runtime instance and can be updated only when there are no runtime instances. **Note:** Apigee will be deprecating the vpc peering model that requires you to provide 'authorizedNetwork', by making the non-peering model as the default way of provisioning Apigee organization in future. So, this will be a temporary flag to enable the transition. Not supported for Apigee hybrid. */
+  disableVpcPeering?: boolean | undefined;
   /** Primary Cloud Platform region for analytics data storage. For valid values, see [Create an organization](https://cloud.google.com/apigee/docs/hybrid/latest/precog-provision). Defaults to `us-west1`. */
   analyticsRegion?: string | undefined;
+  /** Compute Engine network used for Service Networking to be peered with Apigee runtime instances. See [Getting started with the Service Networking API](https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started). Apigee also supports shared VPC (that is, the host network project is not the same as the one that is peering with Apigee). See [Shared VPC overview](https://cloud.google.com/vpc/docs/shared-vpc). To use a shared VPC network, use the following format: `projects/{host-project-id}/{region}/networks/{network-name}`. For example: `projects/my-sharedvpc-host/global/networks/mynetwork` */
+  authorizedNetwork?: string | undefined;
 }
 export interface ProvisionOrganizationProjectsRequest extends GoogleCloudApigeeV1ProvisionOrganizationRequest {
   /** Required. Name of the GCP project with which to associate the Apigee organization. */
   project: string;
 }
-export type GoogleCloudApigeeV1MetricAggregationOrderEnum =
-  | "ORDER_UNSPECIFIED"
-  | "ASCENDING"
-  | "DESCENDING";
 export type GoogleCloudApigeeV1MetricAggregationAggregationEnum =
   | "AGGREGATION_FUNCTION_UNSPECIFIED"
   | "AVG"
@@ -6173,28 +6169,32 @@ export type GoogleCloudApigeeV1MetricAggregationAggregationEnum =
   | "MIN"
   | "MAX"
   | "COUNT_DISTINCT";
+export type GoogleCloudApigeeV1MetricAggregationOrderEnum =
+  | "ORDER_UNSPECIFIED"
+  | "ASCENDING"
+  | "DESCENDING";
 /** The optionally aggregated metric to query with its ordering. */
 export interface GoogleCloudApigeeV1MetricAggregation {
-  /** Ordering for this aggregation in the result. For time series this is ignored since the ordering of points depends only on the timestamp, not the values. */
-  order?: GoogleCloudApigeeV1MetricAggregationOrderEnum | (string & {}) | undefined;
-  /** Aggregation function associated with the metric. */
-  aggregation?: GoogleCloudApigeeV1MetricAggregationAggregationEnum | (string & {}) | undefined;
   /** Name of the metric */
   name?: string | undefined;
+  /** Aggregation function associated with the metric. */
+  aggregation?: GoogleCloudApigeeV1MetricAggregationAggregationEnum | (string & {}) | undefined;
+  /** Ordering for this aggregation in the result. For time series this is ignored since the ordering of points depends only on the timestamp, not the values. */
+  order?: GoogleCloudApigeeV1MetricAggregationOrderEnum | (string & {}) | undefined;
 }
 export type GoogleCloudApigeeV1MetricAggregationList = Array<GoogleCloudApigeeV1MetricAggregation>;
 /** Request payload representing the query to be run for fetching security statistics as rows. */
 export interface GoogleCloudApigeeV1QueryTabularStatsRequest {
-  /** Page size represents the number of rows. */
-  pageSize?: number | undefined;
   /** Identifies a sequence of rows. */
   pageToken?: string | undefined;
+  /** Filter further on specific dimension values. Follows the same grammar as custom report's filter expressions. Example, apiproxy eq 'foobar'. https://cloud.google.com/apigee/docs/api-platform/analytics/analytics-reference#filters */
+  filter?: string | undefined;
   /** Required. List of dimension names to group the aggregations by. */
   dimensions?: StringList | undefined;
   /** Required. List of metrics and their aggregations. */
   metrics?: GoogleCloudApigeeV1MetricAggregationList | undefined;
-  /** Filter further on specific dimension values. Follows the same grammar as custom report's filter expressions. Example, apiproxy eq 'foobar'. https://cloud.google.com/apigee/docs/api-platform/analytics/analytics-reference#filters */
-  filter?: string | undefined;
+  /** Page size represents the number of rows. */
+  pageSize?: number | undefined;
   /** Time range for the stats. */
   timeRange?: GoogleTypeInterval | undefined;
 }
@@ -6205,12 +6205,12 @@ export interface QueryTabularStatsOrganizationsEnvironmentsSecurityStatsRequest 
 export type DocumentListList = Array<DocumentList>;
 /** Encapsulates two kinds of stats that are results of the dimensions and aggregations requested. - Tabular rows. - Time series data. Example of tabular rows, Represents security stats results as a row of flat values. */
 export interface GoogleCloudApigeeV1QueryTabularStatsResponse {
+  /** Column names corresponding to the same order as the inner values in the stats field. */
+  columns?: StringList | undefined;
   /** Resultant rows from the executed query. */
   values?: DocumentListList | undefined;
   /** Next page token. */
   nextPageToken?: string | undefined;
-  /** Column names corresponding to the same order as the inner values in the stats field. */
-  columns?: StringList | undefined;
 }
 export type GoogleCloudApigeeV1QueryTimeSeriesStatsRequestWindowSizeEnum =
   | "WINDOW_SIZE_UNSPECIFIED"
@@ -6224,15 +6224,21 @@ export type GoogleCloudApigeeV1QueryTimeSeriesStatsRequestTimestampOrderEnum =
   | "DESCENDING";
 /** QueryTimeSeriesStatsRequest represents a query that returns a collection of time series sequences grouped by their values. */
 export interface GoogleCloudApigeeV1QueryTimeSeriesStatsRequest {
-  /** Filter further on specific dimension values. Follows the same grammar as custom report's filter expressions. Example, apiproxy eq 'foobar'. https://cloud.google.com/apigee/docs/api-platform/analytics/analytics-reference#filters */
-  filter?: string | undefined;
+  /** Required. Time range for the stats. */
+  timeRange?: GoogleTypeInterval | undefined;
+  /** Required. List of metrics and their aggregations. */
+  metrics?: GoogleCloudApigeeV1MetricAggregationList | undefined;
+  /** List of dimension names to group the aggregations by. If no dimensions are passed, a single trend line representing the requested metric aggregations grouped by environment is returned. */
+  dimensions?: StringList | undefined;
   /** Time buckets to group the stats by. */
   windowSize?:
     | GoogleCloudApigeeV1QueryTimeSeriesStatsRequestWindowSizeEnum
     | (string & {})
     | undefined;
-  /** List of dimension names to group the aggregations by. If no dimensions are passed, a single trend line representing the requested metric aggregations grouped by environment is returned. */
-  dimensions?: StringList | undefined;
+  /** Filter further on specific dimension values. Follows the same grammar as custom report's filter expressions. Example, apiproxy eq 'foobar'. https://cloud.google.com/apigee/docs/api-platform/analytics/analytics-reference#filters */
+  filter?: string | undefined;
+  /** Page token stands for a specific collection of time series sequences. */
+  pageToken?: string | undefined;
   /** Order the sequences in increasing or decreasing order of timestamps. Default is descending order of timestamps (latest first). */
   timestampOrder?:
     | GoogleCloudApigeeV1QueryTimeSeriesStatsRequestTimestampOrderEnum
@@ -6240,12 +6246,6 @@ export interface GoogleCloudApigeeV1QueryTimeSeriesStatsRequest {
     | undefined;
   /** Page size represents the number of time series sequences, one per unique set of dimensions and their values. */
   pageSize?: number | undefined;
-  /** Required. Time range for the stats. */
-  timeRange?: GoogleTypeInterval | undefined;
-  /** Page token stands for a specific collection of time series sequences. */
-  pageToken?: string | undefined;
-  /** Required. List of metrics and their aggregations. */
-  metrics?: GoogleCloudApigeeV1MetricAggregationList | undefined;
 }
 export interface QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsRequest extends GoogleCloudApigeeV1QueryTimeSeriesStatsRequest {
   /** Required. Should be of the form organizations//environments/. */
@@ -6262,12 +6262,12 @@ export type GoogleCloudApigeeV1QueryTimeSeriesStatsResponseSequenceList =
   Array<GoogleCloudApigeeV1QueryTimeSeriesStatsResponseSequence>;
 /** Represents security stats result as a collection of time series sequences. */
 export interface GoogleCloudApigeeV1QueryTimeSeriesStatsResponse {
-  /** Next page token. */
-  nextPageToken?: string | undefined;
   /** Column names corresponding to the same order as the inner values in the stats field. */
   columns?: StringList | undefined;
   /** Results of the query returned as a JSON array. */
   values?: GoogleCloudApigeeV1QueryTimeSeriesStatsResponseSequenceList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ReplaceDeveloperAppKeyOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
@@ -6293,26 +6293,26 @@ export type GoogleCloudApigeeV1UpdateErrorCodeEnum =
   | "DATA_LOSS";
 /** Details on why a resource update failed in the runtime. */
 export interface GoogleCloudApigeeV1UpdateError {
-  /** Status code. */
-  code?: GoogleCloudApigeeV1UpdateErrorCodeEnum | (string & {}) | undefined;
-  /** User-friendly error message. */
-  message?: string | undefined;
   /** The sub resource specific to this error (e.g. a proxy deployed within the EnvironmentConfig). If empty the error refers to the top level resource. */
   resource?: string | undefined;
   /** A string that uniquely identifies the type of error. This provides a more reliable means to deduplicate errors across revisions and instances. */
   type?: string | undefined;
+  /** User-friendly error message. */
+  message?: string | undefined;
+  /** Status code. */
+  code?: GoogleCloudApigeeV1UpdateErrorCodeEnum | (string & {}) | undefined;
 }
 export type GoogleCloudApigeeV1UpdateErrorList = Array<GoogleCloudApigeeV1UpdateError>;
 /** The status of a specific resource revision. */
 export interface GoogleCloudApigeeV1RevisionStatus {
-  /** The json content of the resource revision. Large specs should be sent individually via the spec field to avoid hitting request size limits. */
-  jsonSpec?: string | undefined;
   /** Errors reported when attempting to load this revision. */
   errors?: GoogleCloudApigeeV1UpdateErrorList | undefined;
-  /** The revision of the resource. */
-  revisionId?: string | undefined;
   /** The number of replicas that have successfully loaded this revision. */
   replicas?: number | undefined;
+  /** The revision of the resource. */
+  revisionId?: string | undefined;
+  /** The json content of the resource revision. Large specs should be sent individually via the spec field to avoid hitting request size limits. */
+  jsonSpec?: string | undefined;
 }
 export type GoogleCloudApigeeV1RevisionStatusList = Array<GoogleCloudApigeeV1RevisionStatus>;
 /** The status of a resource loaded in the runtime. */
@@ -6321,10 +6321,10 @@ export interface GoogleCloudApigeeV1ResourceStatus {
   revisions?: GoogleCloudApigeeV1RevisionStatusList | undefined;
   /** The total number of replicas that should have this resource. */
   totalReplicas?: number | undefined;
-  /** The uid of the resource. In the unexpected case that the instance has multiple uids for the same name, they should be reported under separate ResourceStatuses. */
-  uid?: string | undefined;
   /** The resource name. Currently only two resources are supported: EnvironmentGroup - organizations/{org}/envgroups/{envgroup} EnvironmentConfig - organizations/{org}/environments/{environment}/deployedConfig */
   resource?: string | undefined;
+  /** The uid of the resource. In the unexpected case that the instance has multiple uids for the same name, they should be reported under separate ResourceStatuses. */
+  uid?: string | undefined;
 }
 export type GoogleCloudApigeeV1ResourceStatusList = Array<GoogleCloudApigeeV1ResourceStatus>;
 /** Request for ReportInstanceStatus. */
@@ -6344,10 +6344,10 @@ export interface ReportStatusOrganizationsInstancesRequest extends GoogleCloudAp
 export interface GoogleCloudApigeeV1ReportInstanceStatusResponse {}
 /** Request for SetAddonEnablement. */
 export interface GoogleCloudApigeeV1SetAddonEnablementRequest {
-  /** If the Analytics should be enabled in the environment. */
-  analyticsEnabled?: boolean | undefined;
   /** If the API Security should be enabled in the environment. */
   apiSecurityEnabled?: boolean | undefined;
+  /** If the Analytics should be enabled in the environment. */
+  analyticsEnabled?: boolean | undefined;
 }
 export interface SetAddonEnablementOrganizationsEnvironmentsAddonsConfigRequest extends GoogleCloudApigeeV1SetAddonEnablementRequest {
   /** Required. Name of the add-ons config. Must be in the format of `/organizations/{org}/environments/{env}/addonsConfig` */
@@ -6434,10 +6434,10 @@ export interface GoogleCloudApigeeV1TestDatastoreResponse {
   state?: string | undefined;
 }
 export interface UndeployOrganizationsEnvironmentsApisRevisionsRequest {
-  /** Required. Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  name: string;
   /** Flag that specifies whether to enable sequenced rollout. If set to `true`, the environment group routing rules corresponding to this deployment will be removed before removing the deployment from the runtime. This is likely to be a rare use case; it is only needed when the intended effect of undeploying this proxy is to cause the traffic it currently handles to be rerouted to some other existing proxy in the environment group. The GenerateUndeployChangeReport API may be used to examine routing changes before issuing the undeployment request, and its response will indicate if a sequenced rollout is recommended for the undeployment. */
   sequencedRollout?: boolean | undefined;
+  /** Required. Name of the API proxy revision deployment in the following format: `organizations/{org}/environments/{env}/apis/{api}/revisions/{rev}` If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  name: string;
 }
 export interface UndeployOrganizationsEnvironmentsSharedflowsRevisionsRequest {
   /** Required. Name of the shared flow revision to undeploy in the following format: `organizations/{org}/environments/{env}/sharedflows/{sharedflow}/revisions/{rev}` If the shared flow resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -6455,25 +6455,25 @@ export interface UpdateApiProductAttributeOrganizationsApiproductsAttributesRequ
   name: string;
 }
 export interface UpdateApiProxyRevisionOrganizationsApisRevisionsRequest extends GoogleApiHttpBody {
-  /** Required. API proxy revision to update in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  name: string;
   /** Ignored. All uploads are validated regardless of the value of this field. Maintained for compatibility with Apigee Edge API. */
   validate?: boolean | undefined;
+  /** Required. API proxy revision to update in the following format: `organizations/{org}/apis/{api}/revisions/{rev}` If the API Proxy resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  name: string;
 }
 export interface UpdateAppGroupAppKeyApiProductOrganizationsAppgroupsAppsKeysApiproductsRequest {
-  /** Required. Name of the API product in the developer app key in the following format: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
-  name: string;
   /** Approve or revoke the consumer key by setting this value to `approve` or `revoke` respectively. The `Content-Type` header, if set, must be set to `application/octet-stream`, with empty body. */
   action?: string | undefined;
+  /** Required. Name of the API product in the developer app key in the following format: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
+  name: string;
 }
 /** Request for UpdateAppGroupAppKey */
 export interface GoogleCloudApigeeV1UpdateAppGroupAppKeyRequest {
   /** Note that only Scopes and Attributes of the AppGroupAppKey can be amended. Scopes and Attributes mentioned in the request will be inserted and the existing scopes and attributes will be removed. */
   appGroupAppKey?: GoogleCloudApigeeV1AppGroupAppKey | undefined;
-  /** Approve or revoke the consumer key by setting this value to `approve` or `revoke` respectively. The `Content-Type` header, if set, must be set to `application/octet-stream`, with empty body. */
-  action?: string | undefined;
   /** The list of API products that will be associated with the credential. This list will be appended to the existing list of associated API Products for this App Key. Duplicates will be ignored. */
   apiProducts?: StringList | undefined;
+  /** Approve or revoke the consumer key by setting this value to `approve` or `revoke` respectively. The `Content-Type` header, if set, must be set to `application/octet-stream`, with empty body. */
+  action?: string | undefined;
 }
 export interface UpdateAppGroupAppKeyOrganizationsAppgroupsAppsKeysRequest extends GoogleCloudApigeeV1UpdateAppGroupAppKeyRequest {
   /** Required. Name of the AppGroup app key. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}/apps/{app}/keys/{key}` */
@@ -6483,21 +6483,21 @@ export interface UpdateControlPlaneAccessOrganizationsRequest extends Omit<
   GoogleCloudApigeeV1ControlPlaneAccess,
   "name"
 > {
-  /** List of fields to be updated. Fields that can be updated: synchronizer_identities, analytics_publisher_identities, watcher_identities. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the ControlPlaneAccess. Format: "organizations/{org}/controlPlaneAccess" */
   name: string;
+  /** List of fields to be updated. Fields that can be updated: synchronizer_identities, analytics_publisher_identities, watcher_identities. */
+  updateMask?: string | undefined;
 }
 export interface UpdateDebugmaskOrganizationsEnvironmentsRequest extends Omit<
   GoogleCloudApigeeV1DebugMask,
   "name"
 > {
-  /** Field debug mask to support partial updates. */
-  updateMask?: string | undefined;
-  /** Name of the debug mask. */
-  name: string;
   /** Boolean flag that specifies whether to replace existing values in the debug mask when doing an update. Set to true to replace existing values. The default behavior is to append the values (false). */
   replaceRepeatedFields?: boolean | undefined;
+  /** Name of the debug mask. */
+  name: string;
+  /** Field debug mask to support partial updates. */
+  updateMask?: string | undefined;
 }
 export interface UpdateDeveloperAppAttributeOrganizationsDevelopersAppsAttributesRequest extends Omit<
   GoogleCloudApigeeV1Attribute,
@@ -6507,10 +6507,10 @@ export interface UpdateDeveloperAppAttributeOrganizationsDevelopersAppsAttribute
   name: string;
 }
 export interface UpdateDeveloperAppKeyApiProductOrganizationsDevelopersAppsKeysApiproductsRequest {
-  /** Approve or revoke the consumer key by setting this value to `approve` or `revoke`, respectively. */
-  action?: string | undefined;
   /** Name of the API product in the developer app key in the following format: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}/apiproducts/{apiproduct}` */
   name: string;
+  /** Approve or revoke the consumer key by setting this value to `approve` or `revoke`, respectively. */
+  action?: string | undefined;
 }
 export interface UpdateDeveloperAppKeyOrganizationsDevelopersAppsKeysRequest extends GoogleCloudApigeeV1DeveloperAppKey {
   /** Name of the developer app key. Use the following structure in your request: `organizations/{org}/developers/{developer_email}/apps/{app}/keys/{key}` */
@@ -6584,10 +6584,10 @@ export interface UpdateOrganizationsAppgroupsRequest extends Omit<
   GoogleCloudApigeeV1AppGroup,
   "name"
 > {
-  /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
-  name: string;
   /** Activate or de-activate the AppGroup by setting the action as `active` or `inactive`. The `Content-Type` header must be set to `application/octet-stream`, with empty body. */
   action?: string | undefined;
+  /** Required. Name of the AppGroup. Use the following structure in your request: `organizations/{org}/appgroups/{app_group_name}` */
+  name: string;
 }
 export interface UpdateOrganizationsAppgroupsAppsRequest extends Omit<
   GoogleCloudApigeeV1AppGroupApp,
@@ -6617,10 +6617,10 @@ export interface UpdateOrganizationsEnvironmentsRequest extends Omit<
   name: string;
 }
 export interface UpdateOrganizationsEnvironmentsKeystoresAliasesRequest extends GoogleApiHttpBody {
-  /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` */
-  name: string;
   /** Required. Flag that specifies whether to ignore expiry validation. If set to `true`, no expiry validation will be performed. */
   ignoreExpiryValidation?: boolean | undefined;
+  /** Required. Name of the alias. Use the following format in your request: `organizations/{org}/environments/{env}/keystores/{keystore}/aliases/{alias}` */
+  name: string;
   /** Flag that specifies whether to ignore newline validation. If set to `true`, no error is thrown when the file contains a certificate chain with no newline between each certificate. Defaults to `false`. */
   ignoreNewlineValidation?: boolean | undefined;
 }
@@ -6646,12 +6646,12 @@ export interface UpdateOrganizationsEnvironmentsReferencesRequest extends Omit<
   name: string;
 }
 export interface UpdateOrganizationsEnvironmentsResourcefilesRequest extends GoogleApiHttpBody {
-  /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
-  parent: string;
   /** Required. Resource file type. {{ resource_file_type }} */
   type: string;
   /** Required. ID of the resource file to update. Must match the regular expression: [a-zA-Z0-9:/\\!@#$%^&{}\[\]()+\-=,.~'` ]{1,255} */
   name: string;
+  /** Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. */
+  parent: string;
 }
 export interface UpdateOrganizationsEnvironmentsTargetserversRequest extends Omit<
   GoogleCloudApigeeV1TargetServer,
@@ -6698,16 +6698,16 @@ export interface UpdateSecuritySettingsOrganizationsRequest extends Omit<
   GoogleCloudApigeeV1SecuritySettings,
   "name"
 > {
-  /** Identifier. Full resource name is always `organizations/{org}/securitySettings`. */
-  name: string;
   /** Optional. The list of fields to update. Allowed fields are: - ml_retraining_feedback_enabled */
   updateMask?: string | undefined;
+  /** Identifier. Full resource name is always `organizations/{org}/securitySettings`. */
+  name: string;
 }
 export interface UpdateSharedFlowRevisionOrganizationsSharedflowsRevisionsRequest extends GoogleApiHttpBody {
-  /** Required. The name of the shared flow revision to update. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
-  name: string;
   /** Ignored. All uploads are validated regardless of the value of this field. It is kept for compatibility with existing APIs. Must be `true` or `false` if provided. */
   validate?: boolean | undefined;
+  /** Required. The name of the shared flow revision to update. Must be of the form: `organizations/{organization_id}/sharedflows/{shared_flow_id}/revisions/{revision_id}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
+  name: string;
 }
 export interface UpdateTraceConfigOrganizationsEnvironmentsRequest extends GoogleCloudApigeeV1TraceConfig {
   /** Required. Name of the trace configuration. Use the following structure in your request: "organizations/*\/environments/*\/traceConfig". */
@@ -6806,11 +6806,11 @@ export const attachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooks: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14784,
-    __c462,
+    14752,
+    __c461,
     0,
   ) as any as S.Schema<AttachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6833,8 +6833,8 @@ export const attributesOrganizationsApiproducts: API.OperationMethod<
   AttributesOrganizationsApiproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15232, __c476, 0) as any as S.Schema<AttributesOrganizationsApiproductsRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  input: __S(15200, __c475, 0) as any as S.Schema<AttributesOrganizationsApiproductsRequest>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6858,7 +6858,7 @@ export const attributesOrganizationsDevelopers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AttributesOrganizationsDevelopersRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6882,7 +6882,7 @@ export const attributesOrganizationsDevelopersApps: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<AttributesOrganizationsDevelopersAppsRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7170,7 +7170,7 @@ export const createOrganizationsApisKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5408, __c169, 0) as any as S.Schema<CreateOrganizationsApisKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7726,7 +7726,7 @@ export const createOrganizationsEnvironmentsKeyvaluemapsEntries: API.OperationMe
     __c388,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7830,7 +7830,7 @@ export const createOrganizationsEnvironmentsSecurityActions: API.OperationMethod
     __c396,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(12707, __c397, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(12709, __c397, 5) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8110,7 +8110,7 @@ export const createOrganizationsKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13536, __c423, 0) as any as S.Schema<CreateOrganizationsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8385,7 +8385,7 @@ export const creditOrganizationsAppgroupsBalance: API.OperationMethod<
   CreditOrganizationsAppgroupsBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14432, __c451, 0) as any as S.Schema<CreditOrganizationsAppgroupsBalanceRequest>,
+  input: __S(14433, __c451, 1) as any as S.Schema<CreditOrganizationsAppgroupsBalanceRequest>,
   output: __S(13666, __c427, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8409,7 +8409,7 @@ export const creditOrganizationsDevelopersBalance: API.OperationMethod<
   CreditOrganizationsDevelopersBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14496, __c453, 0) as any as S.Schema<CreditOrganizationsDevelopersBalanceRequest>,
+  input: __S(14465, __c452, 1) as any as S.Schema<CreditOrganizationsDevelopersBalanceRequest>,
   output: __S(14402, __c450, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8432,8 +8432,8 @@ export const csrOrganizationsEnvironmentsKeystoresAliases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14528,
-    __c454,
+    14496,
+    __c453,
     0,
   ) as any as S.Schema<CsrOrganizationsEnvironmentsKeystoresAliasesRequest>,
   output: __S(4512, __c141, 0) as any as S.Schema<GoogleApiHttpBody>,
@@ -8460,8 +8460,8 @@ export const deleteDataOrganizationsEnvironmentsApisRevisionsDebugsessions: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14560,
-    __c455,
+    14528,
+    __c454,
     0,
   ) as any as S.Schema<DeleteDataOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest>,
   output: __S(12960, __c405, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -8487,7 +8487,7 @@ export const deleteOrganizations: API.OperationMethod<
   DeleteOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14592, __c456, 0) as any as S.Schema<DeleteOrganizationsRequest>,
+  input: __S(14560, __c455, 0) as any as S.Schema<DeleteOrganizationsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8511,7 +8511,7 @@ export const deleteOrganizationsAnalyticsDatastores: API.OperationMethod<
   DeleteOrganizationsAnalyticsDatastoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14624, __c457, 0) as any as S.Schema<DeleteOrganizationsAnalyticsDatastoresRequest>,
+  input: __S(14592, __c456, 0) as any as S.Schema<DeleteOrganizationsAnalyticsDatastoresRequest>,
   output: __S(12960, __c405, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8535,7 +8535,7 @@ export const deleteOrganizationsApimServiceExtensions: API.OperationMethod<
   DeleteOrganizationsApimServiceExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14656, __c458, 0) as any as S.Schema<DeleteOrganizationsApimServiceExtensionsRequest>,
+  input: __S(14624, __c457, 0) as any as S.Schema<DeleteOrganizationsApimServiceExtensionsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8559,7 +8559,7 @@ export const deleteOrganizationsApiproducts: API.OperationMethod<
   DeleteOrganizationsApiproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14688, __c459, 0) as any as S.Schema<DeleteOrganizationsApiproductsRequest>,
+  input: __S(14656, __c458, 0) as any as S.Schema<DeleteOrganizationsApiproductsRequest>,
   output: __S(3673, __c114, 25) as any as S.Schema<GoogleCloudApigeeV1ApiProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8583,8 +8583,8 @@ export const deleteOrganizationsApiproductsAttributes: API.OperationMethod<
   DeleteOrganizationsApiproductsAttributesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c460, 0) as any as S.Schema<DeleteOrganizationsApiproductsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  input: __S(14688, __c459, 0) as any as S.Schema<DeleteOrganizationsApiproductsAttributesRequest>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8607,7 +8607,7 @@ export const deleteOrganizationsApiproductsRateplans: API.OperationMethod<
   DeleteOrganizationsApiproductsRateplansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<DeleteOrganizationsApiproductsRateplansRequest>,
+  input: __S(14720, __c460, 0) as any as S.Schema<DeleteOrganizationsApiproductsRateplansRequest>,
   output: __S(4036, __c126, 4) as any as S.Schema<GoogleCloudApigeeV1RatePlan>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8631,8 +8631,8 @@ export const deleteOrganizationsApis: API.OperationMethod<
   DeleteOrganizationsApisError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14848, __c464, 0) as any as S.Schema<DeleteOrganizationsApisRequest>,
-  output: __S(14912, __c466, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  input: __S(14816, __c463, 0) as any as S.Schema<DeleteOrganizationsApisRequest>,
+  output: __S(14880, __c465, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8655,7 +8655,7 @@ export const deleteOrganizationsApisKeyvaluemaps: API.OperationMethod<
   DeleteOrganizationsApisKeyvaluemapsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14944, __c467, 0) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsRequest>,
+  input: __S(14912, __c466, 0) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsRequest>,
   output: __S(5056, __c158, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueMap>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8680,11 +8680,11 @@ export const deleteOrganizationsApisKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14976,
-    __c468,
+    14944,
+    __c467,
     0,
   ) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8707,7 +8707,7 @@ export const deleteOrganizationsApisRevisions: API.OperationMethod<
   DeleteOrganizationsApisRevisionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<DeleteOrganizationsApisRevisionsRequest>,
+  input: __S(14976, __c468, 0) as any as S.Schema<DeleteOrganizationsApisRevisionsRequest>,
   output: __S(4640, __c145, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxyRevision>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8731,7 +8731,7 @@ export const deleteOrganizationsAppgroups: API.OperationMethod<
   DeleteOrganizationsAppgroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15040, __c470, 0) as any as S.Schema<DeleteOrganizationsAppgroupsRequest>,
+  input: __S(15008, __c469, 0) as any as S.Schema<DeleteOrganizationsAppgroupsRequest>,
   output: __S(5824, __c182, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8755,7 +8755,7 @@ export const deleteOrganizationsAppgroupsApps: API.OperationMethod<
   DeleteOrganizationsAppgroupsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15072, __c471, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsRequest>,
+  input: __S(15040, __c470, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsRequest>,
   output: __S(6368, __c199, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroupApp>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8779,7 +8779,7 @@ export const deleteOrganizationsAppgroupsAppsKeys: API.OperationMethod<
   DeleteOrganizationsAppgroupsAppsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15104, __c472, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysRequest>,
+  input: __S(15072, __c471, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysRequest>,
   output: __S(6786, __c212, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupAppKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8804,8 +8804,8 @@ export const deleteOrganizationsAppgroupsAppsKeysApiproducts: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15136,
-    __c473,
+    15104,
+    __c472,
     0,
   ) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest>,
   output: __S(6786, __c212, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupAppKey>,
@@ -8831,7 +8831,7 @@ export const deleteOrganizationsDatacollectors: API.OperationMethod<
   DeleteOrganizationsDatacollectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15168, __c474, 0) as any as S.Schema<DeleteOrganizationsDatacollectorsRequest>,
+  input: __S(15136, __c473, 0) as any as S.Schema<DeleteOrganizationsDatacollectorsRequest>,
   output: __S(12960, __c405, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8855,7 +8855,7 @@ export const deleteOrganizationsDevelopers: API.OperationMethod<
   DeleteOrganizationsDevelopersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<DeleteOrganizationsDevelopersRequest>,
+  input: __S(15168, __c474, 0) as any as S.Schema<DeleteOrganizationsDevelopersRequest>,
   output: __S(8064, __c252, 0) as any as S.Schema<GoogleCloudApigeeV1Developer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8879,7 +8879,7 @@ export const deleteOrganizationsDevelopersApps: API.OperationMethod<
   DeleteOrganizationsDevelopersAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsRequest>,
+  input: __S(15328, __c479, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsRequest>,
   output: __S(8448, __c264, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperApp>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8904,11 +8904,11 @@ export const deleteOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15392,
-    __c481,
+    15360,
+    __c480,
     0,
   ) as any as S.Schema<DeleteOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8931,7 +8931,7 @@ export const deleteOrganizationsDevelopersAppsKeys: API.OperationMethod<
   DeleteOrganizationsDevelopersAppsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysRequest>,
+  input: __S(15392, __c481, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysRequest>,
   output: __S(8896, __c278, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperAppKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -8956,8 +8956,8 @@ export const deleteOrganizationsDevelopersAppsKeysApiproducts: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15456,
-    __c483,
+    15424,
+    __c482,
     0,
   ) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysApiproductsRequest>,
   output: __S(8896, __c278, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperAppKey>,
@@ -8983,8 +8983,8 @@ export const deleteOrganizationsDevelopersAttributes: API.OperationMethod<
   DeleteOrganizationsDevelopersAttributesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<DeleteOrganizationsDevelopersAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  input: __S(15456, __c483, 0) as any as S.Schema<DeleteOrganizationsDevelopersAttributesRequest>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9007,7 +9007,7 @@ export const deleteOrganizationsDnsZones: API.OperationMethod<
   DeleteOrganizationsDnsZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15520, __c485, 0) as any as S.Schema<DeleteOrganizationsDnsZonesRequest>,
+  input: __S(15488, __c484, 0) as any as S.Schema<DeleteOrganizationsDnsZonesRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9031,7 +9031,7 @@ export const deleteOrganizationsEndpointAttachments: API.OperationMethod<
   DeleteOrganizationsEndpointAttachmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<DeleteOrganizationsEndpointAttachmentsRequest>,
+  input: __S(15520, __c485, 0) as any as S.Schema<DeleteOrganizationsEndpointAttachmentsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9055,7 +9055,7 @@ export const deleteOrganizationsEnvgroups: API.OperationMethod<
   DeleteOrganizationsEnvgroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15584, __c487, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsRequest>,
+  input: __S(15552, __c486, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9079,7 +9079,7 @@ export const deleteOrganizationsEnvgroupsAttachments: API.OperationMethod<
   DeleteOrganizationsEnvgroupsAttachmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15616, __c488, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsAttachmentsRequest>,
+  input: __S(15584, __c487, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsAttachmentsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9103,7 +9103,7 @@ export const deleteOrganizationsEnvironments: API.OperationMethod<
   DeleteOrganizationsEnvironmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15648, __c489, 0) as any as S.Schema<DeleteOrganizationsEnvironmentsRequest>,
+  input: __S(15616, __c488, 0) as any as S.Schema<DeleteOrganizationsEnvironmentsRequest>,
   output: __S(12992, __c406, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9260,7 +9260,7 @@ export const deleteOrganizationsEnvironmentsKeyvaluemapsEntries: API.OperationMe
     __c6,
     0,
   ) as any as S.Schema<DeleteOrganizationsEnvironmentsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9508,7 +9508,7 @@ export const deleteOrganizationsKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteOrganizationsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9864,7 +9864,7 @@ export const detachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooks: API
     __c39,
     0,
   ) as any as S.Schema<DetachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9892,7 +9892,7 @@ export const disableOrganizationsEnvironmentsSecurityActions: API.OperationMetho
     __c43,
     0,
   ) as any as S.Schema<DisableOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(12707, __c397, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(12709, __c397, 5) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9920,7 +9920,7 @@ export const enableOrganizationsEnvironmentsSecurityActions: API.OperationMethod
     __c44,
     0,
   ) as any as S.Schema<EnableOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(12707, __c397, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(12709, __c397, 5) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10660,7 +10660,7 @@ export const getOrganizationsApiproductsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<GetOrganizationsApiproductsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10700,7 +10700,7 @@ export const getOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<GetOrganizationsApisRequest>,
-  output: __S(14912, __c466, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(14880, __c465, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10744,7 +10744,7 @@ export const getOrganizationsApisKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3040, __c95, 0) as any as S.Schema<GetOrganizationsApisKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10960,7 +10960,7 @@ export const getOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<GetOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11004,7 +11004,7 @@ export const getOrganizationsDevelopersAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<GetOrganizationsDevelopersAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11284,7 +11284,7 @@ export const getOrganizationsEnvironmentsFlowhooks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<GetOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11380,7 +11380,7 @@ export const getOrganizationsEnvironmentsKeyvaluemapsEntries: API.OperationMetho
     __c131,
     0,
   ) as any as S.Schema<GetOrganizationsEnvironmentsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11494,7 +11494,7 @@ export const getOrganizationsEnvironmentsSecurityActions: API.OperationMethod<
     __c138,
     0,
   ) as any as S.Schema<GetOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(12707, __c397, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(12709, __c397, 5) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11568,7 +11568,7 @@ export const getOrganizationsEnvironmentsStats: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<GetOrganizationsEnvironmentsStatsRequest>,
-  output: __S(4776, __c149, 8) as any as S.Schema<GoogleCloudApigeeV1Stats>,
+  output: __S(4774, __c149, 6) as any as S.Schema<GoogleCloudApigeeV1Stats>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11682,7 +11682,7 @@ export const getOrganizationsHostStats: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4928, __c154, 0) as any as S.Schema<GetOrganizationsHostStatsRequest>,
-  output: __S(4776, __c149, 8) as any as S.Schema<GoogleCloudApigeeV1Stats>,
+  output: __S(4774, __c149, 6) as any as S.Schema<GoogleCloudApigeeV1Stats>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11814,7 +11814,7 @@ export const getOrganizationsKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5184, __c162, 0) as any as S.Schema<GetOrganizationsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12601,7 +12601,7 @@ export const listOrganizationsApiproductsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6656, __c208, 0) as any as S.Schema<ListOrganizationsApiproductsAttributesRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12941,7 +12941,7 @@ export const listOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7328, __c229, 0) as any as S.Schema<ListOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12963,7 +12963,7 @@ export const listOrganizationsDevelopersAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7360, __c230, 0) as any as S.Schema<ListOrganizationsDevelopersAttributesRequest>,
-  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13716,7 +13716,7 @@ export const listOrganizationsSecurityProfiles: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSecurityProfilesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8544, __c267, 0) as any as S.Schema<ListOrganizationsSecurityProfilesRequest>,
-  output: __S(8577, __c268, 1) as any as S.Schema<GoogleCloudApigeeV1ListSecurityProfilesResponse>,
+  output: __S(8545, __c267, 1) as any as S.Schema<GoogleCloudApigeeV1ListSecurityProfilesResponse>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13909,8 +13909,8 @@ export const listRevisionsOrganizationsSecurityProfiles: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8928, __c279, 0) as any as S.Schema<ListRevisionsOrganizationsSecurityProfilesRequest>,
   output: __S(
-    8577,
-    __c268,
+    8929,
+    __c279,
     1,
   ) as any as S.Schema<GoogleCloudApigeeV1ListSecurityProfileRevisionsResponse>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
@@ -13985,7 +13985,7 @@ export const moveOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9056, __c283, 0) as any as S.Schema<MoveOrganizationsApisRequest>,
-  output: __S(14912, __c466, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(14880, __c465, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14057,7 +14057,7 @@ export const patchOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9152, __c286, 0) as any as S.Schema<PatchOrganizationsApisRequest>,
-  output: __S(14912, __c466, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(14880, __c465, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14161,7 +14161,7 @@ export const patchOrganizationsEnvironmentsSecurityActions: API.OperationMethod<
     __c291,
     0,
   ) as any as S.Schema<PatchOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(12707, __c397, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(12709, __c397, 5) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14933,7 +14933,7 @@ export const updateApiProductAttributeOrganizationsApiproductsAttributes: API.Op
     __c331,
     0,
   ) as any as S.Schema<UpdateApiProductAttributeOrganizationsApiproductsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15093,7 +15093,7 @@ export const updateDeveloperAppAttributeOrganizationsDevelopersAppsAttributes: A
     __c337,
     0,
   ) as any as S.Schema<UpdateDeveloperAppAttributeOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15177,7 +15177,7 @@ export const updateDeveloperAttributeOrganizationsDevelopersAttributes: API.Oper
     __c340,
     0,
   ) as any as S.Schema<UpdateDeveloperAttributeOrganizationsDevelopersAttributesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15437,7 +15437,7 @@ export const updateOrganizationsApisKeyvaluemapsEntries: API.OperationMethod<
     __c352,
     0,
   ) as any as S.Schema<UpdateOrganizationsApisKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15641,7 +15641,7 @@ export const updateOrganizationsEnvironmentsKeyvaluemapsEntries: API.OperationMe
     __c362,
     0,
   ) as any as S.Schema<UpdateOrganizationsEnvironmentsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15769,7 +15769,7 @@ export const updateOrganizationsKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11840, __c370, 0) as any as S.Schema<UpdateOrganizationsKeyvaluemapsEntriesRequest>,
-  output: __S(15264, __c477, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
+  output: __S(15232, __c476, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15940,7 +15940,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15328, __c479, 0),
+          __S(15296, __c478, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -16071,9 +16071,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -16121,7 +16121,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15328, __c479, 0),
+          __S(15296, __c478, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -16307,31 +16307,31 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          apis: S.optional(__S(736, __c23, 0)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           gateways: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubGatewayArray",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          apis: S.optional(__S(736, __c23, 0)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequestApiHubApiArray",
-      });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          scope: S.optional(S.String),
+          pageToken: S.optional(S.String),
           includeAllResources: S.optional(__S(12960, __c405, 0)),
+          apiHubApis: S.optional(__S(704, __c22, 0)),
+          apiHubGateways: S.optional(__S(705, __c22, 1)),
+          profile: S.optional(S.String),
           pageSize: S.optional(S.Number),
           include: S.optional(__S(800, __c25, 0)),
-          scope: S.optional(S.String),
-          profile: S.optional(S.String),
-          apiHubGateways: S.optional(__S(704, __c22, 0)),
-          apiHubApis: S.optional(__S(705, __c22, 1)),
-          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest" });
     case 3:
@@ -16350,30 +16350,8 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "BatchComputeOrganizationsSecurityAssessmentResultsRequest" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          gatewayType: S.optional(S.String),
-          resourceUri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          gateway: S.optional(S.String),
-          sourceProject: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          resourceRevisionId: S.optional(S.String),
-          type: S.optional(S.String),
-          apiHubGatewayType: S.optional(S.String),
-          apiHubDeploymentDetails: S.optional(__S(708, __c22, 4)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAssessmentResultResource" });
-    case 6:
       return S.Record(S.String, S.Number);
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
@@ -16383,50 +16361,72 @@ function __c22(j: number): any {
         identifier:
           "GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendationLink",
       });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          link: S.optional(__S(711, __c22, 7)),
+          link: S.optional(__S(709, __c22, 5)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendationRecommendation",
       });
-    case 9:
-      return S.Array(__S(712, __c22, 8));
-    case 10:
+    case 7:
+      return S.Array(__S(710, __c22, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           scoreImpact: S.optional(S.Number),
-          recommendations: S.optional(__S(713, __c22, 9)),
           weight: S.optional(S.String),
           displayName: S.optional(S.String),
+          recommendations: S.optional(__S(711, __c22, 7)),
           verdict: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudApigeeV1SecurityAssessmentResultScoringResultAssessmentRecommendation",
       });
-    case 11:
-      return S.Record(S.String, __S(714, __c22, 10));
-    case 12:
+    case 9:
+      return S.Record(S.String, __S(712, __c22, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          failedAssessmentPerWeight: S.optional(__S(710, __c22, 6)),
-          assessmentRecommendations: S.optional(__S(715, __c22, 11)),
-          severity: S.optional(S.String),
+          failedAssessmentPerWeight: S.optional(__S(708, __c22, 4)),
           score: S.optional(S.Number),
+          assessmentRecommendations: S.optional(__S(713, __c22, 9)),
+          severity: S.optional(S.String),
           dataUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAssessmentResultScoringResult" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          gateway: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+          gatewayType: S.optional(S.String),
+          sourceProject: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudApigeeV1SecurityAssessmentResultResourceApiHubDeploymentDetails",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          apiHubGatewayType: S.optional(S.String),
+          resourceRevisionId: S.optional(S.String),
+          type: S.optional(S.String),
+          name: S.optional(S.String),
+          apiHubDeploymentDetails: S.optional(__S(715, __c22, 11)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAssessmentResultResource" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(709, __c22, 5)),
-          scoringResult: S.optional(__S(716, __c22, 12)),
+          scoringResult: S.optional(__S(714, __c22, 10)),
           error: S.optional(__S(12928, __c404, 0)),
           createTime: S.optional(S.String),
+          resource: S.optional(__S(716, __c22, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAssessmentResult" });
     case 14:
@@ -16434,8 +16434,8 @@ function __c22(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           securityAssessmentResults: S.optional(__S(718, __c22, 14)),
+          nextPageToken: S.optional(S.String),
           assessmentTime: S.optional(S.String),
         }),
       ).annotate({
@@ -16498,8 +16498,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -16532,10 +16532,10 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           latestRevisionId: S.optional(S.String),
+          metaData: S.optional(__S(14848, __c464, 0)),
           revision: S.optional(__S(736, __c23, 0)),
-          name: S.optional(S.String),
           space: S.optional(S.String),
-          metaData: S.optional(__S(14880, __c465, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SharedFlow" });
   }
@@ -16577,10 +16577,10 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorCode: S.optional(S.String),
-          gcpResource: S.optional(S.String),
           requestId: S.optional(S.String),
           status: S.optional(S.String),
+          errorCode: S.optional(S.String),
+          gcpResource: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeleteResponse" });
@@ -16623,10 +16623,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          override: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           serviceAccount: S.optional(S.String.pipe(T.Query())),
           sequencedRollout: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          override: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16644,8 +16644,8 @@ function __c36(j: number): any {
         S.Struct({
           apiProxy: S.optional(S.String),
           basepath: S.optional(S.String),
-          environment: S.optional(S.String),
           revision: S.optional(S.String),
+          environment: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentChangeReportRoutingDeployment" });
     case 1:
@@ -16665,65 +16665,65 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          envgroup: S.optional(S.String),
-          percentage: S.optional(S.Number),
-          environment: S.optional(S.String),
-          basepath: S.optional(S.String),
+          statusCodeDetails: S.optional(S.String),
+          deploymentStatusTime: S.optional(S.String),
+          appVersion: S.optional(S.String),
+          statusCode: S.optional(S.String),
+          podName: S.optional(S.String),
+          podStatus: S.optional(S.String),
+          deploymentStatus: S.optional(S.String),
+          deploymentTime: S.optional(S.String),
+          podStatusTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRoute" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1PodStatus" });
     case 1:
       return S.Array(__S(1184, __c37, 0));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          basepath: S.optional(S.String),
+          envgroup: S.optional(S.String),
+          percentage: S.optional(S.Number),
+          environment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRoute" });
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           revision: S.optional(S.String),
           percentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1InstanceDeploymentStatusDeployedRevision" });
-    case 3:
-      return S.Array(__S(1186, __c37, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          instance: S.optional(S.String),
-          deployedRoutes: S.optional(__S(1185, __c37, 1)),
-          deployedRevisions: S.optional(__S(1187, __c37, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1InstanceDeploymentStatus" });
     case 5:
       return S.Array(__S(1188, __c37, 4));
     case 6:
-      return S.Array(__S(12928, __c404, 0));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          deploymentStatus: S.optional(S.String),
-          statusCode: S.optional(S.String),
-          appVersion: S.optional(S.String),
-          podStatus: S.optional(S.String),
-          podStatusTime: S.optional(S.String),
-          statusCodeDetails: S.optional(S.String),
-          deploymentStatusTime: S.optional(S.String),
-          podName: S.optional(S.String),
-          deploymentTime: S.optional(S.String),
+          deployedRoutes: S.optional(__S(1187, __c37, 3)),
+          instance: S.optional(S.String),
+          deployedRevisions: S.optional(__S(1189, __c37, 5)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1PodStatus" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1InstanceDeploymentStatus" });
+    case 7:
+      return S.Array(__S(1190, __c37, 6));
     case 8:
-      return S.Array(__S(1191, __c37, 7));
+      return S.Array(__S(12928, __c404, 0));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(S.String),
-          proxyDeploymentType: S.optional(S.String),
           state: S.optional(S.String),
-          instances: S.optional(__S(1189, __c37, 5)),
-          environment: S.optional(S.String),
-          revision: S.optional(S.String),
-          errors: S.optional(__S(1190, __c37, 6)),
+          pods: S.optional(__S(1185, __c37, 1)),
           deployStartTime: S.optional(S.String),
-          pods: S.optional(__S(1192, __c37, 8)),
-          apiProxy: S.optional(S.String),
+          environment: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          instances: S.optional(__S(1191, __c37, 7)),
+          proxyDeploymentType: S.optional(S.String),
           routeConflicts: S.optional(__S(1154, __c36, 2)),
+          apiProxy: S.optional(S.String),
+          revision: S.optional(S.String),
+          errors: S.optional(__S(1192, __c37, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Deployment" });
   }
@@ -16734,8 +16734,8 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           override: S.optional(S.Boolean.pipe(T.Query())),
-          serviceAccount: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          serviceAccount: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16769,8 +16769,8 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           securityIncident: S.optional(__S(1312, __c41, 0)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1UpdateSecurityIncidentRequest" });
     case 1:
@@ -16809,15 +16809,15 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastDetectedTime: S.optional(S.String),
-          name: S.optional(S.String),
-          riskLevel: S.optional(S.String),
-          detectionTypes: S.optional(__S(736, __c23, 0)),
-          lastObservabilityChangeTime: S.optional(S.String),
-          trafficCount: S.optional(S.String),
-          firstDetectedTime: S.optional(S.String),
-          displayName: S.optional(S.String),
           observability: S.optional(S.String),
+          name: S.optional(S.String),
+          trafficCount: S.optional(S.String),
+          detectionTypes: S.optional(__S(736, __c23, 0)),
+          firstDetectedTime: S.optional(S.String),
+          lastObservabilityChangeTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          lastDetectedTime: S.optional(S.String),
+          riskLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityIncident" });
   }
@@ -16921,9 +16921,9 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           subject: S.optional(S.String),
           description: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcPreconditionFailureViolation" });
     case 1:
@@ -16938,10 +16938,10 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fromDeployment: S.optional(__S(1152, __c36, 0)),
-          shouldSequenceRollout: S.optional(S.Boolean),
-          description: S.optional(S.String),
           environmentGroup: S.optional(S.String),
           toDeployment: S.optional(__S(1152, __c36, 0)),
+          shouldSequenceRollout: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentChangeReportRoutingChange" });
     case 4:
@@ -17068,10 +17068,10 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number),
-          timeRange: S.optional(__S(1760, __c55, 0)),
           filters: S.optional(__S(1729, __c54, 1)),
           pageToken: S.optional(S.String),
+          timeRange: S.optional(__S(1760, __c55, 0)),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ComputeEnvironmentScoresRequest" });
     case 3:
@@ -17102,8 +17102,8 @@ function __c54(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           actionContext: S.optional(__S(1732, __c54, 4)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ScoreComponentRecommendationAction" });
     case 6:
@@ -17111,10 +17111,10 @@ function __c54(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          impact: S.optional(S.Number),
-          actions: S.optional(__S(1734, __c54, 6)),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          actions: S.optional(__S(1734, __c54, 6)),
+          impact: S.optional(S.Number),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ScoreComponentRecommendation" });
     case 8:
@@ -17122,12 +17122,12 @@ function __c54(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          score: S.optional(S.Number),
+          calculateTime: S.optional(S.String),
+          dataCaptureTime: S.optional(S.String),
+          drilldownPaths: S.optional(__S(736, __c23, 0)),
           recommendations: S.optional(__S(1736, __c54, 8)),
           scorePath: S.optional(S.String),
-          calculateTime: S.optional(S.String),
-          drilldownPaths: S.optional(__S(736, __c23, 0)),
-          score: S.optional(S.Number),
-          dataCaptureTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ScoreComponent" });
     case 10:
@@ -17136,8 +17136,8 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subcomponents: S.optional(__S(1738, __c54, 10)),
-          component: S.optional(__S(1737, __c54, 9)),
           timeRange: S.optional(__S(1760, __c55, 0)),
+          component: S.optional(__S(1737, __c54, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Score" });
     case 12:
@@ -17145,8 +17145,8 @@ function __c54(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          scores: S.optional(__S(1740, __c54, 12)),
           nextPageToken: S.optional(S.String),
+          scores: S.optional(__S(1740, __c54, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ComputeEnvironmentScoresResponse" });
   }
@@ -17156,8 +17156,8 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeInterval" });
   }
@@ -17175,11 +17175,11 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
           uid: S.optional(S.String),
-          location: S.optional(__S(736, __c23, 0)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
           revisionId: S.optional(S.String),
+          location: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiSecurityRuntimeConfig" });
   }
@@ -17243,8 +17243,8 @@ function __c61(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           synchronizerIdentities: S.optional(__S(736, __c23, 0)),
-          analyticsPublisherIdentities: S.optional(__S(736, __c23, 0)),
           watcherIdentities: S.optional(__S(736, __c23, 0)),
+          analyticsPublisherIdentities: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ControlPlaneAccess" });
   }
@@ -17266,15 +17266,15 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestXPaths: S.optional(__S(736, __c23, 0)),
-          faultJSONPaths: S.optional(__S(736, __c23, 0)),
-          requestJSONPaths: S.optional(__S(736, __c23, 0)),
           variables: S.optional(__S(736, __c23, 0)),
-          responseJSONPaths: S.optional(__S(736, __c23, 0)),
-          faultXPaths: S.optional(__S(736, __c23, 0)),
-          responseXPaths: S.optional(__S(736, __c23, 0)),
           name: S.optional(S.String),
+          responseJSONPaths: S.optional(__S(736, __c23, 0)),
+          faultJSONPaths: S.optional(__S(736, __c23, 0)),
+          responseXPaths: S.optional(__S(736, __c23, 0)),
+          requestJSONPaths: S.optional(__S(736, __c23, 0)),
           namespaces: S.optional(__S(4480, __c140, 0)),
+          faultXPaths: S.optional(__S(736, __c23, 0)),
+          requestXPaths: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DebugMask" });
   }
@@ -17292,119 +17292,110 @@ function __c64(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sharedFlowName: S.optional(S.String),
           name: S.optional(S.String),
-          continueOnError: S.optional(S.Boolean),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1FlowHookConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1ResourceConfig" });
     case 2:
       return S.Array(__S(2049, __c64, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabledUntil: S.optional(S.String),
+          apiObservationsPubsubTopic: S.optional(S.String),
+          samplingRate: S.optional(S.Number),
+          rawObservationsPubsubTopic: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          billingPipelineEnabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeAnalyticsConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          apiSecurityConfig: S.optional(__S(2240, __c70, 0)),
+          specGenerationConfig: S.optional(__S(2051, __c64, 3)),
+          revisionId: S.optional(S.String),
+          analyticsConfig: S.optional(__S(2052, __c64, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeAddonsConfig" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ReferenceConfig" });
-    case 4:
-      return S.Array(__S(2051, __c64, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1ResourceConfig" });
-    case 6:
-      return S.Array(__S(2053, __c64, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          sampler: S.optional(S.String),
-          samplingRate: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceSamplingConfig" });
+      return S.Array(__S(2054, __c64, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          aliasId: S.optional(S.String),
           reference: S.optional(S.String),
+          aliasId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1KeyAliasReference" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          keyAliasReference: S.optional(__S(2056, __c64, 8)),
-          keyAlias: S.optional(S.String),
-          trustStore: S.optional(S.String),
+          matchWildCards: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1CommonNameConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          revisionCreateTime: S.optional(S.String),
-          openTelemetryProtocolEnabled: S.optional(S.Boolean),
-          samplingConfig: S.optional(__S(2055, __c64, 7)),
-          spanSemantics: S.optional(S.String),
-          apiProxy: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          traceProtocol: S.optional(S.String),
-          name: S.optional(S.String),
+          keyAliasReference: S.optional(__S(2056, __c64, 8)),
+          trustStore: S.optional(S.String),
+          ciphers: S.optional(__S(736, __c23, 0)),
+          enabled: S.optional(S.Boolean),
+          keyAlias: S.optional(S.String),
+          clientAuthEnabled: S.optional(S.Boolean),
+          protocols: S.optional(__S(736, __c23, 0)),
+          ignoreValidationErrors: S.optional(S.Boolean),
+          commonName: S.optional(__S(2057, __c64, 9)),
+          enforce: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfigOverride" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1TlsInfoConfig" });
     case 11:
-      return S.Array(__S(2058, __c64, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          exporter: S.optional(S.String),
-          samplingConfig: S.optional(__S(2055, __c64, 7)),
-          otelCollectorSecurityScheme: S.optional(S.String),
-          mTlsConfig: S.optional(__S(2057, __c64, 9)),
-          revisionCreateTime: S.optional(S.String),
-          openTelemetryProtocolEnabled: S.optional(S.Boolean),
-          spanSemantics: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          overrides: S.optional(__S(2059, __c64, 11)),
-          endpoint: S.optional(S.String),
-          traceProtocol: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          matchWildCards: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1CommonNameConfig" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          enforce: S.optional(S.Boolean),
-          clientAuthEnabled: S.optional(S.Boolean),
-          ignoreValidationErrors: S.optional(S.Boolean),
-          ciphers: S.optional(__S(736, __c23, 0)),
-          trustStore: S.optional(S.String),
-          commonName: S.optional(__S(2061, __c64, 13)),
-          keyAliasReference: S.optional(__S(2056, __c64, 8)),
-          keyAlias: S.optional(S.String),
-          protocols: S.optional(__S(736, __c23, 0)),
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
+          protocol: S.optional(S.String),
+          name: S.optional(S.String),
+          tlsInfo: S.optional(__S(2058, __c64, 10)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1TlsInfoConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1TargetServerConfig" });
+    case 12:
+      return S.Array(__S(2059, __c64, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          continueOnError: S.optional(S.Boolean),
+          sharedFlowName: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1FlowHookConfig" });
+    case 14:
+      return S.Array(__S(2061, __c64, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          tlsInfo: S.optional(__S(2062, __c64, 14)),
-          host: S.optional(S.String),
-          port: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-          protocol: S.optional(S.String),
+          deploymentGroupType: S.optional(S.String),
+          uid: S.optional(S.String),
+          revisionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1TargetServerConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentGroupConfig" });
     case 16:
       return S.Array(__S(2063, __c64, 15));
     case 17:
@@ -17420,8 +17411,8 @@ function __c64(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          aliases: S.optional(__S(2066, __c64, 18)),
           name: S.optional(S.String),
+          aliases: S.optional(__S(2066, __c64, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1KeystoreConfig" });
     case 20:
@@ -17429,85 +17420,94 @@ function __c64(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          deploymentGroups: S.optional(__S(736, __c23, 0)),
-          basePath: S.optional(S.String),
-          endpoints: S.optional(__S(4480, __c140, 0)),
-          uid: S.optional(S.String),
-          name: S.optional(S.String),
-          location: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          proxyUid: S.optional(S.String),
-          attributes: S.optional(__S(4480, __c140, 0)),
+          samplingRate: S.optional(S.Number),
+          sampler: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceSamplingConfig" });
     case 22:
-      return S.Array(__S(2069, __c64, 21));
-    case 23:
       return S.suspend(() =>
         S.Struct({
-          deploymentGroupType: S.optional(S.String),
           uid: S.optional(S.String),
-          name: S.optional(S.String),
+          traceProtocol: S.optional(S.String),
+          openTelemetryProtocolEnabled: S.optional(S.Boolean),
           revisionId: S.optional(S.String),
+          apiProxy: S.optional(S.String),
+          spanSemantics: S.optional(S.String),
+          name: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          samplingConfig: S.optional(__S(2069, __c64, 21)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentGroupConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfigOverride" });
+    case 23:
+      return S.Array(__S(2070, __c64, 22));
     case 24:
-      return S.Array(__S(2071, __c64, 23));
+      return S.suspend(() =>
+        S.Struct({
+          trustStore: S.optional(S.String),
+          keyAlias: S.optional(S.String),
+          keyAliasReference: S.optional(__S(2056, __c64, 8)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfigOtelMtlsConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          billingPipelineEnabled: S.optional(S.Boolean),
+          spanSemantics: S.optional(S.String),
+          overrides: S.optional(__S(2071, __c64, 23)),
+          mTlsConfig: S.optional(__S(2072, __c64, 24)),
+          openTelemetryProtocolEnabled: S.optional(S.Boolean),
+          revisionCreateTime: S.optional(S.String),
+          exporter: S.optional(S.String),
+          name: S.optional(S.String),
+          otelCollectorSecurityScheme: S.optional(S.String),
+          traceProtocol: S.optional(S.String),
+          revisionId: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          samplingConfig: S.optional(__S(2069, __c64, 21)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeAnalyticsConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeTraceConfig" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          samplingRate: S.optional(S.Number),
-          rawObservationsPubsubTopic: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          enabledUntil: S.optional(S.String),
-          apiObservationsPubsubTopic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeSpecGenerationAddonConfig" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          apiSecurityConfig: S.optional(__S(2240, __c70, 0)),
-          revisionId: S.optional(S.String),
-          uid: S.optional(S.String),
-          analyticsConfig: S.optional(__S(2073, __c64, 25)),
-          specGenerationConfig: S.optional(__S(2074, __c64, 26)),
+          attributes: S.optional(__S(4480, __c140, 0)),
           name: S.optional(S.String),
+          basePath: S.optional(S.String),
+          proxyUid: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          endpoints: S.optional(__S(4480, __c140, 0)),
+          location: S.optional(S.String),
+          deploymentGroups: S.optional(__S(736, __c23, 0)),
+          uid: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeAddonsConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1DeploymentConfig" });
+    case 27:
+      return S.Array(__S(2074, __c64, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          flowhooks: S.optional(__S(2050, __c64, 2)),
-          sequenceNumber: S.optional(S.String),
-          resourceReferences: S.optional(__S(2052, __c64, 4)),
-          resources: S.optional(__S(2054, __c64, 6)),
-          dataCollectors: S.optional(__S(769, __c24, 1)),
+          resources: S.optional(__S(2050, __c64, 2)),
           envScopedRevisionId: S.optional(S.String),
-          traceConfig: S.optional(__S(2060, __c64, 12)),
-          targets: S.optional(__S(2064, __c64, 16)),
           forwardProxyUri: S.optional(S.String),
-          gatewayConfigLocation: S.optional(S.String),
-          keystores: S.optional(__S(2068, __c64, 20)),
-          featureFlags: S.optional(__S(4480, __c140, 0)),
-          deployments: S.optional(__S(2070, __c64, 22)),
-          revisionId: S.optional(S.String),
-          uid: S.optional(S.String),
-          deploymentGroups: S.optional(__S(2072, __c64, 24)),
-          provider: S.optional(S.String),
-          createTime: S.optional(S.String),
-          debugMask: S.optional(__S(2016, __c63, 0)),
-          name: S.optional(S.String),
-          addonsConfig: S.optional(__S(2075, __c64, 27)),
-          arcConfigLocation: S.optional(S.String),
-          clientIpResolutionConfig: S.optional(__S(11713, __c366, 1)),
           pubsubTopic: S.optional(S.String),
+          addonsConfig: S.optional(__S(2053, __c64, 5)),
+          revisionId: S.optional(S.String),
+          resourceReferences: S.optional(__S(2055, __c64, 7)),
+          targets: S.optional(__S(2060, __c64, 12)),
+          name: S.optional(S.String),
+          flowhooks: S.optional(__S(2062, __c64, 14)),
+          deploymentGroups: S.optional(__S(2064, __c64, 16)),
+          createTime: S.optional(S.String),
+          featureFlags: S.optional(__S(4480, __c140, 0)),
+          arcConfigLocation: S.optional(S.String),
+          sequenceNumber: S.optional(S.String),
+          gatewayConfigLocation: S.optional(S.String),
+          clientIpResolutionConfig: S.optional(__S(11713, __c366, 1)),
+          debugMask: S.optional(__S(2016, __c63, 0)),
+          keystores: S.optional(__S(2068, __c64, 20)),
+          dataCollectors: S.optional(__S(769, __c24, 1)),
+          traceConfig: S.optional(__S(2073, __c64, 25)),
+          provider: S.optional(S.String),
+          uid: S.optional(S.String),
+          deployments: S.optional(__S(2075, __c64, 27)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentConfig" });
   }
@@ -17528,11 +17528,11 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
           revisionId: S.optional(S.String),
-          name: S.optional(S.String),
           revisionCreateTime: S.optional(S.String),
           environmentGroups: S.optional(__S(2081, __c65, 1)),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1IngressConfig" });
   }
@@ -17542,8 +17542,8 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proxyIds: S.optional(__S(736, __c23, 0)),
           deploymentGroup: S.optional(S.String),
+          proxyIds: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EndpointChainingRule" });
     case 1:
@@ -17551,13 +17551,13 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          otherTargets: S.optional(__S(736, __c23, 0)),
-          basepath: S.optional(S.String),
-          environment: S.optional(S.String),
-          updateTime: S.optional(S.String),
           receiver: S.optional(S.String),
           deploymentGroup: S.optional(S.String),
+          otherTargets: S.optional(__S(736, __c23, 0)),
           envGroupRevision: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          environment: S.optional(S.String),
+          basepath: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RoutingRule" });
     case 3:
@@ -17565,13 +17565,13 @@ function __c66(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          hostnames: S.optional(__S(736, __c23, 0)),
+          revisionId: S.optional(S.String),
           name: S.optional(S.String),
           endpointChainingRules: S.optional(__S(2113, __c66, 1)),
-          uid: S.optional(S.String),
-          location: S.optional(S.String),
           routingRules: S.optional(__S(2115, __c66, 3)),
-          revisionId: S.optional(S.String),
-          hostnames: S.optional(__S(736, __c23, 0)),
+          location: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentGroupConfig" });
   }
@@ -17581,8 +17581,8 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -17631,7 +17631,7 @@ function __c70(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1IntegrationConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1AdvancedApiOpsConfig" });
   }
 }
 function __c71(j: number): any {
@@ -17639,26 +17639,26 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expireTimeMillis: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           state: S.optional(S.String),
           updateTime: S.optional(S.String),
+          expireTimeMillis: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AnalyticsConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
           expiresAt: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiSecurityConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          advancedApiOpsConfig: S.optional(__S(2240, __c70, 0)),
           integrationConfig: S.optional(__S(2240, __c70, 0)),
           analyticsConfig: S.optional(__S(2272, __c71, 0)),
           monetizationConfig: S.optional(__S(2240, __c70, 0)),
-          advancedApiOpsConfig: S.optional(__S(2240, __c70, 0)),
           apiSecurityConfig: S.optional(__S(2273, __c71, 1)),
           connectorsPlatformConfig: S.optional(__S(2273, __c71, 1)),
         }),
@@ -17670,36 +17670,36 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          addonsConfig: S.optional(__S(2274, __c71, 2)),
-          runtimeType: S.optional(S.String),
-          caCertificates: S.optional(__S(736, __c23, 0)),
-          createdAt: S.optional(S.String),
-          apiConsumerDataLocation: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          runtimeDatabaseEncryptionKeyName: S.optional(S.String),
-          disableVpcPeering: S.optional(S.Boolean),
-          controlPlaneEncryptionKeyName: S.optional(S.String),
-          type: S.optional(S.String),
-          billingType: S.optional(S.String),
-          analyticsRegion: S.optional(S.String),
-          state: S.optional(S.String),
-          networkEgressRestricted: S.optional(S.Boolean),
-          apigeeProjectId: S.optional(S.String),
-          attributes: S.optional(__S(736, __c23, 0)),
-          caCertificate: S.optional(S.String),
+          expiresAt: S.optional(S.String),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
-          customerName: S.optional(S.String),
-          subscriptionType: S.optional(S.String),
-          portalDisabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          runtimeType: S.optional(S.String),
           apiConsumerDataEncryptionKeyName: S.optional(S.String),
-          projectId: S.optional(S.String),
+          caCertificate: S.optional(S.String),
+          subscriptionType: S.optional(S.String),
+          analyticsRegion: S.optional(S.String),
+          runtimeDatabaseEncryptionKeyName: S.optional(S.String),
+          apiConsumerDataLocation: S.optional(S.String),
           environments: S.optional(__S(736, __c23, 0)),
-          authorizedNetwork: S.optional(S.String),
-          properties: S.optional(__S(2338, __c73, 2)),
           subscriptionPlan: S.optional(S.String),
-          expiresAt: S.optional(S.String),
+          customerName: S.optional(S.String),
+          authorizedNetwork: S.optional(S.String),
+          projectId: S.optional(S.String),
+          state: S.optional(S.String),
+          portalDisabled: S.optional(S.Boolean),
+          controlPlaneEncryptionKeyName: S.optional(S.String),
+          properties: S.optional(__S(2336, __c73, 0)),
+          caCertificates: S.optional(__S(736, __c23, 0)),
+          apigeeProjectId: S.optional(S.String),
+          networkEgressRestricted: S.optional(S.Boolean),
+          addonsConfig: S.optional(__S(2274, __c71, 2)),
+          billingType: S.optional(S.String),
+          attributes: S.optional(__S(736, __c23, 0)),
+          disableVpcPeering: S.optional(S.Boolean),
+          createdAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Organization" });
   }
@@ -17709,16 +17709,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1Property" });
-    case 1:
-      return S.Array(__S(2336, __c73, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          property: S.optional(__S(2337, __c73, 1)),
+          property: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Properties" });
   }
@@ -17758,15 +17749,15 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(S.String),
           displayName: S.optional(S.String),
+          contents: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DocumentationFile" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(2432, __c76, 0)),
           format: S.optional(S.String),
+          spec: S.optional(__S(2432, __c76, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OASDocumentation" });
     case 2:
@@ -17793,8 +17784,8 @@ function __c76(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           requestId: S.optional(S.String),
+          message: S.optional(S.String),
           errorCode: S.optional(S.String),
           data: S.optional(__S(2436, __c76, 4)),
           status: S.optional(S.String),
@@ -17807,8 +17798,8 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17833,8 +17824,8 @@ function __c78(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
           auditLogConfigs: S.optional(__S(2497, __c78, 1)),
+          service: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV1AuditConfig" });
     case 3:
@@ -17842,10 +17833,10 @@ function __c78(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          expression: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
+          expression: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleTypeExpr" });
     case 5:
@@ -17861,9 +17852,9 @@ function __c78(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           version: S.optional(S.Number),
           auditConfigs: S.optional(__S(2499, __c78, 3)),
+          etag: S.optional(S.String),
           bindings: S.optional(__S(2502, __c78, 6)),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
@@ -17874,8 +17865,8 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17916,11 +17907,11 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revisionId: S.optional(S.String),
-          name: S.optional(S.String),
-          uid: S.optional(S.String),
           mcpServerConfigDataLocation: S.optional(S.String),
+          name: S.optional(S.String),
+          revisionId: S.optional(S.String),
           revisionCreateTime: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1McpServerConfig" });
   }
@@ -18007,23 +17998,23 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          datasetName: S.optional(S.String),
-          tablePrefix: S.optional(S.String),
           path: S.optional(S.String),
+          datasetName: S.optional(S.String),
           bucketName: S.optional(S.String),
+          tablePrefix: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DatastoreConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          lastUpdateTime: S.optional(S.String),
-          self: S.optional(S.String),
+          datastoreConfig: S.optional(__S(2816, __c88, 0)),
           org: S.optional(S.String),
           targetType: S.optional(S.String),
-          datastoreConfig: S.optional(__S(2816, __c88, 0)),
+          lastUpdateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          self: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Datastore" });
   }
@@ -18117,8 +18108,8 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -18156,8 +18147,8 @@ function __c99(j: number): any {
         S.Extend(
           __S(3204, __c100, 4),
           S.Struct({
-            apimServiceExtensionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            apimServiceExtensionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -18174,8 +18165,8 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subnet: S.optional(S.String),
           region: S.optional(S.String),
+          subnet: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApimServiceExtensionNetworkConfig" });
     case 1:
@@ -18183,11 +18174,11 @@ function __c100(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          failOpen: S.optional(S.Boolean),
           matchCondition: S.optional(S.String),
           hostname: S.optional(S.String),
           supportedEvents: S.optional(__S(3232, __c101, 0)),
-          failOpen: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApimServiceExtensionExtension" });
     case 3:
@@ -18195,15 +18186,15 @@ function __c100(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          extensionProcessor: S.optional(S.String),
-          state: S.optional(S.String),
-          networkConfigs: S.optional(__S(3201, __c100, 1)),
           name: S.optional(S.String),
           lbForwardingRule: S.optional(S.String),
+          state: S.optional(S.String),
+          networkConfigs: S.optional(__S(3201, __c100, 1)),
+          extensions: S.optional(__S(3203, __c100, 3)),
+          createTime: S.optional(S.String),
           network: S.optional(S.String),
           updateTime: S.optional(S.String),
-          extensions: S.optional(__S(3203, __c100, 3)),
+          extensionProcessor: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApimServiceExtension" });
   }
@@ -18255,21 +18246,21 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apiProducts: S.optional(__S(6337, __c198, 1)),
-          credentials: S.optional(__S(6339, __c198, 3)),
-          createdAt: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          developerEmail: S.optional(S.String),
-          appId: S.optional(S.String),
-          name: S.optional(S.String),
           keyExpiresIn: S.optional(S.String),
-          companyName: S.optional(S.String),
-          callbackUrl: S.optional(S.String),
+          credentials: S.optional(__S(6339, __c198, 3)),
           scopes: S.optional(__S(736, __c23, 0)),
-          status: S.optional(S.String),
-          appGroup: S.optional(S.String),
+          createdAt: S.optional(S.String),
           developerId: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
+          appId: S.optional(S.String),
+          apiProducts: S.optional(__S(6337, __c198, 1)),
+          callbackUrl: S.optional(S.String),
+          developerEmail: S.optional(S.String),
+          appGroup: S.optional(S.String),
+          companyName: S.optional(S.String),
+          status: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          name: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1App" });
   }
@@ -18291,8 +18282,8 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          action: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -18304,9 +18295,9 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           entity: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -18385,47 +18376,40 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperation" });
-    case 1:
-      return S.Array(__S(3648, __c114, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           limit: S.optional(S.String),
           interval: S.optional(S.String),
           timeUnit: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Quota" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          apiSource: S.optional(S.String),
+          service: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          methods: S.optional(__S(736, __c23, 0)),
+          quota: S.optional(__S(3648, __c114, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1GrpcOperationConfig" });
+    case 2:
+      return S.Array(__S(3649, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(3649, __c114, 1)),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          apiSource: S.optional(S.String),
-          quota: S.optional(__S(3650, __c114, 2)),
+          operationConfigs: S.optional(__S(3650, __c114, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperationConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1GrpcOperationGroup" });
     case 4:
-      return S.Array(__S(3651, __c114, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          operationConfigs: S.optional(__S(3652, __c114, 4)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperationGroup" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          resource: S.optional(S.String),
-          methods: S.optional(__S(736, __c23, 0)),
           model: S.optional(S.String),
+          methods: S.optional(__S(736, __c23, 0)),
+          resource: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1LlmOperation" });
-    case 7:
-      return S.Array(__S(3654, __c114, 6));
-    case 8:
+    case 5:
+      return S.Array(__S(3652, __c114, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           timeUnit: S.optional(S.String),
@@ -18433,87 +18417,94 @@ function __c114(j: number): any {
           limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1LlmTokenQuota" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          apiSource: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          llmOperations: S.optional(__S(3653, __c114, 5)),
+          llmTokenQuota: S.optional(__S(3654, __c114, 6)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1LlmOperationConfig" });
+    case 8:
+      return S.Array(__S(3655, __c114, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(15296, __c478, 0)),
-          llmOperations: S.optional(__S(3655, __c114, 7)),
-          apiSource: S.optional(S.String),
-          llmTokenQuota: S.optional(__S(3656, __c114, 8)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1LlmOperationConfig" });
-    case 10:
-      return S.Array(__S(3657, __c114, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          operationConfigs: S.optional(__S(3658, __c114, 10)),
+          operationConfigs: S.optional(__S(3656, __c114, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1LlmOperationGroup" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          methods: S.optional(__S(736, __c23, 0)),
+          resource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1Operation" });
+    case 11:
+      return S.Array(__S(3658, __c114, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(S.String),
-          methods: S.optional(__S(736, __c23, 0)),
+          apiSource: S.optional(S.String),
+          quota: S.optional(__S(3648, __c114, 0)),
+          operations: S.optional(__S(3659, __c114, 11)),
+          attributes: S.optional(__S(15264, __c477, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1Operation" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1OperationConfig" });
     case 13:
       return S.Array(__S(3660, __c114, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          apiSource: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          operations: S.optional(__S(3661, __c114, 13)),
-          quota: S.optional(__S(3650, __c114, 2)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1OperationConfig" });
-    case 15:
-      return S.Array(__S(3662, __c114, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          operationConfigs: S.optional(__S(3663, __c114, 15)),
           operationConfigType: S.optional(S.String),
+          operationConfigs: S.optional(__S(3661, __c114, 13)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OperationGroup" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          operationTypes: S.optional(__S(736, __c23, 0)),
+          operation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperation" });
+    case 16:
+      return S.Array(__S(3663, __c114, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
-          operationTypes: S.optional(__S(736, __c23, 0)),
+          operations: S.optional(__S(3664, __c114, 16)),
+          apiSource: S.optional(S.String),
+          quota: S.optional(__S(3648, __c114, 0)),
+          attributes: S.optional(__S(15264, __c477, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperation" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperationConfig" });
     case 18:
       return S.Array(__S(3665, __c114, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          apiSource: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          operations: S.optional(__S(3666, __c114, 18)),
-          quota: S.optional(__S(3650, __c114, 2)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperationConfig" });
-    case 20:
-      return S.Array(__S(3667, __c114, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
+          operationConfigs: S.optional(__S(3666, __c114, 18)),
           operationConfigType: S.optional(S.String),
-          operationConfigs: S.optional(__S(3668, __c114, 20)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperationGroup" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperation" });
+    case 21:
+      return S.Array(__S(3668, __c114, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(15296, __c478, 0)),
-          methods: S.optional(__S(736, __c23, 0)),
-          quota: S.optional(__S(3650, __c114, 2)),
+          quota: S.optional(__S(3648, __c114, 0)),
+          attributes: S.optional(__S(15264, __c477, 0)),
           apiSource: S.optional(S.String),
-          service: S.optional(S.String),
+          operations: S.optional(__S(3669, __c114, 21)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1GrpcOperationConfig" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperationConfig" });
     case 23:
       return S.Array(__S(3670, __c114, 22));
     case 24:
@@ -18521,34 +18512,34 @@ function __c114(j: number): any {
         S.Struct({
           operationConfigs: S.optional(__S(3671, __c114, 23)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1GrpcOperationGroup" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1PayloadOperationGroup" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          llmQuotaInterval: S.optional(S.String),
-          approvalType: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          quotaTimeUnit: S.optional(S.String),
-          quota: S.optional(S.String),
-          environments: S.optional(__S(736, __c23, 0)),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          scopes: S.optional(__S(736, __c23, 0)),
-          payloadOperationGroup: S.optional(__S(3653, __c114, 5)),
-          llmOperationGroup: S.optional(__S(3659, __c114, 11)),
-          description: S.optional(S.String),
-          apiResources: S.optional(__S(736, __c23, 0)),
-          displayName: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          operationGroup: S.optional(__S(3664, __c114, 16)),
-          graphqlOperationGroup: S.optional(__S(3669, __c114, 21)),
-          name: S.optional(S.String),
-          llmQuota: S.optional(S.String),
-          grpcOperationGroup: S.optional(__S(3672, __c114, 24)),
-          llmQuotaTimeUnit: S.optional(S.String),
           quotaInterval: S.optional(S.String),
-          proxies: S.optional(__S(736, __c23, 0)),
           quotaCounterScope: S.optional(S.String),
+          environments: S.optional(__S(736, __c23, 0)),
+          createdAt: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          quota: S.optional(S.String),
+          name: S.optional(S.String),
+          grpcOperationGroup: S.optional(__S(3651, __c114, 3)),
+          llmQuotaTimeUnit: S.optional(S.String),
+          llmQuota: S.optional(S.String),
+          llmQuotaInterval: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          scopes: S.optional(__S(736, __c23, 0)),
+          llmOperationGroup: S.optional(__S(3657, __c114, 9)),
+          quotaTimeUnit: S.optional(S.String),
+          proxies: S.optional(__S(736, __c23, 0)),
+          apiResources: S.optional(__S(736, __c23, 0)),
+          operationGroup: S.optional(__S(3662, __c114, 14)),
+          graphqlOperationGroup: S.optional(__S(3667, __c114, 19)),
           space: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          approvalType: S.optional(S.String),
+          payloadOperationGroup: S.optional(__S(3672, __c114, 24)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiProduct" });
   }
@@ -18653,23 +18644,23 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
+          value: S.optional(S.String),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1AccessRemove" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1AccessSet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           success: S.optional(S.Boolean),
-          value: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1AccessSet" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1AccessRemove" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Remove: S.optional(__S(3905, __c122, 1)),
-          Get: S.optional(__S(2336, __c73, 0)),
-          Set: S.optional(__S(3906, __c122, 2)),
+          Set: S.optional(__S(3905, __c122, 1)),
+          Remove: S.optional(__S(3906, __c122, 2)),
+          Get: S.optional(__S(15232, __c476, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Access" });
     case 4:
@@ -18678,15 +18669,15 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          reasonPhrase: S.optional(S.String),
-          properties: S.optional(__S(2338, __c73, 2)),
-          accessList: S.optional(__S(3908, __c122, 4)),
-          content: S.optional(S.String),
-          verb: S.optional(S.String),
           ActionResult: S.optional(S.String),
-          headers: S.optional(__S(2337, __c73, 1)),
+          verb: S.optional(S.String),
+          reasonPhrase: S.optional(S.String),
+          properties: S.optional(__S(2336, __c73, 0)),
+          accessList: S.optional(__S(3908, __c122, 4)),
+          timestamp: S.optional(S.String),
+          content: S.optional(S.String),
           uRI: S.optional(S.String),
+          headers: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Result" });
     case 6:
@@ -18757,45 +18748,45 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sharePercentage: S.optional(S.Number),
           start: S.optional(S.String),
           end: S.optional(S.String),
-          fee: S.optional(__S(13632, __c426, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RateRange" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1RevenueShareRange" });
     case 1:
       return S.Array(__S(4032, __c126, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.String),
-          sharePercentage: S.optional(S.Number),
+          fee: S.optional(__S(13632, __c426, 0)),
           end: S.optional(S.String),
+          start: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1RevenueShareRange" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1RateRange" });
     case 3:
       return S.Array(__S(4034, __c126, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          revenueShareType: S.optional(S.String),
-          description: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          startTime: S.optional(S.String),
-          fixedFeeFrequency: S.optional(S.Number),
-          consumptionPricingType: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          setupFee: S.optional(__S(13632, __c426, 0)),
-          currencyCode: S.optional(S.String),
-          consumptionPricingRates: S.optional(__S(4033, __c126, 1)),
-          revenueShareRates: S.optional(__S(4035, __c126, 3)),
           billingPeriod: S.optional(S.String),
-          fixedRecurringFee: S.optional(__S(13632, __c426, 0)),
-          apiproduct: S.optional(S.String),
-          paymentFundingModel: S.optional(S.String),
+          consumptionPricingType: S.optional(S.String),
           state: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          fixedRecurringFee: S.optional(__S(13632, __c426, 0)),
+          currencyCode: S.optional(S.String),
           endTime: S.optional(S.String),
+          paymentFundingModel: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          revenueShareType: S.optional(S.String),
+          startTime: S.optional(S.String),
+          setupFee: S.optional(__S(13632, __c426, 0)),
+          fixedFeeFrequency: S.optional(S.Number),
+          revenueShareRates: S.optional(__S(4033, __c126, 1)),
           name: S.optional(S.String),
+          consumptionPricingRates: S.optional(__S(4035, __c126, 3)),
+          apiproduct: S.optional(S.String),
+          createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RatePlan" });
   }
@@ -18865,22 +18856,22 @@ function __c132(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tzo: S.optional(S.String.pipe(T.Query())),
-          select: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.String.pipe(T.Query())),
-          timeUnit: S.optional(S.String.pipe(T.Query())),
-          sortby: S.optional(S.String.pipe(T.Query())),
-          aggTable: S.optional(S.String.pipe(T.Query())),
-          accuracy: S.optional(S.String.pipe(T.Query())),
-          realtime: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          timeRange: S.optional(S.String.pipe(T.Query())),
-          topk: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-          sonar: S.optional(S.Boolean.pipe(T.Query())),
+          select: S.optional(S.String.pipe(T.Query())),
+          tzo: S.optional(S.String.pipe(T.Query())),
           tsAscending: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+          timeUnit: S.optional(S.String.pipe(T.Query())),
+          accuracy: S.optional(S.String.pipe(T.Query())),
+          timeRange: S.optional(S.String.pipe(T.Query())),
+          sonar: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          aggTable: S.optional(S.String.pipe(T.Query())),
+          realtime: S.optional(S.Boolean.pipe(T.Query())),
+          topk: S.optional(S.String.pipe(T.Query())),
+          sortby: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -18910,9 +18901,9 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resultTruncated: S.optional(S.Boolean),
-          metaData: S.optional(__S(4256, __c133, 0)),
           TimeUnit: S.optional(__S(736, __c23, 0)),
           stats: S.optional(__S(4288, __c134, 0)),
+          metaData: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OptimizedStatsResponse" });
     case 2:
@@ -18952,9 +18943,9 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           parent: S.String.pipe(T.Label()),
-          type: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18984,11 +18975,11 @@ function __c139(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
+            name: S.optional(S.String.pipe(T.Query())),
             action: S.optional(S.String.pipe(T.Query())),
             space: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             validate: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19046,8 +19037,8 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          majorVersion: S.optional(S.Number),
           minorVersion: S.optional(S.Number),
+          majorVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ConfigVersion" });
   }
@@ -19057,32 +19048,32 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.optional(S.String),
-          mcp: S.optional(S.Boolean),
-          lastModifiedAt: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          name: S.optional(S.String),
-          hasExtensiblePolicy: S.optional(S.Boolean),
-          basepaths: S.optional(__S(736, __c23, 0)),
-          integrationEndpoints: S.optional(__S(736, __c23, 0)),
-          sharedFlows: S.optional(__S(736, __c23, 0)),
-          configurationVersion: S.optional(__S(4608, __c144, 0)),
-          archive: S.optional(S.String),
-          resources: S.optional(__S(736, __c23, 0)),
-          resourceFiles: S.optional(__S(4577, __c143, 1)),
-          entityMetaDataAsProperties: S.optional(__S(4480, __c140, 0)),
-          targetEndpoints: S.optional(__S(736, __c23, 0)),
-          targetServers: S.optional(__S(736, __c23, 0)),
-          contextInfo: S.optional(S.String),
-          teams: S.optional(__S(736, __c23, 0)),
           type: S.optional(S.String),
-          spec: S.optional(S.String),
-          policies: S.optional(__S(736, __c23, 0)),
-          displayName: S.optional(S.String),
           proxyEndpoints: S.optional(__S(736, __c23, 0)),
+          policies: S.optional(__S(736, __c23, 0)),
+          entityMetaDataAsProperties: S.optional(__S(4480, __c140, 0)),
+          displayName: S.optional(S.String),
           description: S.optional(S.String),
+          targetServers: S.optional(__S(736, __c23, 0)),
+          resources: S.optional(__S(736, __c23, 0)),
+          targetEndpoints: S.optional(__S(736, __c23, 0)),
+          contextInfo: S.optional(S.String),
+          integrationEndpoints: S.optional(__S(736, __c23, 0)),
+          spec: S.optional(S.String),
           proxies: S.optional(__S(736, __c23, 0)),
+          mcp: S.optional(S.Boolean),
+          configurationVersion: S.optional(__S(4608, __c144, 0)),
+          createdAt: S.optional(S.String),
+          teams: S.optional(__S(736, __c23, 0)),
+          revision: S.optional(S.String),
+          sharedFlows: S.optional(__S(736, __c23, 0)),
           targets: S.optional(__S(736, __c23, 0)),
+          resourceFiles: S.optional(__S(4577, __c143, 1)),
+          name: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          archive: S.optional(S.String),
+          basepaths: S.optional(__S(736, __c23, 0)),
+          hasExtensiblePolicy: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiProxyRevision" });
   }
@@ -19117,21 +19108,21 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topk: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          sort: S.optional(S.String.pipe(T.Query())),
-          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-          sonar: S.optional(S.Boolean.pipe(T.Query())),
-          timeUnit: S.optional(S.String.pipe(T.Query())),
-          tzo: S.optional(S.String.pipe(T.Query())),
-          aggTable: S.optional(S.String.pipe(T.Query())),
-          timeRange: S.optional(S.String.pipe(T.Query())),
-          select: S.optional(S.String.pipe(T.Query())),
           realtime: S.optional(S.Boolean.pipe(T.Query())),
-          offset: S.optional(S.String.pipe(T.Query())),
-          accuracy: S.optional(S.String.pipe(T.Query())),
+          timeRange: S.optional(S.String.pipe(T.Query())),
+          sonar: S.optional(S.Boolean.pipe(T.Query())),
           sortby: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.String.pipe(T.Query())),
+          timeUnit: S.optional(S.String.pipe(T.Query())),
+          accuracy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          aggTable: S.optional(S.String.pipe(T.Query())),
+          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
+          select: S.optional(S.String.pipe(T.Query())),
+          tzo: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19143,8 +19134,8 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           values: S.optional(__S(8864, __c277, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Metric" });
     case 1:
@@ -19152,9 +19143,9 @@ function __c149(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metrics: S.optional(__S(4769, __c149, 1)),
           individualNames: S.optional(__S(736, __c23, 0)),
           name: S.optional(S.String),
-          metrics: S.optional(__S(4769, __c149, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DimensionMetric" });
     case 3:
@@ -19162,29 +19153,19 @@ function __c149(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          metrics: S.optional(__S(4769, __c149, 1)),
           name: S.optional(S.String),
           dimensions: S.optional(__S(4771, __c149, 3)),
-          metrics: S.optional(__S(4769, __c149, 1)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1StatsEnvironmentStats" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1StatsHostStats" });
     case 5:
       return S.Array(__S(4772, __c149, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(4771, __c149, 3)),
-          metrics: S.optional(__S(4769, __c149, 1)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1StatsHostStats" });
-    case 7:
-      return S.Array(__S(4774, __c149, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           metaData: S.optional(__S(4256, __c133, 0)),
+          hosts: S.optional(__S(4773, __c149, 5)),
           environments: S.optional(__S(4773, __c149, 5)),
-          hosts: S.optional(__S(4775, __c149, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Stats" });
   }
@@ -19242,21 +19223,21 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
+          limit: S.optional(S.String.pipe(T.Query())),
+          sortby: S.optional(S.String.pipe(T.Query())),
+          envgroupHostname: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           tzo: S.optional(S.String.pipe(T.Query())),
           timeRange: S.optional(S.String.pipe(T.Query())),
-          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
-          topk: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           select: S.optional(S.String.pipe(T.Query())),
-          accuracy: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
           realtime: S.optional(S.Boolean.pipe(T.Query())),
-          sortby: S.optional(S.String.pipe(T.Query())),
-          envgroupHostname: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
+          topk: S.optional(S.String.pipe(T.Query())),
           timeUnit: S.optional(S.String.pipe(T.Query())),
+          accuracy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19311,9 +19292,9 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encrypted: S.optional(S.Boolean),
-          maskedValues: S.optional(S.Boolean),
           name: S.optional(S.String),
+          maskedValues: S.optional(S.Boolean),
+          encrypted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1KeyValueMap" });
   }
@@ -19383,21 +19364,21 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          timeRange: S.optional(S.String.pipe(T.Query())),
-          topk: S.optional(S.String.pipe(T.Query())),
-          tzo: S.optional(S.String.pipe(T.Query())),
-          realtime: S.optional(S.Boolean.pipe(T.Query())),
           envgroupHostname: S.optional(S.String.pipe(T.Query())),
-          accuracy: S.optional(S.String.pipe(T.Query())),
-          select: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.String.pipe(T.Query())),
-          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
+          topk: S.optional(S.String.pipe(T.Query())),
+          timeRange: S.optional(S.String.pipe(T.Query())),
           sortby: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          select: S.optional(S.String.pipe(T.Query())),
+          realtime: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
+          tzo: S.optional(S.String.pipe(T.Query())),
           timeUnit: S.optional(S.String.pipe(T.Query())),
+          accuracy: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          tsAscending: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19433,8 +19414,8 @@ function __c167(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19458,7 +19439,7 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -19502,8 +19483,8 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19567,9 +19548,9 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          organization: S.optional(S.String),
           location: S.optional(S.String),
+          organization: S.optional(S.String),
+          projectId: S.optional(S.String),
           projectIds: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OrganizationProjectMapping" });
@@ -19635,17 +19616,17 @@ function __c182(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appGroupId: S.optional(S.String),
-          channelUri: S.optional(S.String),
-          email: S.optional(S.String),
-          status: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          channelId: S.optional(S.String),
-          organization: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          name: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
+          channelId: S.optional(S.String),
+          email: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          channelUri: S.optional(S.String),
+          appGroupId: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          organization: S.optional(S.String),
           displayName: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroup" });
   }
@@ -19675,9 +19656,9 @@ function __c184(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          uri: S.optional(S.String),
           sizeBytes: S.optional(S.String),
           md5: S.optional(S.String),
-          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo" });
     case 2:
@@ -19709,9 +19690,9 @@ function __c186(j: number): any {
         S.Struct({
           rows: S.optional(__S(8864, __c277, 0)),
           state: S.optional(S.String),
+          metadata: S.optional(__S(12800, __c400, 0)),
           error: S.optional(S.String),
           code: S.optional(S.Number),
-          metadata: S.optional(__S(12800, __c400, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportResultView" });
   }
@@ -19729,11 +19710,11 @@ function __c187(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           code: S.optional(S.Number),
-          rows: S.optional(__S(8864, __c277, 0)),
           metadata: S.optional(__S(12512, __c391, 0)),
+          state: S.optional(S.String),
           error: S.optional(S.String),
+          rows: S.optional(__S(8864, __c277, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AsyncQueryResultView" });
   }
@@ -19763,10 +19744,10 @@ function __c189(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          traceBucket: S.optional(S.String),
-          analyticsBucket: S.optional(S.String),
           tenantProjectId: S.optional(S.String),
           name: S.optional(S.String),
+          traceBucket: S.optional(S.String),
+          analyticsBucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RuntimeConfig" });
   }
@@ -19776,9 +19757,9 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
           disableCache: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -19786,16 +19767,16 @@ function __c190(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          custom: S.optional(S.String),
           createTime: S.optional(S.String),
+          custom: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SchemaSchemaProperty" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           properties: S.optional(__S(6081, __c190, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SchemaSchemaElement" });
     case 3:
@@ -19827,9 +19808,9 @@ function __c192(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionsConfig" });
   }
@@ -19851,8 +19832,8 @@ function __c194(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mlRetrainingFeedbackEnabled: S.optional(S.Boolean),
           name: S.optional(S.String),
+          mlRetrainingFeedbackEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecuritySettings" });
   }
@@ -19909,8 +19890,8 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apiproduct: S.optional(S.String),
           status: S.optional(S.String),
+          apiproduct: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiProductRef" });
     case 1:
@@ -19918,14 +19899,14 @@ function __c198(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
           expiresAt: S.optional(S.String),
-          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          apiProducts: S.optional(__S(6337, __c198, 1)),
-          issuedAt: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
           consumerKey: S.optional(S.String),
+          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          issuedAt: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
           scopes: S.optional(__S(736, __c23, 0)),
+          apiProducts: S.optional(__S(6337, __c198, 1)),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Credential" });
     case 3:
@@ -19937,18 +19918,18 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apiProducts: S.optional(__S(736, __c23, 0)),
-          createdAt: S.optional(S.String),
-          keyExpiresIn: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          appGroup: S.optional(S.String),
-          callbackUrl: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          status: S.optional(S.String),
-          appId: S.optional(S.String),
-          credentials: S.optional(__S(6339, __c198, 3)),
-          name: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
+          status: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          credentials: S.optional(__S(6339, __c198, 3)),
+          appId: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          callbackUrl: S.optional(S.String),
+          name: S.optional(S.String),
+          keyExpiresIn: S.optional(S.String),
+          apiProducts: S.optional(__S(736, __c23, 0)),
+          appGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupApp" });
   }
@@ -19970,21 +19951,21 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trustStore: S.optional(S.String),
           keyAlias: S.optional(S.String),
           keyStore: S.optional(S.String),
+          trustStore: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TraceConfigOtelMtlsConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           samplingConfig: S.optional(__S(13120, __c410, 0)),
-          endpoint: S.optional(S.String),
-          mtlsConfig: S.optional(__S(6432, __c201, 0)),
-          traceProtocol: S.optional(S.String),
-          exporter: S.optional(S.String),
           otelCollectorSecurityScheme: S.optional(S.String),
           spanSemantics: S.optional(S.String),
+          exporter: S.optional(S.String),
+          endpoint: S.optional(S.String),
+          traceProtocol: S.optional(S.String),
+          mtlsConfig: S.optional(__S(6432, __c201, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TraceConfig" });
   }
@@ -20021,8 +20002,8 @@ function __c203(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          emailIds: S.optional(__S(736, __c23, 0)),
           service: S.optional(S.String),
+          emailIds: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ServiceIssuersMapping" });
     case 2:
@@ -20060,8 +20041,8 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           targetType: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20085,9 +20066,9 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20101,8 +20082,8 @@ function __c206(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           apimServiceExtensions: S.optional(__S(6593, __c206, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListApimServiceExtensionsResponse" });
   }
@@ -20112,13 +20093,13 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expand: S.optional(S.Boolean.pipe(T.Query())),
-          attributevalue: S.optional(S.String.pipe(T.Query())),
           space: S.optional(S.String.pipe(T.Query())),
-          startKey: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          attributevalue: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          expand: S.optional(S.Boolean.pipe(T.Query())),
           attributename: S.optional(S.String.pipe(T.Query())),
+          startKey: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20158,12 +20139,12 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          state: S.optional(S.String.pipe(T.Query())),
-          expand: S.optional(S.Boolean.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          state: S.optional(S.String.pipe(T.Query())),
           startKey: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          expand: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20201,7 +20182,7 @@ function __c210(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsApisRequest" });
     case 1:
-      return S.Array(__S(14912, __c466, 0));
+      return S.Array(__S(14880, __c465, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20234,8 +20215,8 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
           apiproduct: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1APIProductAssociation" });
     case 1:
@@ -20243,15 +20224,15 @@ function __c212(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expiresInSeconds: S.optional(S.String),
-          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          apiProducts: S.optional(__S(6785, __c212, 1)),
-          issuedAt: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
           status: S.optional(S.String),
           expiresAt: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          apiProducts: S.optional(__S(6785, __c212, 1)),
+          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expiresInSeconds: S.optional(S.String),
+          issuedAt: S.optional(S.String),
           consumerKey: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupAppKey" });
   }
@@ -20261,8 +20242,8 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20275,10 +20256,10 @@ function __c213(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          environmentId: S.optional(S.String),
           createTime: S.optional(S.String),
           id: S.optional(S.String),
           apiProxyRevisionId: S.optional(S.String),
+          environmentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiDebugSession" });
     case 2:
@@ -20286,8 +20267,8 @@ function __c213(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(__S(6818, __c213, 2)),
           nextPageToken: S.optional(S.String),
+          sessions: S.optional(__S(6818, __c213, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListApiDebugSessionsResponse" });
   }
@@ -20343,8 +20324,8 @@ function __c217(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          keyValueEntries: S.optional(__S(15264, __c477, 0)),
           nextPageToken: S.optional(S.String),
-          keyValueEntries: S.optional(__S(15296, __c478, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListKeyValueEntriesResponse" });
   }
@@ -20370,10 +20351,10 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20388,8 +20369,8 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appGroups: S.optional(__S(7009, __c219, 1)),
-          nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListAppGroupsResponse" });
   }
@@ -20399,8 +20380,8 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20415,8 +20396,8 @@ function __c220(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          appGroupApps: S.optional(__S(7041, __c220, 1)),
           nextPageToken: S.optional(S.String),
+          appGroupApps: S.optional(__S(7041, __c220, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListAppGroupAppsResponse" });
   }
@@ -20426,9 +20407,9 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20453,19 +20434,19 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
+          rows: S.optional(S.String.pipe(T.Query())),
+          startKey: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           includeCred: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          ids: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          keyStatus: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           apptype: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           apiProduct: S.optional(S.String.pipe(T.Query())),
-          startKey: S.optional(S.String.pipe(T.Query())),
-          rows: S.optional(S.String.pipe(T.Query())),
-          keyStatus: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20479,9 +20460,9 @@ function __c222(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(7105, __c222, 1)),
-          totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
+          totalSize: S.optional(S.Number),
+          app: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListAppsResponse" });
   }
@@ -20554,12 +20535,12 @@ function __c226(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedAt: S.optional(S.String),
           name: S.optional(S.String),
-          apiproduct: S.optional(S.String),
           createdAt: S.optional(S.String),
           endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          apiproduct: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupSubscription" });
   }
@@ -20569,13 +20550,13 @@ function __c227(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String.pipe(T.Query())),
           includeCompany: S.optional(S.Boolean.pipe(T.Query())),
-          expand: S.optional(S.Boolean.pipe(T.Query())),
+          count: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(S.String.pipe(T.Query())),
-          startKey: S.optional(S.String.pipe(T.Query())),
           app: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          expand: S.optional(S.Boolean.pipe(T.Query())),
+          startKey: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20599,11 +20580,11 @@ function __c228(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          startKey: S.optional(S.String.pipe(T.Query())),
+          expand: S.optional(S.Boolean.pipe(T.Query())),
           count: S.optional(S.String.pipe(T.Query())),
           shallowExpand: S.optional(S.Boolean.pipe(T.Query())),
-          expand: S.optional(S.Boolean.pipe(T.Query())),
-          startKey: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20660,8 +20641,8 @@ function __c231(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startKey: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20675,8 +20656,8 @@ function __c231(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextStartKey: S.optional(S.String),
           developerSubscriptions: S.optional(__S(7393, __c231, 1)),
+          nextStartKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListDeveloperSubscriptionsResponse" });
   }
@@ -20702,8 +20683,8 @@ function __c232(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dnsZones: S.optional(__S(7425, __c232, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListDnsZonesResponse" });
   }
@@ -20713,8 +20694,8 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20729,8 +20710,8 @@ function __c233(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endpointAttachments: S.optional(__S(7457, __c233, 1)),
           nextPageToken: S.optional(S.String),
+          endpointAttachments: S.optional(__S(7457, __c233, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListEndpointAttachmentsResponse" });
   }
@@ -20740,8 +20721,8 @@ function __c234(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20767,9 +20748,9 @@ function __c235(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20838,11 +20819,11 @@ function __c238(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           description: S.optional(S.String),
-          createdAt: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
+          createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DataCollector" });
   }
@@ -20868,9 +20849,9 @@ function __c240(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20882,8 +20863,8 @@ function __c240(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timestampMs: S.optional(S.String),
           id: S.optional(S.String),
+          timestampMs: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Session" });
     case 2:
@@ -20903,9 +20884,9 @@ function __c241(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -20919,8 +20900,8 @@ function __c241(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           archiveDeployments: S.optional(__S(7713, __c241, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListArchiveDeploymentsResponse" });
   }
@@ -20947,8 +20928,8 @@ function __c243(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -20965,13 +20946,13 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          inclQueriesWithoutReport: S.optional(S.String.pipe(T.Query())),
-          to: S.optional(S.String.pipe(T.Query())),
-          submittedBy: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          inclQueriesWithoutReport: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          submittedBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21016,10 +20997,10 @@ function __c247(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21029,7 +21010,7 @@ function __c247(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsEnvironmentsSecurityActionsRequest" });
     case 1:
-      return S.Array(__S(12707, __c397, 3));
+      return S.Array(__S(12709, __c397, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21045,8 +21026,8 @@ function __c248(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21070,14 +21051,14 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           submittedBy: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          dataset: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           to: S.optional(S.String.pipe(T.Query())),
+          dataset: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21125,20 +21106,20 @@ function __c252(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userName: S.optional(S.String),
           appFamily: S.optional(S.String),
-          companies: S.optional(__S(736, __c23, 0)),
+          createdAt: S.optional(S.String),
+          organizationName: S.optional(S.String),
           apps: S.optional(__S(736, __c23, 0)),
           email: S.optional(S.String),
-          firstName: S.optional(S.String),
-          lastName: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          developerId: S.optional(S.String),
           status: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          companies: S.optional(__S(736, __c23, 0)),
           accessType: S.optional(S.String),
-          organizationName: S.optional(S.String),
+          userName: S.optional(S.String),
+          lastName: S.optional(S.String),
+          developerId: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          firstName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Developer" });
   }
@@ -21164,9 +21145,9 @@ function __c254(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21180,8 +21161,8 @@ function __c254(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          traceConfigOverrides: S.optional(__S(8129, __c254, 1)),
           nextPageToken: S.optional(S.String),
+          traceConfigOverrides: S.optional(__S(8129, __c254, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListTraceConfigOverridesResponse" });
   }
@@ -21191,14 +21172,14 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          to: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          submittedBy: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
           envgroupHostname: S.optional(S.String.pipe(T.Query())),
           inclQueriesWithoutReport: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
+          submittedBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21214,15 +21195,15 @@ function __c256(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          to: S.optional(S.String.pipe(T.Query())),
-          envgroupHostname: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
-          submittedBy: S.optional(S.String.pipe(T.Query())),
+          envgroupHostname: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          submittedBy: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21238,8 +21219,8 @@ function __c257(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21254,8 +21235,8 @@ function __c257(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           instances: S.optional(__S(8225, __c257, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListInstancesResponse" });
   }
@@ -21265,9 +21246,9 @@ function __c258(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21292,8 +21273,8 @@ function __c259(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21319,9 +21300,9 @@ function __c260(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21337,11 +21318,11 @@ function __c261(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21355,9 +21336,9 @@ function __c261(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(736, __c23, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(8353, __c261, 1)),
+          unreachable: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -21367,8 +21348,8 @@ function __c262(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           expand: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21411,19 +21392,19 @@ function __c264(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentials: S.optional(__S(6339, __c198, 3)),
-          createdAt: S.optional(S.String),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          name: S.optional(S.String),
-          apiProducts: S.optional(__S(736, __c23, 0)),
-          appId: S.optional(S.String),
-          status: S.optional(S.String),
-          developerId: S.optional(S.String),
-          scopes: S.optional(__S(736, __c23, 0)),
-          lastModifiedAt: S.optional(S.String),
           keyExpiresIn: S.optional(S.String),
-          appFamily: S.optional(S.String),
           callbackUrl: S.optional(S.String),
+          apiProducts: S.optional(__S(736, __c23, 0)),
+          scopes: S.optional(__S(736, __c23, 0)),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          appId: S.optional(S.String),
+          developerId: S.optional(S.String),
+          credentials: S.optional(__S(6339, __c198, 3)),
+          name: S.optional(S.String),
+          appFamily: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeveloperApp" });
   }
@@ -21434,8 +21415,8 @@ function __c265(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21460,11 +21441,11 @@ function __c266(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21489,8 +21470,8 @@ function __c267(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21500,19 +21481,19 @@ function __c267(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListOrganizationsSecurityProfilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          securityProfiles: S.optional(__S(8576, __c268, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1ListSecurityProfilesResponse" });
   }
 }
 function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(13927, __c435, 7));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          securityProfiles: S.optional(__S(8576, __c268, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1ListSecurityProfilesResponse" });
   }
 }
 function __c269(j: number): any {
@@ -21520,10 +21501,10 @@ function __c269(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          riskAssessmentType: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21537,8 +21518,8 @@ function __c269(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           securityProfilesV2: S.optional(__S(8609, __c269, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListSecurityProfilesV2Response" });
   }
@@ -21548,10 +21529,10 @@ function __c270(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          space: S.optional(S.String.pipe(T.Query())),
-          includeRevisions: S.optional(S.Boolean.pipe(T.Query())),
-          includeMetaData: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          includeRevisions: S.optional(S.Boolean.pipe(T.Query())),
+          space: S.optional(S.String.pipe(T.Query())),
+          includeMetaData: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21621,11 +21602,11 @@ function __c273(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errorCode: S.optional(S.String),
-          message: S.optional(S.String),
-          data: S.optional(__S(8737, __c273, 1)),
           status: S.optional(S.String),
           requestId: S.optional(S.String),
+          message: S.optional(S.String),
+          data: S.optional(__S(8737, __c273, 1)),
+          errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListApiCategoriesResponse" });
   }
@@ -21635,9 +21616,9 @@ function __c274(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21651,12 +21632,12 @@ function __c274(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(__S(8769, __c274, 1)),
           errorCode: S.optional(S.String),
           status: S.optional(S.String),
-          message: S.optional(S.String),
-          data: S.optional(__S(8769, __c274, 1)),
           nextPageToken: S.optional(S.String),
           requestId: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListApiDocsResponse" });
   }
@@ -21666,9 +21647,9 @@ function __c275(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -21682,8 +21663,8 @@ function __c275(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           spaces: S.optional(__S(8801, __c275, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ListSpacesResponse" });
   }
@@ -21718,15 +21699,15 @@ function __c278(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apiProducts: S.optional(__S(8864, __c277, 0)),
-          attributes: S.optional(__S(15296, __c478, 0)),
-          expiresInSeconds: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
           status: S.optional(S.String),
+          expiresInSeconds: S.optional(S.String),
+          issuedAt: S.optional(S.String),
+          attributes: S.optional(__S(15264, __c477, 0)),
+          apiProducts: S.optional(__S(8864, __c277, 0)),
+          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           consumerKey: S.optional(S.String),
           expiresAt: S.optional(S.String),
-          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          issuedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeveloperAppKey" });
   }
@@ -21736,8 +21717,8 @@ function __c279(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -21747,6 +21728,13 @@ function __c279(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListRevisionsOrganizationsSecurityProfilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          securityProfiles: S.optional(__S(8576, __c268, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1ListSecurityProfileRevisionsResponse" });
   }
 }
 function __c280(j: number): any {
@@ -21854,7 +21842,7 @@ function __c286(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14912, __c466, 0),
+          __S(14880, __c465, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -21888,8 +21876,8 @@ function __c288(j: number): any {
         S.Extend(
           __S(10944, __c342, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -21904,8 +21892,8 @@ function __c289(j: number): any {
         S.Extend(
           __S(12224, __c382, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -21937,7 +21925,7 @@ function __c291(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(12707, __c397, 3),
+          __S(12709, __c397, 5),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -21971,8 +21959,8 @@ function __c293(j: number): any {
         S.Extend(
           __S(13152, __c411, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -21987,8 +21975,8 @@ function __c294(j: number): any {
         S.Extend(
           __S(13286, __c415, 6),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22003,8 +21991,8 @@ function __c295(j: number): any {
         S.Extend(
           __S(13794, __c431, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22051,8 +22039,8 @@ function __c298(j: number): any {
         S.Extend(
           __S(14019, __c438, 3),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22082,8 +22070,8 @@ function __c300(j: number): any {
         S.Extend(
           __S(14336, __c448, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22115,11 +22103,11 @@ function __c302(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          name: S.optional(S.String),
-          startTime: S.optional(S.String),
-          apiproduct: S.optional(S.String),
           createdAt: S.optional(S.String),
+          apiproduct: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          name: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeveloperSubscription" });
@@ -22130,10 +22118,10 @@ function __c303(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          disableVpcPeering: S.optional(S.Boolean),
           runtimeLocation: S.optional(S.String),
-          authorizedNetwork: S.optional(S.String),
+          disableVpcPeering: S.optional(S.Boolean),
           analyticsRegion: S.optional(S.String),
+          authorizedNetwork: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ProvisionOrganizationRequest" });
     case 1:
@@ -22158,11 +22146,11 @@ function __c304(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
           dimensions: S.optional(__S(736, __c23, 0)),
           metrics: S.optional(__S(9761, __c305, 1)),
-          filter: S.optional(S.String),
+          pageSize: S.optional(S.Number),
           timeRange: S.optional(__S(1760, __c55, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryTabularStatsRequest" });
@@ -22184,9 +22172,9 @@ function __c304(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          columns: S.optional(__S(736, __c23, 0)),
           values: S.optional(__S(9762, __c305, 2)),
           nextPageToken: S.optional(S.String),
-          columns: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryTabularStatsResponse" });
   }
@@ -22196,9 +22184,9 @@ function __c305(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          order: S.optional(S.String),
-          aggregation: S.optional(S.String),
           name: S.optional(S.String),
+          aggregation: S.optional(S.String),
+          order: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1MetricAggregation" });
     case 1:
@@ -22212,14 +22200,14 @@ function __c306(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          windowSize: S.optional(S.String),
+          timeRange: S.optional(__S(1760, __c55, 0)),
+          metrics: S.optional(__S(9761, __c305, 1)),
           dimensions: S.optional(__S(736, __c23, 0)),
+          windowSize: S.optional(S.String),
+          filter: S.optional(S.String),
+          pageToken: S.optional(S.String),
           timestampOrder: S.optional(S.String),
           pageSize: S.optional(S.Number),
-          timeRange: S.optional(__S(1760, __c55, 0)),
-          pageToken: S.optional(S.String),
-          metrics: S.optional(__S(9761, __c305, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryTimeSeriesStatsRequest" });
     case 1:
@@ -22251,9 +22239,9 @@ function __c306(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           columns: S.optional(__S(736, __c23, 0)),
           values: S.optional(__S(9795, __c306, 3)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryTimeSeriesStatsResponse" });
   }
@@ -22278,10 +22266,10 @@ function __c308(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
           resource: S.optional(S.String),
           type: S.optional(S.String),
+          message: S.optional(S.String),
+          code: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1UpdateError" });
     case 1:
@@ -22289,10 +22277,10 @@ function __c308(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jsonSpec: S.optional(S.String),
           errors: S.optional(__S(9857, __c308, 1)),
-          revisionId: S.optional(S.String),
           replicas: S.optional(S.Number),
+          revisionId: S.optional(S.String),
+          jsonSpec: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RevisionStatus" });
     case 3:
@@ -22302,8 +22290,8 @@ function __c308(j: number): any {
         S.Struct({
           revisions: S.optional(__S(9859, __c308, 3)),
           totalReplicas: S.optional(S.Number),
-          uid: S.optional(S.String),
           resource: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ResourceStatus" });
     case 5:
@@ -22338,8 +22326,8 @@ function __c309(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          analyticsEnabled: S.optional(S.Boolean),
           apiSecurityEnabled: S.optional(S.Boolean),
+          analyticsEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SetAddonEnablementRequest" });
     case 1:
@@ -22453,8 +22441,8 @@ function __c315(j: number): any {
         S.Extend(
           __S(10113, __c316, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             dnsZoneId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -22478,11 +22466,11 @@ function __c316(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          domain: S.optional(S.String),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
+          domain: S.optional(S.String),
+          name: S.optional(S.String),
           peeringConfig: S.optional(__S(10112, __c316, 0)),
+          state: S.optional(S.String),
           updateTime: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -22651,8 +22639,8 @@ function __c326(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           sequencedRollout: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -22705,8 +22693,8 @@ function __c329(j: number): any {
         S.Extend(
           __S(10560, __c330, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             endpointAttachmentId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -22723,12 +22711,12 @@ function __c330(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          host: S.optional(S.String),
-          connectionState: S.optional(S.String),
-          serviceAttachment: S.optional(S.String),
-          location: S.optional(S.String),
           name: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          host: S.optional(S.String),
+          state: S.optional(S.String),
+          location: S.optional(S.String),
+          connectionState: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EndpointAttachment" });
   }
@@ -22738,7 +22726,7 @@ function __c331(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -22757,8 +22745,8 @@ function __c332(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             validate: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "POST", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22771,8 +22759,8 @@ function __c333(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           action: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -22788,8 +22776,8 @@ function __c334(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appGroupAppKey: S.optional(__S(6786, __c212, 2)),
-          action: S.optional(S.String),
           apiProducts: S.optional(__S(736, __c23, 0)),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1UpdateAppGroupAppKeyRequest" });
     case 1:
@@ -22812,8 +22800,8 @@ function __c335(j: number): any {
         S.Extend(
           __S(1952, __c61, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22828,9 +22816,9 @@ function __c336(j: number): any {
         S.Extend(
           __S(2016, __c63, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             replaceRepeatedFields: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -22843,7 +22831,7 @@ function __c337(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -22860,8 +22848,8 @@ function __c338(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          action: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
         ),
@@ -22892,7 +22880,7 @@ function __c340(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -22911,8 +22899,8 @@ function __c341(j: number): any {
         S.Extend(
           __S(10944, __c342, 0),
           S.Struct({
-            name: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            name: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -22929,11 +22917,11 @@ function __c342(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          state: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
           hostnames: S.optional(__S(736, __c23, 0)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentGroup" });
   }
@@ -23078,7 +23066,7 @@ function __c352(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -23113,8 +23101,8 @@ function __c354(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environmentGroupId: S.optional(S.String),
-          name: S.optional(S.String),
           environment: S.optional(S.String),
+          name: S.optional(S.String),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentGroupAttachment" });
@@ -23127,8 +23115,8 @@ function __c355(j: number): any {
         S.Extend(
           __S(5824, __c182, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             action: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PUT", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -23204,8 +23192,8 @@ function __c360(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             ignoreExpiryValidation: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             ignoreNewlineValidation: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -23234,7 +23222,7 @@ function __c362(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -23266,9 +23254,9 @@ function __c364(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             type: S.String.pipe(T.Label()),
             name: S.String.pipe(T.Label()),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -23287,8 +23275,8 @@ function __c365(j: number): any {
         S.Extend(
           __S(11745, __c367, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             name: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -23305,8 +23293,8 @@ function __c366(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipHeaderIndex: S.optional(S.Number),
           ipHeaderName: S.optional(S.String),
+          ipHeaderIndex: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleCloudApigeeV1EnvironmentClientIPResolutionConfigHeaderIndexAlgorithm",
@@ -23324,28 +23312,28 @@ function __c367(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxNodeCount: S.optional(S.String),
-          minNodeCount: S.optional(S.String),
           currentAggregateNodeCount: S.optional(S.String),
+          minNodeCount: S.optional(S.String),
+          maxNodeCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1NodeConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.String),
-          name: S.optional(S.String),
-          apiProxyType: S.optional(S.String),
+          properties: S.optional(__S(2336, __c73, 0)),
+          type: S.optional(S.String),
+          forwardProxyUri: S.optional(S.String),
           clientIpResolutionConfig: S.optional(__S(11713, __c366, 1)),
           nodeConfig: S.optional(__S(11744, __c367, 0)),
-          lastModifiedAt: S.optional(S.String),
-          properties: S.optional(__S(2338, __c73, 2)),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          hasAttachedFlowHooks: S.optional(S.Boolean),
-          forwardProxyUri: S.optional(S.String),
-          deploymentType: S.optional(S.String),
           state: S.optional(S.String),
-          type: S.optional(S.String),
+          apiProxyType: S.optional(S.String),
+          deploymentType: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+          hasAttachedFlowHooks: S.optional(S.Boolean),
+          lastModifiedAt: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Environment" });
   }
@@ -23385,7 +23373,7 @@ function __c370(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -23448,8 +23436,8 @@ function __c374(j: number): any {
         S.Extend(
           __S(6208, __c194, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -23464,8 +23452,8 @@ function __c375(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             validate: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "POST", uri: "v1/{+name}", baseUrl: "https://apigee.googleapis.com/" }),
@@ -23496,18 +23484,18 @@ function __c377(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
           start: S.optional(S.String),
+          end: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DateRange" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           outputFormat: S.optional(S.String),
-          name: S.optional(S.String),
-          dateRange: S.optional(__S(12064, __c377, 0)),
           datastoreName: S.optional(S.String),
           csvDelimiter: S.optional(S.String),
+          name: S.optional(S.String),
+          dateRange: S.optional(__S(12064, __c377, 0)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ExportRequest" });
@@ -23534,14 +23522,14 @@ function __c378(j: number): any {
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
-          name: S.optional(S.String),
-          created: S.optional(S.String),
-          self: S.optional(S.String),
-          datastoreName: S.optional(S.String),
-          description: S.optional(S.String),
           executionTime: S.optional(S.String),
-          updated: S.optional(S.String),
           state: S.optional(S.String),
+          self: S.optional(S.String),
+          created: S.optional(S.String),
+          updated: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          datastoreName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Export" });
   }
@@ -23553,8 +23541,8 @@ function __c379(j: number): any {
         S.Extend(
           __S(12160, __c380, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             timeout: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -23573,13 +23561,13 @@ function __c380(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validity: S.optional(S.Number),
+          count: S.optional(S.Number),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          count: S.optional(S.Number),
-          timeout: S.optional(S.String),
-          filter: S.optional(S.String),
+          validity: S.optional(S.Number),
           tracesize: S.optional(S.Number),
+          filter: S.optional(S.String),
+          timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DebugSession" });
   }
@@ -23608,10 +23596,10 @@ function __c382(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updatedAt: S.optional(S.String),
-          gcsUri: S.optional(S.String),
           labels: S.optional(__S(4480, __c140, 0)),
+          gcsUri: S.optional(S.String),
           name: S.optional(S.String),
+          updatedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
           operation: S.optional(S.String),
         }),
@@ -23625,8 +23613,8 @@ function __c383(j: number): any {
         S.Extend(
           __S(12288, __c384, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             name: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -23657,11 +23645,11 @@ function __c385(j: number): any {
           __S(4512, __c141, 0),
           S.Struct({
             ignoreExpiryValidation: S.optional(S.Boolean.pipe(T.Query())),
-            ignoreNewlineValidation: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             format: S.optional(S.String.pipe(T.Query())),
             _password: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             alias: S.optional(S.String.pipe(T.Query())),
+            ignoreNewlineValidation: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -23678,17 +23666,17 @@ function __c386(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publicKey: S.optional(S.String),
-          sigAlgName: S.optional(S.String),
-          basicConstraints: S.optional(S.String),
-          validFrom: S.optional(S.String),
-          isValid: S.optional(S.String),
-          issuer: S.optional(S.String),
-          version: S.optional(S.Number),
-          expiryDate: S.optional(S.String),
-          serialNumber: S.optional(S.String),
           subject: S.optional(S.String),
+          isValid: S.optional(S.String),
+          validFrom: S.optional(S.String),
           subjectAlternativeNames: S.optional(__S(736, __c23, 0)),
+          version: S.optional(S.Number),
+          sigAlgName: S.optional(S.String),
+          serialNumber: S.optional(S.String),
+          basicConstraints: S.optional(S.String),
+          publicKey: S.optional(S.String),
+          expiryDate: S.optional(S.String),
+          issuer: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1CertInfo" });
     case 1:
@@ -23702,9 +23690,9 @@ function __c386(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certsInfo: S.optional(__S(12354, __c386, 2)),
-          alias: S.optional(S.String),
           type: S.optional(S.String),
+          alias: S.optional(S.String),
+          certsInfo: S.optional(__S(12354, __c386, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Alias" });
   }
@@ -23733,7 +23721,7 @@ function __c388(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -23771,11 +23759,11 @@ function __c390(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          name: S.optional(S.String),
           function: S.optional(S.String),
           operator: S.optional(S.String),
+          name: S.optional(S.String),
           alias: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryMetric" });
     case 1:
@@ -23783,17 +23771,17 @@ function __c390(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timeRange: S.optional(S.Unknown),
-          limit: S.optional(S.Number),
+          groupByTimeUnit: S.optional(S.String),
           name: S.optional(S.String),
           filter: S.optional(S.String),
-          envgroupHostname: S.optional(S.String),
-          dimensions: S.optional(__S(736, __c23, 0)),
-          reportDefinitionId: S.optional(S.String),
-          outputFormat: S.optional(S.String),
-          csvDelimiter: S.optional(S.String),
+          limit: S.optional(S.Number),
           metrics: S.optional(__S(12481, __c390, 1)),
-          groupByTimeUnit: S.optional(S.String),
+          dimensions: S.optional(__S(736, __c23, 0)),
+          csvDelimiter: S.optional(S.String),
+          envgroupHostname: S.optional(S.String),
+          timeRange: S.optional(S.Unknown),
+          outputFormat: S.optional(S.String),
+          reportDefinitionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Query" });
   }
@@ -23803,12 +23791,12 @@ function __c391(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startTimestamp: S.optional(S.String),
-          endTimestamp: S.optional(S.String),
-          dimensions: S.optional(__S(736, __c23, 0)),
           timeUnit: S.optional(S.String),
-          outputFormat: S.optional(S.String),
+          startTimestamp: S.optional(S.String),
           metrics: S.optional(__S(736, __c23, 0)),
+          dimensions: S.optional(__S(736, __c23, 0)),
+          outputFormat: S.optional(S.String),
+          endTimestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1QueryMetadata" });
   }
@@ -23825,17 +23813,17 @@ function __c392(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          name: S.optional(S.String),
+          queryParams: S.optional(__S(12512, __c391, 0)),
           state: S.optional(S.String),
-          created: S.optional(S.String),
+          resultFileSize: S.optional(S.String),
+          updated: S.optional(S.String),
           resultRows: S.optional(S.String),
-          envgroupHostname: S.optional(S.String),
           executionTime: S.optional(S.String),
           result: S.optional(__S(12544, __c392, 0)),
-          updated: S.optional(S.String),
-          resultFileSize: S.optional(S.String),
-          queryParams: S.optional(__S(12512, __c391, 0)),
-          name: S.optional(S.String),
+          envgroupHostname: S.optional(S.String),
+          self: S.optional(S.String),
+          created: S.optional(S.String),
           reportDefinitionId: S.optional(S.String),
           error: S.optional(S.String),
         }),
@@ -23866,9 +23854,9 @@ function __c394(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          refers: S.optional(S.String),
           description: S.optional(S.String),
+          refers: S.optional(S.String),
+          name: S.optional(S.String),
           resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Reference" });
@@ -23882,8 +23870,8 @@ function __c395(j: number): any {
           __S(4512, __c141, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
-            name: S.optional(S.String.pipe(T.Query())),
             type: S.optional(S.String.pipe(T.Query())),
+            name: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -23900,7 +23888,7 @@ function __c396(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(12707, __c397, 3),
+          __S(12709, __c397, 5),
           S.Struct({
             securityActionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23926,40 +23914,49 @@ function __c397(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessTokens: S.optional(__S(736, __c23, 0)),
-          apiProducts: S.optional(__S(736, __c23, 0)),
-          developerApps: S.optional(__S(736, __c23, 0)),
-          botReasons: S.optional(__S(736, __c23, 0)),
-          httpMethods: S.optional(__S(736, __c23, 0)),
           regionCodes: S.optional(__S(736, __c23, 0)),
-          ipAddressRanges: S.optional(__S(736, __c23, 0)),
+          developerApps: S.optional(__S(736, __c23, 0)),
+          developers: S.optional(__S(736, __c23, 0)),
+          httpMethods: S.optional(__S(736, __c23, 0)),
+          apiProducts: S.optional(__S(736, __c23, 0)),
           asns: S.optional(__S(736, __c23, 0)),
+          botReasons: S.optional(__S(736, __c23, 0)),
+          ipAddressRanges: S.optional(__S(736, __c23, 0)),
+          accessTokens: S.optional(__S(736, __c23, 0)),
           apiKeys: S.optional(__S(736, __c23, 0)),
           userAgents: S.optional(__S(736, __c23, 0)),
-          developers: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionConditionConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(15296, __c478, 0)),
+          value: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionFlag" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionHttpHeader" });
     case 3:
+      return S.Array(__S(12706, __c397, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          deny: S.optional(__S(12704, __c397, 0)),
-          conditionConfig: S.optional(__S(12705, __c397, 1)),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          flag: S.optional(__S(12706, __c397, 2)),
+          headers: S.optional(__S(12707, __c397, 3)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionFlag" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           state: S.optional(S.String),
-          ttl: S.optional(S.String),
+          name: S.optional(S.String),
+          deny: S.optional(__S(12704, __c397, 0)),
           createTime: S.optional(S.String),
-          description: S.optional(S.String),
+          conditionConfig: S.optional(__S(12705, __c397, 1)),
+          updateTime: S.optional(S.String),
           apiProxies: S.optional(__S(736, __c23, 0)),
-          expireTime: S.optional(S.String),
           allow: S.optional(__S(12960, __c405, 0)),
+          ttl: S.optional(S.String),
+          flag: S.optional(__S(12708, __c397, 4)),
+          expireTime: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAction" });
   }
@@ -23988,11 +23985,11 @@ function __c399(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operator: S.optional(S.String),
-          name: S.optional(S.String),
-          value: S.optional(S.String),
-          aggregationFunction: S.optional(S.String),
           alias: S.optional(S.String),
+          operator: S.optional(S.String),
+          aggregationFunction: S.optional(S.String),
+          value: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportQueryMetric" });
     case 1:
@@ -24000,17 +23997,17 @@ function __c399(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mimeType: S.optional(S.String),
           displayName: S.optional(S.String),
-          reportDefinitionId: S.optional(S.String),
-          envgroupHostname: S.optional(S.String),
-          groupByTimeUnit: S.optional(S.String),
           csvDelimiter: S.optional(S.String),
           timeRange: S.optional(S.Unknown),
+          envgroupHostname: S.optional(S.String),
+          groupByTimeUnit: S.optional(S.String),
+          filter: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          dimensions: S.optional(__S(736, __c23, 0)),
+          reportDefinitionId: S.optional(S.String),
           limit: S.optional(S.Number),
           metrics: S.optional(__S(12769, __c399, 1)),
-          dimensions: S.optional(__S(736, __c23, 0)),
-          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportQuery" });
   }
@@ -24020,11 +24017,11 @@ function __c400(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          metrics: S.optional(__S(736, __c23, 0)),
+          timeUnit: S.optional(S.String),
           endTimestamp: S.optional(S.String),
           startTimestamp: S.optional(S.String),
           dimensions: S.optional(__S(736, __c23, 0)),
-          timeUnit: S.optional(S.String),
-          metrics: S.optional(__S(736, __c23, 0)),
           mimeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportMetadata" });
@@ -24042,19 +24039,19 @@ function __c401(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          created: S.optional(S.String),
-          resultFileSize: S.optional(S.String),
-          error: S.optional(S.String),
-          queryParams: S.optional(__S(12800, __c400, 0)),
-          updated: S.optional(S.String),
-          self: S.optional(S.String),
-          resultRows: S.optional(S.String),
-          executionTime: S.optional(S.String),
-          envgroupHostname: S.optional(S.String),
-          reportDefinitionId: S.optional(S.String),
-          state: S.optional(S.String),
           result: S.optional(__S(12832, __c401, 0)),
+          queryParams: S.optional(__S(12800, __c400, 0)),
+          executionTime: S.optional(S.String),
+          state: S.optional(S.String),
+          reportDefinitionId: S.optional(S.String),
+          resultFileSize: S.optional(S.String),
+          created: S.optional(S.String),
+          resultRows: S.optional(S.String),
+          displayName: S.optional(S.String),
+          envgroupHostname: S.optional(S.String),
+          updated: S.optional(S.String),
+          error: S.optional(S.String),
+          self: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReport" });
   }
@@ -24089,9 +24086,9 @@ function __c404(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(12897, __c403, 1)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
@@ -24109,11 +24106,11 @@ function __c406(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          response: S.optional(__S(12896, __c403, 0)),
           metadata: S.optional(__S(12896, __c403, 0)),
+          response: S.optional(__S(12896, __c403, 0)),
+          name: S.optional(S.String),
           error: S.optional(__S(12928, __c404, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -24125,8 +24122,8 @@ function __c407(j: number): any {
         S.Extend(
           __S(13058, __c408, 2),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             name: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -24150,28 +24147,28 @@ function __c408(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          protocols: S.optional(__S(736, __c23, 0)),
-          commonName: S.optional(__S(13056, __c408, 0)),
           trustStore: S.optional(S.String),
-          keyStore: S.optional(S.String),
-          clientAuthEnabled: S.optional(S.Boolean),
-          ciphers: S.optional(__S(736, __c23, 0)),
           ignoreValidationErrors: S.optional(S.Boolean),
-          keyAlias: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
           enforce: S.optional(S.Boolean),
+          clientAuthEnabled: S.optional(S.Boolean),
+          protocols: S.optional(__S(736, __c23, 0)),
+          keyAlias: S.optional(S.String),
+          keyStore: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          commonName: S.optional(__S(13056, __c408, 0)),
+          ciphers: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TlsInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sSLInfo: S.optional(__S(13057, __c408, 1)),
-          name: S.optional(S.String),
+          protocol: S.optional(S.String),
           host: S.optional(S.String),
           port: S.optional(S.Number),
-          isEnabled: S.optional(S.Boolean),
-          protocol: S.optional(S.String),
           description: S.optional(S.String),
+          name: S.optional(S.String),
+          isEnabled: S.optional(S.Boolean),
+          sSLInfo: S.optional(__S(13057, __c408, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TargetServer" });
   }
@@ -24200,8 +24197,8 @@ function __c410(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          samplingRate: S.optional(S.Number),
           sampler: S.optional(S.String),
+          samplingRate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TraceSamplingConfig" });
   }
@@ -24280,10 +24277,10 @@ function __c415(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          nanos: S.optional(S.Number),
           minutes: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeTimeOfDay" });
     case 1:
@@ -24298,8 +24295,8 @@ function __c415(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maintenanceChannel: S.optional(S.String),
           maintenanceWindows: S.optional(__S(13282, __c415, 2)),
+          maintenanceChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1MaintenanceUpdatePolicy" });
     case 4:
@@ -24311,32 +24308,32 @@ function __c415(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
           enabled: S.optional(S.Boolean),
+          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AccessLoggingConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String),
-          state: S.optional(S.String),
-          maintenanceUpdatePolicy: S.optional(__S(13283, __c415, 3)),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          runtimeVersion: S.optional(S.String),
-          diskEncryptionKeyName: S.optional(S.String),
-          isVersionLocked: S.optional(S.Boolean),
-          scheduledMaintenance: S.optional(__S(13284, __c415, 4)),
-          createdAt: S.optional(S.String),
-          ipRange: S.optional(S.String),
-          peeringCidrRange: S.optional(S.String),
-          consumerAcceptList: S.optional(__S(736, __c23, 0)),
-          lastModifiedAt: S.optional(S.String),
-          serviceAttachment: S.optional(S.String),
           location: S.optional(S.String),
           host: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          isVersionLocked: S.optional(S.Boolean),
           name: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          maintenanceUpdatePolicy: S.optional(__S(13283, __c415, 3)),
+          state: S.optional(S.String),
+          diskEncryptionKeyName: S.optional(S.String),
+          consumerAcceptList: S.optional(__S(736, __c23, 0)),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+          runtimeVersion: S.optional(S.String),
+          peeringCidrRange: S.optional(S.String),
+          scheduledMaintenance: S.optional(__S(13284, __c415, 4)),
+          port: S.optional(S.String),
           accessLoggingConfig: S.optional(__S(13285, __c415, 5)),
+          createdAt: S.optional(S.String),
+          ipRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Instance" });
   }
@@ -24365,9 +24362,9 @@ function __c417(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createdAt: S.optional(S.String),
           name: S.optional(S.String),
           environment: S.optional(S.String),
-          createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1InstanceAttachment" });
   }
@@ -24404,15 +24401,15 @@ function __c419(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metricLabels: S.optional(__S(13408, __c419, 0)),
-          name: S.optional(S.String),
-          startTime: S.optional(S.String),
-          verdict: S.optional(S.String),
+          treatment: S.optional(S.String),
           control: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
+          verdict: S.optional(S.String),
+          name: S.optional(S.String),
+          metricLabels: S.optional(__S(13408, __c419, 0)),
           endTime: S.optional(S.String),
-          treatment: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1CanaryEvaluation" });
   }
@@ -24441,9 +24438,9 @@ function __c421(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
           ipAddress: S.optional(S.String),
           name: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1NatAddress" });
   }
@@ -24472,7 +24469,7 @@ function __c423(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15264, __c477, 0),
+          __S(15232, __c476, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -24532,8 +24529,8 @@ function __c427(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastCreditTime: S.optional(S.String),
           balance: S.optional(__S(13632, __c426, 0)),
+          lastCreditTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupBalanceWallet" });
     case 1:
@@ -24570,46 +24567,46 @@ function __c429(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          function: S.optional(S.String),
+          property: S.optional(S.String),
+          value: S.optional(__S(15264, __c477, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1CustomReportMetric" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1ReportProperty" });
     case 1:
       return S.Array(__S(13728, __c429, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(15296, __c478, 0)),
-          property: S.optional(S.String),
+          name: S.optional(S.String),
+          function: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1ReportProperty" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1CustomReportMetric" });
     case 3:
       return S.Array(__S(13730, __c429, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String),
-          fromTime: S.optional(S.String),
-          metrics: S.optional(__S(13729, __c429, 1)),
-          filter: S.optional(S.String),
-          timeUnit: S.optional(S.String),
-          organization: S.optional(S.String),
-          properties: S.optional(__S(13731, __c429, 3)),
-          comments: S.optional(__S(736, __c23, 0)),
-          chartType: S.optional(S.String),
-          sortByCols: S.optional(__S(736, __c23, 0)),
-          displayName: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          topk: S.optional(S.String),
-          toTime: S.optional(S.String),
-          offset: S.optional(S.String),
-          name: S.optional(S.String),
-          dimensions: S.optional(__S(736, __c23, 0)),
-          createdAt: S.optional(S.String),
-          limit: S.optional(S.String),
           lastViewedAt: S.optional(S.String),
-          environment: S.optional(S.String),
+          organization: S.optional(S.String),
+          topk: S.optional(S.String),
+          timeUnit: S.optional(S.String),
+          fromTime: S.optional(S.String),
+          offset: S.optional(S.String),
+          filter: S.optional(S.String),
+          properties: S.optional(__S(13729, __c429, 1)),
+          toTime: S.optional(S.String),
+          metrics: S.optional(__S(13731, __c429, 3)),
+          comments: S.optional(__S(736, __c23, 0)),
+          displayName: S.optional(S.String),
           tags: S.optional(__S(736, __c23, 0)),
+          dimensions: S.optional(__S(736, __c23, 0)),
+          chartType: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+          name: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          environment: S.optional(S.String),
+          sortOrder: S.optional(S.String),
+          sortByCols: S.optional(__S(736, __c23, 0)),
+          limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1CustomReport" });
   }
@@ -24621,8 +24618,8 @@ function __c430(j: number): any {
         S.Extend(
           __S(13794, __c431, 2),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             securityFeedbackId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -24648,13 +24645,13 @@ function __c431(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          feedbackType: S.optional(S.String),
-          displayName: S.optional(S.String),
           feedbackContexts: S.optional(__S(13793, __c431, 1)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          feedbackType: S.optional(S.String),
+          updateTime: S.optional(S.String),
           comment: S.optional(S.String),
+          displayName: S.optional(S.String),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityFeedback" });
@@ -24667,8 +24664,8 @@ function __c432(j: number): any {
         S.Extend(
           __S(13856, __c433, 0),
           S.Struct({
-            securityMonitoringConditionId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            securityMonitoringConditionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -24685,16 +24682,16 @@ function __c433(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalDeployedResources: S.optional(S.Number),
-          scope: S.optional(S.String),
           include: S.optional(__S(800, __c25, 0)),
-          includeAllResources: S.optional(__S(12960, __c405, 0)),
           totalMonitoredResources: S.optional(S.Number),
           riskAssessmentType: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           profile: S.optional(S.String),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          totalDeployedResources: S.optional(S.Number),
+          scope: S.optional(S.String),
+          includeAllResources: S.optional(__S(12960, __c405, 0)),
           apiHubGateway: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityMonitoringCondition" });
@@ -24725,8 +24722,8 @@ function __c435(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scorePath: S.optional(S.String),
           title: S.optional(S.String),
+          scorePath: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileScoringConfig" });
@@ -24735,8 +24732,8 @@ function __c435(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attachTime: S.optional(S.String),
           environment: S.optional(S.String),
+          attachTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileEnvironment" });
     case 3:
@@ -24745,11 +24742,11 @@ function __c435(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mediation: S.optional(__S(12960, __c405, 0)),
-          mtls: S.optional(__S(12960, __c405, 0)),
+          authorization: S.optional(__S(12960, __c405, 0)),
+          threat: S.optional(__S(12960, __c405, 0)),
           abuse: S.optional(__S(12960, __c405, 0)),
           cors: S.optional(__S(12960, __c405, 0)),
-          threat: S.optional(__S(12960, __c405, 0)),
-          authorization: S.optional(__S(12960, __c405, 0)),
+          mtls: S.optional(__S(12960, __c405, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ProfileConfigCategory" });
     case 5:
@@ -24763,18 +24760,18 @@ function __c435(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          scoringConfigs: S.optional(__S(13921, __c435, 1)),
-          environments: S.optional(__S(13923, __c435, 3)),
-          revisionUpdateTime: S.optional(S.String),
-          maxScore: S.optional(S.Number),
-          profileConfig: S.optional(__S(13926, __c435, 6)),
-          revisionId: S.optional(S.String),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          minScore: S.optional(S.Number),
-          name: S.optional(S.String),
-          revisionCreateTime: S.optional(S.String),
           revisionPublishTime: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          scoringConfigs: S.optional(__S(13921, __c435, 1)),
+          revisionId: S.optional(S.String),
+          revisionUpdateTime: S.optional(S.String),
+          environments: S.optional(__S(13923, __c435, 3)),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+          profileConfig: S.optional(__S(13926, __c435, 6)),
+          maxScore: S.optional(S.Number),
+          minScore: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfile" });
   }
@@ -24784,9 +24781,9 @@ function __c436(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          securityProfileRevisionId: S.optional(S.String),
           name: S.optional(S.String),
           attachTime: S.optional(S.String),
-          securityProfileRevisionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation" });
     case 1:
@@ -24840,8 +24837,8 @@ function __c438(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(14016, __c438, 0)),
           weight: S.optional(S.String),
+          include: S.optional(__S(14016, __c438, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfig" });
     case 2:
@@ -24849,13 +24846,13 @@ function __c438(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          googleDefined: S.optional(S.Boolean),
           createTime: S.optional(S.String),
-          riskAssessmentType: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          profileAssessmentConfigs: S.optional(__S(14018, __c438, 2)),
           name: S.optional(S.String),
           description: S.optional(S.String),
+          googleDefined: S.optional(S.Boolean),
+          profileAssessmentConfigs: S.optional(__S(14018, __c438, 2)),
+          riskAssessmentType: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileV2" });
   }
@@ -24867,10 +24864,10 @@ function __c439(j: number): any {
         S.Extend(
           __S(4512, __c141, 0),
           S.Struct({
-            space: S.optional(S.String.pipe(T.Query())),
-            action: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             name: S.optional(S.String.pipe(T.Query())),
+            space: S.optional(S.String.pipe(T.Query())),
+            action: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -24887,20 +24884,20 @@ function __c440(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          contextInfo: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
+          entityMetaDataAsProperties: S.optional(__S(4480, __c140, 0)),
+          type: S.optional(S.String),
+          revision: S.optional(S.String),
+          sharedFlows: S.optional(__S(736, __c23, 0)),
           name: S.optional(S.String),
+          configurationVersion: S.optional(__S(4608, __c144, 0)),
+          resources: S.optional(__S(736, __c23, 0)),
+          resourceFiles: S.optional(__S(4577, __c143, 1)),
+          policies: S.optional(__S(736, __c23, 0)),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
-          configurationVersion: S.optional(__S(4608, __c144, 0)),
-          sharedFlows: S.optional(__S(736, __c23, 0)),
-          entityMetaDataAsProperties: S.optional(__S(4480, __c140, 0)),
-          createdAt: S.optional(S.String),
-          resourceFiles: S.optional(__S(4577, __c143, 1)),
-          type: S.optional(S.String),
-          contextInfo: S.optional(S.String),
-          policies: S.optional(__S(736, __c23, 0)),
-          resources: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SharedFlowRevision" });
   }
@@ -24929,9 +24926,9 @@ function __c442(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           id: S.optional(S.String),
           siteId: S.optional(S.String),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiCategory" });
@@ -24942,11 +24939,11 @@ function __c443(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          data: S.optional(__S(14144, __c442, 0)),
           errorCode: S.optional(S.String),
-          requestId: S.optional(S.String),
+          data: S.optional(__S(14144, __c442, 0)),
           status: S.optional(S.String),
+          requestId: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiCategoryResponse" });
   }
@@ -24975,23 +24972,23 @@ function __c445(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requireCallbackUrl: S.optional(S.Boolean),
-          imageUrl: S.optional(S.String),
-          id: S.optional(S.String),
-          anonAllowed: S.optional(S.Boolean),
-          categoryIds: S.optional(__S(736, __c23, 0)),
-          published: S.optional(S.Boolean),
-          visibility: S.optional(S.Boolean),
           apiProductName: S.optional(S.String),
-          edgeAPIProductName: S.optional(S.String),
-          modified: S.optional(S.String),
+          id: S.optional(S.String),
           graphqlSchemaDisplayName: S.optional(S.String),
+          visibility: S.optional(S.Boolean),
+          siteId: S.optional(S.String),
+          published: S.optional(S.Boolean),
+          requireCallbackUrl: S.optional(S.Boolean),
+          edgeAPIProductName: S.optional(S.String),
+          graphqlEndpointUrl: S.optional(S.String),
+          anonAllowed: S.optional(S.Boolean),
+          graphqlSchema: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+          modified: S.optional(S.String),
+          specId: S.optional(S.String),
+          categoryIds: S.optional(__S(736, __c23, 0)),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          graphqlEndpointUrl: S.optional(S.String),
-          siteId: S.optional(S.String),
-          graphqlSchema: S.optional(S.String),
-          specId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiDoc" });
   }
@@ -25001,10 +24998,10 @@ function __c446(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorCode: S.optional(S.String),
-          status: S.optional(S.String),
-          data: S.optional(__S(14240, __c445, 0)),
           requestId: S.optional(S.String),
+          data: S.optional(__S(14240, __c445, 0)),
+          status: S.optional(S.String),
+          errorCode: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiDocResponse" });
@@ -25017,8 +25014,8 @@ function __c447(j: number): any {
         S.Extend(
           __S(14336, __c448, 0),
           S.Struct({
-            spaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            spaceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -25035,10 +25032,10 @@ function __c448(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Space" });
   }
@@ -25067,8 +25064,8 @@ function __c450(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          balance: S.optional(__S(13632, __c426, 0)),
           lastCreditTime: S.optional(S.String),
+          balance: S.optional(__S(13632, __c426, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeveloperBalanceWallet" });
     case 1:
@@ -25085,8 +25082,15 @@ function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          transactionAmount: S.optional(__S(13632, __c426, 0)),
+          transactionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1CreditAppGroupBalanceRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(14464, __c452, 0),
+          __S(14432, __c451, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -25108,12 +25112,8 @@ function __c452(j: number): any {
           transactionId: S.optional(S.String),
           transactionAmount: S.optional(__S(13632, __c426, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1CreditAppGroupBalanceRequest" });
-  }
-}
-function __c453(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "GoogleCloudApigeeV1CreditDeveloperBalanceRequest" });
+    case 1:
       return S.suspend(() =>
         S.Extend(
           __S(14464, __c452, 0),
@@ -25130,7 +25130,7 @@ function __c453(j: number): any {
       ).annotate({ identifier: "CreditOrganizationsDevelopersBalanceRequest" });
   }
 }
-function __c454(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25146,7 +25146,7 @@ function __c454(j: number): any {
       ).annotate({ identifier: "CsrOrganizationsEnvironmentsKeystoresAliasesRequest" });
   }
 }
-function __c455(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25164,7 +25164,7 @@ function __c455(j: number): any {
       });
   }
 }
-function __c456(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25181,7 +25181,7 @@ function __c456(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsRequest" });
   }
 }
-function __c457(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25197,7 +25197,7 @@ function __c457(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAnalyticsDatastoresRequest" });
   }
 }
-function __c458(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25213,7 +25213,7 @@ function __c458(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApimServiceExtensionsRequest" });
   }
 }
-function __c459(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25229,7 +25229,7 @@ function __c459(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApiproductsRequest" });
   }
 }
-function __c460(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25245,7 +25245,7 @@ function __c460(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApiproductsAttributesRequest" });
   }
 }
-function __c461(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25261,12 +25261,12 @@ function __c461(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApiproductsRateplansRequest" });
   }
 }
-function __c462(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14816, __c463, 0),
+          __S(14784, __c462, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -25278,20 +25278,20 @@ function __c462(j: number): any {
       });
   }
 }
-function __c463(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continueOnError: S.optional(S.Boolean),
-          description: S.optional(S.String),
           flowHookPoint: S.optional(S.String),
+          description: S.optional(S.String),
+          continueOnError: S.optional(S.Boolean),
           sharedFlow: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1FlowHook" });
   }
 }
-function __c464(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25307,36 +25307,36 @@ function __c464(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApisRequest" });
   }
 }
+function __c464(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subType: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1EntityMetadata" });
+  }
+}
 function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          subType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1EntityMetadata" });
-  }
-}
-function __c466(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          name: S.optional(S.String),
+          latestRevisionId: S.optional(S.String),
+          metaData: S.optional(__S(14848, __c464, 0)),
           revision: S.optional(__S(736, __c23, 0)),
           readOnly: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          metaData: S.optional(__S(14880, __c465, 0)),
-          space: S.optional(S.String),
-          latestRevisionId: S.optional(S.String),
           apiProxyType: S.optional(S.String),
           labels: S.optional(__S(4480, __c140, 0)),
+          space: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiProxy" });
   }
 }
-function __c467(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25352,7 +25352,7 @@ function __c467(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsRequest" });
   }
 }
-function __c468(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25368,7 +25368,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsEntriesRequest" });
   }
 }
-function __c469(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25384,7 +25384,7 @@ function __c469(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApisRevisionsRequest" });
   }
 }
-function __c470(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25400,7 +25400,7 @@ function __c470(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAppgroupsRequest" });
   }
 }
-function __c471(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25416,7 +25416,7 @@ function __c471(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsRequest" });
   }
 }
-function __c472(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25432,7 +25432,7 @@ function __c472(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysRequest" });
   }
 }
-function __c473(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25448,7 +25448,7 @@ function __c473(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest" });
   }
 }
-function __c474(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25464,7 +25464,7 @@ function __c474(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDatacollectorsRequest" });
   }
 }
-function __c475(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25480,12 +25480,12 @@ function __c475(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersRequest" });
   }
 }
-function __c476(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15328, __c479, 0),
+          __S(15296, __c478, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -25499,34 +25499,34 @@ function __c476(j: number): any {
       ).annotate({ identifier: "AttributesOrganizationsApiproductsRequest" });
   }
 }
-function __c477(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           name: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Attribute" });
+  }
+}
+function __c477(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(15232, __c476, 0));
   }
 }
 function __c478(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(15264, __c477, 0));
-  }
-}
-function __c479(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          attribute: S.optional(__S(15296, __c478, 0)),
+          attribute: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Attributes" });
   }
 }
-function __c480(j: number): any {
+function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25542,7 +25542,7 @@ function __c480(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsRequest" });
   }
 }
-function __c481(j: number): any {
+function __c480(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25558,7 +25558,7 @@ function __c481(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsAttributesRequest" });
   }
 }
-function __c482(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25574,7 +25574,7 @@ function __c482(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysRequest" });
   }
 }
-function __c483(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25590,7 +25590,7 @@ function __c483(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysApiproductsRequest" });
   }
 }
-function __c484(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25606,7 +25606,7 @@ function __c484(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDevelopersAttributesRequest" });
   }
 }
-function __c485(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25622,7 +25622,7 @@ function __c485(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsDnsZonesRequest" });
   }
 }
-function __c486(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25638,7 +25638,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsEndpointAttachmentsRequest" });
   }
 }
-function __c487(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25654,7 +25654,7 @@ function __c487(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsEnvgroupsRequest" });
   }
 }
-function __c488(j: number): any {
+function __c487(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25670,7 +25670,7 @@ function __c488(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsEnvgroupsAttachmentsRequest" });
   }
 }
-function __c489(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

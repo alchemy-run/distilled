@@ -93,275 +93,6 @@ export interface CancelProjectsLocationsOsPolicyAssignmentsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type OSPolicyAssignmentRolloutStateEnum =
-  | "ROLLOUT_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "CANCELLING"
-  | "CANCELLED"
-  | "SUCCEEDED";
-export type OSPolicyModeEnum = "MODE_UNSPECIFIED" | "VALIDATION" | "ENFORCEMENT";
-/** Filtering criteria to select VMs based on OS details. */
-export interface OSPolicyOSFilter {
-  /** This should match OS short name emitted by the OS inventory agent. An empty value matches any OS. */
-  osShortName?: string | undefined;
-  /** This value should match the version emitted by the OS inventory agent. Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` */
-  osVersion?: string | undefined;
-}
-/** Filtering criteria to select VMs based on inventory details. */
-export interface OSPolicyInventoryFilter {
-  /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
-  osVersion?: string | undefined;
-  /** Required. The OS short name */
-  osShortName?: string | undefined;
-}
-export type OSPolicyInventoryFilterList = Array<OSPolicyInventoryFilter>;
-/** Specifies a file available as a Cloud Storage Object. */
-export interface OSPolicyResourceFileGcs {
-  /** Required. Bucket of the Cloud Storage object. */
-  bucket?: string | undefined;
-  /** Generation number of the Cloud Storage object. */
-  generation?: string | undefined;
-  /** Required. Name of the Cloud Storage object. */
-  object?: string | undefined;
-}
-/** Specifies a file available via some URI. */
-export interface OSPolicyResourceFileRemote {
-  /** SHA256 checksum of the remote file. */
-  sha256Checksum?: string | undefined;
-  /** Required. URI from which to fetch the object. It should contain both the protocol and path following the format `{protocol}://{location}`. */
-  uri?: string | undefined;
-}
-/** A remote or local file. */
-export interface OSPolicyResourceFile {
-  /** Defaults to false. When false, files are subject to validations based on the file type: Remote: A checksum must be specified. Cloud Storage: An object generation number must be specified. */
-  allowInsecure?: boolean | undefined;
-  /** A Cloud Storage object. */
-  gcs?: OSPolicyResourceFileGcs | undefined;
-  /** A generic remote file. */
-  remote?: OSPolicyResourceFileRemote | undefined;
-  /** A local path within the VM to use. */
-  localPath?: string | undefined;
-}
-/** A deb package file. dpkg packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceDeb {
-  /** Whether dependencies should also be installed. - install when false: `dpkg -i package` - install when true: `apt-get update && apt-get -y install package.deb` */
-  pullDeps?: boolean | undefined;
-  /** Required. A deb package. */
-  source?: OSPolicyResourceFile | undefined;
-}
-/** An RPM package file. RPM packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceRPM {
-  /** Required. An rpm package. */
-  source?: OSPolicyResourceFile | undefined;
-  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
-  pullDeps?: boolean | undefined;
-}
-/** A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package` */
-export interface OSPolicyResourcePackageResourceZypper {
-  /** Required. Package name. */
-  name?: string | undefined;
-}
-/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
-export type OSPolicyResourcePackageResourceAPT = OSPolicyResourcePackageResourceZypper;
-/** A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package` */
-export type OSPolicyResourcePackageResourceYUM = OSPolicyResourcePackageResourceZypper;
-/** A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package` */
-export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceZypper;
-export type StringList = Array<string>;
-/** An MSI package. MSI packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceMSI {
-  /** Additional properties to use during installation. This should be in the format of Property=Setting. Appended to the defaults of `ACTION=INSTALL REBOOT=ReallySuppress`. */
-  properties?: StringList | undefined;
-  /** Required. The MSI package. */
-  source?: OSPolicyResourceFile | undefined;
-}
-export type OSPolicyResourcePackageResourceDesiredStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "INSTALLED"
-  | "REMOVED";
-/** A resource that manages a system package. */
-export interface OSPolicyResourcePackageResource {
-  /** A deb package file. */
-  deb?: OSPolicyResourcePackageResourceDeb | undefined;
-  /** An rpm package file. */
-  rpm?: OSPolicyResourcePackageResourceRPM | undefined;
-  /** A package managed by Zypper. */
-  zypper?: OSPolicyResourcePackageResourceZypper | undefined;
-  /** A package managed by Apt. */
-  apt?: OSPolicyResourcePackageResourceZypper | undefined;
-  /** A package managed by YUM. */
-  yum?: OSPolicyResourcePackageResourceZypper | undefined;
-  /** A package managed by GooGet. */
-  googet?: OSPolicyResourcePackageResourceZypper | undefined;
-  /** An MSI package. */
-  msi?: OSPolicyResourcePackageResourceMSI | undefined;
-  /** Required. The desired state the agent should maintain for this package. */
-  desiredState?: OSPolicyResourcePackageResourceDesiredStateEnum | (string & {}) | undefined;
-}
-export type OSPolicyResourceExecResourceExecInterpreterEnum =
-  | "INTERPRETER_UNSPECIFIED"
-  | "NONE"
-  | "SHELL"
-  | "POWERSHELL";
-/** A file or script to execute. */
-export interface OSPolicyResourceExecResourceExec {
-  /** Required. The script interpreter to use. */
-  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
-  /** Optional arguments to pass to the source during execution. */
-  args?: StringList | undefined;
-  /** An inline script. The size of the script is limited to 32KiB. */
-  script?: string | undefined;
-  /** Only recorded for enforce Exec. Path to an output file (that is created by this Exec) whose content will be recorded in OSPolicyResourceCompliance after a successful run. Absence or failure to read this file will result in this ExecResource being non-compliant. Output file size is limited to 100K bytes. */
-  outputFilePath?: string | undefined;
-  /** A remote or local file. */
-  file?: OSPolicyResourceFile | undefined;
-}
-/** A resource that allows executing scripts on the VM. The `ExecResource` has 2 stages: `validate` and `enforce` and both stages accept a script as an argument to execute. When the `ExecResource` is applied by the agent, it first executes the script in the `validate` stage. The `validate` stage can signal that the `ExecResource` is already in the desired state by returning an exit code of `100`. If the `ExecResource` is not in the desired state, it should return an exit code of `101`. Any other exit code returned by this stage is considered an error. If the `ExecResource` is not in the desired state based on the exit code from the `validate` stage, the agent proceeds to execute the script from the `enforce` stage. If the `ExecResource` is already in the desired state, the `enforce` stage will not be run. Similar to `validate` stage, the `enforce` stage should return an exit code of `100` to indicate that the resource in now in its desired state. Any other exit code is considered an error. NOTE: An exit code of `100` was chosen over `0` (and `101` vs `1`) to have an explicit indicator of `in desired state`, `not in desired state` and errors. Because, for example, Powershell will always return an exit code of `0` unless an `exit` statement is provided in the script. So, for reasons of consistency and being explicit, exit codes `100` and `101` were chosen. */
-export interface OSPolicyResourceExecResource {
-  /** Required. What to run to validate this resource is in the desired state. An exit code of 100 indicates "in desired state", and exit code of 101 indicates "not in desired state". Any other exit code indicates a failure running validate. */
-  validate?: OSPolicyResourceExecResourceExec | undefined;
-  /** What to run to bring this resource into the desired state. An exit code of 100 indicates "success", any other exit code indicates a failure running enforce. */
-  enforce?: OSPolicyResourceExecResourceExec | undefined;
-}
-export type OSPolicyResourceFileResourceStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "PRESENT"
-  | "ABSENT"
-  | "CONTENTS_MATCH";
-/** A resource that manages the state of a file. */
-export interface OSPolicyResourceFileResource {
-  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
-  permissions?: string | undefined;
-  /** A file with this content. The size of the content is limited to 32KiB. */
-  content?: string | undefined;
-  /** Required. Desired state of the file. */
-  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
-  /** A remote or local source. */
-  file?: OSPolicyResourceFile | undefined;
-  /** Required. The absolute path of the file within the VM. */
-  path?: string | undefined;
-}
-/** Represents a Goo package repository. These are added to a repo file that is managed at `C:/ProgramData/GooGet/repos/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceGooRepository {
-  /** Required. The url of the repository. */
-  url?: string | undefined;
-  /** Required. The name of the repository. */
-  name?: string | undefined;
-}
-export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
-  | "ARCHIVE_TYPE_UNSPECIFIED"
-  | "DEB"
-  | "DEB_SRC";
-/** Represents a single apt package repository. These will be added to a repo file that will be managed at `/etc/apt/sources.list.d/google_osconfig.list`. */
-export interface OSPolicyResourceRepositoryResourceAptRepository {
-  /** URI of the key file for this repository. The agent maintains a keyring at `/etc/apt/trusted.gpg.d/osconfig_agent_managed.gpg`. */
-  gpgKey?: string | undefined;
-  /** Required. URI for this repository. */
-  uri?: string | undefined;
-  /** Required. Distribution of this repository. */
-  distribution?: string | undefined;
-  /** Required. Type of archive files in this repository. */
-  archiveType?:
-    | OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum
-    | (string & {})
-    | undefined;
-  /** Required. List of components for this repository. Must contain at least one item. */
-  components?: StringList | undefined;
-}
-/** Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceYumRepository {
-  /** Required. A one word, unique name for this repository. This is the `repo id` in the yum config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for resource conflicts. */
-  id?: string | undefined;
-  /** The display name of the repository. */
-  displayName?: string | undefined;
-  /** Required. The location of the repository directory. */
-  baseUrl?: string | undefined;
-  /** URIs of GPG keys. */
-  gpgKeys?: StringList | undefined;
-}
-/** Represents a single zypper package repository. These are added to a repo file that is managed at `/etc/zypp/repos.d/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceZypperRepository {
-  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
-  id?: string | undefined;
-  /** The display name of the repository. */
-  displayName?: string | undefined;
-  /** Required. The location of the repository directory. */
-  baseUrl?: string | undefined;
-  /** URIs of GPG keys. */
-  gpgKeys?: StringList | undefined;
-}
-/** A resource that manages a package repository. */
-export interface OSPolicyResourceRepositoryResource {
-  /** A Goo Repository. */
-  goo?: OSPolicyResourceRepositoryResourceGooRepository | undefined;
-  /** An Apt Repository. */
-  apt?: OSPolicyResourceRepositoryResourceAptRepository | undefined;
-  /** A Yum Repository. */
-  yum?: OSPolicyResourceRepositoryResourceYumRepository | undefined;
-  /** A Zypper Repository. */
-  zypper?: OSPolicyResourceRepositoryResourceZypperRepository | undefined;
-}
-/** An OS policy resource is used to define the desired state configuration and provides a specific functionality like installing/removing packages, executing a script etc. The system ensures that resources are always in their desired state by taking necessary actions if they have drifted from their desired state. */
-export interface OSPolicyResource {
-  /** Package resource */
-  pkg?: OSPolicyResourcePackageResource | undefined;
-  /** Exec resource */
-  exec?: OSPolicyResourceExecResource | undefined;
-  /** File resource */
-  file?: OSPolicyResourceFileResource | undefined;
-  /** Package repository resource */
-  repository?: OSPolicyResourceRepositoryResource | undefined;
-  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
-  id?: string | undefined;
-}
-export type OSPolicyResourceList = Array<OSPolicyResource>;
-/** Resource groups provide a mechanism to group OS policy resources. Resource groups enable OS policy authors to create a single OS policy to be applied to VMs running different operating Systems. When the OS policy is applied to a target VM, the appropriate resource group within the OS policy is selected based on the `OSFilter` specified within the resource group. */
-export interface OSPolicyResourceGroup {
-  /** Deprecated. Use the `inventory_filters` field instead. Used to specify the OS filter for a resource group */
-  osFilter?: OSPolicyOSFilter | undefined;
-  /** List of inventory filters for the resource group. The resources in this resource group are applied to the target VM if it satisfies at least one of the following inventory filters. For example, to apply this resource group to VMs running either `RHEL` or `CentOS` operating systems, specify 2 items for the list with following values: inventory_filters[0].os_short_name='rhel' and inventory_filters[1].os_short_name='centos' If the list is empty, this resource group will be applied to the target VM unconditionally. */
-  inventoryFilters?: OSPolicyInventoryFilterList | undefined;
-  /** Required. List of resources configured for this resource group. The resources are executed in the exact order specified here. */
-  resources?: OSPolicyResourceList | undefined;
-}
-export type OSPolicyResourceGroupList = Array<OSPolicyResourceGroup>;
-/** An OS policy defines the desired state configuration for a VM. */
-export interface OSPolicy {
-  /** Required. Policy mode */
-  mode?: OSPolicyModeEnum | (string & {}) | undefined;
-  /** Required. The id of the OS policy with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the assignment. */
-  id?: string | undefined;
-  /** Policy description. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
-  /** Required. List of resource groups for the policy. For a particular VM, resource groups are evaluated in the order specified and the first resource group that is applicable is selected and the rest are ignored. If none of the resource groups are applicable for a VM, the VM is considered to be non-compliant w.r.t this policy. This behavior can be toggled by the flag `allow_no_resource_group_match` */
-  resourceGroups?: OSPolicyResourceGroupList | undefined;
-  /** This flag determines the OS policy compliance status when none of the resource groups within the policy are applicable for a VM. Set this value to `true` if the policy needs to be reported as compliant even if the policy has nothing to validate or enforce. */
-  allowNoResourceGroupMatch?: boolean | undefined;
-}
-export type OSPolicyList = Array<OSPolicy>;
-/** VM inventory details. */
-export type OSPolicyAssignmentInstanceFilterInventory = OSPolicyInventoryFilter;
-export type OSPolicyAssignmentInstanceFilterInventoryList = Array<OSPolicyInventoryFilter>;
-export type StringMap = { [key: string]: string | undefined };
-/** Message representing label set. * A label is a key value pair set for a VM. * A LabelSet is a set of labels. * Labels within a LabelSet are ANDed. In other words, a LabelSet is applicable for a VM only if it matches all the labels in the LabelSet. * Example: A LabelSet with 2 labels: `env=prod` and `type=webserver` will only be applicable for those VMs with both labels present. */
-export interface OSPolicyAssignmentLabelSet {
-  /** Labels are identified by key/value pairs in this map. A VM should contain all the key/value pairs specified in this map to be selected. */
-  labels?: StringMap | undefined;
-}
-export type OSPolicyAssignmentLabelSetList = Array<OSPolicyAssignmentLabelSet>;
-/** Filters to select target VMs for an assignment. If more than one filter criteria is specified below, a VM will be selected if and only if it satisfies all of them. */
-export interface OSPolicyAssignmentInstanceFilter {
-  /** Deprecated. Use the `inventories` field instead. A VM is selected if it's OS short name matches with any of the values provided in this list. */
-  osShortNames?: StringList | undefined;
-  /** List of inventories to select VMs. A VM is selected if its inventory data matches at least one of the following inventories. */
-  inventories?: OSPolicyAssignmentInstanceFilterInventoryList | undefined;
-  /** List of label sets used for VM exclusion. If the list has more than one label set, the VM is excluded if any of the label sets are applicable for the VM. */
-  exclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
-  /** Target all VMs in the project. If true, no other criteria is permitted. */
-  all?: boolean | undefined;
-  /** List of label sets used for VM inclusion. If the list has more than one `LabelSet`, the VM is included if any of the label sets are applicable for the VM. */
-  inclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
-}
 /** Message encapsulating a value that can be either absolute ("fixed") or relative ("percent") to a value. */
 export interface FixedOrPercent {
   /** Specifies a fixed value. */
@@ -376,53 +107,328 @@ export interface OSPolicyAssignmentRollout {
   /** Required. This determines the minimum duration of time to wait after the configuration changes are applied through the current rollout. A VM continues to count towards the `disruption_budget` at least until this duration of time has passed after configuration changes are applied. */
   minWaitDuration?: string | undefined;
 }
+export type OSPolicyAssignmentRolloutStateEnum =
+  | "ROLLOUT_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "CANCELLING"
+  | "CANCELLED"
+  | "SUCCEEDED";
+/** Filtering criteria to select VMs based on inventory details. */
+export interface OSPolicyInventoryFilter {
+  /** Required. The OS short name */
+  osShortName?: string | undefined;
+  /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
+  osVersion?: string | undefined;
+}
+export type OSPolicyInventoryFilterList = Array<OSPolicyInventoryFilter>;
+/** Represents a Goo package repository. These are added to a repo file that is managed at `C:/ProgramData/GooGet/repos/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceGooRepository {
+  /** Required. The url of the repository. */
+  url?: string | undefined;
+  /** Required. The name of the repository. */
+  name?: string | undefined;
+}
+export type StringList = Array<string>;
+export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
+  | "ARCHIVE_TYPE_UNSPECIFIED"
+  | "DEB"
+  | "DEB_SRC";
+/** Represents a single apt package repository. These will be added to a repo file that will be managed at `/etc/apt/sources.list.d/google_osconfig.list`. */
+export interface OSPolicyResourceRepositoryResourceAptRepository {
+  /** Required. URI for this repository. */
+  uri?: string | undefined;
+  /** Required. List of components for this repository. Must contain at least one item. */
+  components?: StringList | undefined;
+  /** Required. Type of archive files in this repository. */
+  archiveType?:
+    | OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum
+    | (string & {})
+    | undefined;
+  /** Required. Distribution of this repository. */
+  distribution?: string | undefined;
+  /** URI of the key file for this repository. The agent maintains a keyring at `/etc/apt/trusted.gpg.d/osconfig_agent_managed.gpg`. */
+  gpgKey?: string | undefined;
+}
+/** Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceYumRepository {
+  /** Required. The location of the repository directory. */
+  baseUrl?: string | undefined;
+  /** The display name of the repository. */
+  displayName?: string | undefined;
+  /** Required. A one word, unique name for this repository. This is the `repo id` in the yum config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for resource conflicts. */
+  id?: string | undefined;
+  /** URIs of GPG keys. */
+  gpgKeys?: StringList | undefined;
+}
+/** Represents a single zypper package repository. These are added to a repo file that is managed at `/etc/zypp/repos.d/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceZypperRepository {
+  /** Required. The location of the repository directory. */
+  baseUrl?: string | undefined;
+  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
+  id?: string | undefined;
+  /** The display name of the repository. */
+  displayName?: string | undefined;
+  /** URIs of GPG keys. */
+  gpgKeys?: StringList | undefined;
+}
+/** A resource that manages a package repository. */
+export interface OSPolicyResourceRepositoryResource {
+  /** A Goo Repository. */
+  goo?: OSPolicyResourceRepositoryResourceGooRepository | undefined;
+  /** An Apt Repository. */
+  apt?: OSPolicyResourceRepositoryResourceAptRepository | undefined;
+  /** A Yum Repository. */
+  yum?: OSPolicyResourceRepositoryResourceYumRepository | undefined;
+  /** A Zypper Repository. */
+  zypper?: OSPolicyResourceRepositoryResourceZypperRepository | undefined;
+}
+/** A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package` */
+export interface OSPolicyResourcePackageResourceZypper {
+  /** Required. Package name. */
+  name?: string | undefined;
+}
+/** A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package` */
+export type OSPolicyResourcePackageResourceYUM = OSPolicyResourcePackageResourceZypper;
+/** Specifies a file available as a Cloud Storage Object. */
+export interface OSPolicyResourceFileGcs {
+  /** Generation number of the Cloud Storage object. */
+  generation?: string | undefined;
+  /** Required. Bucket of the Cloud Storage object. */
+  bucket?: string | undefined;
+  /** Required. Name of the Cloud Storage object. */
+  object?: string | undefined;
+}
+/** Specifies a file available via some URI. */
+export interface OSPolicyResourceFileRemote {
+  /** Required. URI from which to fetch the object. It should contain both the protocol and path following the format `{protocol}://{location}`. */
+  uri?: string | undefined;
+  /** SHA256 checksum of the remote file. */
+  sha256Checksum?: string | undefined;
+}
+/** A remote or local file. */
+export interface OSPolicyResourceFile {
+  /** Defaults to false. When false, files are subject to validations based on the file type: Remote: A checksum must be specified. Cloud Storage: An object generation number must be specified. */
+  allowInsecure?: boolean | undefined;
+  /** A local path within the VM to use. */
+  localPath?: string | undefined;
+  /** A Cloud Storage object. */
+  gcs?: OSPolicyResourceFileGcs | undefined;
+  /** A generic remote file. */
+  remote?: OSPolicyResourceFileRemote | undefined;
+}
+/** An RPM package file. RPM packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceRPM {
+  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
+  pullDeps?: boolean | undefined;
+  /** Required. An rpm package. */
+  source?: OSPolicyResourceFile | undefined;
+}
+/** An MSI package. MSI packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceMSI {
+  /** Additional properties to use during installation. This should be in the format of Property=Setting. Appended to the defaults of `ACTION=INSTALL REBOOT=ReallySuppress`. */
+  properties?: StringList | undefined;
+  /** Required. The MSI package. */
+  source?: OSPolicyResourceFile | undefined;
+}
+/** A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package` */
+export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceZypper;
+export type OSPolicyResourcePackageResourceDesiredStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "INSTALLED"
+  | "REMOVED";
+/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
+export type OSPolicyResourcePackageResourceAPT = OSPolicyResourcePackageResourceZypper;
+/** A deb package file. dpkg packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceDeb {
+  /** Required. A deb package. */
+  source?: OSPolicyResourceFile | undefined;
+  /** Whether dependencies should also be installed. - install when false: `dpkg -i package` - install when true: `apt-get update && apt-get -y install package.deb` */
+  pullDeps?: boolean | undefined;
+}
+/** A resource that manages a system package. */
+export interface OSPolicyResourcePackageResource {
+  /** A package managed by Zypper. */
+  zypper?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** A package managed by YUM. */
+  yum?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** An rpm package file. */
+  rpm?: OSPolicyResourcePackageResourceRPM | undefined;
+  /** An MSI package. */
+  msi?: OSPolicyResourcePackageResourceMSI | undefined;
+  /** A package managed by GooGet. */
+  googet?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** Required. The desired state the agent should maintain for this package. */
+  desiredState?: OSPolicyResourcePackageResourceDesiredStateEnum | (string & {}) | undefined;
+  /** A package managed by Apt. */
+  apt?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** A deb package file. */
+  deb?: OSPolicyResourcePackageResourceDeb | undefined;
+}
+export type OSPolicyResourceExecResourceExecInterpreterEnum =
+  | "INTERPRETER_UNSPECIFIED"
+  | "NONE"
+  | "SHELL"
+  | "POWERSHELL";
+/** A file or script to execute. */
+export interface OSPolicyResourceExecResourceExec {
+  /** Only recorded for enforce Exec. Path to an output file (that is created by this Exec) whose content will be recorded in OSPolicyResourceCompliance after a successful run. Absence or failure to read this file will result in this ExecResource being non-compliant. Output file size is limited to 100K bytes. */
+  outputFilePath?: string | undefined;
+  /** Optional arguments to pass to the source during execution. */
+  args?: StringList | undefined;
+  /** Required. The script interpreter to use. */
+  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
+  /** A remote or local file. */
+  file?: OSPolicyResourceFile | undefined;
+  /** An inline script. The size of the script is limited to 32KiB. */
+  script?: string | undefined;
+}
+/** A resource that allows executing scripts on the VM. The `ExecResource` has 2 stages: `validate` and `enforce` and both stages accept a script as an argument to execute. When the `ExecResource` is applied by the agent, it first executes the script in the `validate` stage. The `validate` stage can signal that the `ExecResource` is already in the desired state by returning an exit code of `100`. If the `ExecResource` is not in the desired state, it should return an exit code of `101`. Any other exit code returned by this stage is considered an error. If the `ExecResource` is not in the desired state based on the exit code from the `validate` stage, the agent proceeds to execute the script from the `enforce` stage. If the `ExecResource` is already in the desired state, the `enforce` stage will not be run. Similar to `validate` stage, the `enforce` stage should return an exit code of `100` to indicate that the resource in now in its desired state. Any other exit code is considered an error. NOTE: An exit code of `100` was chosen over `0` (and `101` vs `1`) to have an explicit indicator of `in desired state`, `not in desired state` and errors. Because, for example, Powershell will always return an exit code of `0` unless an `exit` statement is provided in the script. So, for reasons of consistency and being explicit, exit codes `100` and `101` were chosen. */
+export interface OSPolicyResourceExecResource {
+  /** What to run to bring this resource into the desired state. An exit code of 100 indicates "success", any other exit code indicates a failure running enforce. */
+  enforce?: OSPolicyResourceExecResourceExec | undefined;
+  /** Required. What to run to validate this resource is in the desired state. An exit code of 100 indicates "in desired state", and exit code of 101 indicates "not in desired state". Any other exit code indicates a failure running validate. */
+  validate?: OSPolicyResourceExecResourceExec | undefined;
+}
+export type OSPolicyResourceFileResourceStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "PRESENT"
+  | "ABSENT"
+  | "CONTENTS_MATCH";
+/** A resource that manages the state of a file. */
+export interface OSPolicyResourceFileResource {
+  /** Required. The absolute path of the file within the VM. */
+  path?: string | undefined;
+  /** A file with this content. The size of the content is limited to 32KiB. */
+  content?: string | undefined;
+  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
+  permissions?: string | undefined;
+  /** A remote or local source. */
+  file?: OSPolicyResourceFile | undefined;
+  /** Required. Desired state of the file. */
+  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
+}
+/** An OS policy resource is used to define the desired state configuration and provides a specific functionality like installing/removing packages, executing a script etc. The system ensures that resources are always in their desired state by taking necessary actions if they have drifted from their desired state. */
+export interface OSPolicyResource {
+  /** Package repository resource */
+  repository?: OSPolicyResourceRepositoryResource | undefined;
+  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
+  id?: string | undefined;
+  /** Package resource */
+  pkg?: OSPolicyResourcePackageResource | undefined;
+  /** Exec resource */
+  exec?: OSPolicyResourceExecResource | undefined;
+  /** File resource */
+  file?: OSPolicyResourceFileResource | undefined;
+}
+export type OSPolicyResourceList = Array<OSPolicyResource>;
+/** Filtering criteria to select VMs based on OS details. */
+export interface OSPolicyOSFilter {
+  /** This should match OS short name emitted by the OS inventory agent. An empty value matches any OS. */
+  osShortName?: string | undefined;
+  /** This value should match the version emitted by the OS inventory agent. Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` */
+  osVersion?: string | undefined;
+}
+/** Resource groups provide a mechanism to group OS policy resources. Resource groups enable OS policy authors to create a single OS policy to be applied to VMs running different operating Systems. When the OS policy is applied to a target VM, the appropriate resource group within the OS policy is selected based on the `OSFilter` specified within the resource group. */
+export interface OSPolicyResourceGroup {
+  /** List of inventory filters for the resource group. The resources in this resource group are applied to the target VM if it satisfies at least one of the following inventory filters. For example, to apply this resource group to VMs running either `RHEL` or `CentOS` operating systems, specify 2 items for the list with following values: inventory_filters[0].os_short_name='rhel' and inventory_filters[1].os_short_name='centos' If the list is empty, this resource group will be applied to the target VM unconditionally. */
+  inventoryFilters?: OSPolicyInventoryFilterList | undefined;
+  /** Required. List of resources configured for this resource group. The resources are executed in the exact order specified here. */
+  resources?: OSPolicyResourceList | undefined;
+  /** Deprecated. Use the `inventory_filters` field instead. Used to specify the OS filter for a resource group */
+  osFilter?: OSPolicyOSFilter | undefined;
+}
+export type OSPolicyResourceGroupList = Array<OSPolicyResourceGroup>;
+export type OSPolicyModeEnum = "MODE_UNSPECIFIED" | "VALIDATION" | "ENFORCEMENT";
+/** An OS policy defines the desired state configuration for a VM. */
+export interface OSPolicy {
+  /** Required. The id of the OS policy with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the assignment. */
+  id?: string | undefined;
+  /** Required. List of resource groups for the policy. For a particular VM, resource groups are evaluated in the order specified and the first resource group that is applicable is selected and the rest are ignored. If none of the resource groups are applicable for a VM, the VM is considered to be non-compliant w.r.t this policy. This behavior can be toggled by the flag `allow_no_resource_group_match` */
+  resourceGroups?: OSPolicyResourceGroupList | undefined;
+  /** Required. Policy mode */
+  mode?: OSPolicyModeEnum | (string & {}) | undefined;
+  /** Policy description. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
+  /** This flag determines the OS policy compliance status when none of the resource groups within the policy are applicable for a VM. Set this value to `true` if the policy needs to be reported as compliant even if the policy has nothing to validate or enforce. */
+  allowNoResourceGroupMatch?: boolean | undefined;
+}
+export type OSPolicyList = Array<OSPolicy>;
+export type StringMap = { [key: string]: string | undefined };
+/** Message representing label set. * A label is a key value pair set for a VM. * A LabelSet is a set of labels. * Labels within a LabelSet are ANDed. In other words, a LabelSet is applicable for a VM only if it matches all the labels in the LabelSet. * Example: A LabelSet with 2 labels: `env=prod` and `type=webserver` will only be applicable for those VMs with both labels present. */
+export interface OSPolicyAssignmentLabelSet {
+  /** Labels are identified by key/value pairs in this map. A VM should contain all the key/value pairs specified in this map to be selected. */
+  labels?: StringMap | undefined;
+}
+export type OSPolicyAssignmentLabelSetList = Array<OSPolicyAssignmentLabelSet>;
+/** VM inventory details. */
+export interface OSPolicyAssignmentInstanceFilterInventory {
+  /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
+  osVersion?: string | undefined;
+  /** Required. The OS short name */
+  osShortName?: string | undefined;
+}
+export type OSPolicyAssignmentInstanceFilterInventoryList =
+  Array<OSPolicyAssignmentInstanceFilterInventory>;
+/** Filters to select target VMs for an assignment. If more than one filter criteria is specified below, a VM will be selected if and only if it satisfies all of them. */
+export interface OSPolicyAssignmentInstanceFilter {
+  /** Target all VMs in the project. If true, no other criteria is permitted. */
+  all?: boolean | undefined;
+  /** List of label sets used for VM inclusion. If the list has more than one `LabelSet`, the VM is included if any of the label sets are applicable for the VM. */
+  inclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
+  /** List of inventories to select VMs. A VM is selected if its inventory data matches at least one of the following inventories. */
+  inventories?: OSPolicyAssignmentInstanceFilterInventoryList | undefined;
+  /** List of label sets used for VM exclusion. If the list has more than one label set, the VM is excluded if any of the label sets are applicable for the VM. */
+  exclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
+  /** Deprecated. Use the `inventories` field instead. A VM is selected if it's OS short name matches with any of the values provided in this list. */
+  osShortNames?: StringList | undefined;
+}
 /** OS policy assignment is an API resource that is used to apply a set of OS policies to a dynamically targeted group of Compute Engine VM instances. An OS policy is used to define the desired state configuration for a Compute Engine VM instance through a set of configuration resources that provide capabilities such as installing or removing software packages, or executing a script. For more information, see [OS policy and OS policy assignment](https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies). */
 export interface OSPolicyAssignment {
-  /** Output only. Server generated unique id for the OS policy assignment resource. */
-  uid?: string | undefined;
-  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
-  baseline?: boolean | undefined;
+  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
+  etag?: string | undefined;
   /** OS policy assignment description. Length of the description is limited to 1024 characters. */
   description?: string | undefined;
-  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
-  name?: string | undefined;
-  /** Output only. The assignment revision ID A new revision is committed whenever a rollout is triggered for a OS policy assignment */
-  revisionId?: string | undefined;
+  /** Required. Rollout to deploy the OS policy assignment. A rollout is triggered in the following situations: 1) OSPolicyAssignment is created. 2) OSPolicyAssignment is updated and the update contains changes to one of the following fields: - instance_filter - os_policies 3) OSPolicyAssignment is deleted. */
+  rollout?: OSPolicyAssignmentRollout | undefined;
+  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
+  baseline?: boolean | undefined;
+  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
+  reconciling?: boolean | undefined;
   /** Output only. OS policy assignment rollout state */
   rolloutState?: OSPolicyAssignmentRolloutStateEnum | (string & {}) | undefined;
+  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
+  name?: string | undefined;
   /** Required. List of OS policies to be applied to the VMs. */
   osPolicies?: OSPolicyList | undefined;
+  /** Output only. Indicates that this revision deletes the OS policy assignment. */
+  deleted?: boolean | undefined;
+  /** Output only. The assignment revision ID A new revision is committed whenever a rollout is triggered for a OS policy assignment */
+  revisionId?: string | undefined;
+  /** Output only. Server generated unique id for the OS policy assignment resource. */
+  uid?: string | undefined;
   /** Output only. The timestamp that the revision was created. */
   revisionCreateTime?: string | undefined;
   /** Required. Filter to select VMs. */
   instanceFilter?: OSPolicyAssignmentInstanceFilter | undefined;
-  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
-  etag?: string | undefined;
-  /** Required. Rollout to deploy the OS policy assignment. A rollout is triggered in the following situations: 1) OSPolicyAssignment is created. 2) OSPolicyAssignment is updated and the update contains changes to one of the following fields: - instance_filter - os_policies 3) OSPolicyAssignment is deleted. */
-  rollout?: OSPolicyAssignmentRollout | undefined;
-  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
-  reconciling?: boolean | undefined;
-  /** Output only. Indicates that this revision deletes the OS policy assignment. */
-  deleted?: boolean | undefined;
 }
 export interface CreateProjectsLocationsOsPolicyAssignmentsRequest extends OSPolicyAssignment {
   /** Required. The parent resource name in the form: projects/{project}/locations/{location} */
   parent: string;
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. The logical name of the OS policy assignment in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
   osPolicyAssignmentId?: string | undefined;
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -430,12 +436,12 @@ export interface Operation {
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
 }
 export interface DeleteProjectsLocationsOsPolicyAssignmentsRequest {
   /** Required. The name of the OS policy assignment to be deleted */
@@ -447,24 +453,6 @@ export interface GetProjectsLocationsInstanceOSPoliciesCompliancesRequest {
   /** Required. API resource name for instance OS policies compliance resource. Format: `projects/{project}/locations/{location}/instanceOSPoliciesCompliances/{instance}` For `{project}`, either Compute Engine project-number or project-id can be provided. For `{instance}`, either Compute Engine VM instance-id or instance-name can be provided. */
   name: string;
 }
-export type InstanceOSPoliciesComplianceStateEnum =
-  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
-  | "COMPLIANT"
-  | "NON_COMPLIANT"
-  | "UNKNOWN"
-  | "NO_OS_POLICIES_APPLICABLE";
-export type InstanceOSPoliciesComplianceOSPolicyComplianceStateEnum =
-  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
-  | "COMPLIANT"
-  | "NON_COMPLIANT"
-  | "UNKNOWN"
-  | "NO_OS_POLICIES_APPLICABLE";
-export type OSPolicyResourceComplianceStateEnum =
-  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
-  | "COMPLIANT"
-  | "NON_COMPLIANT"
-  | "UNKNOWN"
-  | "NO_OS_POLICIES_APPLICABLE";
 export type OSPolicyResourceConfigStepOutcomeEnum = "OUTCOME_UNSPECIFIED" | "SUCCEEDED" | "FAILED";
 export type OSPolicyResourceConfigStepTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -487,108 +475,116 @@ export interface OSPolicyResourceComplianceExecResourceOutput {
   /** Output from Enforcement phase output file (if run). Output size is limited to 100K bytes. */
   enforcementOutput?: string | undefined;
 }
+export type OSPolicyResourceComplianceStateEnum =
+  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
+  | "COMPLIANT"
+  | "NON_COMPLIANT"
+  | "UNKNOWN"
+  | "NO_OS_POLICIES_APPLICABLE";
 /** Compliance data for an OS policy resource. */
 export interface OSPolicyResourceCompliance {
-  /** Compliance state of the OS policy resource. */
-  state?: OSPolicyResourceComplianceStateEnum | undefined;
   /** The id of the OS policy resource. */
   osPolicyResourceId?: string | undefined;
   /** Ordered list of configuration steps taken by the agent for the OS policy resource. */
   configSteps?: OSPolicyResourceConfigStepList | undefined;
   /** ExecResource specific output. */
   execResourceOutput?: OSPolicyResourceComplianceExecResourceOutput | undefined;
+  /** Compliance state of the OS policy resource. */
+  state?: OSPolicyResourceComplianceStateEnum | undefined;
 }
 export type OSPolicyResourceComplianceList = Array<OSPolicyResourceCompliance>;
+export type InstanceOSPoliciesComplianceOSPolicyComplianceStateEnum =
+  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
+  | "COMPLIANT"
+  | "NON_COMPLIANT"
+  | "UNKNOWN"
+  | "NO_OS_POLICIES_APPLICABLE";
 /** Compliance data for an OS policy */
 export interface InstanceOSPoliciesComplianceOSPolicyCompliance {
   /** The OS policy id */
   osPolicyId?: string | undefined;
+  /** Compliance data for each `OSPolicyResource` that is applied to the VM. */
+  osPolicyResourceCompliances?: OSPolicyResourceComplianceList | undefined;
   /** Reference to the `OSPolicyAssignment` API resource that the `OSPolicy` belongs to. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id@revision_id}` */
   osPolicyAssignment?: string | undefined;
   /** Compliance state of the OS policy. */
   state?: InstanceOSPoliciesComplianceOSPolicyComplianceStateEnum | undefined;
-  /** Compliance data for each `OSPolicyResource` that is applied to the VM. */
-  osPolicyResourceCompliances?: OSPolicyResourceComplianceList | undefined;
 }
 export type InstanceOSPoliciesComplianceOSPolicyComplianceList =
   Array<InstanceOSPoliciesComplianceOSPolicyCompliance>;
+export type InstanceOSPoliciesComplianceStateEnum =
+  | "OS_POLICY_COMPLIANCE_STATE_UNSPECIFIED"
+  | "COMPLIANT"
+  | "NON_COMPLIANT"
+  | "UNKNOWN"
+  | "NO_OS_POLICIES_APPLICABLE";
 /** This API resource represents the OS policies compliance data for a Compute Engine virtual machine (VM) instance at a given point in time. A Compute Engine VM can have multiple OS policy assignments, and each assignment can have multiple OS policies. As a result, multiple OS policies could be applied to a single VM. You can use this API resource to determine both the compliance state of your VM as well as the compliance state of an individual OS policy. For more information, see [View compliance](https://cloud.google.com/compute/docs/os-configuration-management/view-compliance). */
 export interface InstanceOSPoliciesCompliance {
-  /** Output only. The Compute Engine VM instance name. */
-  instance?: string | undefined;
-  /** Output only. Compliance state of the VM. */
-  state?: InstanceOSPoliciesComplianceStateEnum | undefined;
   /** Output only. The reason for the `detailed_state` of the VM (if any). */
   detailedStateReason?: string | undefined;
   /** Output only. Compliance data for each `OSPolicy` that is applied to the VM. */
   osPolicyCompliances?: InstanceOSPoliciesComplianceOSPolicyComplianceList | undefined;
-  /** Output only. Timestamp of the last compliance check for the VM. */
-  lastComplianceCheckTime?: string | undefined;
-  /** Output only. Detailed compliance state of the VM. This field is populated only when compliance state is `UNKNOWN`. It may contain one of the following values: * `no-compliance-data`: Compliance data is not available for this VM. * `no-agent-detected`: OS Config agent is not detected for this VM. * `config-not-supported-by-agent`: The version of the OS Config agent running on this VM does not support configuration management. * `inactive`: VM is not running. * `internal-service-errors`: There were internal service errors encountered while enforcing compliance. * `agent-errors`: OS config agent encountered errors while enforcing compliance. */
-  detailedState?: string | undefined;
-  /** Output only. The `InstanceOSPoliciesCompliance` API resource name. Format: `projects/{project_number}/locations/{location}/instanceOSPoliciesCompliances/{instance_id}` */
-  name?: string | undefined;
   /** Output only. Unique identifier for the last compliance run. This id will be logged by the OS config agent during a compliance run and can be used for debugging and tracing purpose. */
   lastComplianceRunId?: string | undefined;
+  /** Output only. The `InstanceOSPoliciesCompliance` API resource name. Format: `projects/{project_number}/locations/{location}/instanceOSPoliciesCompliances/{instance_id}` */
+  name?: string | undefined;
+  /** Output only. Detailed compliance state of the VM. This field is populated only when compliance state is `UNKNOWN`. It may contain one of the following values: * `no-compliance-data`: Compliance data is not available for this VM. * `no-agent-detected`: OS Config agent is not detected for this VM. * `config-not-supported-by-agent`: The version of the OS Config agent running on this VM does not support configuration management. * `inactive`: VM is not running. * `internal-service-errors`: There were internal service errors encountered while enforcing compliance. * `agent-errors`: OS config agent encountered errors while enforcing compliance. */
+  detailedState?: string | undefined;
+  /** Output only. Timestamp of the last compliance check for the VM. */
+  lastComplianceCheckTime?: string | undefined;
+  /** Output only. The Compute Engine VM instance name. */
+  instance?: string | undefined;
+  /** Output only. Compliance state of the VM. */
+  state?: InstanceOSPoliciesComplianceStateEnum | undefined;
 }
 export type GetProjectsLocationsInstancesInventoriesViewEnum =
   | "INVENTORY_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsInstancesInventoriesRequest {
-  /** Required. API resource name for inventory resource. Format: `projects/{project}/locations/{location}/instances/{instance}/inventory` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
-  name: string;
   /** Optional. Inventory view indicating what information should be included in the inventory resource. If unspecified, the default view is BASIC. */
   view?: GetProjectsLocationsInstancesInventoriesViewEnum | (string & {}) | undefined;
+  /** Required. API resource name for inventory resource. Format: `projects/{project}/locations/{location}/instances/{instance}/inventory` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
+  name: string;
 }
+export type InventoryItemOriginTypeEnum = "ORIGIN_TYPE_UNSPECIFIED" | "INVENTORY_REPORT";
 /** Information related to the a standard versioned package. This includes package info for APT, Yum, Zypper, and Googet package managers. */
 export interface InventoryVersionedPackage {
   /** The version of the package. */
   version?: string | undefined;
-  /** The name of the package. */
-  packageName?: string | undefined;
   /** The system architecture this package is intended for. */
   architecture?: string | undefined;
+  /** The name of the package. */
+  packageName?: string | undefined;
+}
+/** Details related to a Zypper Patch. */
+export interface InventoryZypperPatch {
+  /** Any summary information provided about this patch. */
+  summary?: string | undefined;
+  /** The category of the patch. */
+  category?: string | undefined;
+  /** The severity specified for this patch */
+  severity?: string | undefined;
+  /** The name of the patch. */
+  patchName?: string | undefined;
 }
 /** Information related to a Quick Fix Engineering package. Fields are taken from Windows QuickFixEngineering Interface and match the source names: https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering */
 export interface InventoryWindowsQuickFixEngineeringPackage {
-  /** A textual description of the QFE update. */
-  description?: string | undefined;
-  /** Date that the QFE update was installed. Mapped from installed_on field. */
-  installTime?: string | undefined;
   /** A short textual description of the QFE update. */
   caption?: string | undefined;
+  /** Date that the QFE update was installed. Mapped from installed_on field. */
+  installTime?: string | undefined;
+  /** A textual description of the QFE update. */
+  description?: string | undefined;
   /** Unique identifier associated with a particular QFE update. */
   hotFixId?: string | undefined;
 }
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Osconfig_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Contains information about a Windows application that is retrieved from the Windows Registry. For more information about these fields, see: https://docs.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key */
-export interface InventoryWindowsApplication {
-  /** The last time this product received service. The value of this property is replaced each time a patch is applied or removed from the product or the command-line option is used to repair the product. */
-  installDate?: Osconfig_Date | undefined;
-  /** The name of the manufacturer for the product or application. */
-  publisher?: string | undefined;
-  /** The internet address for technical support. */
-  helpLink?: string | undefined;
-  /** The name of the application or product. */
-  displayName?: string | undefined;
-  /** The version of the product or application in string format. */
-  displayVersion?: string | undefined;
-}
 /** Categories specified by the Windows Update. */
 export interface InventoryWindowsUpdatePackageWindowsUpdateCategory {
-  /** The name of the windows update category. */
-  name?: string | undefined;
   /** The identifier of the windows update category. */
   id?: string | undefined;
+  /** The name of the windows update category. */
+  name?: string | undefined;
 }
 export type InventoryWindowsUpdatePackageWindowsUpdateCategoryList =
   Array<InventoryWindowsUpdatePackageWindowsUpdateCategory>;
@@ -596,93 +592,103 @@ export type InventoryWindowsUpdatePackageWindowsUpdateCategoryList =
 export interface InventoryWindowsUpdatePackage {
   /** The revision number of this update package. */
   revisionNumber?: number | undefined;
-  /** The categories that are associated with this update package. */
-  categories?: InventoryWindowsUpdatePackageWindowsUpdateCategoryList | undefined;
-  /** The localized description of the update package. */
-  description?: string | undefined;
-  /** The last published date of the update, in (UTC) date and time. */
-  lastDeploymentChangeTime?: string | undefined;
-  /** A collection of URLs that provide more information about the update package. */
-  moreInfoUrls?: StringList | undefined;
-  /** Gets the identifier of an update package. Stays the same across revisions. */
-  updateId?: string | undefined;
-  /** A collection of Microsoft Knowledge Base article IDs that are associated with the update package. */
-  kbArticleIds?: StringList | undefined;
-  /** A hyperlink to the language-specific support information for the update. */
-  supportUrl?: string | undefined;
   /** The localized title of the update package. */
   title?: string | undefined;
+  /** The last published date of the update, in (UTC) date and time. */
+  lastDeploymentChangeTime?: string | undefined;
+  /** The categories that are associated with this update package. */
+  categories?: InventoryWindowsUpdatePackageWindowsUpdateCategoryList | undefined;
+  /** A hyperlink to the language-specific support information for the update. */
+  supportUrl?: string | undefined;
+  /** A collection of Microsoft Knowledge Base article IDs that are associated with the update package. */
+  kbArticleIds?: StringList | undefined;
+  /** Gets the identifier of an update package. Stays the same across revisions. */
+  updateId?: string | undefined;
+  /** The localized description of the update package. */
+  description?: string | undefined;
+  /** A collection of URLs that provide more information about the update package. */
+  moreInfoUrls?: StringList | undefined;
 }
-/** Details related to a Zypper Patch. */
-export interface InventoryZypperPatch {
-  /** The severity specified for this patch */
-  severity?: string | undefined;
-  /** Any summary information provided about this patch. */
-  summary?: string | undefined;
-  /** The name of the patch. */
-  patchName?: string | undefined;
-  /** The category of the patch. */
-  category?: string | undefined;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Osconfig_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+}
+/** Contains information about a Windows application that is retrieved from the Windows Registry. For more information about these fields, see: https://docs.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key */
+export interface InventoryWindowsApplication {
+  /** The version of the product or application in string format. */
+  displayVersion?: string | undefined;
+  /** The internet address for technical support. */
+  helpLink?: string | undefined;
+  /** The name of the manufacturer for the product or application. */
+  publisher?: string | undefined;
+  /** The last time this product received service. The value of this property is replaced each time a patch is applied or removed from the product or the command-line option is used to repair the product. */
+  installDate?: Osconfig_Date | undefined;
+  /** The name of the application or product. */
+  displayName?: string | undefined;
 }
 /** Software package information of the operating system. */
 export interface InventorySoftwarePackage {
+  /** Details of a Googet package. For details about the googet package manager, see https://github.com/google/googet. */
+  googetPackage?: InventoryVersionedPackage | undefined;
+  /** Yum package info. For details about the yum package manager, see https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/ch-yum. */
+  yumPackage?: InventoryVersionedPackage | undefined;
+  /** Details of a Zypper patch. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
+  zypperPatch?: InventoryZypperPatch | undefined;
   /** Details of a Zypper package. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
   zypperPackage?: InventoryVersionedPackage | undefined;
   /** Details of a Windows Quick Fix engineering package. See https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering for info in Windows Quick Fix Engineering. */
   qfePackage?: InventoryWindowsQuickFixEngineeringPackage | undefined;
-  /** Details of Windows Application. */
-  windowsApplication?: InventoryWindowsApplication | undefined;
-  /** Yum package info. For details about the yum package manager, see https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/ch-yum. */
-  yumPackage?: InventoryVersionedPackage | undefined;
-  /** Details of a Googet package. For details about the googet package manager, see https://github.com/google/googet. */
-  googetPackage?: InventoryVersionedPackage | undefined;
   /** Details of a Windows Update package. See https://docs.microsoft.com/en-us/windows/win32/api/_wua/ for information about Windows Update. */
   wuaPackage?: InventoryWindowsUpdatePackage | undefined;
-  /** Details of a Zypper patch. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
-  zypperPatch?: InventoryZypperPatch | undefined;
-  /** Details of a COS package. */
-  cosPackage?: InventoryVersionedPackage | undefined;
+  /** Details of Windows Application. */
+  windowsApplication?: InventoryWindowsApplication | undefined;
   /** Details of an APT package. For details about the apt package manager, see https://wiki.debian.org/Apt. */
   aptPackage?: InventoryVersionedPackage | undefined;
+  /** Details of a COS package. */
+  cosPackage?: InventoryVersionedPackage | undefined;
 }
 export type InventoryItemTypeEnum = "TYPE_UNSPECIFIED" | "INSTALLED_PACKAGE" | "AVAILABLE_PACKAGE";
-export type InventoryItemOriginTypeEnum = "ORIGIN_TYPE_UNSPECIFIED" | "INVENTORY_REPORT";
 /** A single piece of inventory on a VM. */
 export interface InventoryItem {
-  /** Software package available to be installed on the VM instance. */
-  availablePackage?: InventorySoftwarePackage | undefined;
-  /** The specific type of inventory, correlating to its specific details. */
-  type?: InventoryItemTypeEnum | undefined;
-  /** Software package present on the VM instance. */
-  installedPackage?: InventorySoftwarePackage | undefined;
-  /** Identifier for this item, unique across items for this VM. */
-  id?: string | undefined;
-  /** When this inventory item was first detected. */
-  createTime?: string | undefined;
   /** The origin of this inventory item. */
   originType?: InventoryItemOriginTypeEnum | undefined;
+  /** Software package available to be installed on the VM instance. */
+  availablePackage?: InventorySoftwarePackage | undefined;
+  /** Identifier for this item, unique across items for this VM. */
+  id?: string | undefined;
+  /** Software package present on the VM instance. */
+  installedPackage?: InventorySoftwarePackage | undefined;
+  /** When this inventory item was first detected. */
+  createTime?: string | undefined;
   /** When this inventory item was last modified. */
   updateTime?: string | undefined;
+  /** The specific type of inventory, correlating to its specific details. */
+  type?: InventoryItemTypeEnum | undefined;
 }
 export type InventoryItemMap = { [key: string]: InventoryItem | undefined };
 /** Operating system information for the VM. */
 export interface InventoryOsInfo {
-  /** The kernel version of the operating system. */
-  kernelVersion?: string | undefined;
   /** The operating system short name. For example, 'windows' or 'debian'. */
   shortName?: string | undefined;
-  /** The system architecture of the operating system. */
-  architecture?: string | undefined;
+  /** The operating system long name. For example 'Debian GNU/Linux 9' or 'Microsoft Window Server 2019 Datacenter'. */
+  longName?: string | undefined;
   /** The current version of the OS Config agent running on the VM. */
   osconfigAgentVersion?: string | undefined;
-  /** The kernel release of the operating system. */
-  kernelRelease?: string | undefined;
+  /** The kernel version of the operating system. */
+  kernelVersion?: string | undefined;
   /** The version of the operating system. */
   version?: string | undefined;
   /** The VM hostname. */
   hostname?: string | undefined;
-  /** The operating system long name. For example 'Debian GNU/Linux 9' or 'Microsoft Window Server 2019 Datacenter'. */
-  longName?: string | undefined;
+  /** The system architecture of the operating system. */
+  architecture?: string | undefined;
+  /** The kernel release of the operating system. */
+  kernelRelease?: string | undefined;
 }
 /** This API resource represents the available inventory data for a Compute Engine virtual machine (VM) instance at a given point in time. You can use this API resource to determine the inventory data of your VM. For more information, see [Information provided by OS inventory management](https://cloud.google.com/compute/docs/instances/os-inventory-management#data-collected). */
 export interface Inventory {
@@ -703,6 +709,15 @@ export type OSPolicyAssignmentReportOSPolicyComplianceComplianceStateEnum =
   | "UNKNOWN"
   | "COMPLIANT"
   | "NON_COMPLIANT";
+export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum =
+  | "UNKNOWN"
+  | "COMPLIANT"
+  | "NON_COMPLIANT";
+/** ExecResource specific output. */
+export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput {
+  /** Output from enforcement phase output file (if run). Output size is limited to 100K bytes. */
+  enforcementOutput?: string | undefined;
+}
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "VALIDATION"
@@ -720,33 +735,24 @@ export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompl
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList =
   Array<OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep>;
-export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum =
-  | "UNKNOWN"
-  | "COMPLIANT"
-  | "NON_COMPLIANT";
-/** ExecResource specific output. */
-export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput {
-  /** Output from enforcement phase output file (if run). Output size is limited to 100K bytes. */
-  enforcementOutput?: string | undefined;
-}
 /** Compliance data for an OS policy resource. */
 export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance {
-  /** Ordered list of configuration completed by the agent for the OS policy resource. */
-  configSteps?:
-    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList
-    | undefined;
   /** The compliance state of the resource. */
   complianceState?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum
     | undefined;
+  /** A reason for the resource to be in the given compliance state. This field is always populated when `compliance_state` is `UNKNOWN`. The following values are supported when `compliance_state == UNKNOWN` * `execution-errors`: Errors were encountered by the agent while executing the resource and the compliance state couldn't be determined. * `execution-skipped-by-agent`: Resource execution was skipped by the agent because errors were encountered while executing prior resources in the OS policy. * `os-policy-execution-attempt-failed`: The execution of the OS policy containing this resource failed and the compliance state couldn't be determined. * `os-policy-execution-pending`: OS policy that owns this resource was assigned to the given VM, but was not executed yet. */
+  complianceStateReason?: string | undefined;
   /** ExecResource specific output. */
   execResourceOutput?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput
     | undefined;
+  /** Ordered list of configuration completed by the agent for the OS policy resource. */
+  configSteps?:
+    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList
+    | undefined;
   /** The ID of the OS policy resource. */
   osPolicyResourceId?: string | undefined;
-  /** A reason for the resource to be in the given compliance state. This field is always populated when `compliance_state` is `UNKNOWN`. The following values are supported when `compliance_state == UNKNOWN` * `execution-errors`: Errors were encountered by the agent while executing the resource and the compliance state couldn't be determined. * `execution-skipped-by-agent`: Resource execution was skipped by the agent because errors were encountered while executing prior resources in the OS policy. * `os-policy-execution-attempt-failed`: The execution of the OS policy containing this resource failed and the compliance state couldn't be determined. * `os-policy-execution-pending`: OS policy that owns this resource was assigned to the given VM, but was not executed yet. */
-  complianceStateReason?: string | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceList =
   Array<OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance>;
@@ -754,146 +760,146 @@ export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance
 export interface OSPolicyAssignmentReportOSPolicyCompliance {
   /** The reason for the OS policy to be in an unknown compliance state. This field is always populated when `compliance_state` is `UNKNOWN`. If populated, the field can contain one of the following values: * `vm-not-running`: The VM was not running. * `os-policies-not-supported-by-agent`: The version of the OS Config agent running on the VM does not support running OS policies. * `no-agent-detected`: The OS Config agent is not detected for the VM. * `resource-execution-errors`: The OS Config agent encountered errors while executing one or more resources in the policy. See `os_policy_resource_compliances` for details. * `task-timeout`: The task sent to the agent to apply the policy timed out. * `unexpected-agent-state`: The OS Config agent did not report the final status of the task that attempted to apply the policy. Instead, the agent unexpectedly started working on a different task. This mostly happens when the agent or VM unexpectedly restarts while applying OS policies. * `internal-service-errors`: Internal service errors were encountered while attempting to apply the policy. * `os-policy-execution-pending`: OS policy was assigned to the given VM, but was not executed yet. Typically this is a transient condition that will go away after the next policy execution cycle. */
   complianceStateReason?: string | undefined;
-  /** The OS policy id */
-  osPolicyId?: string | undefined;
   /** The compliance state of the OS policy. */
   complianceState?: OSPolicyAssignmentReportOSPolicyComplianceComplianceStateEnum | undefined;
   /** Compliance data for each resource within the policy that is applied to the VM. */
   osPolicyResourceCompliances?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceList
     | undefined;
+  /** The OS policy id */
+  osPolicyId?: string | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceList =
   Array<OSPolicyAssignmentReportOSPolicyCompliance>;
 /** A report of the OS policy assignment status for a given instance. */
 export interface OSPolicyAssignmentReport {
+  /** Compliance data for each `OSPolicy` that is applied to the VM. */
+  osPolicyCompliances?: OSPolicyAssignmentReportOSPolicyComplianceList | undefined;
   /** Reference to the `OSPolicyAssignment` API resource that the `OSPolicy` belongs to. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id@revision_id}` */
   osPolicyAssignment?: string | undefined;
-  /** Unique identifier of the last attempted run to apply the OS policies associated with this assignment on the VM. This ID is logged by the OS Config agent while applying the OS policies associated with this assignment on the VM. NOTE: If the service is unable to successfully connect to the agent for this run, then this id will not be available in the agent logs. */
-  lastRunId?: string | undefined;
-  /** Timestamp for when the report was last generated. */
-  updateTime?: string | undefined;
   /** The `OSPolicyAssignmentReport` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/osPolicyAssignments/{os_policy_assignment_id}/report` */
   name?: string | undefined;
   /** The Compute Engine VM instance name. */
   instance?: string | undefined;
-  /** Compliance data for each `OSPolicy` that is applied to the VM. */
-  osPolicyCompliances?: OSPolicyAssignmentReportOSPolicyComplianceList | undefined;
+  /** Timestamp for when the report was last generated. */
+  updateTime?: string | undefined;
+  /** Unique identifier of the last attempted run to apply the OS policies associated with this assignment on the VM. This ID is logged by the OS Config agent while applying the OS policies associated with this assignment on the VM. NOTE: If the service is unable to successfully connect to the agent for this run, then this id will not be available in the agent logs. */
+  lastRunId?: string | undefined;
 }
 export interface GetProjectsLocationsInstancesVulnerabilityReportsRequest {
   /** Required. API resource name for vulnerability resource. Format: `projects/{project}/locations/{location}/instances/{instance}/vulnerabilityReport` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
   name: string;
 }
-/** OS inventory item that is affected by a vulnerability or fixed as a result of a vulnerability. */
-export interface VulnerabilityReportVulnerabilityItem {
-  /** The recommended [CPE URI](https://cpe.mitre.org/specification/) update that contains a fix for this vulnerability. */
-  fixedCpeUri?: string | undefined;
-  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some operating systems, this field might be empty. */
-  installedInventoryItemId?: string | undefined;
-  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
-  availableInventoryItemId?: string | undefined;
-  /** The upstream OS patch, packages or KB that fixes the vulnerability. */
-  upstreamFix?: string | undefined;
-}
-export type VulnerabilityReportVulnerabilityItemList = Array<VulnerabilityReportVulnerabilityItem>;
-export type CVSSv3PrivilegesRequiredEnum =
-  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
-  | "PRIVILEGES_REQUIRED_NONE"
-  | "PRIVILEGES_REQUIRED_LOW"
-  | "PRIVILEGES_REQUIRED_HIGH";
-export type CVSSv3AttackComplexityEnum =
-  | "ATTACK_COMPLEXITY_UNSPECIFIED"
-  | "ATTACK_COMPLEXITY_LOW"
-  | "ATTACK_COMPLEXITY_HIGH";
-export type CVSSv3UserInteractionEnum =
-  | "USER_INTERACTION_UNSPECIFIED"
-  | "USER_INTERACTION_NONE"
-  | "USER_INTERACTION_REQUIRED";
+export type CVSSv3IntegrityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
 export type CVSSv3AttackVectorEnum =
   | "ATTACK_VECTOR_UNSPECIFIED"
   | "ATTACK_VECTOR_NETWORK"
   | "ATTACK_VECTOR_ADJACENT"
   | "ATTACK_VECTOR_LOCAL"
   | "ATTACK_VECTOR_PHYSICAL";
-export type CVSSv3IntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
-export type CVSSv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
-export type CVSSv3AvailabilityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
+export type CVSSv3PrivilegesRequiredEnum =
+  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
+  | "PRIVILEGES_REQUIRED_NONE"
+  | "PRIVILEGES_REQUIRED_LOW"
+  | "PRIVILEGES_REQUIRED_HIGH";
 export type CVSSv3ConfidentialityImpactEnum =
   | "IMPACT_UNSPECIFIED"
   | "IMPACT_HIGH"
   | "IMPACT_LOW"
   | "IMPACT_NONE";
+export type CVSSv3AttackComplexityEnum =
+  | "ATTACK_COMPLEXITY_UNSPECIFIED"
+  | "ATTACK_COMPLEXITY_LOW"
+  | "ATTACK_COMPLEXITY_HIGH";
+export type CVSSv3AvailabilityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
+export type CVSSv3UserInteractionEnum =
+  | "USER_INTERACTION_UNSPECIFIED"
+  | "USER_INTERACTION_NONE"
+  | "USER_INTERACTION_REQUIRED";
+export type CVSSv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
 /** Common Vulnerability Scoring System version 3. For details, see https://www.first.org/cvss/specification-document */
 export interface CVSSv3 {
-  /** The Exploitability sub-score equation is derived from the Base Exploitability metrics. https://www.first.org/cvss/specification-document#2-1-Exploitability-Metrics */
-  exploitabilityScore?: number | undefined;
-  /** This metric describes the level of privileges an attacker must possess before successfully exploiting the vulnerability. */
-  privilegesRequired?: CVSSv3PrivilegesRequiredEnum | undefined;
-  /** This metric describes the conditions beyond the attacker's control that must exist in order to exploit the vulnerability. */
-  attackComplexity?: CVSSv3AttackComplexityEnum | undefined;
-  /** The Impact sub-score equation is derived from the Base Impact metrics. */
-  impactScore?: number | undefined;
-  /** This metric captures the requirement for a human user, other than the attacker, to participate in the successful compromise of the vulnerable component. */
-  userInteraction?: CVSSv3UserInteractionEnum | undefined;
-  /** This metric reflects the context by which vulnerability exploitation is possible. */
-  attackVector?: CVSSv3AttackVectorEnum | undefined;
   /** This metric measures the impact to integrity of a successfully exploited vulnerability. */
   integrityImpact?: CVSSv3IntegrityImpactEnum | undefined;
-  /** The Scope metric captures whether a vulnerability in one vulnerable component impacts resources in components beyond its security scope. */
-  scope?: CVSSv3ScopeEnum | undefined;
-  /** This metric measures the impact to the availability of the impacted component resulting from a successfully exploited vulnerability. */
-  availabilityImpact?: CVSSv3AvailabilityImpactEnum | undefined;
-  /** The base score is a function of the base metric scores. https://www.first.org/cvss/specification-document#Base-Metrics */
-  baseScore?: number | undefined;
+  /** This metric reflects the context by which vulnerability exploitation is possible. */
+  attackVector?: CVSSv3AttackVectorEnum | undefined;
+  /** This metric describes the level of privileges an attacker must possess before successfully exploiting the vulnerability. */
+  privilegesRequired?: CVSSv3PrivilegesRequiredEnum | undefined;
+  /** The Impact sub-score equation is derived from the Base Impact metrics. */
+  impactScore?: number | undefined;
   /** This metric measures the impact to the confidentiality of the information resources managed by a software component due to a successfully exploited vulnerability. */
   confidentialityImpact?: CVSSv3ConfidentialityImpactEnum | undefined;
+  /** This metric describes the conditions beyond the attacker's control that must exist in order to exploit the vulnerability. */
+  attackComplexity?: CVSSv3AttackComplexityEnum | undefined;
+  /** This metric measures the impact to the availability of the impacted component resulting from a successfully exploited vulnerability. */
+  availabilityImpact?: CVSSv3AvailabilityImpactEnum | undefined;
+  /** This metric captures the requirement for a human user, other than the attacker, to participate in the successful compromise of the vulnerable component. */
+  userInteraction?: CVSSv3UserInteractionEnum | undefined;
+  /** The base score is a function of the base metric scores. https://www.first.org/cvss/specification-document#Base-Metrics */
+  baseScore?: number | undefined;
+  /** The Exploitability sub-score equation is derived from the Base Exploitability metrics. https://www.first.org/cvss/specification-document#2-1-Exploitability-Metrics */
+  exploitabilityScore?: number | undefined;
+  /** The Scope metric captures whether a vulnerability in one vulnerable component impacts resources in components beyond its security scope. */
+  scope?: CVSSv3ScopeEnum | undefined;
 }
 /** A reference for this vulnerability. */
 export interface VulnerabilityReportVulnerabilityDetailsReference {
-  /** The url of the reference. */
-  url?: string | undefined;
   /** The source of the reference e.g. NVD. */
   source?: string | undefined;
+  /** The url of the reference. */
+  url?: string | undefined;
 }
 export type VulnerabilityReportVulnerabilityDetailsReferenceList =
   Array<VulnerabilityReportVulnerabilityDetailsReference>;
 /** Contains metadata information for the vulnerability. This information is collected from the upstream feed of the operating system. */
 export interface VulnerabilityReportVulnerabilityDetails {
-  /** The CVE of the vulnerability. CVE cannot be empty and the combination of should be unique across vulnerabilities for a VM. */
-  cve?: string | undefined;
   /** The full description of the CVSSv3 for this vulnerability from NVD. */
   cvssV3?: CVSSv3 | undefined;
-  /** The note or description describing the vulnerability from the distro. */
-  description?: string | undefined;
-  /** Corresponds to the references attached to the `VulnerabilityDetails`. */
-  references?: VulnerabilityReportVulnerabilityDetailsReferenceList | undefined;
   /** Assigned severity/impact ranking from the distro. */
   severity?: string | undefined;
+  /** Corresponds to the references attached to the `VulnerabilityDetails`. */
+  references?: VulnerabilityReportVulnerabilityDetailsReferenceList | undefined;
+  /** The CVE of the vulnerability. CVE cannot be empty and the combination of should be unique across vulnerabilities for a VM. */
+  cve?: string | undefined;
   /** The CVSS V2 score of this vulnerability. CVSS V2 score is on a scale of 0 - 10 where 0 indicates low severity and 10 indicates high severity. */
   cvssV2Score?: number | undefined;
+  /** The note or description describing the vulnerability from the distro. */
+  description?: string | undefined;
 }
+/** OS inventory item that is affected by a vulnerability or fixed as a result of a vulnerability. */
+export interface VulnerabilityReportVulnerabilityItem {
+  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some operating systems, this field might be empty. */
+  installedInventoryItemId?: string | undefined;
+  /** The recommended [CPE URI](https://cpe.mitre.org/specification/) update that contains a fix for this vulnerability. */
+  fixedCpeUri?: string | undefined;
+  /** The upstream OS patch, packages or KB that fixes the vulnerability. */
+  upstreamFix?: string | undefined;
+  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
+  availableInventoryItemId?: string | undefined;
+}
+export type VulnerabilityReportVulnerabilityItemList = Array<VulnerabilityReportVulnerabilityItem>;
 /** A vulnerability affecting the VM instance. */
 export interface VulnerabilityReportVulnerability {
-  /** List of items affected by the vulnerability. */
-  items?: VulnerabilityReportVulnerabilityItemList | undefined;
-  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
-  availableInventoryItemIds?: StringList | undefined;
   /** Contains metadata as per the upstream feed of the operating system and NVD. */
   details?: VulnerabilityReportVulnerabilityDetails | undefined;
+  /** List of items affected by the vulnerability. */
+  items?: VulnerabilityReportVulnerabilityItemList | undefined;
   /** The timestamp for when the vulnerability was first detected. */
   createTime?: string | undefined;
-  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some distros, this field may be empty. */
-  installedInventoryItemIds?: StringList | undefined;
   /** The timestamp for when the vulnerability was last modified. */
   updateTime?: string | undefined;
+  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some distros, this field may be empty. */
+  installedInventoryItemIds?: StringList | undefined;
+  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
+  availableInventoryItemIds?: StringList | undefined;
 }
 export type VulnerabilityReportVulnerabilityList = Array<VulnerabilityReportVulnerability>;
 export type VulnerabilityReportHighestUpgradableCveSeverityEnum =
@@ -906,12 +912,12 @@ export type VulnerabilityReportHighestUpgradableCveSeverityEnum =
   | "CRITICAL";
 /** This API resource represents the vulnerability report for a specified Compute Engine virtual machine (VM) instance at a given point in time. For more information, see [Vulnerability reports](https://cloud.google.com/compute/docs/instances/os-inventory-management#vulnerability-reports). */
 export interface VulnerabilityReport {
-  /** Output only. The timestamp for when the last vulnerability report was generated for the VM. */
-  updateTime?: string | undefined;
-  /** Output only. List of vulnerabilities affecting the VM. */
-  vulnerabilities?: VulnerabilityReportVulnerabilityList | undefined;
   /** Output only. The `vulnerabilityReport` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/vulnerabilityReport` */
   name?: string | undefined;
+  /** Output only. List of vulnerabilities affecting the VM. */
+  vulnerabilities?: VulnerabilityReportVulnerabilityList | undefined;
+  /** Output only. The timestamp for when the last vulnerability report was generated for the VM. */
+  updateTime?: string | undefined;
   /** Output only. Highest level of severity among all the upgradable vulnerabilities with CVEs attached. */
   highestUpgradableCveSeverity?: VulnerabilityReportHighestUpgradableCveSeverityEnum | undefined;
 }
@@ -924,38 +930,38 @@ export interface GetProjectsLocationsOsPolicyAssignmentsOperationsRequest {
   name: string;
 }
 export interface ListProjectsLocationsInstanceOSPoliciesCompliancesRequest {
+  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}` For `{project}`, either Compute Engine project-number or project-id can be provided. */
+  parent: string;
   /** The maximum number of results to return. */
   pageSize?: number | undefined;
   /** A pagination token returned from a previous call to `ListInstanceOSPoliciesCompliances` that indicates where this listing should continue from. */
   pageToken?: string | undefined;
-  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}` For `{project}`, either Compute Engine project-number or project-id can be provided. */
-  parent: string;
   /** If provided, this field specifies the criteria that must be met by a `InstanceOSPoliciesCompliance` API resource to be included in the response. */
   filter?: string | undefined;
 }
 export type InstanceOSPoliciesComplianceList = Array<InstanceOSPoliciesCompliance>;
 /** A response message for listing OS policies compliance data for all Compute Engine VMs in the given location. */
 export interface ListInstanceOSPoliciesCompliancesResponse {
-  /** List of instance OS policies compliance objects. */
-  instanceOsPoliciesCompliances?: InstanceOSPoliciesComplianceList | undefined;
   /** The pagination token to retrieve the next page of instance OS policies compliance objects. */
   nextPageToken?: string | undefined;
+  /** List of instance OS policies compliance objects. */
+  instanceOsPoliciesCompliances?: InstanceOSPoliciesComplianceList | undefined;
 }
 export type ListProjectsLocationsInstancesInventoriesViewEnum =
   | "INVENTORY_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsInstancesInventoriesRequest {
-  /** Optional. If provided, this field specifies the criteria that must be met by a `Inventory` API resource to be included in the response. */
-  filter?: string | undefined;
-  /** Optional. A pagination token returned from a previous call to `ListInventories` that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of results to return. */
-  pageSize?: number | undefined;
-  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
-  parent: string;
   /** Optional. Inventory view indicating what information should be included in the inventory resource. If unspecified, the default view is BASIC. */
   view?: ListProjectsLocationsInstancesInventoriesViewEnum | (string & {}) | undefined;
+  /** Optional. If provided, this field specifies the criteria that must be met by a `Inventory` API resource to be included in the response. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of results to return. */
+  pageSize?: number | undefined;
+  /** Optional. A pagination token returned from a previous call to `ListInventories` that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
+  parent: string;
 }
 export type InventoryList = Array<Inventory>;
 /** A response message for listing inventory data for all VMs in a specified location. */
@@ -968,54 +974,54 @@ export interface ListInventoriesResponse {
 export interface ListProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest {
   /** A pagination token returned from a previous call to the `ListOSPolicyAssignmentReports` method that indicates where this listing should continue from. */
   pageToken?: string | undefined;
-  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/{assignment}/reports` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either `instance-name`, `instance-id`, or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all instances in the project/location. For `{assignment}`, either `assignment-id` or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all OSPolicyAssignments in the project/location. Either {instance} or {assignment} must be `-`. For example: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/-/reports` returns all reports for the instance `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/{assignment-id}/reports` returns all the reports for the given assignment across all instances. `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/-/reports` returns all the reports for all assignments across all instances. */
-  parent: string;
-  /** The maximum number of results to return. */
-  pageSize?: number | undefined;
   /** If provided, this field specifies the criteria that must be met by the `OSPolicyAssignmentReport` API resource that is included in the response. */
   filter?: string | undefined;
+  /** The maximum number of results to return. */
+  pageSize?: number | undefined;
+  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/{assignment}/reports` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either `instance-name`, `instance-id`, or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all instances in the project/location. For `{assignment}`, either `assignment-id` or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all OSPolicyAssignments in the project/location. Either {instance} or {assignment} must be `-`. For example: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/-/reports` returns all reports for the instance `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/{assignment-id}/reports` returns all the reports for the given assignment across all instances. `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/-/reports` returns all the reports for all assignments across all instances. */
+  parent: string;
 }
 export type OSPolicyAssignmentReportList = Array<OSPolicyAssignmentReport>;
 /** A response message for listing OS Policy assignment reports including the page of results and page token. */
 export interface ListOSPolicyAssignmentReportsResponse {
-  /** The pagination token to retrieve the next page of OS policy assignment report objects. */
-  nextPageToken?: string | undefined;
   /** List of OS policy assignment reports. */
   osPolicyAssignmentReports?: OSPolicyAssignmentReportList | undefined;
+  /** The pagination token to retrieve the next page of OS policy assignment report objects. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesVulnerabilityReportsRequest {
-  /** A pagination token returned from a previous call to `ListVulnerabilityReports` that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** This field supports filtering by the severity level for the vulnerability. For a list of severity levels, see [Severity levels for vulnerabilities](https://cloud.google.com/container-analysis/docs/container-scanning-overview#severity_levels_for_vulnerabilities). The filter field follows the rules described in the [AIP-160](https://google.aip.dev/160) guidelines as follows: + **Filter for a specific severity type**: you can list reports that contain vulnerabilities that are classified as medium by specifying `vulnerabilities.details.severity:MEDIUM`. + **Filter for a range of severities** : you can list reports that have vulnerabilities that are classified as critical or high by specifying `vulnerabilities.details.severity:HIGH OR vulnerabilities.details.severity:CRITICAL` */
   filter?: string | undefined;
-  /** The maximum number of results to return. */
-  pageSize?: number | undefined;
   /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
   parent: string;
+  /** A pagination token returned from a previous call to `ListVulnerabilityReports` that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
+  /** The maximum number of results to return. */
+  pageSize?: number | undefined;
 }
 export type VulnerabilityReportList = Array<VulnerabilityReport>;
 /** A response message for listing vulnerability reports for all VM instances in the specified location. */
 export interface ListVulnerabilityReportsResponse {
-  /** List of vulnerabilityReport objects. */
-  vulnerabilityReports?: VulnerabilityReportList | undefined;
   /** The pagination token to retrieve the next page of vulnerabilityReports object. */
   nextPageToken?: string | undefined;
+  /** List of vulnerabilityReport objects. */
+  vulnerabilityReports?: VulnerabilityReportList | undefined;
 }
 export interface ListProjectsLocationsOsPolicyAssignmentsRequest {
-  /** A pagination token returned from a previous call to `ListOSPolicyAssignments` that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** The maximum number of assignments to return. */
   pageSize?: number | undefined;
+  /** A pagination token returned from a previous call to `ListOSPolicyAssignments` that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 export type OSPolicyAssignmentList = Array<OSPolicyAssignment>;
 /** A response message for listing all assignments under given parent. */
 export interface ListOSPolicyAssignmentsResponse {
-  /** The pagination token to retrieve the next page of OS policy assignments. */
-  nextPageToken?: string | undefined;
   /** The list of assignments */
   osPolicyAssignments?: OSPolicyAssignmentList | undefined;
+  /** The pagination token to retrieve the next page of OS policy assignments. */
+  nextPageToken?: string | undefined;
 }
 export interface ListRevisionsProjectsLocationsOsPolicyAssignmentsRequest {
   /** Required. The name of the OS policy assignment to list revisions for. */
@@ -1036,14 +1042,14 @@ export interface PatchProjectsLocationsOsPolicyAssignmentsRequest extends Omit<
   OSPolicyAssignment,
   "name"
 > {
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
   /** Optional. Field mask that controls which fields of the assignment should be updated. */
   updateMask?: string | undefined;
   /** Optional. If set to true, and the OS policy assignment is not found, a new OS policy assignment will be created. In this situation, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
   /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
   name: string;
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
 }
 export type CancelProjectsLocationsOsPolicyAssignmentsOperationsError =
   | NotFound
@@ -1086,7 +1092,7 @@ export const createProjectsLocationsOsPolicyAssignments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<CreateProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<Operation>,
+  output: __S(515, __c16, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1108,8 +1114,8 @@ export const deleteProjectsLocationsOsPolicyAssignments: API.OperationMethod<
   DeleteProjectsLocationsOsPolicyAssignmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<Operation>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteProjectsLocationsOsPolicyAssignmentsRequest>,
+  output: __S(515, __c16, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1130,11 +1136,11 @@ export const getProjectsLocationsInstanceOSPoliciesCompliances: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    576,
-    __c18,
+    608,
+    __c19,
     0,
   ) as any as S.Schema<GetProjectsLocationsInstanceOSPoliciesCompliancesRequest>,
-  output: __S(614, __c19, 6) as any as S.Schema<InstanceOSPoliciesCompliance>,
+  output: __S(646, __c20, 6) as any as S.Schema<InstanceOSPoliciesCompliance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1151,8 +1157,8 @@ export const getProjectsLocationsInstancesInventories: API.OperationMethod<
   GetProjectsLocationsInstancesInventoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetProjectsLocationsInstancesInventoriesRequest>,
-  output: __S(716, __c22, 12) as any as S.Schema<Inventory>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetProjectsLocationsInstancesInventoriesRequest>,
+  output: __S(748, __c23, 12) as any as S.Schema<Inventory>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1173,11 +1179,11 @@ export const getProjectsLocationsInstancesOsPolicyAssignmentsReports: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    768,
+    __c24,
     0,
   ) as any as S.Schema<GetProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest>,
-  output: __S(774, __c24, 6) as any as S.Schema<OSPolicyAssignmentReport>,
+  output: __S(806, __c25, 6) as any as S.Schema<OSPolicyAssignmentReport>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1220,7 +1226,7 @@ export const getProjectsLocationsOsPolicyAssignments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(478, __c14, 30) as any as S.Schema<OSPolicyAssignment>,
+  output: __S(480, __c15, 0) as any as S.Schema<OSPolicyAssignment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1245,7 +1251,7 @@ export const getProjectsLocationsOsPolicyAssignmentsOperations: API.OperationMet
     __c3,
     0,
   ) as any as S.Schema<GetProjectsLocationsOsPolicyAssignmentsOperationsRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<Operation>,
+  output: __S(515, __c16, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1365,7 +1371,7 @@ export const listProjectsLocationsOsPolicyAssignments: API.PaginatedOperationMet
   ListOSPolicyAssignmentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<ListOSPolicyAssignmentsResponse>,
+  output: __S(289, __c9, 1) as any as S.Schema<ListOSPolicyAssignmentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1392,7 +1398,7 @@ export const listRevisionsProjectsLocationsOsPolicyAssignments: API.PaginatedOpe
     __c10,
     0,
   ) as any as S.Schema<ListRevisionsProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<ListOSPolicyAssignmentRevisionsResponse>,
+  output: __S(289, __c9, 1) as any as S.Schema<ListOSPolicyAssignmentRevisionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1416,7 +1422,7 @@ export const patchProjectsLocationsOsPolicyAssignments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<PatchProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<Operation>,
+  output: __S(515, __c16, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1447,59 +1453,59 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fixedCpeUri: S.optional(S.String),
-          installedInventoryItemId: S.optional(S.String),
-          availableInventoryItemId: S.optional(S.String),
-          upstreamFix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VulnerabilityReportVulnerabilityItem" });
-    case 1:
-      return S.Array(__S(32, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          exploitabilityScore: S.optional(S.Number),
-          privilegesRequired: S.optional(S.String),
-          attackComplexity: S.optional(S.String),
-          impactScore: S.optional(S.Number),
-          userInteraction: S.optional(S.String),
-          attackVector: S.optional(S.String),
           integrityImpact: S.optional(S.String),
-          scope: S.optional(S.String),
-          availabilityImpact: S.optional(S.String),
-          baseScore: S.optional(S.Number),
+          attackVector: S.optional(S.String),
+          privilegesRequired: S.optional(S.String),
+          impactScore: S.optional(S.Number),
           confidentialityImpact: S.optional(S.String),
+          attackComplexity: S.optional(S.String),
+          availabilityImpact: S.optional(S.String),
+          userInteraction: S.optional(S.String),
+          baseScore: S.optional(S.Number),
+          exploitabilityScore: S.optional(S.Number),
+          scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "CVSSv3" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VulnerabilityReportVulnerabilityDetailsReference" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          source: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VulnerabilityReportVulnerabilityDetailsReference" });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          cve: S.optional(S.String),
-          cvssV3: S.optional(__S(34, __c1, 2)),
-          description: S.optional(S.String),
-          references: S.optional(__S(36, __c1, 4)),
+          cvssV3: S.optional(__S(32, __c1, 0)),
           severity: S.optional(S.String),
+          references: S.optional(__S(34, __c1, 2)),
+          cve: S.optional(S.String),
           cvssV2Score: S.optional(S.Number),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerabilityDetails" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          installedInventoryItemId: S.optional(S.String),
+          fixedCpeUri: S.optional(S.String),
+          upstreamFix: S.optional(S.String),
+          availableInventoryItemId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VulnerabilityReportVulnerabilityItem" });
+    case 5:
+      return S.Array(__S(36, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(33, __c1, 1)),
-          availableInventoryItemIds: S.optional(__S(512, __c16, 0)),
-          details: S.optional(__S(37, __c1, 5)),
+          details: S.optional(__S(35, __c1, 3)),
+          items: S.optional(__S(37, __c1, 5)),
           createTime: S.optional(S.String),
-          installedInventoryItemIds: S.optional(__S(512, __c16, 0)),
           updateTime: S.optional(S.String),
+          installedInventoryItemIds: S.optional(__S(544, __c17, 0)),
+          availableInventoryItemIds: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerability" });
     case 7:
@@ -1507,9 +1513,9 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          vulnerabilities: S.optional(__S(39, __c1, 7)),
           name: S.optional(S.String),
+          vulnerabilities: S.optional(__S(39, __c1, 7)),
+          updateTime: S.optional(S.String),
           highestUpgradableCveSeverity: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReport" });
@@ -1552,9 +1558,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1565,12 +1571,12 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInstanceOSPoliciesCompliancesRequest" });
     case 1:
-      return S.Array(__S(614, __c19, 6));
+      return S.Array(__S(646, __c20, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instanceOsPoliciesCompliances: S.optional(__S(129, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          instanceOsPoliciesCompliances: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ListInstanceOSPoliciesCompliancesResponse" });
   }
@@ -1580,11 +1586,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1594,7 +1600,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInstancesInventoriesRequest" });
     case 1:
-      return S.Array(__S(716, __c22, 12));
+      return S.Array(__S(748, __c23, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1610,9 +1616,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1622,12 +1628,12 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest" });
     case 1:
-      return S.Array(__S(774, __c24, 6));
+      return S.Array(__S(806, __c25, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           osPolicyAssignmentReports: S.optional(__S(193, __c6, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOSPolicyAssignmentReportsResponse" });
   }
@@ -1637,10 +1643,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1654,8 +1660,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vulnerabilityReports: S.optional(__S(225, __c7, 1)),
           nextPageToken: S.optional(S.String),
+          vulnerabilityReports: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "ListVulnerabilityReportsResponse" });
   }
@@ -1665,9 +1671,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1676,19 +1682,19 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsOsPolicyAssignmentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          osPolicyAssignments: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "ListOSPolicyAssignmentsResponse" });
   }
 }
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(478, __c14, 30));
+      return S.Array(__S(480, __c15, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          osPolicyAssignments: S.optional(__S(288, __c9, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListOSPolicyAssignmentsResponse" });
   }
 }
 function __c10(j: number): any {
@@ -1707,13 +1713,6 @@ function __c10(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListRevisionsProjectsLocationsOsPolicyAssignmentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          osPolicyAssignments: S.optional(__S(288, __c9, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListOSPolicyAssignmentRevisionsResponse" });
   }
 }
 function __c11(j: number): any {
@@ -1721,12 +1720,12 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(478, __c14, 30),
+          __S(480, __c15, 0),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1762,11 +1761,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(478, __c14, 30),
+          __S(480, __c15, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             osPolicyAssignmentId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1783,266 +1782,281 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          osShortName: S.optional(S.String),
-          osVersion: S.optional(S.String),
+          fixed: S.optional(S.Number),
+          percent: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OSPolicyOSFilter" });
+      ).annotate({ identifier: "FixedOrPercent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          osVersion: S.optional(S.String),
+          disruptionBudget: S.optional(__S(448, __c14, 0)),
+          minWaitDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyAssignmentRollout" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           osShortName: S.optional(S.String),
+          osVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyInventoryFilter" });
-    case 2:
-      return S.Array(__S(449, __c14, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.optional(S.String),
-          generation: S.optional(S.String),
-          object: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFileGcs" });
+      return S.Array(__S(450, __c14, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          sha256Checksum: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFileRemote" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          allowInsecure: S.optional(S.Boolean),
-          gcs: S.optional(__S(451, __c14, 3)),
-          remote: S.optional(__S(452, __c14, 4)),
-          localPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFile" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          pullDeps: S.optional(S.Boolean),
-          source: S.optional(__S(453, __c14, 5)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceDeb" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(453, __c14, 5)),
-          pullDeps: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceRPM" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceZypper" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          properties: S.optional(__S(512, __c16, 0)),
-          source: S.optional(__S(453, __c14, 5)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceMSI" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          deb: S.optional(__S(454, __c14, 6)),
-          rpm: S.optional(__S(455, __c14, 7)),
-          zypper: S.optional(__S(456, __c14, 8)),
-          apt: S.optional(__S(456, __c14, 8)),
-          yum: S.optional(__S(456, __c14, 8)),
-          googet: S.optional(__S(456, __c14, 8)),
-          msi: S.optional(__S(457, __c14, 9)),
-          desiredState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResource" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          interpreter: S.optional(S.String),
-          args: S.optional(__S(512, __c16, 0)),
-          script: S.optional(S.String),
-          outputFilePath: S.optional(S.String),
-          file: S.optional(__S(453, __c14, 5)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceExecResourceExec" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          validate: S.optional(__S(459, __c14, 11)),
-          enforce: S.optional(__S(459, __c14, 11)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceExecResource" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(S.String),
-          content: S.optional(S.String),
-          state: S.optional(S.String),
-          file: S.optional(__S(453, __c14, 5)),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFileResource" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceRepositoryResourceGooRepository" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          components: S.optional(__S(544, __c17, 0)),
+          archiveType: S.optional(S.String),
+          distribution: S.optional(S.String),
+          gpgKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceAptRepository" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          baseUrl: S.optional(S.String),
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
+          gpgKeys: S.optional(__S(544, __c17, 0)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceYumRepository" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          baseUrl: S.optional(S.String),
+          id: S.optional(S.String),
+          displayName: S.optional(S.String),
+          gpgKeys: S.optional(__S(544, __c17, 0)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceZypperRepository" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          goo: S.optional(__S(452, __c14, 4)),
+          apt: S.optional(__S(453, __c14, 5)),
+          yum: S.optional(__S(454, __c14, 6)),
+          zypper: S.optional(__S(455, __c14, 7)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResource" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceZypper" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          generation: S.optional(S.String),
+          bucket: S.optional(S.String),
+          object: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceFileGcs" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          sha256Checksum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceFileRemote" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          allowInsecure: S.optional(S.Boolean),
+          localPath: S.optional(S.String),
+          gcs: S.optional(__S(458, __c14, 10)),
+          remote: S.optional(__S(459, __c14, 11)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceFile" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          pullDeps: S.optional(S.Boolean),
+          source: S.optional(__S(460, __c14, 12)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceRPM" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(544, __c17, 0)),
+          source: S.optional(__S(460, __c14, 12)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceMSI" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          gpgKey: S.optional(S.String),
-          uri: S.optional(S.String),
-          distribution: S.optional(S.String),
-          archiveType: S.optional(S.String),
-          components: S.optional(__S(512, __c16, 0)),
+          source: S.optional(__S(460, __c14, 12)),
+          pullDeps: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceAptRepository" });
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceDeb" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          displayName: S.optional(S.String),
-          baseUrl: S.optional(S.String),
-          gpgKeys: S.optional(__S(512, __c16, 0)),
+          zypper: S.optional(__S(457, __c14, 9)),
+          yum: S.optional(__S(457, __c14, 9)),
+          rpm: S.optional(__S(461, __c14, 13)),
+          msi: S.optional(__S(462, __c14, 14)),
+          googet: S.optional(__S(457, __c14, 9)),
+          desiredState: S.optional(S.String),
+          apt: S.optional(__S(457, __c14, 9)),
+          deb: S.optional(__S(463, __c14, 15)),
         }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceYumRepository" });
+      ).annotate({ identifier: "OSPolicyResourcePackageResource" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          goo: S.optional(__S(462, __c14, 14)),
-          apt: S.optional(__S(463, __c14, 15)),
-          yum: S.optional(__S(464, __c14, 16)),
-          zypper: S.optional(__S(464, __c14, 16)),
+          outputFilePath: S.optional(S.String),
+          args: S.optional(__S(544, __c17, 0)),
+          interpreter: S.optional(S.String),
+          file: S.optional(__S(460, __c14, 12)),
+          script: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResource" });
+      ).annotate({ identifier: "OSPolicyResourceExecResourceExec" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          pkg: S.optional(__S(458, __c14, 10)),
-          exec: S.optional(__S(460, __c14, 12)),
-          file: S.optional(__S(461, __c14, 13)),
-          repository: S.optional(__S(465, __c14, 17)),
-          id: S.optional(S.String),
+          enforce: S.optional(__S(465, __c14, 17)),
+          validate: S.optional(__S(465, __c14, 17)),
         }),
-      ).annotate({ identifier: "OSPolicyResource" });
+      ).annotate({ identifier: "OSPolicyResourceExecResource" });
     case 19:
-      return S.Array(__S(466, __c14, 18));
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          content: S.optional(S.String),
+          permissions: S.optional(S.String),
+          file: S.optional(__S(460, __c14, 12)),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceFileResource" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          osFilter: S.optional(__S(448, __c14, 0)),
-          inventoryFilters: S.optional(__S(450, __c14, 2)),
-          resources: S.optional(__S(467, __c14, 19)),
+          repository: S.optional(__S(456, __c14, 8)),
+          id: S.optional(S.String),
+          pkg: S.optional(__S(464, __c14, 16)),
+          exec: S.optional(__S(466, __c14, 18)),
+          file: S.optional(__S(467, __c14, 19)),
         }),
-      ).annotate({ identifier: "OSPolicyResourceGroup" });
+      ).annotate({ identifier: "OSPolicyResource" });
     case 21:
       return S.Array(__S(468, __c14, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          id: S.optional(S.String),
-          description: S.optional(S.String),
-          resourceGroups: S.optional(__S(469, __c14, 21)),
-          allowNoResourceGroupMatch: S.optional(S.Boolean),
+          inventoryFilters: S.optional(__S(451, __c14, 3)),
+          resources: S.optional(__S(469, __c14, 21)),
+          osFilter: S.optional(__S(450, __c14, 2)),
         }),
-      ).annotate({ identifier: "OSPolicy" });
+      ).annotate({ identifier: "OSPolicyResourceGroup" });
     case 23:
       return S.Array(__S(470, __c14, 22));
     case 24:
-      return S.Record(S.String, S.String);
-    case 25:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(472, __c14, 24)),
+          id: S.optional(S.String),
+          resourceGroups: S.optional(__S(471, __c14, 23)),
+          mode: S.optional(S.String),
+          description: S.optional(S.String),
+          allowNoResourceGroupMatch: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentLabelSet" });
+      ).annotate({ identifier: "OSPolicy" });
+    case 25:
+      return S.Array(__S(472, __c14, 24));
     case 26:
-      return S.Array(__S(473, __c14, 25));
+      return S.Record(S.String, S.String);
     case 27:
       return S.suspend(() =>
         S.Struct({
-          osShortNames: S.optional(__S(512, __c16, 0)),
-          inventories: S.optional(__S(450, __c14, 2)),
-          exclusionLabels: S.optional(__S(474, __c14, 26)),
-          all: S.optional(S.Boolean),
-          inclusionLabels: S.optional(__S(474, __c14, 26)),
+          labels: S.optional(__S(474, __c14, 26)),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
+      ).annotate({ identifier: "OSPolicyAssignmentLabelSet" });
     case 28:
-      return S.suspend(() =>
-        S.Struct({
-          fixed: S.optional(S.Number),
-          percent: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FixedOrPercent" });
+      return S.Array(__S(475, __c14, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          disruptionBudget: S.optional(__S(476, __c14, 28)),
-          minWaitDuration: S.optional(S.String),
+          osVersion: S.optional(S.String),
+          osShortName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentRollout" });
+      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilterInventory" });
     case 30:
+      return S.Array(__S(477, __c14, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          baseline: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          rolloutState: S.optional(S.String),
-          osPolicies: S.optional(__S(471, __c14, 23)),
-          revisionCreateTime: S.optional(S.String),
-          instanceFilter: S.optional(__S(475, __c14, 27)),
-          etag: S.optional(S.String),
-          rollout: S.optional(__S(477, __c14, 29)),
-          reconciling: S.optional(S.Boolean),
-          deleted: S.optional(S.Boolean),
+          all: S.optional(S.Boolean),
+          inclusionLabels: S.optional(__S(476, __c14, 28)),
+          inventories: S.optional(__S(478, __c14, 30)),
+          exclusionLabels: S.optional(__S(476, __c14, 28)),
+          osShortNames: S.optional(__S(544, __c17, 0)),
         }),
-      ).annotate({ identifier: "OSPolicyAssignment" });
+      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.Array(__S(480, __c15, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          details: S.optional(__S(481, __c15, 1)),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(482, __c15, 2)),
-          metadata: S.optional(__S(480, __c15, 0)),
-          response: S.optional(__S(480, __c15, 0)),
-          done: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          description: S.optional(S.String),
+          rollout: S.optional(__S(449, __c14, 1)),
+          baseline: S.optional(S.Boolean),
+          reconciling: S.optional(S.Boolean),
+          rolloutState: S.optional(S.String),
           name: S.optional(S.String),
+          osPolicies: S.optional(__S(473, __c14, 25)),
+          deleted: S.optional(S.Boolean),
+          revisionId: S.optional(S.String),
+          uid: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          instanceFilter: S.optional(__S(479, __c14, 31)),
         }),
-      ).annotate({ identifier: "Operation" });
+      ).annotate({ identifier: "OSPolicyAssignment" });
   }
 }
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          details: S.optional(__S(513, __c16, 1)),
+          code: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(514, __c16, 2)),
+          metadata: S.optional(__S(512, __c16, 0)),
+          name: S.optional(S.String),
+          response: S.optional(__S(512, __c16, 0)),
+          done: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Operation" });
   }
 }
 function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2059,7 +2073,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOsPolicyAssignmentsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2075,7 +2089,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsInstanceOSPoliciesCompliancesRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,45 +2100,45 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "OSPolicyResourceConfigStep" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           osPolicyResourceId: S.optional(S.String),
-          configSteps: S.optional(__S(609, __c19, 1)),
-          execResourceOutput: S.optional(__S(640, __c20, 0)),
+          configSteps: S.optional(__S(641, __c20, 1)),
+          execResourceOutput: S.optional(__S(672, __c21, 0)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyResourceCompliance" });
     case 3:
-      return S.Array(__S(610, __c19, 2));
+      return S.Array(__S(642, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           osPolicyId: S.optional(S.String),
+          osPolicyResourceCompliances: S.optional(__S(643, __c20, 3)),
           osPolicyAssignment: S.optional(S.String),
           state: S.optional(S.String),
-          osPolicyResourceCompliances: S.optional(__S(611, __c19, 3)),
         }),
       ).annotate({ identifier: "InstanceOSPoliciesComplianceOSPolicyCompliance" });
     case 5:
-      return S.Array(__S(612, __c19, 4));
+      return S.Array(__S(644, __c20, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
+          detailedStateReason: S.optional(S.String),
+          osPolicyCompliances: S.optional(__S(645, __c20, 5)),
+          lastComplianceRunId: S.optional(S.String),
+          name: S.optional(S.String),
+          detailedState: S.optional(S.String),
+          lastComplianceCheckTime: S.optional(S.String),
           instance: S.optional(S.String),
           state: S.optional(S.String),
-          detailedStateReason: S.optional(S.String),
-          osPolicyCompliances: S.optional(__S(613, __c19, 5)),
-          lastComplianceCheckTime: S.optional(S.String),
-          detailedState: S.optional(S.String),
-          name: S.optional(S.String),
-          lastComplianceRunId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceOSPoliciesCompliance" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2134,13 +2148,13 @@ function __c20(j: number): any {
       ).annotate({ identifier: "OSPolicyResourceComplianceExecResourceOutput" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2151,128 +2165,128 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsInstancesInventoriesRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          packageName: S.optional(S.String),
           architecture: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "InventoryVersionedPackage" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          installTime: S.optional(S.String),
-          caption: S.optional(S.String),
-          hotFixId: S.optional(S.String),
+          summary: S.optional(S.String),
+          category: S.optional(S.String),
+          severity: S.optional(S.String),
+          patchName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryWindowsQuickFixEngineeringPackage" });
+      ).annotate({ identifier: "InventoryZypperPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
-          year: S.optional(S.Number),
+          caption: S.optional(S.String),
+          installTime: S.optional(S.String),
+          description: S.optional(S.String),
+          hotFixId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Osconfig_Date" });
+      ).annotate({ identifier: "InventoryWindowsQuickFixEngineeringPackage" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          installDate: S.optional(__S(706, __c22, 2)),
-          publisher: S.optional(S.String),
-          helpLink: S.optional(S.String),
-          displayName: S.optional(S.String),
-          displayVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InventoryWindowsApplication" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
           id: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "InventoryWindowsUpdatePackageWindowsUpdateCategory" });
+    case 4:
+      return S.Array(__S(739, __c23, 3));
     case 5:
-      return S.Array(__S(708, __c22, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           revisionNumber: S.optional(S.Number),
-          categories: S.optional(__S(709, __c22, 5)),
-          description: S.optional(S.String),
-          lastDeploymentChangeTime: S.optional(S.String),
-          moreInfoUrls: S.optional(__S(512, __c16, 0)),
-          updateId: S.optional(S.String),
-          kbArticleIds: S.optional(__S(512, __c16, 0)),
-          supportUrl: S.optional(S.String),
           title: S.optional(S.String),
+          lastDeploymentChangeTime: S.optional(S.String),
+          categories: S.optional(__S(740, __c23, 4)),
+          supportUrl: S.optional(S.String),
+          kbArticleIds: S.optional(__S(544, __c17, 0)),
+          updateId: S.optional(S.String),
+          description: S.optional(S.String),
+          moreInfoUrls: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "InventoryWindowsUpdatePackage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          year: S.optional(S.Number),
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Osconfig_Date" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          severity: S.optional(S.String),
-          summary: S.optional(S.String),
-          patchName: S.optional(S.String),
-          category: S.optional(S.String),
+          displayVersion: S.optional(S.String),
+          helpLink: S.optional(S.String),
+          publisher: S.optional(S.String),
+          installDate: S.optional(__S(742, __c23, 6)),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryZypperPatch" });
+      ).annotate({ identifier: "InventoryWindowsApplication" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          zypperPackage: S.optional(__S(704, __c22, 0)),
-          qfePackage: S.optional(__S(705, __c22, 1)),
-          windowsApplication: S.optional(__S(707, __c22, 3)),
-          yumPackage: S.optional(__S(704, __c22, 0)),
-          googetPackage: S.optional(__S(704, __c22, 0)),
-          wuaPackage: S.optional(__S(710, __c22, 6)),
-          zypperPatch: S.optional(__S(711, __c22, 7)),
-          cosPackage: S.optional(__S(704, __c22, 0)),
-          aptPackage: S.optional(__S(704, __c22, 0)),
+          googetPackage: S.optional(__S(736, __c23, 0)),
+          yumPackage: S.optional(__S(736, __c23, 0)),
+          zypperPatch: S.optional(__S(737, __c23, 1)),
+          zypperPackage: S.optional(__S(736, __c23, 0)),
+          qfePackage: S.optional(__S(738, __c23, 2)),
+          wuaPackage: S.optional(__S(741, __c23, 5)),
+          windowsApplication: S.optional(__S(743, __c23, 7)),
+          aptPackage: S.optional(__S(736, __c23, 0)),
+          cosPackage: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "InventorySoftwarePackage" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          availablePackage: S.optional(__S(712, __c22, 8)),
-          type: S.optional(S.String),
-          installedPackage: S.optional(__S(712, __c22, 8)),
-          id: S.optional(S.String),
-          createTime: S.optional(S.String),
           originType: S.optional(S.String),
+          availablePackage: S.optional(__S(744, __c23, 8)),
+          id: S.optional(S.String),
+          installedPackage: S.optional(__S(744, __c23, 8)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "InventoryItem" });
     case 10:
-      return S.Record(S.String, __S(713, __c22, 9));
+      return S.Record(S.String, __S(745, __c23, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          kernelVersion: S.optional(S.String),
           shortName: S.optional(S.String),
-          architecture: S.optional(S.String),
+          longName: S.optional(S.String),
           osconfigAgentVersion: S.optional(S.String),
-          kernelRelease: S.optional(S.String),
+          kernelVersion: S.optional(S.String),
           version: S.optional(S.String),
           hostname: S.optional(S.String),
-          longName: S.optional(S.String),
+          architecture: S.optional(S.String),
+          kernelRelease: S.optional(S.String),
         }),
       ).annotate({ identifier: "InventoryOsInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(714, __c22, 10)),
-          osInfo: S.optional(__S(715, __c22, 11)),
+          items: S.optional(__S(746, __c23, 10)),
+          osInfo: S.optional(__S(747, __c23, 11)),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Inventory" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2288,7 +2302,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2301,41 +2315,41 @@ function __c24(j: number): any {
           "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep",
       });
     case 1:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          configSteps: S.optional(__S(769, __c24, 1)),
           complianceState: S.optional(S.String),
-          execResourceOutput: S.optional(__S(640, __c20, 0)),
-          osPolicyResourceId: S.optional(S.String),
           complianceStateReason: S.optional(S.String),
+          execResourceOutput: S.optional(__S(672, __c21, 0)),
+          configSteps: S.optional(__S(801, __c25, 1)),
+          osPolicyResourceId: S.optional(S.String),
         }),
       ).annotate({
         identifier: "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance",
       });
     case 3:
-      return S.Array(__S(770, __c24, 2));
+      return S.Array(__S(802, __c25, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           complianceStateReason: S.optional(S.String),
-          osPolicyId: S.optional(S.String),
           complianceState: S.optional(S.String),
-          osPolicyResourceCompliances: S.optional(__S(771, __c24, 3)),
+          osPolicyResourceCompliances: S.optional(__S(803, __c25, 3)),
+          osPolicyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyAssignmentReportOSPolicyCompliance" });
     case 5:
-      return S.Array(__S(772, __c24, 4));
+      return S.Array(__S(804, __c25, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
+          osPolicyCompliances: S.optional(__S(805, __c25, 5)),
           osPolicyAssignment: S.optional(S.String),
-          lastRunId: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           instance: S.optional(S.String),
-          osPolicyCompliances: S.optional(__S(773, __c24, 5)),
+          updateTime: S.optional(S.String),
+          lastRunId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyAssignmentReport" });
   }

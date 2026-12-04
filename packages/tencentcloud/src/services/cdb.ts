@@ -482,6 +482,7 @@ export interface CreateCloneInstanceRequest {
   Zone?: string | undefined;
   FourthZone?: string | undefined;
   UseLatestMinorVersion?: number | undefined;
+  SemiSyncAutoDegrade?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -616,6 +617,7 @@ export interface CreateDBInstanceRequest {
   DestroyProtect?: string | undefined;
   FourthZone?: string | undefined;
   AutoStrategy?: AutoStrategy | undefined;
+  SemiSyncAutoDegrade?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -671,6 +673,7 @@ export interface CreateDBInstanceHourRequest {
   DestroyProtect?: string | undefined;
   FourthZone?: string | undefined;
   AutoStrategy?: AutoStrategy | undefined;
+  SemiSyncAutoDegrade?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1694,6 +1697,7 @@ export interface DescribeDBFeaturesResponse {
   IsSupportUpdateSubVersion?: boolean | undefined;
   CurrentSubVersion?: string | undefined;
   TargetSubVersion?: string | undefined;
+  SemiSyncAuto?: boolean | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDBImportRecordsRequest {
@@ -2965,6 +2969,7 @@ export interface ModifyDBInstanceModesRequest {
   InstanceId: string;
   Mode: string;
   ProtectMode?: number | undefined;
+  SemiSyncAutoDegrade?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3457,6 +3462,7 @@ export interface UpgradeDBInstanceRequest {
   CheckFastUpgradeReboot?: number | undefined;
   DataCheckSensitive?: string | undefined;
   FourthZone?: string | undefined;
+  SemiSyncAutoDegrade?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -7580,6 +7586,7 @@ function __c46(j: number): any {
           InstanceId: S.String,
           Mode: S.String,
           ProtectMode: S.optional(S.Number),
+          SemiSyncAutoDegrade: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cdb", version: "2017-03-20", action: "ModifyDBInstanceModes" }),
@@ -8416,6 +8423,7 @@ function __c96(j: number): any {
           CheckFastUpgradeReboot: S.optional(S.Number),
           DataCheckSensitive: S.optional(S.String),
           FourthZone: S.optional(S.String),
+          SemiSyncAutoDegrade: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cdb", version: "2017-03-20", action: "UpgradeDBInstance" })),
       ).annotate({ identifier: "UpgradeDBInstanceRequest" });
@@ -8636,6 +8644,7 @@ function __c104(j: number): any {
           Zone: S.optional(S.String),
           FourthZone: S.optional(S.String),
           UseLatestMinorVersion: S.optional(S.Number),
+          SemiSyncAutoDegrade: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cdb", version: "2017-03-20", action: "CreateCloneInstance" })),
       ).annotate({ identifier: "CreateCloneInstanceRequest" });
@@ -8733,6 +8742,7 @@ function __c108(j: number): any {
           DestroyProtect: S.optional(S.String),
           FourthZone: S.optional(S.String),
           AutoStrategy: S.optional(__S(3520, __c110, 0)),
+          SemiSyncAutoDegrade: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cdb", version: "2017-03-20", action: "CreateDBInstance" })),
       ).annotate({ identifier: "CreateDBInstanceRequest" });
@@ -8880,6 +8890,7 @@ function __c112(j: number): any {
           DestroyProtect: S.optional(S.String),
           FourthZone: S.optional(S.String),
           AutoStrategy: S.optional(__S(3520, __c110, 0)),
+          SemiSyncAutoDegrade: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cdb", version: "2017-03-20", action: "CreateDBInstanceHour" }),
@@ -10659,6 +10670,7 @@ function __c170(j: number): any {
           IsSupportUpdateSubVersion: S.optional(S.Boolean),
           CurrentSubVersion: S.optional(S.String),
           TargetSubVersion: S.optional(S.String),
+          SemiSyncAuto: S.optional(S.Boolean),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBFeaturesResponse" });

@@ -1598,6 +1598,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -1706,6 +1707,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -3210,6 +3213,8 @@ export interface WebAnalyticsSampling {
 export interface WebAnalyticsQueryModifiers {
   /** Serve web overview and stats table queries from the dimensional precompute tables when they hold ready data for the whole date range. Falls back to the normal path otherwise. */
   useDimensionalTables?: boolean | null | undefined;
+  /** Serve the Page, Entry page and Exit page breakdowns from the dimensional tables by first picking the paths with the most views, then computing the metrics for those paths only. Unset, a per-project flag decides. */
+  useDimensionalTopKPaths?: boolean | null | undefined;
 }
 export interface WebStatsTableQuery {
   /** Groups aggregation - not used in Web Analytics but required for type compatibility */
@@ -4132,6 +4137,7 @@ export type IntegrationKind =
   | "google-pubsub"
   | "google-cloud-service-account"
   | "google-cloud-storage"
+  | "google-admob"
   | "google-ads"
   | "google-analytics"
   | "google-calendar"
@@ -4173,6 +4179,7 @@ export type IntegrationKind =
   | "s3-compatible"
   | "snowflake"
   | "motherduck"
+  | "notion"
   | "youtube-analytics"
   | "twitter-ads";
 export interface ErrorTrackingExternalReferenceIntegration {
@@ -8613,6 +8620,8 @@ export interface DashboardTileBasic {
 /** A dashboard tile ID and dashboard_id for each of the dashboards that this insight is displayed on. */
 export type InsightOutputDashboardTilesList = Array<DashboardTileBasic>;
 export type InsightOutputColumnsList = Array<string>;
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -8631,6 +8640,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -9626,6 +9637,8 @@ export interface AlertScheduleRestriction {
 }
 /** * `notify` - Notify * `suppress` - Suppress */
 export type AlertInvestigationInconclusiveActionEnum = "notify" | "suppress";
+/** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. */
+export type AlertManagedViaMap = { [key: string]: string | undefined };
 export interface Alert {
   id?: string | undefined;
   created_by?: UserBasic | null | undefined;
@@ -9686,6 +9699,8 @@ export interface Alert {
   investigation_inconclusive_action?: AlertInvestigationInconclusiveActionEnum | undefined;
   /** How this row matched the `search` query parameter: `exact` (the term is a case-insensitive substring of a searched field) or `similar` (a fuzzy trigram match, returned only when no exact match exists). Null when the list is not filtered by `search`. */
   search_match_type?: SearchMatchTypeEnum | null | undefined;
+  /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. */
+  managed_via: AlertManagedViaMap;
 }
 export type ThresholdWithAlertAlertsList = Array<Alert>;
 export interface ThresholdWithAlert {
@@ -10790,6 +10805,7 @@ function __c5(j: number): any {
           investigation_gates_notifications: S.optional(S.Boolean),
           investigation_inconclusive_action: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
+          managed_via: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "Alert" });
     case 12:
@@ -11310,6 +11326,7 @@ function __c27(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

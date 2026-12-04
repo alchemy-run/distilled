@@ -96,9 +96,15 @@ export interface AcceptPartnerReferralRequestRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-export interface AccountSummary {
+export interface StorefrontAccount {
+  /** Account banner image URL. `null` when the account has not set one. */
+  banner_image_url: string | null;
   /** Account ID, prefixed `biz_`. */
   id: string;
+  /** Account logo image URL. `null` when the account has not set one. */
+  logo_url: string | null;
+  /** Account public route identifier, used in the `whop.com/{route}` storefront path. */
+  route: string;
   /** Account display name. */
   title: string;
 }
@@ -157,8 +163,14 @@ export interface PartnerReferralRequestLead {
   revenue_band: string | null;
   /** When the business was created, as an ISO 8601 timestamp. */
   signed_up_at: string;
-  /** The business's website. `null` when the business has none. */
+  /** The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither. */
   website: string | null;
+}
+export interface AccountSummary {
+  /** Account ID, prefixed `biz_`. */
+  id: string;
+  /** Account display name. */
+  title: string;
 }
 /** How the referral request was initiated. */
 export type PartnerReferralRequestRequestType = "manual" | "ownership_transfer" | "link" | "lead";
@@ -197,7 +209,7 @@ export type PartnerReferralRequestStatus = "pending" | "accepted" | "denied" | "
 export type PartnerReferralRequestStatusReason = "expired" | "passed" | "withdrawn";
 export interface PartnerReferralRequest {
   /** Business receiving the request, when one is assigned. */
-  account: AccountSummary | null;
+  account: StorefrontAccount | null;
   /** The partner's team membership this referral was created for, prefixed `ausr_`. `null` when the referral is personal. */
   authorized_user_id: string | null;
   /** Unique referral code, when assigned. */
@@ -390,7 +402,7 @@ export const acceptPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<AcceptPartnerReferralRequestRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -408,7 +420,7 @@ export const cancelPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CancelPartnerReferralRequestRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -431,7 +443,7 @@ export const createPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<CreatePartnerReferralRequestRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -449,7 +461,7 @@ export const declinePartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<DeclinePartnerReferralRequestRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -467,7 +479,7 @@ export const getPartnerReferralRequest: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetPartnerReferralRequestRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<PartnerReferralRequest>,
+  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -545,10 +557,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          banner_image_url: S.NullOr(S.String),
           id: S.String,
+          logo_url: S.NullOr(S.String),
+          route: S.String,
           title: S.String,
         }),
-      ).annotate({ identifier: "AccountSummary" });
+      ).annotate({ identifier: "StorefrontAccount" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -606,26 +621,33 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "AccountSummary" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           amount: S.String,
           currency: S.String,
           decimals: S.Number,
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           bot_qualification_type: S.NullOr(S.String),
           id: S.String,
-          qualification_amount: __S(40, __c2, 8),
+          qualification_amount: __S(41, __c2, 9),
           recipient: S.NullOr(S.String),
           recipient_id: S.NullOr(S.String),
-          reward_amount: __S(40, __c2, 8),
+          reward_amount: __S(41, __c2, 9),
         }),
       ).annotate({ identifier: "PartnerReferralReward" });
-    case 10:
-      return S.Array(__S(41, __c2, 9));
     case 11:
+      return S.Array(__S(42, __c2, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(32, __c2, 0)),
@@ -638,9 +660,9 @@ function __c2(j: number): any {
           max_redemptions: S.NullOr(S.Number),
           member_id: S.NullOr(S.String),
           partner: __S(38, __c2, 6),
-          referring_account: S.NullOr(__S(32, __c2, 0)),
+          referring_account: S.NullOr(__S(40, __c2, 8)),
           request_type: S.String,
-          rewards: __S(42, __c2, 10),
+          rewards: __S(43, __c2, 11),
           status: S.NullOr(S.String),
           status_reason: S.NullOr(S.String),
           updated_at: S.String,
@@ -725,7 +747,7 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/partner_referral_requests", code: 200 })),
       ).annotate({ identifier: "ListPartnerReferralRequestsRequest" });
     case 1:
-      return S.Array(__S(43, __c2, 11));
+      return S.Array(__S(44, __c2, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({

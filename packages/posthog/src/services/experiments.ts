@@ -785,7 +785,8 @@ export interface CreateExperimentRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -1025,6 +1026,8 @@ export interface FeatureFlagConditionGroupSchema {
 }
 /** Non-empty list of release-condition groups defining the held-out population, using the same shape as feature-flag release conditions. Each element's `rollout_percentage` (0-100, may be fractional) is the **exclusion** percentage -- the share of users held back from all experiments that reference this holdout. `properties` optionally narrows the group by person/group properties. Do not set `variant`: the server normalizes it to `holdout-{id}`. Note that only the first element's `rollout_percentage` is embedded into each linked experiment's feature flag, and this population is shared across every experiment using the holdout. */
 export type ExperimentHoldoutFiltersList = Array<FeatureFlagConditionGroupSchema>;
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -1042,6 +1045,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -1815,7 +1820,7 @@ export type ExperimentHealthFindingEvidenceValue = string | number | boolean;
 export type ExperimentHealthFindingEvidenceMap = {
   [key: string]: ExperimentHealthFindingEvidenceValue | null | undefined;
 };
-/** * `open_feature_flag` - Open Feature Flag * `open_feature_flag_history` - Open Feature Flag History * `adjust_distribution` - Adjust Distribution * `use_first_seen_variant` - Use First Seen Variant * `add_primary_metric` - Add Primary Metric * `add_secondary_metric` - Add Secondary Metric * `edit_exposure_criteria` - Edit Exposure Criteria * `edit_release_conditions` - Edit Release Conditions * `end_experiment` - End Experiment * `freeze_exposure` - Freeze Exposure * `move_start_date` - Move Start Date */
+/** * `open_feature_flag` - Open Feature Flag * `open_feature_flag_history` - Open Feature Flag History * `adjust_distribution` - Adjust Distribution * `use_first_seen_variant` - Use First Seen Variant * `add_primary_metric` - Add Primary Metric * `add_secondary_metric` - Add Secondary Metric * `edit_exposure_criteria` - Edit Exposure Criteria * `edit_release_conditions` - Edit Release Conditions * `end_experiment` - End Experiment * `freeze_exposure` - Freeze Exposure * `move_start_date` - Move Start Date * `show_setup_code` - Show Setup Code */
 export type ExperimentHealthFindingActionKindEnum =
   | "open_feature_flag"
   | "open_feature_flag_history"
@@ -1827,7 +1832,8 @@ export type ExperimentHealthFindingActionKindEnum =
   | "edit_release_conditions"
   | "end_experiment"
   | "freeze_exposure"
-  | "move_start_date";
+  | "move_start_date"
+  | "show_setup_code";
 /** The actions that fix the problem, in order of preference, for example 'open_feature_flag' or 'add_primary_metric'. */
 export type ExperimentHealthFindingActionsList = Array<ExperimentHealthFindingActionKindEnum>;
 /** * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out */
@@ -2031,6 +2037,8 @@ export interface ExperimentHealthCheckResult {
   rule: ExperimentHealthCheckRule | null;
   /** What the check read per variant, metric or feature flag change, one object each, with the keys and units of `values`. For example, the significance check gives each variant's difference and the smallest difference its sample can detect. A release condition change also gives the conditions as the flag stores them, in before_filters and after_filters. Empty when the check reads no such list. */
   rows: ExperimentHealthCheckResultRowsList;
+  /** The end of the data that the check read, in UTC. For a check on the stored metric results, the end of the data of the latest calculation or of the current result. For a check on the feature flag's calls, the time of the scan, which is cached for up to a day. The time of the check for a check that reads only settings. A check that reads several of these gives the earliest. */
+  as_of: string;
 }
 /** The result of each health check, in the order the checks run. The checks that read the exposure counts are not here: the exposure query returns them as `health_checks`. */
 export type ExperimentHealthChecksList = Array<ExperimentHealthCheckResult>;
@@ -2125,6 +2133,8 @@ export interface ExperimentHealth {
   checks: ExperimentHealthChecksList;
   /** The settings of the experiment's flag that decide which variant a user gets. Null when the experiment has no flag. */
   setup?: ExperimentHealthSetup | null | undefined;
+  /** A check whose `as_of` is earlier than this time is out of date: its data ends more than 36 hours before the end of the experiment's window, which is now, or the end date of an ended experiment. That is the 12 hours after which the results page refreshes results, plus a day, because the exposure counts and the scan of the flag's calls are cached for up to a day. It applies to the checks here and to the exposure query's `health_checks`. Null for a draft, which has no data yet, and for a paused experiment, whose results don't refresh on their own while it's paused. */
+  stale_before?: string | null | undefined;
 }
 /** Organizational tags for this experiment (up to 100, 255 characters each). */
 export type ExperimentOutputTagsList = Array<string>;
@@ -2159,7 +2169,8 @@ export interface ExperimentOutput {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   created_by?: UserBasic | null | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
@@ -2387,7 +2398,8 @@ export interface CreateExperimentsRecalculateTimeseriesRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -3263,7 +3275,8 @@ export interface ExperimentsCreateExposureCohortForExperimentCreateRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -3381,7 +3394,8 @@ export interface ExperimentsDuplicateCreateRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -3919,7 +3933,8 @@ export interface ExperimentBasic {
   excluded_variants?: ExperimentBasicExcludedVariantsList | null | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   created_by: UserBasic;
   created_at: string;
   updated_at: string;
@@ -3988,7 +4003,8 @@ export interface UpdateExperimentRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -4073,7 +4089,8 @@ export interface UpdateExperimentsPartialRequest {
   filters?: unknown | undefined;
   /** Whether the experiment is archived. */
   archived?: boolean | undefined;
-  deleted?: boolean | null | undefined;
+  /** Whether the experiment is deleted. Set it to true to delete the experiment, or to false to restore it. */
+  deleted?: boolean | undefined;
   /** Experiment type: web for frontend UI changes, product for backend/API changes. * `web` - web * `product` - product */
   type?: ExperimentTypeEnum | (string & {}) | null | undefined;
   /** Exposure configuration including filter test accounts and custom exposure events. */
@@ -4656,7 +4673,7 @@ export const getExperimentsFlagCleanupTask: API.OperationMethod<
 }));
 
 export type GetExperimentsHealthError = PosthogOpError;
-/** Health check findings for this experiment: problems in its configuration and its feature flag that keep it from producing trustworthy results, each with a fix. `checks` gives the result of each check, so a check that found no problem can be told from one that did not apply or could not read an input. The checks here read the experiment, its flag, its linked metrics, the project's event and property definitions, the cohorts of the exposure criteria, and the changes of the flag's variant split since launch. The checks that read exposure counts come with the exposure query. The split-change check compares the split changes with the exposures only for exposure criteria that name an event without property filters. When the split changed after launch and the criteria have filters or an action, or an API key lacks `query:read`, it returns an info finding with the subcode `not_checked` and the cause in `reason`. A caller who can't view the linked flag's history (viewer access to the flag and, with an API key, `activity_log:read`) gets that finding for every running experiment, because the changes are not read. A finding that tells the reader to move the start date offers `move_start_date`, and `evidence.suggested_start_date` holds that date in UTC: set the experiment's `start_date` to it. When one variant was set to 100% of the split, the finding offers `end_experiment` instead. Two checks read whether the project received an event from its event definitions: a definition without `last_seen_at`, such as one Wizard wrote for a planned event, counts as not received. A name whose definition was deleted since launch, or in the last day for a draft, is not checked, because ingestion writes the definition again only when the event arrives. No missing definition is checked when ingestion saw none of the experiment's events in the last day, because ingestion can be set to skip a team. `metric_event_not_ingested` names each metric that reads an event the project never received, in the `evidence` keys `metric_N`, `metric_N_role` and `metric_N_events`. `exposure_criteria_cannot_match` reports a custom exposure event the project never received (`exposure_event_not_ingested`), a `$feature_flag` filter on the flag call events that requires another flag (`filter_on_another_flag`), and a filter on an event or person property that the project has no definition of, with an operator that a missing property fails (`filter_on_property_not_ingested`, the keys in `evidence.properties`). A property whose definition was ever deleted is not checked, and neither is an event property filter on an action or on `$groupidentify`, whose properties ingestion keeps no definitions of. An event or property not received is info before launch, in the first 24 hours after launch, and when only secondary metrics read it, and a warning otherwise. `filter_on_another_flag` is a warning in every state, `filter_on_property_not_ingested` also reports after the end, and the other findings stop at the end. `exposure_filters` reads the cohort filters of the exposure criteria and of the activation, not the test account filters. `exposure_filter_on_dynamic_cohort` is a warning in every state: the results use the members of a dynamic cohort at the calculation, not at exposure. Its subcode is `cohort_forces_variant` when a release condition of the flag that matches the cohort's members gives one variant, `cohort_in_release_conditions` when the release conditions match its members otherwise, and `evidence.cohort_ids` names the cohorts. Both subcodes need the exposure criteria to keep the members too, not to leave them out. `metric_cannot_compile` builds and compiles the query of each metric without running it, as the caller, so a metric that every calculation fails on shows before launch. A metric that reads a warehouse table or view the caller may not query is not checked for them. The finding names each failing metric in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_error` (the error class, which is also the subcode of the first metric) and `metric_N_message` (the compiler's message). It is a warning when a primary metric fails, also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. A failure inside ClickHouse, such as a type that the data holds, isn't found. A failing metric compiles again on every request. A metric that compiles is cached per caller for a day, so a cohort or table that is deleted after a compile can take up to a day to show. `metric_calculation_failed` reports each metric whose latest calculation failed, from the latest finished calculation that the results page shows. It leaves out a metric that `metric_cannot_compile` reports. The subcode is the kind of the first failure: `busy`, `query_limit` (the query reached the read, memory, time or length limit), `settings` (a setting of the metric or the experiment), `not_enough_data`, `experiment_too_old` (the experiment started too long ago to calculate again) or `unexpected_error`. Each metric is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_failure` (the kind), `metric_N_error` (the limit, or the family of a setting) and `metric_N_message` (only a message that PostHog wrote for users), and `calculated_at` is when the calculation finished. It is a warning when a primary metric fails for a kind that a change fixes (`query_limit`, `settings`, `experiment_too_old`), also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. When the first failure reached the read, memory or time limit, `reason` names the cause that the calculation shows: `metric` when another metric of the same calculation completed the same read of the exposures, or `exposure_criteria` when every metric reached a limit and an exposure or test account filter makes each query read all the properties of an event, person or group. `evidence.properties` then names the filters. A query that read precomputed exposures doesn't apply those filters, so it can't get `exposure_criteria`. It is null otherwise. `metric_all_zero` reports a metric that reads zero in every variant, from the same latest finished calculation, so the results page shows "Not enough data yet" at any sample size. Each side of a ratio that is zero in every variant counts on its own. It reads the stored result and the project's event definitions, and no events. A primary metric needs 1,000 exposures in the result and 72 hours of data, because most zeros before that are outcomes that take time. A retention metric counts those hours from the start of its retention window. The subcode is the cause of the first metric: `blank_event` (an event with an empty name), `event_stopped` (the project last received the event before launch, while ingestion still records the project), `outlier_bound` (an upper outlier bound that is 0 while some exposures have a value) or null when none shows a cause. `blank_event` and `outlier_bound` also report a secondary metric, and need only 100 exposures and 12 hours of data, because they read 0 at any traffic. A bound on the largest value of the exposures can't be 0 while one has a value, so it is no cause. Neither is a bound on a metric with breakdowns, which gets one bound per breakdown group. Until the end, the check leaves out a metric that uses an event `metric_event_not_ingested` reports. Each metric, or side of a ratio, is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_side`, `metric_N_exposures` and `metric_N_cause`. It is a warning for a primary metric. After the end it stays a warning only for a cause that a setting fixes, because the calculation after the fix reads the events up to the end. It is info otherwise. `metric_uses_feature_flag_called` names each metric that reads `$feature_flag_called` events, in the `evidence` keys `metric_N` and `metric_N_role`. PostHog is reducing how long it keeps these events, so the fix is to read `$experiment_exposure` instead. It is a warning when a primary metric reads them and info otherwise. It runs only on PostHog Cloud, and not after the end or on an archived experiment. A metric that matches the event through an action step isn't found. A launched experiment that has not ended gets the info `stale_experiment` more than 60 days after its start date, when the daily calculation leaves it out, with `days_running` from the start date in `evidence`. It offers `freeze_exposure` next to `end_experiment` when the experiment can freeze exposure. The severity of the `some_conditions_pinned` finding follows the largest share that the users of the pinned release conditions make up among the users who got one variant from the flag, in the last 7 days, or since launch or the flag's last save if later. It reads the flag's calls that name the matched condition, not the experiment's exposure criteria. When the experiment applies the filter for internal and test users, the counts leave out the calls that the filter excludes, so pinned users that the filter excludes add nothing. The severity is info up to 5%, warning above, and no finding under 1% when at least half of the calls that returned a variant name a condition. The finding is info when the share is unknown, and `reason` says why: `not_measured` (for example an API key without `query:read`, or a caller denied a flag call property), `too_few_people` (under 100), or `evaluated_outside_flag_service` (most calls come from local evaluation, a bootstrap or the caller's own assignment). A pin to a variant with 0% in the split adds an info, because that variant's results show only the pinned users, unless the experiment excludes the variant from the analysis. Two findings say that the variants are assigned outside PostHog, as info. A running experiment whose flag has a 0% rollout gets `assigned_outside_flag_service` instead of `running_but_no_rollout` when 10 or more people got a variant from flag calls without a flag version that are no local evaluation, from an hour after the window starts. The count leaves out the calls that the filter for internal and test users excludes, when the experiment applies it. When every condition that includes users pins the variant whose key one property holds, `assigned_by_property` replaces `all_conditions_pinned`. When none of them includes everyone, so that every other user gets no variant, `closed_to_matched_users` replaces it, as a warning. A condition without filters, or with only filters that leave users out, includes everyone. A draft whose flag has no recorded call gets the info `new_flag_no_traffic`. The record is the flag's `last_called_at`, which a periodic task updates, so it trails a call. The check reports `not_checked` when the organization's flag calls skip the events table, and when the project has no active flag, because the web SDK then requests no flags. A running experiment whose flag is disabled gets `paused_from_experiment`, as info, when its latest pause or resume since launch is a pause of the experiment. Otherwise it gets `running_but_flag_disabled`, as a warning. A caller who can't view the linked flag's history gets the warning, because the pause is not read. A draft whose flag is already active with multiple variants gets `not_started_but_multiple_variants_rolled_out` as info. An ended experiment whose flag is still active with multiple variants gets no finding when another experiment on the flag is running or launched after the end. Otherwise it gets `ended_flag_shared_with_draft` as info when a draft experiment uses the flag, `ended_but_multiple_variants_rolled_out` as a warning when the flag's `last_called_at` is after the end and within the last 3 days, and `ended_flag_not_called` as info when it is not, from 3 days and an hour after the end, because `last_called_at` trails a call. Until then without such a call, or when the organization's flag calls can't be read, it gets `ended_flag_calls_unknown` as info. A running experiment whose first primary metric is a funnel gets the info `early_significance` (subcode `below_detectable_effect`) when a significant variant's difference is smaller than the smallest difference its sample can detect, while that sample is below the one the running time estimate plans for the minimum detectable effect. It reads the metric's current stored result, the one the results page shows after its last calculation, and the running time calculator's formula. A running experiment gets the info `result_ready` when its first primary metric has an answer, with `end_experiment`. Subcode `stayed_significant`: every stored result for 3 days or more shows a variant as significant, named in `evidence` with `significant_since` and `days_significant`. The results count from the earliest result in that unbroken run up to the current one, both daily points and recalculations, so an edit of the metric starts over. Subcode `target_reached_not_significant`: the current result counts at least the sample that the running time estimate plans for, and shows every variant as not significant. Neither fires while `early_significance` reports the experiment. A running experiment with `only_count_matured_users` on gets the info `metrics_not_matured` while it is younger than the conversion or retention window of every primary metric, because no user can count for those metrics until a window passes. With `at_launch=true`, a draft is checked as it will be when its launch succeeds: a check that runs only after launch, such as `no_metric`, also runs as if the experiment launched now. A check that needs exposures, a calculation or a flag change keeps the reason "Runs after launch". */
+/** Health check findings for this experiment: problems in its configuration and its feature flag that keep it from producing trustworthy results, each with a fix. `checks` gives the result of each check, so a check that found no problem can be told from one that did not apply or could not read an input. Each check's `as_of` is the end of the data it read. `metric_calculation_failed` and `metric_all_zero` read the latest calculation. `early_significance` and `result_ready` read the primary metric's current result, and `split_changed_mid_run` reads the people that this result counts when the split changed. The `as_of` of these checks can be a day or more before the request when the results are out of date. A check that reads the flag's calls by release condition reads a scan that is cached for up to a day. A check that reads only settings gives the time of the request. A check here or in the exposure query whose `as_of` is earlier than `stale_before` is out of date. The checks here read the experiment, its flag, its linked metrics, the project's event and property definitions, the cohorts of the exposure criteria, and the changes of the flag's variant split since launch. The checks that read exposure counts come with the exposure query. The split-change check compares the split changes with the exposures only for exposure criteria that name an event without property filters. When the split changed after launch and the criteria have filters or an action, or an API key lacks `query:read`, it returns an info finding with the subcode `not_checked` and the cause in `reason`. A caller who can't view the linked flag's history (viewer access to the flag and, with an API key, `activity_log:read`) gets that finding for every running experiment, because the changes are not read. A finding that tells the reader to move the start date offers `move_start_date`, and `evidence.suggested_start_date` holds that date in UTC: set the experiment's `start_date` to it. When one variant was set to 100% of the split, the finding offers `end_experiment` instead. Two checks read whether the project received an event from its event definitions: a definition without `last_seen_at`, such as one Wizard wrote for a planned event, counts as not received. A name whose definition was deleted since launch, or in the last day for a draft, is not checked, because ingestion writes the definition again only when the event arrives. No missing definition is checked when ingestion saw none of the experiment's events in the last day, because ingestion can be set to skip a team. `metric_event_not_ingested` names each metric that reads an event the project never received, in the `evidence` keys `metric_N`, `metric_N_role` and `metric_N_events`. `exposure_criteria_cannot_match` reports a custom exposure event the project never received (`exposure_event_not_ingested`), a `$feature_flag` filter on the flag call events that requires another flag (`filter_on_another_flag`), and a filter on an event or person property that the project has no definition of, with an operator that a missing property fails (`filter_on_property_not_ingested`, the keys in `evidence.properties`). A property whose definition was ever deleted is not checked, and neither is an event property filter on an action or on `$groupidentify`, whose properties ingestion keeps no definitions of. An event or property not received is info before launch, in the first 24 hours after launch, and when only secondary metrics read it, and a warning otherwise. `filter_on_another_flag` is a warning in every state, `filter_on_property_not_ingested` also reports after the end, and the other findings stop at the end. `exposure_filters` reads the cohort filters of the exposure criteria and of the activation, not the test account filters. `exposure_filter_on_dynamic_cohort` is a warning in every state: the results use the members of a dynamic cohort at the calculation, not at exposure. Its subcode is `cohort_forces_variant` when a release condition of the flag that matches the cohort's members gives one variant, `cohort_in_release_conditions` when the release conditions match its members otherwise, and `evidence.cohort_ids` names the cohorts. Both subcodes need the exposure criteria to keep the members too, not to leave them out. `metric_cannot_compile` builds and compiles the query of each metric without running it, as the caller, so a metric that every calculation fails on shows before launch. A metric that reads a warehouse table or view the caller may not query is not checked for them. The finding names each failing metric in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_error` (the error class, which is also the subcode of the first metric) and `metric_N_message` (the compiler's message). It is a warning when a primary metric fails, also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. A failure inside ClickHouse, such as a type that the data holds, isn't found. A failing metric compiles again on every request. A metric that compiles is cached per caller for a day, so a cohort or table that is deleted after a compile can take up to a day to show. `metric_calculation_failed` reports each metric whose latest calculation failed, from the latest finished calculation that the results page shows. It leaves out a metric that `metric_cannot_compile` reports. The subcode is the kind of the first failure: `busy`, `query_limit` (the query reached the read, memory, time or length limit), `settings` (a setting of the metric or the experiment), `not_enough_data`, `experiment_too_old` (the experiment started too long ago to calculate again) or `unexpected_error`. Each metric is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_failure` (the kind), `metric_N_error` (the limit, or the family of a setting) and `metric_N_message` (only a message that PostHog wrote for users), and `calculated_at` is when the calculation finished. It is a warning when a primary metric fails for a kind that a change fixes (`query_limit`, `settings`, `experiment_too_old`), also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. When the first failure reached the read, memory or time limit, `reason` names the cause that the calculation shows: `metric` when another metric of the same calculation completed the same read of the exposures, or `exposure_criteria` when every metric reached a limit and an exposure or test account filter makes each query read all the properties of an event, person or group. `evidence.properties` then names the filters. A query that read precomputed exposures doesn't apply those filters, so it can't get `exposure_criteria`. It is null otherwise. `metric_all_zero` reports a metric that reads zero in every variant, from the same latest finished calculation, so the results page shows "Not enough data yet" at any sample size. Each side of a ratio that is zero in every variant counts on its own. It reads the stored result and the project's event definitions, and no events. A primary metric needs 1,000 exposures in the result and 72 hours of data, because most zeros before that are outcomes that take time. A retention metric counts those hours from the start of its retention window. The subcode is the cause of the first metric: `blank_event` (an event with an empty name), `event_stopped` (the project last received the event before launch, while ingestion still records the project), `outlier_bound` (an upper outlier bound that is 0 while some exposures have a value) or null when none shows a cause. `blank_event` and `outlier_bound` also report a secondary metric, and need only 100 exposures and 12 hours of data, because they read 0 at any traffic. A bound on the largest value of the exposures can't be 0 while one has a value, so it is no cause. Neither is a bound on a metric with breakdowns, which gets one bound per breakdown group. Until the end, the check leaves out a metric that uses an event `metric_event_not_ingested` reports. Each metric, or side of a ratio, is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_side`, `metric_N_exposures` and `metric_N_cause`. It is a warning for a primary metric. After the end it stays a warning only for a cause that a setting fixes, because the calculation after the fix reads the events up to the end. It is info otherwise. `metric_uses_feature_flag_called` names each metric that reads `$feature_flag_called` events, in the `evidence` keys `metric_N` and `metric_N_role`. PostHog is reducing how long it keeps these events, so the fix is to read `$experiment_exposure` instead. It is a warning when a primary metric reads them and info otherwise. It runs only on PostHog Cloud, and not after the end or on an archived experiment. A metric that matches the event through an action step isn't found. A launched experiment that has not ended gets the info `stale_experiment` more than 60 days after its start date, when the daily calculation leaves it out, with `days_running` from the start date in `evidence`. It offers `freeze_exposure` next to `end_experiment` when the experiment can freeze exposure. The severity of the `some_conditions_pinned` finding follows the largest share that the users of the pinned release conditions make up among the users who got one variant from the flag, in the last 7 days, or since launch or the flag's last save if later. It reads the flag's calls that name the matched condition, not the experiment's exposure criteria. When the experiment applies the filter for internal and test users, the counts leave out the calls that the filter excludes, so pinned users that the filter excludes add nothing. The severity is info up to 5%, warning above, and no finding under 1% when at least half of the calls that returned a variant name a condition. The finding is info when the share is unknown, and `reason` says why: `not_measured` (for example an API key without `query:read`, or a caller denied a flag call property), `too_few_people` (under 100), or `evaluated_outside_flag_service` (most calls come from local evaluation, a bootstrap or the caller's own assignment). A pin to a variant with 0% in the split adds an info, because that variant's results show only the pinned users, unless the experiment excludes the variant from the analysis. Two findings say that the variants are assigned outside PostHog, as info. A running experiment whose flag has a 0% rollout gets `assigned_outside_flag_service` instead of `running_but_no_rollout` when 10 or more people got a variant from flag calls without a flag version that are no local evaluation, from an hour after the window starts. The count leaves out the calls that the filter for internal and test users excludes, when the experiment applies it. When every condition that includes users pins the variant whose key one property holds, `assigned_by_property` replaces `all_conditions_pinned`. When none of them includes everyone, so that every other user gets no variant, `closed_to_matched_users` replaces it, as a warning. A condition without filters, or with only filters that leave users out, includes everyone. A draft whose flag has no recorded call gets the info `new_flag_no_traffic`. The record is the flag's `last_called_at`, which a periodic task updates, so it trails a call. The check reports `not_checked` when the organization's flag calls skip the events table, and when the project has no active flag, because the web SDK then requests no flags. A running experiment whose flag is disabled gets `paused_from_experiment`, as info, when its latest pause or resume since launch is a pause of the experiment. Otherwise it gets `running_but_flag_disabled`, as a warning. A caller who can't view the linked flag's history gets the warning, because the pause is not read. A draft whose flag is already active with multiple variants gets `not_started_but_multiple_variants_rolled_out` as info. An ended experiment whose flag is still active with multiple variants gets no finding when another experiment on the flag is running or launched after the end. Otherwise it gets `ended_flag_shared_with_draft` as info when a draft experiment uses the flag, `ended_but_multiple_variants_rolled_out` as a warning when the flag's `last_called_at` is after the end and within the last 3 days, and `ended_flag_not_called` as info when it is not, from 3 days and an hour after the end, because `last_called_at` trails a call. Until then without such a call, or when the organization's flag calls can't be read, it gets `ended_flag_calls_unknown` as info. A running experiment whose first primary metric is a funnel gets the info `early_significance` (subcode `below_detectable_effect`) when a significant variant's difference is smaller than the smallest difference its sample can detect, while that sample is below the one the running time estimate plans for the minimum detectable effect. It reads the metric's current stored result, the one the results page shows after its last calculation, and the running time calculator's formula. A running experiment gets the info `result_ready` when its first primary metric has an answer, with `end_experiment`. Subcode `stayed_significant`: every stored result for 3 days or more shows a variant as significant, named in `evidence` with `significant_since` and `days_significant`. The results count from the earliest result in that unbroken run up to the current one, both daily points and recalculations, so an edit of the metric starts over. Subcode `target_reached_not_significant`: the current result counts at least the sample that the running time estimate plans for, and shows every variant as not significant. Neither fires while `early_significance` reports the experiment. A running experiment with `only_count_matured_users` on gets the info `metrics_not_matured` while it is younger than the conversion or retention window of every primary metric, because no user can count for those metrics until a window passes. With `at_launch=true`, a draft is checked as it will be when its launch succeeds: a check that runs only after launch, such as `no_metric`, also runs as if the experiment launched now. A check that needs exposures, a calculation or a flag change keeps the reason "Runs after launch". */
 export const getExperimentsHealth: API.OperationMethod<
   GetExperimentsHealthRequest,
   ExperimentHealth,
@@ -4915,7 +4932,7 @@ function __c0(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),
@@ -5606,7 +5623,7 @@ function __c12(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),
@@ -5695,7 +5712,7 @@ function __c15(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),
@@ -5911,7 +5928,7 @@ function __c22(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),
@@ -6206,6 +6223,7 @@ function __c28(j: number): any {
           values: __S(900, __c28, 4),
           rule: S.NullOr(__S(902, __c28, 6)),
           rows: __S(904, __c28, 8),
+          as_of: S.String,
         }),
       ).annotate({ identifier: "ExperimentHealthCheckResult" });
     case 10:
@@ -6270,6 +6288,7 @@ function __c28(j: number): any {
           findings: __S(899, __c28, 3),
           checks: __S(906, __c28, 10),
           setup: S.optional(S.NullOr(__S(911, __c28, 15))),
+          stale_before: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ExperimentHealth" });
   }
@@ -6313,6 +6332,7 @@ function __c29(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -6375,7 +6395,7 @@ function __c30(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           created_by: S.optional(S.NullOr(__S(932, __c29, 4))),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -6870,7 +6890,7 @@ function __c46(j: number): any {
           running_time_calculation: S.optional(S.NullOr(__S(834, __c26, 2))),
           excluded_variants: S.optional(S.NullOr(__S(768, __c24, 0))),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           created_by: __S(932, __c29, 4),
           created_at: S.String,
           updated_at: S.String,
@@ -6918,7 +6938,7 @@ function __c47(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),
@@ -6965,7 +6985,7 @@ function __c48(j: number): any {
           saved_metrics_ids: S.optional(S.NullOr(__S(864, __c27, 0))),
           filters: S.optional(S.Unknown),
           archived: S.optional(S.Boolean),
-          deleted: S.optional(S.NullOr(S.Boolean)),
+          deleted: S.optional(S.Boolean),
           type: S.optional(S.NullOr(S.String)),
           exposure_criteria: S.optional(S.NullOr(__S(868, __c27, 4))),
           metrics: S.optional(S.NullOr(__S(878, __c27, 14))),

@@ -99,10 +99,10 @@ export class NotFound
 
 /** A pair of sentences used as reference in source and target languages. */
 export interface ReferenceSentencePair {
-  /** Target sentence in the sentence pair. */
-  targetSentence?: string | undefined;
   /** Source sentence in the sentence pair. */
   sourceSentence?: string | undefined;
+  /** Target sentence in the sentence pair. */
+  targetSentence?: string | undefined;
 }
 export type ReferenceSentencePairList_ = Array<ReferenceSentencePair>;
 /** A list of reference sentence pairs. */
@@ -157,21 +157,12 @@ export type AdaptiveMtTranslationList = Array<AdaptiveMtTranslation>;
 export interface AdaptiveMtTranslateResponse {
   /** Text translation response if a glossary is provided in the request. This could be the same as 'translation' above if no terms apply. */
   glossaryTranslations?: AdaptiveMtTranslationList | undefined;
-  /** Output only. The translation's language code. */
-  languageCode?: string | undefined;
   /** Output only. The translation. */
   translations?: AdaptiveMtTranslationList | undefined;
+  /** Output only. The translation's language code. */
+  languageCode?: string | undefined;
 }
-/** The Google Cloud Storage location for the output content. */
-export interface GcsDestination {
-  /** Required. The bucket used in 'output_uri_prefix' must exist and there must be no files under 'output_uri_prefix'. 'output_uri_prefix' must end with "/" and start with "gs://". One 'output_uri_prefix' can only be used by one batch translation job at a time. Otherwise an INVALID_ARGUMENT (400) error is returned. */
-  outputUriPrefix?: string | undefined;
-}
-/** Output configuration for BatchTranslateDocument request. */
-export interface BatchDocumentOutputConfig {
-  /** Google Cloud Storage destination for output content. For every single input document (for example, gs://a/b/c.[extension]), we generate at most 2 * n output files. (n is the # of target_language_codes in the BatchTranslateDocumentRequest). While the input documents are being processed, we write/update an index file `index.csv` under `gcs_destination.output_uri_prefix` (for example, gs://translation_output/index.csv) The index file is generated/updated as new files are being translated. The format is: input_document,target_language_code,translation_output,error_output, glossary_translation_output,glossary_error_output `input_document` is one file we matched using gcs_source.input_uri. `target_language_code` is provided in the request. `translation_output` contains the translations. (details provided below) `error_output` contains the error message during processing of the file. Both translations_file and errors_file could be empty strings if we have no content to output. `glossary_translation_output` and `glossary_error_output` are the translated output/error when we apply glossaries. They could also be empty if we have no content to output. Once a row is present in index.csv, the input/output matching never changes. Callers should also expect all the content in input_file are processed and ready to be consumed (that is, no partial output file is written). Since index.csv will be keeping updated during the process, please make sure there is no custom retention policy applied on the output bucket that may avoid file updating. (https://cloud.google.com/storage/docs/bucket-lock#retention-policy) The naming format of translation output files follows (for target language code [trg]): `translation_output`: `gs://translation_output/a_b_c_[trg]_translation.[extension]` `glossary_translation_output`: `gs://translation_test/a_b_c_[trg]_glossary_translation.[extension]`. The output document will maintain the same file format as the input document. The naming format of error output files follows (for target language code [trg]): `error_output`: `gs://translation_test/a_b_c_[trg]_errors.txt` `glossary_error_output`: `gs://translation_test/a_b_c_[trg]_glossary_translation.txt`. The error output is a txt file containing error details. */
-  gcsDestination?: GcsDestination | undefined;
-}
+export type StringMap = { [key: string]: string | undefined };
 /** Configures which glossary is used for a specific target language and defines options for applying that glossary. */
 export interface TranslateTextGlossaryConfig {
   /** Optional. If set to true, the glossary will be used for contextual translation. */
@@ -184,7 +175,16 @@ export interface TranslateTextGlossaryConfig {
 export type TranslateTextGlossaryConfigMap = {
   [key: string]: TranslateTextGlossaryConfig | undefined;
 };
-export type StringMap = { [key: string]: string | undefined };
+/** The Google Cloud Storage location for the output content. */
+export interface GcsDestination {
+  /** Required. The bucket used in 'output_uri_prefix' must exist and there must be no files under 'output_uri_prefix'. 'output_uri_prefix' must end with "/" and start with "gs://". One 'output_uri_prefix' can only be used by one batch translation job at a time. Otherwise an INVALID_ARGUMENT (400) error is returned. */
+  outputUriPrefix?: string | undefined;
+}
+/** Output configuration for BatchTranslateDocument request. */
+export interface BatchDocumentOutputConfig {
+  /** Google Cloud Storage destination for output content. For every single input document (for example, gs://a/b/c.[extension]), we generate at most 2 * n output files. (n is the # of target_language_codes in the BatchTranslateDocumentRequest). While the input documents are being processed, we write/update an index file `index.csv` under `gcs_destination.output_uri_prefix` (for example, gs://translation_output/index.csv) The index file is generated/updated as new files are being translated. The format is: input_document,target_language_code,translation_output,error_output, glossary_translation_output,glossary_error_output `input_document` is one file we matched using gcs_source.input_uri. `target_language_code` is provided in the request. `translation_output` contains the translations. (details provided below) `error_output` contains the error message during processing of the file. Both translations_file and errors_file could be empty strings if we have no content to output. `glossary_translation_output` and `glossary_error_output` are the translated output/error when we apply glossaries. They could also be empty if we have no content to output. Once a row is present in index.csv, the input/output matching never changes. Callers should also expect all the content in input_file are processed and ready to be consumed (that is, no partial output file is written). Since index.csv will be keeping updated during the process, please make sure there is no custom retention policy applied on the output bucket that may avoid file updating. (https://cloud.google.com/storage/docs/bucket-lock#retention-policy) The naming format of translation output files follows (for target language code [trg]): `translation_output`: `gs://translation_output/a_b_c_[trg]_translation.[extension]` `glossary_translation_output`: `gs://translation_test/a_b_c_[trg]_glossary_translation.[extension]`. The output document will maintain the same file format as the input document. The naming format of error output files follows (for target language code [trg]): `error_output`: `gs://translation_test/a_b_c_[trg]_errors.txt` `glossary_error_output`: `gs://translation_test/a_b_c_[trg]_glossary_translation.txt`. The error output is a txt file containing error details. */
+  gcsDestination?: GcsDestination | undefined;
+}
 /** The Google Cloud Storage location for the input content. */
 export interface GcsSource {
   /** Required. Source data URI. For example, `gs://my_bucket/my_object`. */
@@ -198,28 +198,28 @@ export interface BatchDocumentInputConfig {
 export type BatchDocumentInputConfigList = Array<BatchDocumentInputConfig>;
 /** The BatchTranslateDocument request. */
 export interface BatchTranslateDocumentRequest {
-  /** Required. Output configuration. If 2 input configs match to the same file (that is, same input path), we don't generate output for duplicate inputs. */
-  outputConfig?: BatchDocumentOutputConfig | undefined;
-  /** Required. The ISO-639 language code of the input document if known, for example, "en-US" or "sr-Latn". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
-  sourceLanguageCode?: string | undefined;
-  /** Optional. Glossaries to be applied. It's keyed by target language code. */
-  glossaries?: TranslateTextGlossaryConfigMap | undefined;
+  /** Optional. The models to use for translation. Map's key is target language code. Map's value is the model name. Value can be a built-in general model, or an AutoML Translation model. The value format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, If the map is empty or a specific model is not requested for a language pair, then default google model (nmt) is used. */
+  models?: StringMap | undefined;
   /** Optional. If true, only native pdf pages will be translated. */
   pdfNativeOnly?: boolean | undefined;
+  /** Optional. If true, enable auto rotation correction in DVS. */
+  enableRotationCorrection?: boolean | undefined;
+  /** Optional. Glossaries to be applied. It's keyed by target language code. */
+  glossaries?: TranslateTextGlossaryConfigMap | undefined;
+  /** Required. Output configuration. If 2 input configs match to the same file (that is, same input path), we don't generate output for duplicate inputs. */
+  outputConfig?: BatchDocumentOutputConfig | undefined;
+  /** Required. The ISO-639 language code to use for translation of the input document. Specify up to 10 language codes here. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
+  targetLanguageCodes?: StringList | undefined;
   /** Optional. If true, use the text removal server to remove the shadow text on background image for native pdf translation. Shadow removal feature can only be enabled when is_translate_native_pdf_only: false && pdf_native_only: false */
   enableShadowRemovalNativePdf?: boolean | undefined;
+  /** Required. Input configurations. The total number of files matched should be <= 100. The total content size to translate should be <= 100M Unicode codepoints. The files must use UTF-8 encoding. */
+  inputConfigs?: BatchDocumentInputConfigList | undefined;
+  /** Required. The ISO-639 language code of the input document if known, for example, "en-US" or "sr-Latn". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
+  sourceLanguageCode?: string | undefined;
   /** Optional. This flag is to support user customized attribution. If not provided, the default is `Machine Translated by Google`. Customized attribution should follow rules in https://cloud.google.com/translate/attribution#attribution_and_logos */
   customizedAttribution?: string | undefined;
   /** Optional. The file format conversion map that is applied to all input files. The map key is the original mime_type. The map value is the target mime_type of translated documents. Supported file format conversion includes: - `application/pdf` to `application/vnd.openxmlformats-officedocument.wordprocessingml.document` If nothing specified, output files will be in the same format as the original file. */
   formatConversions?: StringMap | undefined;
-  /** Optional. If true, enable auto rotation correction in DVS. */
-  enableRotationCorrection?: boolean | undefined;
-  /** Optional. The models to use for translation. Map's key is target language code. Map's value is the model name. Value can be a built-in general model, or an AutoML Translation model. The value format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, If the map is empty or a specific model is not requested for a language pair, then default google model (nmt) is used. */
-  models?: StringMap | undefined;
-  /** Required. The ISO-639 language code to use for translation of the input document. Specify up to 10 language codes here. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
-  targetLanguageCodes?: StringList | undefined;
-  /** Required. Input configurations. The total number of files matched should be <= 100. The total content size to translate should be <= 100M Unicode codepoints. The files must use UTF-8 encoding. */
-  inputConfigs?: BatchDocumentInputConfigList | undefined;
 }
 export interface BatchTranslateDocumentProjectsLocationsRequest extends BatchTranslateDocumentRequest {
   /** Required. Location to make a regional call. Format: `projects/{project-number-or-id}/locations/{location-id}`. The `global` location is not supported for batch translation. Only AutoML Translation models or glossaries within the same region (have the same location-id) can be used, otherwise an INVALID_ARGUMENT (400) error is returned. */
@@ -249,35 +249,35 @@ export interface Operation {
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
 }
-/** Input configuration for BatchTranslateText request. */
-export interface InputConfig {
-  /** Required. Google Cloud Storage location for the source input. This can be a single file (for example, `gs://translation-test/input.tsv`) or a wildcard (for example, `gs://translation-test/*`). If a file extension is `.tsv`, it can contain either one or two columns. The first column (optional) is the id of the text request. If the first column is missing, we use the row number (0-based) from the input file as the ID in the output file. The second column is the actual text to be translated. We recommend each row be <= 10K Unicode codepoints, otherwise an error might be returned. Note that the input tsv must be RFC 4180 compliant. You could use https://github.com/Clever/csvlint to check potential formatting errors in your tsv file. csvlint --delimiter='\t' your_input_file.tsv The other supported file extensions are `.txt` or `.html`, which is treated as a single large chunk of text. */
-  gcsSource?: GcsSource | undefined;
-  /** Optional. Can be "text/plain" or "text/html". For `.tsv`, "text/html" is used if mime_type is missing. For `.html`, this field must be "text/html" or empty. For `.txt`, this field must be "text/plain" or empty. */
-  mimeType?: string | undefined;
-}
-export type InputConfigList = Array<InputConfig>;
 /** Output configuration for BatchTranslateText request. */
 export interface OutputConfig {
   /** Google Cloud Storage destination for output content. For every single input file (for example, gs://a/b/c.[extension]), we generate at most 2 * n output files. (n is the # of target_language_codes in the BatchTranslateTextRequest). Output files (tsv) generated are compliant with RFC 4180 except that record delimiters are '\n' instead of '\r\n'. We don't provide any way to change record delimiters. While the input files are being processed, we write/update an index file 'index.csv' under 'output_uri_prefix' (for example, gs://translation-test/index.csv) The index file is generated/updated as new files are being translated. The format is: input_file,target_language_code,translations_file,errors_file, glossary_translations_file,glossary_errors_file input_file is one file we matched using gcs_source.input_uri. target_language_code is provided in the request. translations_file contains the translations. (details provided below) errors_file contains the errors during processing of the file. (details below). Both translations_file and errors_file could be empty strings if we have no content to output. glossary_translations_file and glossary_errors_file are always empty strings if the input_file is tsv. They could also be empty if we have no content to output. Once a row is present in index.csv, the input/output matching never changes. Callers should also expect all the content in input_file are processed and ready to be consumed (that is, no partial output file is written). Since index.csv will be keeping updated during the process, please make sure there is no custom retention policy applied on the output bucket that may avoid file updating. (https://cloud.google.com/storage/docs/bucket-lock#retention-policy) The format of translations_file (for target language code 'trg') is: `gs://translation_test/a_b_c_'trg'_translations.[extension]` If the input file extension is tsv, the output has the following columns: Column 1: ID of the request provided in the input, if it's not provided in the input, then the input row number is used (0-based). Column 2: source sentence. Column 3: translation without applying a glossary. Empty string if there is an error. Column 4 (only present if a glossary is provided in the request): translation after applying the glossary. Empty string if there is an error applying the glossary. Could be same string as column 3 if there is no glossary applied. If input file extension is a txt or html, the translation is directly written to the output file. If glossary is requested, a separate glossary_translations_file has format of `gs://translation_test/a_b_c_'trg'_glossary_translations.[extension]` The format of errors file (for target language code 'trg') is: `gs://translation_test/a_b_c_'trg'_errors.[extension]` If the input file extension is tsv, errors_file contains the following: Column 1: ID of the request provided in the input, if it's not provided in the input, then the input row number is used (0-based). Column 2: source sentence. Column 3: Error detail for the translation. Could be empty. Column 4 (only present if a glossary is provided in the request): Error when applying the glossary. If the input file extension is txt or html, glossary_error_file will be generated that contains error details. glossary_error_file has format of `gs://translation_test/a_b_c_'trg'_glossary_errors.[extension]` */
   gcsDestination?: GcsDestination | undefined;
 }
+/** Input configuration for BatchTranslateText request. */
+export interface InputConfig {
+  /** Optional. Can be "text/plain" or "text/html". For `.tsv`, "text/html" is used if mime_type is missing. For `.html`, this field must be "text/html" or empty. For `.txt`, this field must be "text/plain" or empty. */
+  mimeType?: string | undefined;
+  /** Required. Google Cloud Storage location for the source input. This can be a single file (for example, `gs://translation-test/input.tsv`) or a wildcard (for example, `gs://translation-test/*`). If a file extension is `.tsv`, it can contain either one or two columns. The first column (optional) is the id of the text request. If the first column is missing, we use the row number (0-based) from the input file as the ID in the output file. The second column is the actual text to be translated. We recommend each row be <= 10K Unicode codepoints, otherwise an error might be returned. Note that the input tsv must be RFC 4180 compliant. You could use https://github.com/Clever/csvlint to check potential formatting errors in your tsv file. csvlint --delimiter='\t' your_input_file.tsv The other supported file extensions are `.txt` or `.html`, which is treated as a single large chunk of text. */
+  gcsSource?: GcsSource | undefined;
+}
+export type InputConfigList = Array<InputConfig>;
 /** The batch translation request. */
 export interface BatchTranslateTextRequest {
-  /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
-  labels?: StringMap | undefined;
-  /** Required. Input configurations. The total number of files matched should be <= 100. The total content size should be <= 100M Unicode codepoints. The files must use UTF-8 encoding. */
-  inputConfigs?: InputConfigList | undefined;
-  /** Required. Specify up to 10 language codes here. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
-  targetLanguageCodes?: StringList | undefined;
-  /** Required. Source language code. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
-  sourceLanguageCode?: string | undefined;
   /** Optional. Glossaries to be applied for translation. It's keyed by target language code. */
   glossaries?: TranslateTextGlossaryConfigMap | undefined;
+  /** Required. Source language code. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
+  sourceLanguageCode?: string | undefined;
+  /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
+  labels?: StringMap | undefined;
   /** Required. Output configuration. If 2 input configs match to the same file (that is, same input path), we don't generate output for duplicate inputs. */
   outputConfig?: OutputConfig | undefined;
   /** Optional. The models to use for translation. Map's key is target language code. Map's value is model name. Value can be a built-in general model, or an AutoML Translation model. The value format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, If the map is empty or a specific model is not requested for a language pair, then default google model (nmt) is used. */
   models?: StringMap | undefined;
+  /** Required. Input configurations. The total number of files matched should be <= 100. The total content size should be <= 100M Unicode codepoints. The files must use UTF-8 encoding. */
+  inputConfigs?: InputConfigList | undefined;
+  /** Required. Specify up to 10 language codes here. Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
+  targetLanguageCodes?: StringList | undefined;
 }
 export interface BatchTranslateTextProjectsLocationsRequest extends BatchTranslateTextRequest {
   /** Required. Location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}/locations/{location-id}`. The `global` location is not supported for batch translation. Only AutoML Translation models or glossaries within the same region (have the same location-id) can be used, otherwise an INVALID_ARGUMENT (400) error is returned. */
@@ -295,20 +295,20 @@ export interface CancelProjectsLocationsOperationsRequest {
 export interface Empty {}
 /** An Adaptive MT Dataset. */
 export interface AdaptiveMtDataset {
-  /** Output only. Timestamp when this dataset was created. */
-  createTime?: string | undefined;
-  /** The name of the dataset to show in the interface. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores (_), and ASCII digits 0-9. */
-  displayName?: string | undefined;
-  /** The number of examples in the dataset. */
-  exampleCount?: number | undefined;
-  /** The BCP-47 language code of the source language. */
-  sourceLanguageCode?: string | undefined;
   /** Identifier. The resource name of the dataset, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset_id}` */
   name?: string | undefined;
-  /** Output only. Timestamp when this dataset was last updated. */
-  updateTime?: string | undefined;
+  /** Output only. Timestamp when this dataset was created. */
+  createTime?: string | undefined;
   /** The BCP-47 language code of the target language. */
   targetLanguageCode?: string | undefined;
+  /** The name of the dataset to show in the interface. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores (_), and ASCII digits 0-9. */
+  displayName?: string | undefined;
+  /** The BCP-47 language code of the source language. */
+  sourceLanguageCode?: string | undefined;
+  /** The number of examples in the dataset. */
+  exampleCount?: number | undefined;
+  /** Output only. Timestamp when this dataset was last updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsAdaptiveMtDatasetsRequest extends AdaptiveMtDataset {
   /** Required. Name of the parent project. In form of `projects/{project-number-or-id}/locations/{location-id}` */
@@ -316,35 +316,30 @@ export interface CreateProjectsLocationsAdaptiveMtDatasetsRequest extends Adapti
 }
 /** A dataset that hosts the examples (sentence pairs) used for translation models. */
 export interface Dataset {
+  /** The BCP-47 language code of the source language. */
+  sourceLanguageCode?: string | undefined;
+  /** Output only. The number of examples in the dataset. */
+  exampleCount?: number | undefined;
+  /** The resource name of the dataset, in form of `projects/{project-number-or-id}/locations/{location_id}/datasets/{dataset_id}` */
+  name?: string | undefined;
   /** The name of the dataset to show in the interface. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores (_), and ASCII digits 0-9. */
   displayName?: string | undefined;
+  /** Output only. Timestamp when this dataset was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Number of test examples (sentence pairs). */
+  testExampleCount?: number | undefined;
+  /** Output only. Number of validation examples (sentence pairs). */
+  validateExampleCount?: number | undefined;
+  /** The BCP-47 language code of the target language. */
+  targetLanguageCode?: string | undefined;
   /** Output only. Number of training examples (sentence pairs). */
   trainExampleCount?: number | undefined;
   /** Output only. Timestamp when this dataset was created. */
   createTime?: string | undefined;
-  /** Output only. Number of validation examples (sentence pairs). */
-  validateExampleCount?: number | undefined;
-  /** The BCP-47 language code of the source language. */
-  sourceLanguageCode?: string | undefined;
-  /** The resource name of the dataset, in form of `projects/{project-number-or-id}/locations/{location_id}/datasets/{dataset_id}` */
-  name?: string | undefined;
-  /** Output only. Number of test examples (sentence pairs). */
-  testExampleCount?: number | undefined;
-  /** The BCP-47 language code of the target language. */
-  targetLanguageCode?: string | undefined;
-  /** Output only. The number of examples in the dataset. */
-  exampleCount?: number | undefined;
-  /** Output only. Timestamp when this dataset was last updated. */
-  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDatasetsRequest extends Dataset {
   /** Required. The project name. */
   parent: string;
-}
-/** Used with equivalent term set glossaries. */
-export interface LanguageCodesSet {
-  /** Optional. The ISO-639 language code(s) for terms defined in the glossary. All entries are unique. The list contains at least two entries. Expected to be an exact match for GlossaryTerm.language_code. */
-  languageCodes?: StringList | undefined;
 }
 /** Input configuration for glossaries. */
 export interface GlossaryInputConfig {
@@ -353,29 +348,34 @@ export interface GlossaryInputConfig {
 }
 /** Used with unidirectional glossaries. */
 export interface LanguageCodePair {
-  /** Required. The ISO-639 language code of the input text, for example, "en-US". Expected to be an exact match for GlossaryTerm.language_code. */
-  sourceLanguageCode?: string | undefined;
   /** Required. The ISO-639 language code for translation output, for example, "zh-CN". Expected to be an exact match for GlossaryTerm.language_code. */
   targetLanguageCode?: string | undefined;
+  /** Required. The ISO-639 language code of the input text, for example, "en-US". Expected to be an exact match for GlossaryTerm.language_code. */
+  sourceLanguageCode?: string | undefined;
+}
+/** Used with equivalent term set glossaries. */
+export interface LanguageCodesSet {
+  /** Optional. The ISO-639 language code(s) for terms defined in the glossary. All entries are unique. The list contains at least two entries. Expected to be an exact match for GlossaryTerm.language_code. */
+  languageCodes?: StringList | undefined;
 }
 /** Represents a glossary built from user-provided data. */
 export interface Glossary {
-  /** Output only. The number of entries defined in the glossary. */
-  entryCount?: number | undefined;
   /** Identifier. The resource name of the glossary. Glossary names have the form `projects/{project-number-or-id}/locations/{location-id}/glossaries/{glossary-id}`. */
   name?: string | undefined;
-  /** Optional. The display name of the glossary. */
-  displayName?: string | undefined;
-  /** Used with equivalent term set glossaries. */
-  languageCodesSet?: LanguageCodesSet | undefined;
+  /** Output only. The number of entries defined in the glossary. */
+  entryCount?: number | undefined;
   /** Output only. When the glossary creation was finished. */
   endTime?: string | undefined;
+  /** Optional. The display name of the glossary. */
+  displayName?: string | undefined;
+  /** Output only. When CreateGlossary was called. */
+  submitTime?: string | undefined;
   /** Required. Provides examples to build the glossary from. Total glossary must not exceed 10M Unicode codepoints. */
   inputConfig?: GlossaryInputConfig | undefined;
   /** Used with unidirectional glossaries. */
   languagePair?: LanguageCodePair | undefined;
-  /** Output only. When CreateGlossary was called. */
-  submitTime?: string | undefined;
+  /** Used with equivalent term set glossaries. */
+  languageCodesSet?: LanguageCodesSet | undefined;
 }
 export interface CreateProjectsLocationsGlossariesRequest extends Glossary {
   /** Required. The project name. */
@@ -403,14 +403,14 @@ export interface GlossaryTermsSet {
 }
 /** Represents a single entry in a glossary. */
 export interface GlossaryEntry {
-  /** Describes the glossary entry. */
-  description?: string | undefined;
   /** Used for an unidirectional glossary. */
   termsPair?: GlossaryTermsPair | undefined;
   /** Used for an equivalent term sets glossary. */
   termsSet?: GlossaryTermsSet | undefined;
   /** Identifier. The resource name of the entry. Format: `projects/*\/locations/*\/glossaries/*\/glossaryEntries/*` */
   name?: string | undefined;
+  /** Describes the glossary entry. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsGlossariesGlossaryEntriesRequest extends GlossaryEntry {
   /** Required. The resource name of the glossary to create the entry under. */
@@ -418,26 +418,26 @@ export interface CreateProjectsLocationsGlossariesGlossaryEntriesRequest extends
 }
 /** A trained translation model. */
 export interface Model {
-  /** The name of the model to show in the interface. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores (_), and ASCII digits 0-9. */
-  displayName?: string | undefined;
-  /** Output only. The BCP-47 language code of the target language. */
-  targetLanguageCode?: string | undefined;
-  /** Output only. Timestamp when this model was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Timestamp when the model resource was created, which is also when the training started. */
-  createTime?: string | undefined;
-  /** Output only. Number of examples (sentence pairs) used to train the model. */
-  trainExampleCount?: number | undefined;
-  /** Required. The dataset from which the model is trained, in form of `projects/{project-number-or-id}/locations/{location_id}/datasets/{dataset_id}` */
-  dataset?: string | undefined;
-  /** Output only. Number of examples (sentence pairs) used to validate the model. */
-  validateExampleCount?: number | undefined;
-  /** Output only. The BCP-47 language code of the source language. */
-  sourceLanguageCode?: string | undefined;
   /** Output only. Number of examples (sentence pairs) used to test the model. */
   testExampleCount?: number | undefined;
   /** The resource name of the model, in form of `projects/{project-number-or-id}/locations/{location_id}/models/{model_id}` */
   name?: string | undefined;
+  /** The name of the model to show in the interface. The name can be up to 32 characters long and can consist only of ASCII Latin letters A-Z and a-z, underscores (_), and ASCII digits 0-9. */
+  displayName?: string | undefined;
+  /** Output only. The BCP-47 language code of the target language. */
+  targetLanguageCode?: string | undefined;
+  /** Output only. The BCP-47 language code of the source language. */
+  sourceLanguageCode?: string | undefined;
+  /** Required. The dataset from which the model is trained, in form of `projects/{project-number-or-id}/locations/{location_id}/datasets/{dataset_id}` */
+  dataset?: string | undefined;
+  /** Output only. Timestamp when the model resource was created, which is also when the training started. */
+  createTime?: string | undefined;
+  /** Output only. Number of examples (sentence pairs) used to validate the model. */
+  validateExampleCount?: number | undefined;
+  /** Output only. Number of examples (sentence pairs) used to train the model. */
+  trainExampleCount?: number | undefined;
+  /** Output only. Timestamp when this model was last updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsModelsRequest extends Model {
   /** Required. The project name, in form of `projects/{project}/locations/{location}` */
@@ -473,25 +473,25 @@ export interface DeleteProjectsLocationsOperationsRequest {
 }
 /** A document translation request input config. */
 export interface DocumentInputConfig {
-  /** Specifies the input document's mime_type. If not specified it will be determined using the file extension for gcs_source provided files. For a file provided through bytes content the mime_type must be provided. Currently supported mime types are: - application/pdf - application/vnd.openxmlformats-officedocument.wordprocessingml.document - application/vnd.openxmlformats-officedocument.presentationml.presentation - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet */
-  mimeType?: string | undefined;
-  /** Google Cloud Storage location. This must be a single file. For example: gs://example_bucket/example_file.pdf */
-  gcsSource?: GcsSource | undefined;
   /** Document's content represented as a stream of bytes. */
   content?: string | undefined;
+  /** Google Cloud Storage location. This must be a single file. For example: gs://example_bucket/example_file.pdf */
+  gcsSource?: GcsSource | undefined;
+  /** Specifies the input document's mime_type. If not specified it will be determined using the file extension for gcs_source provided files. For a file provided through bytes content the mime_type must be provided. Currently supported mime types are: - application/pdf - application/vnd.openxmlformats-officedocument.wordprocessingml.document - application/vnd.openxmlformats-officedocument.presentationml.presentation - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet */
+  mimeType?: string | undefined;
 }
 /** The request message for language detection. */
 export interface DetectLanguageRequest {
-  /** The content of the input stored as a string. */
-  content?: string | undefined;
+  /** Optional. The document configuration of the input. */
+  documentInputConfig?: DocumentInputConfig | undefined;
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
   labels?: StringMap | undefined;
   /** Optional. The format of the source text, for example, "text/html", "text/plain". If left blank, the MIME type defaults to "text/html". */
   mimeType?: string | undefined;
-  /** Optional. The document configuration of the input. */
-  documentInputConfig?: DocumentInputConfig | undefined;
   /** Optional. The language detection model to be used. Format: `projects/{project-number-or-id}/locations/{location-id}/models/language-detection/{model-id}` Only one language detection model is currently supported: `projects/{project-number-or-id}/locations/{location-id}/models/language-detection/default`. If not specified, the default model is used. */
   model?: string | undefined;
+  /** The content of the input stored as a string. */
+  content?: string | undefined;
 }
 export interface DetectLanguageProjectsRequest extends DetectLanguageRequest {
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}/locations/{location-id}` or `projects/{project-number-or-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. Only models within the same region (has same location-id) can be used. Otherwise an INVALID_ARGUMENT (400) error is returned. */
@@ -539,12 +539,12 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
@@ -560,16 +560,16 @@ export interface GetProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesRequest {
 }
 /** An AdaptiveMtFile. */
 export interface AdaptiveMtFile {
-  /** Output only. Timestamp when this file was created. */
-  createTime?: string | undefined;
-  /** The file's display name. */
-  displayName?: string | undefined;
-  /** Identifier. The resource name of the file, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}` */
-  name?: string | undefined;
   /** The number of entries that the file contains. */
   entryCount?: number | undefined;
   /** Output only. Timestamp when this file was last updated. */
   updateTime?: string | undefined;
+  /** Identifier. The resource name of the file, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}` */
+  name?: string | undefined;
+  /** The file's display name. */
+  displayName?: string | undefined;
+  /** Output only. Timestamp when this file was created. */
+  createTime?: string | undefined;
 }
 export interface GetProjectsLocationsDatasetsRequest {
   /** Required. The resource name of the dataset to retrieve. */
@@ -592,12 +592,12 @@ export interface GetProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface GetSupportedLanguagesProjectsRequest {
+  /** Optional. The language to use to return localized, human readable names of supported languages. If missing, then display names are not returned in a response. */
+  displayLanguageCode?: string | undefined;
   /** Optional. Get supported languages of this model. The format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, Returns languages supported by the specified model. If missing, we get supported languages of Google general NMT model. */
   model?: string | undefined;
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}` or `projects/{project-number-or-id}/locations/{location-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. Non-global location is required for AutoML models. Only models within the same region (have same location-id) can be used, otherwise an INVALID_ARGUMENT (400) error is returned. */
   parent: string;
-  /** Optional. The language to use to return localized, human readable names of supported languages. If missing, then display names are not returned in a response. */
-  displayLanguageCode?: string | undefined;
 }
 /** A single supported language response corresponds to information related to one supported language. */
 export interface SupportedLanguage {
@@ -605,10 +605,10 @@ export interface SupportedLanguage {
   displayName?: string | undefined;
   /** Can be used as a source language. */
   supportSource?: boolean | undefined;
-  /** Supported language code, generally consisting of its ISO 639-1 identifier, for example, 'en', 'ja'. In certain cases, ISO-639 codes including language and region identifiers are returned (for example, 'zh-TW' and 'zh-CN'). */
-  languageCode?: string | undefined;
   /** Can be used as a target language. */
   supportTarget?: boolean | undefined;
+  /** Supported language code, generally consisting of its ISO 639-1 identifier, for example, 'en', 'ja'. In certain cases, ISO-639 codes including language and region identifiers are returned (for example, 'zh-TW' and 'zh-CN'). */
+  languageCode?: string | undefined;
 }
 export type SupportedLanguageList = Array<SupportedLanguage>;
 /** The response message for discovering supported languages. */
@@ -624,23 +624,23 @@ export interface GetSupportedLanguagesProjectsLocationsRequest {
   /** Optional. The language to use to return localized, human readable names of supported languages. If missing, then display names are not returned in a response. */
   displayLanguageCode?: string | undefined;
 }
-/** The Google Cloud Storage location for the input content. */
-export type GcsInputSource = GcsSource;
 /** An inlined file. */
 export interface FileInputSource {
-  /** Required. The file's byte contents. */
-  content?: string | undefined;
   /** Required. The file's display name. */
   displayName?: string | undefined;
   /** Required. The file's mime type. */
   mimeType?: string | undefined;
+  /** Required. The file's byte contents. */
+  content?: string | undefined;
 }
+/** The Google Cloud Storage location for the input content. */
+export type GcsInputSource = GcsSource;
 /** The request for importing an AdaptiveMt file along with its sentences. */
 export interface ImportAdaptiveMtFileRequest {
-  /** Google Cloud Storage file source. */
-  gcsInputSource?: GcsSource | undefined;
   /** Inline file source. */
   fileInputSource?: FileInputSource | undefined;
+  /** Google Cloud Storage file source. */
+  gcsInputSource?: GcsSource | undefined;
 }
 export interface ImportAdaptiveMtFileProjectsLocationsAdaptiveMtDatasetsRequest extends ImportAdaptiveMtFileRequest {
   /** Required. The resource name of the file, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}` */
@@ -674,16 +674,16 @@ export interface ImportDataProjectsLocationsDatasetsRequest extends ImportDataRe
   dataset: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -696,28 +696,28 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsAdaptiveMtDatasetsRequest {
   /** Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
-  /** Required. The resource name of the project from which to list the Adaptive MT datasets. `projects/{project-number-or-id}/locations/{location-id}` */
-  parent: string;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of ListAdaptiveMtDatasetsResponse.next_page_token returned from the previous call to `ListAdaptiveMtDatasets` method. The first page is returned if `page_token`is empty or missing. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the project from which to list the Adaptive MT datasets. `projects/{project-number-or-id}/locations/{location-id}` */
+  parent: string;
   /** Optional. An expression for filtering the results of the request. Filter is not supported yet. */
   filter?: string | undefined;
 }
 export type AdaptiveMtDatasetList = Array<AdaptiveMtDataset>;
 /** A list of AdaptiveMtDatasets. */
 export interface ListAdaptiveMtDatasetsResponse {
-  /** Output only. A list of Adaptive MT datasets. */
-  adaptiveMtDatasets?: AdaptiveMtDatasetList | undefined;
   /** Optional. A token to retrieve a page of results. Pass this value in the [ListAdaptiveMtDatasetsRequest.page_token] field in the subsequent call to `ListAdaptiveMtDatasets` method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** Output only. A list of Adaptive MT datasets. */
+  adaptiveMtDatasets?: AdaptiveMtDatasetList | undefined;
 }
 export interface ListProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesRequest {
-  /** Optional. A token identifying a page of results the server should return. Typically, this is the value of ListAdaptiveMtFilesResponse.next_page_token returned from the previous call to `ListAdaptiveMtFiles` method. The first page is returned if `page_token`is empty or missing. */
-  pageToken?: string | undefined;
-  /** Optional. */
-  pageSize?: number | undefined;
   /** Required. The resource name of the dataset from which to list the Adaptive MT files. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}` */
   parent: string;
+  /** Optional. */
+  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. Typically, this is the value of ListAdaptiveMtFilesResponse.next_page_token returned from the previous call to `ListAdaptiveMtFiles` method. The first page is returned if `page_token`is empty or missing. */
+  pageToken?: string | undefined;
 }
 export type AdaptiveMtFileList = Array<AdaptiveMtFile>;
 /** The response for listing all AdaptiveMt files under a given dataset. */
@@ -728,65 +728,65 @@ export interface ListAdaptiveMtFilesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesAdaptiveMtSentencesRequest {
-  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListAdaptiveMtSentencesRequest.next_page_token returned from the previous call to `ListTranslationMemories` method. The first page is returned if `page_token` is empty or missing. */
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
   /** Required. The resource name of the Adaptive MT file from which to list the sentences. The following format lists all sentences under a file. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}` The following format lists all sentences within a dataset. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}` */
   parent: string;
 }
 /** An AdaptiveMt sentence entry. */
 export interface AdaptiveMtSentence {
-  /** Required. The target sentence. */
-  targetSentence?: string | undefined;
-  /** Output only. Timestamp when this sentence was last updated. */
-  updateTime?: string | undefined;
   /** Output only. Timestamp when this sentence was created. */
   createTime?: string | undefined;
-  /** Identifier. The resource name of the file, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}/adaptiveMtSentences/{sentence}` */
-  name?: string | undefined;
   /** Required. The source sentence. */
   sourceSentence?: string | undefined;
+  /** Identifier. The resource name of the file, in form of `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}/adaptiveMtSentences/{sentence}` */
+  name?: string | undefined;
+  /** Output only. Timestamp when this sentence was last updated. */
+  updateTime?: string | undefined;
+  /** Required. The target sentence. */
+  targetSentence?: string | undefined;
 }
 export type AdaptiveMtSentenceList = Array<AdaptiveMtSentence>;
 /** List AdaptiveMt sentences response. */
 export interface ListAdaptiveMtSentencesResponse {
-  /** Output only. The list of AdaptiveMtSentences. */
-  adaptiveMtSentences?: AdaptiveMtSentenceList | undefined;
   /** Optional. */
   nextPageToken?: string | undefined;
+  /** Output only. The list of AdaptiveMtSentences. */
+  adaptiveMtSentences?: AdaptiveMtSentenceList | undefined;
 }
 export interface ListProjectsLocationsAdaptiveMtDatasetsAdaptiveMtSentencesRequest {
+  pageSize?: number | undefined;
   /** Required. The resource name of the Adaptive MT file from which to list the sentences. The following format lists all sentences under a file. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}` The following format lists all sentences within a dataset. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}` */
   parent: string;
-  pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListAdaptiveMtSentencesRequest.next_page_token returned from the previous call to `ListTranslationMemories` method. The first page is returned if `page_token` is empty or missing. */
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDatasetsRequest {
-  /** Optional. Requested page size. The server can return fewer results than requested. */
-  pageSize?: number | undefined;
   /** Required. Name of the parent project. In form of `projects/{project-number-or-id}/locations/{location-id}` */
   parent: string;
   /** Optional. A token identifying a page of results for the server to return. Typically obtained from next_page_token field in the response of a ListDatasets call. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. The server can return fewer results than requested. */
+  pageSize?: number | undefined;
 }
 export type DatasetList = Array<Dataset>;
 /** Response message for ListDatasets. */
 export interface ListDatasetsResponse {
-  /** The datasets read. */
-  datasets?: DatasetList | undefined;
   /** A token to retrieve next page of results. Pass this token to the page_token field in the ListDatasetsRequest to obtain the corresponding page. */
   nextPageToken?: string | undefined;
+  /** The datasets read. */
+  datasets?: DatasetList | undefined;
 }
 export interface ListProjectsLocationsDatasetsExamplesRequest {
-  /** Optional. Requested page size. The server can return fewer results than requested. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results for the server to return. Typically obtained from next_page_token field in the response of a ListExamples call. */
   pageToken?: string | undefined;
-  /** Optional. An expression for filtering the examples that will be returned. Example filter: * `usage=TRAIN` */
-  filter?: string | undefined;
   /** Required. Name of the parent dataset. In form of `projects/{project-number-or-id}/locations/{location-id}/datasets/{dataset-id}` */
   parent: string;
+  /** Optional. An expression for filtering the examples that will be returned. Example filter: * `usage=TRAIN` */
+  filter?: string | undefined;
+  /** Optional. Requested page size. The server can return fewer results than requested. */
+  pageSize?: number | undefined;
 }
 /** A sentence pair. */
 export interface Example {
@@ -820,66 +820,66 @@ export interface ListProjectsLocationsGlossariesRequest {
 export type GlossaryList = Array<Glossary>;
 /** Response message for ListGlossaries. */
 export interface ListGlossariesResponse {
-  /** The list of glossaries for a project. */
-  glossaries?: GlossaryList | undefined;
   /** A token to retrieve a page of results. Pass this value in the [ListGlossariesRequest.page_token] field in the subsequent call to `ListGlossaries` method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of glossaries for a project. */
+  glossaries?: GlossaryList | undefined;
 }
 export interface ListProjectsLocationsGlossariesGlossaryEntriesRequest {
-  /** Required. The parent glossary resource name for listing the glossary's entries. */
-  parent: string;
-  /** Optional. Requested page size. The server may return fewer glossary entries than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. Typically, this is the value of [ListGlossaryEntriesResponse.next_page_token] returned from the previous call. The first page is returned if `page_token`is empty or missing. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. The server may return fewer glossary entries than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
+  /** Required. The parent glossary resource name for listing the glossary's entries. */
+  parent: string;
 }
 export type GlossaryEntryList = Array<GlossaryEntry>;
 /** Response message for ListGlossaryEntries */
 export interface ListGlossaryEntriesResponse {
-  /** Optional. The Glossary Entries */
-  glossaryEntries?: GlossaryEntryList | undefined;
   /** Optional. A token to retrieve a page of results. Pass this value in the [ListGLossaryEntriesRequest.page_token] field in the subsequent calls. */
   nextPageToken?: string | undefined;
+  /** Optional. The Glossary Entries */
+  glossaryEntries?: GlossaryEntryList | undefined;
 }
 export interface ListProjectsLocationsModelsRequest {
-  /** Optional. Requested page size. The server can return fewer results than requested. */
-  pageSize?: number | undefined;
-  /** Required. Name of the parent project. In form of `projects/{project-number-or-id}/locations/{location-id}` */
-  parent: string;
   /** Optional. A token identifying a page of results for the server to return. Typically obtained from next_page_token field in the response of a ListModels call. */
   pageToken?: string | undefined;
+  /** Required. Name of the parent project. In form of `projects/{project-number-or-id}/locations/{location-id}` */
+  parent: string;
   /** Optional. An expression for filtering the models that will be returned. Supported filter: `dataset_id=${dataset_id}` */
   filter?: string | undefined;
+  /** Optional. Requested page size. The server can return fewer results than requested. */
+  pageSize?: number | undefined;
 }
 export type ModelList = Array<Model>;
 /** Response message for ListModels. */
 export interface ListModelsResponse {
-  /** A token to retrieve next page of results. Pass this token to the page_token field in the ListModelsRequest to obtain the corresponding page. */
-  nextPageToken?: string | undefined;
   /** The models read. */
   models?: ModelList | undefined;
+  /** A token to retrieve next page of results. Pass this token to the page_token field in the ListModelsRequest to obtain the corresponding page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsGlossariesRequest extends Omit<Glossary, "name"> {
   /** The list of fields to be updated. Currently, only `display_name` and `input_config` are supported. */
@@ -906,10 +906,10 @@ export type RefinementEntryList = Array<RefinementEntry>;
 export interface RefineTextRequest {
   /** Required. The BCP-47 language code for translation output, for example, "zh-CN". */
   targetLanguageCode?: string | undefined;
-  /** Required. The BCP-47 language code of the source text in the request, for example, "en-US". */
-  sourceLanguageCode?: string | undefined;
   /** Required. The source texts and original translations in the source and target languages. */
   refinementEntries?: RefinementEntryList | undefined;
+  /** Required. The BCP-47 language code of the source text in the request, for example, "en-US". */
+  sourceLanguageCode?: string | undefined;
 }
 export interface RefineTextProjectsLocationsRequest extends RefineTextRequest {
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}/locations/{location-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. */
@@ -922,10 +922,10 @@ export interface RefineTextResponse {
 }
 /** The request message for synchronous romanization. */
 export interface RomanizeTextRequest {
-  /** Required. The content of the input in string format. */
-  contents?: StringList | undefined;
   /** Optional. The ISO-639 language code of the input text if known, for example, "hi" or "zh". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages#roman). If the source language isn't specified, the API attempts to identify the source language automatically and returns the source language for each content in the response. */
   sourceLanguageCode?: string | undefined;
+  /** Required. The content of the input in string format. */
+  contents?: StringList | undefined;
 }
 export interface RomanizeTextProjectsRequest extends RomanizeTextRequest {
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}/locations/{location-id}` or `projects/{project-number-or-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. */
@@ -957,26 +957,26 @@ export interface DocumentOutputConfig {
 }
 /** A document translation request. */
 export interface TranslateDocumentRequest {
-  /** Optional. If true, enable auto rotation correction in DVS. */
-  enableRotationCorrection?: boolean | undefined;
   /** Optional. This flag is to support user customized attribution. If not provided, the default is `Machine Translated by Google`. Customized attribution should follow rules in https://cloud.google.com/translate/attribution#attribution_and_logos */
   customizedAttribution?: string | undefined;
-  /** Optional. The ISO-639 language code of the input document if known, for example, "en-US" or "sr-Latn". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). If the source language isn't specified, the API attempts to identify the source language automatically and returns the source language within the response. Source language must be specified if the request contains a glossary or a custom model. */
-  sourceLanguageCode?: string | undefined;
-  /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
-  labels?: StringMap | undefined;
-  /** Optional. Output configurations. Defines if the output file should be stored within Cloud Storage as well as the desired output format. If not provided the translated file will only be returned through a byte-stream and its output mime type will be the same as the input file's mime type. */
-  documentOutputConfig?: DocumentOutputConfig | undefined;
-  /** Optional. If true, use the text removal server to remove the shadow text on background image for native pdf translation. Shadow removal feature can only be enabled when is_translate_native_pdf_only: false && pdf_native_only: false */
-  enableShadowRemovalNativePdf?: boolean | undefined;
-  /** Required. Input configurations. */
-  documentInputConfig?: DocumentInputConfig | undefined;
-  /** Optional. is_translate_native_pdf_only field for external customers. If true, the page limit of online native pdf translation is 300 and only native pdf pages will be translated. */
-  isTranslateNativePdfOnly?: boolean | undefined;
+  /** Optional. If true, enable auto rotation correction in DVS. */
+  enableRotationCorrection?: boolean | undefined;
   /** Optional. The `model` type requested for this translation. The format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, If not provided, the default Google model (NMT) will be used for translation. */
   model?: string | undefined;
+  /** Optional. The ISO-639 language code of the input document if known, for example, "en-US" or "sr-Latn". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). If the source language isn't specified, the API attempts to identify the source language automatically and returns the source language within the response. Source language must be specified if the request contains a glossary or a custom model. */
+  sourceLanguageCode?: string | undefined;
+  /** Required. Input configurations. */
+  documentInputConfig?: DocumentInputConfig | undefined;
+  /** Optional. If true, use the text removal server to remove the shadow text on background image for native pdf translation. Shadow removal feature can only be enabled when is_translate_native_pdf_only: false && pdf_native_only: false */
+  enableShadowRemovalNativePdf?: boolean | undefined;
+  /** Optional. Output configurations. Defines if the output file should be stored within Cloud Storage as well as the desired output format. If not provided the translated file will only be returned through a byte-stream and its output mime type will be the same as the input file's mime type. */
+  documentOutputConfig?: DocumentOutputConfig | undefined;
+  /** Optional. is_translate_native_pdf_only field for external customers. If true, the page limit of online native pdf translation is 300 and only native pdf pages will be translated. */
+  isTranslateNativePdfOnly?: boolean | undefined;
   /** Optional. Glossary to be applied. The glossary must be within the same region (have the same location-id) as the model, otherwise an INVALID_ARGUMENT (400) error is returned. */
   glossaryConfig?: TranslateTextGlossaryConfig | undefined;
+  /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
+  labels?: StringMap | undefined;
   /** Required. The ISO-639 language code to use for translation of the input document, set to one of the language codes listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
   targetLanguageCode?: string | undefined;
 }
@@ -988,17 +988,17 @@ export interface TranslateDocumentProjectsLocationsRequest extends TranslateDocu
 export interface DocumentTranslation {
   /** The detected language for the input document. If the user did not provide the source language for the input document, this field will have the language code automatically detected. If the source language was passed, auto-detection of the language does not occur and this field is empty. */
   detectedLanguageCode?: string | undefined;
-  /** The array of translated documents. It is expected to be size 1 for now. We may produce multiple translated documents in the future for other type of file formats. */
-  byteStreamOutputs?: StringList | undefined;
   /** The translated document's mime type. */
   mimeType?: string | undefined;
+  /** The array of translated documents. It is expected to be size 1 for now. We may produce multiple translated documents in the future for other type of file formats. */
+  byteStreamOutputs?: StringList | undefined;
 }
 /** A translated document response message. */
 export interface TranslateDocumentResponse {
-  /** Translated document. */
-  documentTranslation?: DocumentTranslation | undefined;
   /** The `glossary_config` used for this translation. */
   glossaryConfig?: TranslateTextGlossaryConfig | undefined;
+  /** Translated document. */
+  documentTranslation?: DocumentTranslation | undefined;
   /** The document's translation output if a glossary is provided in the request. This can be the same as [TranslateDocumentResponse.document_translation] if no glossary terms apply. */
   glossaryDocumentTranslation?: DocumentTranslation | undefined;
   /** Only present when 'model' is present in the request. 'model' is normalized to have a project number. For example: If the 'model' field in TranslateDocumentRequest is: `projects/{project-id}/locations/{location-id}/models/general/nmt` then `model` here would be normalized to `projects/{project-number}/locations/{location-id}/models/general/nmt`. */
@@ -1013,20 +1013,20 @@ export interface TransliterationConfig {
 export interface TranslateTextRequest {
   /** Optional. The ISO-639 language code of the input text if known, for example, "en-US" or "sr-Latn". Supported language codes are listed in [Language Support](https://cloud.google.com/translate/docs/languages). If the source language isn't specified, the API attempts to identify the source language automatically and returns the source language within the response. */
   sourceLanguageCode?: string | undefined;
-  /** Optional. The `model` type requested for this translation. The format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, - Translation LLM models: `projects/{project-number-or-id}/locations/{location-id}/models/general/translation-llm`, For global (non-regionalized) requests, use `location-id` `global`. For example, `projects/{project-number-or-id}/locations/global/models/general/nmt`. If not provided, the default Google model (NMT) will be used */
-  model?: string | undefined;
   /** Optional. Glossary to be applied. The glossary must be within the same region (have the same location-id) as the model, otherwise an INVALID_ARGUMENT (400) error is returned. */
   glossaryConfig?: TranslateTextGlossaryConfig | undefined;
-  /** Required. The ISO-639 language code to use for translation of the input text, set to one of the language codes listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
-  targetLanguageCode?: string | undefined;
-  /** Optional. The format of the source text, for example, "text/html", "text/plain". If left blank, the MIME type defaults to "text/html". */
-  mimeType?: string | undefined;
-  /** Required. The content of the input in string format. We recommend the total content be less than 30,000 codepoints. The max length of this field is 1024. Use BatchTranslateText for larger text. */
-  contents?: StringList | undefined;
-  /** Optional. Transliteration to be applied. */
-  transliterationConfig?: TransliterationConfig | undefined;
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. See https://cloud.google.com/translate/docs/advanced/labels for more information. */
   labels?: StringMap | undefined;
+  /** Optional. The `model` type requested for this translation. The format depends on model type: - AutoML Translation models: `projects/{project-number-or-id}/locations/{location-id}/models/{model-id}` - General (built-in) models: `projects/{project-number-or-id}/locations/{location-id}/models/general/nmt`, - Translation LLM models: `projects/{project-number-or-id}/locations/{location-id}/models/general/translation-llm`, For global (non-regionalized) requests, use `location-id` `global`. For example, `projects/{project-number-or-id}/locations/global/models/general/nmt`. If not provided, the default Google model (NMT) will be used */
+  model?: string | undefined;
+  /** Optional. The format of the source text, for example, "text/html", "text/plain". If left blank, the MIME type defaults to "text/html". */
+  mimeType?: string | undefined;
+  /** Optional. Transliteration to be applied. */
+  transliterationConfig?: TransliterationConfig | undefined;
+  /** Required. The ISO-639 language code to use for translation of the input text, set to one of the language codes listed in [Language Support](https://cloud.google.com/translate/docs/languages). */
+  targetLanguageCode?: string | undefined;
+  /** Required. The content of the input in string format. We recommend the total content be less than 30,000 codepoints. The max length of this field is 1024. Use BatchTranslateText for larger text. */
+  contents?: StringList | undefined;
 }
 export interface TranslateTextProjectsRequest extends TranslateTextRequest {
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}` or `projects/{project-number-or-id}/locations/{location-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. Non-global location is required for requests using AutoML models or custom glossaries. Models and glossaries must be within the same region (have same location-id), otherwise an INVALID_ARGUMENT (400) error is returned. */
@@ -1036,19 +1036,19 @@ export interface TranslateTextProjectsRequest extends TranslateTextRequest {
 export interface Translation {
   /** The ISO-639 language code of source text in the initial request, detected automatically, if no source language was passed within the initial request. If the source language was passed, auto-detection of the language does not occur and this field is empty. */
   detectedLanguageCode?: string | undefined;
+  /** Only present when `model` is present in the request. `model` here is normalized to have project number. For example: If the `model` requested in TranslationTextRequest is `projects/{project-id}/locations/{location-id}/models/general/nmt` then `model` here would be normalized to `projects/{project-number}/locations/{location-id}/models/general/nmt`. */
+  model?: string | undefined;
   /** Text translated into the target language. If an error occurs during translation, this field might be excluded from the response. */
   translatedText?: string | undefined;
   /** The `glossary_config` used for this translation. */
   glossaryConfig?: TranslateTextGlossaryConfig | undefined;
-  /** Only present when `model` is present in the request. `model` here is normalized to have project number. For example: If the `model` requested in TranslationTextRequest is `projects/{project-id}/locations/{location-id}/models/general/nmt` then `model` here would be normalized to `projects/{project-number}/locations/{location-id}/models/general/nmt`. */
-  model?: string | undefined;
 }
 export type TranslationList = Array<Translation>;
 export interface TranslateTextResponse {
-  /** Text translation responses if a glossary is provided in the request. This can be the same as `translations` if no terms apply. This field has the same length as `contents`. */
-  glossaryTranslations?: TranslationList | undefined;
   /** Text translation responses with no glossary applied. This field has the same length as `contents`. */
   translations?: TranslationList | undefined;
+  /** Text translation responses if a glossary is provided in the request. This can be the same as `translations` if no terms apply. This field has the same length as `contents`. */
+  glossaryTranslations?: TranslationList | undefined;
 }
 export interface TranslateTextProjectsLocationsRequest extends TranslateTextRequest {
   /** Required. Project or location to make a call. Must refer to a caller's project. Format: `projects/{project-number-or-id}` or `projects/{project-number-or-id}/locations/{location-id}`. For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`. Non-global location is required for requests using AutoML models or custom glossaries. Models and glossaries must be within the same region (have same location-id), otherwise an INVALID_ARGUMENT (400) error is returned. */
@@ -2220,16 +2220,16 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sourceLanguageCode: S.optional(S.String),
+          exampleCount: S.optional(S.Number),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          testExampleCount: S.optional(S.Number),
+          validateExampleCount: S.optional(S.Number),
+          targetLanguageCode: S.optional(S.String),
           trainExampleCount: S.optional(S.Number),
           createTime: S.optional(S.String),
-          validateExampleCount: S.optional(S.Number),
-          sourceLanguageCode: S.optional(S.String),
-          name: S.optional(S.String),
-          testExampleCount: S.optional(S.Number),
-          targetLanguageCode: S.optional(S.String),
-          exampleCount: S.optional(S.Number),
-          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dataset" });
   }
@@ -2258,27 +2258,27 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCodes: S.optional(__S(816, __c51, 0)),
+          targetLanguageCode: S.optional(S.String),
+          sourceLanguageCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LanguageCodesSet" });
+      ).annotate({ identifier: "LanguageCodePair" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sourceLanguageCode: S.optional(S.String),
-          targetLanguageCode: S.optional(S.String),
+          languageCodes: S.optional(__S(816, __c51, 0)),
         }),
-      ).annotate({ identifier: "LanguageCodePair" });
+      ).annotate({ identifier: "LanguageCodesSet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entryCount: S.optional(S.Number),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          languageCodesSet: S.optional(__S(48, __c3, 0)),
+          entryCount: S.optional(S.Number),
           endTime: S.optional(S.String),
-          inputConfig: S.optional(__S(976, __c61, 0)),
-          languagePair: S.optional(__S(49, __c3, 1)),
+          displayName: S.optional(S.String),
           submitTime: S.optional(S.String),
+          inputConfig: S.optional(__S(976, __c61, 0)),
+          languagePair: S.optional(__S(48, __c3, 0)),
+          languageCodesSet: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "Glossary" });
   }
@@ -2329,10 +2329,10 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           termsPair: S.optional(__S(81, __c5, 1)),
           termsSet: S.optional(__S(83, __c5, 3)),
           name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GlossaryEntry" });
   }
@@ -2361,16 +2361,16 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          targetLanguageCode: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          trainExampleCount: S.optional(S.Number),
-          dataset: S.optional(S.String),
-          validateExampleCount: S.optional(S.Number),
-          sourceLanguageCode: S.optional(S.String),
           testExampleCount: S.optional(S.Number),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          targetLanguageCode: S.optional(S.String),
+          sourceLanguageCode: S.optional(S.String),
+          dataset: S.optional(S.String),
+          createTime: S.optional(S.String),
+          validateExampleCount: S.optional(S.Number),
+          trainExampleCount: S.optional(S.Number),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Model" });
   }
@@ -2511,11 +2511,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
+          documentInputConfig: S.optional(__S(272, __c17, 0)),
           labels: S.optional(__S(1056, __c66, 0)),
           mimeType: S.optional(S.String),
-          documentInputConfig: S.optional(__S(272, __c17, 0)),
           model: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "DetectLanguageRequest" });
     case 1:
@@ -2540,9 +2540,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mimeType: S.optional(S.String),
-          gcsSource: S.optional(__S(1040, __c65, 0)),
           content: S.optional(S.String),
+          gcsSource: S.optional(__S(1040, __c65, 0)),
+          mimeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DocumentInputConfig" });
   }
@@ -2612,9 +2612,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(1056, __c66, 0)),
           metadata: S.optional(__S(1008, __c63, 0)),
           locationId: S.optional(S.String),
-          labels: S.optional(__S(1056, __c66, 0)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
@@ -2658,11 +2658,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
           entryCount: S.optional(S.Number),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveMtFile" });
   }
@@ -2752,9 +2752,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayLanguageCode: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          displayLanguageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2772,8 +2772,8 @@ function __c31(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
           supportSource: S.optional(S.Boolean),
-          languageCode: S.optional(S.String),
           supportTarget: S.optional(S.Boolean),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "SupportedLanguage" });
     case 1:
@@ -2809,16 +2809,16 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
           displayName: S.optional(S.String),
           mimeType: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileInputSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gcsInputSource: S.optional(__S(1040, __c65, 0)),
           fileInputSource: S.optional(__S(528, __c33, 0)),
+          gcsInputSource: S.optional(__S(1040, __c65, 0)),
         }),
       ).annotate({ identifier: "ImportAdaptiveMtFileRequest" });
     case 2:
@@ -2889,11 +2889,11 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(816, __c51, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(816, __c51, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2919,8 +2919,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2935,8 +2935,8 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adaptiveMtDatasets: S.optional(__S(577, __c36, 1)),
           nextPageToken: S.optional(S.String),
+          adaptiveMtDatasets: S.optional(__S(577, __c36, 1)),
         }),
       ).annotate({ identifier: "ListAdaptiveMtDatasetsResponse" });
   }
@@ -2946,9 +2946,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2973,8 +2973,8 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2994,11 +2994,11 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetSentence: S.optional(S.String),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
           sourceSentence: S.optional(S.String),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          targetSentence: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveMtSentence" });
     case 1:
@@ -3006,8 +3006,8 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adaptiveMtSentences: S.optional(__S(625, __c39, 1)),
           nextPageToken: S.optional(S.String),
+          adaptiveMtSentences: S.optional(__S(625, __c39, 1)),
         }),
       ).annotate({ identifier: "ListAdaptiveMtSentencesResponse" });
   }
@@ -3017,8 +3017,8 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3037,9 +3037,9 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3053,8 +3053,8 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(657, __c41, 1)),
           nextPageToken: S.optional(S.String),
+          datasets: S.optional(__S(657, __c41, 1)),
         }),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
@@ -3064,10 +3064,10 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3118,8 +3118,8 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          glossaries: S.optional(__S(689, __c43, 1)),
           nextPageToken: S.optional(S.String),
+          glossaries: S.optional(__S(689, __c43, 1)),
         }),
       ).annotate({ identifier: "ListGlossariesResponse" });
   }
@@ -3129,9 +3129,9 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3145,8 +3145,8 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          glossaryEntries: S.optional(__S(705, __c44, 1)),
           nextPageToken: S.optional(S.String),
+          glossaryEntries: S.optional(__S(705, __c44, 1)),
         }),
       ).annotate({ identifier: "ListGlossaryEntriesResponse" });
   }
@@ -3156,10 +3156,10 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3173,8 +3173,8 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           models: S.optional(__S(721, __c45, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListModelsResponse" });
   }
@@ -3184,10 +3184,10 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3202,9 +3202,9 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          operations: S.optional(__S(737, __c46, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(816, __c51, 0)),
-          operations: S.optional(__S(737, __c46, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3263,8 +3263,8 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetLanguageCode: S.optional(S.String),
-          sourceLanguageCode: S.optional(S.String),
           refinementEntries: S.optional(__S(785, __c49, 1)),
+          sourceLanguageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RefineTextRequest" });
     case 3:
@@ -3295,8 +3295,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetSentence: S.optional(S.String),
           sourceSentence: S.optional(S.String),
+          targetSentence: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReferenceSentencePair" });
     case 1:
@@ -3362,8 +3362,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           glossaryTranslations: S.optional(__S(809, __c50, 9)),
-          languageCode: S.optional(S.String),
           translations: S.optional(__S(809, __c50, 9)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveMtTranslateResponse" });
   }
@@ -3398,8 +3398,8 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(816, __c51, 0)),
           sourceLanguageCode: S.optional(S.String),
+          contents: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "RomanizeTextRequest" });
     case 1:
@@ -3450,16 +3450,16 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enableRotationCorrection: S.optional(S.Boolean),
           customizedAttribution: S.optional(S.String),
-          sourceLanguageCode: S.optional(S.String),
-          labels: S.optional(__S(1056, __c66, 0)),
-          documentOutputConfig: S.optional(__S(880, __c55, 0)),
-          enableShadowRemovalNativePdf: S.optional(S.Boolean),
-          documentInputConfig: S.optional(__S(272, __c17, 0)),
-          isTranslateNativePdfOnly: S.optional(S.Boolean),
+          enableRotationCorrection: S.optional(S.Boolean),
           model: S.optional(S.String),
+          sourceLanguageCode: S.optional(S.String),
+          documentInputConfig: S.optional(__S(272, __c17, 0)),
+          enableShadowRemovalNativePdf: S.optional(S.Boolean),
+          documentOutputConfig: S.optional(__S(880, __c55, 0)),
+          isTranslateNativePdfOnly: S.optional(S.Boolean),
           glossaryConfig: S.optional(__S(1104, __c69, 0)),
+          labels: S.optional(__S(1056, __c66, 0)),
           targetLanguageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranslateDocumentRequest" });
@@ -3482,15 +3482,15 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           detectedLanguageCode: S.optional(S.String),
-          byteStreamOutputs: S.optional(__S(816, __c51, 0)),
           mimeType: S.optional(S.String),
+          byteStreamOutputs: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "DocumentTranslation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          documentTranslation: S.optional(__S(883, __c55, 3)),
           glossaryConfig: S.optional(__S(1104, __c69, 0)),
+          documentTranslation: S.optional(__S(883, __c55, 3)),
           glossaryDocumentTranslation: S.optional(__S(883, __c55, 3)),
           model: S.optional(S.String),
         }),
@@ -3528,22 +3528,22 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceLanguageCode: S.optional(S.String),
-          model: S.optional(S.String),
           glossaryConfig: S.optional(__S(1104, __c69, 0)),
-          targetLanguageCode: S.optional(S.String),
-          mimeType: S.optional(S.String),
-          contents: S.optional(__S(816, __c51, 0)),
-          transliterationConfig: S.optional(__S(912, __c57, 0)),
           labels: S.optional(__S(1056, __c66, 0)),
+          model: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          transliterationConfig: S.optional(__S(912, __c57, 0)),
+          targetLanguageCode: S.optional(S.String),
+          contents: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "TranslateTextRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           detectedLanguageCode: S.optional(S.String),
+          model: S.optional(S.String),
           translatedText: S.optional(S.String),
           glossaryConfig: S.optional(__S(1104, __c69, 0)),
-          model: S.optional(S.String),
         }),
       ).annotate({ identifier: "Translation" });
     case 3:
@@ -3551,8 +3551,8 @@ function __c57(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          glossaryTranslations: S.optional(__S(915, __c57, 3)),
           translations: S.optional(__S(915, __c57, 3)),
+          glossaryTranslations: S.optional(__S(915, __c57, 3)),
         }),
       ).annotate({ identifier: "TranslateTextResponse" });
   }
@@ -3608,17 +3608,17 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          outputConfig: S.optional(__S(1072, __c67, 0)),
-          sourceLanguageCode: S.optional(S.String),
-          glossaries: S.optional(__S(992, __c62, 0)),
+          models: S.optional(__S(1056, __c66, 0)),
           pdfNativeOnly: S.optional(S.Boolean),
+          enableRotationCorrection: S.optional(S.Boolean),
+          glossaries: S.optional(__S(992, __c62, 0)),
+          outputConfig: S.optional(__S(1072, __c67, 0)),
+          targetLanguageCodes: S.optional(__S(816, __c51, 0)),
           enableShadowRemovalNativePdf: S.optional(S.Boolean),
+          inputConfigs: S.optional(__S(960, __c60, 0)),
+          sourceLanguageCode: S.optional(S.String),
           customizedAttribution: S.optional(S.String),
           formatConversions: S.optional(__S(1056, __c66, 0)),
-          enableRotationCorrection: S.optional(S.Boolean),
-          models: S.optional(__S(1056, __c66, 0)),
-          targetLanguageCodes: S.optional(__S(816, __c51, 0)),
-          inputConfigs: S.optional(__S(960, __c60, 0)),
         }),
       ).annotate({ identifier: "BatchTranslateDocumentRequest" });
     case 2:
@@ -3737,8 +3737,8 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gcsSource: S.optional(__S(1040, __c65, 0)),
           mimeType: S.optional(S.String),
+          gcsSource: S.optional(__S(1040, __c65, 0)),
         }),
       ).annotate({ identifier: "InputConfig" });
     case 1:
@@ -3746,13 +3746,13 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1056, __c66, 0)),
-          inputConfigs: S.optional(__S(1121, __c70, 1)),
-          targetLanguageCodes: S.optional(__S(816, __c51, 0)),
-          sourceLanguageCode: S.optional(S.String),
           glossaries: S.optional(__S(992, __c62, 0)),
+          sourceLanguageCode: S.optional(S.String),
+          labels: S.optional(__S(1056, __c66, 0)),
           outputConfig: S.optional(__S(1072, __c67, 0)),
           models: S.optional(__S(1056, __c66, 0)),
+          inputConfigs: S.optional(__S(1121, __c70, 1)),
+          targetLanguageCodes: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "BatchTranslateTextRequest" });
     case 3:
@@ -3819,13 +3819,13 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          exampleCount: S.optional(S.Number),
-          sourceLanguageCode: S.optional(S.String),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           targetLanguageCode: S.optional(S.String),
+          displayName: S.optional(S.String),
+          sourceLanguageCode: S.optional(S.String),
+          exampleCount: S.optional(S.Number),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveMtDataset" });
   }

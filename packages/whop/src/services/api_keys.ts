@@ -213,7 +213,12 @@ export type CreateApiKeyRequestApiVersionDate =
   | "2026-11-23-1"
   | "2026-11-23-2"
   | "2026-11-23-3"
-  | "2026-11-25";
+  | "2026-11-25"
+  | "2026-11-30"
+  | "2026-12-01"
+  | "2026-12-03"
+  | "2026-12-03-1"
+  | "2026-12-03-2";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type CreateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -387,7 +392,12 @@ export type ApiKeyApiVersionDate =
   | "2026-11-23-1"
   | "2026-11-23-2"
   | "2026-11-23-3"
-  | "2026-11-25";
+  | "2026-11-25"
+  | "2026-11-30"
+  | "2026-12-01"
+  | "2026-12-03"
+  | "2026-12-03-1"
+  | "2026-12-03-2";
 export interface ApiKeyGrantAction {
   /** The permission action's identifier, for example `company:basic:read`. */
   action: string;
@@ -643,7 +653,12 @@ export type UpdateApiKeyRequestApiVersionDate =
   | "2026-11-23-1"
   | "2026-11-23-2"
   | "2026-11-23-3"
-  | "2026-11-25";
+  | "2026-11-25"
+  | "2026-11-30"
+  | "2026-12-01"
+  | "2026-12-03"
+  | "2026-12-03-1"
+  | "2026-12-03-2";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type UpdateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -701,7 +716,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateApiKeyError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create API Key Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `member:journey:read`. The response is the only place the full `secret_key` is returned -- store it immediately. Requires a user session; API keys cannot manage API keys. */
+/** Create API Key Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `identity_token:create`, `member:journey:read`. The response is the only place the full `secret_key` is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys. */
 export const createApiKey: API.OperationMethod<
   CreateApiKeyRequest,
   ApiKey,

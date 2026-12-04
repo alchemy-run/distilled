@@ -6255,6 +6255,7 @@ export interface Build {
     | "NEW"
     | "PENDING_CANCEL";
   readonly submissions: ReadonlyArray<Submission>;
+  readonly submissionsPaginated: ReadonlyArray<Submission>;
   readonly updateChannel: UpdateChannel | null;
   readonly updatedAt: string;
   readonly waiverType: "FAST_FAILED_BUILD" | "SYSTEM_ERROR" | null;
@@ -6456,6 +6457,16 @@ export interface BuildPublicDataQuery {
 export interface BuildQuery {
   readonly allForApp: ReadonlyArray<Build | null>;
   readonly byId: FieldWithArgs<Build, { readonly buildId: string }>;
+}
+
+export interface BuildSubmissionEdge {
+  readonly cursor: string;
+  readonly node: Submission;
+}
+
+export interface BuildSubmissionsConnection {
+  readonly edges: ReadonlyArray<BuildSubmissionEdge>;
+  readonly pageInfo: PageInfo;
 }
 
 export interface ChannelBuildOrEmbeddedUpdateEdge {
@@ -12142,6 +12153,18 @@ export const BuildQuery: TypeMeta = {
     return BuildQueryFields;
   },
 };
+export const BuildSubmissionEdge: TypeMeta = {
+  name: "BuildSubmissionEdge",
+  get fields() {
+    return BuildSubmissionEdgeFields;
+  },
+};
+export const BuildSubmissionsConnection: TypeMeta = {
+  name: "BuildSubmissionsConnection",
+  get fields() {
+    return BuildSubmissionsConnectionFields;
+  },
+};
 export const ChannelBuildOrEmbeddedUpdateEdge: TypeMeta = {
   name: "ChannelBuildOrEmbeddedUpdateEdge",
   get fields() {
@@ -17515,6 +17538,12 @@ const BuildFields: TypeMeta["fields"] = {
   sshSession: objectField("sshSession", TurtleSshSession),
   status: scalarField("status"),
   submissions: listField("submissions", Submission),
+  submissionsPaginated: connectionField("submissionsPaginated", Submission, {
+    after: "String",
+    before: "String",
+    first: "Int",
+    last: "Int",
+  }),
   updateChannel: objectField("updateChannel", UpdateChannel),
   updatedAt: scalarField("updatedAt"),
   waiverType: scalarField("waiverType"),
@@ -17649,6 +17678,16 @@ const BuildQueryFields: TypeMeta["fields"] = {
     status: "BuildStatus",
   }),
   byId: objectField("byId", Build, { buildId: "ID!" }),
+};
+
+const BuildSubmissionEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", Submission),
+};
+
+const BuildSubmissionsConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", BuildSubmissionEdge),
+  pageInfo: objectField("pageInfo", PageInfo),
 };
 
 const ChannelBuildOrEmbeddedUpdateEdgeFields: TypeMeta["fields"] = {

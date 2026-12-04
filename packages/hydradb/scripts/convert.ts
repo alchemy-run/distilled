@@ -71,11 +71,40 @@ const unwrapEnvelopes = (spec: any): void => {
 };
 
 /**
+ * A request body offered as both JSON and multipart keeps only multipart
+ * when multipart has a file part. The converter prefers JSON, and the JSON
+ * form of `POST /context/ingest` has no `documents` files, `memories`,
+ * `type` or `app_knowledge`; the multipart form has every JSON member too
+ * (`context` as a JSON-encoded part).
+ */
+const preferFileUploads = (spec: any): void => {
+  const isFile = (schema: any): boolean =>
+    schema !== undefined && (schema.format === "binary" || isFile(schema.items));
+  for (const pathItem of Object.values<Record<string, any>>(spec.paths)) {
+    for (const method of HTTP_METHODS) {
+      const content = pathItem[method]?.requestBody?.content;
+      const multipart = content?.["multipart/form-data"]?.schema;
+      if (!content?.["application/json"] || !multipart) continue;
+      if (Object.values<any>(multipart.properties ?? {}).some(isFile)) {
+        delete content["application/json"];
+      }
+    }
+  }
+};
+
+/**
  * Operation names. The spec has no operationIds, so every name would be
  * derived from its route; these follow the official SDK's method names
  * (`x-fern-sdk-group-name` + `x-fern-sdk-method-name`) as verbNoun.
  */
 const OPERATION_NAMES: Record<string, string> = {
+  // byog (bring your own graph)
+  "POST /byog": "queryByogManaged",
+  "DELETE /byog/collections": "deleteByogCollection",
+  "GET /byog/collections": "listByogCollections",
+  "DELETE /byog/databases": "deleteByogDatabase",
+  "POST /byog/databases": "createByogDatabase",
+  "POST /byog/query": "queryByog",
   // connectors
   "GET /connectors": "listConnectors",
   "POST /connectors": "createConnector",
@@ -151,6 +180,7 @@ await runOpenApiConvert({
               `unnamed: ${unnamed.join(", ") || "none"}`,
           );
         }
+        preferFileUploads(spec);
         unwrapEnvelopes(spec);
       },
     },

@@ -243,8 +243,8 @@ export interface FinalizeOptions {
   readonly patchesDir?: string | false;
   /**
    * The directory holding a model's patches, relative to `patchesDir`.
-   * Default `<resource>`; `""` for a single-model package whose patches sit
-   * at the root of `patchesDir`; `undefined` for none.
+   * Default `<resource>` when that directory exists, else `""` (the root of
+   * `patchesDir`) for a single-model package; `undefined` for none.
    */
   readonly patchesFor?: (resource: string) => string | undefined;
   readonly exclude?: (file: string) => boolean;
@@ -418,6 +418,19 @@ const finalizeModel = (
  * Under {@link PATCH_AUDIT_ENV} it also judges the requested patch files
  * in memory (see `./patch-audit.ts`).
  */
+/**
+ * A model's patch directory when the package passes no `patchesFor`:
+ * `<resource>/` when it exists, else the root of `patchesDir` for a
+ * single-model package. Same layout as `runOpenApiConvert`, so a package's
+ * first patch needs no converter change.
+ */
+const defaultPatchDir = async (
+  patchesDir: string,
+  resource: string,
+  models: number,
+): Promise<string> =>
+  models === 1 && !(await exists(path.join(patchesDir, resource))) ? "" : resource;
+
 export const finalizeConvert = async (o: FinalizeOptions): Promise<void> => {
   const specsRoot = path.resolve(o.root, ".generated-specs");
   const specsDir = path.resolve(o.root, o.outDir ?? ".generated-specs");
@@ -438,7 +451,12 @@ export const finalizeConvert = async (o: FinalizeOptions): Promise<void> => {
       );
     }
     const patches = patchesDir
-      ? await loadSmithyPatches(patchesDir, o.patchesFor ? o.patchesFor(resource) : resource)
+      ? await loadSmithyPatches(
+          patchesDir,
+          o.patchesFor
+            ? o.patchesFor(resource)
+            : await defaultPatchDir(patchesDir, resource, files.length),
+        )
       : [];
     const run = finalizeModel(model, resource, patches, o, undefined, false);
     const label = path.relative(specsRoot, modelPath).split(path.sep).join("/");

@@ -94,22 +94,14 @@ export interface CancelProjectsLocationsOperationsRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export type StringMap = { [key: string]: string | undefined };
-export type ServerStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "STARTING"
-  | "ACTIVE"
-  | "STOPPING"
-  | "STOPPED"
-  | "DELETING"
-  | "ERROR"
-  | "UPDATING";
-/** Represents credentials of an FTP Server. */
-export interface ServerCredential {
-  /** Output only. The fingerprint is a hash of the public key, and is displayed when clients access the server for the first time to verify the server's identity. */
-  fingerprint?: string | undefined;
-  /** Output only. Asymmetric algorithm used by the public key. Possible values (can be expanded in future): - ssh-ed25519 */
-  asymmetricAlgorithm?: string | undefined;
+export type ServerAccessTypeEnum = "ACCESS_TYPE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL";
+export type StringList = Array<string>;
+/** Configuration for external server. */
+export interface ExternalServerConfig {
+  /** Output only. IP address of the LB via which clients will connect. */
+  ipAddress?: string | undefined;
+  /** Optional. List of CIDR blocks that are allowed to access the Server. A CIDR range consists of an IP Address and a prefix length to construct the subnet mask. By default, the prefix length is 32 (i.e. matches a single IP address). For now, only IPV4 addresses are supported. Examples: "203.0.113.0/24" - matches with the IP addresses in the range 203.0.113.0 - 203.0.113.255. "0.0.0.0/0" - matches against any IP address. This field must contain at least one entry if the access type is EXTERNAL. The number of allowed CIDR blocks cannot exceed 500. Example: 192.168.0.0/16 */
+  allowedCidrBlocks?: StringList | undefined;
 }
 export type LoggingConfigVerbosityEnum =
   | "LOG_VERBOSITY_UNSPECIFIED"
@@ -123,14 +115,23 @@ export interface LoggingConfig {
   /** Optional. The verbosity level of logs emitted when `enabled` is `true`. Defaults to `ALL_EVENTS` if unspecified when `enabled` is `true`. */
   verbosity?: LoggingConfigVerbosityEnum | (string & {}) | undefined;
 }
-export type StringList = Array<string>;
-/** Configuration for external server. */
-export interface ExternalServerConfig {
-  /** Output only. IP address of the LB via which clients will connect. */
-  ipAddress?: string | undefined;
-  /** Optional. List of CIDR blocks that are allowed to access the Server. A CIDR range consists of an IP Address and a prefix length to construct the subnet mask. By default, the prefix length is 32 (i.e. matches a single IP address). For now, only IPV4 addresses are supported. Examples: "203.0.113.0/24" - matches with the IP addresses in the range 203.0.113.0 - 203.0.113.255. "0.0.0.0/0" - matches against any IP address. This field must contain at least one entry if the access type is EXTERNAL. The number of allowed CIDR blocks cannot exceed 500. Example: 192.168.0.0/16 */
-  allowedCidrBlocks?: StringList | undefined;
+/** Represents credentials of an FTP Server. */
+export interface ServerCredential {
+  /** Output only. The fingerprint is a hash of the public key, and is displayed when clients access the server for the first time to verify the server's identity. */
+  fingerprint?: string | undefined;
+  /** Output only. Asymmetric algorithm used by the public key. Possible values (can be expanded in future): - ssh-ed25519 */
+  asymmetricAlgorithm?: string | undefined;
 }
+export type ServerStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "STARTING"
+  | "ACTIVE"
+  | "STOPPING"
+  | "STOPPED"
+  | "DELETING"
+  | "ERROR"
+  | "UPDATING";
 /** A consumer project or network that is permitted to connect to the server via PSC. */
 export interface AllowedConsumer {
   /** The project ID or number of the consumer project. Must be in the format: `projects/{project}`. */
@@ -147,64 +148,63 @@ export interface DeniedConsumer {
 export type DeniedConsumerList = Array<DeniedConsumer>;
 /** Details of PSC endpoint created by customer. */
 export interface PscEndpoint {
+  /** Output only. This is a Resource name for Private Service Connect endpoint. Format: `projects/{project}/regions/{region}/forwardingRules/{forwarding_rule}` */
+  endpoint?: string | undefined;
   /** Output only. The consumer network. Format: `projects/{project}/locations/{location}/networks/{network}` */
   network?: string | undefined;
   /** Output only. The status of the connected endpoint. */
   status?: string | undefined;
-  /** Output only. This is a Resource name for Private Service Connect endpoint. Format: `projects/{project}/regions/{region}/forwardingRules/{forwarding_rule}` */
-  endpoint?: string | undefined;
 }
 export type PscEndpointList = Array<PscEndpoint>;
 /** Configuration for private server accessible via PSC. */
 export interface InternalServerConfig {
+  /** Output only. The resource name of the service attachment. Format: `projects/{project}/regions/{region}/serviceAttachments/{service_attachment}` */
+  serviceAttachment?: string | undefined;
   /** Required. A list of projects that are permitted to connect. At least one project is required in the allow list. */
   consumerAcceptList?: AllowedConsumerList | undefined;
   /** Optional. A list of projects that are denied connection. Format: "projects/sample_project_id" or "projects/1234567890" Projects in this list will be denied access, even if they are included in the `allow_list`. If this list is empty, no projects are explicitly rejected. */
   consumerRejectList?: DeniedConsumerList | undefined;
   /** Output only. Details of endpoints created by the customer. */
   pscEndpoints?: PscEndpointList | undefined;
-  /** Output only. The resource name of the service attachment. Format: `projects/{project}/regions/{region}/serviceAttachments/{service_attachment}` */
-  serviceAttachment?: string | undefined;
 }
-export type ServerAccessTypeEnum = "ACCESS_TYPE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL";
 /** Message describing Server object */
 export interface Server {
-  /** Optional. Display name of the Server */
-  displayName?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
   /** Output only. Service agent used to access the customer bucket. */
   serviceAgent?: string | undefined;
-  /** Output only. [Output only] Create time stamp */
-  createTime?: string | undefined;
-  /** Output only. [Output only] Update time stamp */
-  updateTime?: string | undefined;
-  /** Output only. The state of the server. */
-  state?: ServerStateEnum | (string & {}) | undefined;
-  /** Output only. Credentials of the FTP Server. */
-  googleManagedServerCredential?: ServerCredential | undefined;
-  /** Optional. Configuration for Cloud Logging on the Server. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Configuration for external access. */
-  externalConfig?: ExternalServerConfig | undefined;
-  /** Configuration for internal access. */
-  internalConfig?: InternalServerConfig | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
   /** Required. The access type of the Server. */
   accessType?: ServerAccessTypeEnum | (string & {}) | undefined;
+  /** Configuration for external access. */
+  externalConfig?: ExternalServerConfig | undefined;
+  /** Optional. Configuration for Cloud Logging on the Server. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Output only. [Output only] Update time stamp */
+  updateTime?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Credentials of the FTP Server. */
+  googleManagedServerCredential?: ServerCredential | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Display name of the Server */
+  displayName?: string | undefined;
+  /** Output only. The state of the server. */
+  state?: ServerStateEnum | (string & {}) | undefined;
+  /** Configuration for internal access. */
+  internalConfig?: InternalServerConfig | undefined;
   /** Identifier. name of resource */
   name?: string | undefined;
+  /** Output only. [Output only] Create time stamp */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsServersRequest extends Server {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. Value for parent. */
-  parent: string;
   /** Required. A unique ID for the server. Must start with a lowercase letter, and end with a lowercase letter or number. Can contain lowercase letters, numbers, and hyphens. Can't begin with the prefix `goog` or contain the string `google`, including close misspellings such as `g00gle`. Maximum length is 30 characters. */
   serverId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -212,24 +212,42 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
+export type UserStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "ERROR"
+  | "UPDATING"
+  | "DELETING";
+export type UserCredentialCredentialTypeEnum = "TYPE_UNSPECIFIED" | "PUBLIC_KEY";
+/** Message describing UserCredential object */
+export interface UserCredential {
+  /** Required. Name of the user credential. */
+  credentialName?: string | undefined;
+  /** Optional. SSH public key body in OpenSSH format. Example: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ..." */
+  sshPublicKeyBody?: string | undefined;
+  /** Required. Type of credential. */
+  credentialType?: UserCredentialCredentialTypeEnum | (string & {}) | undefined;
+}
+export type UserCredentialList = Array<UserCredential>;
 export type StorageDirectoryMappingPermissionEnum =
   | "PERMISSION_UNSPECIFIED"
   | "READ_ONLY"
@@ -238,60 +256,42 @@ export type StorageDirectoryMappingPermissionEnum =
 export interface StorageDirectoryMapping {
   /** Required. Directory where the user lands in the SFTP server. */
   directory?: string | undefined;
-  /** Required. Name of the bucket. */
-  bucket?: string | undefined;
   /** Optional. Prefix inside the bucket. */
   bucketPrefix?: string | undefined;
+  /** Required. Name of the bucket. */
+  bucket?: string | undefined;
   /** Required. Permission to the bucket. */
   permission?: StorageDirectoryMappingPermissionEnum | (string & {}) | undefined;
 }
 export type StorageDirectoryMappingList = Array<StorageDirectoryMapping>;
-export type UserCredentialCredentialTypeEnum = "TYPE_UNSPECIFIED" | "PUBLIC_KEY";
-/** Message describing UserCredential object */
-export interface UserCredential {
-  /** Required. Type of credential. */
-  credentialType?: UserCredentialCredentialTypeEnum | (string & {}) | undefined;
-  /** Required. Name of the user credential. */
-  credentialName?: string | undefined;
-  /** Optional. SSH public key body in OpenSSH format. Example: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ..." */
-  sshPublicKeyBody?: string | undefined;
-}
-export type UserCredentialList = Array<UserCredential>;
-export type UserStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "ERROR"
-  | "UPDATING"
-  | "DELETING";
 /** Message describing User object */
 export interface User {
-  /** Required. Service account in customer project attached to this SFTP User. */
-  customerServiceAccount?: string | undefined;
-  /** Output only. [Output only] The username of the user. */
-  username?: string | undefined;
-  /** Required. Mapping of Cloud Storage buckets to directories where the user will land in the SFTP server. */
-  storageDirectoryMappings?: StorageDirectoryMappingList | undefined;
-  /** Required. User credential for the user. The maximum number of user credentials is 10. */
-  userCredentials?: UserCredentialList | undefined;
-  /** Identifier. User-friendly name via which User will be identified. projects/{project}/locations/{location}/servers/{server}/users/{user} */
-  name?: string | undefined;
   /** Output only. Tracks user creation. */
   state?: UserStateEnum | (string & {}) | undefined;
-  /** Output only. [Output only] Create time stamp */
-  createTime?: string | undefined;
   /** Output only. [Output only] Update time stamp */
   updateTime?: string | undefined;
+  /** Required. User credential for the user. The maximum number of user credentials is 10. */
+  userCredentials?: UserCredentialList | undefined;
+  /** Required. Mapping of Cloud Storage buckets to directories where the user will land in the SFTP server. */
+  storageDirectoryMappings?: StorageDirectoryMappingList | undefined;
+  /** Output only. [Output only] The username of the user. */
+  username?: string | undefined;
+  /** Required. Service account in customer project attached to this SFTP User. */
+  customerServiceAccount?: string | undefined;
+  /** Output only. [Output only] Create time stamp */
+  createTime?: string | undefined;
   /** Optional. Labels as key value pairs */
   labels?: StringMap | undefined;
+  /** Identifier. User-friendly name via which User will be identified. projects/{project}/locations/{location}/servers/{server}/users/{user} */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsServersUsersRequest extends User {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Required. A unique user ID for the SFTP user. The user ID must start with a lowercase letter and can include lowercase letters, numbers, or hyphens. */
   userId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
@@ -302,10 +302,10 @@ export interface DeleteProjectsLocationsServersRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsServersUsersRequest {
-  /** Required. Name of the resource */
-  name: string;
   /** Optional. If set to `true`, the request will `force` the deletion of the User. */
   force?: boolean | undefined;
+  /** Required. Name of the resource */
+  name: string;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -313,16 +313,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** The name of the operation resource. */
@@ -333,10 +333,10 @@ export type GetProjectsLocationsServersViewEnum =
   | "SERVER_VIEW_BASIC"
   | "SERVER_VIEW_FULL";
 export interface GetProjectsLocationsServersRequest {
-  /** Optional. The view of the Server resource to return. */
-  view?: GetProjectsLocationsServersViewEnum | (string & {}) | undefined;
   /** Required. Name of the resource */
   name: string;
+  /** Optional. The view of the Server resource to return. */
+  view?: GetProjectsLocationsServersViewEnum | (string & {}) | undefined;
 }
 export type GetProjectsLocationsServersUsersViewEnum =
   | "USER_VIEW_UNSPECIFIED"
@@ -351,34 +351,34 @@ export interface GetProjectsLocationsServersUsersRequest {
 export interface ListProjectsLocationsRequest {
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -395,26 +395,26 @@ export type ListProjectsLocationsServersViewEnum =
   | "SERVER_VIEW_BASIC"
   | "SERVER_VIEW_FULL";
 export interface ListProjectsLocationsServersRequest {
-  /** Optional. The view of the Server resource to return. */
-  view?: ListProjectsLocationsServersViewEnum | (string & {}) | undefined;
-  /** Optional. Filtering results */
-  filter?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Required. Parent value for ListServersRequest */
-  parent: string;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
+  /** Required. Parent value for ListServersRequest */
+  parent: string;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Filtering results */
+  filter?: string | undefined;
+  /** Optional. The view of the Server resource to return. */
+  view?: ListProjectsLocationsServersViewEnum | (string & {}) | undefined;
 }
 export type ServerList = Array<Server>;
 /** Message for response to listing Servers */
 export interface ListServersResponse {
-  /** The list of Server */
-  servers?: ServerList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of Server */
+  servers?: ServerList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
 }
@@ -423,28 +423,28 @@ export type ListProjectsLocationsServersUsersViewEnum =
   | "USER_VIEW_BASIC"
   | "USER_VIEW_FULL";
 export interface ListProjectsLocationsServersUsersRequest {
-  /** Optional. The view of the User resource to return. */
-  view?: ListProjectsLocationsServersUsersViewEnum | (string & {}) | undefined;
-  /** Optional. Hint for how to order the results */
-  orderBy?: string | undefined;
   /** Required. Parent value for ListUsersRequest */
   parent: string;
-  /** Optional. Requested page size. User may return fewer items than requested. The maximum value is 1000; The default value is 50 if the field is omitted (or set to 0). */
-  pageSize?: number | undefined;
+  /** Optional. The view of the User resource to return. */
+  view?: ListProjectsLocationsServersUsersViewEnum | (string & {}) | undefined;
   /** Optional. A token identifying a page of results the user should return. */
   pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results */
+  orderBy?: string | undefined;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** Optional. Requested page size. User may return fewer items than requested. The maximum value is 1000; The default value is 50 if the field is omitted (or set to 0). */
+  pageSize?: number | undefined;
 }
 export type UserList = Array<User>;
 /** Message for response to listing Users */
 export interface ListUsersResponse {
+  /** The list of User */
+  users?: UserList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results the user should return. */
   nextPageToken?: string | undefined;
-  /** The list of User */
-  users?: UserList | undefined;
 }
 export interface PatchProjectsLocationsServersRequest extends Omit<Server, "name"> {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -876,11 +876,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(304, __c19, 0)),
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(288, __c18, 0)),
           name: S.optional(S.String),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(288, __c18, 0)),
+          metadata: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -902,8 +902,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1alpha/{+name}", baseUrl: "https://ftp.googleapis.com/" }),
         ),
@@ -929,10 +929,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extraLocationTypes: S.optional(__S(256, __c16, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -946,8 +946,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(81, __c5, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -957,11 +957,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -987,12 +987,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1006,8 +1006,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          servers: S.optional(__S(113, __c7, 1)),
           unreachable: S.optional(__S(256, __c16, 0)),
+          servers: S.optional(__S(113, __c7, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListServersResponse" });
@@ -1018,12 +1018,12 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1037,9 +1037,9 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          users: S.optional(__S(129, __c8, 1)),
           unreachable: S.optional(__S(256, __c16, 0)),
           nextPageToken: S.optional(S.String),
-          users: S.optional(__S(129, __c8, 1)),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
@@ -1149,9 +1149,9 @@ function __c15(j: number): any {
         S.Extend(
           __S(282, __c17, 10),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             serverId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1174,10 +1174,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprint: S.optional(S.String),
-          asymmetricAlgorithm: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          allowedCidrBlocks: S.optional(__S(256, __c16, 0)),
         }),
-      ).annotate({ identifier: "ServerCredential" });
+      ).annotate({ identifier: "ExternalServerConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1188,10 +1188,10 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
-          allowedCidrBlocks: S.optional(__S(256, __c16, 0)),
+          fingerprint: S.optional(S.String),
+          asymmetricAlgorithm: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExternalServerConfig" });
+      ).annotate({ identifier: "ServerCredential" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1212,9 +1212,9 @@ function __c17(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          endpoint: S.optional(S.String),
           network: S.optional(S.String),
           status: S.optional(S.String),
-          endpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "PscEndpoint" });
     case 8:
@@ -1222,29 +1222,29 @@ function __c17(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          serviceAttachment: S.optional(S.String),
           consumerAcceptList: S.optional(__S(276, __c17, 4)),
           consumerRejectList: S.optional(__S(278, __c17, 6)),
           pscEndpoints: S.optional(__S(280, __c17, 8)),
-          serviceAttachment: S.optional(S.String),
         }),
       ).annotate({ identifier: "InternalServerConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          labels: S.optional(__S(288, __c18, 0)),
           serviceAgent: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          state: S.optional(S.String),
-          googleManagedServerCredential: S.optional(__S(272, __c17, 0)),
-          loggingConfig: S.optional(__S(273, __c17, 1)),
-          externalConfig: S.optional(__S(274, __c17, 2)),
-          internalConfig: S.optional(__S(281, __c17, 9)),
-          satisfiesPzi: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
+          labels: S.optional(__S(288, __c18, 0)),
           accessType: S.optional(S.String),
+          externalConfig: S.optional(__S(272, __c17, 0)),
+          loggingConfig: S.optional(__S(273, __c17, 1)),
+          updateTime: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          googleManagedServerCredential: S.optional(__S(274, __c17, 2)),
+          satisfiesPzi: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          internalConfig: S.optional(__S(281, __c17, 9)),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Server" });
   }
@@ -1269,18 +1269,18 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(320, __c20, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(304, __c19, 0)),
           done: S.optional(S.Boolean),
           error: S.optional(__S(321, __c20, 1)),
-          metadata: S.optional(__S(304, __c19, 0)),
-          response: S.optional(__S(304, __c19, 0)),
           name: S.optional(S.String),
+          response: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1292,9 +1292,9 @@ function __c21(j: number): any {
         S.Extend(
           __S(356, __c22, 4),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             userId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1311,36 +1311,36 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          directory: S.optional(S.String),
-          bucket: S.optional(S.String),
-          bucketPrefix: S.optional(S.String),
-          permission: S.optional(S.String),
+          credentialName: S.optional(S.String),
+          sshPublicKeyBody: S.optional(S.String),
+          credentialType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StorageDirectoryMapping" });
+      ).annotate({ identifier: "UserCredential" });
     case 1:
       return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          credentialType: S.optional(S.String),
-          credentialName: S.optional(S.String),
-          sshPublicKeyBody: S.optional(S.String),
+          directory: S.optional(S.String),
+          bucketPrefix: S.optional(S.String),
+          bucket: S.optional(S.String),
+          permission: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserCredential" });
+      ).annotate({ identifier: "StorageDirectoryMapping" });
     case 3:
       return S.Array(__S(354, __c22, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          customerServiceAccount: S.optional(S.String),
-          username: S.optional(S.String),
-          storageDirectoryMappings: S.optional(__S(353, __c22, 1)),
-          userCredentials: S.optional(__S(355, __c22, 3)),
-          name: S.optional(S.String),
           state: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          userCredentials: S.optional(__S(353, __c22, 1)),
+          storageDirectoryMappings: S.optional(__S(355, __c22, 3)),
+          username: S.optional(S.String),
+          customerServiceAccount: S.optional(S.String),
+          createTime: S.optional(S.String),
           labels: S.optional(__S(288, __c18, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -1382,8 +1382,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

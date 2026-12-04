@@ -55,6 +55,18 @@ export class GCPCredentialsError
   }).pipe(Category.withAuthError) {}
 
 /**
+ * A resumable upload's session is gone: it answered `404` (unknown) or
+ * `410` (expired, about a week after it opened, or ended by a failure). No
+ * byte sent to it counts: the upload starts again in a new session
+ * (`ResumableUpload.open`).
+ */
+export class UploadSessionExpired
+  extends /*@__PURE__*/ Schema.TaggedError<UploadSessionExpired>()("UploadSessionExpired", {
+    status: Schema.Number,
+    message: Schema.String,
+  }).pipe(Category.withNotFoundError) {}
+
+/**
  * Errors any GCP operation may surface in addition to the per-operation
  * 4xx classes declared in each generated service module.
  */

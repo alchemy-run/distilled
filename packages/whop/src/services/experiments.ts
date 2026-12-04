@@ -86,7 +86,13 @@ export interface ActivateExperimentRequest {
 }
 /** Randomization unit -- `user` buckets each user independently, `account` buckets whole accounts (every user of an account gets the same arm). `null` for feature flags. */
 export type ExperimentBucketBy = "user" | "account" | "anonymous";
-export type ExperimentResourceReferenceObject = "app" | "app_build" | "product" | "plan";
+export type ExperimentResourceReferenceObject =
+  | "app"
+  | "app_build"
+  | "product"
+  | "plan"
+  | "account"
+  | "checkout_configuration";
 export interface ExperimentResourceReference {
   /** Referenced resource tag, belonging to the experiment owner. */
   id: string;
@@ -308,6 +314,8 @@ export interface ExperimentArmResults {
   lift_unit?: number | null | undefined;
   /** This arm's own parameters where they differ from the reading's. `null` when they do not. */
   params?: ExperimentArmResultsParamsMap | null | undefined;
+  /** How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count. */
+  sample_size?: number | null | undefined;
   /** Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control. */
   statistically_significant?: boolean | null | undefined;
   /** The measure on this arm, in the reading's unit. `null` when unknown. */
@@ -377,7 +385,7 @@ export interface ListExperimentsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
-  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed. */
+  /** The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed. */
   order?: ListExperimentsRequestOrder | (string & {}) | undefined;
   /** Sort direction. */
   direction?: ListExperimentsRequestDirection | (string & {}) | undefined;
@@ -875,6 +883,7 @@ function __c11(j: number): any {
           lift_percentage: S.optional(S.NullOr(S.Number)),
           lift_unit: S.optional(S.NullOr(S.Number)),
           params: S.optional(S.NullOr(__S(40, __c5, 0))),
+          sample_size: S.optional(S.NullOr(S.Number)),
           statistically_significant: S.optional(S.NullOr(S.Boolean)),
           value: S.NullOr(S.Number),
         }),

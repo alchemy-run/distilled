@@ -929,6 +929,37 @@ export interface ErrorTrackingTopFrame {
   /** Whether the frame is an application frame. */
   in_app?: boolean | undefined;
 }
+/** * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
+export type MissingSymbolsReasonEnum =
+  | "chunk_not_uploaded"
+  | "no_source_map_linked"
+  | "file_not_reachable"
+  | "invalid_source_map"
+  | "too_large_to_fetch"
+  | "bundle_not_injected"
+  | "mapping_not_uploaded"
+  | "dsym_not_uploaded"
+  | "debug_symbols_not_uploaded";
+/** * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
+export type SymbolsPlatformEnum = "javascript" | "java" | "native";
+export interface ErrorTrackingMissingSymbolsReason {
+  /** Why the frames miss symbols, as a code. Each code maps to one kind of setup gap. * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
+  reason: MissingSymbolsReasonEnum;
+  /** The platform of the frames. 'javascript' frames need source maps, 'java' (Android) frames need mapping files, and 'native' (iOS and native) frames need debug symbols. * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
+  platform: SymbolsPlatformEnum;
+  /** How many in-app frames miss symbols for this reason. */
+  frames: number;
+}
+/** Why the frames miss symbols, most frames first. */
+export type ErrorTrackingIssueMissingSymbolsReasonsList = Array<ErrorTrackingMissingSymbolsReason>;
+export interface ErrorTrackingIssueMissingSymbols {
+  /** How many in-app frames stay minified or unsymbolicated until the symbols are uploaded. */
+  frames: number;
+  /** How many in-app frames the stack traces of the event have. */
+  in_app_frames: number;
+  /** Why the frames miss symbols, most frames first. */
+  reasons: ErrorTrackingIssueMissingSymbolsReasonsList;
+}
 export interface ErrorTrackingLatestRelease {
   /** Release version. */
   version?: string | undefined;
@@ -1069,6 +1100,8 @@ export interface ErrorTrackingIssueDetail {
   function?: string | null | undefined;
   /** Top in_app application frame. */
   top_in_app_frame?: ErrorTrackingTopFrame | undefined;
+  /** In-app frames of the latest event in dateRange that stay minified or unsymbolicated until the project uploads source maps, mapping files or debug symbols. Absent when no in-app frame misses symbols. */
+  missing_symbols?: ErrorTrackingIssueMissingSymbols | undefined;
   /** Latest release metadata. */
   latest_release?: ErrorTrackingLatestRelease | undefined;
   /** Release metadata from the issue's first event, found near first_seen and not limited by dateRange. Compare it with latest_release to see which release introduced the issue. Absent when the first event has no release metadata. */
@@ -1593,6 +1626,8 @@ export type ErrorTrackingIssueBulkRequestActionEnum = "set_status" | "assign";
 export type ErrorTrackingIssuesBulkCreateRequestIdsList = Array<string>;
 /** * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
 export type ErrorTrackingIssueWritableStatusEnum = "active" | "resolved" | "suppressed";
+/** * `next_occurrence` - Next occurrence * `new_release` - New release */
+export type ResolvedUntilEnum = "next_occurrence" | "new_release";
 export interface ErrorTrackingIssuesBulkCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1604,6 +1639,8 @@ export interface ErrorTrackingIssuesBulkCreateRequest {
   status?: ErrorTrackingIssueWritableStatusEnum | (string & {}) | undefined;
   /** Assignment target. Required when action is assign; null unassigns. */
   assignee?: ErrorTrackingIssueAssigneeWrite | null | undefined;
+  /** What reopens the issues while they are resolved, as on a single issue update. Only valid when action is set_status and status is resolved. When omitted or null, issues that become resolved get next_occurrence, and issues that are already resolved keep their value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface ErrorTrackingIssueSuccessResponse {
   /** Whether the update completed successfully. */
@@ -1794,6 +1831,8 @@ export interface ErrorTrackingSettings {
   ingestion_enabled?: boolean | undefined;
   /** Whether PostHog writes an AI summary of each new issue in this project. Each summary uses the organization's AI credits. Setting it to true fails until the organization approves AI data processing. Setting it to false always succeeds. */
   ai_issue_summaries_enabled?: boolean | undefined;
+  /** Days without a new exception before an active issue can resolve automatically. Issues with no exception recorded since receipt tracking began stay open. Null turns it off. */
+  auto_resolve_after_days?: number | null | undefined;
 }
 export interface ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1812,6 +1851,8 @@ export interface ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest {
   ingestion_enabled?: boolean | undefined;
   /** Whether PostHog writes an AI summary of each new issue in this project. Each summary uses the organization's AI credits. Setting it to true fails until the organization approves AI data processing. Setting it to false always succeeds. */
   ai_issue_summaries_enabled?: boolean | undefined;
+  /** Days without a new exception before an active issue can resolve automatically. Issues with no exception recorded since receipt tracking began stay open. Null turns it off. */
+  auto_resolve_after_days?: number | null | undefined;
 }
 export interface ErrorTrackingSeverityRulesDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1837,14 +1878,14 @@ export interface ErrorTrackingSpikeDetectionConfig {
   /** The minimum number of exceptions required in a 5-minute window before a spike can be detected. */
   threshold?: number | undefined;
 }
-/** Raw frame IDs in 'hash/part' format to resolve in a single request. */
+/** Raw frame IDs in 'hash/part' format to resolve in a single request. Send at most 1000 distinct IDs per request. Required when symbol_set is not set. */
 export type ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList = Array<string>;
 export interface ErrorTrackingStackFramesBatchGetCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Raw frame IDs in 'hash/part' format to resolve in a single request. */
-  raw_ids: ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList;
-  /** Optional symbol set reference to scope the lookup to a single symbol set. */
+  /** Raw frame IDs in 'hash/part' format to resolve in a single request. Send at most 1000 distinct IDs per request. Required when symbol_set is not set. */
+  raw_ids?: ErrorTrackingStackFramesBatchGetCreateRequestRawIdsList | undefined;
+  /** Symbol set reference to scope the lookup to a single symbol set. Required when raw_ids is not set. */
   symbol_set?: string | null | undefined;
 }
 export type ErrorTrackingStackFrameContentsMap = { [key: string]: unknown | undefined };
@@ -2120,6 +2161,16 @@ export interface ErrorTrackingIssueTagRead {
 }
 /** The enabled tags that are applied to the issue. Only issue detail returns it, and only while the project has an enabled tag. */
 export type ErrorTrackingIssueReadTagsList = Array<ErrorTrackingIssueTagRead>;
+export interface ErrorTrackingIssueReleaseRead {
+  /** ID of the release. */
+  id: string;
+  /** Version of the release, as the build reported it. */
+  version: string;
+  /** Project the release belongs to. */
+  project: string;
+  /** When the release was created. Releases are ordered by it. */
+  created_at: string;
+}
 /** Read-only serializer for issue contract types returned by the facade. */
 export interface ErrorTrackingIssueRead {
   id: string;
@@ -2134,6 +2185,12 @@ export interface ErrorTrackingIssueRead {
   cohort: ErrorTrackingIssueCohortRead | null;
   /** The enabled tags that are applied to the issue. Only issue detail returns it, and only while the project has an enabled tag. */
   tags?: ErrorTrackingIssueReadTagsList | undefined;
+  /** When the issue was resolved. Null unless the status is resolved, and for issues resolved before this was recorded. */
+  resolved_at: string | null;
+  /** What reopens the issue while it is resolved. next_occurrence: any new exception. new_release: only an exception from a release newer than latest_release, or an exception without a release. Null unless the status is resolved. A resolved issue with null reopens on the next exception. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until: ResolvedUntilEnum | null;
+  /** The newest release, by creation time, that an exception of this issue came from. An issue resolved until a new release stays resolved for exceptions from this release or older ones. Null when no exception of the issue had a release. */
+  latest_release: ErrorTrackingIssueReleaseRead | null;
 }
 export interface GetErrorTrackingIssuesActivityRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2210,19 +2267,6 @@ export interface GetErrorTrackingRecommendationsSourceMapsExampleRequest {
   /** The platform to list examples for: 'javascript', 'java' (Android) or 'native' (iOS and native). * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
   platform: GetErrorTrackingRecommendationsSourceMapsExampleRequestPlatform | (string & {});
 }
-/** * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
-export type SymbolsPlatformEnum = "javascript" | "java" | "native";
-/** * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
-export type MissingSymbolsReasonEnum =
-  | "chunk_not_uploaded"
-  | "no_source_map_linked"
-  | "file_not_reachable"
-  | "invalid_source_map"
-  | "too_large_to_fetch"
-  | "bundle_not_injected"
-  | "mapping_not_uploaded"
-  | "dsym_not_uploaded"
-  | "debug_symbols_not_uploaded";
 export interface MissingSymbolsIssue {
   /** The issue ID. */
   id: string;
@@ -2493,6 +2537,10 @@ export interface ListErrorTrackingReleasesRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
+  /** Exact release name (app or service name). */
+  project?: string | undefined;
+  /** Exact release version. */
+  version?: string | undefined;
 }
 export type PaginatedErrorTrackingReleaseListResultsList = Array<ErrorTrackingRelease>;
 export interface PaginatedErrorTrackingReleaseList {
@@ -2772,6 +2820,8 @@ export interface UpdateErrorTrackingIssueRequest {
   name?: string | null | undefined;
   /** Optional issue description. */
   description?: string | null | undefined;
+  /** What reopens the issue while it is resolved. next_occurrence reopens it on any new exception. new_release reopens it only on an exception from a newer release than any it was seen in, or on an exception without a release. Send it together with status resolved. When omitted or null, an issue that becomes resolved gets next_occurrence, and an issue that is already resolved keeps its value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface UpdateErrorTrackingIssuesCohortRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2792,6 +2842,8 @@ export interface UpdateErrorTrackingIssuesPartialRequest {
   name?: string | null | undefined;
   /** Optional issue description. */
   description?: string | null | undefined;
+  /** What reopens the issue while it is resolved. next_occurrence reopens it on any new exception. new_release reopens it only on an exception from a newer release than any it was seen in, or on an exception without a release. Send it together with status resolved. When omitted or null, an issue that becomes resolved gets next_occurrence, and an issue that is already resolved keeps its value. * `next_occurrence` - Next occurrence * `new_release` - New release */
+  resolved_until?: ResolvedUntilEnum | (string & {}) | null | undefined;
 }
 export interface UpdateErrorTrackingIssuesTagPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -3147,7 +3199,7 @@ export const createErrorTrackingQueryIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c29, 0) as any as S.Schema<CreateErrorTrackingQueryIssueRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<ErrorTrackingIssueDetail>,
+  output: __S(477, __c29, 13) as any as S.Schema<ErrorTrackingIssueDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4031,7 +4083,7 @@ export const getErrorTrackingIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1712, __c107, 0) as any as S.Schema<GetErrorTrackingIssueRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4808,7 +4860,7 @@ export const updateErrorTrackingIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<UpdateErrorTrackingIssueRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4842,7 +4894,7 @@ export const updateErrorTrackingIssuesPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateErrorTrackingIssuesPartialRequest>,
-  output: __S(1732, __c108, 4) as any as S.Schema<ErrorTrackingIssueRead>,
+  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5257,6 +5309,7 @@ function __c9(j: number): any {
           severity: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5296,6 +5349,7 @@ function __c11(j: number): any {
           severity: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5686,6 +5740,24 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          reason: S.String,
+          platform: S.String,
+          frames: S.Number,
+        }),
+      ).annotate({ identifier: "ErrorTrackingMissingSymbolsReason" });
+    case 3:
+      return S.Array(__S(466, __c29, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          frames: S.Number,
+          in_app_frames: S.Number,
+          reasons: __S(467, __c29, 3),
+        }),
+      ).annotate({ identifier: "ErrorTrackingIssueMissingSymbols" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           version: S.optional(S.String),
           project: S.optional(S.String),
           timestamp: S.optional(S.String),
@@ -5694,7 +5766,7 @@ function __c29(j: number): any {
           repo_name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingLatestRelease" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           occurrences: S.optional(S.Number),
@@ -5702,7 +5774,7 @@ function __c29(j: number): any {
           sessions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ErrorTrackingImpact" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           direction: S.String,
@@ -5714,29 +5786,29 @@ function __c29(j: number): any {
           current_from: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTrend" });
-    case 5:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           value: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownValue" });
-    case 6:
-      return S.Array(__S(469, __c29, 5));
-    case 7:
+    case 9:
+      return S.Array(__S(472, __c29, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(470, __c29, 6)),
-          url: S.optional(__S(470, __c29, 6)),
-          screen: S.optional(__S(470, __c29, 6)),
-          browser: S.optional(__S(470, __c29, 6)),
-          os: S.optional(__S(470, __c29, 6)),
-          library: S.optional(__S(470, __c29, 6)),
-          library_version: S.optional(__S(470, __c29, 6)),
-          app_version: S.optional(__S(470, __c29, 6)),
+          path: S.optional(__S(473, __c29, 9)),
+          url: S.optional(__S(473, __c29, 9)),
+          screen: S.optional(__S(473, __c29, 9)),
+          browser: S.optional(__S(473, __c29, 9)),
+          os: S.optional(__S(473, __c29, 9)),
+          library: S.optional(__S(473, __c29, 9)),
+          library_version: S.optional(__S(473, __c29, 9)),
+          app_version: S.optional(__S(473, __c29, 9)),
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownTopValues" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           date_from: S.String,
@@ -5744,10 +5816,10 @@ function __c29(j: number): any {
           range_limited: S.Boolean,
           occurrences: S.Number,
           sample_session_ids: __S(224, __c14, 0),
-          top_values: __S(471, __c29, 7),
+          top_values: __S(474, __c29, 10),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueBreakdown" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           what_happened: S.String,
@@ -5757,7 +5829,7 @@ function __c29(j: number): any {
           generated_at: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueSummary" });
-    case 10:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5773,14 +5845,15 @@ function __c29(j: number): any {
           aggregations: S.optional(S.NullOr(__S(500, __c31, 4))),
           function: S.optional(S.NullOr(S.String)),
           top_in_app_frame: S.optional(__S(465, __c29, 1)),
-          latest_release: S.optional(__S(466, __c29, 2)),
-          first_release: S.optional(__S(466, __c29, 2)),
-          impact: S.optional(__S(467, __c29, 3)),
-          trend: S.optional(__S(468, __c29, 4)),
+          missing_symbols: S.optional(__S(468, __c29, 4)),
+          latest_release: S.optional(__S(469, __c29, 5)),
+          first_release: S.optional(__S(469, __c29, 5)),
+          impact: S.optional(__S(470, __c29, 6)),
+          trend: S.optional(__S(471, __c29, 7)),
           sparkline: S.optional(__S(497, __c31, 1)),
-          breakdown: S.optional(__S(472, __c29, 8)),
+          breakdown: S.optional(__S(475, __c29, 11)),
           external_issues: S.optional(__S(512, __c32, 0)),
-          summary: S.optional(__S(473, __c29, 9)),
+          summary: S.optional(__S(476, __c29, 12)),
           summary_status: S.String,
           summary_reason: S.optional(S.String),
         }),
@@ -6397,6 +6470,7 @@ function __c60(j: number): any {
           ids: __S(224, __c14, 0),
           status: S.optional(S.String),
           assignee: S.optional(S.NullOr(__S(928, __c58, 0))),
+          resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6604,6 +6678,7 @@ function __c68(j: number): any {
           per_issue_rate_limit_bucket_size_minutes: S.optional(S.NullOr(S.Number)),
           ingestion_enabled: S.optional(S.Boolean),
           ai_issue_summaries_enabled: S.optional(S.Boolean),
+          auto_resolve_after_days: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ErrorTrackingSettings" });
   }
@@ -6621,6 +6696,7 @@ function __c69(j: number): any {
           per_issue_rate_limit_bucket_size_minutes: S.optional(S.NullOr(S.Number)),
           ingestion_enabled: S.optional(S.Boolean),
           ai_issue_summaries_enabled: S.optional(S.Boolean),
+          auto_resolve_after_days: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6687,7 +6763,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          raw_ids: __S(224, __c14, 0),
+          raw_ids: S.optional(__S(224, __c14, 0)),
           symbol_set: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -7369,6 +7445,15 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          version: S.String,
+          project: S.String,
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "ErrorTrackingIssueReleaseRead" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           status: S.String,
           severity: S.NullOr(S.String),
           name: S.NullOr(S.String),
@@ -7378,6 +7463,9 @@ function __c108(j: number): any {
           external_issues: __S(512, __c32, 0),
           cohort: S.NullOr(__S(1729, __c108, 1)),
           tags: S.optional(__S(1731, __c108, 3)),
+          resolved_at: S.NullOr(S.String),
+          resolved_until: S.NullOr(S.String),
+          latest_release: S.NullOr(__S(1732, __c108, 4)),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueRead" });
   }
@@ -8034,7 +8122,7 @@ function __c137(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingIssuesRequest" });
     case 1:
-      return S.Array(__S(1732, __c108, 4));
+      return S.Array(__S(1733, __c108, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8084,6 +8172,8 @@ function __c139(j: number): any {
           project_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          project: S.optional(S.String.pipe(T.Query())),
+          version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

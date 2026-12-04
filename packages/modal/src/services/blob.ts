@@ -25,10 +25,12 @@ const TELEMETRY = {
 } as const;
 
 export interface CreateBlobRequest {
-  /** TODO(erikbern): how are these garbage collected? Shouldn't they belong to an app? */
+  /** Blobs have no owning object; a bucket lifecycle rule expires them. */
   contentMd5?: string | undefined;
   contentSha256Base64?: string | undefined;
   contentLength?: string | undefined;
+  /** Only for FunctionBlobCreate, which stores the blob under the caller's workspace and this function. */
+  functionId?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface MultiPartUpload {
@@ -103,6 +105,7 @@ function __c0(j: number): any {
           contentMd5: S.optional(S.String),
           contentSha256Base64: S.optional(S.String),
           contentLength: S.optional(S.String),
+          functionId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/modal.client.ModalClient/BlobCreate", code: 200 })),
       ).annotate({ identifier: "CreateBlobRequest" });
     case 1:

@@ -104,12 +104,12 @@ export type QueryDomainStatsRequestAggregationGranularityEnum =
   | "OVERALL";
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Gmailpostmastertools_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
 }
 export type Gmailpostmastertools_DateList = Array<Gmailpostmastertools_Date>;
 /** A set of specific dates. */
@@ -154,29 +154,29 @@ export interface BaseMetric {
 }
 /** Defines a specific metric to query, including a user-defined name, the base metric type, and optional filters. */
 export interface MetricDefinition {
-  /** Required. The user-defined name for this metric. This name will be used as the key for this metric's value in the response. */
-  name?: string | undefined;
   /** Required. The underlying metric to query. */
   baseMetric?: BaseMetric | undefined;
   /** Optional. Optional filters to apply to the metric. */
   filter?: string | undefined;
+  /** Required. The user-defined name for this metric. This name will be used as the key for this metric's value in the response. */
+  name?: string | undefined;
 }
 export type MetricDefinitionList = Array<MetricDefinition>;
 /** Request message for QueryDomainStats. */
 export interface QueryDomainStatsRequest {
+  /** Required. The parent resource name where the stats are queried. Format: domains/{domain} */
+  parent?: string | undefined;
+  /** Optional. The maximum number of DomainStats resources to return in the response. The server may return fewer than this value. If unspecified, a default value of 10 will be used. The maximum value is 200. */
+  pageSize?: number | undefined;
   /** Optional. The granularity at which to aggregate the statistics. If unspecified, defaults to DAILY. */
   aggregationGranularity?:
     | QueryDomainStatsRequestAggregationGranularityEnum
     | (string & {})
     | undefined;
-  /** Required. The time range or specific dates for which to retrieve the metrics. */
-  timeQuery?: TimeQuery | undefined;
   /** Optional. The next_page_token value returned from a previous List request, if any. If the aggregation granularity is DAILY, the page token will be the encoded date + "/" + metric name. If the aggregation granularity is OVERALL, the page token will be the encoded metric name. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of DomainStats resources to return in the response. The server may return fewer than this value. If unspecified, a default value of 10 will be used. The maximum value is 200. */
-  pageSize?: number | undefined;
-  /** Required. The parent resource name where the stats are queried. Format: domains/{domain} */
-  parent?: string | undefined;
+  /** Required. The time range or specific dates for which to retrieve the metrics. */
+  timeQuery?: TimeQuery | undefined;
   /** Required. The specific metrics to query. You can define a custom name for each metric, which will be used in the response. */
   metricDefinitions?: MetricDefinitionList | undefined;
 }
@@ -195,12 +195,12 @@ export interface StringList {
 }
 /** The actual value of a statistic. */
 export interface StatisticValue {
-  /** Integer value. */
-  intValue?: string | undefined;
   /** List of string values. */
   stringList?: StringList | undefined;
   /** Double value. */
   doubleValue?: number | undefined;
+  /** Integer value. */
+  intValue?: string | undefined;
   /** String value. */
   stringValue?: string | undefined;
   /** Float value. */
@@ -208,33 +208,33 @@ export interface StatisticValue {
 }
 /** Email statistics for a domain for a specified time period or date. */
 export interface DomainStat {
-  /** The user-defined name from MetricDefinition.name in the request, used to correlate this result with the requested metric. */
-  metric?: string | undefined;
-  /** Output only. The resource name of the DomainStat resource. Format: domains/{domain}/domainStats/{domain_stat} The `{domain_stat}` segment is an opaque, server-generated ID. We recommend using the `metric` field to identify queried metrics instead of parsing the name. */
-  name?: string | undefined;
-  /** Optional. The specific date for these stats, if granularity is DAILY. This field is populated if the QueryDomainStatsRequest specified a DAILY aggregation granularity. */
-  date?: Gmailpostmastertools_Date | undefined;
   /** The value of the corresponding metric. */
   value?: StatisticValue | undefined;
+  /** The user-defined name from MetricDefinition.name in the request, used to correlate this result with the requested metric. */
+  metric?: string | undefined;
+  /** Optional. The specific date for these stats, if granularity is DAILY. This field is populated if the QueryDomainStatsRequest specified a DAILY aggregation granularity. */
+  date?: Gmailpostmastertools_Date | undefined;
+  /** Output only. The resource name of the DomainStat resource. Format: domains/{domain}/domainStats/{domain_stat} The `{domain_stat}` segment is an opaque, server-generated ID. We recommend using the `metric` field to identify queried metrics instead of parsing the name. */
+  name?: string | undefined;
 }
 export type DomainStatList = Array<DomainStat>;
 /** Response message for QueryDomainStats. */
 export interface QueryDomainStatsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The list of domain statistics. Each DomainStat object contains the value for a metric requested in the QueryDomainStatsRequest. */
   domainStats?: DomainStatList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
 }
 /** Represents the result of a single QueryDomainStatsRequest within a batch. */
 export interface BatchQueryDomainStatsResult {
@@ -262,16 +262,16 @@ export type DomainVerificationStateEnum =
 export type DomainPermissionEnum = "PERMISSION_UNSPECIFIED" | "READER" | "ADMIN" | "OWNER" | "NONE";
 /** Information about a domain registered by the user. */
 export interface Domain {
-  /** Output only. Immutable. The timestamp at which the domain was added to the user's account. */
-  createTime?: string | undefined;
-  /** The timestamp at which the domain was last verified by the user. */
-  lastVerifyTime?: string | undefined;
-  /** Output only. Information about a user's verification history and properties for the domain. */
-  verificationState?: DomainVerificationStateEnum | undefined;
   /** Identifier. The resource name of the domain. Format: `domains/{domain_name}`, where domain_name is the fully qualified domain name (i.e., mymail.mydomain.com). */
   name?: string | undefined;
+  /** Output only. Information about a user's verification history and properties for the domain. */
+  verificationState?: DomainVerificationStateEnum | undefined;
   /** Output only. User's permission of this domain. */
   permission?: DomainPermissionEnum | undefined;
+  /** The timestamp at which the domain was last verified by the user. */
+  lastVerifyTime?: string | undefined;
+  /** Output only. Immutable. The timestamp at which the domain was added to the user's account. */
+  createTime?: string | undefined;
 }
 export type CreateUserRequestPermissionEnum =
   | "PERMISSION_UNSPECIFIED"
@@ -293,16 +293,16 @@ export interface CreateDomainsUsersRequest extends CreateUserRequest {
 export type UserPermissionEnum = "PERMISSION_UNSPECIFIED" | "READER" | "ADMIN" | "OWNER" | "NONE";
 /** [Developer Preview](https://developers.google.com/workspace/preview): Information about a user's access to a domain. */
 export interface User {
-  /** The permission level that the user has for the specified domain. */
-  permission?: UserPermissionEnum | (string & {}) | undefined;
-  /** The user's email address. */
-  user?: string | undefined;
-  /** Output only. The time the user was granted access. */
-  createTime?: string | undefined;
   /** Output only. The user that added the current user. */
   accessGranter?: string | undefined;
+  /** Output only. The time the user was granted access. */
+  createTime?: string | undefined;
+  /** The user's email address. */
+  user?: string | undefined;
   /** Identifier. The resource name of the user. Format: users/{user} Note: {user} is the user's email address. */
   name?: string | undefined;
+  /** The permission level that the user has for the specified domain. */
+  permission?: UserPermissionEnum | (string & {}) | undefined;
 }
 export interface DeleteDomainsRequest {
   /** Required. The domain to delete. */
@@ -340,30 +340,6 @@ export interface DeliverabilityStatusVerdict {
   /** Output only. The specific reason for the compliance verdict. */
   reason?: DeliverabilityStatusVerdictReasonEnum | undefined;
 }
-export type OneClickUnsubscribeVerdictReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "NO_UNSUB_GENERAL"
-  | "NO_UNSUB_SPAM_REPORTS"
-  | "NO_UNSUB_PROMO_SPAM_REPORTS";
-/** Compliance verdict for whether a sender meets the one-click unsubscribe compliance requirement. */
-export interface OneClickUnsubscribeVerdict {
-  /** The compliance status. */
-  status?: ComplianceStatus | undefined;
-  /** The specific reason for the compliance verdict. Must be empty if the status is compliant. */
-  reason?: OneClickUnsubscribeVerdictReasonEnum | undefined;
-}
-export type HonorUnsubscribeVerdictReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "NOT_HONORING"
-  | "NOT_HONORING_TOO_FEW_CAMPAIGNS"
-  | "NOT_HONORING_TOO_MANY_CAMPAIGNS";
-/** Compliance verdict for whether a sender meets the unsubscribe honoring compliance requirement. */
-export interface HonorUnsubscribeVerdict {
-  /** The compliance status. */
-  status?: ComplianceStatus | undefined;
-  /** The specific reason for the compliance verdict. Must be empty if the status is compliant. */
-  reason?: HonorUnsubscribeVerdictReasonEnum | undefined;
-}
 export type ComplianceRowDataRequirementEnum =
   | "COMPLIANCE_REQUIREMENT_UNSPECIFIED"
   | "SPF"
@@ -379,31 +355,55 @@ export type ComplianceRowDataRequirementEnum =
   | "HONOR_UNSUBSCRIBE";
 /** Data for a single row of the compliance status table. */
 export interface ComplianceRowData {
-  /** The compliance requirement. */
-  requirement?: ComplianceRowDataRequirementEnum | undefined;
   /** The compliance status for the requirement. */
   status?: ComplianceStatus | undefined;
+  /** The compliance requirement. */
+  requirement?: ComplianceRowDataRequirementEnum | undefined;
 }
 export type ComplianceRowDataList = Array<ComplianceRowData>;
+export type HonorUnsubscribeVerdictReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "NOT_HONORING"
+  | "NOT_HONORING_TOO_FEW_CAMPAIGNS"
+  | "NOT_HONORING_TOO_MANY_CAMPAIGNS";
+/** Compliance verdict for whether a sender meets the unsubscribe honoring compliance requirement. */
+export interface HonorUnsubscribeVerdict {
+  /** The compliance status. */
+  status?: ComplianceStatus | undefined;
+  /** The specific reason for the compliance verdict. Must be empty if the status is compliant. */
+  reason?: HonorUnsubscribeVerdictReasonEnum | undefined;
+}
+export type OneClickUnsubscribeVerdictReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "NO_UNSUB_GENERAL"
+  | "NO_UNSUB_SPAM_REPORTS"
+  | "NO_UNSUB_PROMO_SPAM_REPORTS";
+/** Compliance verdict for whether a sender meets the one-click unsubscribe compliance requirement. */
+export interface OneClickUnsubscribeVerdict {
+  /** The compliance status. */
+  status?: ComplianceStatus | undefined;
+  /** The specific reason for the compliance verdict. Must be empty if the status is compliant. */
+  reason?: OneClickUnsubscribeVerdictReasonEnum | undefined;
+}
 /** Compliance data for a given domain. */
 export interface DomainComplianceData {
   /** Output only. Deliverability status verdict. */
   deliverabilityStatusVerdict?: DeliverabilityStatusVerdict | undefined;
-  /** One-click unsubscribe compliance verdict. */
-  oneClickUnsubscribeVerdict?: OneClickUnsubscribeVerdict | undefined;
-  /** Unsubscribe honoring compliance verdict. */
-  honorUnsubscribeVerdict?: HonorUnsubscribeVerdict | undefined;
   /** Domain that this data is for. */
   domainId?: string | undefined;
   /** Data for each of the rows of the table. Each message contains all the data that backs a single row. */
   rowData?: ComplianceRowDataList | undefined;
+  /** Unsubscribe honoring compliance verdict. */
+  honorUnsubscribeVerdict?: HonorUnsubscribeVerdict | undefined;
+  /** One-click unsubscribe compliance verdict. */
+  oneClickUnsubscribeVerdict?: OneClickUnsubscribeVerdict | undefined;
 }
 /** Compliance status for a domain. */
 export interface DomainComplianceStatus {
-  /** Identifier. The resource name of the domain's compliance status. Format: `domains/{domain_id}/complianceStatus`. */
-  name?: string | undefined;
   /** Compliance data for the registrable domain part of the domain in `name`. For example, if `name` is `domains/example.com/complianceStatus`, this field contains compliance data for `example.com`. */
   complianceData?: DomainComplianceData | undefined;
+  /** Identifier. The resource name of the domain's compliance status. Format: `domains/{domain_id}/complianceStatus`. */
+  name?: string | undefined;
   /** Compliance data calculated specifically for the subdomain in `name`. This field is only populated if the domain in `name` is a subdomain that differs from its registrable domain (e.g., `sub.example.com`), and if compliance data is available for that specific subdomain. */
   subdomainComplianceData?: DomainComplianceData | undefined;
 }
@@ -434,18 +434,18 @@ export type DomainVerificationTokenVerificationMethodEnum =
   | "CNAME";
 /** [Developer Preview](https://developers.google.com/workspace/preview): The DNS token a user can use to verify ownership of a domain. */
 export interface DomainVerificationToken {
+  /** The verification token. */
+  token?: string | Redacted.Redacted<string> | undefined;
   /** Identifier. The resource name of the domain verification token. Format: domains/{domain}/verificationToken */
   name?: string | undefined;
   /** The verification method used. */
   verificationMethod?: DomainVerificationTokenVerificationMethodEnum | undefined;
-  /** The verification token. */
-  token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ListDomainsRequest {
-  /** Optional. Requested page size. Server may return fewer domains than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200. */
-  pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer domains than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200. */
+  pageSize?: number | undefined;
 }
 export type DomainList = Array<Domain>;
 /** Response message for ListDomains. */
@@ -456,12 +456,12 @@ export interface ListDomainsResponse {
   domains?: DomainList | undefined;
 }
 export interface ListDomainsUsersRequest {
+  /** Required. The parent resource name for which to list users. Format: `domains/{domain}` */
+  parent: string;
   /** Optional. Requested page size. Server may return fewer users than requested. If unspecified, the default value for this field is 10. The maximum value for this field is 200. */
   pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Required. The parent resource name for which to list users. Format: `domains/{domain}` */
-  parent: string;
 }
 export type UserList = Array<User>;
 /** [Developer Preview](https://developers.google.com/workspace/preview): Response message for ListUsers. */
@@ -840,33 +840,33 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(__S(1, __c0, 1)),
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OneClickUnsubscribeVerdict" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           requirement: S.optional(S.String),
-          status: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "ComplianceRowData" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
     case 5:
-      return S.Array(__S(4, __c0, 4));
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(__S(1, __c0, 1)),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HonorUnsubscribeVerdict" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           deliverabilityStatusVerdict: S.optional(__S(2, __c0, 2)),
-          oneClickUnsubscribeVerdict: S.optional(__S(3, __c0, 3)),
-          honorUnsubscribeVerdict: S.optional(__S(3, __c0, 3)),
           domainId: S.optional(S.String),
-          rowData: S.optional(__S(5, __c0, 5)),
+          rowData: S.optional(__S(4, __c0, 4)),
+          honorUnsubscribeVerdict: S.optional(__S(5, __c0, 5)),
+          oneClickUnsubscribeVerdict: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "DomainComplianceData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           complianceData: S.optional(__S(6, __c0, 6)),
+          name: S.optional(S.String),
           subdomainComplianceData: S.optional(__S(6, __c0, 6)),
         }),
       ).annotate({ identifier: "DomainComplianceStatus" });
@@ -922,9 +922,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
           verificationMethod: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "DomainVerificationToken" });
   }
@@ -934,8 +934,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -960,9 +960,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1073,9 +1073,9 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
           details: S.optional(__S(292, __c9, 4)),
           code: S.optional(S.Number),
-          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 6:
@@ -1100,9 +1100,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          year: S.optional(S.Number),
           day: S.optional(S.Number),
           month: S.optional(S.Number),
-          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Gmailpostmastertools_Date" });
     case 1:
@@ -1144,9 +1144,9 @@ function __c10(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           baseMetric: S.optional(__S(327, __c10, 7)),
           filter: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricDefinition" });
     case 9:
@@ -1154,11 +1154,11 @@ function __c10(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          aggregationGranularity: S.optional(S.String),
-          timeQuery: S.optional(__S(326, __c10, 6)),
-          pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           parent: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          aggregationGranularity: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          timeQuery: S.optional(__S(326, __c10, 6)),
           metricDefinitions: S.optional(__S(329, __c10, 9)),
         }),
       ).annotate({ identifier: "QueryDomainStatsRequest" });
@@ -1173,9 +1173,9 @@ function __c10(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
           stringList: S.optional(__S(332, __c10, 12)),
           doubleValue: S.optional(S.Number),
+          intValue: S.optional(S.String),
           stringValue: S.optional(S.String),
           floatValue: S.optional(S.Number),
         }),
@@ -1183,10 +1183,10 @@ function __c10(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          metric: S.optional(S.String),
-          name: S.optional(S.String),
-          date: S.optional(__S(320, __c10, 0)),
           value: S.optional(__S(333, __c10, 13)),
+          metric: S.optional(S.String),
+          date: S.optional(__S(320, __c10, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainStat" });
     case 15:
@@ -1194,8 +1194,8 @@ function __c10(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           domainStats: S.optional(__S(335, __c10, 15)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryDomainStatsResponse" });
   }
@@ -1225,11 +1225,11 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          lastVerifyTime: S.optional(S.String),
-          verificationState: S.optional(S.String),
           name: S.optional(S.String),
+          verificationState: S.optional(S.String),
           permission: S.optional(S.String),
+          lastVerifyTime: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Domain" });
   }
@@ -1265,11 +1265,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permission: S.optional(S.String),
-          user: S.optional(S.String),
-          createTime: S.optional(S.String),
           accessGranter: S.optional(S.String),
+          createTime: S.optional(S.String),
+          user: S.optional(S.String),
           name: S.optional(S.String),
+          permission: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }

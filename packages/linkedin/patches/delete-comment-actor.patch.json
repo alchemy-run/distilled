@@ -1,0 +1,10 @@
+{
+  "description": "Deleting a comment as an organization requires the `actor` query parameter (`marketing/community-management/shares/comments-api.md`, Delete a Comment: Query Parameters lists `actor`, organization URN, and the curl sample sends `DELETE .../comments/70172482676457473?actor=urn:li:organization:12345`). Without `actor`, callers cannot delete comments on behalf of an organization.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#DeleteSocialActionCommentRequest/members/actor",
+      "value": { "target": "smithy.api#String", "traits": { "smithy.api#httpQuery": "actor" } }
+    }
+  ]
+}

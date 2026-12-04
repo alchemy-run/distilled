@@ -228,7 +228,7 @@ export interface FailedPrecondition {
   detail: Preconditionfailure;
 }
 export type CreateDataDomainError = BadRequest | Forbidden | Conflict | StarburstGalaxyOpError;
-/** Create a Data Domain **BETA API:** This API is subject to incompatible changes, or even removal, in the future. */
+/** Create a Data Domain */
 export const createDataDomain: API.OperationMethod<
   CreateDataDomainRequest,
   DataDomain,
@@ -251,7 +251,7 @@ export type DeleteDataDomainError =
   | NotFound
   | PreconditionFailed
   | StarburstGalaxyOpError;
-/** Delete a Data Domain **BETA API:** This API is subject to incompatible changes, or even removal, in the future. */
+/** Delete a Data Domain */
 export const deleteDataDomain: API.OperationMethod<
   DeleteDataDomainRequest,
   DeleteDataDomainResponse,
@@ -269,7 +269,7 @@ export const deleteDataDomain: API.OperationMethod<
 }));
 
 export type GetDataDomainError = BadRequest | Forbidden | NotFound | StarburstGalaxyOpError;
-/** Get Data Domain by id **BETA API:** This API is subject to incompatible changes, or even removal, in the future. */
+/** Get Data Domain by id */
 export const getDataDomain: API.OperationMethod<
   GetDataDomainRequest,
   DataDomain,
@@ -287,7 +287,7 @@ export const getDataDomain: API.OperationMethod<
 }));
 
 export type ListDataDomainsError = BadRequest | Forbidden | NotFound | StarburstGalaxyOpError;
-/** Return a paginated list of Data Domains **BETA API:** This API is subject to incompatible changes, or even removal, in the future. */
+/** Return a paginated list of Data Domains */
 export const listDataDomains: API.PaginatedOperationMethod<
   ListDataDomainsRequest,
   PaginatedDataDomain,
@@ -321,7 +321,7 @@ export type ReassignDataDomainDataProductsError =
   | NotFound
   | Conflict
   | StarburstGalaxyOpError;
-/** Reassign a set of data products into this data domain **BETA API:** This API is subject to incompatible changes, or even removal, in the future. Only include fields you wish to update. Missing or unrecognized fields are ignored. */
+/** Reassign a set of data products into this data domain Only include fields you wish to update. Missing or unrecognized fields are ignored. */
 export const reassignDataDomainDataProducts: API.OperationMethod<
   ReassignDataDomainDataProductsRequest,
   ReassignDataDomainDataProductsResponse,
@@ -344,7 +344,7 @@ export type UpdateDataDomainError =
   | NotFound
   | Conflict
   | StarburstGalaxyOpError;
-/** Update a Data Domain **BETA API:** This API is subject to incompatible changes, or even removal, in the future. Only include fields you wish to update. Missing or unrecognized fields are ignored. */
+/** Update a Data Domain Only include fields you wish to update. Missing or unrecognized fields are ignored. */
 export const updateDataDomain: API.OperationMethod<
   UpdateDataDomainRequest,
   DataDomain,

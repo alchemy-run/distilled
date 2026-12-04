@@ -1474,6 +1474,8 @@ export interface Capacity {
 export type MinimalTlsVersion = "Tls" | "Tls11" | "Tls12";
 /** Enum to indicate default priorityLevel of requests */
 export type DefaultPriorityLevel = "High" | "Low";
+/** The capacity mode of a database account. */
+export type CapacityMode = "None" | "Provisioned" | "Serverless";
 /** Properties to create and update Azure Cosmos DB database accounts. */
 export interface DatabaseAccountCreateUpdatePropertiesInput {
   /** The consistency policy for the Cosmos DB account. */
@@ -1554,6 +1556,8 @@ export interface DatabaseAccountCreateUpdatePropertiesInput {
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean | undefined;
   /** Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false. */
   perPartitionAutomaticFailoverEnabled?: boolean | undefined;
+  /** Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created. */
+  capacityMode?: CapacityMode | (string & {}) | undefined;
 }
 export interface DatabaseAccountsCreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1772,6 +1776,8 @@ export interface DatabaseAccountGetProperties {
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean | undefined;
   /** Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false. */
   perPartitionAutomaticFailoverEnabled?: boolean | undefined;
+  /** Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created. */
+  capacityMode?: CapacityMode | undefined;
 }
 /** Tags are a list of key-value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. For example, the default experience for a template type is set with \"defaultExperience\": \"Cassandra\". Current \"defaultExperience\" values also include \"Table\", \"Graph\", \"DocumentDB\", and \"MongoDB\". */
 export type DatabaseAccountsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
@@ -9347,6 +9353,8 @@ export interface DatabaseAccountUpdatePropertiesInput {
   enforceHierarchicalPartitionKeyIdLastLevel?: boolean | undefined;
   /** Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over individual partitions to available regions during a regional outage. Opt-in; defaults to false. */
   perPartitionAutomaticFailoverEnabled?: boolean | undefined;
+  /** Indicates the capacity mode of the account: Provisioned (throughput you provision) or Serverless (billed per request unit). Set when the account is created. */
+  capacityMode?: CapacityMode | (string & {}) | undefined;
 }
 export interface UpdateDatabaseAccountRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -16191,6 +16199,7 @@ function __c45(j: number): any {
           enablePerRegionPerPartitionAutoscale: S.optional(S.Boolean),
           enforceHierarchicalPartitionKeyIdLastLevel: S.optional(S.Boolean),
           perPartitionAutomaticFailoverEnabled: S.optional(S.Boolean),
+          capacityMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseAccountCreateUpdatePropertiesInput" });
     case 1:
@@ -16466,6 +16475,7 @@ function __c48(j: number): any {
           enablePerRegionPerPartitionAutoscale: S.optional(S.Boolean),
           enforceHierarchicalPartitionKeyIdLastLevel: S.optional(S.Boolean),
           perPartitionAutomaticFailoverEnabled: S.optional(S.Boolean),
+          capacityMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseAccountGetProperties" });
   }
@@ -20058,6 +20068,7 @@ function __c184(j: number): any {
           enablePerRegionPerPartitionAutoscale: S.optional(S.Boolean),
           enforceHierarchicalPartitionKeyIdLastLevel: S.optional(S.Boolean),
           perPartitionAutomaticFailoverEnabled: S.optional(S.Boolean),
+          capacityMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseAccountUpdatePropertiesInput" });
     case 1:

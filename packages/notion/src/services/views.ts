@@ -754,7 +754,7 @@ export interface NumberGroupByConfigRequest {
   range_start?: number | undefined;
   /** End of the range for number grouping buckets. */
   range_end?: number | undefined;
-  /** Size of each bucket in number grouping. */
+  /** Size of each bucket in number grouping. Must be greater than 0. */
   range_size?: number | undefined;
 }
 export type CheckboxGroupByConfigRequest = RelationGroupByConfigRequest;
@@ -791,7 +791,7 @@ export interface FormulaNumberSubGroupByRequest {
   range_start?: number | undefined;
   /** End of the range for number grouping buckets. */
   range_end?: number | undefined;
-  /** Size of each bucket in number grouping. */
+  /** Size of each bucket in number grouping. Must be greater than 0. */
   range_size?: number | undefined;
 }
 export interface FormulaCheckboxSubGroupByRequest {
@@ -1579,6 +1579,8 @@ export interface TextGroupByConfigResponse {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
+export type NumberGroupByConfigResponseGroupBy = "unique" | "range";
 export interface NumberGroupByConfigResponse {
   /** The property type for grouping. */
   type: string;
@@ -1590,11 +1592,13 @@ export interface NumberGroupByConfigResponse {
   property_name?: string | undefined;
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
+  /** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
+  group_by?: NumberGroupByConfigResponseGroupBy | undefined;
   /** Start of the range for number grouping buckets. */
   range_start?: number | undefined;
   /** End of the range for number grouping buckets. */
   range_end?: number | undefined;
-  /** Size of each bucket in number grouping. */
+  /** Size of each bucket in number grouping. Always greater than 0. */
   range_size?: number | undefined;
 }
 export interface CheckboxGroupByConfigResponse {
@@ -1633,16 +1637,20 @@ export interface FormulaTextSubGroupByResponse {
   /** Sort order for groups. */
   sort: GroupSortResponse;
 }
+/** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
+export type FormulaNumberSubGroupByResponseGroupBy = "unique" | "range";
 export interface FormulaNumberSubGroupByResponse {
   /** The formula result type for grouping. */
   type: string;
   /** Sort order for groups (ascending or descending only). */
   sort: GroupSortResponse;
+  /** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
+  group_by?: FormulaNumberSubGroupByResponseGroupBy | undefined;
   /** Start of the range for number grouping buckets. */
   range_start?: number | undefined;
   /** End of the range for number grouping buckets. */
   range_end?: number | undefined;
-  /** Size of each bucket in number grouping. */
+  /** Size of each bucket in number grouping. Always greater than 0. */
   range_size?: number | undefined;
 }
 export interface FormulaCheckboxSubGroupByResponse {

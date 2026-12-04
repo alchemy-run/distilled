@@ -179,7 +179,8 @@ export type StoresSecretsCreateRequestBodyItemScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsCreateRequestBodyItemScopesList = Array<
   StoresSecretsCreateRequestBodyItemScopesItem | (string & {})
 >;
@@ -206,7 +207,8 @@ export type StoresSecretsCreateResultItemScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsCreateResultItemScopesList =
   Array<StoresSecretsCreateResultItemScopesItem>;
 export interface StoresSecretsCreateResultItem {
@@ -252,7 +254,8 @@ export type StoresSecretsDuplicateRequestScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsDuplicateRequestScopesList = Array<
   StoresSecretsDuplicateRequestScopesItem | (string & {})
 >;
@@ -274,7 +277,8 @@ export type StoresSecretsDuplicateResponseScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsDuplicateResponseScopesList =
   Array<StoresSecretsDuplicateResponseScopesItem>;
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
@@ -337,7 +341,8 @@ export type StoresSecretsGetResponseScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsGetResponseScopesList = Array<StoresSecretsGetResponseScopesItem>;
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetStoreSecretResponse {
@@ -369,6 +374,8 @@ export interface ListStoresRequest {
   page?: number | undefined;
   /** Number of objects to return per page. */
   perPage?: number | undefined;
+  /** Search stores using a filter string, filtering across name. */
+  search?: string | undefined;
 }
 export interface StoresListResultItem {
   /** Store Identifier. */
@@ -397,7 +404,8 @@ export type StoresSecretsListRequestScopes =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsListRequestScopesList = Array<
   StoresSecretsListRequestScopes | (string & {})
 >;
@@ -424,7 +432,8 @@ export type StoresSecretsListResultItemScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsListResultItemScopesList = Array<StoresSecretsListResultItemScopesItem>;
 export interface StoresSecretsListResultItem {
   /** Secret identifier tag. */
@@ -456,7 +465,8 @@ export type StoresSecretsEditRequestScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsEditRequestScopesList = Array<
   StoresSecretsEditRequestScopesItem | (string & {})
 >;
@@ -478,7 +488,8 @@ export type StoresSecretsEditResponseScopesItem =
   | "dex"
   | "access"
   | "containers"
-  | "websearch";
+  | "websearch"
+  | "agents";
 export type StoresSecretsEditResponseScopesList = Array<StoresSecretsEditResponseScopesItem>;
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchStoreSecretResponse {
@@ -1068,6 +1079,7 @@ function __c14(j: number): any {
           order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          search: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({

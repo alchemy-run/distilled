@@ -57,6 +57,7 @@ export interface UdfAttachment {
   /** Attached UDF version. */
   version: number;
 }
+/** Runtime used to execute the UDF command. */
 export type ExecutableUdfCreateRequestRuntime = "python3.11" | "native";
 export interface UdfArgument {
   /** Name of the argument. Required for Native and JSONEachRow formats. */
@@ -64,50 +65,82 @@ export interface UdfArgument {
   /** ClickHouse data type of the argument. */
   type: string;
 }
+/** Arguments passed to the UDF command. */
 export type ExecutableUdfCreateRequestArgumentsList = Array<UdfArgument>;
+/** Sandbox isolation level. */
 export type ExecutableUdfCreateRequestSandboxType = "basic" | "netenable";
 export interface ExecutableUdfCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
+  /** Runtime used to execute the UDF command. */
   runtime: ExecutableUdfCreateRequestRuntime | (string & {});
+  /** Arguments passed to the UDF command. */
   arguments: ExecutableUdfCreateRequestArgumentsList;
+  /** ClickHouse data type of the returned value. */
   returnType: string;
+  /** Name of the returned value, or null when unnamed. */
   returnName?: string | null | undefined;
+  /** Command stdout read timeout in milliseconds. */
   commandReadTimeout?: number | undefined;
+  /** Command stdin write timeout in milliseconds. */
   commandWriteTimeout?: number | undefined;
+  /** Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default. */
   memoryLimitMib?: number | null | undefined;
+  /** Whether ClickHouse sends a row-count chunk header. */
   sendChunkHeader?: boolean | undefined;
   /** Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments. */
   deterministic?: boolean | undefined;
+  /** Input and output format used by the UDF command. */
   format?: string | undefined;
+  /** Sandbox isolation level. */
   sandboxType?: ExecutableUdfCreateRequestSandboxType | (string & {}) | undefined;
+  /** Executable UDF type. */
   type: string;
   /** Always null -- an executable UDF has no command pool. */
   poolSize?: unknown | null | undefined;
+  /** Maximum command execution time in seconds. */
   maxCommandExecutionTime?: number | null | undefined;
+  /** Name of the UDF. Unique within the organization. */
   functionName: string;
 }
+/** Runtime used to execute the UDF command. */
 export type ExecutablePoolUdfCreateRequestRuntime = "python3.11" | "native";
+/** Arguments passed to the UDF command. */
 export type ExecutablePoolUdfCreateRequestArgumentsList = Array<UdfArgument>;
+/** Sandbox isolation level. */
 export type ExecutablePoolUdfCreateRequestSandboxType = "basic" | "netenable";
 export interface ExecutablePoolUdfCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
+  /** Runtime used to execute the UDF command. */
   runtime: ExecutablePoolUdfCreateRequestRuntime | (string & {});
+  /** Arguments passed to the UDF command. */
   arguments: ExecutablePoolUdfCreateRequestArgumentsList;
+  /** ClickHouse data type of the returned value. */
   returnType: string;
+  /** Name of the returned value, or null when unnamed. */
   returnName?: string | null | undefined;
+  /** Command stdout read timeout in milliseconds. */
   commandReadTimeout?: number | undefined;
+  /** Command stdin write timeout in milliseconds. */
   commandWriteTimeout?: number | undefined;
+  /** Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default. */
   memoryLimitMib?: number | null | undefined;
+  /** Whether ClickHouse sends a row-count chunk header. */
   sendChunkHeader?: boolean | undefined;
   /** Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments. */
   deterministic?: boolean | undefined;
+  /** Input and output format used by the UDF command. */
   format?: string | undefined;
+  /** Sandbox isolation level. */
   sandboxType?: ExecutablePoolUdfCreateRequestSandboxType | (string & {}) | undefined;
+  /** Executable UDF type. */
   type: string;
+  /** Command pool size. */
   poolSize?: number | undefined;
+  /** Maximum command execution time in seconds. */
   maxCommandExecutionTime?: number | undefined;
+  /** Name of the UDF. Unique within the organization. */
   functionName: string;
 }
 export type UdfCreateRequest = ExecutableUdfCreateRequest | ExecutablePoolUdfCreateRequest;
@@ -185,49 +218,80 @@ export interface UdfUploadSession {
   /** Presigned-URL expiry timestamp. */
   expiresAt: string;
 }
+/** Runtime used to execute the UDF command. */
 export type ExecutableUdfVersionCreateRequestRuntime = "python3.11" | "native";
+/** Arguments passed to the UDF command. */
 export type ExecutableUdfVersionCreateRequestArgumentsList = Array<UdfArgument>;
+/** Sandbox isolation level. */
 export type ExecutableUdfVersionCreateRequestSandboxType = "basic" | "netenable";
 export interface ExecutableUdfVersionCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
+  /** Runtime used to execute the UDF command. */
   runtime: ExecutableUdfVersionCreateRequestRuntime | (string & {});
+  /** Arguments passed to the UDF command. */
   arguments: ExecutableUdfVersionCreateRequestArgumentsList;
+  /** ClickHouse data type of the returned value. */
   returnType: string;
+  /** Name of the returned value, or null when unnamed. */
   returnName?: string | null | undefined;
+  /** Command stdout read timeout in milliseconds. */
   commandReadTimeout?: number | undefined;
+  /** Command stdin write timeout in milliseconds. */
   commandWriteTimeout?: number | undefined;
+  /** Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default. */
   memoryLimitMib?: number | null | undefined;
+  /** Whether ClickHouse sends a row-count chunk header. */
   sendChunkHeader?: boolean | undefined;
   /** Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments. */
   deterministic?: boolean | undefined;
+  /** Input and output format used by the UDF command. */
   format?: string | undefined;
+  /** Sandbox isolation level. */
   sandboxType?: ExecutableUdfVersionCreateRequestSandboxType | (string & {}) | undefined;
+  /** Executable UDF type. */
   type: string;
   /** Always null -- an executable UDF has no command pool. */
   poolSize?: unknown | null | undefined;
+  /** Maximum command execution time in seconds. */
   maxCommandExecutionTime?: number | null | undefined;
 }
+/** Runtime used to execute the UDF command. */
 export type ExecutablePoolUdfVersionCreateRequestRuntime = "python3.11" | "native";
+/** Arguments passed to the UDF command. */
 export type ExecutablePoolUdfVersionCreateRequestArgumentsList = Array<UdfArgument>;
+/** Sandbox isolation level. */
 export type ExecutablePoolUdfVersionCreateRequestSandboxType = "basic" | "netenable";
 export interface ExecutablePoolUdfVersionCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
+  /** Runtime used to execute the UDF command. */
   runtime: ExecutablePoolUdfVersionCreateRequestRuntime | (string & {});
+  /** Arguments passed to the UDF command. */
   arguments: ExecutablePoolUdfVersionCreateRequestArgumentsList;
+  /** ClickHouse data type of the returned value. */
   returnType: string;
+  /** Name of the returned value, or null when unnamed. */
   returnName?: string | null | undefined;
+  /** Command stdout read timeout in milliseconds. */
   commandReadTimeout?: number | undefined;
+  /** Command stdin write timeout in milliseconds. */
   commandWriteTimeout?: number | undefined;
+  /** Maximum memory, in MiB, available to each UDF sandbox process. Null uses the sandbox default. */
   memoryLimitMib?: number | null | undefined;
+  /** Whether ClickHouse sends a row-count chunk header. */
   sendChunkHeader?: boolean | undefined;
   /** Marks the UDF as deterministic so ClickHouse can reuse cached query results. Only set this when the UDF always returns the same result for the same arguments. */
   deterministic?: boolean | undefined;
+  /** Input and output format used by the UDF command. */
   format?: string | undefined;
+  /** Sandbox isolation level. */
   sandboxType?: ExecutablePoolUdfVersionCreateRequestSandboxType | (string & {}) | undefined;
+  /** Executable UDF type. */
   type: string;
+  /** Command pool size. */
   poolSize?: number | undefined;
+  /** Maximum command execution time in seconds. */
   maxCommandExecutionTime?: number | undefined;
 }
 export type UdfVersionCreateRequest =

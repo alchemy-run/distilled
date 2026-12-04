@@ -1,0 +1,100 @@
+{
+  "description": "Send the exchange form-encoded and type its OAuth refusals. The token service reads RFC 8693 parameters as `application/x-www-form-urlencoded` (docs.limrun.com/access/workload-identity-federation, \"Exchange a token with REST\"). Observed on 2026-12-04 against `POST https://sts.limrun.com/v1/access_tokens`: a malformed `subject_token` with audience `binding_01aaaaaaaaaaaaaaaaaaaaaaaa`, and a JWT-shaped one with audience `binding_doesnotexist000000`, both answered 400 `{\"error\":\"invalid_grant\"}`; an empty `audience`, and `subject_token_type=urn:ietf:params:oauth:token-type:access_token`, answered 400 `{\"error\":\"invalid_request\"}`; `grant_type=client_credentials` answered 400 `{\"error\":\"unsupported_grant_type\"}`. The service answers an unknown binding and a rejected JWT alike, so one tag covers both.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.sts#ExchangeToken/traits/smithy.api#http/contentType",
+      "value": "form-urlencoded"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.sts#SubjectTokenRejected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The token service refused the exchange: the JWT is malformed, expired, or signed with an unknown key, the binding (`audience`) does not exist, or the token's claims fail the provider's or the binding's condition. Limrun answers each of these with the same `invalid_grant`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_grant"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.sts#InvalidTokenExchangeRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The token service refused the request's form: a missing parameter, an unsupported `subject_token_type`, or a subject token sent both in the form and in `X-Limrun-Subject-Token`.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "invalid_request"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.sts#UnsupportedGrantType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The token service supports only the `urn:ietf:params:oauth:grant-type:token-exchange` grant.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "unsupported_grant_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.sts#ExchangeToken/errors",
+      "value": [
+        {
+          "target": "com.limrun.sts#SubjectTokenRejected"
+        },
+        {
+          "target": "com.limrun.sts#InvalidTokenExchangeRequest"
+        },
+        {
+          "target": "com.limrun.sts#UnsupportedGrantType"
+        }
+      ]
+    }
+  ]
+}

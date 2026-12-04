@@ -108,7 +108,7 @@ export class ValidationException
         identifier: "ValidationExceptionReason",
       }),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(1025, __c32, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(1121, __c35, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -135,13 +135,13 @@ export type AssociationStatus =
   | "REJECTED"
   | "SUSPENDED"
   | (string & {});
-export type StatusReason = string;
+export type StatusReason = string | redacted.Redacted<string>;
 export interface AssociatePublisherResponse {
   recordArn: string;
   publicIdentifier: string;
   publisher: string;
   status: AssociationStatus;
-  statusReason?: string | undefined;
+  statusReason?: string | redacted.Redacted<string> | undefined;
 }
 export type DomainName = string;
 export type Identifier = { domain: string };
@@ -171,7 +171,7 @@ export interface CreatePublisherResponse {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | undefined;
+  statusReason?: string | redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;
@@ -274,11 +274,12 @@ export interface CustomMetadataSchemaConfiguration {
   defaultSchema?: string | redacted.Redacted<string> | undefined;
   recordTypeSchemaOverrides?: RecordTypeSchemaOverride[] | undefined;
 }
-export type AutoDetectionScope = "ORGANIZATION" | (string & {});
+export type AutoDetectionScope = "ORGANIZATION" | "ACCOUNT" | (string & {});
 export interface AutoDetectionConfiguration {
   scope: AutoDetectionScope;
   enabled: boolean;
 }
+export type RecordVisibilityConfigurationDocument = string | redacted.Redacted<string>;
 export interface CreateRegistryRequest {
   name: string;
   description?: string | redacted.Redacted<string> | undefined;
@@ -289,6 +290,7 @@ export interface CreateRegistryRequest {
   approvalConfiguration?: ApprovalConfiguration | undefined;
   customMetadataSchemaConfiguration?: CustomMetadataSchemaConfiguration | undefined;
   autoDetectionConfiguration?: AutoDetectionConfiguration | undefined;
+  recordVisibilityConfiguration?: string | redacted.Redacted<string> | undefined;
 }
 export type RegistryArn = string;
 export interface CreateRegistryResponse {
@@ -448,6 +450,9 @@ export type SourceId = string;
 export type SourceType =
   | "AWS::BedrockAgentCore::Runtime"
   | "AWS::BedrockAgentCore::Gateway"
+  | "AWS::QuickSight::Agent"
+  | "AWS::DevOpsAgent::AgentSpace"
+  | "AWS::EKS::Deployment"
   | (string & {});
 export type AgentCoreRuntimeServerProtocol = "HTTP" | "A2A" | "MCP" | "AGUI" | (string & {});
 export interface AgentCoreRuntimeProtocolConfiguration {
@@ -456,10 +461,12 @@ export interface AgentCoreRuntimeProtocolConfiguration {
 export interface WorkloadIdentityDetails {
   workloadIdentityArn: string;
 }
+export type WorkloadIdentityTemplateArn = string;
 export interface AgentCoreRuntimeSourceDetails {
   protocolConfiguration?: AgentCoreRuntimeProtocolConfiguration | undefined;
   authorizerConfiguration?: AuthorizerConfiguration | undefined;
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+  workloadIdentityTemplateArn?: string | undefined;
 }
 export type AgentCoreGatewayProtocolType = "MCP" | (string & {});
 export interface AgentCoreGatewaySourceDetails {
@@ -467,10 +474,64 @@ export interface AgentCoreGatewaySourceDetails {
   authorizerType?: string | undefined;
   authorizerConfiguration?: AuthorizerConfiguration | undefined;
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+  workloadIdentityTemplateArn?: string | undefined;
+}
+export interface QuickAgentSourceDetails {
+  createdAt?: Date | undefined;
+  updatedAt?: Date | undefined;
+}
+export interface DevOpsAgentAgentSpaceSourceDetails {
+  createdAt?: Date | undefined;
+  updatedAt?: Date | undefined;
+}
+export type EksClusterArn = string;
+export type KubernetesNamespace = string;
+export type KubernetesObjectName = string;
+export type KubernetesLabelValue = string;
+export interface EksDeploymentSourceDetails {
+  clusterArn: string;
+  namespace: string;
+  deploymentName: string;
+  serviceAccountName?: string | undefined;
+  workloadType: string;
+  workloadIdentityTemplateArn?: string | undefined;
 }
 export type SourceDetails =
-  | { agentcoreRuntime: AgentCoreRuntimeSourceDetails; agentcoreGateway?: undefined }
-  | { agentcoreRuntime?: undefined; agentcoreGateway: AgentCoreGatewaySourceDetails };
+  | {
+      agentcoreRuntime: AgentCoreRuntimeSourceDetails;
+      agentcoreGateway?: undefined;
+      quickAgent?: undefined;
+      devopsAgentAgentSpace?: undefined;
+      eksDeployment?: undefined;
+    }
+  | {
+      agentcoreRuntime?: undefined;
+      agentcoreGateway: AgentCoreGatewaySourceDetails;
+      quickAgent?: undefined;
+      devopsAgentAgentSpace?: undefined;
+      eksDeployment?: undefined;
+    }
+  | {
+      agentcoreRuntime?: undefined;
+      agentcoreGateway?: undefined;
+      quickAgent: QuickAgentSourceDetails;
+      devopsAgentAgentSpace?: undefined;
+      eksDeployment?: undefined;
+    }
+  | {
+      agentcoreRuntime?: undefined;
+      agentcoreGateway?: undefined;
+      quickAgent?: undefined;
+      devopsAgentAgentSpace: DevOpsAgentAgentSpaceSourceDetails;
+      eksDeployment?: undefined;
+    }
+  | {
+      agentcoreRuntime?: undefined;
+      agentcoreGateway?: undefined;
+      quickAgent?: undefined;
+      devopsAgentAgentSpace?: undefined;
+      eksDeployment: EksDeploymentSourceDetails;
+    };
 export interface Provenance {
   relation: ProvenanceRelation;
   sourceId: string;
@@ -485,7 +546,7 @@ export interface CreateRegistryRecordRequest {
   displayName?: string | undefined;
   description?: string | redacted.Redacted<string> | undefined;
   recordType: RecordType;
-  descriptors: Descriptors;
+  descriptors?: Descriptors | undefined;
   artifact?: RegistryRecordArtifactUpload | undefined;
   recordVersion?: string | undefined;
   clientToken?: string | undefined;
@@ -557,7 +618,7 @@ export interface Publisher {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | undefined;
+  statusReason?: string | redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;
@@ -574,6 +635,20 @@ export interface AutoDetection {
   status: AutoDetectionStatus;
   statusReason?: string | undefined;
 }
+export type RecordVisibilityConfigurationRevision = string;
+export interface CurrentRecordVisibilityConfiguration {
+  document: string | redacted.Redacted<string>;
+  revision: string;
+}
+export type RecordVisibilityConfigurationChange = "PUT" | "DELETE" | (string & {});
+export interface PendingRecordVisibilityConfiguration {
+  change: RecordVisibilityConfigurationChange;
+  document?: string | redacted.Redacted<string> | undefined;
+}
+export interface RecordVisibilityConfigurationState {
+  current?: CurrentRecordVisibilityConfiguration | undefined;
+  pending?: PendingRecordVisibilityConfiguration | undefined;
+}
 export interface GetRegistryResponse {
   name: string;
   description?: string | redacted.Redacted<string> | undefined;
@@ -586,6 +661,7 @@ export interface GetRegistryResponse {
   status: RegistryStatus;
   statusReason?: string | undefined;
   autoDetection?: AutoDetection | undefined;
+  recordVisibilityConfigurationState?: RecordVisibilityConfigurationState | undefined;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -596,6 +672,18 @@ export interface GetRegistryRecordRequest {
 export type RegistryRecordId = string;
 export type CreatorAccountId = string;
 export type CustomMetadataSchemaComplianceStatus = "COMPLIANT" | "NON_COMPLIANT" | (string & {});
+export type QuarantineStatus = "QUARANTINING" | "QUARANTINED" | "UNQUARANTINING" | (string & {});
+export type QuarantineActorAccountId = string;
+export type QuarantineActionReason = string | redacted.Redacted<string>;
+export type AssociationPublicIdentifier = string;
+export type AssociationPublisherArn = string;
+export type AssociationStatusReason = string | redacted.Redacted<string>;
+export interface RegistryRecordPublisherAssociation {
+  publicIdentifier: string;
+  publisherArn: string;
+  status: AssociationStatus;
+  statusReason?: string | redacted.Redacted<string> | undefined;
+}
 export type PresignedDownloadUrl = string | redacted.Redacted<string>;
 export interface RegistryRecordArtifactDownload {
   sha256?: string | undefined;
@@ -638,6 +726,11 @@ export interface GetRegistryRecordResponse {
   createdBy?: string | undefined;
   customMetadata?: any | undefined;
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
+  quarantineStatus?: QuarantineStatus | undefined;
+  quarantinedBy?: string | undefined;
+  quarantinedAt?: Date | undefined;
+  quarantineReason?: string | redacted.Redacted<string> | undefined;
+  publisherAssociation?: RegistryRecordPublisherAssociation | undefined;
   artifact?: RegistryRecordArtifactDownload | undefined;
   synchronizedSource?: RegistryRecordSynchronizedSource | undefined;
 }
@@ -653,7 +746,7 @@ export interface PublisherAssociation {
   publicIdentifier: string;
   publisher: string;
   status: AssociationStatus;
-  statusReason?: string | undefined;
+  statusReason?: string | redacted.Redacted<string> | undefined;
 }
 export type PublisherAssociationList = PublisherAssociation[];
 export interface ListPublisherAssociationsResponse {
@@ -741,7 +834,9 @@ export interface RegistryRecordSummary {
   createdByAutoDetection?: boolean | undefined;
   createdBy?: string | undefined;
   provenanceSummaryList?: ProvenanceSummary[] | undefined;
+  publisherAssociation?: RegistryRecordPublisherAssociation | undefined;
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
+  quarantineStatus?: QuarantineStatus | undefined;
 }
 export type RegistryRecordSummaryList = RegistryRecordSummary[];
 export interface ListRegistryRecordsResponse {
@@ -755,6 +850,19 @@ export interface ListTagsForResourceRequest {
 export type ResourceTagsMap = { [key: string]: string | undefined };
 export interface ListTagsForResourceResponse {
   tags?: { [key: string]: string | undefined } | undefined;
+}
+export interface QuarantineRegisteredWorkloadRequest {
+  registryId: string;
+  recordId: string;
+  reason: string | redacted.Redacted<string>;
+}
+export interface QuarantineRegisteredWorkloadResponse {
+  registryArn: string;
+  recordArn: string;
+  recordId: string;
+  quarantineStatus: QuarantineStatus;
+  reason: string | redacted.Redacted<string>;
+  quarantineRequestedAt: Date;
 }
 export interface SubmitRegistryRecordForApprovalRequest {
   registryId: string;
@@ -772,6 +880,16 @@ export interface TagResourceRequest {
   tags: { [key: string]: string | undefined };
 }
 export interface TagResourceResponse {}
+export interface UnquarantineRegisteredWorkloadRequest {
+  registryId: string;
+  recordId: string;
+}
+export interface UnquarantineRegisteredWorkloadResponse {
+  registryArn: string;
+  recordArn: string;
+  recordId: string;
+  quarantineStatus: QuarantineStatus;
+}
 export type TagKeyList = string[];
 export interface UntagResourceRequest {
   resourceArn: string;
@@ -782,7 +900,7 @@ export type AssociationApprovalStatus = "APPROVED" | "REJECTED" | (string & {});
 export interface UpdatePublisherAssociationApprovalStatusRequest {
   recordArn: string;
   approvalStatus: AssociationApprovalStatus;
-  approvalStatusReason: string;
+  approvalStatusReason: string | redacted.Redacted<string>;
 }
 export interface UpdatePublisherAssociationApprovalStatusResponse {}
 export interface UpdatedDescription {
@@ -803,6 +921,16 @@ export interface UpdatedCustomMetadataSchemaConfiguration {
 export interface UpdatedAutoDetectionConfiguration {
   optionalValue?: AutoDetectionConfiguration | undefined;
 }
+export interface RecordVisibilityConfigurationPut {
+  document: string | redacted.Redacted<string>;
+  revision?: string | undefined;
+}
+export interface RecordVisibilityConfigurationDelete {
+  revision?: string | undefined;
+}
+export type RecordVisibilityConfigurationUpdate =
+  | { put: RecordVisibilityConfigurationPut; delete?: undefined }
+  | { put?: undefined; delete: RecordVisibilityConfigurationDelete };
 export interface UpdateRegistryRequest {
   registryId: string;
   name?: string | undefined;
@@ -811,6 +939,7 @@ export interface UpdateRegistryRequest {
   approvalConfiguration?: UpdatedApprovalConfiguration | undefined;
   customMetadataSchemaConfiguration?: UpdatedCustomMetadataSchemaConfiguration | undefined;
   autoDetectionConfiguration?: UpdatedAutoDetectionConfiguration | undefined;
+  recordVisibilityConfiguration?: RecordVisibilityConfigurationUpdate | undefined;
 }
 export interface UpdateRegistryResponse {
   name: string;
@@ -824,6 +953,7 @@ export interface UpdateRegistryResponse {
   status: RegistryStatus;
   statusReason?: string | undefined;
   autoDetection?: AutoDetection | undefined;
+  recordVisibilityConfigurationState?: RecordVisibilityConfigurationState | undefined;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -991,6 +1121,10 @@ export interface UpdateRegistryRecordResponse {
   createdBy?: string | undefined;
   customMetadata?: any | undefined;
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
+  quarantineStatus?: QuarantineStatus | undefined;
+  quarantinedBy?: string | undefined;
+  quarantinedAt?: Date | undefined;
+  quarantineReason?: string | redacted.Redacted<string> | undefined;
   authorizationData?: AuthorizationData | undefined;
 }
 export interface UpdateRegistryRecordStatusRequest {
@@ -1014,7 +1148,7 @@ export interface ValidatePublisherResponse {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | undefined;
+  statusReason?: string | redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;
@@ -1046,15 +1180,23 @@ export type AssociatePublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Associate a registry record with a publisher and assign the record a public identifier under the
- * publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A
- * registry record can have only one publisher association. The new association starts in
- * PENDING_APPROVAL until a curator approves or rejects it.
- * A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already
- * has an association, or another registry record already holds the public identifier. To retry
- * safely, repeat the request with the same clientToken; a retry returns the original association.
- * If the publisher has reached its association quota, the request fails with
- * ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.
+ * Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be `APPROVED`, and the publisher must be `ACTIVE`. A registry record supports only one publisher association. The new association starts in `PENDING_APPROVAL`. A curator approves or rejects it by calling `UpdatePublisherAssociationApprovalStatus`.
+ *
+ * The request fails with `ConflictException` in these cases:
+ *
+ * - The publisher isn't `ACTIVE`. Call `GetPublisher` to check its status.
+ *
+ * - The registry record already has an association. To change it, call `DisassociatePublisher` first.
+ *
+ * - Another registry record already uses the same public identifier. Specify a different `subdomain` or different `categories`.
+ *
+ * To retry safely, repeat the request with the same `clientToken`. A retry returns the original association instead of failing.
+ *
+ * If the publisher has reached its association quota, the request fails with `ServiceQuotaExceededException`. You can remove an unused association or request a quota increase.
+ *
+ * If your account doesn't own the registry record, the request fails with `AccessDeniedException`. Call the operation from the account that owns the registry record.
+ *
+ * If a service that the request depends on is temporarily unavailable, the request fails with `DependencyException`. Retry the request.
  */
 export const associatePublisher: API.OperationMethod<
   AssociatePublisherRequest & RegionInput,
@@ -1062,8 +1204,8 @@ export const associatePublisher: API.OperationMethod<
   AssociatePublisherError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<AssociatePublisherRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<AssociatePublisherResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<AssociatePublisherRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<AssociatePublisherResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1090,16 +1232,9 @@ export type CreatePublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the
- * response includes a domainChallenge. To verify the domain, create a DNS TXT record with the
- * challenge's recordName and recordValue. When the registry finds the record, the publisher becomes
- * ACTIVE and you can associate registry records with it.
- * Your account can have one publisher per domain. Creating a second publisher for the same domain
- * fails with ConflictException unless the request repeats the original clientToken, which returns the
- * existing publisher. The request also fails with ConflictException when another account has already
- * verified the domain.
- * If your account has reached its Publisher quota, the request fails with
- * ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.
+ * Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in `ACTION_REQUIRED` and becomes `ACTIVE` after you complete the `domainChallenge` in the response.
+ *
+ * Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with `ConflictException`, unless the request repeats the original `clientToken`, which returns the existing publisher. The request also fails with `ConflictException` if another account has already verified the domain. If your account has reached its publisher quota, the request fails with `ServiceQuotaExceededException`. You can delete an unused publisher or request a quota increase.
  */
 export const createPublisher: API.OperationMethod<
   CreatePublisherRequest & RegionInput,
@@ -1107,8 +1242,8 @@ export const createPublisher: API.OperationMethod<
   CreatePublisherError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<CreatePublisherRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<CreatePublisherResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreatePublisherRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<CreatePublisherResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1206,13 +1341,7 @@ export type DeletePublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Delete a publisher. A successful call returns an empty response. You can't delete a publisher
- * that has registry record associations; disassociate every registry record from it first. The
- * request fails with ConflictException while the publisher has associations or another delete is in
- * progress. Association removals can take a few seconds to be reflected, so a delete that follows a
- * disassociation can briefly fail with ConflictException; retry after a short wait. If the publisher
- * ARN names your account and the publisher doesn't exist, the request fails with
- * ResourceNotFoundException.
+ * Deletes a publisher. You can't delete a publisher that has registry record associations. Call `DisassociatePublisher` for each associated registry record first. The request fails with `ConflictException` while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with `ConflictException`. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with `ResourceNotFoundException`.
  */
 export const deletePublisher: API.OperationMethod<
   DeletePublisherRequest & RegionInput,
@@ -1315,9 +1444,7 @@ export type DisassociatePublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Remove a registry record's publisher association and release its public identifier. A successful
- * call returns an empty response. Disassociating a registry record that has no association succeeds.
- * If another account created the association, the request fails with AccessDeniedException.
+ * Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with `AccessDeniedException`.
  */
 export const disassociatePublisher: API.OperationMethod<
   DisassociatePublisherRequest & RegionInput,
@@ -1349,9 +1476,7 @@ export type GetPublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Get a publisher, including its verification status and the DNS challenge for its domain. If the
- * publisher ARN names your account and the publisher doesn't exist, the request fails with
- * ResourceNotFoundException.
+ * Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with `ResourceNotFoundException`.
  */
 export const getPublisher: API.OperationMethod<
   GetPublisherRequest & RegionInput,
@@ -1360,7 +1485,7 @@ export const getPublisher: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetPublisherRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<Publisher>,
+  output: __S(1345, __c42, 1) as any as S.Schema<Publisher>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1393,7 +1518,7 @@ export const getRegistry: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetRegistryRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<GetRegistryResponse>,
+  output: __S(483, __c15, 3) as any as S.Schema<GetRegistryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1451,10 +1576,7 @@ export type ListPublisherAssociationsError =
   | ValidationException
   | CommonErrors;
 /**
- * List the registry record associations your account created. Pass publisherArn to list only the
- * associations for that publisher; omit it to list associations across all publishers. Results are
- * eventually consistent, so an association you just created or removed can take a few seconds to
- * appear in or disappear from the list.
+ * Lists the registry record associations that your account created. Specify `publisherArn` to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.
  */
 export const listPublisherAssociations: API.PaginatedOperationMethod<
   ListPublisherAssociationsRequest & RegionInput,
@@ -1463,8 +1585,8 @@ export const listPublisherAssociations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PublisherAssociation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ListPublisherAssociationsRequest>,
-  output: __S(546, __c17, 2) as any as S.Schema<ListPublisherAssociationsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<ListPublisherAssociationsRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<ListPublisherAssociationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1492,7 +1614,7 @@ export type ListPublishersError =
   | ValidationException
   | CommonErrors;
 /**
- * List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+ * Lists the publishers that your account owns, followed by the `ACTIVE` publishers that are shared with your account.
  */
 export const listPublishers: API.PaginatedOperationMethod<
   ListPublishersRequest & RegionInput,
@@ -1501,8 +1623,8 @@ export const listPublishers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PublisherSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListPublishersRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<ListPublishersResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<ListPublishersRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<ListPublishersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1539,8 +1661,8 @@ export const listRegistries: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RegistrySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<ListRegistriesRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<ListRegistriesResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<ListRegistriesRequest>,
+  output: __S(643, __c20, 3) as any as S.Schema<ListRegistriesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1579,8 +1701,8 @@ export const listRegistryRecords: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RegistryRecordSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListRegistryRecordsRequest>,
-  output: __S(677, __c21, 5) as any as S.Schema<ListRegistryRecordsResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListRegistryRecordsRequest>,
+  output: __S(709, __c22, 5) as any as S.Schema<ListRegistryRecordsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1619,8 +1741,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1634,6 +1756,41 @@ export const listTagsForResource: API.OperationMethod<
   operationName: "ListTagsForResource",
   telemetry: TELEMETRY,
   span: "ListTagsForResource",
+}));
+
+export type QuarantineRegisteredWorkloadError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call `GetRegistryRecord` to check the quarantine status.
+ */
+export const quarantineRegisteredWorkload: API.OperationMethod<
+  QuarantineRegisteredWorkloadRequest & RegionInput,
+  QuarantineRegisteredWorkloadResponse,
+  QuarantineRegisteredWorkloadError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<QuarantineRegisteredWorkloadRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<QuarantineRegisteredWorkloadResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "QuarantineRegisteredWorkload",
+  telemetry: TELEMETRY,
+  span: "QuarantineRegisteredWorkload",
 }));
 
 export type SubmitRegistryRecordForApprovalError =
@@ -1653,8 +1810,8 @@ export const submitRegistryRecordForApproval: API.OperationMethod<
   SubmitRegistryRecordForApprovalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<SubmitRegistryRecordForApprovalRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<SubmitRegistryRecordForApprovalResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<SubmitRegistryRecordForApprovalRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<SubmitRegistryRecordForApprovalResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1688,7 +1845,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<TagResourceRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -1704,6 +1861,41 @@ export const tagResource: API.OperationMethod<
   operationName: "TagResource",
   telemetry: TELEMETRY,
   span: "TagResource",
+}));
+
+export type UnquarantineRegisteredWorkloadError =
+  | AccessDeniedException
+  | ConflictException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ThrottlingException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call `GetRegistryRecord` to confirm that the record no longer has a quarantine status.
+ */
+export const unquarantineRegisteredWorkload: API.OperationMethod<
+  UnquarantineRegisteredWorkloadRequest & RegionInput,
+  UnquarantineRegisteredWorkloadResponse,
+  UnquarantineRegisteredWorkloadError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<UnquarantineRegisteredWorkloadRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<UnquarantineRegisteredWorkloadResponse>,
+  errors: [
+    AccessDeniedException,
+    ConflictException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ThrottlingException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UnquarantineRegisteredWorkload",
+  telemetry: TELEMETRY,
+  span: "UnquarantineRegisteredWorkload",
 }));
 
 export type UntagResourceError =
@@ -1722,7 +1914,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -1747,13 +1939,7 @@ export type UpdatePublisherAssociationApprovalStatusError =
   | ValidationException
   | CommonErrors;
 /**
- * Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.
- * A successful call returns an empty response. Repeating the decision the association already holds
- * changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason.
- * If the caller has no publisher association for the registry record, the request fails with
- * AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state
- * that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the
- * request was being applied; read it again before deciding whether to resubmit.
+ * Records a curator's decision, `APPROVED` or `REJECTED`, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same `approvalStatus` with a different `approvalStatusReason` updates the reason. If you have no access to a publisher association for the registry record, the request fails with `AccessDeniedException`. The request fails with `ConflictException` if the association isn't in a status that accepts the decision, such as `SUSPENDED`, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.
  */
 export const updatePublisherAssociationApprovalStatus: API.OperationMethod<
   UpdatePublisherAssociationApprovalStatusRequest & RegionInput,
@@ -1761,7 +1947,7 @@ export const updatePublisherAssociationApprovalStatus: API.OperationMethod<
   UpdatePublisherAssociationApprovalStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdatePublisherAssociationApprovalStatusRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<UpdatePublisherAssociationApprovalStatusRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<UpdatePublisherAssociationApprovalStatusResponse>,
   errors: [
     AccessDeniedException,
@@ -1796,8 +1982,8 @@ export const updateRegistry: API.OperationMethod<
   UpdateRegistryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(869, __c27, 5) as any as S.Schema<UpdateRegistryRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<UpdateRegistryResponse>,
+  input: __S(968, __c30, 8) as any as S.Schema<UpdateRegistryRequest>,
+  output: __S(483, __c15, 3) as any as S.Schema<UpdateRegistryResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1832,8 +2018,8 @@ export const updateRegistryRecord: API.OperationMethod<
   UpdateRegistryRecordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(957, __c29, 29) as any as S.Schema<UpdateRegistryRecordRequest>,
-  output: __S(958, __c29, 30) as any as S.Schema<UpdateRegistryRecordResponse>,
+  input: __S(1053, __c32, 29) as any as S.Schema<UpdateRegistryRecordRequest>,
+  output: __S(1054, __c32, 30) as any as S.Schema<UpdateRegistryRecordResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1867,8 +2053,8 @@ export const updateRegistryRecordStatus: API.OperationMethod<
   UpdateRegistryRecordStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<UpdateRegistryRecordStatusRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<UpdateRegistryRecordStatusResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateRegistryRecordStatusRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<UpdateRegistryRecordStatusResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1893,11 +2079,7 @@ export type ValidatePublisherError =
   | ValidationException
   | CommonErrors;
 /**
- * Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to
- * ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record
- * with the new recordValue; the previous value no longer verifies the domain. The request fails with
- * ConflictException when the publisher is ACTIVE, verification is already in progress
- * (ACTION_REQUIRED), or the publisher is being deleted.
+ * Restarts domain verification for a publisher that is `FAILED` or `SUSPENDED`. The publisher returns to `ACTION_REQUIRED` with a new `domainChallenge`, which the response includes. Update the Domain Name System (DNS) TXT record with the new `recordValue`. The previous value no longer verifies the domain. The request fails with `ConflictException` if the publisher is `ACTIVE`, verification is already in progress (`ACTION_REQUIRED`), or the publisher is being deleted.
  */
 export const validatePublisher: API.OperationMethod<
   ValidatePublisherRequest & RegionInput,
@@ -1905,8 +2087,8 @@ export const validatePublisher: API.OperationMethod<
   ValidatePublisherError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ValidatePublisherRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<ValidatePublisherResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ValidatePublisherRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<ValidatePublisherResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1933,10 +2115,11 @@ function __c0(j: number): any {
           encryptionConfiguration: S.optional(__S(96, __c3, 0)),
           discoveryConfiguration: S.optional(__S(64, __c2, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(1184, __c37, 0)),
+          tags: S.optional(__S(1280, __c40, 0)),
           approvalConfiguration: S.optional(__S(98, __c3, 2)),
           customMetadataSchemaConfiguration: S.optional(__S(101, __c3, 5)),
           autoDetectionConfiguration: S.optional(__S(65, __c2, 1)),
+          recordVisibilityConfiguration: S.optional(SensitiveString),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/registries" }), svc, auth, proto, ver, rules),
         ),
@@ -1952,7 +2135,7 @@ function __c1(j: number): any {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ matchValueString: S.String }),
-        /*@__PURE__*/ S.Struct({ matchValueStringList: __S(1088, __c34, 0) }),
+        /*@__PURE__*/ S.Struct({ matchValueStringList: __S(1184, __c37, 0) }),
       ]);
     case 1:
       return S.suspend(() =>
@@ -1974,10 +2157,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vpcIdentifier: S.String,
-          subnetIds: __S(1088, __c34, 0),
+          subnetIds: __S(1184, __c37, 0),
           endpointIpAddressType: S.String,
-          securityGroupIds: S.optional(__S(1088, __c34, 0)),
-          tags: S.optional(__S(1184, __c37, 0)),
+          securityGroupIds: S.optional(__S(1184, __c37, 0)),
+          tags: S.optional(__S(1280, __c40, 0)),
           routingDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedVpcResource" });
@@ -1996,9 +2179,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           discoveryUrl: S.String,
-          allowedAudience: S.optional(__S(1088, __c34, 0)),
-          allowedClients: S.optional(__S(1088, __c34, 0)),
-          allowedScopes: S.optional(__S(1088, __c34, 0)),
+          allowedAudience: S.optional(__S(1184, __c37, 0)),
+          allowedClients: S.optional(__S(1184, __c37, 0)),
+          allowedScopes: S.optional(__S(1184, __c37, 0)),
           customClaims: S.optional(__S(35, __c1, 3)),
           privateEndpoint: S.optional(__S(38, __c1, 6)),
           privateEndpointOverrides: S.optional(__S(40, __c1, 8)),
@@ -2060,13 +2243,13 @@ function __c4(j: number): any {
           displayName: S.optional(S.String),
           description: S.optional(SensitiveString),
           recordType: S.String,
-          descriptors: __S(179, __c5, 19),
+          descriptors: S.optional(__S(179, __c5, 19)),
           artifact: S.optional(__S(192, __c6, 0)),
           recordVersion: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          provenance: S.optional(__S(186, __c5, 26)),
+          provenance: S.optional(__S(188, __c5, 28)),
           customMetadata: S.optional(S.Any),
-          tags: S.optional(__S(1184, __c37, 0)),
+          tags: S.optional(__S(1280, __c40, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/registries/{registryId}/records" }),
@@ -2103,8 +2286,8 @@ function __c5(j: number): any {
         S.Struct({
           providerArn: S.String,
           grantType: S.optional(S.String),
-          scopes: S.optional(__S(1088, __c34, 0)),
-          customParameters: S.optional(__S(1184, __c37, 0)),
+          scopes: S.optional(__S(1184, __c37, 0)),
+          customParameters: S.optional(__S(1280, __c40, 0)),
           returnUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryRecordOAuthCredentialProvider" });
@@ -2225,6 +2408,7 @@ function __c5(j: number): any {
           protocolConfiguration: S.optional(__S(180, __c5, 20)),
           authorizerConfiguration: S.optional(__S(42, __c1, 10)),
           workloadIdentityDetails: S.optional(__S(181, __c5, 21)),
+          workloadIdentityTemplateArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentCoreRuntimeSourceDetails" });
     case 23:
@@ -2234,24 +2418,46 @@ function __c5(j: number): any {
           authorizerType: S.optional(S.String),
           authorizerConfiguration: S.optional(__S(42, __c1, 10)),
           workloadIdentityDetails: S.optional(__S(181, __c5, 21)),
+          workloadIdentityTemplateArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentCoreGatewaySourceDetails" });
     case 24:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+        }),
+      ).annotate({ identifier: "QuickAgentSourceDetails" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          clusterArn: S.String,
+          namespace: S.String,
+          deploymentName: S.String,
+          serviceAccountName: S.optional(S.String),
+          workloadType: S.String,
+          workloadIdentityTemplateArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EksDeploymentSourceDetails" });
+    case 26:
       return S.Union([
         /*@__PURE__*/ S.Struct({ agentcoreRuntime: __S(182, __c5, 22) }),
         /*@__PURE__*/ S.Struct({ agentcoreGateway: __S(183, __c5, 23) }),
+        /*@__PURE__*/ S.Struct({ quickAgent: __S(184, __c5, 24) }),
+        /*@__PURE__*/ S.Struct({ devopsAgentAgentSpace: __S(184, __c5, 24) }),
+        /*@__PURE__*/ S.Struct({ eksDeployment: __S(185, __c5, 25) }),
       ]);
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           relation: S.String,
           sourceId: S.String,
           sourceType: S.optional(S.String),
-          sourceDetails: S.optional(__S(184, __c5, 24)),
+          sourceDetails: S.optional(__S(186, __c5, 26)),
         }),
       ).annotate({ identifier: "Provenance" });
-    case 26:
-      return S.Array(__S(185, __c5, 25));
+    case 28:
+      return S.Array(__S(187, __c5, 27));
   }
 }
 function __c6(j: number): any {
@@ -2403,6 +2609,21 @@ function __c14(j: number): any {
 function __c15(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ document: SensitiveString, revision: S.String })).annotate({
+        identifier: "CurrentRecordVisibilityConfiguration",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ change: S.String, document: S.optional(SensitiveString) }),
+      ).annotate({ identifier: "PendingRecordVisibilityConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          current: S.optional(__S(480, __c15, 0)),
+          pending: S.optional(__S(481, __c15, 1)),
+        }),
+      ).annotate({ identifier: "RecordVisibilityConfigurationState" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2416,6 +2637,7 @@ function __c15(j: number): any {
           status: S.String,
           statusReason: S.optional(S.String),
           autoDetection: S.optional(__S(448, __c14, 0)),
+          recordVisibilityConfigurationState: S.optional(__S(482, __c15, 2)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
@@ -2482,11 +2704,16 @@ function __c16(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           statusReason: S.optional(S.String),
-          provenance: S.optional(__S(186, __c5, 26)),
+          provenance: S.optional(__S(188, __c5, 28)),
           createdByAutoDetection: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
           customMetadata: S.optional(S.Any),
           customMetadataSchemaComplianceStatus: S.optional(S.String),
+          quarantineStatus: S.optional(S.String),
+          quarantinedBy: S.optional(S.String),
+          quarantinedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          quarantineReason: S.optional(SensitiveString),
+          publisherAssociation: S.optional(__S(544, __c17, 0)),
           artifact: S.optional(__S(513, __c16, 1)),
           synchronizedSource: S.optional(__S(516, __c16, 4)),
         }),
@@ -2494,6 +2721,19 @@ function __c16(j: number): any {
   }
 }
 function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicIdentifier: S.String,
+          publisherArn: S.String,
+          status: S.String,
+          statusReason: S.optional(SensitiveString),
+        }),
+      ).annotate({ identifier: "RegistryRecordPublisherAssociation" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2506,14 +2746,14 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "ListPublisherAssociationsRequest" });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ items: __S(545, __c17, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(577, __c18, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPublisherAssociationsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2525,7 +2765,7 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1216, __c38, 0),
+          value: __S(1312, __c41, 0),
           identifierType: S.optional(S.String),
           status: S.String,
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -2535,21 +2775,21 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "PublisherSummary" });
     case 2:
-      return S.Array(__S(577, __c18, 1));
+      return S.Array(__S(609, __c19, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(578, __c18, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(610, __c19, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPublishersResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
-          filters: S.optional(__S(641, __c20, 1)),
+          filters: S.optional(__S(673, __c21, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/registries-list" }), svc, auth, proto, ver, rules),
         ),
@@ -2570,24 +2810,24 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "RegistrySummary" });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ registries: __S(610, __c19, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ registries: __S(642, __c20, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRegistriesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ name: S.String, values: __S(1088, __c34, 0) })).annotate({
+      return S.suspend(() => S.Struct({ name: S.String, values: __S(1184, __c37, 0) })).annotate({
         identifier: "RegistryFilter",
       });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(672, __c21, 0));
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2595,7 +2835,7 @@ function __c21(j: number): any {
           registryId: S.String.pipe(T.HttpLabel("registryId")),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
-          filters: S.optional(__S(641, __c20, 1)),
+          filters: S.optional(__S(673, __c21, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/registries/{registryId}/records-list" }),
@@ -2612,7 +2852,7 @@ function __c21(j: number): any {
         S.Struct({ relation: S.String, sourceId: S.String, sourceType: S.optional(S.String) }),
       ).annotate({ identifier: "ProvenanceSummary" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2629,19 +2869,21 @@ function __c21(j: number): any {
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdByAutoDetection: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
-          provenanceSummaryList: S.optional(__S(674, __c21, 2)),
+          provenanceSummaryList: S.optional(__S(706, __c22, 2)),
+          publisherAssociation: S.optional(__S(544, __c17, 0)),
           customMetadataSchemaComplianceStatus: S.optional(S.String),
+          quarantineStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryRecordSummary" });
     case 4:
-      return S.Array(__S(675, __c21, 3));
+      return S.Array(__S(707, __c22, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ registryRecords: __S(676, __c21, 4), nextToken: S.optional(S.String) }),
+        S.Struct({ registryRecords: __S(708, __c22, 4), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRegistryRecordsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2657,12 +2899,47 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(1184, __c37, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(1280, __c40, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.HttpLabel("registryId")),
+          recordId: S.String.pipe(T.HttpLabel("recordId")),
+          reason: SensitiveString,
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/registries/{registryId}/records/{recordId}/quarantine",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "QuarantineRegisteredWorkloadRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          registryArn: S.String,
+          recordArn: S.String,
+          recordId: S.String,
+          quarantineStatus: S.String,
+          reason: SensitiveString,
+          quarantineRequestedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+        }),
+      ).annotate({ identifier: "QuarantineRegisteredWorkloadResponse" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2695,13 +2972,13 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SubmitRegistryRecordForApprovalResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(1184, __c37, 0),
+          tags: __S(1280, __c40, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn+}" }),
@@ -2715,13 +2992,45 @@ function __c24(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.HttpLabel("registryId")),
+          recordId: S.String.pipe(T.HttpLabel("recordId")),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/registries/{registryId}/records/{recordId}/unquarantine",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UnquarantineRegisteredWorkloadRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          registryArn: S.String,
+          recordArn: S.String,
+          recordId: S.String,
+          quarantineStatus: S.String,
+        }),
+      ).annotate({ identifier: "UnquarantineRegisteredWorkloadResponse" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(1088, __c34, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(1184, __c37, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn+}" }),
@@ -2735,14 +3044,14 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           recordArn: S.String.pipe(T.HttpLabel("recordArn")),
           approvalStatus: S.String,
-          approvalStatusReason: S.String,
+          approvalStatusReason: SensitiveString,
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/associations/{recordArn+}" }),
@@ -2756,7 +3065,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdatePublisherAssociationApprovalStatusRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(42, __c1, 10)) })).annotate({
@@ -2764,7 +3073,7 @@ function __c27(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ authorizerConfiguration: S.optional(__S(864, __c27, 0)) }),
+        S.Struct({ authorizerConfiguration: S.optional(__S(960, __c30, 0)) }),
       ).annotate({ identifier: "UpdatedDiscoveryConfiguration" });
     case 2:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(98, __c3, 2)) })).annotate({
@@ -2780,14 +3089,28 @@ function __c27(j: number): any {
       });
     case 5:
       return S.suspend(() =>
+        S.Struct({ document: SensitiveString, revision: S.optional(S.String) }),
+      ).annotate({ identifier: "RecordVisibilityConfigurationPut" });
+    case 6:
+      return S.suspend(() => S.Struct({ revision: S.optional(S.String) })).annotate({
+        identifier: "RecordVisibilityConfigurationDelete",
+      });
+    case 7:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ put: __S(965, __c30, 5) }),
+        /*@__PURE__*/ S.Struct({ delete: __S(966, __c30, 6) }),
+      ]);
+    case 8:
+      return S.suspend(() =>
         S.Struct({
           registryId: S.String.pipe(T.HttpLabel("registryId")),
           name: S.optional(S.String),
-          description: S.optional(__S(896, __c28, 0)),
-          discoveryConfiguration: S.optional(__S(865, __c27, 1)),
-          approvalConfiguration: S.optional(__S(866, __c27, 2)),
-          customMetadataSchemaConfiguration: S.optional(__S(867, __c27, 3)),
-          autoDetectionConfiguration: S.optional(__S(868, __c27, 4)),
+          description: S.optional(__S(992, __c31, 0)),
+          discoveryConfiguration: S.optional(__S(961, __c30, 1)),
+          approvalConfiguration: S.optional(__S(962, __c30, 2)),
+          customMetadataSchemaConfiguration: S.optional(__S(963, __c30, 3)),
+          autoDetectionConfiguration: S.optional(__S(964, __c30, 4)),
+          recordVisibilityConfiguration: S.optional(__S(967, __c30, 7)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/registries/{registryId}" }),
@@ -2801,7 +3124,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateRegistryRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(SensitiveString) })).annotate({
@@ -2809,7 +3132,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(S.String) })).annotate({
@@ -2822,47 +3145,47 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(896, __c28, 0)),
-          dataSchemaVersion: S.optional(__S(928, __c29, 0)),
+          data: S.optional(__S(992, __c31, 0)),
+          dataSchemaVersion: S.optional(__S(1024, __c32, 0)),
         }),
       ).annotate({ identifier: "UpdatedMcpToolsDescriptorFields" });
     case 3:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(930, __c29, 2)) })).annotate({
-        identifier: "UpdatedMcpToolsDescriptor",
-      });
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(1026, __c32, 2)) })).annotate(
+        { identifier: "UpdatedMcpToolsDescriptor" },
+      );
     case 4:
-      return S.suspend(() => S.Struct({ tools: S.optional(__S(931, __c29, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ tools: S.optional(__S(1027, __c32, 3)) })).annotate({
         identifier: "UpdatedMcpServerAdditionalDataFields",
       });
     case 5:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(932, __c29, 4)) })).annotate({
-        identifier: "UpdatedMcpServerAdditionalData",
-      });
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(1028, __c32, 4)) })).annotate(
+        { identifier: "UpdatedMcpServerAdditionalData" },
+      );
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(896, __c28, 0)),
-          dataSchemaVersion: S.optional(__S(928, __c29, 0)),
-          source: S.optional(__S(929, __c29, 1)),
-          additionalData: S.optional(__S(933, __c29, 5)),
+          data: S.optional(__S(992, __c31, 0)),
+          dataSchemaVersion: S.optional(__S(1024, __c32, 0)),
+          source: S.optional(__S(1025, __c32, 1)),
+          additionalData: S.optional(__S(1029, __c32, 5)),
         }),
       ).annotate({ identifier: "UpdatedMcpServerDescriptorFields" });
     case 7:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(934, __c29, 6)) })).annotate({
-        identifier: "UpdatedMcpServerDescriptor",
-      });
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(1030, __c32, 6)) })).annotate(
+        { identifier: "UpdatedMcpServerDescriptor" },
+      );
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(896, __c28, 0)),
-          dataSchemaVersion: S.optional(__S(928, __c29, 0)),
-          source: S.optional(__S(929, __c29, 1)),
+          data: S.optional(__S(992, __c31, 0)),
+          dataSchemaVersion: S.optional(__S(1024, __c32, 0)),
+          source: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "UpdatedA2aAgentCardDescriptorFields" });
     case 9:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(936, __c29, 8)) })).annotate({
-        identifier: "UpdatedA2aAgentCardDescriptor",
-      });
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(1032, __c32, 8)) })).annotate(
+        { identifier: "UpdatedA2aAgentCardDescriptor" },
+      );
     case 10:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(171, __c5, 11)) })).annotate({
         identifier: "UpdatedAgentSkillsPackageDescriptor",
@@ -2878,81 +3201,81 @@ function __c29(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          skillMd: S.optional(__S(937, __c29, 9)),
-          skillPackage: S.optional(__S(938, __c29, 10)),
-          repositoryProvider: S.optional(__S(939, __c29, 11)),
-          sourceConfiguration: S.optional(__S(940, __c29, 12)),
+          skillMd: S.optional(__S(1033, __c32, 9)),
+          skillPackage: S.optional(__S(1034, __c32, 10)),
+          repositoryProvider: S.optional(__S(1035, __c32, 11)),
+          sourceConfiguration: S.optional(__S(1036, __c32, 12)),
         }),
       ).annotate({ identifier: "UpdatedAgentSkillsAdditionalDataFields" });
     case 14:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(941, __c29, 13)) })).annotate(
-        { identifier: "UpdatedAgentSkillsAdditionalData" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1037, __c32, 13)) }),
+      ).annotate({ identifier: "UpdatedAgentSkillsAdditionalData" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(896, __c28, 0)),
-          dataSchemaVersion: S.optional(__S(928, __c29, 0)),
-          additionalData: S.optional(__S(942, __c29, 14)),
+          data: S.optional(__S(992, __c31, 0)),
+          dataSchemaVersion: S.optional(__S(1024, __c32, 0)),
+          additionalData: S.optional(__S(1038, __c32, 14)),
         }),
       ).annotate({ identifier: "UpdatedAgentSkillsDefinitionDescriptorFields" });
     case 16:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(943, __c29, 15)) })).annotate(
-        { identifier: "UpdatedAgentSkillsDefinitionDescriptor" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1039, __c32, 15)) }),
+      ).annotate({ identifier: "UpdatedAgentSkillsDefinitionDescriptor" });
     case 17:
-      return S.suspend(() => S.Struct({ data: S.optional(__S(896, __c28, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ data: S.optional(__S(992, __c31, 0)) })).annotate({
         identifier: "UpdatedCustomDescriptorFields",
       });
     case 18:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(945, __c29, 17)) })).annotate(
-        { identifier: "UpdatedCustomDescriptor" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1041, __c32, 17)) }),
+      ).annotate({ identifier: "UpdatedCustomDescriptor" });
     case 19:
-      return S.suspend(() => S.Struct({ source: S.optional(__S(929, __c29, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ source: S.optional(__S(1025, __c32, 1)) })).annotate({
         identifier: "UpdatedHttpDescriptorFields",
       });
     case 20:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(947, __c29, 19)) })).annotate(
-        { identifier: "UpdatedHttpDescriptor" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1043, __c32, 19)) }),
+      ).annotate({ identifier: "UpdatedHttpDescriptor" });
     case 21:
-      return S.suspend(() => S.Struct({ category: S.optional(__S(939, __c29, 11)) })).annotate({
+      return S.suspend(() => S.Struct({ category: S.optional(__S(1035, __c32, 11)) })).annotate({
         identifier: "UpdatedSignatureAgentCardAdditionalDataFields",
       });
     case 22:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(949, __c29, 21)) })).annotate(
-        { identifier: "UpdatedSignatureAgentCardAdditionalData" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1045, __c32, 21)) }),
+      ).annotate({ identifier: "UpdatedSignatureAgentCardAdditionalData" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(896, __c28, 0)),
-          dataSchemaVersion: S.optional(__S(928, __c29, 0)),
-          source: S.optional(__S(929, __c29, 1)),
-          additionalData: S.optional(__S(950, __c29, 22)),
+          data: S.optional(__S(992, __c31, 0)),
+          dataSchemaVersion: S.optional(__S(1024, __c32, 0)),
+          source: S.optional(__S(1025, __c32, 1)),
+          additionalData: S.optional(__S(1046, __c32, 22)),
         }),
       ).annotate({ identifier: "UpdatedSignatureAgentCardDescriptorFields" });
     case 24:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(951, __c29, 23)) })).annotate(
-        { identifier: "UpdatedSignatureAgentCardDescriptor" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1047, __c32, 23)) }),
+      ).annotate({ identifier: "UpdatedSignatureAgentCardDescriptor" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          mcpServer: S.optional(__S(935, __c29, 7)),
-          a2aAgentCard: S.optional(__S(937, __c29, 9)),
-          agentSkillsDefinition: S.optional(__S(944, __c29, 16)),
-          custom: S.optional(__S(946, __c29, 18)),
-          http: S.optional(__S(948, __c29, 20)),
-          agui: S.optional(__S(948, __c29, 20)),
-          signatureAgentCard: S.optional(__S(952, __c29, 24)),
+          mcpServer: S.optional(__S(1031, __c32, 7)),
+          a2aAgentCard: S.optional(__S(1033, __c32, 9)),
+          agentSkillsDefinition: S.optional(__S(1040, __c32, 16)),
+          custom: S.optional(__S(1042, __c32, 18)),
+          http: S.optional(__S(1044, __c32, 20)),
+          agui: S.optional(__S(1044, __c32, 20)),
+          signatureAgentCard: S.optional(__S(1048, __c32, 24)),
         }),
       ).annotate({ identifier: "UpdatedDescriptorsFields" });
     case 26:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(953, __c29, 25)) })).annotate(
-        { identifier: "UpdatedDescriptors" },
-      );
+      return S.suspend(() =>
+        S.Struct({ optionalValue: S.optional(__S(1049, __c32, 25)) }),
+      ).annotate({ identifier: "UpdatedDescriptors" });
     case 27:
       return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(192, __c6, 0)) })).annotate({
         identifier: "UpdatedRegistryRecordArtifact",
@@ -2967,16 +3290,16 @@ function __c29(j: number): any {
           registryId: S.String.pipe(T.HttpLabel("registryId")),
           recordId: S.String.pipe(T.HttpLabel("recordId")),
           name: S.optional(S.String),
-          displayName: S.optional(__S(928, __c29, 0)),
-          description: S.optional(__S(896, __c28, 0)),
+          displayName: S.optional(__S(1024, __c32, 0)),
+          description: S.optional(__S(992, __c31, 0)),
           recordType: S.optional(S.String),
-          descriptors: S.optional(__S(954, __c29, 26)),
-          artifact: S.optional(__S(955, __c29, 27)),
+          descriptors: S.optional(__S(1050, __c32, 26)),
+          artifact: S.optional(__S(1051, __c32, 27)),
           recordVersion: S.optional(S.String),
-          customMetadata: S.optional(__S(956, __c29, 28)),
+          customMetadata: S.optional(__S(1052, __c32, 28)),
           triggerSynchronization: S.optional(S.Boolean),
           forceAuthentication: S.optional(S.Boolean),
-          provenance: S.optional(__S(186, __c5, 26)),
+          provenance: S.optional(__S(188, __c5, 28)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/registries/{registryId}/records/{recordId}" }),
@@ -3004,17 +3327,21 @@ function __c29(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           statusReason: S.optional(S.String),
-          provenance: S.optional(__S(186, __c5, 26)),
+          provenance: S.optional(__S(188, __c5, 28)),
           createdByAutoDetection: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
           customMetadata: S.optional(S.Any),
           customMetadataSchemaComplianceStatus: S.optional(S.String),
+          quarantineStatus: S.optional(S.String),
+          quarantinedBy: S.optional(S.String),
+          quarantinedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          quarantineReason: S.optional(SensitiveString),
           authorizationData: S.optional(__S(194, __c6, 2)),
         }),
       ).annotate({ identifier: "UpdateRegistryRecordResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3047,7 +3374,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateRegistryRecordStatusResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3064,17 +3391,17 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ValidatePublisherRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1120, __c35, 0));
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3082,7 +3409,7 @@ function __c33(j: number): any {
           recordArn: S.String,
           publisherArn: S.String,
           subdomain: S.optional(S.String),
-          categories: S.optional(__S(1088, __c34, 0)),
+          categories: S.optional(__S(1184, __c37, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/associations" }), svc, auth, proto, ver, rules),
@@ -3090,13 +3417,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "AssociatePublisherRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3105,18 +3432,18 @@ function __c35(j: number): any {
           publicIdentifier: S.String,
           publisher: S.String,
           status: S.String,
-          statusReason: S.optional(S.String),
+          statusReason: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AssociatePublisherResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1216, __c38, 0),
-          tags: S.optional(__S(1184, __c37, 0)),
+          value: __S(1312, __c41, 0),
+          tags: S.optional(__S(1280, __c40, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/publishers" }), svc, auth, proto, ver, rules),
@@ -3124,19 +3451,19 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreatePublisherRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ domain: S.String })]);
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ recordName: S.String, recordValue: S.String })).annotate({
@@ -3145,12 +3472,12 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(1216, __c38, 0),
+          value: __S(1312, __c41, 0),
           identifierType: S.optional(S.String),
           status: S.String,
-          statusReason: S.optional(S.String),
-          domainChallenge: S.optional(__S(1248, __c39, 0)),
-          tags: S.optional(__S(1184, __c37, 0)),
+          statusReason: S.optional(SensitiveString),
+          domainChallenge: S.optional(__S(1344, __c42, 0)),
+          tags: S.optional(__S(1280, __c40, 0)),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           publisherArn: S.String,

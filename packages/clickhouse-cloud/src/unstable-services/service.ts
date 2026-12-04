@@ -115,18 +115,6 @@ export interface GetJwtProviderRequest {
   /** Name of the JWT authentication provider. */
   jwtProviderName: string;
 }
-export interface GetReplicaAwareRoutingRequest {
-  /** ID of the organization that owns the service. */
-  organizationId: string;
-  /** ID of the service. */
-  serviceId: string;
-}
-export interface ReplicaAwareRouting {
-  /** Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header. Enabling this changes HTTP connection behavior for the service. */
-  httpEnabled: boolean;
-  /** Whether replica aware routing is enabled for native protocol connections. */
-  nativeEnabled: boolean;
-}
 export interface GetServiceClickHouseSettingRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -179,6 +167,7 @@ export interface ListJwtProvidersRequest {
   /** ID of the service. */
   serviceId: string;
 }
+/** List of results. */
 export type ListJwtProvidersResponseBodyList = Array<JwtProvider>;
 export type ListJwtProvidersResponse = ListJwtProvidersResponseBodyList;
 export interface ListServiceClickHouseSettingsRequest {
@@ -209,33 +198,27 @@ export interface UpdateJwtProviderRequest {
   /** Name of the token claim that lists the ClickHouse roles to grant the user. Printable ASCII without whitespace, at most 256 characters, and not a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). The request replaces the whole provider configuration, so omitting this field removes an existing roles claim. */
   rolesClaim?: string | undefined;
 }
-export interface UpdateReplicaAwareRoutingRequest {
-  /** ID of the organization that owns the service. */
-  organizationId: string;
-  /** ID of the service. */
-  serviceId: string;
-  /** Whether replica aware routing is enabled for HTTP connections. Omit to leave unchanged. */
-  httpEnabled?: boolean | undefined;
-  /** Whether replica aware routing is enabled for native protocol connections. Omit to leave unchanged. */
-  nativeEnabled?: boolean | undefined;
-}
-/** Nonempty object mapping configurable setting names to their values. Use DELETE to reset a setting. */
+/** Nonempty object mapping configurable setting names to their values. To reset a setting, list it in `resetSettings` or use DELETE. */
 export type ServiceClickhouseSettingsMap = {
   [key: string]: ServiceClickhouseSettingValue | undefined;
 };
+/** Nonempty list of setting names to reset to their platform default. A setting that is not configured returns no warning; the reset is still applied so it can finish an earlier failed update. */
+export type UpdateServiceClickHouseSettingsRequestResetSettingsList = Array<string>;
 export interface UpdateServiceClickHouseSettingsRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
   /** ID of the service. */
   serviceId: string;
-  settings: ServiceClickhouseSettingsMap;
+  settings?: ServiceClickhouseSettingsMap | undefined;
+  /** Nonempty list of setting names to reset to their platform default. A setting that is not configured returns no warning; the reset is still applied so it can finish an earlier failed update. */
+  resetSettings?: UpdateServiceClickHouseSettingsRequestResetSettingsList | undefined;
 }
-/** Warnings for settings that may have disruptive effects. */
+/** Warnings about how each set setting, and each reset setting that was configured, takes effect. */
 export type ServiceClickhouseSettingsPatchResponseWarningsList =
   Array<ServiceClickhouseSettingWarning>;
 export interface ServiceClickhouseSettingsPatchResponse {
   settings?: ServiceClickhouseSettingsMap | undefined;
-  /** Warnings for settings that may have disruptive effects. */
+  /** Warnings about how each set setting, and each reset setting that was configured, takes effect. */
   warnings?: ServiceClickhouseSettingsPatchResponseWarningsList | undefined;
 }
 export type CreateJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
@@ -264,8 +247,8 @@ export const deleteJwtProvider: API.OperationMethod<
   DeleteJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteJwtProviderRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<DeleteJwtProviderResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteJwtProviderRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<DeleteJwtProviderResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -275,15 +258,15 @@ export const deleteJwtProvider: API.OperationMethod<
 }));
 
 export type DeleteServiceClickHouseSettingError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Reset ClickHouse setting to default **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured is a no-op (200 OK) and returns no warnings. */
+/** Reset ClickHouse setting to default **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Removes a previously-configured ClickHouse setting, reverting its effective value to the platform default. The reset is applied before this endpoint responds, so the response `warnings` describe what happens next and cannot prevent it. To find out beforehand, check the setting's `warning` field in the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) (`GET /v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema`, one entry per setting in `settings`). It says whether changing or resetting the setting triggers a ClickHouse server rollout restart (e.g. `compatibility`, `keep_alive_timeout`, `mark_cache_ram_ratio`) or takes effect after a short delay. When the setting was configured, the response `warnings` repeat that same message. Deleting a setting that was never configured returns 200 OK with no warnings; the settings are still written, so it can finish an earlier failed update. To reset several settings with at most one ClickHouse server rollout restart, list them in `resetSettings` of the [update endpoint](#tag/Service/operation/serviceClickhouseSettingsUpdate). */
 export const deleteServiceClickHouseSetting: API.OperationMethod<
   DeleteServiceClickHouseSettingRequest,
   ServiceClickhouseSettingDeleteResponse,
   DeleteServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -300,7 +283,7 @@ export const getJwtProvider: API.OperationMethod<
   GetJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetJwtProviderRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -308,24 +291,6 @@ export const getJwtProvider: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetJwtProvider",
-}));
-
-export type GetReplicaAwareRoutingError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Get replica aware routing **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns whether replica aware routing (sticky routing) is enabled for HTTP and native connections on the service. */
-export const getReplicaAwareRouting: API.OperationMethod<
-  GetReplicaAwareRoutingRequest,
-  ReplicaAwareRouting,
-  GetReplicaAwareRoutingError,
-  ClickHouseCloudOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetReplicaAwareRoutingRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<ReplicaAwareRouting>,
-  errors: [FeatureUnavailable],
-  serviceErrors: ClickHouseCloudServiceErrors,
-  protocol: ClickHouseCloudProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetReplicaAwareRouting",
 }));
 
 export type GetServiceClickHouseSettingError = FeatureUnavailable | ClickHouseCloudOpError;
@@ -336,8 +301,8 @@ export const getServiceClickHouseSetting: API.OperationMethod<
   GetServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<ServiceClickhouseSetting>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ServiceClickhouseSetting>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -354,8 +319,8 @@ export const getServiceClickHouseSettingsSchema: API.OperationMethod<
   GetServiceClickHouseSettingsSchemaError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
-  output: __S(116, __c14, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -372,8 +337,8 @@ export const listJwtProviders: API.OperationMethod<
   ListJwtProvidersError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListJwtProvidersRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<ListJwtProvidersResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListJwtProvidersRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<ListJwtProvidersResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -390,8 +355,8 @@ export const listServiceClickHouseSettings: API.OperationMethod<
   ListServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -408,7 +373,7 @@ export const updateJwtProvider: API.OperationMethod<
   UpdateJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateJwtProviderRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -418,34 +383,16 @@ export const updateJwtProvider: API.OperationMethod<
   span: "UpdateJwtProvider",
 }));
 
-export type UpdateReplicaAwareRoutingError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Update replica aware routing **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates replica aware routing (sticky routing) for the service. Requires the organization feature to be enabled. Provide at least one of httpEnabled, nativeEnabled; omit a field to leave it unchanged. */
-export const updateReplicaAwareRouting: API.OperationMethod<
-  UpdateReplicaAwareRoutingRequest,
-  ReplicaAwareRouting,
-  UpdateReplicaAwareRoutingError,
-  ClickHouseCloudOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdateReplicaAwareRoutingRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<ReplicaAwareRouting>,
-  errors: [FeatureUnavailable],
-  serviceErrors: ClickHouseCloudServiceErrors,
-  protocol: ClickHouseCloudProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateReplicaAwareRouting",
-}));
-
 export type UpdateServiceClickHouseSettingsError = FeatureUnavailable | ClickHouseCloudOpError;
-/** Update ClickHouse settings **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Updates one or more ClickHouse settings for the service. To reset a setting to its platform default, use the [DELETE single setting](#tag/Service/operation/serviceClickhouseSettingDelete) endpoint. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable. */
+/** Update ClickHouse settings **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Sets and resets ClickHouse settings for the service. `settings` sets values; `resetSettings` reverts the named settings to their platform default. A request must include at least one of them, and a setting cannot appear in both. All changes in one request are applied to the service in a single write, so settings that trigger a ClickHouse server rollout restart cause at most one restart for that write. A name in `resetSettings` that is not configurable returns 400 Bad Request. The response echoes `settings` (omitted when the request only resets) and returns one warning per set setting and per reset setting that was configured. Use the [schema endpoint](#tag/Service/operation/serviceClickhouseSettingsSchemaGet) to discover which settings are configurable. */
 export const updateServiceClickHouseSettings: API.OperationMethod<
   UpdateServiceClickHouseSettingsRequest,
   ServiceClickhouseSettingsPatchResponse,
   UpdateServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c4, 1) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
+  input: __S(18, __c2, 2) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
+  output: __S(19, __c2, 3) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -494,54 +441,16 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          jwtProviderName: S.String.pipe(T.Label()),
-          issuer: S.String,
-          audience: S.String,
-          jwksUrl: S.String,
-          rolesClaim: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJwtProviderRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          httpEnabled: S.optional(S.Boolean),
-          nativeEnabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateReplicaAwareRoutingRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, __S(104, __c13, 0));
+      return S.Record(S.String, __S(72, __c9, 0));
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          settings: __S(32, __c4, 0),
+          settings: S.optional(__S(16, __c2, 0)),
+          resetSettings: S.optional(__S(17, __c2, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -550,16 +459,16 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateServiceClickHouseSettingsRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(32, __c4, 0)),
-          warnings: S.optional(__S(57, __c7, 1)),
+          settings: S.optional(__S(16, __c2, 0)),
+          warnings: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsPatchResponse" });
   }
 }
-function __c5(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -584,7 +493,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteJwtProviderResponse" });
   }
 }
-function __c6(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -603,12 +512,12 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(57, __c7, 1)),
+          warnings: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingDeleteResponse" });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -618,10 +527,10 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingWarning" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(40, __c5, 0));
   }
 }
-function __c8(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -639,35 +548,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetJwtProviderRequest" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/replicaAwareRouting",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetReplicaAwareRoutingRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          httpEnabled: S.Boolean,
-          nativeEnabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "ReplicaAwareRouting" });
-  }
-}
-function __c11(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -685,24 +566,24 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetServiceClickHouseSettingRequest" });
   }
 }
-function __c12(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(104, __c13, 0)),
+          value: S.optional(__S(72, __c9, 0)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSetting" });
   }
 }
-function __c13(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.String, S.Number]);
   }
 }
-function __c14(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -725,23 +606,23 @@ function __c14(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           description: S.optional(S.String),
-          enum: S.optional(__S(113, __c14, 1)),
+          enum: S.optional(__S(81, __c10, 1)),
           warning: S.optional(S.String),
           deprecationNotice: S.optional(S.String),
           example: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingSchemaEntry" });
     case 3:
-      return S.Array(__S(114, __c14, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(115, __c14, 3)),
+          settings: S.optional(__S(83, __c10, 3)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsSchema" });
   }
 }
-function __c15(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -759,12 +640,12 @@ function __c15(j: number): any {
     case 1:
       return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.suspend(() => __S(121, __c15, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(89, __c11, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJwtProvidersResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -780,13 +661,35 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListServiceClickHouseSettingsRequest" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
+      return S.Array(__S(64, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(129, __c16, 1)),
+          settings: S.optional(__S(97, __c12, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsList" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          jwtProviderName: S.String.pipe(T.Label()),
+          issuer: S.String,
+          audience: S.String,
+          jwksUrl: S.String,
+          rolesClaim: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJwtProviderRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

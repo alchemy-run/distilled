@@ -91,12 +91,12 @@ export interface AssetList {
 }
 /** A request to add assets to a group. */
 export interface AddAssetsToGroupRequest {
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. When this value is set to `false` and one of the given assets is already an existing member of the group, the operation fails with an `Already Exists` error. When set to `true` this situation is silently ignored by the server. Default value is `false`. */
   allowExisting?: boolean | undefined;
   /** Required. List of assets to be added. The maximum number of assets that can be added in a single request is 2000. */
   assets?: AssetList | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface AddAssetsProjectsLocationsGroupsRequest extends AddAssetsToGroupRequest {
   /** Required. Group reference. */
@@ -115,19 +115,21 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
+/** Object count. */
+export interface AggregationCount {}
 /** Sum of field values. */
-export interface AggregationSum {}
+export type AggregationSum = AggregationCount;
 export type DoubleList = Array<number>;
 /** Histogram of bucketed assets counts by field value. */
 export interface AggregationHistogram {
@@ -135,44 +137,50 @@ export interface AggregationHistogram {
   lowerBounds?: DoubleList | undefined;
 }
 /** Frequency distribution of all field values. */
-export type AggregationFrequency = AggregationSum;
-/** Object count. */
-export type AggregationCount = AggregationSum;
+export type AggregationFrequency = AggregationCount;
 /** Message describing an aggregation. The message includes the aggregation type, parameters, and the field on which to perform the aggregation. */
 export interface Aggregation {
+  /** Count the number of matching objects. */
+  count?: AggregationCount | undefined;
   /** Sum over a numeric field. */
-  sum?: AggregationSum | undefined;
+  sum?: AggregationCount | undefined;
   /** Creates a bucketed histogram of field values. */
   histogram?: AggregationHistogram | undefined;
   /** Creates a frequency distribution of all field values. */
-  frequency?: AggregationSum | undefined;
+  frequency?: AggregationCount | undefined;
   /** The name of the field on which to aggregate. */
   field?: string | undefined;
-  /** Count the number of matching objects. */
-  count?: AggregationSum | undefined;
 }
 export type AggregationList = Array<Aggregation>;
 /** A request to aggregate one or more values. */
 export interface AggregateAssetsValuesRequest {
   /** Optional. The aggregation will be performed on assets that match the provided filter. */
   filter?: string | undefined;
-  /** Optional. When this value is set to 'true' the response will include all assets, including those that are hidden. */
-  showHidden?: boolean | undefined;
   /** Array of aggregations to perform. Up to 25 aggregations can be defined. */
   aggregations?: AggregationList | undefined;
+  /** Optional. When this value is set to 'true' the response will include all assets, including those that are hidden. */
+  showHidden?: boolean | undefined;
 }
 export interface AggregateValuesProjectsLocationsAssetsRequest extends AggregateAssetsValuesRequest {
   /** Required. Parent value for `AggregateAssetsValuesRequest`. */
   parent: string;
 }
+/** The result of a sum aggregation. */
+export interface AggregationResultSum {
+  value?: number | undefined;
+}
+/** The result of a count aggregation. */
+export interface AggregationResultCount {
+  value?: string | undefined;
+}
 /** A histogram bucket with a lower and upper bound, and a count of items with a field value between those bounds. The lower bound is inclusive and the upper bound is exclusive. Lower bound may be -infinity and upper bound may be infinity. */
 export interface AggregationResultHistogramBucket {
+  /** Count of items in the bucket. */
+  count?: string | undefined;
   /** Upper bound - exclusive. */
   upperBound?: number | undefined;
   /** Lower bound - inclusive. */
   lowerBound?: number | undefined;
-  /** Count of items in the bucket. */
-  count?: string | undefined;
 }
 export type AggregationResultHistogramBucketList = Array<AggregationResultHistogramBucket>;
 /** The result of a bucketed histogram aggregation. */
@@ -185,21 +193,13 @@ export type StringMap = { [key: string]: string | undefined };
 export interface AggregationResultFrequency {
   values?: StringMap | undefined;
 }
-/** The result of a sum aggregation. */
-export interface AggregationResultSum {
-  value?: number | undefined;
-}
-/** The result of a count aggregation. */
-export interface AggregationResultCount {
-  value?: string | undefined;
-}
 /** Message describing a result of an aggregation. */
 export interface AggregationResult {
+  sum?: AggregationResultSum | undefined;
+  count?: AggregationResultCount | undefined;
   histogram?: AggregationResultHistogram | undefined;
   frequency?: AggregationResultFrequency | undefined;
-  sum?: AggregationResultSum | undefined;
   field?: string | undefined;
-  count?: AggregationResultCount | undefined;
 }
 export type AggregationResultList = Array<AggregationResult>;
 /** A response to a request to aggregated assets values. */
@@ -208,11 +208,11 @@ export interface AggregateAssetsValuesResponse {
   results?: AggregationResultList | undefined;
 }
 /** Cascading rule for related logical DBs. */
-export type CascadeLogicalDBsRule = AggregationSum;
+export type CascadeLogicalDBsRule = AggregationCount;
 /** Specifies cascading rules for traversing relations. */
 export interface CascadingRule {
   /** Cascading rule for related logical DBs. */
-  cascadeLogicalDbs?: AggregationSum | undefined;
+  cascadeLogicalDbs?: AggregationCount | undefined;
 }
 export type CascadingRuleList = Array<CascadingRule>;
 /** A request to delete a list of asset. */
@@ -230,6 +230,723 @@ export interface BatchDeleteProjectsLocationsAssetsRequest extends BatchDeleteAs
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type MySqlStorageEngineDetailsEngineEnum =
+  | "ENGINE_UNSPECIFIED"
+  | "INNODB"
+  | "MYISAM"
+  | "MEMORY"
+  | "CSV"
+  | "ARCHIVE"
+  | "BLACKHOLE"
+  | "NDB"
+  | "MERGE"
+  | "FEDERATED"
+  | "EXAMPLE"
+  | "OTHER";
+/** Mysql storage engine tables. */
+export interface MySqlStorageEngineDetails {
+  /** Required. The storage engine. */
+  engine?: MySqlStorageEngineDetailsEngineEnum | (string & {}) | undefined;
+  /** Optional. The number of encrypted tables. */
+  encryptedTableCount?: number | undefined;
+  /** Optional. The number of tables. */
+  tableCount?: number | undefined;
+}
+export type MySqlStorageEngineDetailsList = Array<MySqlStorageEngineDetails>;
+/** Specific details for a Mysql database. */
+export interface MySqlSchemaDetails {
+  /** Optional. Mysql storage engine tables. */
+  storageEngines?: MySqlStorageEngineDetailsList | undefined;
+}
+/** PostgreSql extension. */
+export interface PostgreSqlExtension {
+  /** Required. The extension name. */
+  extension?: string | undefined;
+  /** Required. The extension version. */
+  version?: string | undefined;
+}
+export type PostgreSqlExtensionList = Array<PostgreSqlExtension>;
+/** Specific details for a PostgreSql schema. */
+export interface PostgreSqlSchemaDetails {
+  /** Optional. PostgreSql extensions. */
+  postgresqlExtensions?: PostgreSqlExtensionList | undefined;
+  /** Optional. PostgreSql foreign tables. */
+  foreignTablesCount?: number | undefined;
+}
+/** Specific details for a SqlServer database. */
+export interface SqlServerSchemaDetails {
+  /** Optional. SqlServer number of CLR objects. */
+  clrObjectCount?: number | undefined;
+}
+export type DatabaseObjectsCategoryEnum =
+  | "CATEGORY_UNSPECIFIED"
+  | "TABLE"
+  | "INDEX"
+  | "CONSTRAINTS"
+  | "VIEWS"
+  | "SOURCE_CODE"
+  | "OTHER";
+/** Details of a group of database objects. */
+export interface DatabaseObjects {
+  /** Optional. The category of the objects. */
+  category?: DatabaseObjectsCategoryEnum | (string & {}) | undefined;
+  /** Optional. The number of objects. */
+  count?: string | undefined;
+}
+export type DatabaseObjectsList = Array<DatabaseObjects>;
+/** Details of a database schema. */
+export interface DatabaseSchema {
+  /** Optional. Details of a Mysql schema. */
+  mysql?: MySqlSchemaDetails | undefined;
+  /** Required. The name of the schema. */
+  schemaName?: string | undefined;
+  /** Optional. Details of a PostgreSql schema. */
+  postgresql?: PostgreSqlSchemaDetails | undefined;
+  /** Optional. The total size of tables in bytes. */
+  tablesSizeBytes?: string | undefined;
+  /** Optional. Details of a SqlServer schema. */
+  sqlServer?: SqlServerSchemaDetails | undefined;
+  /** Optional. List of details of objects by category. */
+  objects?: DatabaseObjectsList | undefined;
+}
+export type DatabaseSchemaList = Array<DatabaseSchema>;
+/** The identifiers of the parent database deployment. */
+export interface DatabaseDetailsParentDatabaseDeployment {
+  /** Optional. The parent database deployment generated ID. */
+  generatedId?: string | undefined;
+  /** Optional. The parent database deployment optional manual unique ID set by the user. */
+  manualUniqueId?: string | undefined;
+}
+/** Details of a logical database. */
+export interface DatabaseDetails {
+  /** Optional. The database schemas. */
+  schemas?: DatabaseSchemaList | undefined;
+  /** Required. The parent database deployment that contains the logical database. */
+  parentDatabaseDeployment?: DatabaseDetailsParentDatabaseDeployment | undefined;
+  /** Optional. The allocated storage for the database in bytes. */
+  allocatedStorageBytes?: string | undefined;
+  /** Required. The name of the database. */
+  databaseName?: string | undefined;
+}
+/** Statistical aggregation of samples for a single resource usage. */
+export interface DailyResourceUsageAggregationStats {
+  /** Median usage value. */
+  median?: number | undefined;
+  /** Peak usage value. */
+  peak?: number | undefined;
+  /** 95th percentile usage value. */
+  ninteyFifthPercentile?: number | undefined;
+  /** Average usage value. */
+  average?: number | undefined;
+}
+/** Statistical aggregation of disk usage. */
+export interface DailyResourceUsageAggregationDisk {
+  /** Optional. Disk write I/O operations per second. */
+  writeIops?: DailyResourceUsageAggregationStats | undefined;
+  /** Optional. Disk read I/O operations per second. */
+  readIops?: DailyResourceUsageAggregationStats | undefined;
+  /** Optional. Disk I/O operations per second. */
+  iops?: DailyResourceUsageAggregationStats | undefined;
+}
+/** Statistical aggregation of network usage. */
+export interface DailyResourceUsageAggregationNetwork {
+  /** Network egress in B/s. */
+  egressBps?: DailyResourceUsageAggregationStats | undefined;
+  /** Network ingress in B/s. */
+  ingressBps?: DailyResourceUsageAggregationStats | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Migrationcenter_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** Statistical aggregation of CPU usage. */
+export interface DailyResourceUsageAggregationCPU {
+  /** CPU utilization percentage. */
+  utilizationPercentage?: DailyResourceUsageAggregationStats | undefined;
+}
+/** Statistical aggregation of memory usage. */
+export interface DailyResourceUsageAggregationMemory {
+  /** Memory utilization percentage. */
+  utilizationPercentage?: DailyResourceUsageAggregationStats | undefined;
+}
+/** Usage data aggregation for a single day. */
+export interface DailyResourceUsageAggregation {
+  /** Disk usage. */
+  disk?: DailyResourceUsageAggregationDisk | undefined;
+  /** Network usage. */
+  network?: DailyResourceUsageAggregationNetwork | undefined;
+  /** Aggregation date. Day boundaries are at midnight UTC. */
+  date?: Migrationcenter_Date | undefined;
+  /** CPU usage. */
+  cpu?: DailyResourceUsageAggregationCPU | undefined;
+  /** Memory usage. */
+  memory?: DailyResourceUsageAggregationMemory | undefined;
+}
+export type DailyResourceUsageAggregationList = Array<DailyResourceUsageAggregation>;
+/** Performance data for an asset. */
+export interface AssetPerformanceData {
+  /** Daily resource usage aggregations. Contains all of the data available for an asset, up to the last 420 days. Aggregations are sorted from oldest to most recent. */
+  dailyResourceUsageAggregations?: DailyResourceUsageAggregationList | undefined;
+}
+export type PhysicalPlatformDetailsHyperthreadingEnum =
+  | "HYPERTHREADING_STATUS_UNSPECIFIED"
+  | "HYPERTHREADING_STATUS_DISABLED"
+  | "HYPERTHREADING_STATUS_ENABLED";
+/** Platform specific details for Physical Machines. */
+export interface PhysicalPlatformDetails {
+  /** Whether the machine is hyperthreaded. */
+  hyperthreading?: PhysicalPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
+  /** Free text representation of the machine location. The format of this field should not be relied on. Different machines in the same location may have different string values for this field. */
+  location?: string | undefined;
+}
+export type VmwarePlatformDetailsEsxHyperthreadingEnum =
+  | "HYPERTHREADING_STATUS_UNSPECIFIED"
+  | "HYPERTHREADING_STATUS_DISABLED"
+  | "HYPERTHREADING_STATUS_ENABLED";
+/** VMware specific details. */
+export interface VmwarePlatformDetails {
+  /** Whether the ESX is hyperthreaded. */
+  esxHyperthreading?: VmwarePlatformDetailsEsxHyperthreadingEnum | (string & {}) | undefined;
+  /** Folder name in vCenter where asset resides. */
+  vcenterFolder?: string | undefined;
+  /** VMware os enum - https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html. */
+  osid?: string | undefined;
+  /** vCenter VM ID. */
+  vcenterVmId?: string | undefined;
+  /** ESX version. */
+  esxVersion?: string | undefined;
+  /** vCenter URI used in collection. */
+  vcenterUri?: string | undefined;
+  /** vCenter version. */
+  vcenterVersion?: string | undefined;
+}
+export type AwsEc2PlatformDetailsHyperthreadingEnum =
+  | "HYPERTHREADING_STATUS_UNSPECIFIED"
+  | "HYPERTHREADING_STATUS_DISABLED"
+  | "HYPERTHREADING_STATUS_ENABLED";
+/** AWS EC2 specific details. */
+export interface AwsEc2PlatformDetails {
+  /** AWS platform's machine type label. */
+  machineTypeLabel?: string | undefined;
+  /** Optional. Whether the machine is hyperthreaded. */
+  hyperthreading?: AwsEc2PlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
+  /** The location of the machine in the AWS format. */
+  location?: string | undefined;
+}
+export type AzureVmPlatformDetailsHyperthreadingEnum =
+  | "HYPERTHREADING_STATUS_UNSPECIFIED"
+  | "HYPERTHREADING_STATUS_DISABLED"
+  | "HYPERTHREADING_STATUS_ENABLED";
+/** Azure VM specific details. */
+export interface AzureVmPlatformDetails {
+  /** The location of the machine in the Azure format. */
+  location?: string | undefined;
+  /** Azure platform's provisioning state. */
+  provisioningState?: string | undefined;
+  /** Azure platform's machine type label. */
+  machineTypeLabel?: string | undefined;
+  /** Whether the machine is hyperthreaded. */
+  hyperthreading?: AzureVmPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
+}
+export type GenericPlatformDetailsHyperthreadingEnum =
+  | "HYPERTHREADING_STATUS_UNSPECIFIED"
+  | "HYPERTHREADING_STATUS_DISABLED"
+  | "HYPERTHREADING_STATUS_ENABLED";
+/** Generic platform details. */
+export interface GenericPlatformDetails {
+  /** Free text representation of the machine location. The format of this field should not be relied on. Different VMs in the same location may have different string values for this field. */
+  location?: string | undefined;
+  /** Whether the machine is hyperthreaded. */
+  hyperthreading?: GenericPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
+}
+/** Information about the platform. */
+export interface PlatformDetails {
+  /** Physical machines platform details. */
+  physicalDetails?: PhysicalPlatformDetails | undefined;
+  /** VMware specific details. */
+  vmwareDetails?: VmwarePlatformDetails | undefined;
+  /** AWS EC2 specific details. */
+  awsEc2Details?: AwsEc2PlatformDetails | undefined;
+  /** Azure VM specific details. */
+  azureVmDetails?: AzureVmPlatformDetails | undefined;
+  /** Generic platform details. */
+  genericDetails?: GenericPlatformDetails | undefined;
+}
+export type NetworkAddressAssignmentEnum =
+  | "ADDRESS_ASSIGNMENT_UNSPECIFIED"
+  | "ADDRESS_ASSIGNMENT_STATIC"
+  | "ADDRESS_ASSIGNMENT_DHCP";
+/** Details of network address. */
+export interface NetworkAddress {
+  /** Fully qualified domain name. */
+  fqdn?: string | undefined;
+  /** Broadcast address. */
+  bcast?: string | undefined;
+  /** Whether DHCP is used to assign addresses. */
+  assignment?: NetworkAddressAssignmentEnum | (string & {}) | undefined;
+  /** Subnet mask. */
+  subnetMask?: string | undefined;
+  /** Assigned or configured IP Address. */
+  ipAddress?: string | undefined;
+}
+export type NetworkAddressList_ = Array<NetworkAddress>;
+/** List of allocated/assigned network addresses. */
+export interface NetworkAddressList {
+  /** Network address entries. */
+  entries?: NetworkAddressList_ | undefined;
+}
+/** Details of network adapter. */
+export interface NetworkAdapterDetails {
+  /** NetworkAddressList */
+  addresses?: NetworkAddressList | undefined;
+  /** Network adapter type (e.g. VMXNET3). */
+  adapterType?: string | undefined;
+  /** MAC address. */
+  macAddress?: string | undefined;
+}
+export type NetworkAdapterDetailsList = Array<NetworkAdapterDetails>;
+/** List of network adapters. */
+export interface NetworkAdapterList {
+  /** Network adapter entries. */
+  entries?: NetworkAdapterDetailsList | undefined;
+}
+/** Details of network adapters and settings. */
+export interface MachineNetworkDetails {
+  /** List of network adapters. */
+  adapters?: NetworkAdapterList | undefined;
+  /** The public IP address of the machine. */
+  publicIpAddress?: string | undefined;
+  /** The primary IP address of the machine. */
+  primaryIpAddress?: string | undefined;
+  /** Optional. Default gateway address. */
+  defaultGateway?: string | undefined;
+  /** MAC address of the machine. This property is used to uniqly identify the machine. */
+  primaryMacAddress?: string | undefined;
+}
+/** Disk Partition details. */
+export interface DiskPartition {
+  /** Mount point (Linux/Windows) or drive letter (Windows). */
+  mountPoint?: string | undefined;
+  /** Partition type. */
+  type?: string | undefined;
+  /** Partition UUID. */
+  uuid?: string | undefined;
+  /** Partition capacity. */
+  capacityBytes?: string | undefined;
+  /** Sub-partitions. */
+  subPartitions?: DiskPartitionList | undefined;
+  /** Partition free space. */
+  freeBytes?: string | undefined;
+  /** Partition file system. */
+  fileSystem?: string | undefined;
+}
+export type DiskPartitionList_ = Array<DiskPartition>;
+/** Disk partition list. */
+export interface DiskPartitionList {
+  /** Partition entries. */
+  entries?: DiskPartitionList_ | undefined;
+}
+/** Disk partition details. */
+export interface DiskPartitionDetails {
+  /** Optional. List of partitions. */
+  partitions?: DiskPartitionList | undefined;
+  /** Output only. Total capacity of all partitions. */
+  totalCapacityBytes?: string | undefined;
+  /** Output only. Total free space of all partitions. */
+  freeSpaceBytes?: string | undefined;
+}
+export type GuestOsDetailsFamilyEnum =
+  | "OS_FAMILY_UNKNOWN"
+  | "OS_FAMILY_WINDOWS"
+  | "OS_FAMILY_LINUX"
+  | "OS_FAMILY_UNIX";
+/** Guest OS running process details. */
+export interface RunningProcess {
+  /** Process extended attributes. */
+  attributes?: StringMap | undefined;
+  /** Process binary path. */
+  exePath?: string | undefined;
+  /** User running the process. */
+  user?: string | undefined;
+  /** Process ID. */
+  pid?: string | undefined;
+  /** Process full command line. */
+  cmdline?: string | undefined;
+}
+export type RunningProcessList_ = Array<RunningProcess>;
+/** List of running guest OS processes. */
+export interface RunningProcessList {
+  /** Running process entries. */
+  entries?: RunningProcessList_ | undefined;
+}
+export type RunningServiceStartModeEnum =
+  | "START_MODE_UNSPECIFIED"
+  | "BOOT"
+  | "SYSTEM"
+  | "AUTO"
+  | "MANUAL"
+  | "DISABLED";
+export type RunningServiceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "PAUSED" | "STOPPED";
+/** Guest OS running service details. */
+export interface RunningService {
+  /** Service command line. */
+  cmdline?: string | undefined;
+  /** Service pid. */
+  pid?: string | undefined;
+  /** Service start mode (OS-agnostic). */
+  startMode?: RunningServiceStartModeEnum | (string & {}) | undefined;
+  /** Service binary path. */
+  exePath?: string | undefined;
+  /** Service name. */
+  serviceName?: string | undefined;
+  /** Service state (OS-agnostic). */
+  state?: RunningServiceStateEnum | (string & {}) | undefined;
+}
+export type RunningServiceList_ = Array<RunningService>;
+/** List of running guest OS services. */
+export interface RunningServiceList {
+  /** Running service entries. */
+  entries?: RunningServiceList_ | undefined;
+}
+export type NetworkConnectionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "OPENING"
+  | "OPEN"
+  | "LISTEN"
+  | "CLOSING"
+  | "CLOSED";
+export interface NetworkConnection {
+  /** Remote IP address. */
+  remoteIpAddress?: string | undefined;
+  /** Local IP address. */
+  localIpAddress?: string | undefined;
+  /** Network connection state. */
+  state?: NetworkConnectionStateEnum | (string & {}) | undefined;
+  /** Process ID. */
+  pid?: string | undefined;
+  /** Local port. */
+  localPort?: number | undefined;
+  /** Connection protocol (e.g. TCP/UDP). */
+  protocol?: string | undefined;
+  /** Remote port. */
+  remotePort?: number | undefined;
+  /** Process or service name. */
+  processName?: string | undefined;
+}
+export type NetworkConnectionList_ = Array<NetworkConnection>;
+/** Network connection list. */
+export interface NetworkConnectionList {
+  /** Network connection entries. */
+  entries?: NetworkConnectionList_ | undefined;
+}
+/** Runtime networking information. */
+export interface RuntimeNetworkInfo {
+  /** Network connections. */
+  connections?: NetworkConnectionList | undefined;
+  /** Time of the last network scan. */
+  scanTime?: string | undefined;
+}
+/** Open file Information. */
+export interface OpenFileDetails {
+  /** Opened file command. */
+  command?: string | undefined;
+  /** Opened file file path. */
+  filePath?: string | undefined;
+  /** Opened file user. */
+  user?: string | undefined;
+  /** Opened file file type. */
+  fileType?: string | undefined;
+}
+export type OpenFileDetailsList = Array<OpenFileDetails>;
+/** Open file list. */
+export interface OpenFileList {
+  /** Open file details entries. */
+  entries?: OpenFileDetailsList | undefined;
+}
+/** Guest installed application information. */
+export interface GuestInstalledApplication {
+  /** License strings associated with the installed application. */
+  licenses?: StringList | undefined;
+  /** Installed application name. */
+  applicationName?: string | undefined;
+  /** Installed application version. */
+  version?: string | undefined;
+  /** Source path. */
+  path?: string | undefined;
+  /** Installed application vendor. */
+  vendor?: string | undefined;
+  /** The time when the application was installed. */
+  installTime?: string | undefined;
+}
+export type GuestInstalledApplicationList_ = Array<GuestInstalledApplication>;
+/** Guest installed application list. */
+export interface GuestInstalledApplicationList {
+  /** Application entries. */
+  entries?: GuestInstalledApplicationList_ | undefined;
+}
+/** Guest OS runtime information. */
+export interface GuestRuntimeDetails {
+  /** Running processes. */
+  processes?: RunningProcessList | undefined;
+  /** Running background services. */
+  services?: RunningServiceList | undefined;
+  /** Runtime network information (connections, ports). */
+  network?: RuntimeNetworkInfo | undefined;
+  /** Last time the OS was booted. */
+  lastBootTime?: string | undefined;
+  /** Open files information. */
+  openFileList?: OpenFileList | undefined;
+  /** Installed applications information. */
+  installedApps?: GuestInstalledApplicationList | undefined;
+  /** Domain, e.g. c.stratozone-development.internal. */
+  domain?: string | undefined;
+  /** Machine name. */
+  machineName?: string | undefined;
+}
+/** Single fstab entry. */
+export interface FstabEntry {
+  /** Mount options associated with the filesystem. */
+  mntops?: string | undefined;
+  /** The block special device or remote filesystem to be mounted. */
+  spec?: string | undefined;
+  /** The mount point for the filesystem. */
+  file?: string | undefined;
+  /** Used by the fsck(8) program to determine the order in which filesystem checks are done at reboot time. */
+  passno?: number | undefined;
+  /** The type of the filesystem. */
+  vfstype?: string | undefined;
+  /** Used by dump to determine which filesystems need to be dumped. */
+  freq?: number | undefined;
+}
+export type FstabEntryList_ = Array<FstabEntry>;
+/** Fstab content. */
+export interface FstabEntryList {
+  /** Fstab entries. */
+  entries?: FstabEntryList_ | undefined;
+}
+export type GuestConfigDetailsSelinuxModeEnum =
+  | "SE_LINUX_MODE_UNSPECIFIED"
+  | "SE_LINUX_MODE_DISABLED"
+  | "SE_LINUX_MODE_PERMISSIVE"
+  | "SE_LINUX_MODE_ENFORCING";
+/** NFS export. */
+export interface NfsExport {
+  /** The directory being exported. */
+  exportDirectory?: string | undefined;
+  /** The hosts or networks to which the export is being shared. */
+  hosts?: StringList | undefined;
+}
+export type NfsExportList_ = Array<NfsExport>;
+/** NFS exports. */
+export interface NfsExportList {
+  /** NFS export entries. */
+  entries?: NfsExportList_ | undefined;
+}
+/** Single /etc/hosts entry. */
+export interface HostsEntry {
+  /** IP (raw, IPv4/6 agnostic). */
+  ip?: string | undefined;
+  /** List of host names / aliases. */
+  hostNames?: StringList | undefined;
+}
+export type HostsEntryList_ = Array<HostsEntry>;
+/** Hosts content. */
+export interface HostsEntryList {
+  /** Hosts entries. */
+  entries?: HostsEntryList_ | undefined;
+}
+/** Guest OS config information. */
+export interface GuestConfigDetails {
+  /** OS issue (typically /etc/issue in Linux). */
+  issue?: string | undefined;
+  /** Mount list (Linux fstab). */
+  fstab?: FstabEntryList | undefined;
+  /** Security-Enhanced Linux (SELinux) mode. */
+  selinuxMode?: GuestConfigDetailsSelinuxModeEnum | (string & {}) | undefined;
+  /** NFS exports. */
+  nfsExports?: NfsExportList | undefined;
+  /** Hosts file (/etc/hosts). */
+  hosts?: HostsEntryList | undefined;
+}
+/** Information from Guest-level collections. */
+export interface GuestOsDetails {
+  /** What family the OS belong to, if known. */
+  family?: GuestOsDetailsFamilyEnum | (string & {}) | undefined;
+  /** Runtime information. */
+  runtime?: GuestRuntimeDetails | undefined;
+  /** OS and app configuration. */
+  config?: GuestConfigDetails | undefined;
+  /** The version of the operating system. */
+  version?: string | undefined;
+  /** The name of the operating system. */
+  osName?: string | undefined;
+}
+/** Details about the BIOS. */
+export interface BiosDetails {
+  /** BIOS ID. */
+  id?: string | undefined;
+  /** SMBIOS UUID. */
+  smbiosUuid?: string | undefined;
+  /** BIOS version. */
+  version?: string | undefined;
+  /** BIOS manufacturer. */
+  manufacturer?: string | undefined;
+  /** BIOS release date. */
+  releaseDate?: Migrationcenter_Date | undefined;
+  /** BIOS name. This fields is deprecated. Please use the `id` field instead. */
+  biosName?: string | undefined;
+}
+export type MachineArchitectureDetailsFirmwareTypeEnum =
+  | "FIRMWARE_TYPE_UNSPECIFIED"
+  | "BIOS"
+  | "EFI";
+export type MachineArchitectureDetailsHyperthreadingEnum =
+  | "CPU_HYPER_THREADING_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+/** Details of the machine architecture. */
+export interface MachineArchitectureDetails {
+  /** Deprecated: use MachineDetails.core_count instead. Number of CPU threads allocated to the machine. */
+  cpuThreadCount?: number | undefined;
+  /** Hardware vendor. */
+  vendor?: string | undefined;
+  /** BIOS Details. */
+  bios?: BiosDetails | undefined;
+  /** Firmware type. */
+  firmwareType?: MachineArchitectureDetailsFirmwareTypeEnum | (string & {}) | undefined;
+  /** CPU architecture, e.g., "x64-based PC", "x86_64", "i686" etc. */
+  cpuArchitecture?: string | undefined;
+  /** CPU hyper-threading support. */
+  hyperthreading?: MachineArchitectureDetailsHyperthreadingEnum | (string & {}) | undefined;
+  /** Optional. CPU manufacturer, e.g., "Intel", "AMD". */
+  cpuManufacturer?: string | undefined;
+  /** Number of processor sockets allocated to the machine. */
+  cpuSocketCount?: number | undefined;
+  /** CPU name, e.g., "Intel Xeon E5-2690", "AMD EPYC 7571" etc. */
+  cpuName?: string | undefined;
+}
+export type VmwareDiskConfigBackingTypeEnum =
+  | "BACKING_TYPE_UNSPECIFIED"
+  | "BACKING_TYPE_FLAT_V1"
+  | "BACKING_TYPE_FLAT_V2"
+  | "BACKING_TYPE_PMEM"
+  | "BACKING_TYPE_RDM_V1"
+  | "BACKING_TYPE_RDM_V2"
+  | "BACKING_TYPE_SESPARSE"
+  | "BACKING_TYPE_SESPARSE_V1"
+  | "BACKING_TYPE_SESPARSE_V2";
+export type VmwareDiskConfigVmdkModeEnum =
+  | "VMDK_MODE_UNSPECIFIED"
+  | "DEPENDENT"
+  | "INDEPENDENT_PERSISTENT"
+  | "INDEPENDENT_NONPERSISTENT";
+export type VmwareDiskConfigRdmCompatibilityEnum =
+  | "RDM_COMPATIBILITY_UNSPECIFIED"
+  | "PHYSICAL_COMPATIBILITY"
+  | "VIRTUAL_COMPATIBILITY";
+/** VMware disk config details. */
+export interface VmwareDiskConfig {
+  /** VMDK backing type. */
+  backingType?: VmwareDiskConfigBackingTypeEnum | (string & {}) | undefined;
+  /** Is VMDK shared with other VMs. */
+  shared?: boolean | undefined;
+  /** VMDK disk mode. */
+  vmdkMode?: VmwareDiskConfigVmdkModeEnum | (string & {}) | undefined;
+  /** RDM compatibility mode. */
+  rdmCompatibility?: VmwareDiskConfigRdmCompatibilityEnum | (string & {}) | undefined;
+}
+export type DiskEntryInterfaceTypeEnum =
+  | "INTERFACE_TYPE_UNSPECIFIED"
+  | "IDE"
+  | "SATA"
+  | "SAS"
+  | "SCSI"
+  | "NVME"
+  | "FC"
+  | "ISCSI";
+/** Single disk entry. */
+export interface DiskEntry {
+  /** Disk free space. */
+  freeBytes?: string | undefined;
+  /** Disk hardware address (e.g. 0:1 for SCSI). */
+  hwAddress?: string | undefined;
+  /** VMware disk details. */
+  vmware?: VmwareDiskConfig | undefined;
+  /** Disks interface type. */
+  interfaceType?: DiskEntryInterfaceTypeEnum | (string & {}) | undefined;
+  /** Partition layout. */
+  partitions?: DiskPartitionList | undefined;
+  /** Disk label. */
+  diskLabel?: string | undefined;
+  /** Disk label type (e.g. BIOS/GPT) */
+  diskLabelType?: string | undefined;
+  /** Disk capacity. */
+  capacityBytes?: string | undefined;
+}
+export type DiskEntryList_ = Array<DiskEntry>;
+/** VM disks. */
+export interface DiskEntryList {
+  /** Disk entries. */
+  entries?: DiskEntryList_ | undefined;
+}
+/** Details of machine disks. */
+export interface MachineDiskDetails {
+  /** Disk total Capacity. */
+  totalCapacityBytes?: string | undefined;
+  /** Total disk free space. */
+  totalFreeBytes?: string | undefined;
+  /** List of disks. */
+  disks?: DiskEntryList | undefined;
+}
+export type MachineDetailsPowerStateEnum =
+  | "POWER_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "ACTIVE"
+  | "SUSPENDING"
+  | "SUSPENDED"
+  | "DELETING"
+  | "DELETED";
+/** Details of a machine. */
+export interface MachineDetails {
+  /** Platform specific information. */
+  platform?: PlatformDetails | undefined;
+  /** Network details. */
+  network?: MachineNetworkDetails | undefined;
+  /** Number of logical CPU cores in the machine. Must be non-negative. */
+  coreCount?: number | undefined;
+  /** Optional. Disk partitions details. Note: Partitions are not necessarily mounted on local disks and therefore might not have a one-to-one correspondence with local disks. */
+  diskPartitions?: DiskPartitionDetails | undefined;
+  /** Guest OS information. */
+  guestOs?: GuestOsDetails | undefined;
+  /** Architecture details (vendor, CPU architecture). */
+  architecture?: MachineArchitectureDetails | undefined;
+  /** Machine unique identifier. */
+  uuid?: string | undefined;
+  /** The amount of memory in the machine. Must be non-negative. */
+  memoryMb?: number | undefined;
+  /** Machine creation time. */
+  createTime?: string | undefined;
+  /** Disk details. */
+  disks?: MachineDiskDetails | undefined;
+  /** Machine name. */
+  machineName?: string | undefined;
+  /** Power state of the machine. */
+  powerState?: MachineDetailsPowerStateEnum | (string & {}) | undefined;
+}
+/** A generic insight about an asset. */
+export interface GenericInsight {
+  /** Output only. Represents a globally unique message id for this insight, can be used for localization purposes, in case message_code is not yet known by the client use default_message instead. */
+  messageId?: string | undefined;
+  /** Output only. In case message_code is not yet known by the client default_message will be the message to be used instead. */
+  defaultMessage?: string | undefined;
+  /** Output only. Additional information about the insight, each entry can be a logical entry and must make sense if it is displayed with line breaks between each entry. Text can contain md style links. */
+  additionalInformation?: StringList | undefined;
+}
 export type FitDescriptorFitLevelEnum =
   | "FIT_LEVEL_UNSPECIFIED"
   | "FIT"
@@ -255,18 +972,18 @@ export interface ComputeStorageDescriptor {
 export type ComputeStorageDescriptorList = Array<ComputeStorageDescriptor>;
 /** Compute Engine target shape descriptor. */
 export interface ComputeEngineShapeDescriptor {
-  /** Number of physical cores. */
-  physicalCoreCount?: number | undefined;
   /** Output only. Number of logical cores. */
   logicalCoreCount?: number | undefined;
   /** Output only. Compute Engine machine type. */
   machineType?: string | undefined;
-  /** Output only. Compute Engine machine series. */
-  series?: string | undefined;
   /** Memory in mebibytes. */
   memoryMb?: number | undefined;
+  /** Output only. Compute Engine machine series. */
+  series?: string | undefined;
   /** Output only. Compute Engine storage. Never empty. */
   storage?: ComputeStorageDescriptorList | undefined;
+  /** Number of physical cores. */
+  physicalCoreCount?: number | undefined;
 }
 /** Compute engine migration target. */
 export interface ComputeEngineMigrationTarget {
@@ -280,848 +997,167 @@ export interface MigrationInsight {
   /** Output only. A Google Compute Engine target. */
   computeEngineTarget?: ComputeEngineMigrationTarget | undefined;
 }
-/** A generic insight about an asset. */
-export interface GenericInsight {
-  /** Output only. Represents a globally unique message id for this insight, can be used for localization purposes, in case message_code is not yet known by the client use default_message instead. */
-  messageId?: string | undefined;
-  /** Output only. Additional information about the insight, each entry can be a logical entry and must make sense if it is displayed with line breaks between each entry. Text can contain md style links. */
-  additionalInformation?: StringList | undefined;
-  /** Output only. In case message_code is not yet known by the client default_message will be the message to be used instead. */
-  defaultMessage?: string | undefined;
-}
 /** An insight about an asset. */
 export interface Insight {
-  /** Output only. An insight about potential migrations for an asset. */
-  migrationInsight?: MigrationInsight | undefined;
   /** Output only. A generic insight about an asset. */
   genericInsight?: GenericInsight | undefined;
+  /** Output only. An insight about potential migrations for an asset. */
+  migrationInsight?: MigrationInsight | undefined;
 }
 export type InsightList_ = Array<Insight>;
 /** Message containing insights list. */
 export interface InsightList {
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
   /** Output only. Insights of the list. */
   insights?: InsightList_ | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
 }
-/** The identifiers of the parent database deployment. */
-export interface DatabaseDetailsParentDatabaseDeployment {
-  /** Optional. The parent database deployment generated ID. */
-  generatedId?: string | undefined;
-  /** Optional. The parent database deployment optional manual unique ID set by the user. */
-  manualUniqueId?: string | undefined;
-}
-/** Specific details for a SqlServer database. */
-export interface SqlServerSchemaDetails {
-  /** Optional. SqlServer number of CLR objects. */
-  clrObjectCount?: number | undefined;
-}
-export type MySqlStorageEngineDetailsEngineEnum =
-  | "ENGINE_UNSPECIFIED"
-  | "INNODB"
-  | "MYISAM"
-  | "MEMORY"
-  | "CSV"
-  | "ARCHIVE"
-  | "BLACKHOLE"
-  | "NDB"
-  | "MERGE"
-  | "FEDERATED"
-  | "EXAMPLE"
-  | "OTHER";
-/** Mysql storage engine tables. */
-export interface MySqlStorageEngineDetails {
-  /** Optional. The number of encrypted tables. */
-  encryptedTableCount?: number | undefined;
-  /** Required. The storage engine. */
-  engine?: MySqlStorageEngineDetailsEngineEnum | (string & {}) | undefined;
-  /** Optional. The number of tables. */
-  tableCount?: number | undefined;
-}
-export type MySqlStorageEngineDetailsList = Array<MySqlStorageEngineDetails>;
-/** Specific details for a Mysql database. */
-export interface MySqlSchemaDetails {
-  /** Optional. Mysql storage engine tables. */
-  storageEngines?: MySqlStorageEngineDetailsList | undefined;
-}
-export type DatabaseObjectsCategoryEnum =
-  | "CATEGORY_UNSPECIFIED"
-  | "TABLE"
-  | "INDEX"
-  | "CONSTRAINTS"
-  | "VIEWS"
-  | "SOURCE_CODE"
-  | "OTHER";
-/** Details of a group of database objects. */
-export interface DatabaseObjects {
-  /** Optional. The category of the objects. */
-  category?: DatabaseObjectsCategoryEnum | (string & {}) | undefined;
-  /** Optional. The number of objects. */
-  count?: string | undefined;
-}
-export type DatabaseObjectsList = Array<DatabaseObjects>;
-/** PostgreSql extension. */
-export interface PostgreSqlExtension {
-  /** Required. The extension version. */
-  version?: string | undefined;
-  /** Required. The extension name. */
-  extension?: string | undefined;
-}
-export type PostgreSqlExtensionList = Array<PostgreSqlExtension>;
-/** Specific details for a PostgreSql schema. */
-export interface PostgreSqlSchemaDetails {
-  /** Optional. PostgreSql extensions. */
-  postgresqlExtensions?: PostgreSqlExtensionList | undefined;
-  /** Optional. PostgreSql foreign tables. */
-  foreignTablesCount?: number | undefined;
-}
-/** Details of a database schema. */
-export interface DatabaseSchema {
-  /** Required. The name of the schema. */
-  schemaName?: string | undefined;
-  /** Optional. Details of a SqlServer schema. */
-  sqlServer?: SqlServerSchemaDetails | undefined;
-  /** Optional. Details of a Mysql schema. */
-  mysql?: MySqlSchemaDetails | undefined;
-  /** Optional. List of details of objects by category. */
-  objects?: DatabaseObjectsList | undefined;
-  /** Optional. Details of a PostgreSql schema. */
-  postgresql?: PostgreSqlSchemaDetails | undefined;
-  /** Optional. The total size of tables in bytes. */
-  tablesSizeBytes?: string | undefined;
-}
-export type DatabaseSchemaList = Array<DatabaseSchema>;
-/** Details of a logical database. */
-export interface DatabaseDetails {
-  /** Optional. The allocated storage for the database in bytes. */
-  allocatedStorageBytes?: string | undefined;
-  /** Required. The name of the database. */
-  databaseName?: string | undefined;
-  /** Required. The parent database deployment that contains the logical database. */
-  parentDatabaseDeployment?: DatabaseDetailsParentDatabaseDeployment | undefined;
-  /** Optional. The database schemas. */
-  schemas?: DatabaseSchemaList | undefined;
-}
-export type GuestOsDetailsFamilyEnum =
-  | "OS_FAMILY_UNKNOWN"
-  | "OS_FAMILY_WINDOWS"
-  | "OS_FAMILY_LINUX"
-  | "OS_FAMILY_UNIX";
-/** Single /etc/hosts entry. */
-export interface HostsEntry {
-  /** List of host names / aliases. */
-  hostNames?: StringList | undefined;
-  /** IP (raw, IPv4/6 agnostic). */
-  ip?: string | undefined;
-}
-export type HostsEntryList_ = Array<HostsEntry>;
-/** Hosts content. */
-export interface HostsEntryList {
-  /** Hosts entries. */
-  entries?: HostsEntryList_ | undefined;
-}
-/** Single fstab entry. */
-export interface FstabEntry {
-  /** Mount options associated with the filesystem. */
-  mntops?: string | undefined;
-  /** The block special device or remote filesystem to be mounted. */
-  spec?: string | undefined;
-  /** The mount point for the filesystem. */
-  file?: string | undefined;
-  /** The type of the filesystem. */
-  vfstype?: string | undefined;
-  /** Used by dump to determine which filesystems need to be dumped. */
-  freq?: number | undefined;
-  /** Used by the fsck(8) program to determine the order in which filesystem checks are done at reboot time. */
-  passno?: number | undefined;
-}
-export type FstabEntryList_ = Array<FstabEntry>;
-/** Fstab content. */
-export interface FstabEntryList {
-  /** Fstab entries. */
-  entries?: FstabEntryList_ | undefined;
-}
-export type GuestConfigDetailsSelinuxModeEnum =
-  | "SE_LINUX_MODE_UNSPECIFIED"
-  | "SE_LINUX_MODE_DISABLED"
-  | "SE_LINUX_MODE_PERMISSIVE"
-  | "SE_LINUX_MODE_ENFORCING";
-/** NFS export. */
-export interface NfsExport {
-  /** The hosts or networks to which the export is being shared. */
-  hosts?: StringList | undefined;
-  /** The directory being exported. */
-  exportDirectory?: string | undefined;
-}
-export type NfsExportList_ = Array<NfsExport>;
-/** NFS exports. */
-export interface NfsExportList {
-  /** NFS export entries. */
-  entries?: NfsExportList_ | undefined;
-}
-/** Guest OS config information. */
-export interface GuestConfigDetails {
-  /** Hosts file (/etc/hosts). */
-  hosts?: HostsEntryList | undefined;
-  /** Mount list (Linux fstab). */
-  fstab?: FstabEntryList | undefined;
-  /** OS issue (typically /etc/issue in Linux). */
-  issue?: string | undefined;
-  /** Security-Enhanced Linux (SELinux) mode. */
-  selinuxMode?: GuestConfigDetailsSelinuxModeEnum | (string & {}) | undefined;
-  /** NFS exports. */
-  nfsExports?: NfsExportList | undefined;
-}
-export type RunningServiceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "PAUSED" | "STOPPED";
-export type RunningServiceStartModeEnum =
-  | "START_MODE_UNSPECIFIED"
-  | "BOOT"
-  | "SYSTEM"
-  | "AUTO"
-  | "MANUAL"
-  | "DISABLED";
-/** Guest OS running service details. */
-export interface RunningService {
-  /** Service binary path. */
-  exePath?: string | undefined;
-  /** Service command line. */
-  cmdline?: string | undefined;
-  /** Service pid. */
-  pid?: string | undefined;
-  /** Service state (OS-agnostic). */
-  state?: RunningServiceStateEnum | (string & {}) | undefined;
-  /** Service name. */
-  serviceName?: string | undefined;
-  /** Service start mode (OS-agnostic). */
-  startMode?: RunningServiceStartModeEnum | (string & {}) | undefined;
-}
-export type RunningServiceList_ = Array<RunningService>;
-/** List of running guest OS services. */
-export interface RunningServiceList {
-  /** Running service entries. */
-  entries?: RunningServiceList_ | undefined;
-}
-/** Guest installed application information. */
-export interface GuestInstalledApplication {
-  /** Installed application vendor. */
-  vendor?: string | undefined;
-  /** Installed application version. */
-  version?: string | undefined;
-  /** License strings associated with the installed application. */
-  licenses?: StringList | undefined;
-  /** Source path. */
-  path?: string | undefined;
-  /** Installed application name. */
-  applicationName?: string | undefined;
-  /** The time when the application was installed. */
-  installTime?: string | undefined;
-}
-export type GuestInstalledApplicationList_ = Array<GuestInstalledApplication>;
-/** Guest installed application list. */
-export interface GuestInstalledApplicationList {
-  /** Application entries. */
-  entries?: GuestInstalledApplicationList_ | undefined;
-}
-/** Guest OS running process details. */
-export interface RunningProcess {
-  /** User running the process. */
-  user?: string | undefined;
-  /** Process ID. */
-  pid?: string | undefined;
-  /** Process binary path. */
-  exePath?: string | undefined;
-  /** Process full command line. */
-  cmdline?: string | undefined;
-  /** Process extended attributes. */
-  attributes?: StringMap | undefined;
-}
-export type RunningProcessList_ = Array<RunningProcess>;
-/** List of running guest OS processes. */
-export interface RunningProcessList {
-  /** Running process entries. */
-  entries?: RunningProcessList_ | undefined;
-}
-export type NetworkConnectionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "OPENING"
-  | "OPEN"
-  | "LISTEN"
-  | "CLOSING"
-  | "CLOSED";
-export interface NetworkConnection {
-  /** Local port. */
-  localPort?: number | undefined;
-  /** Connection protocol (e.g. TCP/UDP). */
-  protocol?: string | undefined;
-  /** Remote IP address. */
-  remoteIpAddress?: string | undefined;
-  /** Process ID. */
-  pid?: string | undefined;
-  /** Process or service name. */
-  processName?: string | undefined;
-  /** Network connection state. */
-  state?: NetworkConnectionStateEnum | (string & {}) | undefined;
-  /** Local IP address. */
-  localIpAddress?: string | undefined;
-  /** Remote port. */
-  remotePort?: number | undefined;
-}
-export type NetworkConnectionList_ = Array<NetworkConnection>;
-/** Network connection list. */
-export interface NetworkConnectionList {
-  /** Network connection entries. */
-  entries?: NetworkConnectionList_ | undefined;
-}
-/** Runtime networking information. */
-export interface RuntimeNetworkInfo {
-  /** Time of the last network scan. */
-  scanTime?: string | undefined;
-  /** Network connections. */
-  connections?: NetworkConnectionList | undefined;
-}
-/** Open file Information. */
-export interface OpenFileDetails {
-  /** Opened file file path. */
-  filePath?: string | undefined;
-  /** Opened file command. */
-  command?: string | undefined;
-  /** Opened file file type. */
-  fileType?: string | undefined;
-  /** Opened file user. */
-  user?: string | undefined;
-}
-export type OpenFileDetailsList = Array<OpenFileDetails>;
-/** Open file list. */
-export interface OpenFileList {
-  /** Open file details entries. */
-  entries?: OpenFileDetailsList | undefined;
-}
-/** Guest OS runtime information. */
-export interface GuestRuntimeDetails {
-  /** Domain, e.g. c.stratozone-development.internal. */
-  domain?: string | undefined;
-  /** Machine name. */
-  machineName?: string | undefined;
-  /** Running background services. */
-  services?: RunningServiceList | undefined;
-  /** Installed applications information. */
-  installedApps?: GuestInstalledApplicationList | undefined;
-  /** Last time the OS was booted. */
-  lastBootTime?: string | undefined;
-  /** Running processes. */
-  processes?: RunningProcessList | undefined;
-  /** Runtime network information (connections, ports). */
-  network?: RuntimeNetworkInfo | undefined;
-  /** Open files information. */
-  openFileList?: OpenFileList | undefined;
-}
-/** Information from Guest-level collections. */
-export interface GuestOsDetails {
-  /** The version of the operating system. */
-  version?: string | undefined;
-  /** The name of the operating system. */
-  osName?: string | undefined;
-  /** What family the OS belong to, if known. */
-  family?: GuestOsDetailsFamilyEnum | (string & {}) | undefined;
-  /** OS and app configuration. */
-  config?: GuestConfigDetails | undefined;
-  /** Runtime information. */
-  runtime?: GuestRuntimeDetails | undefined;
-}
-/** Disk Partition details. */
-export interface DiskPartition {
-  /** Partition type. */
-  type?: string | undefined;
-  /** Partition file system. */
-  fileSystem?: string | undefined;
-  /** Partition UUID. */
-  uuid?: string | undefined;
-  /** Partition capacity. */
-  capacityBytes?: string | undefined;
-  /** Partition free space. */
-  freeBytes?: string | undefined;
-  /** Mount point (Linux/Windows) or drive letter (Windows). */
-  mountPoint?: string | undefined;
-  /** Sub-partitions. */
-  subPartitions?: DiskPartitionList | undefined;
-}
-export type DiskPartitionList_ = Array<DiskPartition>;
-/** Disk partition list. */
-export interface DiskPartitionList {
-  /** Partition entries. */
-  entries?: DiskPartitionList_ | undefined;
-}
-/** Disk partition details. */
-export interface DiskPartitionDetails {
-  /** Output only. Total capacity of all partitions. */
-  totalCapacityBytes?: string | undefined;
-  /** Optional. List of partitions. */
-  partitions?: DiskPartitionList | undefined;
-  /** Output only. Total free space of all partitions. */
-  freeSpaceBytes?: string | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Migrationcenter_Date {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Details about the BIOS. */
-export interface BiosDetails {
-  /** SMBIOS UUID. */
-  smbiosUuid?: string | undefined;
-  /** BIOS version. */
-  version?: string | undefined;
-  /** BIOS ID. */
-  id?: string | undefined;
-  /** BIOS name. This fields is deprecated. Please use the `id` field instead. */
-  biosName?: string | undefined;
-  /** BIOS manufacturer. */
-  manufacturer?: string | undefined;
-  /** BIOS release date. */
-  releaseDate?: Migrationcenter_Date | undefined;
-}
-export type MachineArchitectureDetailsHyperthreadingEnum =
-  | "CPU_HYPER_THREADING_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-export type MachineArchitectureDetailsFirmwareTypeEnum =
-  | "FIRMWARE_TYPE_UNSPECIFIED"
-  | "BIOS"
-  | "EFI";
-/** Details of the machine architecture. */
-export interface MachineArchitectureDetails {
-  /** Deprecated: use MachineDetails.core_count instead. Number of CPU threads allocated to the machine. */
-  cpuThreadCount?: number | undefined;
-  /** BIOS Details. */
-  bios?: BiosDetails | undefined;
-  /** CPU architecture, e.g., "x64-based PC", "x86_64", "i686" etc. */
-  cpuArchitecture?: string | undefined;
-  /** Optional. CPU manufacturer, e.g., "Intel", "AMD". */
-  cpuManufacturer?: string | undefined;
-  /** Number of processor sockets allocated to the machine. */
-  cpuSocketCount?: number | undefined;
-  /** CPU hyper-threading support. */
-  hyperthreading?: MachineArchitectureDetailsHyperthreadingEnum | (string & {}) | undefined;
-  /** Hardware vendor. */
-  vendor?: string | undefined;
-  /** Firmware type. */
-  firmwareType?: MachineArchitectureDetailsFirmwareTypeEnum | (string & {}) | undefined;
-  /** CPU name, e.g., "Intel Xeon E5-2690", "AMD EPYC 7571" etc. */
-  cpuName?: string | undefined;
-}
-export type AzureVmPlatformDetailsHyperthreadingEnum =
-  | "HYPERTHREADING_STATUS_UNSPECIFIED"
-  | "HYPERTHREADING_STATUS_DISABLED"
-  | "HYPERTHREADING_STATUS_ENABLED";
-/** Azure VM specific details. */
-export interface AzureVmPlatformDetails {
-  /** The location of the machine in the Azure format. */
-  location?: string | undefined;
-  /** Whether the machine is hyperthreaded. */
-  hyperthreading?: AzureVmPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
-  /** Azure platform's machine type label. */
-  machineTypeLabel?: string | undefined;
-  /** Azure platform's provisioning state. */
-  provisioningState?: string | undefined;
-}
-export type GenericPlatformDetailsHyperthreadingEnum =
-  | "HYPERTHREADING_STATUS_UNSPECIFIED"
-  | "HYPERTHREADING_STATUS_DISABLED"
-  | "HYPERTHREADING_STATUS_ENABLED";
-/** Generic platform details. */
-export interface GenericPlatformDetails {
-  /** Free text representation of the machine location. The format of this field should not be relied on. Different VMs in the same location may have different string values for this field. */
-  location?: string | undefined;
-  /** Whether the machine is hyperthreaded. */
-  hyperthreading?: GenericPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
-}
-export type VmwarePlatformDetailsEsxHyperthreadingEnum =
-  | "HYPERTHREADING_STATUS_UNSPECIFIED"
-  | "HYPERTHREADING_STATUS_DISABLED"
-  | "HYPERTHREADING_STATUS_ENABLED";
-/** VMware specific details. */
-export interface VmwarePlatformDetails {
-  /** VMware os enum - https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html. */
-  osid?: string | undefined;
-  /** vCenter URI used in collection. */
-  vcenterUri?: string | undefined;
-  /** vCenter VM ID. */
-  vcenterVmId?: string | undefined;
-  /** Folder name in vCenter where asset resides. */
-  vcenterFolder?: string | undefined;
-  /** ESX version. */
-  esxVersion?: string | undefined;
-  /** Whether the ESX is hyperthreaded. */
-  esxHyperthreading?: VmwarePlatformDetailsEsxHyperthreadingEnum | (string & {}) | undefined;
-  /** vCenter version. */
-  vcenterVersion?: string | undefined;
-}
-export type AwsEc2PlatformDetailsHyperthreadingEnum =
-  | "HYPERTHREADING_STATUS_UNSPECIFIED"
-  | "HYPERTHREADING_STATUS_DISABLED"
-  | "HYPERTHREADING_STATUS_ENABLED";
-/** AWS EC2 specific details. */
-export interface AwsEc2PlatformDetails {
-  /** AWS platform's machine type label. */
-  machineTypeLabel?: string | undefined;
-  /** Optional. Whether the machine is hyperthreaded. */
-  hyperthreading?: AwsEc2PlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
-  /** The location of the machine in the AWS format. */
-  location?: string | undefined;
-}
-export type PhysicalPlatformDetailsHyperthreadingEnum =
-  | "HYPERTHREADING_STATUS_UNSPECIFIED"
-  | "HYPERTHREADING_STATUS_DISABLED"
-  | "HYPERTHREADING_STATUS_ENABLED";
-/** Platform specific details for Physical Machines. */
-export interface PhysicalPlatformDetails {
-  /** Free text representation of the machine location. The format of this field should not be relied on. Different machines in the same location may have different string values for this field. */
-  location?: string | undefined;
-  /** Whether the machine is hyperthreaded. */
-  hyperthreading?: PhysicalPlatformDetailsHyperthreadingEnum | (string & {}) | undefined;
-}
-/** Information about the platform. */
-export interface PlatformDetails {
-  /** Azure VM specific details. */
-  azureVmDetails?: AzureVmPlatformDetails | undefined;
-  /** Generic platform details. */
-  genericDetails?: GenericPlatformDetails | undefined;
-  /** VMware specific details. */
-  vmwareDetails?: VmwarePlatformDetails | undefined;
-  /** AWS EC2 specific details. */
-  awsEc2Details?: AwsEc2PlatformDetails | undefined;
-  /** Physical machines platform details. */
-  physicalDetails?: PhysicalPlatformDetails | undefined;
-}
-export type DiskEntryInterfaceTypeEnum =
-  | "INTERFACE_TYPE_UNSPECIFIED"
-  | "IDE"
-  | "SATA"
-  | "SAS"
-  | "SCSI"
-  | "NVME"
-  | "FC"
-  | "ISCSI";
-export type VmwareDiskConfigVmdkModeEnum =
-  | "VMDK_MODE_UNSPECIFIED"
-  | "DEPENDENT"
-  | "INDEPENDENT_PERSISTENT"
-  | "INDEPENDENT_NONPERSISTENT";
-export type VmwareDiskConfigBackingTypeEnum =
-  | "BACKING_TYPE_UNSPECIFIED"
-  | "BACKING_TYPE_FLAT_V1"
-  | "BACKING_TYPE_FLAT_V2"
-  | "BACKING_TYPE_PMEM"
-  | "BACKING_TYPE_RDM_V1"
-  | "BACKING_TYPE_RDM_V2"
-  | "BACKING_TYPE_SESPARSE"
-  | "BACKING_TYPE_SESPARSE_V1"
-  | "BACKING_TYPE_SESPARSE_V2";
-export type VmwareDiskConfigRdmCompatibilityEnum =
-  | "RDM_COMPATIBILITY_UNSPECIFIED"
-  | "PHYSICAL_COMPATIBILITY"
-  | "VIRTUAL_COMPATIBILITY";
-/** VMware disk config details. */
-export interface VmwareDiskConfig {
-  /** VMDK disk mode. */
-  vmdkMode?: VmwareDiskConfigVmdkModeEnum | (string & {}) | undefined;
-  /** VMDK backing type. */
-  backingType?: VmwareDiskConfigBackingTypeEnum | (string & {}) | undefined;
-  /** RDM compatibility mode. */
-  rdmCompatibility?: VmwareDiskConfigRdmCompatibilityEnum | (string & {}) | undefined;
-  /** Is VMDK shared with other VMs. */
-  shared?: boolean | undefined;
-}
-/** Single disk entry. */
-export interface DiskEntry {
-  /** Disk free space. */
-  freeBytes?: string | undefined;
-  /** Disk hardware address (e.g. 0:1 for SCSI). */
-  hwAddress?: string | undefined;
-  /** Partition layout. */
-  partitions?: DiskPartitionList | undefined;
-  /** Disks interface type. */
-  interfaceType?: DiskEntryInterfaceTypeEnum | (string & {}) | undefined;
-  /** VMware disk details. */
-  vmware?: VmwareDiskConfig | undefined;
-  /** Disk capacity. */
-  capacityBytes?: string | undefined;
-  /** Disk label type (e.g. BIOS/GPT) */
-  diskLabelType?: string | undefined;
-  /** Disk label. */
-  diskLabel?: string | undefined;
-}
-export type DiskEntryList_ = Array<DiskEntry>;
-/** VM disks. */
-export interface DiskEntryList {
-  /** Disk entries. */
-  entries?: DiskEntryList_ | undefined;
-}
-/** Details of machine disks. */
-export interface MachineDiskDetails {
-  /** Total disk free space. */
-  totalFreeBytes?: string | undefined;
-  /** Disk total Capacity. */
-  totalCapacityBytes?: string | undefined;
-  /** List of disks. */
-  disks?: DiskEntryList | undefined;
-}
-export type NetworkAddressAssignmentEnum =
-  | "ADDRESS_ASSIGNMENT_UNSPECIFIED"
-  | "ADDRESS_ASSIGNMENT_STATIC"
-  | "ADDRESS_ASSIGNMENT_DHCP";
-/** Details of network address. */
-export interface NetworkAddress {
-  /** Broadcast address. */
-  bcast?: string | undefined;
-  /** Assigned or configured IP Address. */
-  ipAddress?: string | undefined;
-  /** Fully qualified domain name. */
-  fqdn?: string | undefined;
-  /** Subnet mask. */
-  subnetMask?: string | undefined;
-  /** Whether DHCP is used to assign addresses. */
-  assignment?: NetworkAddressAssignmentEnum | (string & {}) | undefined;
-}
-export type NetworkAddressList_ = Array<NetworkAddress>;
-/** List of allocated/assigned network addresses. */
-export interface NetworkAddressList {
-  /** Network address entries. */
-  entries?: NetworkAddressList_ | undefined;
-}
-/** Details of network adapter. */
-export interface NetworkAdapterDetails {
-  /** Network adapter type (e.g. VMXNET3). */
-  adapterType?: string | undefined;
-  /** NetworkAddressList */
-  addresses?: NetworkAddressList | undefined;
-  /** MAC address. */
-  macAddress?: string | undefined;
-}
-export type NetworkAdapterDetailsList = Array<NetworkAdapterDetails>;
-/** List of network adapters. */
-export interface NetworkAdapterList {
-  /** Network adapter entries. */
-  entries?: NetworkAdapterDetailsList | undefined;
-}
-/** Details of network adapters and settings. */
-export interface MachineNetworkDetails {
-  /** MAC address of the machine. This property is used to uniqly identify the machine. */
-  primaryMacAddress?: string | undefined;
-  /** List of network adapters. */
-  adapters?: NetworkAdapterList | undefined;
-  /** The primary IP address of the machine. */
-  primaryIpAddress?: string | undefined;
-  /** Optional. Default gateway address. */
-  defaultGateway?: string | undefined;
-  /** The public IP address of the machine. */
-  publicIpAddress?: string | undefined;
-}
-export type MachineDetailsPowerStateEnum =
-  | "POWER_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "ACTIVE"
-  | "SUSPENDING"
-  | "SUSPENDED"
-  | "DELETING"
-  | "DELETED";
-/** Details of a machine. */
-export interface MachineDetails {
-  /** Guest OS information. */
-  guestOs?: GuestOsDetails | undefined;
-  /** Machine unique identifier. */
-  uuid?: string | undefined;
-  /** Optional. Disk partitions details. Note: Partitions are not necessarily mounted on local disks and therefore might not have a one-to-one correspondence with local disks. */
-  diskPartitions?: DiskPartitionDetails | undefined;
-  /** Architecture details (vendor, CPU architecture). */
-  architecture?: MachineArchitectureDetails | undefined;
-  /** Number of logical CPU cores in the machine. Must be non-negative. */
-  coreCount?: number | undefined;
-  /** Platform specific information. */
-  platform?: PlatformDetails | undefined;
-  /** Machine creation time. */
-  createTime?: string | undefined;
-  /** The amount of memory in the machine. Must be non-negative. */
-  memoryMb?: number | undefined;
-  /** Disk details. */
-  disks?: MachineDiskDetails | undefined;
-  /** Network details. */
-  network?: MachineNetworkDetails | undefined;
-  /** Power state of the machine. */
-  powerState?: MachineDetailsPowerStateEnum | (string & {}) | undefined;
-  /** Machine name. */
-  machineName?: string | undefined;
-}
-/** Statistical aggregation of samples for a single resource usage. */
-export interface DailyResourceUsageAggregationStats {
-  /** Average usage value. */
-  average?: number | undefined;
-  /** Median usage value. */
-  median?: number | undefined;
-  /** 95th percentile usage value. */
-  ninteyFifthPercentile?: number | undefined;
-  /** Peak usage value. */
-  peak?: number | undefined;
-}
-/** Statistical aggregation of memory usage. */
-export interface DailyResourceUsageAggregationMemory {
-  /** Memory utilization percentage. */
-  utilizationPercentage?: DailyResourceUsageAggregationStats | undefined;
-}
-/** Statistical aggregation of CPU usage. */
-export interface DailyResourceUsageAggregationCPU {
-  /** CPU utilization percentage. */
-  utilizationPercentage?: DailyResourceUsageAggregationStats | undefined;
-}
-/** Statistical aggregation of disk usage. */
-export interface DailyResourceUsageAggregationDisk {
-  /** Optional. Disk I/O operations per second. */
-  iops?: DailyResourceUsageAggregationStats | undefined;
-  /** Optional. Disk write I/O operations per second. */
-  writeIops?: DailyResourceUsageAggregationStats | undefined;
-  /** Optional. Disk read I/O operations per second. */
-  readIops?: DailyResourceUsageAggregationStats | undefined;
-}
-/** Statistical aggregation of network usage. */
-export interface DailyResourceUsageAggregationNetwork {
-  /** Network ingress in B/s. */
-  ingressBps?: DailyResourceUsageAggregationStats | undefined;
-  /** Network egress in B/s. */
-  egressBps?: DailyResourceUsageAggregationStats | undefined;
-}
-/** Usage data aggregation for a single day. */
-export interface DailyResourceUsageAggregation {
-  /** Memory usage. */
-  memory?: DailyResourceUsageAggregationMemory | undefined;
-  /** CPU usage. */
-  cpu?: DailyResourceUsageAggregationCPU | undefined;
-  /** Aggregation date. Day boundaries are at midnight UTC. */
-  date?: Migrationcenter_Date | undefined;
-  /** Disk usage. */
-  disk?: DailyResourceUsageAggregationDisk | undefined;
-  /** Network usage. */
-  network?: DailyResourceUsageAggregationNetwork | undefined;
-}
-export type DailyResourceUsageAggregationList = Array<DailyResourceUsageAggregation>;
-/** Performance data for an asset. */
-export interface AssetPerformanceData {
-  /** Daily resource usage aggregations. Contains all of the data available for an asset, up to the last 420 days. Aggregations are sorted from oldest to most recent. */
-  dailyResourceUsageAggregations?: DailyResourceUsageAggregationList | undefined;
-}
-/** MySql plugin. */
-export interface MySqlPlugin {
-  /** Required. The plugin name. */
-  plugin?: string | undefined;
-  /** Required. The plugin is active. */
-  enabled?: boolean | undefined;
-  /** Required. The plugin version. */
-  version?: string | undefined;
-}
-export type MySqlPluginList = Array<MySqlPlugin>;
-/** MySql variable. */
-export interface MySqlVariable {
-  /** Required. The variable category. */
-  category?: string | undefined;
-  /** Required. The variable value. */
-  value?: string | undefined;
-  /** Required. The variable name. */
-  variable?: string | undefined;
-}
-export type MySqlVariableList = Array<MySqlVariable>;
 /** MySql property. */
 export interface MySqlProperty {
+  /** Required. The property is enabled. */
+  enabled?: boolean | undefined;
   /** Required. The property name. */
   property?: string | undefined;
   /** Required. The property numeric value. */
   numericValue?: string | undefined;
-  /** Required. The property is enabled. */
-  enabled?: boolean | undefined;
 }
 export type MySqlPropertyList = Array<MySqlProperty>;
+/** MySql variable. */
+export interface MySqlVariable {
+  /** Required. The variable value. */
+  value?: string | undefined;
+  /** Required. The variable category. */
+  category?: string | undefined;
+  /** Required. The variable name. */
+  variable?: string | undefined;
+}
+export type MySqlVariableList = Array<MySqlVariable>;
+/** MySql plugin. */
+export interface MySqlPlugin {
+  /** Required. The plugin version. */
+  version?: string | undefined;
+  /** Required. The plugin is active. */
+  enabled?: boolean | undefined;
+  /** Required. The plugin name. */
+  plugin?: string | undefined;
+}
+export type MySqlPluginList = Array<MySqlPlugin>;
 /** Specific details for a Mysql database deployment. */
 export interface MysqlDatabaseDeployment {
-  /** Optional. Number of resource groups. */
-  resourceGroupsCount?: number | undefined;
-  /** Optional. List of MySql plugins. */
-  plugins?: MySqlPluginList | undefined;
-  /** Optional. List of MySql variables. */
-  variables?: MySqlVariableList | undefined;
   /** Optional. List of MySql properties. */
   properties?: MySqlPropertyList | undefined;
-}
-/** Network details of a database instance. */
-export interface DatabaseInstanceNetwork {
-  /** Optional. The instance's IP addresses. */
-  ipAddresses?: StringList | undefined;
-  /** Optional. The instance's primary MAC address. */
-  primaryMacAddress?: string | undefined;
-  /** Optional. The instance's host names. */
-  hostNames?: StringList | undefined;
+  /** Optional. Number of resource groups. */
+  resourceGroupsCount?: number | undefined;
+  /** Optional. List of MySql variables. */
+  variables?: MySqlVariableList | undefined;
+  /** Optional. List of MySql plugins. */
+  plugins?: MySqlPluginList | undefined;
 }
 export type DatabaseInstanceRoleEnum = "ROLE_UNSPECIFIED" | "PRIMARY" | "SECONDARY" | "ARBITER";
+/** Network details of a database instance. */
+export interface DatabaseInstanceNetwork {
+  /** Optional. The instance's host names. */
+  hostNames?: StringList | undefined;
+  /** Optional. The instance's primary MAC address. */
+  primaryMacAddress?: string | undefined;
+  /** Optional. The instance's IP addresses. */
+  ipAddresses?: StringList | undefined;
+}
 /** Details of a database instance. */
 export interface DatabaseInstance {
+  /** Optional. The instance role in the database engine. */
+  role?: DatabaseInstanceRoleEnum | (string & {}) | undefined;
   /** Optional. The instance's name. */
   instanceName?: string | undefined;
   /** Optional. Networking details. */
   network?: DatabaseInstanceNetwork | undefined;
-  /** Optional. The instance role in the database engine. */
-  role?: DatabaseInstanceRoleEnum | (string & {}) | undefined;
 }
 export type DatabaseInstanceList = Array<DatabaseInstance>;
 /** Details of database deployment's topology. */
 export interface DatabaseDeploymentTopology {
-  /** Optional. Disk used in bytes. */
-  diskUsedBytes?: string | undefined;
-  /** Optional. List of database instances. */
-  instances?: DatabaseInstanceList | undefined;
   /** Optional. Total memory in bytes. */
   memoryBytes?: string | undefined;
   /** Optional. Number of total logical cores. */
   coreCount?: number | undefined;
-  /** Optional. Number of total logical cores limited by db deployment. */
-  coreLimit?: number | undefined;
   /** Optional. Disk allocated in bytes. */
   diskAllocatedBytes?: string | undefined;
-  /** Optional. Number of total physical cores. */
-  physicalCoreCount?: number | undefined;
+  /** Optional. Number of total logical cores limited by db deployment. */
+  coreLimit?: number | undefined;
+  /** Optional. List of database instances. */
+  instances?: DatabaseInstanceList | undefined;
+  /** Optional. Disk used in bytes. */
+  diskUsedBytes?: string | undefined;
   /** Optional. Total memory in bytes limited by db deployment. */
   memoryLimitBytes?: string | undefined;
   /** Optional. Number of total physical cores limited by db deployment. */
   physicalCoreLimit?: number | undefined;
+  /** Optional. Number of total physical cores. */
+  physicalCoreCount?: number | undefined;
+}
+/** SQL Server feature details. */
+export interface SqlServerFeature {
+  /** Required. Field enabled is set when a feature is used on the source deployment. */
+  enabled?: boolean | undefined;
+  /** Required. The feature name. */
+  featureName?: string | undefined;
+}
+export type SqlServerFeatureList = Array<SqlServerFeature>;
+/** SQL Server server flag details. */
+export interface SqlServerServerFlag {
+  /** Required. The server flag name. */
+  serverFlagName?: string | undefined;
+  /** Required. The server flag actual value. If `value_in_use` is different from `value` it means that either the configuration change was not applied or it is an expected behavior. See SQL Server documentation for more details. */
+  valueInUse?: string | undefined;
+  /** Required. The server flag value set by the user. */
+  value?: string | undefined;
+}
+export type SqlServerServerFlagList = Array<SqlServerServerFlag>;
+export type SqlServerTraceFlagScopeEnum = "SCOPE_UNSPECIFIED" | "OFF" | "GLOBAL" | "SESSION";
+/** SQL Server trace flag details. */
+export interface SqlServerTraceFlag {
+  /** Required. The trace flag scope. */
+  scope?: SqlServerTraceFlagScopeEnum | (string & {}) | undefined;
+  /** Required. The trace flag name. */
+  traceFlagName?: string | undefined;
+}
+export type SqlServerTraceFlagList = Array<SqlServerTraceFlag>;
+/** Specific details for a Microsoft SQL Server database deployment. */
+export interface SqlServerDatabaseDeployment {
+  /** Optional. List of SQL Server features. */
+  features?: SqlServerFeatureList | undefined;
+  /** Optional. List of SQL Server server flags. */
+  serverFlags?: SqlServerServerFlagList | undefined;
+  /** Optional. List of SQL Server trace flags. */
+  traceFlags?: SqlServerTraceFlagList | undefined;
 }
 /** Specific details for an AWS RDS database deployment. */
-export type AwsRds = AggregationSum;
+export type AwsRds = AggregationCount;
 /** PostgreSql setting. */
 export interface PostgreSqlSetting {
+  /** Optional. The setting unit. */
+  unit?: string | undefined;
+  /** Required. The setting source. */
+  source?: string | undefined;
+  /** Required. The setting name. */
+  setting?: string | undefined;
   /** Required. The setting boolean value. */
   boolValue?: boolean | undefined;
   /** Required. The setting int value. */
   intValue?: string | undefined;
   /** Required. The setting real value. */
   realValue?: number | undefined;
-  /** Optional. The setting unit. */
-  unit?: string | undefined;
   /** Required. The setting string value. Notice that enum values are stored as strings. */
   stringValue?: string | undefined;
-  /** Required. The setting source. */
-  source?: string | undefined;
-  /** Required. The setting name. */
-  setting?: string | undefined;
 }
 export type PostgreSqlSettingList = Array<PostgreSqlSetting>;
 /** PostgreSql property. */
 export interface PostgreSqlProperty {
   /** Required. The property numeric value. */
   numericValue?: string | undefined;
-  /** Required. The property name. */
-  property?: string | undefined;
   /** Required. The property is enabled. */
   enabled?: boolean | undefined;
+  /** Required. The property name. */
+  property?: string | undefined;
 }
 export type PostgreSqlPropertyList = Array<PostgreSqlProperty>;
 /** Specific details for a PostgreSQL database deployment. */
@@ -1136,99 +1172,63 @@ export interface DatabaseDeploymentDetailsAggregatedStats {
   /** Output only. The number of databases in the deployment. */
   databaseCount?: number | undefined;
 }
-/** SQL Server feature details. */
-export interface SqlServerFeature {
-  /** Required. Field enabled is set when a feature is used on the source deployment. */
-  enabled?: boolean | undefined;
-  /** Required. The feature name. */
-  featureName?: string | undefined;
-}
-export type SqlServerFeatureList = Array<SqlServerFeature>;
-export type SqlServerTraceFlagScopeEnum = "SCOPE_UNSPECIFIED" | "OFF" | "GLOBAL" | "SESSION";
-/** SQL Server trace flag details. */
-export interface SqlServerTraceFlag {
-  /** Required. The trace flag name. */
-  traceFlagName?: string | undefined;
-  /** Required. The trace flag scope. */
-  scope?: SqlServerTraceFlagScopeEnum | (string & {}) | undefined;
-}
-export type SqlServerTraceFlagList = Array<SqlServerTraceFlag>;
-/** SQL Server server flag details. */
-export interface SqlServerServerFlag {
-  /** Required. The server flag name. */
-  serverFlagName?: string | undefined;
-  /** Required. The server flag actual value. If `value_in_use` is different from `value` it means that either the configuration change was not applied or it is an expected behavior. See SQL Server documentation for more details. */
-  valueInUse?: string | undefined;
-  /** Required. The server flag value set by the user. */
-  value?: string | undefined;
-}
-export type SqlServerServerFlagList = Array<SqlServerServerFlag>;
-/** Specific details for a Microsoft SQL Server database deployment. */
-export interface SqlServerDatabaseDeployment {
-  /** Optional. List of SQL Server features. */
-  features?: SqlServerFeatureList | undefined;
-  /** Optional. List of SQL Server trace flags. */
-  traceFlags?: SqlServerTraceFlagList | undefined;
-  /** Optional. List of SQL Server server flags. */
-  serverFlags?: SqlServerServerFlagList | undefined;
-}
 /** The details of a database deployment asset. */
 export interface DatabaseDeploymentDetails {
   /** Optional. Details of a MYSQL database deployment. */
   mysql?: MysqlDatabaseDeployment | undefined;
   /** Optional. Details of the database deployment topology. */
   topology?: DatabaseDeploymentTopology | undefined;
-  /** Optional. Details of an AWS RDS instance. */
-  awsRds?: AggregationSum | undefined;
-  /** Optional. The database deployment generated ID. */
-  generatedId?: string | undefined;
+  /** Optional. Details of a Microsoft SQL Server database deployment. */
+  sqlServer?: SqlServerDatabaseDeployment | undefined;
   /** Optional. The database deployment edition. */
   edition?: string | undefined;
+  /** Optional. Details of an AWS RDS instance. */
+  awsRds?: AggregationCount | undefined;
+  /** Optional. A manual unique ID set by the user. */
+  manualUniqueId?: string | undefined;
+  /** Optional. The database deployment version. */
+  version?: string | undefined;
   /** Optional. Details of a PostgreSQL database deployment. */
   postgresql?: PostgreSqlDatabaseDeployment | undefined;
   /** Output only. Aggregated stats for the database deployment. */
   aggregatedStats?: DatabaseDeploymentDetailsAggregatedStats | undefined;
-  /** Optional. The database deployment version. */
-  version?: string | undefined;
-  /** Optional. A manual unique ID set by the user. */
-  manualUniqueId?: string | undefined;
-  /** Optional. Details of a Microsoft SQL Server database deployment. */
-  sqlServer?: SqlServerDatabaseDeployment | undefined;
+  /** Optional. The database deployment generated ID. */
+  generatedId?: string | undefined;
 }
 /** An asset represents a resource in your environment. Asset types include virtual machines and databases. */
 export interface Asset {
-  /** Output only. The list of insights associated with the asset. */
-  insightList?: InsightList | undefined;
   /** Output only. Server generated human readable name of the asset. */
   title?: string | undefined;
+  /** Optional. Indicates if the asset is hidden. */
+  hidden?: boolean | undefined;
+  /** Output only. The list of sources contributing to the asset. */
+  sources?: StringList | undefined;
   /** Output only. Asset information specific for logical databases. */
   databaseDetails?: DatabaseDetails | undefined;
+  /** Output only. The timestamp when the asset was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Performance data for the asset. */
+  performanceData?: AssetPerformanceData | undefined;
   /** Output only. Asset information specific for virtual and physical machines. */
   machineDetails?: MachineDetails | undefined;
+  /** Output only. The list of insights associated with the asset. */
+  insightList?: InsightList | undefined;
   /** Output only. The list of groups that the asset is assigned to. */
   assignedGroups?: StringList | undefined;
   /** Output only. The timestamp when the asset was marked as hidden. */
   hideTime?: string | undefined;
-  /** Output only. The full name of the asset. */
-  name?: string | undefined;
-  /** Optional. Indicates if the asset is hidden. */
-  hidden?: boolean | undefined;
-  /** Output only. Performance data for the asset. */
-  performanceData?: AssetPerformanceData | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. The list of sources contributing to the asset. */
-  sources?: StringList | undefined;
-  /** Output only. Asset information specific for database deployments. */
-  databaseDeploymentDetails?: DatabaseDeploymentDetails | undefined;
-  /** Generic asset attributes. */
-  attributes?: StringMap | undefined;
-  /** Output only. The timestamp when the asset was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The timestamp when the asset was created. */
   createTime?: string | undefined;
+  /** Output only. Asset information specific for database deployments. */
+  databaseDeploymentDetails?: DatabaseDeploymentDetails | undefined;
+  /** Output only. The full name of the asset. */
+  name?: string | undefined;
   /** Optional. An optional reason for marking this asset as hidden. */
   hideReason?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Generic asset attributes. */
+  attributes?: StringMap | undefined;
 }
 /** A request to update an asset. */
 export interface UpdateAssetRequest {
@@ -1256,39 +1256,37 @@ export interface BatchUpdateAssetsResponse {
   assets?: AssetList_ | undefined;
 }
 /** The request message for Operations.CancelOperation. */
-export type CancelOperationRequest = AggregationSum;
+export type CancelOperationRequest = AggregationCount;
 export interface CancelProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
-  body?: AggregationSum | undefined;
+  body?: AggregationCount | undefined;
 }
-/** Configuration for asset inventory details exports. */
-export type AssetsExportJobInventory = AggregationSum;
 /** Configuration for performance data exports. */
 export interface AssetsExportJobPerformanceData {
   /** Optional. When this value is set to a positive integer, performance data will be returned for the most recent days for which data is available. When this value is unset (or set to zero), all available data is returned. The maximum value is 420; values above 420 will be coerced to 420. If unset (0 value) a default value of 40 will be used. */
   maxDays?: number | undefined;
 }
+/** Configuration for asset inventory details exports. */
+export type AssetsExportJobInventory = AggregationCount;
 /** Conditions for selecting assets to export. */
 export interface AssetsExportJobExportCondition {
   /** Optional. Assets filter, supports the same syntax as asset listing. */
   filter?: string | undefined;
 }
-export type SignedUriDestinationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "CSV" | "XLSX";
-/** Signed URI destination configuration. */
-export interface SignedUriDestination {
-  /** Required. The file format to export. */
-  fileFormat?: SignedUriDestinationFileFormatEnum | (string & {}) | undefined;
-}
-/** Configuration for network dependencies exports. */
-export type AssetsExportJobNetworkDependencies = AggregationSum;
 /** Contains a signed URI. */
 export interface SignedUri {
   /** Output only. Name of the file the Signed URI references. */
   file?: string | undefined;
   /** Output only. Download URI for the file. */
   uri?: string | undefined;
+}
+export type SignedUriList = Array<SignedUri>;
+/** Contains a list of Signed URIs. */
+export interface SignedUris {
+  /** Output only. List of signed URIs. */
+  signedUris?: SignedUriList | undefined;
 }
 /** Contains a single output file of type XLSX. */
 export interface XlsxOutputFile {
@@ -1297,21 +1295,21 @@ export interface XlsxOutputFile {
 }
 /** Contains a single output file of type CSV. */
 export interface CsvOutputFile {
-  /** Output only. Signed URI destination. */
-  signedUri?: SignedUri | undefined;
-  /** Output only. Number of rows in the file. */
-  rowCount?: number | undefined;
   /** Output only. Number of columns in the file. */
   columnsCount?: number | undefined;
+  /** Output only. Number of rows in the file. */
+  rowCount?: number | undefined;
+  /** Output only. Signed URI destination. */
+  signedUri?: SignedUri | undefined;
 }
 /** Contains a single output file. */
 export interface OutputFile {
+  /** Output only. File size in bytes. */
+  fileSizeBytes?: string | undefined;
   /** Output only. XLSX output file. */
   xlsxOutputFile?: XlsxOutputFile | undefined;
   /** Output only. CSV output file. */
   csvOutputFile?: CsvOutputFile | undefined;
-  /** Output only. File size in bytes. */
-  fileSizeBytes?: string | undefined;
 }
 export type OutputFileList_ = Array<OutputFile>;
 /** Contains a list of output files. */
@@ -1319,61 +1317,63 @@ export interface OutputFileList {
   /** Output only. List of output files. */
   entries?: OutputFileList_ | undefined;
 }
-export type SignedUriList = Array<SignedUri>;
-/** Contains a list of Signed URIs. */
-export interface SignedUris {
-  /** Output only. List of signed URIs. */
-  signedUris?: SignedUriList | undefined;
-}
 /** Contains the result of the assets export. */
 export interface AssetsExportJobExecutionResult {
-  /** Output only. List of output files. */
-  outputFiles?: OutputFileList | undefined;
   /** Output only. Error encountered during export. */
   error?: Status | undefined;
   /** Output only. Signed URLs for downloading export artifacts. */
   signedUris?: SignedUris | undefined;
+  /** Output only. List of output files. */
+  outputFiles?: OutputFileList | undefined;
 }
 /** Execution status of assets export job. */
 export interface AssetsExportJobExecution {
-  /** Output only. Globally unique identifier of the execution. */
-  executionId?: string | undefined;
-  /** Output only. Result of the export execution. */
-  result?: AssetsExportJobExecutionResult | undefined;
-  /** Output only. Execution timestamp. */
-  startTime?: string | undefined;
   /** Output only. Number of assets requested for export after resolving the requested filters. */
   requestedAssetCount?: number | undefined;
-  /** Output only. Completion time of the export. */
-  endTime?: string | undefined;
+  /** Output only. Execution timestamp. */
+  startTime?: string | undefined;
+  /** Output only. Result of the export execution. */
+  result?: AssetsExportJobExecutionResult | undefined;
   /** Output only. Expiration time for the export and artifacts. */
   expireTime?: string | undefined;
+  /** Output only. Globally unique identifier of the execution. */
+  executionId?: string | undefined;
+  /** Output only. Completion time of the export. */
+  endTime?: string | undefined;
 }
 export type AssetsExportJobExecutionList = Array<AssetsExportJobExecution>;
+export type SignedUriDestinationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "CSV" | "XLSX";
+/** Signed URI destination configuration. */
+export interface SignedUriDestination {
+  /** Required. The file format to export. */
+  fileFormat?: SignedUriDestinationFileFormatEnum | (string & {}) | undefined;
+}
+/** Configuration for network dependencies exports. */
+export type AssetsExportJobNetworkDependencies = AggregationCount;
 /** Assets export job message. */
 export interface AssetsExportJob {
-  /** Export asset inventory details. */
-  inventory?: AggregationSum | undefined;
   /** Export asset with performance data. */
   performanceData?: AssetsExportJobPerformanceData | undefined;
-  /** Optional. Conditions for selecting assets to export. */
-  condition?: AssetsExportJobExportCondition | undefined;
-  /** Export to Cloud Storage files downloadable using signed URIs. */
-  signedUriDestination?: SignedUriDestination | undefined;
-  /** Output only. Resource update time. */
-  updateTime?: string | undefined;
-  /** Optional. When this value is set to 'true' the response will include all assets, including those that are hidden. */
-  showHidden?: boolean | undefined;
-  /** Output only. Resource creation time. */
-  createTime?: string | undefined;
+  /** Export asset inventory details. */
+  inventory?: AggregationCount | undefined;
   /** Optional. Labels as key value pairs. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
   labels?: StringMap | undefined;
-  /** Export data regarding asset network dependencies. */
-  networkDependencies?: AggregationSum | undefined;
-  /** Output only. Identifier. Resource name. */
-  name?: string | undefined;
+  /** Output only. Resource update time. */
+  updateTime?: string | undefined;
+  /** Optional. Conditions for selecting assets to export. */
+  condition?: AssetsExportJobExportCondition | undefined;
   /** Output only. Recent non expired executions of the job. */
   recentExecutions?: AssetsExportJobExecutionList | undefined;
+  /** Export to Cloud Storage files downloadable using signed URIs. */
+  signedUriDestination?: SignedUriDestination | undefined;
+  /** Output only. Identifier. Resource name. */
+  name?: string | undefined;
+  /** Output only. Resource creation time. */
+  createTime?: string | undefined;
+  /** Optional. When this value is set to 'true' the response will include all assets, including those that are hidden. */
+  showHidden?: boolean | undefined;
+  /** Export data regarding asset network dependencies. */
+  networkDependencies?: AggregationCount | undefined;
 }
 export interface CreateProjectsLocationsAssetsExportJobsRequest extends AssetsExportJob {
   /** Required. The ID to use for the asset export job. */
@@ -1383,92 +1383,76 @@ export interface CreateProjectsLocationsAssetsExportJobsRequest extends AssetsEx
   /** Required. The parent resource where the assts export job will be created. */
   parent: string;
 }
-export type StatusList = Array<Status>;
 export type DiscoveryClientStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
   | "OFFLINE"
   | "DEGRADED"
   | "EXPIRED";
+export type StatusList = Array<Status>;
 /** Represents an installed Migration Center Discovery Client instance. */
 export interface DiscoveryClient {
-  /** Output only. Client version, as reported in recent heartbeat. */
-  version?: string | undefined;
-  /** Optional. Input only. Client time-to-live. If specified, the backend will not accept new frames after this time. This field is input only. The derived expiration time is provided as output through the `expire_time` field. */
-  ttl?: string | undefined;
-  /** Required. Immutable. Full name of the source object associated with this discovery client. */
-  source?: string | undefined;
-  /** Output only. Identifier. Full name of this discovery client. */
-  name?: string | undefined;
-  /** Optional. Free text display name. Maximum length is 63 characters. */
-  displayName?: string | undefined;
-  /** Output only. This field is intended for internal use. */
-  signalsEndpoint?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. Errors affecting client functionality. */
-  errors?: StatusList | undefined;
-  /** Output only. Last heartbeat time. Healthy clients are expected to send heartbeats regularly (normally every few minutes). */
-  heartbeatTime?: string | undefined;
-  /** Output only. Time when the discovery client was last updated. This value is not updated by heartbeats, to view the last heartbeat time please refer to the `heartbeat_time` field. */
-  updateTime?: string | undefined;
   /** Output only. Current state of the discovery client. */
   state?: DiscoveryClientStateEnum | (string & {}) | undefined;
   /** Output only. Time when the discovery client was first created. */
   createTime?: string | undefined;
+  /** Optional. Free text display name. Maximum length is 63 characters. */
+  displayName?: string | undefined;
   /** Optional. Client expiration time in UTC. If specified, the backend will not accept new frames after this time. */
   expireTime?: string | undefined;
-  /** Required. Service account used by the discovery client for various operation. */
-  serviceAccount?: string | undefined;
+  /** Output only. This field is intended for internal use. */
+  signalsEndpoint?: string | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. Free text description. Maximum length is 1000 characters. */
   description?: string | undefined;
+  /** Required. Service account used by the discovery client for various operation. */
+  serviceAccount?: string | undefined;
+  /** Output only. Identifier. Full name of this discovery client. */
+  name?: string | undefined;
+  /** Output only. Errors affecting client functionality. */
+  errors?: StatusList | undefined;
+  /** Output only. Time when the discovery client was last updated. This value is not updated by heartbeats, to view the last heartbeat time please refer to the `heartbeat_time` field. */
+  updateTime?: string | undefined;
+  /** Required. Immutable. Full name of the source object associated with this discovery client. */
+  source?: string | undefined;
+  /** Output only. Client version, as reported in recent heartbeat. */
+  version?: string | undefined;
+  /** Optional. Input only. Client time-to-live. If specified, the backend will not accept new frames after this time. This field is input only. The derived expiration time is provided as output through the `expire_time` field. */
+  ttl?: string | undefined;
+  /** Output only. Last heartbeat time. Healthy clients are expected to send heartbeats regularly (normally every few minutes). */
+  heartbeatTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDiscoveryClientsRequest extends DiscoveryClient {
-  /** Required. User specified ID for the discovery client. It will become the last component of the discovery client name. The ID must be unique within the project, is restricted to lower-cased letters and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  discoveryClientId?: string | undefined;
   /** Required. Parent resource. */
   parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. User specified ID for the discovery client. It will become the last component of the discovery client name. The ID must be unique within the project, is restricted to lower-cased letters and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  discoveryClientId?: string | undefined;
 }
 /** A resource that represents an asset group. The purpose of an asset group is to bundle a set of assets that have something in common, while allowing users to add annotations to the group. An asset can belong to multiple groups. */
 export interface Group {
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Output only. The timestamp when the group was created. */
   createTime?: string | undefined;
+  /** Optional. User-friendly display name. */
+  displayName?: string | undefined;
+  /** Output only. The timestamp when the group was last updated. */
+  updateTime?: string | undefined;
   /** Optional. The description of the group. */
   description?: string | undefined;
   /** Output only. The name of the group. */
   name?: string | undefined;
-  /** Output only. The timestamp when the group was last updated. */
-  updateTime?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. User-friendly display name. */
-  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsGroupsRequest extends Group {
-  /** Required. Value for parent. */
-  parent: string;
   /** Required. User specified ID for the group. It will become the last component of the group name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
   groupId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-}
-export type ImportErrorSeverityEnum = "SEVERITY_UNSPECIFIED" | "ERROR" | "WARNING" | "INFO";
-/** A resource that reports the errors encountered while processing an import job. */
-export interface ImportError {
-  /** The error information. */
-  errorDetails?: string | undefined;
-  /** The severity of the error. */
-  severity?: ImportErrorSeverityEnum | (string & {}) | undefined;
-}
-export type ImportErrorList = Array<ImportError>;
-/** Error details for an XLSX file. */
-export interface ImportRowErrorXlsxErrorDetails {
-  /** The name of the sheet where the error was detected. */
-  sheet?: string | undefined;
-  /** The row number where the error was detected. */
-  rowNumber?: number | undefined;
 }
 /** Error details for a CSV file. */
 export interface ImportRowErrorCsvErrorDetails {
@@ -1482,36 +1466,52 @@ export interface ImportRowErrorArchiveErrorDetails {
   /** Error details for a CSV file. */
   csvError?: ImportRowErrorCsvErrorDetails | undefined;
 }
-/** A resource that reports the import job errors at row level. */
-export interface ImportRowError {
-  /** The list of errors detected in the row. */
-  errors?: ImportErrorList | undefined;
+/** Error details for an XLSX file. */
+export interface ImportRowErrorXlsxErrorDetails {
+  /** The name of the sheet where the error was detected. */
+  sheet?: string | undefined;
   /** The row number where the error was detected. */
   rowNumber?: number | undefined;
+}
+export type ImportErrorSeverityEnum = "SEVERITY_UNSPECIFIED" | "ERROR" | "WARNING" | "INFO";
+/** A resource that reports the errors encountered while processing an import job. */
+export interface ImportError {
+  /** The severity of the error. */
+  severity?: ImportErrorSeverityEnum | (string & {}) | undefined;
+  /** The error information. */
+  errorDetails?: string | undefined;
+}
+export type ImportErrorList = Array<ImportError>;
+/** A resource that reports the import job errors at row level. */
+export interface ImportRowError {
   /** The name of the VM in the row. */
   vmName?: string | undefined;
-  /** Error details for an XLSX file. */
-  xlsxError?: ImportRowErrorXlsxErrorDetails | undefined;
-  /** Error details for a CSV file. */
-  csvError?: ImportRowErrorCsvErrorDetails | undefined;
+  /** The row number where the error was detected. */
+  rowNumber?: number | undefined;
   /** Output only. The asset title. */
   assetTitle?: string | undefined;
-  /** The VM UUID. */
-  vmUuid?: string | undefined;
+  /** Error details for a CSV file. */
+  csvError?: ImportRowErrorCsvErrorDetails | undefined;
   /** Error details for an archive file. */
   archiveError?: ImportRowErrorArchiveErrorDetails | undefined;
+  /** The VM UUID. */
+  vmUuid?: string | undefined;
+  /** Error details for an XLSX file. */
+  xlsxError?: ImportRowErrorXlsxErrorDetails | undefined;
+  /** The list of errors detected in the row. */
+  errors?: ImportErrorList | undefined;
 }
 export type ImportRowErrorList = Array<ImportRowError>;
 /** A resource that aggregates the validation errors found in an import job file. */
 export interface FileValidationReport {
+  /** Flag indicating that processing was aborted due to maximum number of errors. */
+  partialReport?: boolean | undefined;
   /** The name of the file. */
   fileName?: string | undefined;
   /** Partial list of rows that encountered validation error. */
   rowErrors?: ImportRowErrorList | undefined;
   /** List of file level errors. */
   fileErrors?: ImportErrorList | undefined;
-  /** Flag indicating that processing was aborted due to maximum number of errors. */
-  partialReport?: boolean | undefined;
 }
 export type FileValidationReportList = Array<FileValidationReport>;
 /** A resource that aggregates errors across import job files. */
@@ -1523,12 +1523,12 @@ export interface ValidationReport {
 }
 /** A resource that reports result of the import job execution. */
 export interface ExecutionReport {
-  /** Validation errors encountered during the execution of the import job. */
-  executionErrors?: ValidationReport | undefined;
-  /** Total number of asset frames reported for the import job. */
-  framesReported?: number | undefined;
   /** Output only. Total number of rows in the import job. */
   totalRowsCount?: number | undefined;
+  /** Total number of asset frames reported for the import job. */
+  framesReported?: number | undefined;
+  /** Validation errors encountered during the execution of the import job. */
+  executionErrors?: ValidationReport | undefined;
 }
 export type ImportJobStateEnum =
   | "IMPORT_JOB_STATE_UNSPECIFIED"
@@ -1541,34 +1541,44 @@ export type ImportJobStateEnum =
   | "IMPORT_JOB_STATE_READY";
 /** A resource that represents the background job that imports asset frames. */
 export interface ImportJob {
+  /** Output only. The timestamp when the import job was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the import job was completed. */
+  completeTime?: string | undefined;
+  /** Required. Reference to a source. */
+  assetSource?: string | undefined;
+  /** Output only. The timestamp when the import job was last updated. */
+  updateTime?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. The full name of the import job. */
+  name?: string | undefined;
   /** Output only. The report with the results of running the import job. */
   executionReport?: ExecutionReport | undefined;
+  /** Output only. The state of the import job. */
+  state?: ImportJobStateEnum | (string & {}) | undefined;
   /** Output only. The report with the validation results of the import job. */
   validationReport?: ValidationReport | undefined;
   /** Optional. User-friendly display name. Maximum length is 256 characters. */
   displayName?: string | undefined;
-  /** Required. Reference to a source. */
-  assetSource?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the import job was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp when the import job was created. */
-  createTime?: string | undefined;
-  /** Output only. The full name of the import job. */
-  name?: string | undefined;
-  /** Output only. The state of the import job. */
-  state?: ImportJobStateEnum | (string & {}) | undefined;
-  /** Output only. The timestamp when the import job was completed. */
-  completeTime?: string | undefined;
 }
 export interface CreateProjectsLocationsImportJobsRequest extends ImportJob {
-  /** Required. Value for parent. */
-  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
   /** Required. ID of the import job. */
   importJobId?: string | undefined;
+}
+export type ImportDataFileStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE";
+/** A resource that contains a URI to which a data file can be uploaded. */
+export interface UploadFileInfo {
+  /** Output only. The headers that were used to sign the URI. */
+  headers?: StringMap | undefined;
+  /** Output only. Expiration time of the upload URI. */
+  uriExpirationTime?: string | undefined;
+  /** Output only. Upload URI for the file. */
+  signedUri?: string | undefined;
 }
 export type ImportDataFileFormatEnum =
   | "IMPORT_JOB_FORMAT_UNSPECIFIED"
@@ -1578,30 +1588,20 @@ export type ImportDataFileFormatEnum =
   | "IMPORT_JOB_FORMAT_EXPORTED_AZURE_CSV"
   | "IMPORT_JOB_FORMAT_STRATOZONE_CSV"
   | "IMPORT_JOB_FORMAT_DATABASE_ZIP";
-/** A resource that contains a URI to which a data file can be uploaded. */
-export interface UploadFileInfo {
-  /** Output only. Upload URI for the file. */
-  signedUri?: string | undefined;
-  /** Output only. The headers that were used to sign the URI. */
-  headers?: StringMap | undefined;
-  /** Output only. Expiration time of the upload URI. */
-  uriExpirationTime?: string | undefined;
-}
-export type ImportDataFileStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "ACTIVE";
 /** A resource that represents a payload file in an import job. */
 export interface ImportDataFile {
+  /** Output only. The state of the import data file. */
+  state?: ImportDataFileStateEnum | (string & {}) | undefined;
+  /** Information about a file that is uploaded to a storage service. */
+  uploadFileInfo?: UploadFileInfo | undefined;
+  /** Output only. The name of the file. */
+  name?: string | undefined;
+  /** Required. The payload format. */
+  format?: ImportDataFileFormatEnum | (string & {}) | undefined;
   /** Optional. User-friendly display name. Maximum length is 63 characters. */
   displayName?: string | undefined;
   /** Output only. The timestamp when the file was created. */
   createTime?: string | undefined;
-  /** Required. The payload format. */
-  format?: ImportDataFileFormatEnum | (string & {}) | undefined;
-  /** Information about a file that is uploaded to a storage service. */
-  uploadFileInfo?: UploadFileInfo | undefined;
-  /** Output only. The state of the import data file. */
-  state?: ImportDataFileStateEnum | (string & {}) | undefined;
-  /** Output only. The name of the file. */
-  name?: string | undefined;
 }
 export interface CreateProjectsLocationsImportJobsImportDataFilesRequest extends ImportDataFile {
   /** Required. Name of the parent of the ImportDataFile. */
@@ -1611,60 +1611,11 @@ export interface CreateProjectsLocationsImportJobsImportDataFilesRequest extends
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
-export type SoleTenancyPreferencesCommitmentPlanEnum =
-  | "COMMITMENT_PLAN_UNSPECIFIED"
-  | "ON_DEMAND"
-  | "COMMITMENT_1_YEAR"
-  | "COMMITMENT_3_YEAR";
-export type SoleTenancyPreferencesHostMaintenancePolicyEnum =
-  | "HOST_MAINTENANCE_POLICY_UNSPECIFIED"
-  | "HOST_MAINTENANCE_POLICY_DEFAULT"
-  | "HOST_MAINTENANCE_POLICY_RESTART_IN_PLACE"
-  | "HOST_MAINTENANCE_POLICY_MIGRATE_WITHIN_NODE_GROUP";
-/** A Sole Tenant node type. */
-export interface SoleTenantNodeType {
-  /** Name of the Sole Tenant node. Consult https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes */
-  nodeName?: string | undefined;
-}
-export type SoleTenantNodeTypeList = Array<SoleTenantNodeType>;
-/** Preferences concerning Sole Tenancy nodes and VMs. */
-export interface SoleTenancyPreferences {
-  /** CPU overcommit ratio. Acceptable values are between 1.0 and 2.0 inclusive. */
-  cpuOvercommitRatio?: number | undefined;
-  /** Commitment plan to consider when calculating costs for virtual machine insights and recommendations. If you are unsure which value to set, a 3 year commitment plan is often a good value to start with. */
-  commitmentPlan?: SoleTenancyPreferencesCommitmentPlanEnum | (string & {}) | undefined;
-  /** Sole Tenancy nodes maintenance policy. */
-  hostMaintenancePolicy?:
-    | SoleTenancyPreferencesHostMaintenancePolicyEnum
-    | (string & {})
-    | undefined;
-  /** A list of sole tenant node types. An empty list means that all possible node types will be considered. */
-  nodeTypes?: SoleTenantNodeTypeList | undefined;
-}
-/** The user preferences relating to target regions. */
-export interface RegionPreferences {
-  /** A list of preferred regions, ordered by the most preferred region first. Set only valid Google Cloud region names. See https://cloud.google.com/compute/docs/regions-zones for available regions. */
-  preferredRegions?: StringList | undefined;
-}
-export type VirtualMachinePreferencesCommitmentPlanEnum =
-  | "COMMITMENT_PLAN_UNSPECIFIED"
-  | "COMMITMENT_PLAN_NONE"
-  | "COMMITMENT_PLAN_ONE_YEAR"
-  | "COMMITMENT_PLAN_THREE_YEARS";
-export type VirtualMachinePreferencesTargetProductEnum =
-  | "COMPUTE_MIGRATION_TARGET_PRODUCT_UNSPECIFIED"
-  | "COMPUTE_MIGRATION_TARGET_PRODUCT_COMPUTE_ENGINE"
-  | "COMPUTE_MIGRATION_TARGET_PRODUCT_VMWARE_ENGINE"
-  | "COMPUTE_MIGRATION_TARGET_PRODUCT_SOLE_TENANCY";
 export type ComputeEnginePreferencesPersistentDiskTypeEnum =
   | "PERSISTENT_DISK_TYPE_UNSPECIFIED"
   | "PERSISTENT_DISK_TYPE_STANDARD"
   | "PERSISTENT_DISK_TYPE_BALANCED"
   | "PERSISTENT_DISK_TYPE_SSD";
-export type ComputeEnginePreferencesLicenseTypeEnum =
-  | "LICENSE_TYPE_UNSPECIFIED"
-  | "LICENSE_TYPE_DEFAULT"
-  | "LICENSE_TYPE_BRING_YOUR_OWN_LICENSE";
 /** A machine series, for a target product (e.g. Compute Engine, Google Cloud VMware Engine). */
 export interface MachineSeries {
   /** Code to identify a machine series. Consult this for more details on the available series for Compute Engine: https://cloud.google.com/compute/docs/machine-resource#machine_type_comparison Consult this for more details on the available series for Google Cloud VMware Engine: https://cloud.google.com/vmware-engine/pricing */
@@ -1676,20 +1627,59 @@ export interface MachinePreferences {
   /** Compute Engine machine series to consider for insights and recommendations. If empty, no restriction is applied on the machine series. */
   allowedMachineSeries?: MachineSeriesList | undefined;
 }
+export type ComputeEnginePreferencesLicenseTypeEnum =
+  | "LICENSE_TYPE_UNSPECIFIED"
+  | "LICENSE_TYPE_DEFAULT"
+  | "LICENSE_TYPE_BRING_YOUR_OWN_LICENSE";
 /** The user preferences relating to Compute Engine target platform. */
 export interface ComputeEnginePreferences {
   /** Persistent disk type to use. If unspecified (default), all types are considered, based on available usage data. */
   persistentDiskType?: ComputeEnginePreferencesPersistentDiskTypeEnum | (string & {}) | undefined;
-  /** License type to consider when calculating costs for virtual machine insights and recommendations. If unspecified, costs are calculated based on the default licensing plan. */
-  licenseType?: ComputeEnginePreferencesLicenseTypeEnum | (string & {}) | undefined;
   /** Preferences concerning the machine types to consider on Compute Engine. */
   machinePreferences?: MachinePreferences | undefined;
+  /** License type to consider when calculating costs for virtual machine insights and recommendations. If unspecified, costs are calculated based on the default licensing plan. */
+  licenseType?: ComputeEnginePreferencesLicenseTypeEnum | (string & {}) | undefined;
 }
-export type VirtualMachinePreferencesSizingOptimizationStrategyEnum =
-  | "SIZING_OPTIMIZATION_STRATEGY_UNSPECIFIED"
-  | "SIZING_OPTIMIZATION_STRATEGY_SAME_AS_SOURCE"
-  | "SIZING_OPTIMIZATION_STRATEGY_MODERATE"
-  | "SIZING_OPTIMIZATION_STRATEGY_AGGRESSIVE";
+export type VirtualMachinePreferencesCommitmentPlanEnum =
+  | "COMMITMENT_PLAN_UNSPECIFIED"
+  | "COMMITMENT_PLAN_NONE"
+  | "COMMITMENT_PLAN_ONE_YEAR"
+  | "COMMITMENT_PLAN_THREE_YEARS";
+/** The user preferences relating to target regions. */
+export interface RegionPreferences {
+  /** A list of preferred regions, ordered by the most preferred region first. Set only valid Google Cloud region names. See https://cloud.google.com/compute/docs/regions-zones for available regions. */
+  preferredRegions?: StringList | undefined;
+}
+/** A Sole Tenant node type. */
+export interface SoleTenantNodeType {
+  /** Name of the Sole Tenant node. Consult https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes */
+  nodeName?: string | undefined;
+}
+export type SoleTenantNodeTypeList = Array<SoleTenantNodeType>;
+export type SoleTenancyPreferencesCommitmentPlanEnum =
+  | "COMMITMENT_PLAN_UNSPECIFIED"
+  | "ON_DEMAND"
+  | "COMMITMENT_1_YEAR"
+  | "COMMITMENT_3_YEAR";
+export type SoleTenancyPreferencesHostMaintenancePolicyEnum =
+  | "HOST_MAINTENANCE_POLICY_UNSPECIFIED"
+  | "HOST_MAINTENANCE_POLICY_DEFAULT"
+  | "HOST_MAINTENANCE_POLICY_RESTART_IN_PLACE"
+  | "HOST_MAINTENANCE_POLICY_MIGRATE_WITHIN_NODE_GROUP";
+/** Preferences concerning Sole Tenancy nodes and VMs. */
+export interface SoleTenancyPreferences {
+  /** CPU overcommit ratio. Acceptable values are between 1.0 and 2.0 inclusive. */
+  cpuOvercommitRatio?: number | undefined;
+  /** A list of sole tenant node types. An empty list means that all possible node types will be considered. */
+  nodeTypes?: SoleTenantNodeTypeList | undefined;
+  /** Commitment plan to consider when calculating costs for virtual machine insights and recommendations. If you are unsure which value to set, a 3 year commitment plan is often a good value to start with. */
+  commitmentPlan?: SoleTenancyPreferencesCommitmentPlanEnum | (string & {}) | undefined;
+  /** Sole Tenancy nodes maintenance policy. */
+  hostMaintenancePolicy?:
+    | SoleTenancyPreferencesHostMaintenancePolicyEnum
+    | (string & {})
+    | undefined;
+}
 export type VmwareEnginePreferencesCommitmentPlanEnum =
   | "COMMITMENT_PLAN_UNSPECIFIED"
   | "ON_DEMAND"
@@ -1699,57 +1689,67 @@ export type VmwareEnginePreferencesCommitmentPlanEnum =
   | "COMMITMENT_3_YEAR_UPFRONT_PAYMENT";
 /** The user preferences relating to Google Cloud VMware Engine target platform. */
 export interface VmwareEnginePreferences {
-  /** Memory overcommit ratio. Acceptable values are 1.0, 1.25, 1.5, 1.75 and 2.0. */
-  memoryOvercommitRatio?: number | undefined;
+  /** The Deduplication and Compression ratio is based on the logical (Used Before) space required to store data before applying deduplication and compression, in relation to the physical (Used After) space required after applying deduplication and compression. Specifically, the ratio is the Used Before space divided by the Used After space. For example, if the Used Before space is 3 GB, but the physical Used After space is 1 GB, the deduplication and compression ratio is 3x. Acceptable values are between 1.0 and 4.0. */
+  storageDeduplicationCompressionRatio?: number | undefined;
   /** CPU overcommit ratio. Acceptable values are between 1.0 and 8.0, with 0.1 increment. */
   cpuOvercommitRatio?: number | undefined;
   /** Commitment plan to consider when calculating costs for virtual machine insights and recommendations. If you are unsure which value to set, a 3 year commitment plan is often a good value to start with. */
   commitmentPlan?: VmwareEnginePreferencesCommitmentPlanEnum | (string & {}) | undefined;
-  /** The Deduplication and Compression ratio is based on the logical (Used Before) space required to store data before applying deduplication and compression, in relation to the physical (Used After) space required after applying deduplication and compression. Specifically, the ratio is the Used Before space divided by the Used After space. For example, if the Used Before space is 3 GB, but the physical Used After space is 1 GB, the deduplication and compression ratio is 3x. Acceptable values are between 1.0 and 4.0. */
-  storageDeduplicationCompressionRatio?: number | undefined;
+  /** Memory overcommit ratio. Acceptable values are 1.0, 1.25, 1.5, 1.75 and 2.0. */
+  memoryOvercommitRatio?: number | undefined;
 }
+export type VirtualMachinePreferencesSizingOptimizationStrategyEnum =
+  | "SIZING_OPTIMIZATION_STRATEGY_UNSPECIFIED"
+  | "SIZING_OPTIMIZATION_STRATEGY_SAME_AS_SOURCE"
+  | "SIZING_OPTIMIZATION_STRATEGY_MODERATE"
+  | "SIZING_OPTIMIZATION_STRATEGY_AGGRESSIVE";
+export type VirtualMachinePreferencesTargetProductEnum =
+  | "COMPUTE_MIGRATION_TARGET_PRODUCT_UNSPECIFIED"
+  | "COMPUTE_MIGRATION_TARGET_PRODUCT_COMPUTE_ENGINE"
+  | "COMPUTE_MIGRATION_TARGET_PRODUCT_VMWARE_ENGINE"
+  | "COMPUTE_MIGRATION_TARGET_PRODUCT_SOLE_TENANCY";
 /** VirtualMachinePreferences enables you to create sets of assumptions, for example, a geographical location and pricing track, for your migrated virtual machines. The set of preferences influence recommendations for migrating virtual machine assets. */
 export interface VirtualMachinePreferences {
-  /** Preferences concerning Sole Tenant nodes and virtual machines. */
-  soleTenancyPreferences?: SoleTenancyPreferences | undefined;
-  /** Region preferences for assets using this preference set. If you are unsure which value to set, the migration service API region is often a good value to start with. */
-  regionPreferences?: RegionPreferences | undefined;
-  /** Commitment plan to consider when calculating costs for virtual machine insights and recommendations. If you are unsure which value to set, a 3 year commitment plan is often a good value to start with. */
-  commitmentPlan?: VirtualMachinePreferencesCommitmentPlanEnum | (string & {}) | undefined;
-  /** Target product for assets using this preference set. Specify either target product or business goal, but not both. */
-  targetProduct?: VirtualMachinePreferencesTargetProductEnum | (string & {}) | undefined;
   /** Compute Engine preferences concern insights and recommendations for Compute Engine target. */
   computeEnginePreferences?: ComputeEnginePreferences | undefined;
+  /** Commitment plan to consider when calculating costs for virtual machine insights and recommendations. If you are unsure which value to set, a 3 year commitment plan is often a good value to start with. */
+  commitmentPlan?: VirtualMachinePreferencesCommitmentPlanEnum | (string & {}) | undefined;
+  /** Region preferences for assets using this preference set. If you are unsure which value to set, the migration service API region is often a good value to start with. */
+  regionPreferences?: RegionPreferences | undefined;
+  /** Preferences concerning Sole Tenant nodes and virtual machines. */
+  soleTenancyPreferences?: SoleTenancyPreferences | undefined;
+  /** Preferences concerning insights and recommendations for Google Cloud VMware Engine. */
+  vmwareEnginePreferences?: VmwareEnginePreferences | undefined;
   /** Sizing optimization strategy specifies the preferred strategy used when extrapolating usage data to calculate insights and recommendations for a virtual machine. If you are unsure which value to set, a moderate sizing optimization strategy is often a good value to start with. */
   sizingOptimizationStrategy?:
     | VirtualMachinePreferencesSizingOptimizationStrategyEnum
     | (string & {})
     | undefined;
-  /** Preferences concerning insights and recommendations for Google Cloud VMware Engine. */
-  vmwareEnginePreferences?: VmwareEnginePreferences | undefined;
+  /** Target product for assets using this preference set. Specify either target product or business goal, but not both. */
+  targetProduct?: VirtualMachinePreferencesTargetProductEnum | (string & {}) | undefined;
 }
 /** The preferences that apply to all assets in a given context. */
 export interface PreferenceSet {
   /** Optional. A set of preferences that applies to all virtual machines in the context. */
   virtualMachinePreferences?: VirtualMachinePreferences | undefined;
-  /** Output only. Name of the preference set. */
-  name?: string | undefined;
-  /** Output only. The timestamp when the preference set was last updated. */
-  updateTime?: string | undefined;
   /** A description of the preference set. */
   description?: string | undefined;
   /** Output only. The timestamp when the preference set was created. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the preference set was last updated. */
+  updateTime?: string | undefined;
   /** User-friendly display name. Maximum length is 63 characters. */
   displayName?: string | undefined;
+  /** Output only. Name of the preference set. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsPreferenceSetsRequest extends PreferenceSet {
-  /** Required. User specified ID for the preference set. It will become the last component of the preference set name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  preferenceSetId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. User specified ID for the preference set. It will become the last component of the preference set name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  preferenceSetId?: string | undefined;
 }
 /** Represents a combination of a group with a preference set. */
 export interface ReportConfigGroupPreferenceSetAssignment {
@@ -1762,44 +1762,34 @@ export type ReportConfigGroupPreferenceSetAssignmentList =
   Array<ReportConfigGroupPreferenceSetAssignment>;
 /** The groups and associated preference sets on which we can generate reports. */
 export interface ReportConfig {
-  /** Required. Collection of combinations of groups and preference sets. */
-  groupPreferencesetAssignments?: ReportConfigGroupPreferenceSetAssignmentList | undefined;
   /** Free-text description. */
   description?: string | undefined;
-  /** Output only. Name of resource. */
-  name?: string | undefined;
+  /** Required. Collection of combinations of groups and preference sets. */
+  groupPreferencesetAssignments?: ReportConfigGroupPreferenceSetAssignmentList | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** User-friendly display name. Maximum length is 63 characters. */
-  displayName?: string | undefined;
   /** Output only. The timestamp when the resource was last updated. */
   updateTime?: string | undefined;
+  /** User-friendly display name. Maximum length is 63 characters. */
+  displayName?: string | undefined;
+  /** Output only. Name of resource. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsReportConfigsRequest extends ReportConfig {
-  /** Required. User specified ID for the report config. It will become the last component of the report config name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  reportConfigId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. User specified ID for the report config. It will become the last component of the report config name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  reportConfigId?: string | undefined;
 }
-export type ReportStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "SUCCEEDED" | "FAILED";
 export type ReportTypeEnum = "TYPE_UNSPECIFIED" | "TOTAL_COST_OF_OWNERSHIP";
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-}
 /** Represents a data point tracking the count of assets allocated for a specific Machine Series. */
 export interface ReportSummaryMachineSeriesAllocation {
-  /** The Machine Series (e.g. "E2", "N2") */
-  machineSeries?: MachineSeries | undefined;
   /** Count of assets allocated to this machine series. */
   allocatedAssetCount?: string | undefined;
+  /** The Machine Series (e.g. "E2", "N2") */
+  machineSeries?: MachineSeries | undefined;
 }
 export type ReportSummaryMachineSeriesAllocationList = Array<ReportSummaryMachineSeriesAllocation>;
 export type ReportSummaryComputeEngineFindingAllocatedDiskTypesItemEnum =
@@ -1812,14 +1802,23 @@ export type ReportSummaryComputeEngineFindingAllocatedDiskTypesItemEnumList = Ar
 >;
 /** A set of findings that applies to assets destined for Compute Engine. */
 export interface ReportSummaryComputeEngineFinding {
-  /** Distribution of assets based on the Machine Series. */
-  machineSeriesAllocations?: ReportSummaryMachineSeriesAllocationList | undefined;
-  /** Set of regions in which the assets were allocated. */
-  allocatedRegions?: StringList | undefined;
   /** Count of assets which were allocated. */
   allocatedAssetCount?: string | undefined;
+  /** Distribution of assets based on the Machine Series. */
+  machineSeriesAllocations?: ReportSummaryMachineSeriesAllocationList | undefined;
   /** Set of disk types allocated to assets. */
   allocatedDiskTypes?: ReportSummaryComputeEngineFindingAllocatedDiskTypesItemEnumList | undefined;
+  /** Set of regions in which the assets were allocated. */
+  allocatedRegions?: StringList | undefined;
+}
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
 }
 /** A VMWare Engine Node */
 export interface ReportSummaryVmwareNode {
@@ -1828,67 +1827,67 @@ export interface ReportSummaryVmwareNode {
 }
 /** Represents assets allocated to a specific VMWare Node type. */
 export interface ReportSummaryVmwareNodeAllocation {
-  /** Count of assets allocated to these nodes */
-  allocatedAssetCount?: string | undefined;
   /** VMWare node type, e.g. "ve1-standard-72" */
   vmwareNode?: ReportSummaryVmwareNode | undefined;
   /** Count of this node type to be provisioned */
   nodeCount?: string | undefined;
+  /** Count of assets allocated to these nodes */
+  allocatedAssetCount?: string | undefined;
 }
 export type ReportSummaryVmwareNodeAllocationList = Array<ReportSummaryVmwareNodeAllocation>;
 /** A set of findings that applies to assets destined for VMWare Engine. */
 export interface ReportSummaryVmwareEngineFinding {
+  /** Count of assets which are allocated */
+  allocatedAssetCount?: string | undefined;
   /** Set of regions in which the assets were allocated */
   allocatedRegions?: StringList | undefined;
   /** Set of per-nodetype allocation records */
   nodeAllocations?: ReportSummaryVmwareNodeAllocationList | undefined;
-  /** Count of assets which are allocated */
-  allocatedAssetCount?: string | undefined;
 }
 /** Represents the assets allocated to a specific Sole-Tenant node type. */
 export interface ReportSummarySoleTenantNodeAllocation {
-  /** Sole Tenant node type, e.g. "m3-node-128-3904" */
-  node?: SoleTenantNodeType | undefined;
-  /** Count of this node type to be provisioned */
-  nodeCount?: string | undefined;
   /** Count of assets allocated to these nodes */
   allocatedAssetCount?: string | undefined;
+  /** Count of this node type to be provisioned */
+  nodeCount?: string | undefined;
+  /** Sole Tenant node type, e.g. "m3-node-128-3904" */
+  node?: SoleTenantNodeType | undefined;
 }
 export type ReportSummarySoleTenantNodeAllocationList =
   Array<ReportSummarySoleTenantNodeAllocation>;
 /** A set of findings that applies to assets destined for Sole-Tenant nodes. */
 export interface ReportSummarySoleTenantFinding {
+  /** Set of regions in which the assets are allocated */
+  allocatedRegions?: StringList | undefined;
   /** Count of assets which are allocated */
   allocatedAssetCount?: string | undefined;
   /** Set of per-nodetype allocation records */
   nodeAllocations?: ReportSummarySoleTenantNodeAllocationList | undefined;
-  /** Set of regions in which the assets are allocated */
-  allocatedRegions?: StringList | undefined;
 }
 /** Summary Findings for a specific Group/PreferenceSet combination. */
 export interface ReportSummaryGroupPreferenceSetFinding {
-  /** A set of preferences that applies to all machines in the context. */
-  machinePreferences?: VirtualMachinePreferences | undefined;
-  /** Total monthly cost for this preference set. */
-  monthlyCostTotal?: Money | undefined;
-  /** Miscellaneous monthly cost for this preference set. */
-  monthlyCostOther?: Money | undefined;
-  /** Network Egress monthly cost for this preference set. */
-  monthlyCostNetworkEgress?: Money | undefined;
-  /** Licensing monthly cost for this preference set. */
-  monthlyCostOsLicense?: Money | undefined;
   /** A set of findings that applies to Compute Engine machines in the input. */
   computeEngineFinding?: ReportSummaryComputeEngineFinding | undefined;
+  /** Network Egress monthly cost for this preference set. */
+  monthlyCostNetworkEgress?: Money | undefined;
+  /** A set of preferences that applies to all machines in the context. */
+  machinePreferences?: VirtualMachinePreferences | undefined;
   /** Storage monthly cost for this preference set. */
   monthlyCostStorage?: Money | undefined;
-  /** Compute monthly cost for this preference set. */
-  monthlyCostCompute?: Money | undefined;
-  /** A set of findings that applies to VMWare machines in the input. */
-  vmwareEngineFinding?: ReportSummaryVmwareEngineFinding | undefined;
   /** Display Name of the Preference Set */
   displayName?: string | undefined;
+  /** A set of findings that applies to VMWare machines in the input. */
+  vmwareEngineFinding?: ReportSummaryVmwareEngineFinding | undefined;
+  /** Total monthly cost for this preference set. */
+  monthlyCostTotal?: Money | undefined;
+  /** Compute monthly cost for this preference set. */
+  monthlyCostCompute?: Money | undefined;
+  /** Licensing monthly cost for this preference set. */
+  monthlyCostOsLicense?: Money | undefined;
   /** A set of findings that applies to Sole-Tenant machines in the input. */
   soleTenantFinding?: ReportSummarySoleTenantFinding | undefined;
+  /** Miscellaneous monthly cost for this preference set. */
+  monthlyCostOther?: Money | undefined;
   /** Description for the Preference Set. */
   description?: string | undefined;
 }
@@ -1912,10 +1911,10 @@ export interface ReportSummaryHistogramChartData {
 }
 /** Describes a single data point in the Chart. */
 export interface ReportSummaryChartDataDataPoint {
-  /** The X-axis label for this data point. */
-  label?: string | undefined;
   /** The Y-axis value for this data point. */
   value?: number | undefined;
+  /** The X-axis label for this data point. */
+  label?: string | undefined;
 }
 export type ReportSummaryChartDataDataPointList = Array<ReportSummaryChartDataDataPoint>;
 /** Describes a collection of data points rendered as a Chart. */
@@ -1925,44 +1924,44 @@ export interface ReportSummaryChartData {
 }
 /** Utilization Chart is a specific type of visualization which displays a metric classified into "Used" and "Free" buckets. */
 export interface ReportSummaryUtilizationChartData {
-  /** Aggregate value which falls into the "Used" bucket. */
-  used?: string | undefined;
   /** Aggregate value which falls into the "Free" bucket. */
   free?: string | undefined;
+  /** Aggregate value which falls into the "Used" bucket. */
+  used?: string | undefined;
 }
 /** Aggregate statistics for a collection of assets. */
 export interface ReportSummaryAssetAggregateStats {
-  /** Sum of the CPU core count of all the assets in this collection. */
-  totalCores?: string | undefined;
-  /** Histogram showing a distribution of storage sizes. */
-  storageBytesHistogram?: ReportSummaryHistogramChartData | undefined;
-  /** Count of the number of unique assets in this collection. */
-  totalAssets?: string | undefined;
-  /** Sum of persistent storage in bytes of all the assets in this collection. */
-  totalStorageBytes?: string | undefined;
-  /** Count of assets grouped by Operating System families. */
-  operatingSystem?: ReportSummaryChartData | undefined;
-  /** Output only. Count of assets grouped by software name. Only present for virtual machines. */
-  softwareInstances?: ReportSummaryChartData | undefined;
-  /** Total memory split into Used/Free buckets. */
-  memoryUtilizationChart?: ReportSummaryUtilizationChartData | undefined;
-  /** Sum of the memory in bytes of all the assets in this collection. */
-  totalMemoryBytes?: string | undefined;
-  /** Total memory split into Used/Free buckets. */
-  storageUtilizationChart?: ReportSummaryUtilizationChartData | undefined;
   /** Histogram showing a distribution of memory sizes. */
   memoryBytesHistogram?: ReportSummaryHistogramChartData | undefined;
+  /** Output only. Count of assets grouped by software name. Only present for virtual machines. */
+  softwareInstances?: ReportSummaryChartData | undefined;
+  /** Sum of the memory in bytes of all the assets in this collection. */
+  totalMemoryBytes?: string | undefined;
+  /** Histogram showing a distribution of storage sizes. */
+  storageBytesHistogram?: ReportSummaryHistogramChartData | undefined;
+  /** Total memory split into Used/Free buckets. */
+  storageUtilizationChart?: ReportSummaryUtilizationChartData | undefined;
+  /** Count of the number of unique assets in this collection. */
+  totalAssets?: string | undefined;
+  /** Count of assets grouped by Operating System families. */
+  operatingSystem?: ReportSummaryChartData | undefined;
   /** Histogram showing a distribution of logical CPU core counts. */
   coreCountHistogram?: ReportSummaryHistogramChartData | undefined;
+  /** Sum of persistent storage in bytes of all the assets in this collection. */
+  totalStorageBytes?: string | undefined;
+  /** Total memory split into Used/Free buckets. */
+  memoryUtilizationChart?: ReportSummaryUtilizationChartData | undefined;
+  /** Sum of the CPU core count of all the assets in this collection. */
+  totalCores?: string | undefined;
 }
 /** Summary Findings for a specific Group. */
 export interface ReportSummaryGroupFinding {
+  /** Description for the Group. */
+  description?: string | undefined;
   /** This field is deprecated, do not rely on it having a value. */
   overlappingAssetCount?: string | undefined;
   /** Findings for each of the PreferenceSets for this group. */
   preferenceSetFindings?: ReportSummaryGroupPreferenceSetFindingList | undefined;
-  /** Description for the Group. */
-  description?: string | undefined;
   /** Summary statistics for all the assets in this group. */
   assetAggregateStats?: ReportSummaryAssetAggregateStats | undefined;
   /** Display Name for the Group. */
@@ -1976,32 +1975,33 @@ export interface ReportSummary {
   /** Aggregate statistics for all the assets across all the groups. */
   allAssetsStats?: ReportSummaryAssetAggregateStats | undefined;
 }
+export type ReportStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "SUCCEEDED" | "FAILED";
 /** Report represents a point-in-time rendering of the ReportConfig results. */
 export interface Report {
-  /** Output only. Last update timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. Creation timestamp. */
-  createTime?: string | undefined;
-  /** Free-text description. */
-  description?: string | undefined;
-  /** Report creation state. */
-  state?: ReportStateEnum | (string & {}) | undefined;
-  /** Report type. */
-  type?: ReportTypeEnum | (string & {}) | undefined;
-  /** User-friendly display name. Maximum length is 63 characters. */
-  displayName?: string | undefined;
-  /** Output only. Summary view of the Report. */
-  summary?: ReportSummary | undefined;
   /** Output only. Name of resource. */
   name?: string | undefined;
+  /** Report type. */
+  type?: ReportTypeEnum | (string & {}) | undefined;
+  /** Free-text description. */
+  description?: string | undefined;
+  /** Output only. Last update timestamp. */
+  updateTime?: string | undefined;
+  /** Output only. Summary view of the Report. */
+  summary?: ReportSummary | undefined;
+  /** User-friendly display name. Maximum length is 63 characters. */
+  displayName?: string | undefined;
+  /** Report creation state. */
+  state?: ReportStateEnum | (string & {}) | undefined;
+  /** Output only. Creation timestamp. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsReportConfigsReportsRequest extends Report {
+  /** Required. Value for parent. */
+  parent: string;
   /** Required. User specified id for the report. It will become the last component of the report name. The id must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The id must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
   reportId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Value for parent. */
-  parent: string;
 }
 export type SourceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETING" | "INVALID";
 export type SourceTypeEnum =
@@ -2013,52 +2013,52 @@ export type SourceTypeEnum =
   | "SOURCE_TYPE_DISCOVERY_CLIENT";
 /** Source represents an object from which asset information is streamed to Migration Center. */
 export interface Source {
+  /** Output only. The timestamp when the source was last updated. */
+  updateTime?: string | undefined;
+  /** User-friendly display name. */
+  displayName?: string | undefined;
   /** Output only. The state of the source. */
   state?: SourceStateEnum | (string & {}) | undefined;
   /** Output only. The number of frames that were reported by the source and contained errors. */
   errorFrameCount?: number | undefined;
-  /** Free-text description. */
-  description?: string | undefined;
-  /** Output only. The full name of the source. */
-  name?: string | undefined;
-  /** Output only. The timestamp when the source was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The timestamp when the source was created. */
   createTime?: string | undefined;
-  /** Data source type. */
-  type?: SourceTypeEnum | (string & {}) | undefined;
-  /** User-friendly display name. */
-  displayName?: string | undefined;
-  /** Output only. Number of frames that are still being processed. */
-  pendingFrameCount?: number | undefined;
+  /** Free-text description. */
+  description?: string | undefined;
   /** The information confidence of the source. The higher the value, the higher the confidence. */
   priority?: number | undefined;
+  /** Output only. Number of frames that are still being processed. */
+  pendingFrameCount?: number | undefined;
+  /** Output only. The full name of the source. */
+  name?: string | undefined;
+  /** Data source type. */
+  type?: SourceTypeEnum | (string & {}) | undefined;
   /** If `true`, the source is managed by other service(s). */
   managed?: boolean | undefined;
 }
 export interface CreateProjectsLocationsSourcesRequest extends Source {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. User specified ID for the source. It will become the last component of the source name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression: `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
   sourceId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAssetsRequest {
-  /** Required. Name of the resource. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Name of the resource. */
+  name: string;
 }
 export interface DeleteProjectsLocationsAssetsExportJobsRequest {
   /** Required. The name of the assets export job to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsDiscoveryClientsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The discovery client name. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsGroupsRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -2069,10 +2069,10 @@ export interface DeleteProjectsLocationsGroupsRequest {
 export interface DeleteProjectsLocationsImportJobsRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Name of the resource. */
-  name: string;
   /** Optional. If set to `true`, any `ImportDataFiles` of this job will also be deleted If set to `false`, the request only works if the job has no data files. */
   force?: boolean | undefined;
+  /** Required. Name of the resource. */
+  name: string;
 }
 export interface DeleteProjectsLocationsImportJobsImportDataFilesRequest {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
@@ -2085,16 +2085,16 @@ export interface DeleteProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsPreferenceSetsRequest {
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. Name of the group resource. */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsReportConfigsRequest {
-  /** Optional. If set to `true`, any child `Reports` of this entity will also be deleted. If set to `false`, the request only works if the resource has no children. */
-  force?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set to `true`, any child `Reports` of this entity will also be deleted. If set to `false`, the request only works if the resource has no children. */
+  force?: boolean | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
@@ -2105,10 +2105,10 @@ export interface DeleteProjectsLocationsReportConfigsReportsRequest {
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsSourcesRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -2116,16 +2116,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export type GetProjectsLocationsAssetsViewEnum =
   | "ASSET_VIEW_UNSPECIFIED"
@@ -2135,10 +2135,10 @@ export type GetProjectsLocationsAssetsViewEnum =
   | "ASSET_VIEW_UI"
   | "ASSET_VIEW_LABELS";
 export interface GetProjectsLocationsAssetsRequest {
-  /** View of the assets. Defaults to BASIC. */
-  view?: GetProjectsLocationsAssetsViewEnum | (string & {}) | undefined;
   /** Required. Name of the resource. */
   name: string;
+  /** View of the assets. Defaults to BASIC. */
+  view?: GetProjectsLocationsAssetsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsAssetsExportJobsRequest {
   /** Required. Name of the resource. */
@@ -2157,10 +2157,10 @@ export type GetProjectsLocationsImportJobsViewEnum =
   | "IMPORT_JOB_VIEW_BASIC"
   | "IMPORT_JOB_VIEW_FULL";
 export interface GetProjectsLocationsImportJobsRequest {
-  /** Optional. The level of details of the import job. Default value is FULL. */
-  view?: GetProjectsLocationsImportJobsViewEnum | (string & {}) | undefined;
   /** Required. Name of the resource. */
   name: string;
+  /** Optional. The level of details of the import job. Default value is FULL. */
+  view?: GetProjectsLocationsImportJobsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsImportJobsImportDataFilesRequest {
   /** Required. Name of the ImportDataFile. */
@@ -2184,16 +2184,16 @@ export type RelationTypeEnum =
   | "DATABASE_DEPLOYMENT_HOSTING_SERVER";
 /** Message representing a relation between 2 resource. */
 export interface Relation {
-  /** Output only. Identifier. The identifier of the relation. */
-  name?: string | undefined;
-  /** Output only. The source asset name in the relation. */
-  srcAsset?: string | undefined;
   /** Output only. The timestamp when the relation was created. */
   createTime?: string | undefined;
-  /** Optional. The type of the relation. */
-  type?: RelationTypeEnum | undefined;
   /** Output only. The destination asset name in the relation. */
   dstAsset?: string | undefined;
+  /** Output only. The source asset name in the relation. */
+  srcAsset?: string | undefined;
+  /** Output only. Identifier. The identifier of the relation. */
+  name?: string | undefined;
+  /** Optional. The type of the relation. */
+  type?: RelationTypeEnum | undefined;
 }
 export interface GetProjectsLocationsReportConfigsRequest {
   /** Required. Name of the resource. */
@@ -2205,10 +2205,10 @@ export type GetProjectsLocationsReportConfigsReportsViewEnum =
   | "REPORT_VIEW_FULL"
   | "REPORT_VIEW_STANDARD";
 export interface GetProjectsLocationsReportConfigsReportsRequest {
-  /** Determines what information to retrieve for the Report. */
-  view?: GetProjectsLocationsReportConfigsReportsViewEnum | (string & {}) | undefined;
   /** Required. Name of the resource. */
   name: string;
+  /** Determines what information to retrieve for the Report. */
+  view?: GetProjectsLocationsReportConfigsReportsViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsSourcesRequest {
   /** Required. Name of the resource. */
@@ -2226,10 +2226,10 @@ export interface GetProjectsLocationsSourcesErrorFramesRequest {
 }
 /** A resource that contains a single violation of a reported `AssetFrame` resource. */
 export interface FrameViolationEntry {
-  /** The field of the original frame where the violation occurred. */
-  field?: string | undefined;
   /** A message describing the violation. */
   violation?: string | undefined;
+  /** The field of the original frame where the violation occurred. */
+  field?: string | undefined;
 }
 export type FrameViolationEntryList = Array<FrameViolationEntry>;
 export type AssetFrameCollectionTypeEnum =
@@ -2239,17 +2239,17 @@ export type AssetFrameCollectionTypeEnum =
   | "SOURCE_TYPE_INVENTORY_SCAN"
   | "SOURCE_TYPE_CUSTOM"
   | "SOURCE_TYPE_DISCOVERY_CLIENT";
+/** Network usage sample. Values are across all network interfaces. */
+export interface NetworkUsageSample {
+  /** Average network egress in B/s sampled over a short window. Must be non-negative. */
+  averageEgressBps?: number | undefined;
+  /** Average network ingress in B/s sampled over a short window. Must be non-negative. */
+  averageIngressBps?: number | undefined;
+}
 /** Memory usage sample. */
 export interface MemoryUsageSample {
   /** Percentage of system memory utilized. Must be in the interval [0, 100]. */
   utilizedPercentage?: number | undefined;
-}
-/** Network usage sample. Values are across all network interfaces. */
-export interface NetworkUsageSample {
-  /** Average network ingress in B/s sampled over a short window. Must be non-negative. */
-  averageIngressBps?: number | undefined;
-  /** Average network egress in B/s sampled over a short window. Must be non-negative. */
-  averageEgressBps?: number | undefined;
 }
 /** CPU usage sample. */
 export interface CpuUsageSample {
@@ -2258,19 +2258,19 @@ export interface CpuUsageSample {
 }
 /** Disk usage sample. Values are across all disks. */
 export interface DiskUsageSample {
-  /** Optional. Average read IOPS sampled over a short window. Must be non-negative. If both read and write are zero they are ignored. */
-  averageReadIops?: number | undefined;
-  /** Optional. Average write IOPS sampled over a short window. Must be non-negative. If both read and write are zero they are ignored. */
-  averageWriteIops?: number | undefined;
   /** Optional. Average IOPS sampled over a short window. Must be non-negative. If read or write are set, the sum of read and write will override the value of the average_iops. */
   averageIops?: number | undefined;
+  /** Optional. Average write IOPS sampled over a short window. Must be non-negative. If both read and write are zero they are ignored. */
+  averageWriteIops?: number | undefined;
+  /** Optional. Average read IOPS sampled over a short window. Must be non-negative. If both read and write are zero they are ignored. */
+  averageReadIops?: number | undefined;
 }
 /** Performance data sample. */
 export interface PerformanceSample {
-  /** Memory usage sample. */
-  memory?: MemoryUsageSample | undefined;
   /** Network usage sample. */
   network?: NetworkUsageSample | undefined;
+  /** Memory usage sample. */
+  memory?: MemoryUsageSample | undefined;
   /** CPU usage sample. */
   cpu?: CpuUsageSample | undefined;
   /** Disk usage sample. */
@@ -2281,35 +2281,35 @@ export interface PerformanceSample {
 export type PerformanceSampleList = Array<PerformanceSample>;
 /** Contains data reported from an inventory source on an asset. */
 export interface AssetFrame {
-  /** Generic asset attributes. */
-  attributes?: StringMap | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
   /** Optional. Frame collection type, if not specified the collection type will be based on the source type of the source the frame was reported on. */
   collectionType?: AssetFrameCollectionTypeEnum | (string & {}) | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. Trace token is optionally provided to assist with debugging and traceability. */
   traceToken?: string | undefined;
   /** Asset performance data samples. Samples that are from more than 40 days ago or after tomorrow are ignored. */
   performanceSamples?: PerformanceSampleList | undefined;
-  /** Asset information specific for logical databases. */
-  databaseDetails?: DatabaseDetails | undefined;
-  /** The time the data was reported. */
-  reportTime?: string | undefined;
-  /** Asset information specific for virtual machines. */
-  machineDetails?: MachineDetails | undefined;
   /** Asset information specific for database deployments. */
   databaseDeploymentDetails?: DatabaseDeploymentDetails | undefined;
+  /** The time the data was reported. */
+  reportTime?: string | undefined;
+  /** Generic asset attributes. */
+  attributes?: StringMap | undefined;
+  /** Asset information specific for logical databases. */
+  databaseDetails?: DatabaseDetails | undefined;
+  /** Asset information specific for virtual machines. */
+  machineDetails?: MachineDetails | undefined;
 }
 /** Message representing a frame which failed to be processed due to an error. */
 export interface ErrorFrame {
-  /** Output only. The identifier of the ErrorFrame. */
-  name?: string | undefined;
   /** Output only. All the violations that were detected for the frame. */
   violations?: FrameViolationEntryList | undefined;
-  /** Output only. The frame that was originally reported. */
-  originalFrame?: AssetFrame | undefined;
   /** Output only. Frame ingestion time. */
   ingestionTime?: string | undefined;
+  /** Output only. The identifier of the ErrorFrame. */
+  name?: string | undefined;
+  /** Output only. The frame that was originally reported. */
+  originalFrame?: AssetFrame | undefined;
 }
 export interface GetSettingsProjectsLocationsRequest {
   /** Required. Name of the resource. */
@@ -2319,22 +2319,22 @@ export interface GetSettingsProjectsLocationsRequest {
 export interface Settings {
   /** The preference set used by default for a project. */
   preferenceSet?: string | undefined;
-  /** Output only. The name of the resource. */
-  name?: string | undefined;
   /** Disable Cloud Logging for the Migration Center API. Users are billed for the logs. */
   disableCloudLogging?: boolean | undefined;
+  /** Output only. The name of the resource. */
+  name?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -2352,37 +2352,37 @@ export type ListProjectsLocationsAssetsViewEnum =
   | "ASSET_VIEW_UI"
   | "ASSET_VIEW_LABELS";
 export interface ListProjectsLocationsAssetsRequest {
-  /** View of the assets. Defaults to BASIC. */
-  view?: ListProjectsLocationsAssetsViewEnum | (string & {}) | undefined;
-  /** Required. Parent value for `ListAssetsRequest`. */
-  parent: string;
   /** Filtering results. */
   filter?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. Parent value for `ListAssetsRequest`. */
+  parent: string;
   /** Optional. When this value is set to 'true,' the response will include all assets, including those that are hidden. */
   showHidden?: boolean | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** View of the assets. Defaults to BASIC. */
+  view?: ListProjectsLocationsAssetsViewEnum | (string & {}) | undefined;
 }
 /** Response message for listing assets. */
 export interface ListAssetsResponse {
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A list of assets. */
   assets?: AssetList_ | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAssetsExportJobsRequest {
   /** Optional. A token identifying a page of results that the server should return. */
   pageToken?: string | undefined;
-  /** Required. Parent resource. */
-  parent: string;
   /** Optional. Requested page size. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
   pageSize?: number | undefined;
+  /** Required. Parent resource. */
+  parent: string;
 }
 export type AssetsExportJobList = Array<AssetsExportJob>;
 /** Response message for listing assets export jobs. */
@@ -2393,46 +2393,46 @@ export interface ListAssetsExportJobsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDiscoveryClientsRequest {
-  /** Optional. A page token, received from a previous `ListDiscoveryClients` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDiscoveryClients` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. Parent resource. */
   parent: string;
   /** Optional. Filter expression to filter results by. */
   filter?: string | undefined;
   /** Optional. Field to sort by. */
   orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `ListDiscoveryClients` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDiscoveryClients` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
   pageSize?: number | undefined;
 }
 export type DiscoveryClientList = Array<DiscoveryClient>;
 /** Response message for listing discovery clients. */
 export interface ListDiscoveryClientsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** List of discovery clients. */
   discoveryClients?: DiscoveryClientList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsGroupsRequest {
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Required. Parent value for `ListGroupsRequest`. */
   parent: string;
   /** Filtering results. */
   filter?: string | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
 export type GroupList = Array<Group>;
 /** A response for listing groups. */
 export interface ListGroupsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** The list of Group */
   groups?: GroupList | undefined;
 }
@@ -2441,14 +2441,14 @@ export type ListProjectsLocationsImportJobsViewEnum =
   | "IMPORT_JOB_VIEW_BASIC"
   | "IMPORT_JOB_VIEW_FULL";
 export interface ListProjectsLocationsImportJobsRequest {
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Required. Parent value for `ListImportJobsRequest`. */
   parent: string;
   /** Filtering results. */
   filter?: string | undefined;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. The level of details of each import job. Default value is BASIC. */
@@ -2457,56 +2457,56 @@ export interface ListProjectsLocationsImportJobsRequest {
 export type ImportJobList = Array<ImportJob>;
 /** A response for listing import jobs. */
 export interface ListImportJobsResponse {
-  /** The list of import jobs. */
-  importJobs?: ImportJobList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The list of import jobs. */
+  importJobs?: ImportJobList | undefined;
 }
 export interface ListProjectsLocationsImportJobsImportDataFilesRequest {
-  /** The maximum number of data files to return. The service may return fewer than this value. If unspecified, at most 500 data files will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListImportDataFiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImportDataFiles` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Required. Name of the parent of the `ImportDataFiles` resource. */
-  parent: string;
   /** Filtering results. */
   filter?: string | undefined;
+  /** Required. Name of the parent of the `ImportDataFiles` resource. */
+  parent: string;
+  /** A page token, received from a previous `ListImportDataFiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImportDataFiles` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of data files to return. The service may return fewer than this value. If unspecified, at most 500 data files will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type ImportDataFileList = Array<ImportDataFile>;
 /** Response for listing payload files of an import job. */
 export interface ListImportDataFilesResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of import data files. */
   importDataFiles?: ImportDataFileList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPreferenceSetsRequest {
   /** Requested page size. Server may return fewer items than requested. If unspecified, at most 500 preference sets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -2521,24 +2521,24 @@ export interface ListProjectsLocationsPreferenceSetsRequest {
 export type PreferenceSetList = Array<PreferenceSet>;
 /** Response message for listing preference sets. */
 export interface ListPreferenceSetsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
-  /** The list of PreferenceSets */
-  preferenceSets?: PreferenceSetList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of PreferenceSets */
+  preferenceSets?: PreferenceSetList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRelationsRequest {
-  /** Required. Parent value for `ListRelationsRequest`. */
-  parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Required. Parent value for `ListRelationsRequest`. */
+  parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
 }
 export type RelationList = Array<Relation>;
 /** Response message for listing relations. */
@@ -2549,26 +2549,26 @@ export interface ListRelationsResponse {
   relations?: RelationList | undefined;
 }
 export interface ListProjectsLocationsReportConfigsRequest {
-  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. Parent value for `ListReportConfigsRequest`. */
-  parent: string;
-  /** Filtering results. */
-  filter?: string | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Filtering results. */
+  filter?: string | undefined;
+  /** Required. Parent value for `ListReportConfigsRequest`. */
+  parent: string;
+  /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type ReportConfigList = Array<ReportConfig>;
 /** Response message for listing report configs. */
 export interface ListReportConfigsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A list of report configs. */
   reportConfigs?: ReportConfigList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export type ListProjectsLocationsReportConfigsReportsViewEnum =
   | "REPORT_VIEW_UNSPECIFIED"
@@ -2576,38 +2576,38 @@ export type ListProjectsLocationsReportConfigsReportsViewEnum =
   | "REPORT_VIEW_FULL"
   | "REPORT_VIEW_STANDARD";
 export interface ListProjectsLocationsReportConfigsReportsRequest {
-  /** Requested page size. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
-  pageSize?: number | undefined;
-  /** A token identifying a page of results that the server should return. */
-  pageToken?: string | undefined;
   /** Required. Parent value for `ListReportsRequest`. */
   parent: string;
+  /** Determines what information to retrieve for each Report. */
+  view?: ListProjectsLocationsReportConfigsReportsViewEnum | (string & {}) | undefined;
   /** Filtering results. */
   filter?: string | undefined;
   /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
-  /** Determines what information to retrieve for each Report. */
-  view?: ListProjectsLocationsReportConfigsReportsViewEnum | (string & {}) | undefined;
+  /** A token identifying a page of results that the server should return. */
+  pageToken?: string | undefined;
+  /** Requested page size. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
+  pageSize?: number | undefined;
 }
 export type ReportList = Array<Report>;
 /** Response message for listing Reports. */
 export interface ListReportsResponse {
-  /** The list of Reports. */
-  reports?: ReportList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of Reports. */
+  reports?: ReportList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSourcesRequest {
-  /** Required. Parent value for `ListSourcesRequest`. */
-  parent: string;
-  /** Requested page size. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
-  pageSize?: number | undefined;
   /** Filtering results. */
   filter?: string | undefined;
+  /** Requested page size. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default value. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results that the server should return. */
   pageToken?: string | undefined;
+  /** Required. Parent value for `ListSourcesRequest`. */
+  parent: string;
   /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
 }
@@ -2626,24 +2626,24 @@ export type ListProjectsLocationsSourcesErrorFramesViewEnum =
   | "ERROR_FRAME_VIEW_BASIC"
   | "ERROR_FRAME_VIEW_FULL";
 export interface ListProjectsLocationsSourcesErrorFramesRequest {
+  /** A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. An optional view mode to control the level of details of each error frame. The default is a BASIC frame view. */
+  view?: ListProjectsLocationsSourcesErrorFramesViewEnum | (string & {}) | undefined;
   /** Required. Parent value (the source) for `ListErrorFramesRequest`. */
   parent: string;
   /** Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. An optional view mode to control the level of details of each error frame. The default is a BASIC frame view. */
-  view?: ListProjectsLocationsSourcesErrorFramesViewEnum | (string & {}) | undefined;
-  /** A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
 }
 export type ErrorFrameList = Array<ErrorFrame>;
 /** A response for listing error frames. */
 export interface ListErrorFramesResponse {
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** The list of error frames. */
-  errorFrames?: ErrorFrameList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of error frames. */
+  errorFrames?: ErrorFrameList | undefined;
 }
 export interface PatchProjectsLocationsAssetsRequest extends Omit<Asset, "name"> {
   /** Output only. The full name of the asset. */
@@ -2657,10 +2657,10 @@ export interface PatchProjectsLocationsDiscoveryClientsRequest extends Omit<
   DiscoveryClient,
   "name"
 > {
-  /** Required. Update mask is used to specify the fields to be overwritten in the `DiscoveryClient` resource by the update. The values specified in the `update_mask` field are relative to the resource, not the full request. A field will be overwritten if it is in the mask. A single * value in the mask lets you to overwrite all fields. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. Full name of this discovery client. */
   name: string;
+  /** Required. Update mask is used to specify the fields to be overwritten in the `DiscoveryClient` resource by the update. The values specified in the `update_mask` field are relative to the resource, not the full request. A field will be overwritten if it is in the mask. A single * value in the mask lets you to overwrite all fields. */
+  updateMask?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -2673,10 +2673,10 @@ export interface PatchProjectsLocationsGroupsRequest extends Omit<Group, "name">
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsImportJobsRequest extends Omit<ImportJob, "name"> {
-  /** Output only. The full name of the import job. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Output only. The full name of the import job. */
+  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the `Asset` resource by the update. The values specified in the `update_mask` field are relative to the resource, not the full request. A field will be overwritten if it is in the mask. A single * value in the mask lets you to overwrite all fields. */
   updateMask?: string | undefined;
 }
@@ -2689,21 +2689,21 @@ export interface PatchProjectsLocationsPreferenceSetsRequest extends Omit<Prefer
   requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsSourcesRequest extends Omit<Source, "name"> {
-  /** Required. Field mask is used to specify the fields to be overwritten in the `Source` resource by the update. The values specified in the `update_mask` field are relative to the resource, not the full request. A field will be overwritten if it is in the mask. A single * value in the mask lets you to overwrite all fields. */
-  updateMask?: string | undefined;
-  /** Output only. The full name of the source. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Output only. The full name of the source. */
+  name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `Source` resource by the update. The values specified in the `update_mask` field are relative to the resource, not the full request. A field will be overwritten if it is in the mask. A single * value in the mask lets you to overwrite all fields. */
+  updateMask?: string | undefined;
 }
 /** A request to remove assets from a group. */
 export interface RemoveAssetsFromGroupRequest {
-  /** Optional. When this value is set to `false` and one of the given assets is not an existing member of the group, the operation fails with a `Not Found` error. When set to `true` this situation is silently ignored by the server. Default value is `false`. */
-  allowMissing?: boolean | undefined;
-  /** Required. List of assets to be removed. The maximum number of assets that can be removed in a single request is 1000. */
-  assets?: AssetList | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. List of assets to be removed. The maximum number of assets that can be removed in a single request is 1000. */
+  assets?: AssetList | undefined;
+  /** Optional. When this value is set to `false` and one of the given assets is not an existing member of the group, the operation fails with a `Not Found` error. When set to `true` this situation is silently ignored by the server. Default value is `false`. */
+  allowMissing?: boolean | undefined;
 }
 export interface RemoveAssetsProjectsLocationsGroupsRequest extends RemoveAssetsFromGroupRequest {
   /** Required. Group reference. */
@@ -2716,10 +2716,10 @@ export interface Frames {
   framesData?: AssetFrameList | undefined;
 }
 export interface ReportAssetFramesProjectsLocationsAssetsRequest extends Frames {
-  /** Required. Reference to a source. */
-  source?: string | undefined;
   /** Required. Parent of the resource. */
   parent: string;
+  /** Required. Reference to a source. */
+  source?: string | undefined;
 }
 /** A response to a call to `ReportAssetFrame`. */
 export interface ReportAssetFramesResponse {}
@@ -2740,10 +2740,10 @@ export interface RunProjectsLocationsImportJobsRequest extends RunAssetsExportJo
 }
 /** A request to send a discovery client heartbeat. */
 export interface SendDiscoveryClientHeartbeatRequest {
-  /** Optional. Client application version. */
-  version?: string | undefined;
   /** Optional. Errors affecting client functionality. */
   errors?: StatusList | undefined;
+  /** Optional. Client application version. */
+  version?: string | undefined;
 }
 export interface SendHeartbeatProjectsLocationsDiscoveryClientsRequest extends SendDiscoveryClientHeartbeatRequest {
   /** Required. The discovery client name. */
@@ -4215,9 +4215,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
-            discoveryClientId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            discoveryClientId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4234,21 +4234,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          ttl: S.optional(S.String),
-          source: S.optional(S.String),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          signalsEndpoint: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
-          errors: S.optional(__S(64, __c2, 0)),
-          heartbeatTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           expireTime: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
+          signalsEndpoint: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
           description: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          name: S.optional(S.String),
+          errors: S.optional(__S(64, __c2, 0)),
+          updateTime: S.optional(S.String),
+          source: S.optional(S.String),
+          version: S.optional(S.String),
+          ttl: S.optional(S.String),
+          heartbeatTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiscoveryClient" });
   }
@@ -4266,8 +4266,8 @@ function __c3(j: number): any {
         S.Extend(
           __S(128, __c4, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             groupId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4285,12 +4285,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(2016, __c63, 0)),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Group" });
   }
@@ -4302,8 +4302,8 @@ function __c5(j: number): any {
         S.Extend(
           __S(203, __c6, 11),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             importJobId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4321,12 +4321,16 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorDetails: S.optional(S.String),
-          severity: S.optional(S.String),
+          rowNumber: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ImportError" });
+      ).annotate({ identifier: "ImportRowErrorCsvErrorDetails" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.suspend(() =>
+        S.Struct({
+          filePath: S.optional(S.String),
+          csvError: S.optional(__S(192, __c6, 0)),
+        }),
+      ).annotate({ identifier: "ImportRowErrorArchiveErrorDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4337,27 +4341,23 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rowNumber: S.optional(S.Number),
+          severity: S.optional(S.String),
+          errorDetails: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ImportRowErrorCsvErrorDetails" });
+      ).annotate({ identifier: "ImportError" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          filePath: S.optional(S.String),
-          csvError: S.optional(__S(195, __c6, 3)),
-        }),
-      ).annotate({ identifier: "ImportRowErrorArchiveErrorDetails" });
+      return S.Array(__S(195, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(193, __c6, 1)),
-          rowNumber: S.optional(S.Number),
           vmName: S.optional(S.String),
-          xlsxError: S.optional(__S(194, __c6, 2)),
-          csvError: S.optional(__S(195, __c6, 3)),
+          rowNumber: S.optional(S.Number),
           assetTitle: S.optional(S.String),
+          csvError: S.optional(__S(192, __c6, 0)),
+          archiveError: S.optional(__S(193, __c6, 1)),
           vmUuid: S.optional(S.String),
-          archiveError: S.optional(__S(196, __c6, 4)),
+          xlsxError: S.optional(__S(194, __c6, 2)),
+          errors: S.optional(__S(196, __c6, 4)),
         }),
       ).annotate({ identifier: "ImportRowError" });
     case 6:
@@ -4365,10 +4365,10 @@ function __c6(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          partialReport: S.optional(S.Boolean),
           fileName: S.optional(S.String),
           rowErrors: S.optional(__S(198, __c6, 6)),
-          fileErrors: S.optional(__S(193, __c6, 1)),
-          partialReport: S.optional(S.Boolean),
+          fileErrors: S.optional(__S(196, __c6, 4)),
         }),
       ).annotate({ identifier: "FileValidationReport" });
     case 8:
@@ -4377,30 +4377,30 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fileValidations: S.optional(__S(200, __c6, 8)),
-          jobErrors: S.optional(__S(193, __c6, 1)),
+          jobErrors: S.optional(__S(196, __c6, 4)),
         }),
       ).annotate({ identifier: "ValidationReport" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          executionErrors: S.optional(__S(201, __c6, 9)),
-          framesReported: S.optional(S.Number),
           totalRowsCount: S.optional(S.Number),
+          framesReported: S.optional(S.Number),
+          executionErrors: S.optional(__S(201, __c6, 9)),
         }),
       ).annotate({ identifier: "ExecutionReport" });
     case 11:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
+          completeTime: S.optional(S.String),
+          assetSource: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
+          name: S.optional(S.String),
           executionReport: S.optional(__S(202, __c6, 10)),
+          state: S.optional(S.String),
           validationReport: S.optional(__S(201, __c6, 9)),
           displayName: S.optional(S.String),
-          assetSource: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          completeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportJob" });
   }
@@ -4431,20 +4431,20 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          signedUri: S.optional(S.String),
           headers: S.optional(__S(2016, __c63, 0)),
           uriExpirationTime: S.optional(S.String),
+          signedUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadFileInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
+          uploadFileInfo: S.optional(__S(256, __c8, 0)),
+          name: S.optional(S.String),
+          format: S.optional(S.String),
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
-          format: S.optional(S.String),
-          uploadFileInfo: S.optional(__S(256, __c8, 0)),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportDataFile" });
   }
@@ -4456,9 +4456,9 @@ function __c9(j: number): any {
         S.Extend(
           __S(352, __c11, 0),
           S.Struct({
-            preferenceSetId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            preferenceSetId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4475,67 +4475,67 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.optional(S.String),
+          code: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SoleTenantNodeType" });
+      ).annotate({ identifier: "MachineSeries" });
     case 1:
       return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cpuOvercommitRatio: S.optional(S.Number),
-          commitmentPlan: S.optional(S.String),
-          hostMaintenancePolicy: S.optional(S.String),
-          nodeTypes: S.optional(__S(321, __c10, 1)),
+          allowedMachineSeries: S.optional(__S(321, __c10, 1)),
         }),
-      ).annotate({ identifier: "SoleTenancyPreferences" });
+      ).annotate({ identifier: "MachinePreferences" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          persistentDiskType: S.optional(S.String),
+          machinePreferences: S.optional(__S(322, __c10, 2)),
+          licenseType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ComputeEnginePreferences" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           preferredRegions: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "RegionPreferences" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MachineSeries" });
     case 5:
-      return S.Array(__S(324, __c10, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          allowedMachineSeries: S.optional(__S(325, __c10, 5)),
+          nodeName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MachinePreferences" });
+      ).annotate({ identifier: "SoleTenantNodeType" });
+    case 6:
+      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          persistentDiskType: S.optional(S.String),
-          licenseType: S.optional(S.String),
-          machinePreferences: S.optional(__S(326, __c10, 6)),
+          cpuOvercommitRatio: S.optional(S.Number),
+          nodeTypes: S.optional(__S(326, __c10, 6)),
+          commitmentPlan: S.optional(S.String),
+          hostMaintenancePolicy: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ComputeEnginePreferences" });
+      ).annotate({ identifier: "SoleTenancyPreferences" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          memoryOvercommitRatio: S.optional(S.Number),
+          storageDeduplicationCompressionRatio: S.optional(S.Number),
           cpuOvercommitRatio: S.optional(S.Number),
           commitmentPlan: S.optional(S.String),
-          storageDeduplicationCompressionRatio: S.optional(S.Number),
+          memoryOvercommitRatio: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VmwareEnginePreferences" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          soleTenancyPreferences: S.optional(__S(322, __c10, 2)),
-          regionPreferences: S.optional(__S(323, __c10, 3)),
+          computeEnginePreferences: S.optional(__S(323, __c10, 3)),
           commitmentPlan: S.optional(S.String),
-          targetProduct: S.optional(S.String),
-          computeEnginePreferences: S.optional(__S(327, __c10, 7)),
-          sizingOptimizationStrategy: S.optional(S.String),
+          regionPreferences: S.optional(__S(324, __c10, 4)),
+          soleTenancyPreferences: S.optional(__S(327, __c10, 7)),
           vmwareEnginePreferences: S.optional(__S(328, __c10, 8)),
+          sizingOptimizationStrategy: S.optional(S.String),
+          targetProduct: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachinePreferences" });
   }
@@ -4546,11 +4546,11 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           virtualMachinePreferences: S.optional(__S(329, __c10, 9)),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
           description: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreferenceSet" });
   }
@@ -4562,9 +4562,9 @@ function __c12(j: number): any {
         S.Extend(
           __S(418, __c13, 2),
           S.Struct({
-            reportConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            reportConfigId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4590,12 +4590,12 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groupPreferencesetAssignments: S.optional(__S(417, __c13, 1)),
           description: S.optional(S.String),
-          name: S.optional(S.String),
+          groupPreferencesetAssignments: S.optional(__S(417, __c13, 1)),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportConfig" });
   }
@@ -4607,9 +4607,9 @@ function __c14(j: number): any {
         S.Extend(
           __S(504, __c15, 24),
           S.Struct({
+            parent: S.String.pipe(T.Label()),
             reportId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4626,37 +4626,37 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allocatedAssetCount: S.optional(S.String),
+          machineSeries: S.optional(__S(320, __c10, 0)),
+        }),
+      ).annotate({ identifier: "ReportSummaryMachineSeriesAllocation" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          allocatedAssetCount: S.optional(S.String),
+          machineSeriesAllocations: S.optional(__S(481, __c15, 1)),
+          allocatedDiskTypes: S.optional(__S(482, __c15, 2)),
+          allocatedRegions: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "ReportSummaryComputeEngineFinding" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           currencyCode: S.optional(S.String),
           units: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Money" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          machineSeries: S.optional(__S(324, __c10, 4)),
-          allocatedAssetCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReportSummaryMachineSeriesAllocation" });
-    case 2:
-      return S.Array(__S(481, __c15, 1));
-    case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          machineSeriesAllocations: S.optional(__S(482, __c15, 2)),
-          allocatedRegions: S.optional(__S(1376, __c43, 0)),
-          allocatedAssetCount: S.optional(S.String),
-          allocatedDiskTypes: S.optional(__S(483, __c15, 3)),
-        }),
-      ).annotate({ identifier: "ReportSummaryComputeEngineFinding" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          allocatedAssetCount: S.optional(S.String),
-          vmwareNode: S.optional(__S(324, __c10, 4)),
+          vmwareNode: S.optional(__S(320, __c10, 0)),
           nodeCount: S.optional(S.String),
+          allocatedAssetCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryVmwareNodeAllocation" });
     case 6:
@@ -4664,17 +4664,17 @@ function __c15(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          allocatedAssetCount: S.optional(S.String),
           allocatedRegions: S.optional(__S(1376, __c43, 0)),
           nodeAllocations: S.optional(__S(486, __c15, 6)),
-          allocatedAssetCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryVmwareEngineFinding" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          node: S.optional(__S(320, __c10, 0)),
-          nodeCount: S.optional(S.String),
           allocatedAssetCount: S.optional(S.String),
+          nodeCount: S.optional(S.String),
+          node: S.optional(__S(325, __c10, 5)),
         }),
       ).annotate({ identifier: "ReportSummarySoleTenantNodeAllocation" });
     case 9:
@@ -4682,25 +4682,25 @@ function __c15(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          allocatedRegions: S.optional(__S(1376, __c43, 0)),
           allocatedAssetCount: S.optional(S.String),
           nodeAllocations: S.optional(__S(489, __c15, 9)),
-          allocatedRegions: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ReportSummarySoleTenantFinding" });
     case 11:
       return S.suspend(() =>
         S.Struct({
+          computeEngineFinding: S.optional(__S(483, __c15, 3)),
+          monthlyCostNetworkEgress: S.optional(__S(484, __c15, 4)),
           machinePreferences: S.optional(__S(329, __c10, 9)),
-          monthlyCostTotal: S.optional(__S(480, __c15, 0)),
-          monthlyCostOther: S.optional(__S(480, __c15, 0)),
-          monthlyCostNetworkEgress: S.optional(__S(480, __c15, 0)),
-          monthlyCostOsLicense: S.optional(__S(480, __c15, 0)),
-          computeEngineFinding: S.optional(__S(484, __c15, 4)),
-          monthlyCostStorage: S.optional(__S(480, __c15, 0)),
-          monthlyCostCompute: S.optional(__S(480, __c15, 0)),
-          vmwareEngineFinding: S.optional(__S(487, __c15, 7)),
+          monthlyCostStorage: S.optional(__S(484, __c15, 4)),
           displayName: S.optional(S.String),
+          vmwareEngineFinding: S.optional(__S(487, __c15, 7)),
+          monthlyCostTotal: S.optional(__S(484, __c15, 4)),
+          monthlyCostCompute: S.optional(__S(484, __c15, 4)),
+          monthlyCostOsLicense: S.optional(__S(484, __c15, 4)),
           soleTenantFinding: S.optional(__S(490, __c15, 10)),
+          monthlyCostOther: S.optional(__S(484, __c15, 4)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryGroupPreferenceSetFinding" });
@@ -4725,8 +4725,8 @@ function __c15(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
           value: S.optional(S.Number),
+          label: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryChartDataDataPoint" });
     case 17:
@@ -4740,32 +4740,32 @@ function __c15(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          used: S.optional(S.String),
           free: S.optional(S.String),
+          used: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryUtilizationChartData" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          totalCores: S.optional(S.String),
-          storageBytesHistogram: S.optional(__S(495, __c15, 15)),
-          totalAssets: S.optional(S.String),
-          totalStorageBytes: S.optional(S.String),
-          operatingSystem: S.optional(__S(498, __c15, 18)),
-          softwareInstances: S.optional(__S(498, __c15, 18)),
-          memoryUtilizationChart: S.optional(__S(499, __c15, 19)),
-          totalMemoryBytes: S.optional(S.String),
-          storageUtilizationChart: S.optional(__S(499, __c15, 19)),
           memoryBytesHistogram: S.optional(__S(495, __c15, 15)),
+          softwareInstances: S.optional(__S(498, __c15, 18)),
+          totalMemoryBytes: S.optional(S.String),
+          storageBytesHistogram: S.optional(__S(495, __c15, 15)),
+          storageUtilizationChart: S.optional(__S(499, __c15, 19)),
+          totalAssets: S.optional(S.String),
+          operatingSystem: S.optional(__S(498, __c15, 18)),
           coreCountHistogram: S.optional(__S(495, __c15, 15)),
+          totalStorageBytes: S.optional(S.String),
+          memoryUtilizationChart: S.optional(__S(499, __c15, 19)),
+          totalCores: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportSummaryAssetAggregateStats" });
     case 21:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
           overlappingAssetCount: S.optional(S.String),
           preferenceSetFindings: S.optional(__S(492, __c15, 12)),
-          description: S.optional(S.String),
           assetAggregateStats: S.optional(__S(500, __c15, 20)),
           displayName: S.optional(S.String),
         }),
@@ -4782,14 +4782,14 @@ function __c15(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          type: S.optional(S.String),
-          displayName: S.optional(S.String),
-          summary: S.optional(__S(503, __c15, 23)),
           name: S.optional(S.String),
+          type: S.optional(S.String),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          summary: S.optional(__S(503, __c15, 23)),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Report" });
   }
@@ -4801,8 +4801,8 @@ function __c16(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             sourceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4820,16 +4820,16 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           state: S.optional(S.String),
           errorFrameCount: S.optional(S.Number),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          type: S.optional(S.String),
-          displayName: S.optional(S.String),
-          pendingFrameCount: S.optional(S.Number),
+          description: S.optional(S.String),
           priority: S.optional(S.Number),
+          pendingFrameCount: S.optional(S.Number),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
           managed: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Source" });
@@ -4840,8 +4840,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4873,8 +4873,8 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4908,8 +4908,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4958,8 +4958,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4975,8 +4975,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5010,8 +5010,8 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5043,11 +5043,11 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          metadata: S.optional(__S(1440, __c45, 0)),
           labels: S.optional(__S(2016, __c63, 0)),
+          metadata: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -5057,8 +5057,8 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5122,8 +5122,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5203,11 +5203,11 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          srcAsset: S.optional(S.String),
           createTime: S.optional(S.String),
-          type: S.optional(S.String),
           dstAsset: S.optional(S.String),
+          srcAsset: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Relation" });
   }
@@ -5233,9 +5233,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          requestId: S.optional(S.String),
           allowExisting: S.optional(S.Boolean),
           assets: S.optional(__S(1408, __c44, 0)),
-          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddAssetsToGroupRequest" });
     case 1:
@@ -5296,11 +5296,11 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1440, __c45, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
-          error: S.optional(__S(1473, __c46, 1)),
           response: S.optional(__S(1440, __c45, 0)),
+          name: S.optional(S.String),
+          error: S.optional(__S(1473, __c46, 1)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -5310,8 +5310,8 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5360,8 +5360,8 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(S.String),
           violation: S.optional(S.String),
+          field: S.optional(S.String),
         }),
       ).annotate({ identifier: "FrameViolationEntry" });
     case 1:
@@ -5369,10 +5369,10 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           violations: S.optional(__S(1633, __c51, 1)),
-          originalFrame: S.optional(__S(1669, __c52, 5)),
           ingestionTime: S.optional(S.String),
+          name: S.optional(S.String),
+          originalFrame: S.optional(__S(1669, __c52, 5)),
         }),
       ).annotate({ identifier: "ErrorFrame" });
   }
@@ -5382,30 +5382,30 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          utilizedPercentage: S.optional(S.Number),
+          averageEgressBps: S.optional(S.Number),
+          averageIngressBps: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MemoryUsageSample" });
+      ).annotate({ identifier: "NetworkUsageSample" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          averageIngressBps: S.optional(S.Number),
-          averageEgressBps: S.optional(S.Number),
+          utilizedPercentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NetworkUsageSample" });
+      ).annotate({ identifier: "MemoryUsageSample" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          averageReadIops: S.optional(S.Number),
-          averageWriteIops: S.optional(S.Number),
           averageIops: S.optional(S.Number),
+          averageWriteIops: S.optional(S.Number),
+          averageReadIops: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DiskUsageSample" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(__S(1664, __c52, 0)),
-          network: S.optional(__S(1665, __c52, 1)),
-          cpu: S.optional(__S(1664, __c52, 0)),
+          network: S.optional(__S(1664, __c52, 0)),
+          memory: S.optional(__S(1665, __c52, 1)),
+          cpu: S.optional(__S(1665, __c52, 1)),
           disk: S.optional(__S(1666, __c52, 2)),
           sampleTime: S.optional(S.String),
         }),
@@ -5415,15 +5415,15 @@ function __c52(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(2016, __c63, 0)),
-          labels: S.optional(__S(2016, __c63, 0)),
           collectionType: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
           traceToken: S.optional(S.String),
           performanceSamples: S.optional(__S(1668, __c52, 4)),
-          databaseDetails: S.optional(__S(2796, __c87, 12)),
+          databaseDeploymentDetails: S.optional(__S(2875, __c89, 27)),
           reportTime: S.optional(S.String),
-          machineDetails: S.optional(__S(2849, __c89, 1)),
-          databaseDeploymentDetails: S.optional(__S(2874, __c89, 26)),
+          attributes: S.optional(__S(2016, __c63, 0)),
+          databaseDetails: S.optional(__S(2796, __c87, 12)),
+          machineDetails: S.optional(__S(2850, __c89, 2)),
         }),
       ).annotate({ identifier: "AssetFrame" });
   }
@@ -5450,8 +5450,8 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           preferenceSet: S.optional(S.String),
-          name: S.optional(S.String),
           disableCloudLogging: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Settings" });
   }
@@ -5461,11 +5461,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5490,13 +5490,13 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           showHidden: S.optional(S.Boolean.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5509,8 +5509,8 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1376, __c43, 0)),
           assets: S.optional(__S(2912, __c91, 0)),
+          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListAssetsResponse" });
   }
@@ -5521,8 +5521,8 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5547,10 +5547,10 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5565,9 +5565,9 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
           discoveryClients: S.optional(__S(1857, __c58, 1)),
-          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListDiscoveryClientsResponse" });
   }
@@ -5577,10 +5577,10 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5595,8 +5595,8 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          nextPageToken: S.optional(S.String),
           groups: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
@@ -5607,10 +5607,10 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5626,9 +5626,9 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          importJobs: S.optional(__S(1921, __c60, 1)),
-          unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
+          importJobs: S.optional(__S(1921, __c60, 1)),
         }),
       ).annotate({ identifier: "ListImportJobsResponse" });
   }
@@ -5646,11 +5646,11 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          count: S.optional(__S(1984, __c62, 0)),
           sum: S.optional(__S(1984, __c62, 0)),
           histogram: S.optional(__S(1953, __c61, 1)),
           frequency: S.optional(__S(1984, __c62, 0)),
           field: S.optional(S.String),
-          count: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "Aggregation" });
     case 3:
@@ -5659,8 +5659,8 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          showHidden: S.optional(S.Boolean),
           aggregations: S.optional(__S(1955, __c61, 3)),
+          showHidden: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AggregateAssetsValuesRequest" });
     case 5:
@@ -5681,45 +5681,45 @@ function __c61(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          upperBound: S.optional(S.Number),
-          lowerBound: S.optional(S.Number),
-          count: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AggregationResultHistogramBucket" });
-    case 7:
-      return S.Array(__S(1958, __c61, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          buckets: S.optional(__S(1959, __c61, 7)),
-        }),
-      ).annotate({ identifier: "AggregationResultHistogram" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(2016, __c63, 0)),
-        }),
-      ).annotate({ identifier: "AggregationResultFrequency" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AggregationResultSum" });
-    case 11:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregationResultCount" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.String),
+          upperBound: S.optional(S.Number),
+          lowerBound: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AggregationResultHistogramBucket" });
+    case 9:
+      return S.Array(__S(1960, __c61, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          buckets: S.optional(__S(1961, __c61, 9)),
+        }),
+      ).annotate({ identifier: "AggregationResultHistogram" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(2016, __c63, 0)),
+        }),
+      ).annotate({ identifier: "AggregationResultFrequency" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          histogram: S.optional(__S(1960, __c61, 8)),
-          frequency: S.optional(__S(1961, __c61, 9)),
-          sum: S.optional(__S(1962, __c61, 10)),
+          sum: S.optional(__S(1958, __c61, 6)),
+          count: S.optional(__S(1959, __c61, 7)),
+          histogram: S.optional(__S(1962, __c61, 10)),
+          frequency: S.optional(__S(1963, __c61, 11)),
           field: S.optional(S.String),
-          count: S.optional(__S(1963, __c61, 11)),
         }),
       ).annotate({ identifier: "AggregationResult" });
     case 13:
@@ -5735,7 +5735,7 @@ function __c61(j: number): any {
 function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AggregationSum" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AggregationCount" });
   }
 }
 function __c63(j: number): any {
@@ -5749,11 +5749,11 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5767,9 +5767,9 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           importDataFiles: S.optional(__S(2049, __c64, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListImportDataFilesResponse" });
   }
@@ -5779,11 +5779,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5797,9 +5797,9 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
           operations: S.optional(__S(2081, __c65, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -5826,9 +5826,9 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          preferenceSets: S.optional(__S(2113, __c66, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          preferenceSets: S.optional(__S(2113, __c66, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPreferenceSetsResponse" });
   }
@@ -5838,11 +5838,11 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5867,11 +5867,11 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5885,9 +5885,9 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1376, __c43, 0)),
           reportConfigs: S.optional(__S(2177, __c68, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListReportConfigsResponse" });
   }
@@ -5897,12 +5897,12 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5916,8 +5916,8 @@ function __c69(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reports: S.optional(__S(2209, __c69, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          reports: S.optional(__S(2209, __c69, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReportsResponse" });
@@ -5928,10 +5928,10 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5958,10 +5958,10 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5976,8 +5976,8 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          errorFrames: S.optional(__S(2273, __c71, 1)),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          errorFrames: S.optional(__S(2273, __c71, 1)),
         }),
       ).annotate({ identifier: "ListErrorFramesResponse" });
   }
@@ -6010,8 +6010,8 @@ function __c73(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6087,8 +6087,8 @@ function __c76(j: number): any {
         S.Extend(
           __S(203, __c6, 11),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6129,9 +6129,9 @@ function __c78(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6148,9 +6148,9 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowMissing: S.optional(S.Boolean),
-          assets: S.optional(__S(1408, __c44, 0)),
           requestId: S.optional(S.String),
+          assets: S.optional(__S(1408, __c44, 0)),
+          allowMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveAssetsFromGroupRequest" });
     case 1:
@@ -6185,8 +6185,8 @@ function __c80(j: number): any {
         S.Extend(
           __S(2561, __c80, 1),
           S.Struct({
-            source: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            source: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6251,8 +6251,8 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           errors: S.optional(__S(64, __c2, 0)),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "SendDiscoveryClientHeartbeatRequest" });
     case 1:
@@ -6339,294 +6339,79 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generatedId: S.optional(S.String),
-          manualUniqueId: S.optional(S.String),
+          engine: S.optional(S.String),
+          encryptedTableCount: S.optional(S.Number),
+          tableCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DatabaseDetailsParentDatabaseDeployment" });
+      ).annotate({ identifier: "MySqlStorageEngineDetails" });
     case 1:
+      return S.Array(__S(2784, __c87, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          storageEngines: S.optional(__S(2785, __c87, 1)),
+        }),
+      ).annotate({ identifier: "MySqlSchemaDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          extension: S.optional(S.String),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostgreSqlExtension" });
+    case 4:
+      return S.Array(__S(2787, __c87, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          postgresqlExtensions: S.optional(__S(2788, __c87, 4)),
+          foreignTablesCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PostgreSqlSchemaDetails" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           clrObjectCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SqlServerSchemaDetails" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          encryptedTableCount: S.optional(S.Number),
-          engine: S.optional(S.String),
-          tableCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "MySqlStorageEngineDetails" });
-    case 3:
-      return S.Array(__S(2786, __c87, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          storageEngines: S.optional(__S(2787, __c87, 3)),
-        }),
-      ).annotate({ identifier: "MySqlSchemaDetails" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.String),
           count: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseObjects" });
-    case 6:
-      return S.Array(__S(2789, __c87, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.String),
-          extension: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostgreSqlExtension" });
     case 8:
       return S.Array(__S(2791, __c87, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          postgresqlExtensions: S.optional(__S(2792, __c87, 8)),
-          foreignTablesCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PostgreSqlSchemaDetails" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
+          mysql: S.optional(__S(2786, __c87, 2)),
           schemaName: S.optional(S.String),
-          sqlServer: S.optional(__S(2785, __c87, 1)),
-          mysql: S.optional(__S(2788, __c87, 4)),
-          objects: S.optional(__S(2790, __c87, 6)),
-          postgresql: S.optional(__S(2793, __c87, 9)),
+          postgresql: S.optional(__S(2789, __c87, 5)),
           tablesSizeBytes: S.optional(S.String),
+          sqlServer: S.optional(__S(2790, __c87, 6)),
+          objects: S.optional(__S(2792, __c87, 8)),
         }),
       ).annotate({ identifier: "DatabaseSchema" });
+    case 10:
+      return S.Array(__S(2793, __c87, 9));
     case 11:
-      return S.Array(__S(2794, __c87, 10));
+      return S.suspend(() =>
+        S.Struct({
+          generatedId: S.optional(S.String),
+          manualUniqueId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DatabaseDetailsParentDatabaseDeployment" });
     case 12:
       return S.suspend(() =>
         S.Struct({
+          schemas: S.optional(__S(2794, __c87, 10)),
+          parentDatabaseDeployment: S.optional(__S(2795, __c87, 11)),
           allocatedStorageBytes: S.optional(S.String),
           databaseName: S.optional(S.String),
-          parentDatabaseDeployment: S.optional(__S(2784, __c87, 0)),
-          schemas: S.optional(__S(2795, __c87, 11)),
         }),
       ).annotate({ identifier: "DatabaseDetails" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          hostNames: S.optional(__S(1376, __c43, 0)),
-          ip: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HostsEntry" });
-    case 14:
-      return S.Array(__S(2797, __c87, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2798, __c87, 14)),
-        }),
-      ).annotate({ identifier: "HostsEntryList" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          mntops: S.optional(S.String),
-          spec: S.optional(S.String),
-          file: S.optional(S.String),
-          vfstype: S.optional(S.String),
-          freq: S.optional(S.Number),
-          passno: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FstabEntry" });
-    case 17:
-      return S.Array(__S(2800, __c87, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2801, __c87, 17)),
-        }),
-      ).annotate({ identifier: "FstabEntryList" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          hosts: S.optional(__S(1376, __c43, 0)),
-          exportDirectory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NfsExport" });
-    case 20:
-      return S.Array(__S(2803, __c87, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2804, __c87, 20)),
-        }),
-      ).annotate({ identifier: "NfsExportList" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          hosts: S.optional(__S(2799, __c87, 15)),
-          fstab: S.optional(__S(2802, __c87, 18)),
-          issue: S.optional(S.String),
-          selinuxMode: S.optional(S.String),
-          nfsExports: S.optional(__S(2805, __c87, 21)),
-        }),
-      ).annotate({ identifier: "GuestConfigDetails" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          exePath: S.optional(S.String),
-          cmdline: S.optional(S.String),
-          pid: S.optional(S.String),
-          state: S.optional(S.String),
-          serviceName: S.optional(S.String),
-          startMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunningService" });
-    case 24:
-      return S.Array(__S(2807, __c87, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2808, __c87, 24)),
-        }),
-      ).annotate({ identifier: "RunningServiceList" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          vendor: S.optional(S.String),
-          version: S.optional(S.String),
-          licenses: S.optional(__S(1376, __c43, 0)),
-          path: S.optional(S.String),
-          applicationName: S.optional(S.String),
-          installTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GuestInstalledApplication" });
-    case 27:
-      return S.Array(__S(2810, __c87, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2811, __c87, 27)),
-        }),
-      ).annotate({ identifier: "GuestInstalledApplicationList" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          user: S.optional(S.String),
-          pid: S.optional(S.String),
-          exePath: S.optional(S.String),
-          cmdline: S.optional(S.String),
-          attributes: S.optional(__S(2016, __c63, 0)),
-        }),
-      ).annotate({ identifier: "RunningProcess" });
-    case 30:
-      return S.Array(__S(2813, __c87, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2814, __c87, 30)),
-        }),
-      ).annotate({ identifier: "RunningProcessList" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          localPort: S.optional(S.Number),
-          protocol: S.optional(S.String),
-          remoteIpAddress: S.optional(S.String),
-          pid: S.optional(S.String),
-          processName: S.optional(S.String),
-          state: S.optional(S.String),
-          localIpAddress: S.optional(S.String),
-          remotePort: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NetworkConnection" });
-    case 1:
-      return S.Array(__S(2816, __c88, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2817, __c88, 1)),
-        }),
-      ).annotate({ identifier: "NetworkConnectionList" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          scanTime: S.optional(S.String),
-          connections: S.optional(__S(2818, __c88, 2)),
-        }),
-      ).annotate({ identifier: "RuntimeNetworkInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          filePath: S.optional(S.String),
-          command: S.optional(S.String),
-          fileType: S.optional(S.String),
-          user: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OpenFileDetails" });
-    case 5:
-      return S.Array(__S(2820, __c88, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2821, __c88, 5)),
-        }),
-      ).annotate({ identifier: "OpenFileList" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.optional(S.String),
-          machineName: S.optional(S.String),
-          services: S.optional(__S(2809, __c87, 25)),
-          installedApps: S.optional(__S(2812, __c87, 28)),
-          lastBootTime: S.optional(S.String),
-          processes: S.optional(__S(2815, __c87, 31)),
-          network: S.optional(__S(2819, __c88, 3)),
-          openFileList: S.optional(__S(2822, __c88, 6)),
-        }),
-      ).annotate({ identifier: "GuestRuntimeDetails" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.String),
-          osName: S.optional(S.String),
-          family: S.optional(S.String),
-          config: S.optional(__S(2806, __c87, 22)),
-          runtime: S.optional(__S(2823, __c88, 7)),
-        }),
-      ).annotate({ identifier: "GuestOsDetails" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          fileSystem: S.optional(S.String),
-          uuid: S.optional(S.String),
-          capacityBytes: S.optional(S.String),
-          freeBytes: S.optional(S.String),
-          mountPoint: S.optional(S.String),
-          subPartitions: S.optional(S.suspend(() => __S(2827, __c88, 11))),
-        }),
-      ).annotate({ identifier: "DiskPartition" });
-    case 10:
-      return S.Array(__S(2825, __c88, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          entries: S.optional(__S(2826, __c88, 10)),
-        }),
-      ).annotate({ identifier: "DiskPartitionList" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          totalCapacityBytes: S.optional(S.String),
-          partitions: S.optional(__S(2827, __c88, 11)),
-          freeSpaceBytes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskPartitionDetails" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -6638,57 +6423,23 @@ function __c88(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          smbiosUuid: S.optional(S.String),
-          version: S.optional(S.String),
-          id: S.optional(S.String),
-          biosName: S.optional(S.String),
-          manufacturer: S.optional(S.String),
-          releaseDate: S.optional(__S(2829, __c88, 13)),
+          hyperthreading: S.optional(S.String),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BiosDetails" });
+      ).annotate({ identifier: "PhysicalPlatformDetails" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cpuThreadCount: S.optional(S.Number),
-          bios: S.optional(__S(2830, __c88, 14)),
-          cpuArchitecture: S.optional(S.String),
-          cpuManufacturer: S.optional(S.String),
-          cpuSocketCount: S.optional(S.Number),
-          hyperthreading: S.optional(S.String),
-          vendor: S.optional(S.String),
-          firmwareType: S.optional(S.String),
-          cpuName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MachineArchitectureDetails" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          hyperthreading: S.optional(S.String),
-          machineTypeLabel: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AzureVmPlatformDetails" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          hyperthreading: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenericPlatformDetails" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          osid: S.optional(S.String),
-          vcenterUri: S.optional(S.String),
-          vcenterVmId: S.optional(S.String),
-          vcenterFolder: S.optional(S.String),
-          esxVersion: S.optional(S.String),
           esxHyperthreading: S.optional(S.String),
+          vcenterFolder: S.optional(S.String),
+          osid: S.optional(S.String),
+          vcenterVmId: S.optional(S.String),
+          esxVersion: S.optional(S.String),
+          vcenterUri: S.optional(S.String),
           vcenterVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwarePlatformDetails" });
-    case 19:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           machineTypeLabel: S.optional(S.String),
@@ -6696,38 +6447,263 @@ function __c88(j: number): any {
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "AwsEc2PlatformDetails" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          machineTypeLabel: S.optional(S.String),
+          hyperthreading: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AzureVmPlatformDetails" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          hyperthreading: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GenericPlatformDetails" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          physicalDetails: S.optional(__S(2798, __c87, 14)),
+          vmwareDetails: S.optional(__S(2799, __c87, 15)),
+          awsEc2Details: S.optional(__S(2800, __c87, 16)),
+          azureVmDetails: S.optional(__S(2801, __c87, 17)),
+          genericDetails: S.optional(__S(2802, __c87, 18)),
+        }),
+      ).annotate({ identifier: "PlatformDetails" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          azureVmDetails: S.optional(__S(2832, __c88, 16)),
-          genericDetails: S.optional(__S(2833, __c88, 17)),
-          vmwareDetails: S.optional(__S(2834, __c88, 18)),
-          awsEc2Details: S.optional(__S(2835, __c88, 19)),
-          physicalDetails: S.optional(__S(2833, __c88, 17)),
+          fqdn: S.optional(S.String),
+          bcast: S.optional(S.String),
+          assignment: S.optional(S.String),
+          subnetMask: S.optional(S.String),
+          ipAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PlatformDetails" });
+      ).annotate({ identifier: "NetworkAddress" });
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          vmdkMode: S.optional(S.String),
-          backingType: S.optional(S.String),
-          rdmCompatibility: S.optional(S.String),
-          shared: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "VmwareDiskConfig" });
+      return S.Array(__S(2804, __c87, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          freeBytes: S.optional(S.String),
-          hwAddress: S.optional(S.String),
-          partitions: S.optional(__S(2827, __c88, 11)),
-          interfaceType: S.optional(S.String),
-          vmware: S.optional(__S(2837, __c88, 21)),
-          capacityBytes: S.optional(S.String),
-          diskLabelType: S.optional(S.String),
-          diskLabel: S.optional(S.String),
+          entries: S.optional(__S(2805, __c87, 21)),
         }),
-      ).annotate({ identifier: "DiskEntry" });
+      ).annotate({ identifier: "NetworkAddressList" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          addresses: S.optional(__S(2806, __c87, 22)),
+          adapterType: S.optional(S.String),
+          macAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkAdapterDetails" });
+    case 24:
+      return S.Array(__S(2807, __c87, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2808, __c87, 24)),
+        }),
+      ).annotate({ identifier: "NetworkAdapterList" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          adapters: S.optional(__S(2809, __c87, 25)),
+          publicIpAddress: S.optional(S.String),
+          primaryIpAddress: S.optional(S.String),
+          defaultGateway: S.optional(S.String),
+          primaryMacAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MachineNetworkDetails" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          mountPoint: S.optional(S.String),
+          type: S.optional(S.String),
+          uuid: S.optional(S.String),
+          capacityBytes: S.optional(S.String),
+          subPartitions: S.optional(S.suspend(() => __S(2813, __c87, 29))),
+          freeBytes: S.optional(S.String),
+          fileSystem: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskPartition" });
+    case 28:
+      return S.Array(__S(2811, __c87, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2812, __c87, 28)),
+        }),
+      ).annotate({ identifier: "DiskPartitionList" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          partitions: S.optional(__S(2813, __c87, 29)),
+          totalCapacityBytes: S.optional(S.String),
+          freeSpaceBytes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskPartitionDetails" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(__S(2016, __c63, 0)),
+          exePath: S.optional(S.String),
+          user: S.optional(S.String),
+          pid: S.optional(S.String),
+          cmdline: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunningProcess" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2815, __c87, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2816, __c88, 0)),
+        }),
+      ).annotate({ identifier: "RunningProcessList" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cmdline: S.optional(S.String),
+          pid: S.optional(S.String),
+          startMode: S.optional(S.String),
+          exePath: S.optional(S.String),
+          serviceName: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunningService" });
+    case 3:
+      return S.Array(__S(2818, __c88, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2819, __c88, 3)),
+        }),
+      ).annotate({ identifier: "RunningServiceList" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          remoteIpAddress: S.optional(S.String),
+          localIpAddress: S.optional(S.String),
+          state: S.optional(S.String),
+          pid: S.optional(S.String),
+          localPort: S.optional(S.Number),
+          protocol: S.optional(S.String),
+          remotePort: S.optional(S.Number),
+          processName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkConnection" });
+    case 6:
+      return S.Array(__S(2821, __c88, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2822, __c88, 6)),
+        }),
+      ).annotate({ identifier: "NetworkConnectionList" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          connections: S.optional(__S(2823, __c88, 7)),
+          scanTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RuntimeNetworkInfo" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.optional(S.String),
+          filePath: S.optional(S.String),
+          user: S.optional(S.String),
+          fileType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OpenFileDetails" });
+    case 10:
+      return S.Array(__S(2825, __c88, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2826, __c88, 10)),
+        }),
+      ).annotate({ identifier: "OpenFileList" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          licenses: S.optional(__S(1376, __c43, 0)),
+          applicationName: S.optional(S.String),
+          version: S.optional(S.String),
+          path: S.optional(S.String),
+          vendor: S.optional(S.String),
+          installTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuestInstalledApplication" });
+    case 13:
+      return S.Array(__S(2828, __c88, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2829, __c88, 13)),
+        }),
+      ).annotate({ identifier: "GuestInstalledApplicationList" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          processes: S.optional(__S(2817, __c88, 1)),
+          services: S.optional(__S(2820, __c88, 4)),
+          network: S.optional(__S(2824, __c88, 8)),
+          lastBootTime: S.optional(S.String),
+          openFileList: S.optional(__S(2827, __c88, 11)),
+          installedApps: S.optional(__S(2830, __c88, 14)),
+          domain: S.optional(S.String),
+          machineName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GuestRuntimeDetails" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          mntops: S.optional(S.String),
+          spec: S.optional(S.String),
+          file: S.optional(S.String),
+          passno: S.optional(S.Number),
+          vfstype: S.optional(S.String),
+          freq: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FstabEntry" });
+    case 17:
+      return S.Array(__S(2832, __c88, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2833, __c88, 17)),
+        }),
+      ).annotate({ identifier: "FstabEntryList" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          exportDirectory: S.optional(S.String),
+          hosts: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "NfsExport" });
+    case 20:
+      return S.Array(__S(2835, __c88, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(2836, __c88, 20)),
+        }),
+      ).annotate({ identifier: "NfsExportList" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          ip: S.optional(S.String),
+          hostNames: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "HostsEntry" });
     case 23:
       return S.Array(__S(2838, __c88, 22));
     case 24:
@@ -6735,49 +6711,76 @@ function __c88(j: number): any {
         S.Struct({
           entries: S.optional(__S(2839, __c88, 23)),
         }),
-      ).annotate({ identifier: "DiskEntryList" });
+      ).annotate({ identifier: "HostsEntryList" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          totalFreeBytes: S.optional(S.String),
-          totalCapacityBytes: S.optional(S.String),
-          disks: S.optional(__S(2840, __c88, 24)),
+          issue: S.optional(S.String),
+          fstab: S.optional(__S(2834, __c88, 18)),
+          selinuxMode: S.optional(S.String),
+          nfsExports: S.optional(__S(2837, __c88, 21)),
+          hosts: S.optional(__S(2840, __c88, 24)),
         }),
-      ).annotate({ identifier: "MachineDiskDetails" });
+      ).annotate({ identifier: "GuestConfigDetails" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          bcast: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          fqdn: S.optional(S.String),
-          subnetMask: S.optional(S.String),
-          assignment: S.optional(S.String),
+          family: S.optional(S.String),
+          runtime: S.optional(__S(2831, __c88, 15)),
+          config: S.optional(__S(2841, __c88, 25)),
+          version: S.optional(S.String),
+          osName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkAddress" });
+      ).annotate({ identifier: "GuestOsDetails" });
     case 27:
-      return S.Array(__S(2842, __c88, 26));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          smbiosUuid: S.optional(S.String),
+          version: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          releaseDate: S.optional(__S(2797, __c87, 13)),
+          biosName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BiosDetails" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2843, __c88, 27)),
+          cpuThreadCount: S.optional(S.Number),
+          vendor: S.optional(S.String),
+          bios: S.optional(__S(2843, __c88, 27)),
+          firmwareType: S.optional(S.String),
+          cpuArchitecture: S.optional(S.String),
+          hyperthreading: S.optional(S.String),
+          cpuManufacturer: S.optional(S.String),
+          cpuSocketCount: S.optional(S.Number),
+          cpuName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkAddressList" });
+      ).annotate({ identifier: "MachineArchitectureDetails" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          adapterType: S.optional(S.String),
-          addresses: S.optional(__S(2844, __c88, 28)),
-          macAddress: S.optional(S.String),
+          backingType: S.optional(S.String),
+          shared: S.optional(S.Boolean),
+          vmdkMode: S.optional(S.String),
+          rdmCompatibility: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkAdapterDetails" });
+      ).annotate({ identifier: "VmwareDiskConfig" });
     case 30:
-      return S.Array(__S(2845, __c88, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2846, __c88, 30)),
+          freeBytes: S.optional(S.String),
+          hwAddress: S.optional(S.String),
+          vmware: S.optional(__S(2845, __c88, 29)),
+          interfaceType: S.optional(S.String),
+          partitions: S.optional(__S(2813, __c87, 29)),
+          diskLabel: S.optional(S.String),
+          diskLabelType: S.optional(S.String),
+          capacityBytes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkAdapterList" });
+      ).annotate({ identifier: "DiskEntry" });
+    case 31:
+      return S.Array(__S(2846, __c88, 30));
   }
 }
 function __c89(j: number): any {
@@ -6785,157 +6788,115 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryMacAddress: S.optional(S.String),
-          adapters: S.optional(__S(2847, __c88, 31)),
-          primaryIpAddress: S.optional(S.String),
-          defaultGateway: S.optional(S.String),
-          publicIpAddress: S.optional(S.String),
+          entries: S.optional(__S(2847, __c88, 31)),
         }),
-      ).annotate({ identifier: "MachineNetworkDetails" });
+      ).annotate({ identifier: "DiskEntryList" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          guestOs: S.optional(__S(2824, __c88, 8)),
-          uuid: S.optional(S.String),
-          diskPartitions: S.optional(__S(2828, __c88, 12)),
-          architecture: S.optional(__S(2831, __c88, 15)),
-          coreCount: S.optional(S.Number),
-          platform: S.optional(__S(2836, __c88, 20)),
-          createTime: S.optional(S.String),
-          memoryMb: S.optional(S.Number),
-          disks: S.optional(__S(2841, __c88, 25)),
-          network: S.optional(__S(2848, __c89, 0)),
-          powerState: S.optional(S.String),
-          machineName: S.optional(S.String),
+          totalCapacityBytes: S.optional(S.String),
+          totalFreeBytes: S.optional(S.String),
+          disks: S.optional(__S(2848, __c89, 0)),
         }),
-      ).annotate({ identifier: "MachineDetails" });
+      ).annotate({ identifier: "MachineDiskDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          plugin: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          version: S.optional(S.String),
+          platform: S.optional(__S(2803, __c87, 19)),
+          network: S.optional(__S(2810, __c87, 26)),
+          coreCount: S.optional(S.Number),
+          diskPartitions: S.optional(__S(2814, __c87, 30)),
+          guestOs: S.optional(__S(2842, __c88, 26)),
+          architecture: S.optional(__S(2844, __c88, 28)),
+          uuid: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          createTime: S.optional(S.String),
+          disks: S.optional(__S(2849, __c89, 1)),
+          machineName: S.optional(S.String),
+          powerState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MySqlPlugin" });
+      ).annotate({ identifier: "MachineDetails" });
     case 3:
-      return S.Array(__S(2850, __c89, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          property: S.optional(S.String),
+          numericValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MySqlProperty" });
+    case 4:
+      return S.Array(__S(2851, __c89, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           value: S.optional(S.String),
+          category: S.optional(S.String),
           variable: S.optional(S.String),
         }),
       ).annotate({ identifier: "MySqlVariable" });
-    case 5:
-      return S.Array(__S(2852, __c89, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          property: S.optional(S.String),
-          numericValue: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MySqlProperty" });
+      return S.Array(__S(2853, __c89, 5));
     case 7:
-      return S.Array(__S(2854, __c89, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          resourceGroupsCount: S.optional(S.Number),
-          plugins: S.optional(__S(2851, __c89, 3)),
-          variables: S.optional(__S(2853, __c89, 5)),
-          properties: S.optional(__S(2855, __c89, 7)),
+          version: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          plugin: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MysqlDatabaseDeployment" });
+      ).annotate({ identifier: "MySqlPlugin" });
+    case 8:
+      return S.Array(__S(2855, __c89, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          ipAddresses: S.optional(__S(1376, __c43, 0)),
-          primaryMacAddress: S.optional(S.String),
-          hostNames: S.optional(__S(1376, __c43, 0)),
+          properties: S.optional(__S(2852, __c89, 4)),
+          resourceGroupsCount: S.optional(S.Number),
+          variables: S.optional(__S(2854, __c89, 6)),
+          plugins: S.optional(__S(2856, __c89, 8)),
         }),
-      ).annotate({ identifier: "DatabaseInstanceNetwork" });
+      ).annotate({ identifier: "MysqlDatabaseDeployment" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          instanceName: S.optional(S.String),
-          network: S.optional(__S(2857, __c89, 9)),
-          role: S.optional(S.String),
+          hostNames: S.optional(__S(1376, __c43, 0)),
+          primaryMacAddress: S.optional(S.String),
+          ipAddresses: S.optional(__S(1376, __c43, 0)),
         }),
-      ).annotate({ identifier: "DatabaseInstance" });
+      ).annotate({ identifier: "DatabaseInstanceNetwork" });
     case 11:
-      return S.Array(__S(2858, __c89, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          diskUsedBytes: S.optional(S.String),
-          instances: S.optional(__S(2859, __c89, 11)),
-          memoryBytes: S.optional(S.String),
-          coreCount: S.optional(S.Number),
-          coreLimit: S.optional(S.Number),
-          diskAllocatedBytes: S.optional(S.String),
-          physicalCoreCount: S.optional(S.Number),
-          memoryLimitBytes: S.optional(S.String),
-          physicalCoreLimit: S.optional(S.Number),
+          role: S.optional(S.String),
+          instanceName: S.optional(S.String),
+          network: S.optional(__S(2858, __c89, 10)),
         }),
-      ).annotate({ identifier: "DatabaseDeploymentTopology" });
+      ).annotate({ identifier: "DatabaseInstance" });
+    case 12:
+      return S.Array(__S(2859, __c89, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          boolValue: S.optional(S.Boolean),
-          intValue: S.optional(S.String),
-          realValue: S.optional(S.Number),
-          unit: S.optional(S.String),
-          stringValue: S.optional(S.String),
-          source: S.optional(S.String),
-          setting: S.optional(S.String),
+          memoryBytes: S.optional(S.String),
+          coreCount: S.optional(S.Number),
+          diskAllocatedBytes: S.optional(S.String),
+          coreLimit: S.optional(S.Number),
+          instances: S.optional(__S(2860, __c89, 12)),
+          diskUsedBytes: S.optional(S.String),
+          memoryLimitBytes: S.optional(S.String),
+          physicalCoreLimit: S.optional(S.Number),
+          physicalCoreCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PostgreSqlSetting" });
+      ).annotate({ identifier: "DatabaseDeploymentTopology" });
     case 14:
-      return S.Array(__S(2861, __c89, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          numericValue: S.optional(S.String),
-          property: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PostgreSqlProperty" });
-    case 16:
-      return S.Array(__S(2863, __c89, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.optional(__S(2862, __c89, 14)),
-          properties: S.optional(__S(2864, __c89, 16)),
-        }),
-      ).annotate({ identifier: "PostgreSqlDatabaseDeployment" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          databaseCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DatabaseDeploymentDetailsAggregatedStats" });
-    case 19:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           featureName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerFeature" });
-    case 20:
-      return S.Array(__S(2867, __c89, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          traceFlagName: S.optional(S.String),
-          scope: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlServerTraceFlag" });
-    case 22:
-      return S.Array(__S(2869, __c89, 21));
-    case 23:
+    case 15:
+      return S.Array(__S(2862, __c89, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           serverFlagName: S.optional(S.String),
@@ -6943,29 +6904,75 @@ function __c89(j: number): any {
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerServerFlag" });
+    case 17:
+      return S.Array(__S(2864, __c89, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.optional(S.String),
+          traceFlagName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SqlServerTraceFlag" });
+    case 19:
+      return S.Array(__S(2866, __c89, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          features: S.optional(__S(2863, __c89, 15)),
+          serverFlags: S.optional(__S(2865, __c89, 17)),
+          traceFlags: S.optional(__S(2867, __c89, 19)),
+        }),
+      ).annotate({ identifier: "SqlServerDatabaseDeployment" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.String),
+          source: S.optional(S.String),
+          setting: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          intValue: S.optional(S.String),
+          realValue: S.optional(S.Number),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostgreSqlSetting" });
+    case 22:
+      return S.Array(__S(2869, __c89, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          numericValue: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          property: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostgreSqlProperty" });
     case 24:
       return S.Array(__S(2871, __c89, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          features: S.optional(__S(2868, __c89, 20)),
-          traceFlags: S.optional(__S(2870, __c89, 22)),
-          serverFlags: S.optional(__S(2872, __c89, 24)),
+          settings: S.optional(__S(2870, __c89, 22)),
+          properties: S.optional(__S(2872, __c89, 24)),
         }),
-      ).annotate({ identifier: "SqlServerDatabaseDeployment" });
+      ).annotate({ identifier: "PostgreSqlDatabaseDeployment" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          mysql: S.optional(__S(2856, __c89, 8)),
-          topology: S.optional(__S(2860, __c89, 12)),
-          awsRds: S.optional(__S(1984, __c62, 0)),
-          generatedId: S.optional(S.String),
+          databaseCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DatabaseDeploymentDetailsAggregatedStats" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          mysql: S.optional(__S(2857, __c89, 9)),
+          topology: S.optional(__S(2861, __c89, 13)),
+          sqlServer: S.optional(__S(2868, __c89, 20)),
           edition: S.optional(S.String),
-          postgresql: S.optional(__S(2865, __c89, 17)),
-          aggregatedStats: S.optional(__S(2866, __c89, 18)),
-          version: S.optional(S.String),
+          awsRds: S.optional(__S(1984, __c62, 0)),
           manualUniqueId: S.optional(S.String),
-          sqlServer: S.optional(__S(2873, __c89, 25)),
+          version: S.optional(S.String),
+          postgresql: S.optional(__S(2873, __c89, 25)),
+          aggregatedStats: S.optional(__S(2874, __c89, 26)),
+          generatedId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseDeploymentDetails" });
   }
@@ -6975,133 +6982,133 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          median: S.optional(S.Number),
+          peak: S.optional(S.Number),
+          ninteyFifthPercentile: S.optional(S.Number),
+          average: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DailyResourceUsageAggregationStats" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          writeIops: S.optional(__S(2880, __c90, 0)),
+          readIops: S.optional(__S(2880, __c90, 0)),
+          iops: S.optional(__S(2880, __c90, 0)),
+        }),
+      ).annotate({ identifier: "DailyResourceUsageAggregationDisk" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          egressBps: S.optional(__S(2880, __c90, 0)),
+          ingressBps: S.optional(__S(2880, __c90, 0)),
+        }),
+      ).annotate({ identifier: "DailyResourceUsageAggregationNetwork" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          utilizationPercentage: S.optional(__S(2880, __c90, 0)),
+        }),
+      ).annotate({ identifier: "DailyResourceUsageAggregationCPU" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          disk: S.optional(__S(2881, __c90, 1)),
+          network: S.optional(__S(2882, __c90, 2)),
+          date: S.optional(__S(2797, __c87, 13)),
+          cpu: S.optional(__S(2883, __c90, 3)),
+          memory: S.optional(__S(2883, __c90, 3)),
+        }),
+      ).annotate({ identifier: "DailyResourceUsageAggregation" });
+    case 5:
+      return S.Array(__S(2884, __c90, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          dailyResourceUsageAggregations: S.optional(__S(2885, __c90, 5)),
+        }),
+      ).annotate({ identifier: "AssetPerformanceData" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          messageId: S.optional(S.String),
+          defaultMessage: S.optional(S.String),
+          additionalInformation: S.optional(__S(1376, __c43, 0)),
+        }),
+      ).annotate({ identifier: "GenericInsight" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           fitLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "FitDescriptor" });
-    case 1:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           sizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ComputeStorageDescriptor" });
-    case 2:
-      return S.Array(__S(2881, __c90, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          physicalCoreCount: S.optional(S.Number),
-          logicalCoreCount: S.optional(S.Number),
-          machineType: S.optional(S.String),
-          series: S.optional(S.String),
-          memoryMb: S.optional(S.Number),
-          storage: S.optional(__S(2882, __c90, 2)),
-        }),
-      ).annotate({ identifier: "ComputeEngineShapeDescriptor" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          shape: S.optional(__S(2883, __c90, 3)),
-        }),
-      ).annotate({ identifier: "ComputeEngineMigrationTarget" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fit: S.optional(__S(2880, __c90, 0)),
-          computeEngineTarget: S.optional(__S(2884, __c90, 4)),
-        }),
-      ).annotate({ identifier: "MigrationInsight" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          messageId: S.optional(S.String),
-          additionalInformation: S.optional(__S(1376, __c43, 0)),
-          defaultMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GenericInsight" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          migrationInsight: S.optional(__S(2885, __c90, 5)),
-          genericInsight: S.optional(__S(2886, __c90, 6)),
-        }),
-      ).annotate({ identifier: "Insight" });
-    case 8:
-      return S.Array(__S(2887, __c90, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          insights: S.optional(__S(2888, __c90, 8)),
-        }),
-      ).annotate({ identifier: "InsightList" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          average: S.optional(S.Number),
-          median: S.optional(S.Number),
-          ninteyFifthPercentile: S.optional(S.Number),
-          peak: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DailyResourceUsageAggregationStats" });
+      return S.Array(__S(2889, __c90, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          utilizationPercentage: S.optional(__S(2890, __c90, 10)),
+          logicalCoreCount: S.optional(S.Number),
+          machineType: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          series: S.optional(S.String),
+          storage: S.optional(__S(2890, __c90, 10)),
+          physicalCoreCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DailyResourceUsageAggregationMemory" });
+      ).annotate({ identifier: "ComputeEngineShapeDescriptor" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          iops: S.optional(__S(2890, __c90, 10)),
-          writeIops: S.optional(__S(2890, __c90, 10)),
-          readIops: S.optional(__S(2890, __c90, 10)),
+          shape: S.optional(__S(2891, __c90, 11)),
         }),
-      ).annotate({ identifier: "DailyResourceUsageAggregationDisk" });
+      ).annotate({ identifier: "ComputeEngineMigrationTarget" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ingressBps: S.optional(__S(2890, __c90, 10)),
-          egressBps: S.optional(__S(2890, __c90, 10)),
+          fit: S.optional(__S(2888, __c90, 8)),
+          computeEngineTarget: S.optional(__S(2892, __c90, 12)),
         }),
-      ).annotate({ identifier: "DailyResourceUsageAggregationNetwork" });
+      ).annotate({ identifier: "MigrationInsight" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(__S(2891, __c90, 11)),
-          cpu: S.optional(__S(2891, __c90, 11)),
-          date: S.optional(__S(2829, __c88, 13)),
-          disk: S.optional(__S(2892, __c90, 12)),
-          network: S.optional(__S(2893, __c90, 13)),
+          genericInsight: S.optional(__S(2887, __c90, 7)),
+          migrationInsight: S.optional(__S(2893, __c90, 13)),
         }),
-      ).annotate({ identifier: "DailyResourceUsageAggregation" });
+      ).annotate({ identifier: "Insight" });
     case 15:
       return S.Array(__S(2894, __c90, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          dailyResourceUsageAggregations: S.optional(__S(2895, __c90, 15)),
+          insights: S.optional(__S(2895, __c90, 15)),
+          updateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AssetPerformanceData" });
+      ).annotate({ identifier: "InsightList" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          insightList: S.optional(__S(2889, __c90, 9)),
           title: S.optional(S.String),
+          hidden: S.optional(S.Boolean),
+          sources: S.optional(__S(1376, __c43, 0)),
           databaseDetails: S.optional(__S(2796, __c87, 12)),
-          machineDetails: S.optional(__S(2849, __c89, 1)),
+          updateTime: S.optional(S.String),
+          performanceData: S.optional(__S(2886, __c90, 6)),
+          machineDetails: S.optional(__S(2850, __c89, 2)),
+          insightList: S.optional(__S(2896, __c90, 16)),
           assignedGroups: S.optional(__S(1376, __c43, 0)),
           hideTime: S.optional(S.String),
-          name: S.optional(S.String),
-          hidden: S.optional(S.Boolean),
-          performanceData: S.optional(__S(2896, __c90, 16)),
-          labels: S.optional(__S(2016, __c63, 0)),
-          sources: S.optional(__S(1376, __c43, 0)),
-          databaseDeploymentDetails: S.optional(__S(2874, __c89, 26)),
-          attributes: S.optional(__S(2016, __c63, 0)),
-          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          databaseDeploymentDetails: S.optional(__S(2875, __c89, 27)),
+          name: S.optional(S.String),
           hideReason: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
+          attributes: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "Asset" });
   }
@@ -7186,89 +7193,89 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fileFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SignedUriDestination" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           file: S.optional(S.String),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignedUri" });
+    case 3:
+      return S.Array(__S(3042, __c95, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          signedUri: S.optional(__S(3043, __c95, 3)),
+          signedUris: S.optional(__S(3043, __c95, 3)),
         }),
-      ).annotate({ identifier: "XlsxOutputFile" });
+      ).annotate({ identifier: "SignedUris" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          signedUri: S.optional(__S(3043, __c95, 3)),
-          rowCount: S.optional(S.Number),
-          columnsCount: S.optional(S.Number),
+          signedUri: S.optional(__S(3042, __c95, 2)),
         }),
-      ).annotate({ identifier: "CsvOutputFile" });
+      ).annotate({ identifier: "XlsxOutputFile" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          xlsxOutputFile: S.optional(__S(3044, __c95, 4)),
-          csvOutputFile: S.optional(__S(3045, __c95, 5)),
-          fileSizeBytes: S.optional(S.String),
+          columnsCount: S.optional(S.Number),
+          rowCount: S.optional(S.Number),
+          signedUri: S.optional(__S(3042, __c95, 2)),
         }),
-      ).annotate({ identifier: "OutputFile" });
+      ).annotate({ identifier: "CsvOutputFile" });
     case 7:
-      return S.Array(__S(3046, __c95, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(3047, __c95, 7)),
+          fileSizeBytes: S.optional(S.String),
+          xlsxOutputFile: S.optional(__S(3045, __c95, 5)),
+          csvOutputFile: S.optional(__S(3046, __c95, 6)),
+        }),
+      ).annotate({ identifier: "OutputFile" });
+    case 8:
+      return S.Array(__S(3047, __c95, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          entries: S.optional(__S(3048, __c95, 8)),
         }),
       ).annotate({ identifier: "OutputFileList" });
-    case 9:
-      return S.Array(__S(3043, __c95, 3));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          signedUris: S.optional(__S(3049, __c95, 9)),
+          error: S.optional(__S(1473, __c46, 1)),
+          signedUris: S.optional(__S(3044, __c95, 4)),
+          outputFiles: S.optional(__S(3049, __c95, 9)),
         }),
-      ).annotate({ identifier: "SignedUris" });
+      ).annotate({ identifier: "AssetsExportJobExecutionResult" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          outputFiles: S.optional(__S(3048, __c95, 8)),
-          error: S.optional(__S(1473, __c46, 1)),
-          signedUris: S.optional(__S(3050, __c95, 10)),
-        }),
-      ).annotate({ identifier: "AssetsExportJobExecutionResult" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          executionId: S.optional(S.String),
-          result: S.optional(__S(3051, __c95, 11)),
-          startTime: S.optional(S.String),
           requestedAssetCount: S.optional(S.Number),
-          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          result: S.optional(__S(3050, __c95, 10)),
           expireTime: S.optional(S.String),
+          executionId: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssetsExportJobExecution" });
+    case 12:
+      return S.Array(__S(3051, __c95, 11));
     case 13:
-      return S.Array(__S(3052, __c95, 12));
+      return S.suspend(() =>
+        S.Struct({
+          fileFormat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignedUriDestination" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          inventory: S.optional(__S(1984, __c62, 0)),
           performanceData: S.optional(__S(3040, __c95, 0)),
-          condition: S.optional(__S(3041, __c95, 1)),
-          signedUriDestination: S.optional(__S(3042, __c95, 2)),
-          updateTime: S.optional(S.String),
-          showHidden: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
+          inventory: S.optional(__S(1984, __c62, 0)),
           labels: S.optional(__S(2016, __c63, 0)),
-          networkDependencies: S.optional(__S(1984, __c62, 0)),
+          updateTime: S.optional(S.String),
+          condition: S.optional(__S(3041, __c95, 1)),
+          recentExecutions: S.optional(__S(3052, __c95, 12)),
+          signedUriDestination: S.optional(__S(3053, __c95, 13)),
           name: S.optional(S.String),
-          recentExecutions: S.optional(__S(3053, __c95, 13)),
+          createTime: S.optional(S.String),
+          showHidden: S.optional(S.Boolean),
+          networkDependencies: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "AssetsExportJob" });
   }
