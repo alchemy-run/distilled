@@ -19,13 +19,13 @@
  * and no call fails for it (`AGENTS.md` rule 18). A login that fails at run
  * time fails the call with {@link TokenRequestFailed}.
  */
+import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Base64 from "effect/encoding/Base64";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -158,7 +158,7 @@ const makePasswordCredentials = (
       baseUrl: config.baseUrl ?? DEFAULT_BASE_URL,
     });
     const basic = Redacted.make(
-      `Basic ${Base64.encode(`${config.email}:${Redacted.value(config.password)}`)}`,
+      `Basic ${toBase64(`${config.email}:${Redacted.value(config.password)}`)}`,
     );
     const login = Effect.suspend(() =>
       client.execute(

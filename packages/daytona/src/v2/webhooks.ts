@@ -34,6 +34,7 @@
  * }
  * ```
  */
+import { fromBase64 } from "@distilled.cloud/core/base64";
 import * as Category from "@distilled.cloud/core/category";
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
@@ -627,17 +628,12 @@ const readHeaders = (source: WebhookHeaderSource): WebhookHeaders => {
   };
 };
 
-/** Canonical padded base64; `atob` cannot fail on a string that matches. */
+/** Canonical padded base64. */
 const BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
 
 /** The bytes of a canonical base64 string, or `undefined` when it is not one. */
-const base64ToBytes = (base64: string): Uint8Array | undefined => {
-  if (!BASE64.test(base64)) return undefined;
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-  return bytes;
-};
+const base64ToBytes = (base64: string): Uint8Array | undefined =>
+  BASE64.test(base64) ? fromBase64(base64) : undefined;
 
 const secretKeyBytes = (secret: WebhookSecret): Uint8Array | undefined => {
   const value = Redacted.isRedacted(secret) ? Redacted.value(secret) : secret;

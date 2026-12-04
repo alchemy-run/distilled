@@ -18,19 +18,18 @@
  * key fails there with `ConfigError`); a refused exchange fails the call with
  * {@link TokenRequestFailed} (`AGENTS.md` rule 18).
  */
+import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Base64 from "effect/encoding/Base64";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
@@ -168,15 +167,11 @@ export const parseServiceAccountKey = (
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 
-const base64url = (bytes: Uint8Array): string =>
-  Base64.encode(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-
 /** The DER bytes of the PEM's `PRIVATE KEY` block (Yandex issues PKCS #8). */
 const pkcs8Der = (pem: string): Uint8Array | undefined => {
   const match = /-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/.exec(pem);
   if (!match) return undefined;
-  const decoded = Base64.decode(match[1]!.replace(/\s+/g, ""));
-  return Result.isFailure(decoded) ? undefined : decoded.success;
+  return fromBase64(match[1]!.replace(/\s+/g, ""));
 };
 
 const keyError = (key: ServiceAccountKey) =>
@@ -209,10 +204,10 @@ const signJwt = (
 ): Effect.Effect<string, TokenRequestFailed> =>
   Effect.suspend(() => {
     const issuedAt = Math.floor(Date.now() / 1000);
-    const header = base64url(
+    const header = toBase64Url(
       encoder.encode(JSON.stringify({ typ: "JWT", alg: "PS256", kid: key.id })),
     );
-    const claims = base64url(
+    const claims = toBase64Url(
       encoder.encode(
         JSON.stringify({
           aud: IAM_TOKEN_URL,
@@ -230,7 +225,7 @@ const signJwt = (
           cryptoKey,
           encoder.encode(signingInput),
         );
-        return `${signingInput}.${base64url(new Uint8Array(signature))}`;
+        return `${signingInput}.${toBase64Url(new Uint8Array(signature))}`;
       },
       catch: () =>
         new TokenRequestFailed({
