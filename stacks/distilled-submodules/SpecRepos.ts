@@ -155,6 +155,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
   { package: "slack" },
