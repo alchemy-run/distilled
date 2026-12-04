@@ -1,0 +1,25 @@
+{
+  "description": "Mark the OAuth client secrets and the webhook signing secret callers send sensitive. The spec declares each as anyOf [string, null], which the default name patterns do not reach.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#OauthClientsRegisterRequest/members/clientSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#OauthClientsUpdateRequest/members/clientSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#AccountsStartOAuthRequestClientCase2/members/clientSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.executor.api#WebhookSetupCompleteRequest/members/secret/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
