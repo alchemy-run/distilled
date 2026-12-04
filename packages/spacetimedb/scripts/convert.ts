@@ -20,7 +20,6 @@ await runOpenApiConvert({
       specPath: "specs/spec-mirror-spacetimedb/specs/openapi.json",
     },
   ],
-  patchesDir: false,
   options: {
     namespace: "com.spacetimedb.api",
     serviceName: "SpacetimeDB",

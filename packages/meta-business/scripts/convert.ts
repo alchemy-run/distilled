@@ -410,4 +410,4 @@ console.log(
 );
 
 // One model, so its patches sit at the root of patches/.
-await finalizeConvert({ root, operationNaming: "as-is", patchesFor: () => "" });
+await finalizeConvert({ root, operationNaming: "as-is" });

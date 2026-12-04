@@ -1968,6 +1968,12 @@ export interface CreateDatabaseRequest {
   storage?: CreateDatabaseRequestStorage | undefined;
   /** Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. It encrypts backups and EBS volumes (on Metal, backups only) and can't be changed after creation. */
   encryption_key_id?: string | undefined;
+  /** The Cloudflare account that pays for the database. Set with `cloudflare_timestamp` and `cloudflare_signature`, from Cloudflare's create database signature call. */
+  cloudflare_account_id?: string | undefined;
+  /** The Unix timestamp, in seconds, at which Cloudflare issued the signature. */
+  cloudflare_timestamp?: string | undefined;
+  /** Cloudflare's signed authorization to bill the database to `cloudflare_account_id`. */
+  cloudflare_signature?: Redacted.Redacted<string> | undefined;
 }
 /** Public IP addresses for the region */
 export type DatabaseRegionPublicIpAddressesList = Array<string>;
@@ -31601,6 +31607,9 @@ function __c324(j: number): any {
           major_version: S.optional(S.String),
           storage: S.optional(__S(5184, __c324, 0)),
           encryption_key_id: S.optional(S.String),
+          cloudflare_account_id: S.optional(S.String),
+          cloudflare_timestamp: S.optional(S.String),
+          cloudflare_signature: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({ method: "POST", uri: "/organizations/{organization}/databases", code: 200 }),
         ),

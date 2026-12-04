@@ -152,6 +152,22 @@ Each layer caches its own token, so keep one layer per user. Without
 `subject`, `fromImpersonatedServiceAccount` returns the service account's own
 token.
 
+## Google Workspace
+
+The Workspace APIs ship here: `gmail_v1`, `drive_v3`, `calendar_v3`,
+`admin_directory_v1`, `sheets_v4`, `docs_v1`, `chat_v1`, `meet_v2` and the
+rest. They were also published as `@distilled.cloud/google-workspace`, which
+is retired. To move from it, change the package name in each import:
+
+| `@distilled.cloud/google-workspace` | `@distilled.cloud/gcp` |
+| --- | --- |
+| `@distilled.cloud/google-workspace/gmail_v1` | `@distilled.cloud/gcp/gmail_v1` |
+| `UnknownGoogleWorkspaceError` | `UnknownGCPError` |
+| `GoogleWorkspaceParseError` | `GCPParseError` |
+
+`CredentialsFromEnv` and `fromAccessToken` take the same values in both
+packages.
+
 ## Google Ads
 
 `googleads_v26` is the Google Ads API: accounts, GAQL reporting, campaigns,
