@@ -117,7 +117,7 @@ export interface WebhooksWebhookRegisterResponse {
   event_types?: WebhooksWebhookRegisterResponseEventTypesList | undefined;
   /** Human-readable result message. */
   message?: string | undefined;
-  /** Whether a webhook is registered for this API key. */
+  /** Whether a webhook is registered for your organization. */
   registered?: boolean | undefined;
   /** Secret that signs deliveries: `X-HydraDB-Signature: sha256=<hex>` is the HMAC-SHA256 of the raw request body keyed by it. */
   signing_secret?: string | Redacted.Redacted<string> | undefined;
@@ -132,6 +132,14 @@ export type ConfigureConnectorRequestFullVisibilityRolesList = Array<string>;
 export type HandlerResourceMappingAclList = Array<string>;
 /** Free-form key-value pairs merged into the additional metadata of every synced object. Provider-generated fields win on conflict. */
 export type HandlerResourceMappingAdditionalMetadataMap = { [key: string]: unknown | undefined };
+export interface GithubComHydradbHydradbApplicationInternalConnectorsProvidersGmailCalendarBinding {
+  /** Google Calendar ID of the selected calendar resource this Gmail resource is linked to. */
+  calendar_id?: string | undefined;
+  /** Connector this resource belongs to. */
+  connector_id?: string | undefined;
+  /** Resource identifier from the Discover endpoint. */
+  resource_id?: string | undefined;
+}
 /** Key-value pairs merged into the metadata of every synced object. Only keys declared in the metadata schema are filterable. `connector_id` and `provider` win on conflict. */
 export type HandlerResourceMappingMetadataMap = { [key: string]: unknown | undefined };
 /** How this resource picks up changes (currently Attio objects and lists): `rescan` (default) re-reads everything and sees edits; `new_only` reads only new records. */
@@ -141,6 +149,9 @@ export interface HandlerResourceMapping {
   acl?: HandlerResourceMappingAclList | undefined;
   /** Free-form key-value pairs merged into the additional metadata of every synced object. Provider-generated fields win on conflict. */
   additional_metadata?: HandlerResourceMappingAdditionalMetadataMap | undefined;
+  calendar_binding?:
+    | GithubComHydradbHydradbApplicationInternalConnectorsProvidersGmailCalendarBinding
+    | undefined;
   /** Routes objects synced from this resource into a specific collection. Overrides the connector-level `collection`; empty means the connector's collection. */
   collection?: string | undefined;
   /** Ingestion and indexing instructions for this resource, replacing the connector's `custom_instructions`; empty inherits it. Up to 4000 characters. */
@@ -225,6 +236,20 @@ export interface HandlerConfigureResponse {
   /** Resources that were saved but returned no records when probed. They stay configured and will index nothing until they have data. */
   warnings?: HandlerConfigureResponseWarningsList | undefined;
 }
+export interface CreateByogDatabaseRequest {
+  /** Database to create or delete. Required. */
+  database: string;
+}
+/** `ready` when queries can run, or `provisioning` while the database is being prepared. */
+export type HandlerBYOGDatabaseCreatedStatus = "ready" | "provisioning";
+export interface HandlerBYOGDatabaseCreated {
+  /** Placement of the database's graph storage. */
+  cluster?: string | undefined;
+  /** Name of the database created. */
+  database?: string | undefined;
+  /** `ready` when queries can run, or `provisioning` while the database is being prepared. */
+  status?: HandlerBYOGDatabaseCreatedStatus | undefined;
+}
 /** Provider-specific credentials. Their shape is the provider's `credential_schema` from `GET /connectors/providers?id=<provider>`, for example `{"access_token": "..."}`. */
 export type CreateConnectorRequestCredentialsMap = { [key: string]: unknown | undefined };
 export interface CreateConnectorRequest {
@@ -232,6 +257,8 @@ export interface CreateConnectorRequest {
   auth_type?: string | undefined;
   /** Default collection partition for synced objects. Deprecated alias: `sub_tenant_id`. */
   collection?: string | undefined;
+  /** ID of an authorization the dashboard's OAuth flow stored, sent instead of `credentials`. Only the signed-in user who authorized it can use it; an API key is refused with `403`. */
+  credential_id?: string | undefined;
   /** Provider-specific credentials. Their shape is the provider's `credential_schema` from `GET /connectors/providers?id=<provider>`, for example `{"access_token": "..."}`. */
   credentials?: CreateConnectorRequestCredentialsMap | undefined;
   /** Instructions that steer how this connector's synced documents are ingested and indexed. Up to 4000 characters; editable later. */
@@ -345,6 +372,9 @@ export interface CreateConnectorResourceRequest {
   acl?: CreateConnectorResourceRequestAclList | undefined;
   /** Key-value pairs merged into the additional metadata of every synced object. Up to 1 KiB of compact JSON, checked when synced objects are ingested. */
   additional_metadata?: CreateConnectorResourceRequestAdditionalMetadataMap | undefined;
+  calendar_binding?:
+    | GithubComHydradbHydradbApplicationInternalConnectorsProvidersGmailCalendarBinding
+    | undefined;
   /** Routes objects synced from this resource into a specific collection. Empty means the connector's collection. */
   collection_override?: string | undefined;
   /** Ingestion and indexing instructions for this resource, replacing the connector's `custom_instructions`; empty inherits it. Up to 4000 characters. */
@@ -475,6 +505,10 @@ export type CreateDatabaseRequestDatabaseMetadataSchemaList =
   Array<TenantsCustomPropertyDefinition>;
 /** Deprecated: use `database_metadata_schema`. */
 export type CreateDatabaseRequestTenantMetadataSchemaList = Array<TenantsCustomPropertyDefinition>;
+/** The database's storage layout. */
+export type GithubComHydradbHydradbApplicationInternalPlatformStoragelayoutLayout =
+  | "split"
+  | "unified";
 export interface CreateDatabaseRequest {
   /** Name of the database to create. Formerly `tenant_id`, which is still accepted. */
   database?: string | undefined;
@@ -488,6 +522,11 @@ export interface CreateDatabaseRequest {
   tenant_id?: string | undefined;
   /** Deprecated: use `database_metadata_schema`. */
   tenant_metadata_schema?: CreateDatabaseRequestTenantMetadataSchemaList | undefined;
+  /** Choose `unified` for a single corpus or `split` for separate knowledge and memory corpora. Omit it to use the deployment's default layout. */
+  type?:
+    | GithubComHydradbHydradbApplicationInternalPlatformStoragelayoutLayout
+    | (string & {})
+    | undefined;
 }
 export interface TenantsTenantCreateAcceptedResponse {
   /** Owning database. Formerly `tenant_id`; the `tenant_id` alias is still accepted (deprecated). */
@@ -498,6 +537,36 @@ export interface TenantsTenantCreateAcceptedResponse {
   status: string;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
+}
+export interface DeleteByogCollectionRequest {
+  /** Graph collection to delete. Defaults to `default`. */
+  collection?: string | undefined;
+  /** Database that holds the graph collection. Required. */
+  database: string;
+}
+export interface HandlerBYOGCollectionDeleted {
+  /** Graph collection deleted. */
+  collection?: string | undefined;
+  /** Database that held the deleted graph collection. */
+  database?: string | undefined;
+  /** `true` after deletion, including when the graph collection was already absent. */
+  deleted?: boolean | undefined;
+}
+export interface DeleteByogDatabaseRequest {
+  /** Database to create or delete. Required. */
+  database: string;
+}
+/** Graph collections deleted from the database. */
+export type HandlerBYOGDatabaseDeletedDeletedCollectionsList = Array<string>;
+export interface HandlerBYOGDatabaseDeleted {
+  /** Placement of the deleted graph storage. */
+  cluster?: string | undefined;
+  /** Database whose graph data was deleted. */
+  database?: string | undefined;
+  /** `true` when the BYOG database itself was deleted. `false` for a managed database, whose managed content is preserved. */
+  deleted?: boolean | undefined;
+  /** Graph collections deleted from the database. */
+  deleted_collections?: HandlerBYOGDatabaseDeletedDeletedCollectionsList | undefined;
 }
 export interface DeleteCollectionRequest {
   /** Database identifier */
@@ -546,8 +615,8 @@ export interface HandlerResourceDeleteResponse {
 export type DeleteContextRequestXHydraDBDeleteStatus = "strict" | "legacy";
 /** The IDs of the contexts to delete. */
 export type DeleteContextRequestIdsList = Array<string>;
-/** Corpus to delete from, `knowledge`, `memory` or `all` for both. Defaults to `knowledge`. */
-export type DeleteContextRequestType = "knowledge" | "memory" | "all";
+/** On split databases use `knowledge` (default), `memory` or `all`. On unified databases omit it or use `unified`; split values are rejected. */
+export type DeleteContextRequestType = "knowledge" | "memory" | "unified" | "all";
 export interface DeleteContextRequest {
   /** `strict` answers `404`, `409` or `500` when the delete did not happen; `legacy` always answers `200`. Omit it for the server default, currently `legacy`. */
   xHydraDBDeleteStatus?: DeleteContextRequestXHydraDBDeleteStatus | (string & {}) | undefined;
@@ -561,7 +630,7 @@ export interface DeleteContextRequest {
   sub_tenant_id?: string | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
-  /** Corpus to delete from, `knowledge`, `memory` or `all` for both. Defaults to `knowledge`. */
+  /** On split databases use `knowledge` (default), `memory` or `all`. On unified databases omit it or use `unified`; split values are rejected. */
   type?: DeleteContextRequestType | (string & {}) | undefined;
 }
 export interface SourcesSourceDeleteResultItem {
@@ -790,17 +859,37 @@ export interface HandlerConnectorResourceStatus {
   backfill_error?: string | undefined;
   /** When the historical fetch last failed, in RFC3339 format. */
   backfill_error_at?: string | undefined;
+  /** Why the history import last failed, when a reason was recorded. */
+  backfill_last_error?: string | undefined;
+  /** When the history import continues (RFC 3339). Present while `backfill_status` is `active`. */
+  backfill_next_chunk_at?: string | undefined;
+  /** How far back the history import has reached (RFC 3339). Present while `backfill_status` is `active`. */
+  backfill_oldest?: string | undefined;
+  /** `true` when the last history import step did not complete and is being retried. Absent while the import is progressing. */
+  backfill_retrying?: boolean | undefined;
+  /** `active` while this resource's history is still being imported. Absent otherwise. */
+  backfill_status?: string | undefined;
   /** When this resource's health was last recorded (RFC 3339). */
   checked_at?: string | undefined;
+  /** Number of syncs in a row that failed for this resource. Present while `status` is `failed`. */
+  consecutive_failures?: number | undefined;
   /** Human-readable name for this resource. */
   display_name?: string | undefined;
+  /** When the current run of failures began (RFC 3339). Present while `status` is `failed`. */
+  failing_since?: string | undefined;
   /** HTTP status code the provider returned, when one was reported. */
   http_status?: number | undefined;
+  /** When a sync last delivered new records for this resource (RFC 3339). Absent when it never has. */
+  last_progress_at?: string | undefined;
   /** Number of records the last sync produced for this resource. */
   last_row_count?: number | undefined;
-  /** The provider's explanation when `status` is `failed`. */
+  /** When this resource last completed a sync without error (RFC 3339), including a sync that found nothing new. Absent when it never has. */
+  last_successful_sync_at?: string | undefined;
+  /** The provider's explanation when `status` is `failed`, or why the resource is waiting when `sync_state` is `retrying` on a rate limit. */
   message?: string | undefined;
-  /** Set when page-level restrictions in this resource (for example Confluence pages) could not be resolved, so those pages are readable by everyone. Clears after a clean full sync. */
+  /** When this resource is next tried (RFC 3339): the connector's next sync, or a rate limit's resume time when that is later. Absent when no sync is scheduled or it would be skipped. */
+  next_attempt_at?: string | undefined;
+  /** Set when pages or files in this resource have permissions that could not be read: they are readable by everyone, or hidden from everyone on a connector that enforces ACLs in fail-closed mode. */
   page_acl_warning?: string | undefined;
   /** When `page_acl_warning` last changed (RFC 3339). */
   page_acl_warning_at?: string | undefined;
@@ -816,6 +905,8 @@ export interface HandlerConnectorResourceStatus {
   sync_blocked_at?: string | undefined;
   /** The provider's explanation for why this resource is blocked. Present only while `sync_blocked` is `true`. */
   sync_blocked_reason?: string | undefined;
+  /** What this resource is doing now: `syncing`, `retrying` (a retry is scheduled, or a rate limit is waited out), `failing` (no retry or retries fail), `needs_you`, `stopped`, `ok`, `empty` or `unknown`. */
+  sync_state?: string | undefined;
 }
 /** One entry per configured resource with its own health. Always an array, empty when no resources are configured. */
 export type HandlerConnectorStatusResponseResourcesList = Array<HandlerConnectorResourceStatus>;
@@ -837,6 +928,10 @@ export interface HandlerConnectorStatusResponse {
   provider?: string | undefined;
   /** One entry per configured resource with its own health. Always an array, empty when no resources are configured. */
   resources?: HandlerConnectorStatusResponseResourcesList | undefined;
+  /** Number of resources whose `sync_state` is `failing`. */
+  resources_failing?: number | undefined;
+  /** Number of resources whose `sync_state` is `retrying`. They do not make `status` degraded. */
+  resources_retrying?: number | undefined;
   /** Overall health: `healthy`, `degraded` (partly failing, still retrying), `failed` (you must act: reconnect or recreate a deleted database), `checking`, `paused`, or `capped`. */
   status?: string | undefined;
   /** `syncing` while a sync is running, otherwise `idle`. Independent of `status`: a connector can be syncing and degraded at once. */
@@ -877,7 +972,7 @@ export interface IngestionV2BatchProcessingStatus {
   /** One status per requested ID. */
   statuses?: IngestionV2BatchProcessingStatusStatusesList | undefined;
 }
-export type GetContextSubgraphRequestType = "knowledge" | "memory";
+export type GetContextSubgraphRequestType = "knowledge" | "memory" | "unified" | "all";
 export type GetContextSubgraphRequestAclList = Array<string>;
 export interface GetContextSubgraphRequest {
   /** The `context_id` to start from. This form takes any id, including one that contains `/`. */
@@ -890,7 +985,7 @@ export interface GetContextSubgraphRequest {
   tenant_id?: string | undefined;
   /** Deprecated: use `collection`. */
   sub_tenant_id?: string | undefined;
-  /** Corpus to read, `knowledge` or `memory`. Defaults to `knowledge`. */
+  /** Split: `knowledge` or `memory`; `all` reads knowledge only. `meta.source_type` identifies the corpus. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
   type?: GetContextSubgraphRequestType | (string & {}) | undefined;
   /** Maximum number of hops to traverse from the start context, from `1` to `10`. Default `5`. */
   depth?: number | undefined;
@@ -899,6 +994,8 @@ export interface GetContextSubgraphRequest {
   /** Principals to answer as; only contexts they may see are returned, checked at every hop. Omit for no access scoping. Repeat or comma-separate. */
   acl?: GetContextSubgraphRequestAclList | undefined;
 }
+/** Your properties on a relation declared in `forceful_relations`, exactly as sent. Omitted on other relations and when none were declared. */
+export type GraphRelationEvidencePropertiesMap = { [key: string]: unknown | undefined };
 export interface GraphRelationEvidence {
   /** Normalized predicate for the relationship (e.g. `works_at`, `depends_on`). */
   canonical_predicate?: string | undefined;
@@ -912,6 +1009,8 @@ export interface GraphRelationEvidence {
   context?: string | undefined;
   /** Owning database. Formerly `tenant_id`; the `tenant_id` alias is still accepted (deprecated). */
   database?: string | undefined;
+  /** Your properties on a relation declared in `forceful_relations`, exactly as sent. Omitted on other relations and when none were declared. */
+  properties?: GraphRelationEvidencePropertiesMap | undefined;
   /** As-extracted predicate before normalization. */
   raw_predicate?: string | undefined;
   /** Unique identifier for this relationship instance. */
@@ -942,12 +1041,16 @@ export interface GraphEntity {
   hydration?: string | undefined;
   /** External identifier of the entity when one is known, for example a person's handle in the connected app. `null` otherwise. */
   identifier?: string | null | undefined;
+  /** Kind of the context in its connected app (for example `ticket`, `message` or `container`), on the same context nodes as `title`. Empty string when not known. */
+  kind?: string | undefined;
   /** Human-readable label for this resource. */
   name?: string | undefined;
   /** Namespace grouping for the entity (e.g. `organization`, `person`). */
   namespace?: string | undefined;
   /** Connector the entity's evidence came from, for example `slack` or `google`. Empty string when the evidence did not come from a connector. */
   provider?: string | undefined;
+  /** Context title on both `relates_to` endpoints in `auxiliary_relations` and every subgraph relation. Omitted on other nodes; empty when a context has no title, such as a target not yet ingested. */
+  title?: string | undefined;
   /** Entity type label (e.g. `knowledge`, `person`, `organization`). */
   type?: string | undefined;
 }
@@ -1017,7 +1120,7 @@ export interface GraphSourceSubgraphResponse {
   /** Whether the request succeeded. */
   success?: boolean | undefined;
 }
-export type GetContextSubgraphByIdRequestType = "knowledge" | "memory";
+export type GetContextSubgraphByIdRequestType = "knowledge" | "memory" | "unified" | "all";
 export type GetContextSubgraphByIdRequestAclList = Array<string>;
 export interface GetContextSubgraphByIdRequest {
   /** Context ID to start from. Use the query form for IDs containing a slash. */
@@ -1030,7 +1133,7 @@ export interface GetContextSubgraphByIdRequest {
   tenant_id?: string | undefined;
   /** Deprecated: use `collection`. */
   sub_tenant_id?: string | undefined;
-  /** Corpus to read, `knowledge` or `memory`. Defaults to `knowledge`. */
+  /** Split: `knowledge` or `memory`; `all` reads knowledge only. `meta.source_type` identifies the corpus. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
   type?: GetContextSubgraphByIdRequestType | (string & {}) | undefined;
   /** Max traversal depth in hops */
   depth?: number | undefined;
@@ -1044,7 +1147,7 @@ export interface GetDatabaseStatsRequest {
   database: string;
 }
 export interface TenantsCollectionStats {
-  /** Total number of indexed rows in this collection. */
+  /** Number of indexed chunks in this store across all collections of the database. */
   row_count?: number | undefined;
 }
 export interface TenantsTenantStatsResponse {
@@ -1076,6 +1179,8 @@ export interface TenantsInfraV2 {
   scheduler_status?: boolean | undefined;
   vectorstore_status?: TenantsVectorstoreStatusV2 | undefined;
 }
+/** Storage layout, `unified` or `split`. Absent while the database is deleting or the layout is unknown. */
+export type TenantsInfraStatusResponseV2Type = "split" | "unified";
 export interface TenantsInfraStatusResponseV2 {
   /** Owning database. Formerly `tenant_id`; the `tenant_id` alias is still accepted (deprecated). */
   database: string;
@@ -1086,6 +1191,8 @@ export interface TenantsInfraStatusResponseV2 {
   org_id?: string | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
+  /** Storage layout, `unified` or `split`. Absent while the database is deleting or the layout is unknown. */
+  type?: TenantsInfraStatusResponseV2Type | undefined;
 }
 export interface GetMetadataSchemaRequest {
   /** Database whose metadata schema to read. */
@@ -1107,7 +1214,7 @@ export type WebhooksWebhookGetResponseEventTypesList = Array<string>;
 export interface WebhooksWebhookGetResponse {
   /** Event types to subscribe to (e.g. `["indexing.status_changed"]`). */
   event_types?: WebhooksWebhookGetResponseEventTypesList | undefined;
-  /** Whether a webhook is registered for this API key. */
+  /** Whether a webhook is registered for your organization. */
   registered?: boolean | undefined;
   /** Whether a signing secret has been configured for payload verification. */
   signing_secret_configured?: boolean | undefined;
@@ -1152,30 +1259,36 @@ export interface WebhooksDeliveryItem {
   /** The endpoint this delivery was sent to: the URL registered when the delivery was created. */
   webhook_url?: string | undefined;
 }
-/** Files to ingest into the knowledge corpus. */
+/** Files to ingest. On split databases use `type=knowledge`; on unified databases, file ingestion is available only where enabled. */
 export type IngestContextRequestDocumentsList = Array<Blob | Uint8Array | ArrayBuffer>;
-/** Corpus to ingest into, `knowledge` or `memory`. */
-export type IngestContextRequestType = "knowledge" | "memory";
+/** On unified databases, omit it or use `unified`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
+export type IngestContextRequestType = "knowledge" | "memory" | "unified";
 export interface IngestContextRequest {
   /** App knowledge entries to ingest, encoded as a JSON array (`kind`, `fields`, `metadata`, ... per source). Use `type=knowledge`. */
   app_knowledge?: string | undefined;
   /** Collection to write to. Omit it to use the database's default collection. */
   collection?: string | undefined;
+  /** JSON array of contexts, the same list the JSON body sends as `context`. Each is one of `text` or `conversation`. At most 100 contexts, 1 MiB per context, 8 MiB per request. */
+  context?: string | undefined;
   /** Database to write to. Required. */
   database: string;
   /** Per-file metadata for uploaded documents, encoded as JSON. */
   document_metadata?: string | undefined;
-  /** Files to ingest into the knowledge corpus. */
+  /** Files to ingest. On split databases use `type=knowledge`; on unified databases, file ingestion is available only where enabled. */
   documents?: IngestContextRequestDocumentsList | undefined;
+  /** Default `enrich` for every context: extract entities, relations and preferences into the graph. One of `true`, `false`, `1` or `0`; default `true`. */
+  enrich?: string | undefined;
   /** Your own graph, encoded as JSON and keyed by source ID. */
   graph_payload?: string | undefined;
+  /** Default enrichment instructions for every context that sets none. At most 4,000 characters. */
+  instructions?: string | undefined;
   /** Memories to ingest, encoded as a JSON array. Use `type=memory`. */
   memories?: string | undefined;
   /** Deprecated: use `collection`. */
   sub_tenant_id?: string | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
-  /** Corpus to ingest into, `knowledge` or `memory`. */
+  /** On unified databases, omit it or use `unified`. On split databases, use `knowledge` (default) or `memory`. `all` is not accepted for ingestion. */
   type?: IngestContextRequestType | (string & {}) | undefined;
   /** Default `upsert` for every context: replace an existing context with the same `context_id`. One of `true`, `false`, `1` or `0`; default `true`. */
   upsert?: string | undefined;
@@ -1218,6 +1331,7 @@ export interface IngestionV2IngestResponse {
   /** Number of contexts queued. */
   success_count?: number | undefined;
 }
+export type InspectContextRequestMode = "content" | "url" | "both";
 export type InspectContextRequestAclList = Array<string>;
 export interface InspectContextRequest {
   /** The ID of the context to inspect. */
@@ -1233,7 +1347,7 @@ export interface InspectContextRequest {
   /** Lifetime of `presigned_url` in seconds, from 60 to 604800 (7 days). Default 3600. */
   expiry_seconds?: number | undefined;
   /** What to return: `content` (the stored content and enrichment), `url` (a download URL only) or `both`. Default `both`. */
-  mode?: string | undefined;
+  mode?: InspectContextRequestMode | (string & {}) | undefined;
   /** Principals to answer as. The context must be visible to them, or the response is `404`. Repeated (`acl=a&acl=b`) or comma-separated. Omit it for no access scoping. */
   acl?: InspectContextRequestAclList | undefined;
 }
@@ -1258,6 +1372,18 @@ export interface FetchV2SourceFetchResponse {
   size_bytes?: number | null | undefined;
   /** Deprecated: check the HTTP status instead. Always equals the envelope's top-level `success`. */
   success?: boolean | undefined;
+}
+export interface ListByogCollectionsRequest {
+  /** Database whose graph collections to list */
+  database: string;
+}
+/** Names of graph collections, sorted alphabetically. Empty when no write has created a collection. */
+export type HandlerBYOGCollectionsCollectionsList = Array<string>;
+export interface HandlerBYOGCollections {
+  /** Names of graph collections, sorted alphabetically. Empty when no write has created a collection. */
+  collections?: HandlerBYOGCollectionsCollectionsList | undefined;
+  /** Database whose graph collections were listed. */
+  database?: string | undefined;
 }
 export interface ListCollectionsRequest {
   /** Database identifier */
@@ -1457,6 +1583,16 @@ export interface HandlerConnectorLimitView {
 export type HandlerConnectorListResponseConnectorsList = Array<HandlerConnectorAPIView>;
 /** Health per `connector_id`: `healthy`, `degraded`, `failed`, `checking` or `capped` (at a plan limit, see `plan_cap`). Only with `include=health`; missing means unknown. */
 export type HandlerConnectorListResponseHealthMap = { [key: string]: string | undefined };
+export interface HandlerConnectorHealthCounts {
+  /** Number of resources whose `sync_state` is `failing`. */
+  resources_failing?: number | undefined;
+  /** Number of resources whose `sync_state` is `retrying`. They do not make the connector degraded. */
+  resources_retrying?: number | undefined;
+}
+/** Resource counts behind each connector's health, per `connector_id`. Only with `include=health`. */
+export type HandlerConnectorListResponseHealthCountsMap = {
+  [key: string]: HandlerConnectorHealthCounts | undefined;
+};
 export interface HandlerConnectorListResponse {
   /** Present when the plan's connector allowance is used up, so creating another returns `402`; existing connectors keep syncing. Only with `include=health`. */
   connector_limit?: HandlerConnectorLimitView | undefined;
@@ -1464,6 +1600,8 @@ export interface HandlerConnectorListResponse {
   connectors?: HandlerConnectorListResponseConnectorsList | undefined;
   /** Health per `connector_id`: `healthy`, `degraded`, `failed`, `checking` or `capped` (at a plan limit, see `plan_cap`). Only with `include=health`; missing means unknown. */
   health?: HandlerConnectorListResponseHealthMap | undefined;
+  /** Resource counts behind each connector's health, per `connector_id`. Only with `include=health`. */
+  health_counts?: HandlerConnectorListResponseHealthCountsMap | undefined;
   /** Present when the organization is at a plan limit, so connector syncs are skipped until usage resets or the plan changes. Only with `include=health`. */
   plan_cap?: HandlerPlanCapView | undefined;
 }
@@ -1487,7 +1625,7 @@ export interface ListSourceFieldFilters {
   description?: string | undefined;
   /** Exact value of this built-in context field. */
   timestamp?: string | undefined;
-  /** Case-insensitive title prefix. */
+  /** Title prefix after normalization: Unicode NFKC, invisible and decorative characters removed, lowercase, spaces collapsed and trimmed, known final file extensions removed. */
   title?: string | undefined;
   /** Exact value of this built-in context field. */
   type?: string | undefined;
@@ -1499,15 +1637,15 @@ export interface ListContentFilter {
   additional_metadata?: ListContentFilterAdditionalMetadataMap | undefined;
   /** Match context metadata. `tenant_metadata` is also accepted. Use bare values, such as `{"department":"finance"}`. */
   metadata?: ListContentFilterMetadataMap | undefined;
-  /** Match on built-in fields: `title` (case-insensitive prefix), `type`, `description`, `url`, `timestamp` and `app_*` fields. Pair `app_external_id` or `app_parent_id` with `app_provider`. */
+  /** Match on built-in fields: `title` (normalized prefix), `type`, `description`, `url`, `timestamp` and `app_*` fields. Pair `app_external_id` or `app_parent_id` with `app_provider`. */
   source_fields?: ListSourceFieldFilters | undefined;
 }
 /** List only these context IDs, at most 100. Pagination and `filters` still apply. */
 export type ListContextRequestIdsList = Array<string>;
 /** Return only these fields plus `id`, `database` and `collection`. Supported fields are `title`, `type`, `description`, `note`, `timestamp`, `metadata`, `additional_metadata` and `relations`. */
 export type ListContextRequestIncludeFieldsList = Array<string>;
-/** Corpus to list, `knowledge`, `memory` or `all` for both. Defaults to `knowledge`. */
-export type ListContextRequestType = "knowledge" | "memory" | "all";
+/** Split: `knowledge`, `memory` or `all`. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
+export type ListContextRequestType = "knowledge" | "memory" | "unified" | "all";
 export interface ListContextRequest {
   /** Principals to answer as: only context they may see is listed. Omit it for no access scoping. */
   acl?: ListContextRequestAclList | undefined;
@@ -1531,7 +1669,7 @@ export interface ListContextRequest {
   sub_tenant_id?: string | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
-  /** Corpus to list, `knowledge`, `memory` or `all` for both. Defaults to `knowledge`. */
+  /** Split: `knowledge`, `memory` or `all`. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
   type?: ListContextRequestType | (string & {}) | undefined;
 }
 export interface DashboardPaginationMeta {
@@ -1659,7 +1797,7 @@ export interface ListV2ListResponse {
   /** Memory rows returned when `type` is `memory`. */
   user_memories?: ListV2ListResponseUserMemoriesList | undefined;
 }
-export type ListContextRelationsRequestType = "knowledge" | "memory";
+export type ListContextRelationsRequestType = "knowledge" | "memory" | "unified" | "all";
 export type ListContextRelationsRequestAclList = Array<string>;
 export interface ListContextRelationsRequest {
   /** Database to read. Required. */
@@ -1672,7 +1810,7 @@ export interface ListContextRelationsRequest {
   sub_tenant_id?: string | undefined;
   /** `context_id` of the context whose relations to return. Omit it for relations across the whole collection. */
   id?: string | undefined;
-  /** Corpus to read, `knowledge` or `memory`. Defaults to `knowledge`. */
+  /** Split: `knowledge` or `memory`; `all` reads knowledge only. `meta.source_type` identifies the corpus. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
   type?: ListContextRelationsRequestType | (string & {}) | undefined;
   /** Maximum number of relation groups to return, from `1` to `10000`. Default `5000`. */
   limit?: number | undefined;
@@ -1706,6 +1844,16 @@ export interface GraphGraphRelationsResponse {
 export interface ListDatabasesRequest {}
 /** List of database identifiers. */
 export type TenantsTenantIdsResponseDatabasesList = Array<string>;
+/** Storage layout: `unified` for one corpus or `split` for separate knowledge and memory corpora. Absent where the layout is not exposed. */
+export type TenantsDatabaseDetailType = "split" | "unified";
+export interface TenantsDatabaseDetail {
+  /** Owning database. Formerly `tenant_id`; the `tenant_id` alias is still accepted (deprecated). */
+  database?: string | undefined;
+  /** Storage layout: `unified` for one corpus or `split` for separate knowledge and memory corpora. Absent where the layout is not exposed. */
+  type?: TenantsDatabaseDetailType | undefined;
+}
+/** One entry per live database, with its storage layout. */
+export type TenantsTenantIdsResponseDetailsList = Array<TenantsDatabaseDetail>;
 export interface TenantsFailedTenant {
   /** Database identifier that failed provisioning. */
   database?: string | undefined;
@@ -1723,6 +1871,8 @@ export type TenantsTenantIdsResponseTenantIdsList = Array<string>;
 export interface TenantsTenantIdsResponse {
   /** List of database identifiers. */
   databases?: TenantsTenantIdsResponseDatabasesList | undefined;
+  /** One entry per live database, with its storage layout. */
+  details?: TenantsTenantIdsResponseDetailsList | undefined;
   /** Databases that failed provisioning, with error details. */
   failed_databases?: TenantsTenantIdsResponseFailedDatabasesList | undefined;
   /** Deprecated: use `failed_databases`. Same value. */
@@ -1788,15 +1938,17 @@ export type QueryRequestSubTenantIdsCase1Map = { [key: string]: number | undefin
 export type QueryRequestSubTenantIds =
   | QueryRequestSubTenantIdsCase0List
   | QueryRequestSubTenantIdsCase1Map;
-/** Exact document titles to search within, matched case-insensitively and ORed. Intersected with `ids` when both are sent. */
+/** Exact document titles to search within, ORed. Titles are normalized like `source_fields.title`, then matched exactly. Intersected with `ids` when both are sent. */
 export type QueryRequestTitlesList = Array<string>;
-/** Context to search, `knowledge`, `memory` or `all`. */
-export type SearchSourceType = "knowledge" | "memory" | "all";
+/** The corpus that answered, `knowledge`, `memory`, `all` or `unified`. */
+export type SearchSourceType = "knowledge" | "memory" | "all" | "unified";
 export interface QueryRequest {
   /** Optional principals for non-enforced connectors. Enforced connectors use the caller and return `acl_ignored_by_connector_enforcement` only when `acl` is supplied. */
   acl?: QueryRequestAclList | undefined;
-  /** Optional context string prepended to the query to improve retrieval relevance. */
+  /** Deprecated: use `additional_graph_context` for the retrieval hint. */
   additional_context?: string | undefined;
+  /** Short factual hint that guides retrieval, for example `the user is on the billing page`. It is not a filter. */
+  additional_graph_context?: string | undefined;
   /** Hybrid search balance. Use auto or a number from 0 to 1. */
   alpha?: QueryRequestAlpha | undefined;
   /** Force repository code search on (`true`) or off (`false`) for this query. Omit it to let HydraDB decide. Has no effect where code search is not enabled. */
@@ -1807,6 +1959,8 @@ export interface QueryRequest {
   collections?: QueryRequestCollections | undefined;
   /** The database to query. Formerly `tenant_id`, which is still accepted. */
   database?: string | undefined;
+  /** Deprecated: use query_explicit_relations. Used when the canonical switch is absent; takes precedence over query_forceful_relations. */
+  follow_forceful_relations?: boolean | undefined;
   /** Include graph context in fast mode. Thinking mode always includes graph context. */
   graph_context?: boolean | undefined;
   /** Source or memory IDs to search. Returns no matches if none of the IDs match. */
@@ -1827,7 +1981,9 @@ export interface QueryRequest {
   query_apps?: boolean | undefined;
   /** Retrieval method to use for the query. */
   query_by?: SearchQueryBy | (string & {}) | undefined;
-  /** In thinking mode, follow relations declared at ingestion and return their chunks in `additional_context`. */
+  /** In thinking mode, follow the deterministic source links declared at ingestion and return their linked contexts. Defaults to `true`; `false` skips them. */
+  query_explicit_relations?: boolean | undefined;
+  /** Deprecated: use `query_explicit_relations`. The canonical switch takes precedence when both are sent. */
   query_forceful_relations?: boolean | undefined;
   /** Recency boost for ranking, from `0.0` to `1.0`. Default `0.4`; `0` disables it. It never buries a clearly more relevant result. */
   recency_bias?: number | undefined;
@@ -1843,9 +1999,9 @@ export interface QueryRequest {
   temporal_reasoning?: boolean | undefined;
   /** Deprecated: use `database`. */
   tenant_id?: string | undefined;
-  /** Exact document titles to search within, matched case-insensitively and ORed. Intersected with `ids` when both are sent. */
+  /** Exact document titles to search within, ORed. Titles are normalized like `source_fields.title`, then matched exactly. Intersected with `ids` when both are sent. */
   titles?: QueryRequestTitlesList | undefined;
-  /** Context to search, `knowledge`, `memory` or `all`. */
+  /** Split: `knowledge`, `memory` or `all`. Unified: omit `type` or use `unified`; split values are ignored with `type_ignored_on_unified`. */
   type?: SearchSourceType | (string & {}) | undefined;
 }
 /** Additional metadata attached to the context. */
@@ -1895,8 +2051,12 @@ export interface SearchV2Chunk {
   /** Deprecated: use `collection`. */
   sub_tenant_id?: string | undefined;
 }
-/** Map of chunk IDs to related content declared at ingestion. */
+/** Deprecated: use `additional_graph_context`. The same map of chunk IDs to linked contexts. */
 export type SearchV2RetrievalResultAdditionalContextMap = {
+  [key: string]: SearchV2Chunk | undefined;
+};
+/** Map of chunk IDs to linked contexts declared at ingestion. Separate from the request's factual hint of the same name. */
+export type SearchV2RetrievalResultAdditionalGraphContextMap = {
   [key: string]: SearchV2Chunk | undefined;
 };
 export interface SearchAliasExpansionNote {
@@ -1940,13 +2100,29 @@ export interface SearchCodeSearchResult {
   /** Repository search outcome, `ok`, `not_found`, `error`, `timeout` or `skipped`. */
   status?: string | undefined;
 }
-export type SearchGraphContextChunkIdToGroupIdsValueList = Array<string>;
-/** Mapping from chunk ID to the relation group IDs it participates in. */
-export type SearchGraphContextChunkIdToGroupIdsMap = {
-  [key: string]: SearchGraphContextChunkIdToGroupIdsValueList | undefined;
-};
-/** Supporting chunk IDs, or null when unavailable. */
-export type SearchScoredPathResponseSourceChunkIdsList = Array<string>;
+export interface SearchRelationVia {
+  /** The `context_id` of the context that declared the relation. */
+  from?: string | undefined;
+  /** The `context_id` of the related context, the one the chunk belongs to. */
+  to?: string | undefined;
+}
+export interface SearchForcefulRelationEntry {
+  chunk?: SearchV2Chunk | undefined;
+  via?: SearchRelationVia | undefined;
+}
+/** Linked contexts found by following explicit relations. */
+export type SearchForcefulRelationsBucketDeclaredList = Array<SearchForcefulRelationEntry>;
+/** Linked contexts found by inference. */
+export type SearchForcefulRelationsBucketInferredList = Array<SearchForcefulRelationEntry>;
+/** Related contexts returned by following relations declared at ingestion. */
+export interface SearchForcefulRelationsBucket {
+  /** Linked contexts found by following explicit relations. */
+  declared?: SearchForcefulRelationsBucketDeclaredList | undefined;
+  /** Linked contexts found by inference. */
+  inferred?: SearchForcefulRelationsBucketInferredList | undefined;
+}
+/** IDs of chunks that support the path. */
+export type SearchGraphPathChunkIdsList = Array<string>;
 /** A relation and its supporting context in a query path. */
 export interface SearchQueryPathRelation {
   /** Normalized relationship label. */
@@ -1992,6 +2168,32 @@ export interface SearchPathTriplet {
   target?: SearchQueryPathEntity | undefined;
 }
 /** Knowledge-graph triplets that make up this relation path. */
+export type SearchGraphPathTripletsList = Array<SearchPathTriplet>;
+export interface SearchGraphPath {
+  /** IDs of chunks that support the path. */
+  chunk_ids?: SearchGraphPathChunkIdsList | undefined;
+  /** Each hop as its source entity, relation and target entity, then the evidence it was extracted from, joined with " | ". */
+  combined_context?: string | undefined;
+  /** Relevance of the path to the query. */
+  relevancy_score?: number | undefined;
+  /** Knowledge-graph triplets that make up this relation path. */
+  triplets?: SearchGraphPathTripletsList | undefined;
+}
+/** Paths from query entities and chunk relations. */
+export type SearchGraphPlanePathsList = Array<SearchGraphPath>;
+/** Graph paths found from the query and returned chunks. */
+export interface SearchGraphPlane {
+  /** Paths from query entities and chunk relations. */
+  paths?: SearchGraphPlanePathsList | undefined;
+}
+export type SearchGraphContextChunkIdToGroupIdsValueList = Array<string>;
+/** Mapping from chunk ID to the relation group IDs it participates in. */
+export type SearchGraphContextChunkIdToGroupIdsMap = {
+  [key: string]: SearchGraphContextChunkIdToGroupIdsValueList | undefined;
+};
+/** Supporting chunk IDs, or null when unavailable. */
+export type SearchScoredPathResponseSourceChunkIdsList = Array<string>;
+/** Knowledge-graph triplets that make up this relation path. */
 export type SearchScoredPathResponseTripletsList = Array<SearchPathTriplet>;
 export interface SearchScoredPathResponse {
   /** Summary of the graph path, or null when unavailable. */
@@ -2020,6 +2222,7 @@ export interface SearchGraphContext {
 }
 /** `exact` when every record is a stored row with its values as stored (and named in `citations.rows`); `computed` when values are aggregated, derived or transformed. Present when status is `ok`. */
 export type SearchTabularDataAnswerType = "exact" | "computed";
+/** One literal the SQL took from the question or from a passage, with the chunk it came from. */
 export interface SearchTabularConstant {
   /** Chunk the value was taken from; absent when the question stated it. */
   chunk_id?: string | undefined;
@@ -2062,6 +2265,7 @@ export type SearchTabularColumnKind =
   | "time"
   | "timestamp"
   | "string";
+/** One result column: its name, SQL type and the JSON kind of its values in `records`. */
 export interface SearchTabularColumn {
   /** JSON kind of the column's values in `records`: `integer`, `number`, `decimal` (a string, to keep precision), `boolean`, `date`, `time`, `timestamp` or `string`. */
   kind?: SearchTabularColumnKind | undefined;
@@ -2072,6 +2276,7 @@ export interface SearchTabularColumn {
 }
 /** Ordered column names, SQL types and the JSON kind of their values in `records`. Present when status is `ok`. */
 export type SearchTabularDataColumnsList = Array<SearchTabularColumn>;
+/** Why the table query failed, with a stable code; the text answer stands. */
 export interface SearchTabularError {
   /** Stable code identifying why the table query failed. */
   code?: string | undefined;
@@ -2167,14 +2372,18 @@ export interface SearchTemporalDuration {
 /** Dated facts matching this query when temporal reasoning is enabled. */
 export type SearchV2RetrievalResultTemporalFactsList = Array<SearchTemporalFact>;
 export interface SearchV2RetrievalResult {
-  /** Map of chunk IDs to related content declared at ingestion. */
+  /** Deprecated: use `additional_graph_context`. The same map of chunk IDs to linked contexts. */
   additional_context?: SearchV2RetrievalResultAdditionalContextMap | undefined;
+  /** Map of chunk IDs to linked contexts declared at ingestion. Separate from the request's factual hint of the same name. */
+  additional_graph_context?: SearchV2RetrievalResultAdditionalGraphContextMap | undefined;
   /** Aliases expanded to canonical names that contributed to these results. */
   alias_expansions?: SearchV2RetrievalResultAliasExpansionsList | undefined;
   /** Retrieved and ranked chunks from the knowledge store or memories. */
   chunks?: SearchV2RetrievalResultChunksList | undefined;
   /** Repository search results, when available. */
   code_search?: SearchCodeSearchResult | undefined;
+  forceful_relations?: SearchForcefulRelationsBucket | undefined;
+  graph?: SearchGraphPlane | undefined;
   /** Graph paths related to the query, when requested. */
   graph_context?: SearchGraphContext | undefined;
   /** Results rendered as Markdown for a model. Omitted with `response_format=structured`; `data` is a string with `response_format=markdown`. */
@@ -2185,9 +2394,144 @@ export interface SearchV2RetrievalResult {
   /** Dated facts matching this query when temporal reasoning is enabled. */
   temporal_facts?: SearchV2RetrievalResultTemporalFactsList | undefined;
 }
-/** Query results: the structured object by default, or a single string rendering of the same results when the request set response_format to markdown. */
-export type QueryResponseBody = SearchV2RetrievalResult | string;
+export interface SearchRowMetadata {
+  /** Version of the table containing these records. */
+  generation: string;
+  /** Last original CSV record, numbered from 1 after the header; inclusive. */
+  row_end: number;
+  /** First original CSV record, numbered from 1 after the header; inclusive. */
+  row_start: number;
+  /** Table identifier for the original CSV records. */
+  table_id: string;
+}
+export interface SearchQueryChunkTemporal {
+  /** The fact as a sentence with its dates embedded. */
+  content: string;
+  /** End of the fact's window, YYYY-MM-DD, or null. */
+  end_date: string | null;
+  /** Start of the fact's window, YYYY-MM-DD, or null. */
+  start_date: string | null;
+}
+/** Dated facts extracted from the chunk. Present only when the query engaged temporal reasoning. */
+export type SearchQueryChunkTemporalList = Array<SearchQueryChunkTemporal>;
+export interface SearchQueryChunk {
+  /** The chunk's id. Every graph hop names the chunk it was extracted from by this id. */
+  chunk_id: string;
+  /** Original CSV record range represented by this chunk, when available. */
+  chunk_metadata?: SearchRowMetadata | undefined;
+  /** The chunk's own text. Enrichment is not concatenated into it. */
+  content: string;
+  /** The id of the context (source) the chunk belongs to. */
+  context_id: string;
+  /** What enrichment produced for the chunk, kept apart from content. Absent when nothing was produced. */
+  enrichment?: string | undefined;
+  /** When the chunk's context was received (RFC 3339): the ingest time, not `happened_at`. Omitted on older rows that have none. */
+  received_at?: string | undefined;
+  /** Relevance after reranking. */
+  score: number;
+  /** Dated facts extracted from the chunk. Present only when the query engaged temporal reasoning. */
+  temporal?: SearchQueryChunkTemporalList | undefined;
+}
+/** Retrieved chunks, ranked, each with its text, enrichment and `received_at`. For its source's title and metadata, pass the `context_id` to `POST /context/list` in `ids`. */
+export type SearchQueryResultChunksList = Array<SearchQueryChunk>;
+export interface SearchQueryForcefulRelation {
+  chunk: SearchQueryChunk;
+  /** The declared edge that pulled the chunk in: from is the context that declared it, to is the chunk's own context. */
+  via: SearchRelationVia;
+}
+/** Chunks pulled in because the author declared forceful_relations at ingest. [] when none were declared or follow_forceful_relations was false. */
+export type SearchQueryResultForcefulRelationsList = Array<SearchQueryForcefulRelation>;
+/** How the path was found: `query_path` (grown from the entities in the query) or `chunk_relation` (the neighbourhood of a returned chunk). */
+export type SearchQueryGraphPathOrigin = "query_path" | "chunk_relation";
+export interface SearchQueryGraphEdge {
+  /** The chunk the relation was extracted from. For a chunk_relation path this is the returned chunk the path hangs under. */
+  chunk_id: string;
+  /** The sentence the relation was extracted from. */
+  context: string;
+  /** The relation between the two entities. */
+  predicate: string;
+  /** The relation's stable id. */
+  relationship_id: string;
+  /** When the relation held, as extraction phrased it. */
+  temporal_details?: string | undefined;
+  /** When the relation was introduced (its source's date), in Unix epoch seconds, possibly fractional. Omitted when unknown. */
+  timestamp?: number | null | undefined;
+}
+export interface SearchQueryGraphEntity {
+  /** The entity's stable id. */
+  entity_id: string;
+  /** The entity's name. */
+  name: string;
+}
+export interface SearchQueryGraphTriplet {
+  relation: SearchQueryGraphEdge;
+  source: SearchQueryGraphEntity;
+  target: SearchQueryGraphEntity;
+}
+/** The path's hops, in order. */
+export type SearchQueryGraphPathTripletsList = Array<SearchQueryGraphTriplet>;
+export interface SearchQueryGraphPath {
+  /** How the path was found: `query_path` (grown from the entities in the query) or `chunk_relation` (the neighbourhood of a returned chunk). */
+  origin: SearchQueryGraphPathOrigin;
+  /** Every fact on the path once, naming both of its entities, then the evidence it was extracted from. */
+  path_summary: string;
+  /** The path's hops, in order. */
+  triplets: SearchQueryGraphPathTripletsList;
+}
+/** Paths inside the context graph, each having `triplets` and a `path_summary`. `[]` when `graph_context` is `false`. */
+export type SearchQueryResultGraphList = Array<SearchQueryGraphPath>;
+/** The /query response body: chunks, graph, forceful_relations, llm_prompt and tabular_data. */
+export interface SearchQueryResult {
+  /** Retrieved chunks, ranked, each with its text, enrichment and `received_at`. For its source's title and metadata, pass the `context_id` to `POST /context/list` in `ids`. */
+  chunks: SearchQueryResultChunksList;
+  /** Chunks pulled in because the author declared forceful_relations at ingest. [] when none were declared or follow_forceful_relations was false. */
+  forceful_relations: SearchQueryResultForcefulRelationsList;
+  /** Paths inside the context graph, each having `triplets` and a `path_summary`. `[]` when `graph_context` is `false`. */
+  graph: SearchQueryResultGraphList;
+  /** The whole response as markdown to pass verbatim to a model, including facts no JSON key carries (durations, code-search answers). `""` only when nothing matched. */
+  llm_prompt: string;
+  /** Table query result, or null when table querying is disabled or no tables are available. */
+  tabular_data: SearchTabularData | null;
+}
+/** Results in the split or unified layout's shape, or a string when `response_format` is `markdown`. */
+export type QueryResponseBody = SearchV2RetrievalResult | SearchQueryResult | string;
 export type QueryResponse = QueryResponseBody;
+/** Named Cypher parameters. Pass user values here instead of interpolating them into the query. */
+export type QueryByogRequestParamsMap = { [key: string]: unknown | undefined };
+export interface QueryByogRequest {
+  /** Graph collection to query. Defaults to `default`; created on its first write. */
+  collection?: string | undefined;
+  /** Database whose graph to query. Create it before querying. Required. */
+  database: string;
+  /** Named Cypher parameters. Pass user values here instead of interpolating them into the query. */
+  params?: QueryByogRequestParamsMap | undefined;
+  /** Cypher read, write or supported schema statement. Required. */
+  query: string;
+}
+export type QueryByogResponseBodyItemMap = { [key: string]: unknown | undefined };
+/** Rows selected by the Cypher query. Each row maps the returned column names to their values. Empty when the query returns no rows. */
+export type QueryByogResponseBodyList = Array<QueryByogResponseBodyItemMap>;
+export type QueryByogResponse = QueryByogResponseBodyList;
+/** Named Cypher parameters. Pass user values here instead of interpolating them into the query. */
+export type QueryByogManagedRequestParamsMap = { [key: string]: unknown | undefined };
+/** Corpus to read, `knowledge` or `memory`. Defaults to `knowledge`. */
+export type QueryByogManagedRequestType = "knowledge" | "memory";
+export interface QueryByogManagedRequest {
+  /** Collection to read. Defaults to the database's default collection. */
+  collection?: string | undefined;
+  /** Database whose managed graph to read. Required. */
+  database: string;
+  /** Named Cypher parameters. Pass user values here instead of interpolating them into the query. */
+  params?: QueryByogManagedRequestParamsMap | undefined;
+  /** Read-only Cypher query. Node patterns are scoped to the requested database and collection. */
+  query: string;
+  /** Corpus to read, `knowledge` or `memory`. Defaults to `knowledge`. */
+  type?: QueryByogManagedRequestType | (string & {}) | undefined;
+}
+export type QueryByogManagedResponseBodyItemMap = { [key: string]: unknown | undefined };
+/** Rows selected by the Cypher query. Each row maps the returned column names to their values. Empty when the query returns no rows. */
+export type QueryByogManagedResponseBodyList = Array<QueryByogManagedResponseBodyItemMap>;
+export type QueryByogManagedResponse = QueryByogManagedResponseBodyList;
 /** Event types to subscribe to (e.g. `["indexing.status_changed"]`). */
 export type RegisterWebhookRequestEventTypesList = Array<string>;
 export interface RegisterWebhookRequest {
@@ -2372,6 +2716,8 @@ export interface UpdateContextMetadataRequest {
   id: string;
   /** Replaces the context's access-control list. Send the full list, `[]` or `null` for private, or `["__public__"]` for every identified caller. Omit to leave it unchanged. */
   acl?: UpdateContextMetadataRequestAclList | undefined;
+  /** Set to `true` to remove the context's own ACL and use its connector resource permissions again. Rejected without connector resource attribution. Do not send `acl` too. */
+  acl_inherit?: boolean | undefined;
   /** Free-form values merged into the context's `additional_metadata`. At most 1 KiB as compact JSON. */
   additional_metadata?: UpdateContextMetadataRequestAdditionalMetadataMap | undefined;
   /** Collection that holds the context. Required; this endpoint does not default it. Formerly `sub_tenant_id`. */
@@ -2485,6 +2831,8 @@ export interface HandlerErrorDetail {
   retryable?: boolean | undefined;
   /** Deprecated: always `false`. Read the HTTP status, then `error.code` and `error.message`. */
   success?: boolean | undefined;
+  /** Upgrade link, present only for FREE_PLAN_DEPRECATED when the Free-plan gate is enabled. */
+  upgrade_url?: string | undefined;
 }
 /** Extra facts about the error, as string pairs. Omitted when there are none. */
 export type HandlerApiErrorDetailsMap = { [key: string]: string | undefined };
@@ -2509,9 +2857,9 @@ export interface HandlerErrorMeta {
 export interface HandlerErrorResponse {
   /** Always `null` on this error response. */
   data?: unknown | null | undefined;
-  /** Structured error detail with code, message, and deprecation hints. */
+  /** Deprecated: compatibility object. Read `error.code` and `error.message`; optional fields carry retry, deprecation or upgrade guidance. */
   detail?: HandlerErrorDetail | undefined;
-  /** Error message, empty string on success. */
+  /** Structured error object with a machine-readable `code` and human-readable `message`. */
   error?: HandlerApiError | undefined;
   meta?: HandlerErrorMeta | undefined;
   /** Whether the request succeeded. */
@@ -2525,8 +2873,8 @@ export const clearWebhookSigningSecret: API.OperationMethod<
   ClearWebhookSigningSecretError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ClearWebhookSigningSecretRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<WebhooksWebhookRegisterResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ClearWebhookSigningSecretRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<WebhooksWebhookRegisterResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2543,14 +2891,32 @@ export const configureConnector: API.OperationMethod<
   ConfigureConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1668, __c52, 4) as any as S.Schema<ConfigureConnectorRequest>,
-  output: __S(1669, __c52, 5) as any as S.Schema<HandlerConfigureResponse>,
+  input: __S(1956, __c61, 4) as any as S.Schema<ConfigureConnectorRequest>,
+  output: __S(1957, __c61, 5) as any as S.Schema<HandlerConfigureResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfigureConnector",
+}));
+
+export type CreateByogDatabaseError = ContentTooLarge | HydraDBOpError;
+/** Create a graph database Create a database for a graph you manage yourself. The response reports whether it is ready or still provisioning. An existing name returns 409. */
+export const createByogDatabase: API.OperationMethod<
+  CreateByogDatabaseRequest,
+  HandlerBYOGDatabaseCreated,
+  CreateByogDatabaseError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateByogDatabaseRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<HandlerBYOGDatabaseCreated>,
+  errors: [ContentTooLarge],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateByogDatabase",
 }));
 
 export type CreateConnectorError = HydraDBOpError;
@@ -2561,8 +2927,8 @@ export const createConnector: API.OperationMethod<
   CreateConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CreateConnectorRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<HandlerConnectorCreateResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreateConnectorRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<HandlerConnectorCreateResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2579,8 +2945,8 @@ export const createConnectorResource: API.OperationMethod<
   CreateConnectorResourceError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateConnectorResourceRequest>,
-  output: __S(1793, __c56, 1) as any as S.Schema<HandlerResourceCreateResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreateConnectorResourceRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<HandlerResourceCreateResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2597,14 +2963,50 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<TenantsTenantCreateAcceptedResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<TenantsTenantCreateAcceptedResponse>,
   errors: [DatabaseAlreadyExists],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDatabase",
+}));
+
+export type DeleteByogCollectionError = ContentTooLarge | HydraDBOpError;
+/** Delete a graph collection Delete one graph collection and all its nodes and relationships. Succeeds when the collection is already absent; the database must exist. */
+export const deleteByogCollection: API.OperationMethod<
+  DeleteByogCollectionRequest,
+  HandlerBYOGCollectionDeleted,
+  DeleteByogCollectionError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<DeleteByogCollectionRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<HandlerBYOGCollectionDeleted>,
+  errors: [ContentTooLarge],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteByogCollection",
+}));
+
+export type DeleteByogDatabaseError = ContentTooLarge | HydraDBOpError;
+/** Delete a graph database Delete the database's graph collections. A database created through BYOG is deleted too; a managed database keeps its managed content. Retry a failed deletion to finish cleanup. */
+export const deleteByogDatabase: API.OperationMethod<
+  DeleteByogDatabaseRequest,
+  HandlerBYOGDatabaseDeleted,
+  DeleteByogDatabaseError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteByogDatabaseRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<HandlerBYOGDatabaseDeleted>,
+  errors: [ContentTooLarge],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteByogDatabase",
 }));
 
 export type DeleteCollectionError = DatabaseNotFound | HydraDBOpError;
@@ -2615,8 +3017,8 @@ export const deleteCollection: API.OperationMethod<
   DeleteCollectionError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DeleteCollectionRequest>,
-  output: __S(65, __c2, 1) as any as S.Schema<TenantsSubTenantDeleteResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<DeleteCollectionRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<TenantsSubTenantDeleteResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2633,8 +3035,8 @@ export const deleteConnector: API.OperationMethod<
   DeleteConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<HandlerConnectorDeleteResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<DeleteConnectorRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<HandlerConnectorDeleteResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2651,8 +3053,8 @@ export const deleteConnectorResource: API.OperationMethod<
   DeleteConnectorResourceError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeleteConnectorResourceRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<HandlerResourceDeleteResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteConnectorResourceRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<HandlerResourceDeleteResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2669,8 +3071,8 @@ export const deleteContext: API.OperationMethod<
   DeleteContextError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteContextRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<SourcesMemoryDeleteResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<DeleteContextRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<SourcesMemoryDeleteResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2687,8 +3089,8 @@ export const deleteDatabase: API.OperationMethod<
   DeleteDatabaseError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<DeleteDatabaseRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<TenantsTenantDeleteResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteDatabaseRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<TenantsTenantDeleteResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2698,15 +3100,15 @@ export const deleteDatabase: API.OperationMethod<
 }));
 
 export type DeleteWebhookError = HydraDBOpError;
-/** Delete the registered webhook for this API key Unregister the indexing webhook for this API key. */
+/** Delete the registered webhook for your organization Unregister the indexing webhook for this API key. */
 export const deleteWebhook: API.OperationMethod<
   DeleteWebhookRequest,
   WebhooksWebhookDeleteResponse,
   DeleteWebhookError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<WebhooksWebhookDeleteResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<WebhooksWebhookDeleteResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2723,8 +3125,8 @@ export const discoverConnectorResources: API.OperationMethod<
   DiscoverConnectorResourcesError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DiscoverConnectorResourcesRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<HandlerDiscoverResponseBody>,
+  input: __S(416, __c13, 0) as any as S.Schema<DiscoverConnectorResourcesRequest>,
+  output: __S(419, __c13, 3) as any as S.Schema<HandlerDiscoverResponseBody>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2741,8 +3143,8 @@ export const getConnector: API.OperationMethod<
   GetConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<HandlerConnectorAPIView>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetConnectorRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<HandlerConnectorAPIView>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2759,8 +3161,8 @@ export const getConnectorStatus: API.OperationMethod<
   GetConnectorStatusError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetConnectorStatusRequest>,
-  output: __S(356, __c11, 4) as any as S.Schema<HandlerConnectorStatusResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetConnectorStatusRequest>,
+  output: __S(516, __c16, 4) as any as S.Schema<HandlerConnectorStatusResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2777,8 +3179,8 @@ export const getContextStatus: API.OperationMethod<
   GetContextStatusError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetContextStatusRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<IngestionV2BatchProcessingStatus>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetContextStatusRequest>,
+  output: __S(579, __c18, 3) as any as S.Schema<IngestionV2BatchProcessingStatus>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2795,8 +3197,8 @@ export const getContextSubgraph: API.OperationMethod<
   GetContextSubgraphError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetContextSubgraphRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<GraphSourceSubgraphResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetContextSubgraphRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<GraphSourceSubgraphResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2813,8 +3215,8 @@ export const getContextSubgraphById: API.OperationMethod<
   GetContextSubgraphByIdError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetContextSubgraphByIdRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<GraphSourceSubgraphResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetContextSubgraphByIdRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<GraphSourceSubgraphResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2831,8 +3233,8 @@ export const getDatabaseStats: API.OperationMethod<
   GetDatabaseStatsError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetDatabaseStatsRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<TenantsTenantStatsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetDatabaseStatsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<TenantsTenantStatsResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2849,8 +3251,8 @@ export const getDatabaseStatus: API.OperationMethod<
   GetDatabaseStatusError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetDatabaseStatusRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<TenantsInfraStatusResponseV2>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetDatabaseStatusRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<TenantsInfraStatusResponseV2>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2867,8 +3269,8 @@ export const getMetadataSchema: API.OperationMethod<
   GetMetadataSchemaError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetMetadataSchemaRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<TenantsTenantMetadataSchemaResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetMetadataSchemaRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<TenantsTenantMetadataSchemaResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2878,15 +3280,15 @@ export const getMetadataSchema: API.OperationMethod<
 }));
 
 export type GetWebhookError = HydraDBOpError;
-/** Get the registered webhook for this API key Get the registered indexing webhook configuration for this API key. */
+/** Get the registered webhook for your organization Get the registered indexing webhook configuration for this API key. */
 export const getWebhook: API.OperationMethod<
   GetWebhookRequest,
   WebhooksWebhookGetResponse,
   GetWebhookError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<WebhooksWebhookGetResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<WebhooksWebhookGetResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2903,8 +3305,8 @@ export const getWebhookDelivery: API.OperationMethod<
   GetWebhookDeliveryError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetWebhookDeliveryRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<WebhooksDeliveryItem>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetWebhookDeliveryRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<WebhooksDeliveryItem>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2918,15 +3320,15 @@ export type IngestContextError =
   | UnsupportedMediaType
   | DatabaseNotReady
   | HydraDBOpError;
-/** Ingest content Ingest documents or memories using a multipart form. Select `knowledge` or `memory` with `type`. Use connectors to sync app content. Poll `GET /context/status` with the returned IDs. */
+/** Ingest content Ingest text or conversations using JSON or multipart `context`. On split databases, these go to memory; existing multipart document and memory inputs still work. Poll `GET /context/status` with the returned IDs. */
 export const ingestContext: API.OperationMethod<
   IngestContextRequest,
   IngestionV2IngestResponse,
   IngestContextError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(769, __c24, 1) as any as S.Schema<IngestContextRequest>,
-  output: __S(772, __c24, 4) as any as S.Schema<IngestionV2IngestResponse>,
+  input: __S(929, __c29, 1) as any as S.Schema<IngestContextRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<IngestionV2IngestResponse>,
   errors: [ContentTooLarge, UnsupportedMediaType, DatabaseNotReady],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2943,14 +3345,32 @@ export const inspectContext: API.OperationMethod<
   InspectContextError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<InspectContextRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<FetchV2SourceFetchResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<InspectContextRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<FetchV2SourceFetchResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InspectContext",
+}));
+
+export type ListByogCollectionsError = HydraDBOpError;
+/** List graph collections List the graph collections created by writes in a database. Returns an empty list when none exist, and 404 when the database does not exist. */
+export const listByogCollections: API.OperationMethod<
+  ListByogCollectionsRequest,
+  HandlerBYOGCollections,
+  ListByogCollectionsError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<ListByogCollectionsRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<HandlerBYOGCollections>,
+  errors: [],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListByogCollections",
 }));
 
 export type ListCollectionsError = DatabaseNotFound | HydraDBOpError;
@@ -2961,8 +3381,8 @@ export const listCollections: API.OperationMethod<
   ListCollectionsError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListCollectionsRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<TenantsSubTenantIdsResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListCollectionsRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<TenantsSubTenantIdsResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2979,8 +3399,8 @@ export const listConnectorProviders: API.OperationMethod<
   ListConnectorProvidersError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListConnectorProvidersRequest>,
-  output: __S(874, __c27, 10) as any as S.Schema<ListConnectorProvidersResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListConnectorProvidersRequest>,
+  output: __S(1066, __c33, 10) as any as S.Schema<ListConnectorProvidersResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -2997,8 +3417,8 @@ export const listConnectorResources: API.OperationMethod<
   ListConnectorResourcesError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListConnectorResourcesRequest>,
-  output: __S(899, __c28, 3) as any as S.Schema<HandlerConnectorResourcesResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListConnectorResourcesRequest>,
+  output: __S(1091, __c34, 3) as any as S.Schema<HandlerConnectorResourcesResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3015,8 +3435,8 @@ export const listConnectors: API.OperationMethod<
   ListConnectorsError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ListConnectorsRequest>,
-  output: __S(931, __c29, 3) as any as S.Schema<HandlerConnectorListResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListConnectorsRequest>,
+  output: __S(1125, __c35, 5) as any as S.Schema<HandlerConnectorListResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3033,8 +3453,8 @@ export const listContext: API.OperationMethod<
   ListContextError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(962, __c30, 2) as any as S.Schema<ListContextRequest>,
-  output: __S(969, __c30, 9) as any as S.Schema<ListV2ListResponse>,
+  input: __S(1154, __c36, 2) as any as S.Schema<ListContextRequest>,
+  output: __S(1161, __c36, 9) as any as S.Schema<ListV2ListResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3051,8 +3471,8 @@ export const listContextRelations: API.OperationMethod<
   ListContextRelationsError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListContextRelationsRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<GraphGraphRelationsResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListContextRelationsRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<GraphGraphRelationsResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3069,8 +3489,8 @@ export const listDatabases: API.OperationMethod<
   ListDatabasesError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListDatabasesRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<TenantsTenantIdsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListDatabasesRequest>,
+  output: __S(1221, __c38, 5) as any as S.Schema<TenantsTenantIdsResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3087,8 +3507,8 @@ export const listWebhookDeliveries: API.OperationMethod<
   ListWebhookDeliveriesError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListWebhookDeliveriesRequest>,
-  output: __S(1058, __c33, 2) as any as S.Schema<WebhooksDeliveryListResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListWebhookDeliveriesRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<WebhooksDeliveryListResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3105,8 +3525,8 @@ export const pauseConnector: API.OperationMethod<
   PauseConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<PauseConnectorRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<HandlerConnectorPauseResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<PauseConnectorRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<HandlerConnectorPauseResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3119,8 +3539,8 @@ export type QueryError = DatabaseNotFound | DatabaseNotReady | HydraDBOpError;
 /** Unified query Search a database for ranked chunks and graph context. Filter with `metadata_filters`, `ids` or `titles`. Results include `llm_prompt` unless `response_format` changes it. */
 export const query: API.OperationMethod<QueryRequest, QueryResponse, QueryError, HydraDBOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1155, __c36, 3) as any as S.Schema<QueryRequest>,
-    output: __S(1191, __c37, 7) as any as S.Schema<QueryResponse>,
+    input: __S(1347, __c42, 3) as any as S.Schema<QueryRequest>,
+    output: __S(1404, __c43, 28) as any as S.Schema<QueryResponse>,
     errors: [DatabaseNotFound, DatabaseNotReady],
     serviceErrors: HydraDBServiceErrors,
     protocol: HydraDBProtocol,
@@ -3128,6 +3548,42 @@ export const query: API.OperationMethod<QueryRequest, QueryResponse, QueryError,
     telemetry: TELEMETRY,
     span: "Query",
   }));
+
+export type QueryByogError = ContentTooLarge | HydraDBOpError;
+/** Query a graph you manage Run Cypher reads, writes or supported schema statements against your graph. The database must already exist; a collection is created on its first write. */
+export const queryByog: API.OperationMethod<
+  QueryByogRequest,
+  QueryByogResponse,
+  QueryByogError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1408, __c44, 0) as any as S.Schema<QueryByogRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<QueryByogResponse>,
+  errors: [ContentTooLarge],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "QueryByog",
+}));
+
+export type QueryByogManagedError = ContentTooLarge | HydraDBOpError;
+/** Read a graph collection with Cypher Run read-only Cypher scoped to the requested database and collection. Deployments using shared BYOG serve this request only from the BYOG cluster and return 501 if a managed collection has no shared BYOG graph. Use POST /byog/query for read/write BYOG queries. */
+export const queryByogManaged: API.OperationMethod<
+  QueryByogManagedRequest,
+  QueryByogManagedResponse,
+  QueryByogManagedError,
+  HydraDBOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1472, __c46, 0) as any as S.Schema<QueryByogManagedRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<QueryByogManagedResponse>,
+  errors: [ContentTooLarge],
+  serviceErrors: HydraDBServiceErrors,
+  protocol: HydraDBProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "QueryByogManaged",
+}));
 
 export type RegisterWebhookError = HydraDBOpError;
 /** Register a webhook Register your organization's indexing webhook. Omitting `signing_secret` keeps an existing secret; disable signing with `DELETE /webhooks/indexing/signing-secret`. */
@@ -3137,8 +3593,8 @@ export const registerWebhook: API.OperationMethod<
   RegisterWebhookError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<RegisterWebhookRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<WebhooksWebhookRegisterResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<RegisterWebhookRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<WebhooksWebhookRegisterResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3155,8 +3611,8 @@ export const resumeConnector: API.OperationMethod<
   ResumeConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ResumeConnectorRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<HandlerConnectorPauseResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ResumeConnectorRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<HandlerConnectorPauseResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3173,8 +3629,8 @@ export const retryWebhookDelivery: API.OperationMethod<
   RetryWebhookDeliveryError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<RetryWebhookDeliveryRequest>,
-  output: __S(1281, __c40, 1) as any as S.Schema<WebhooksRetryResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<RetryWebhookDeliveryRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<WebhooksRetryResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3191,8 +3647,8 @@ export const setWebhookSigningSecret: API.OperationMethod<
   SetWebhookSigningSecretError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<SetWebhookSigningSecretRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<WebhooksSigningSecretResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<SetWebhookSigningSecretRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<WebhooksSigningSecretResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3209,8 +3665,8 @@ export const submitFeedback: API.OperationMethod<
   SubmitFeedbackError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c42, 1) as any as S.Schema<SubmitFeedbackRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<FeedbackSubmitResponse>,
+  input: __S(1633, __c51, 1) as any as S.Schema<SubmitFeedbackRequest>,
+  output: __S(1634, __c51, 2) as any as S.Schema<FeedbackSubmitResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3227,8 +3683,8 @@ export const syncConnector: API.OperationMethod<
   SyncConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<SyncConnectorRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<HandlerConnectorSyncResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<SyncConnectorRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<HandlerConnectorSyncResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3245,8 +3701,8 @@ export const testWebhook: API.OperationMethod<
   TestWebhookError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<TestWebhookRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<WebhooksWebhookTestResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<TestWebhookRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<WebhooksWebhookTestResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3263,8 +3719,8 @@ export const updateConnector: API.OperationMethod<
   UpdateConnectorError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<UpdateConnectorRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<HandlerConnectorUpdateResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<UpdateConnectorRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<HandlerConnectorUpdateResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3281,8 +3737,8 @@ export const updateConnectorResource: API.OperationMethod<
   UpdateConnectorResourceError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UpdateConnectorResourceRequest>,
-  output: __S(1473, __c46, 1) as any as S.Schema<HandlerResourceUpdateResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<UpdateConnectorResourceRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<HandlerResourceUpdateResponse>,
   errors: [],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3299,10 +3755,10 @@ export const updateContextMetadata: API.OperationMethod<
   UpdateContextMetadataError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateContextMetadataRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateContextMetadataRequest>,
   output: __S(
-    1505,
-    __c47,
+    1889,
+    __c59,
     1,
   ) as any as S.Schema<GithubComHydradbHydradbApplicationInternalServiceMetadataEditResult>,
   errors: [],
@@ -3321,8 +3777,8 @@ export const updateMetadataSchema: API.OperationMethod<
   UpdateMetadataSchemaError,
   HydraDBOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<UpdateMetadataSchemaRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<HandlerMetadataSchemaUpdateResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateMetadataSchemaRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<HandlerMetadataSchemaUpdateResponse>,
   errors: [DatabaseNotFound],
   serviceErrors: HydraDBServiceErrors,
   protocol: HydraDBProtocol,
@@ -3352,6 +3808,7 @@ function __c1(j: number): any {
           retry_after_seconds: S.optional(S.Number),
           retryable: S.optional(S.Boolean),
           success: S.optional(S.Boolean),
+          upgrade_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandlerErrorDetail" });
     case 1:
@@ -3388,6 +3845,90 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          database: S.optional(S.String),
+          database_metadata_schema: S.optional(__S(129, __c4, 1)),
+          embeddings_dimension: S.optional(S.Number),
+          is_embeddings_tenant: S.optional(S.Boolean),
+          tenant_id: S.optional(S.String),
+          tenant_metadata_schema: S.optional(__S(129, __c4, 1)),
+          type: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/databases", code: 200 })),
+      ).annotate({ identifier: "CreateDatabaseRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+          message: S.optional(S.String),
+          status: S.String,
+          tenant_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TenantsTenantCreateAcceptedResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data_type: S.optional(S.String),
+          enable_dense_embedding: S.optional(S.Boolean),
+          enable_match: S.optional(S.Boolean),
+          enable_sparse_embedding: S.optional(S.Boolean),
+          max_length: S.optional(S.Number),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TenantsCustomPropertyDefinition" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(S.String),
+          database: S.String,
+        }).pipe(T.Http({ method: "DELETE", uri: "/byog/collections", code: 200 })),
+      ).annotate({ identifier: "DeleteByogCollectionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(S.String),
+          database: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "HandlerBYOGCollectionDeleted" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+        }).pipe(T.Http({ method: "DELETE", uri: "/byog/databases", code: 200 })),
+      ).annotate({ identifier: "DeleteByogDatabaseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cluster: S.optional(S.String),
+          database: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          deleted_collections: S.optional(__S(1728, __c54, 0)),
+        }),
+      ).annotate({ identifier: "HandlerBYOGDatabaseDeleted" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           database: S.String.pipe(T.Query()),
           collection: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "DELETE", uri: "/databases/collections", code: 200 })),
@@ -3405,7 +3946,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "TenantsSubTenantDeleteResponse" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3422,7 +3963,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "HandlerConnectorDeleteResponse" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3443,7 +3984,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "HandlerResourceDeleteResponse" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3451,7 +3992,7 @@ function __c5(j: number): any {
           xHydraDBDeleteStatus: S.optional(S.String.pipe(T.Header("X-HydraDB-Delete-Status"))),
           collection: S.optional(S.String),
           database: S.optional(S.String),
-          ids: S.optional(__S(1632, __c51, 0)),
+          ids: S.optional(__S(1728, __c54, 0)),
           sub_tenant_id: S.optional(S.String),
           tenant_id: S.optional(S.String),
           type: S.optional(S.String),
@@ -3466,20 +4007,20 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "SourcesSourceDeleteResultItem" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           deleted_count: S.optional(S.Number),
           message: S.optional(S.String),
-          results: S.optional(__S(162, __c5, 2)),
+          results: S.optional(__S(322, __c10, 2)),
           success: S.optional(S.Boolean),
           user_memory_deleted: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SourcesMemoryDeleteResponse" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3489,7 +4030,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3504,7 +4045,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "WebhooksWebhookDeleteResponse" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3518,36 +4059,36 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           name: S.String,
           resource_type: S.String,
         }),
       ).annotate({ identifier: "HandlerDiscoveredResourceDTO" });
     case 2:
-      return S.Array(__S(257, __c8, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          channels: S.optional(__S(258, __c8, 2)),
-          databases: S.optional(__S(258, __c8, 2)),
+          channels: S.optional(__S(418, __c13, 2)),
+          databases: S.optional(__S(418, __c13, 2)),
           google_group_membership_resolves: S.optional(S.Boolean),
           has_more: S.optional(S.Boolean),
-          mailboxes: S.optional(__S(258, __c8, 2)),
+          mailboxes: S.optional(__S(418, __c13, 2)),
           next_cursor: S.optional(S.String),
-          other: S.optional(__S(258, __c8, 2)),
-          pages: S.optional(__S(258, __c8, 2)),
-          primary: S.optional(__S(258, __c8, 2)),
-          projects: S.optional(__S(258, __c8, 2)),
+          other: S.optional(__S(418, __c13, 2)),
+          pages: S.optional(__S(418, __c13, 2)),
+          primary: S.optional(__S(418, __c13, 2)),
+          projects: S.optional(__S(418, __c13, 2)),
           provider: S.String,
-          repos: S.optional(__S(258, __c8, 2)),
-          resources: __S(258, __c8, 2),
-          shared: S.optional(__S(258, __c8, 2)),
-          teams: S.optional(__S(258, __c8, 2)),
+          repos: S.optional(__S(418, __c13, 2)),
+          resources: __S(418, __c13, 2),
+          shared: S.optional(__S(418, __c13, 2)),
+          teams: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "HandlerDiscoverResponseBody" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3557,7 +4098,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetConnectorRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3598,7 +4139,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "HandlerConnectorAPIView" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3625,11 +4166,21 @@ function __c11(j: number): any {
           action: S.optional(S.String),
           backfill_error: S.optional(S.String),
           backfill_error_at: S.optional(S.String),
+          backfill_last_error: S.optional(S.String),
+          backfill_next_chunk_at: S.optional(S.String),
+          backfill_oldest: S.optional(S.String),
+          backfill_retrying: S.optional(S.Boolean),
+          backfill_status: S.optional(S.String),
           checked_at: S.optional(S.String),
+          consecutive_failures: S.optional(S.Number),
           display_name: S.optional(S.String),
+          failing_since: S.optional(S.String),
           http_status: S.optional(S.Number),
+          last_progress_at: S.optional(S.String),
           last_row_count: S.optional(S.Number),
+          last_successful_sync_at: S.optional(S.String),
           message: S.optional(S.String),
+          next_attempt_at: S.optional(S.String),
           page_acl_warning: S.optional(S.String),
           page_acl_warning_at: S.optional(S.String),
           resource_id: S.optional(S.String),
@@ -3638,29 +4189,32 @@ function __c11(j: number): any {
           sync_blocked: S.optional(S.Boolean),
           sync_blocked_at: S.optional(S.String),
           sync_blocked_reason: S.optional(S.String),
+          sync_state: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandlerConnectorResourceStatus" });
     case 3:
-      return S.Array(__S(354, __c11, 2));
+      return S.Array(__S(514, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           connector_id: S.optional(S.String),
-          error: S.optional(S.NullOr(__S(353, __c11, 1))),
+          error: S.optional(S.NullOr(__S(513, __c16, 1))),
           last_attempted_sync_at: S.optional(S.String),
           last_successful_sync_at: S.optional(S.String),
           lifecycle: S.optional(S.String),
           next_sync_at: S.optional(S.String),
-          plan_cap: S.optional(__S(384, __c12, 0)),
+          plan_cap: S.optional(__S(544, __c17, 0)),
           provider: S.optional(S.String),
-          resources: S.optional(__S(355, __c11, 3)),
+          resources: S.optional(__S(515, __c16, 3)),
+          resources_failing: S.optional(S.Number),
+          resources_retrying: S.optional(S.Number),
           status: S.optional(S.String),
           sync_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandlerConnectorStatusResponse" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3672,13 +4226,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "HandlerPlanCapView" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(1632, __c51, 0).pipe(T.Query())),
+          ids: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
           database: S.String.pipe(T.Query()),
           collection: S.optional(S.String.pipe(T.Query())),
           tenant_id: S.optional(S.String.pipe(T.Query())),
@@ -3697,16 +4251,16 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "IngestionV2ProcessingStatus" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(418, __c13, 2)),
+          statuses: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "IngestionV2BatchProcessingStatus" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3719,12 +4273,12 @@ function __c14(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           depth: S.optional(S.Number.pipe(T.Query())),
           max_sources: S.optional(S.Number.pipe(T.Query())),
-          acl: S.optional(__S(1632, __c51, 0).pipe(T.Query())),
+          acl: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/context/subgraph", code: 200 })),
       ).annotate({ identifier: "GetContextSubgraphRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3744,24 +4298,24 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "GraphSubgraphSource" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          auxiliary_relations: S.optional(__S(516, __c16, 4)),
+          auxiliary_relations: S.optional(__S(676, __c21, 4)),
           auxiliary_truncated: S.optional(S.Boolean),
           is_truncated: S.optional(S.Boolean),
           max_depth_reached: S.optional(S.Number),
           message: S.optional(S.String),
-          relations: S.optional(__S(516, __c16, 4)),
+          relations: S.optional(__S(676, __c21, 4)),
           seed_source_id: S.optional(S.String),
-          sources: S.optional(__S(481, __c15, 1)),
+          sources: S.optional(__S(641, __c20, 1)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GraphSourceSubgraphResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3772,6 +4326,7 @@ function __c16(j: number): any {
           confidence: S.optional(S.Number),
           context: S.optional(S.String),
           database: S.optional(S.String),
+          properties: S.optional(__S(2016, __c63, 0)),
           raw_predicate: S.optional(S.String),
           relationship_id: S.optional(S.String),
           source_entity_id: S.optional(S.NullOr(S.String)),
@@ -3783,7 +4338,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GraphRelationEvidence" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(672, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3792,9 +4347,11 @@ function __c16(j: number): any {
           entity_id: S.optional(S.String),
           hydration: S.optional(S.String),
           identifier: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.String),
           name: S.optional(S.String),
           namespace: S.optional(S.String),
           provider: S.optional(S.String),
+          title: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GraphEntity" });
@@ -3804,17 +4361,17 @@ function __c16(j: number): any {
           chunk_id: S.optional(S.String),
           collection: S.optional(S.String),
           database: S.optional(S.String),
-          relations: S.optional(__S(513, __c16, 1)),
-          source: S.optional(__S(514, __c16, 2)),
-          target: S.optional(__S(514, __c16, 2)),
+          relations: S.optional(__S(673, __c21, 1)),
+          source: S.optional(__S(674, __c21, 2)),
+          target: S.optional(__S(674, __c21, 2)),
           truncated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GraphTripletWithEvidence" });
     case 4:
-      return S.Array(__S(515, __c16, 3));
+      return S.Array(__S(675, __c21, 3));
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3827,12 +4384,12 @@ function __c17(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           depth: S.optional(S.Number.pipe(T.Query())),
           max_sources: S.optional(S.Number.pipe(T.Query())),
-          acl: S.optional(__S(1632, __c51, 0).pipe(T.Query())),
+          acl: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/context/{id}/subgraph", code: 200 })),
       ).annotate({ identifier: "GetContextSubgraphByIdRequest" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3850,15 +4407,15 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database: S.String,
-          knowledge_collection: S.optional(__S(577, __c18, 1)),
-          memory_collection: S.optional(__S(577, __c18, 1)),
+          knowledge_collection: S.optional(__S(737, __c23, 1)),
+          memory_collection: S.optional(__S(737, __c23, 1)),
           message: S.optional(S.String),
           tenant_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TenantsTenantStatsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3879,22 +4436,23 @@ function __c19(j: number): any {
           graph_status: S.optional(S.Boolean),
           ready_for_ingestion: S.optional(S.Boolean),
           scheduler_status: S.optional(S.Boolean),
-          vectorstore_status: S.optional(__S(609, __c19, 1)),
+          vectorstore_status: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "TenantsInfraV2" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           database: S.String,
-          infra: S.optional(__S(610, __c19, 2)),
+          infra: S.optional(__S(770, __c24, 2)),
           message: S.optional(S.String),
           org_id: S.optional(S.String),
           tenant_id: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "TenantsInfraStatusResponseV2" });
   }
 }
-function __c20(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3906,13 +4464,13 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database: S.String,
-          fields: __S(1889, __c59, 1),
+          fields: __S(129, __c4, 1),
           tenant_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TenantsTenantMetadataSchemaResponse" });
   }
 }
-function __c21(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3921,7 +4479,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          event_types: S.optional(__S(1632, __c51, 0)),
+          event_types: S.optional(__S(1728, __c54, 0)),
           registered: S.optional(S.Boolean),
           signing_secret_configured: S.optional(S.Boolean),
           url: S.optional(S.NullOr(S.String)),
@@ -3929,7 +4487,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "WebhooksWebhookGetResponse" });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3941,7 +4499,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetWebhookDeliveryRequest" });
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3966,7 +4524,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "WebhooksDeliveryItem" });
   }
 }
-function __c24(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.Array(
@@ -3981,10 +4539,13 @@ function __c24(j: number): any {
         S.Struct({
           app_knowledge: S.optional(S.String),
           collection: S.optional(S.String),
+          context: S.optional(S.String),
           database: S.String,
           document_metadata: S.optional(S.String),
-          documents: S.optional(__S(768, __c24, 0)),
+          documents: S.optional(__S(928, __c29, 0)),
+          enrich: S.optional(S.String),
           graph_payload: S.optional(S.String),
+          instructions: S.optional(S.String),
           memories: S.optional(S.String),
           sub_tenant_id: S.optional(S.String),
           tenant_id: S.optional(S.String),
@@ -4009,21 +4570,21 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "IngestionV2IngestResultItem" });
     case 3:
-      return S.Array(__S(770, __c24, 2));
+      return S.Array(__S(930, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           failed_count: S.optional(S.Number),
           generation_started_at_ms: S.optional(S.Number),
           message: S.optional(S.String),
-          results: S.optional(__S(771, __c24, 3)),
+          results: S.optional(__S(931, __c29, 3)),
           success: S.optional(S.Boolean),
           success_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IngestionV2IngestResponse" });
   }
 }
-function __c25(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4035,7 +4596,7 @@ function __c25(j: number): any {
           sub_tenant_id: S.optional(S.String.pipe(T.Query())),
           expiry_seconds: S.optional(S.Number.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
-          acl: S.optional(__S(1632, __c51, 0).pipe(T.Query())),
+          acl: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/context/inspect", code: 200 })),
       ).annotate({ identifier: "InspectContextRequest" });
     case 1:
@@ -4055,7 +4616,24 @@ function __c25(j: number): any {
       ).annotate({ identifier: "FetchV2SourceFetchResponse" });
   }
 }
-function __c26(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/byog/collections", code: 200 })),
+      ).annotate({ identifier: "ListByogCollectionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          collections: S.optional(__S(1728, __c54, 0)),
+          database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HandlerBYOGCollections" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4066,14 +4644,14 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          collections: S.optional(__S(1632, __c51, 0)),
+          collections: S.optional(__S(1728, __c54, 0)),
           message: S.optional(S.String),
-          sub_tenant_ids: S.optional(__S(1632, __c51, 0)),
+          sub_tenant_ids: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "TenantsSubTenantIdsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4097,11 +4675,11 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "HandlerCatalogConnector" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          providers: __S(866, __c27, 2),
+          providers: __S(1058, __c33, 2),
         }),
       ).annotate({ identifier: "HandlerProviderListResponse" });
     case 4:
@@ -4114,7 +4692,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "LanceFieldInfo" });
     case 5:
-      return S.Array(__S(868, __c27, 4));
+      return S.Array(__S(1060, __c33, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4124,30 +4702,30 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "LanceTokenScope" });
     case 7:
-      return S.Array(__S(870, __c27, 6));
+      return S.Array(__S(1062, __c33, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           connector_type: S.String,
-          credential_schema: S.optional(__S(1728, __c54, 0)),
-          filterable_fields: __S(869, __c27, 5),
-          indexed_object_types: __S(1632, __c51, 0),
+          credential_schema: S.optional(__S(2016, __c63, 0)),
+          filterable_fields: __S(1061, __c33, 5),
+          indexed_object_types: __S(1728, __c54, 0),
           provider: S.String,
-          searchable_fields: __S(869, __c27, 5),
-          setup_guide: S.optional(__S(1632, __c51, 0)),
-          token_scopes: S.optional(__S(871, __c27, 7)),
+          searchable_fields: __S(1061, __c33, 5),
+          setup_guide: S.optional(__S(1728, __c54, 0)),
+          token_scopes: S.optional(__S(1063, __c33, 7)),
           token_scopes_note: S.optional(S.String),
         }),
       ).annotate({ identifier: "LanceProviderInfo" });
     case 9:
-      return S.Union([__S(867, __c27, 3), __S(872, __c27, 8)]);
+      return S.Union([__S(1059, __c33, 3), __S(1064, __c33, 8)]);
     case 10:
-      return S.suspend(() => __S(873, __c27, 9).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1065, __c33, 9).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListConnectorProvidersResponse",
       });
   }
 }
-function __c28(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4158,10 +4736,10 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           acl_warning: S.optional(S.String),
           acl_warning_at: S.optional(S.String),
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
           backfill_error: S.optional(S.String),
           backfill_error_at: S.optional(S.String),
           backfill_oldest: S.optional(S.String),
@@ -4170,12 +4748,12 @@ function __c28(j: number): any {
           custom_instructions: S.optional(S.String),
           database_override: S.optional(S.String),
           display_name: S.optional(S.String),
-          filters: S.optional(__S(1728, __c54, 0)),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          filters: S.optional(__S(2016, __c63, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           page_acl_warning: S.optional(S.String),
           page_acl_warning_at: S.optional(S.String),
           provider_cursor: S.optional(S.String),
-          provider_metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          provider_metadata: S.optional(S.NullOr(__S(2016, __c63, 0))),
           resource_id: S.optional(S.String),
           resource_type: S.optional(S.String),
           status: S.optional(S.String),
@@ -4187,16 +4765,16 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "ConnectorsResource" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(1089, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(898, __c28, 2)),
+          resources: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "HandlerConnectorResourcesResponse" });
   }
 }
-function __c29(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4215,19 +4793,29 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "HandlerConnectorLimitView" });
     case 2:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(480, __c15, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          connector_limit: S.optional(__S(929, __c29, 1)),
-          connectors: S.optional(__S(930, __c29, 2)),
+          resources_failing: S.optional(S.Number),
+          resources_retrying: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HandlerConnectorHealthCounts" });
+    case 4:
+      return S.Record(S.String, __S(1123, __c35, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          connector_limit: S.optional(__S(1121, __c35, 1)),
+          connectors: S.optional(__S(1122, __c35, 2)),
           health: S.optional(__S(0, __c0, 0)),
-          plan_cap: S.optional(__S(384, __c12, 0)),
+          health_counts: S.optional(__S(1124, __c35, 4)),
+          plan_cap: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "HandlerConnectorListResponse" });
   }
 }
-function __c30(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4246,21 +4834,21 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
-          metadata: S.optional(__S(1728, __c54, 0)),
-          source_fields: S.optional(__S(960, __c30, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
+          source_fields: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "ListContentFilter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           collection: S.optional(S.String),
           database: S.optional(S.String),
-          filters: S.optional(__S(961, __c30, 1)),
+          filters: S.optional(__S(1153, __c36, 1)),
           group_threads: S.optional(S.Boolean),
-          ids: S.optional(__S(1632, __c51, 0)),
-          include_fields: S.optional(__S(1632, __c51, 0)),
+          ids: S.optional(__S(1728, __c54, 0)),
+          include_fields: S.optional(__S(1728, __c54, 0)),
           page: S.optional(S.Number),
           page_size: S.optional(S.Number),
           sub_tenant_id: S.optional(S.String),
@@ -4280,11 +4868,11 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "DashboardPaginationMeta" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(965, __c30, 5)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1157, __c36, 5)));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
           app_external_id: S.optional(S.NullOr(S.String)),
           app_kind: S.optional(S.NullOr(S.String)),
           app_parent_id: S.optional(S.String),
@@ -4292,12 +4880,12 @@ function __c30(j: number): any {
           app_relations: S.optional(S.Unknown),
           app_thread_id: S.optional(S.String),
           collection: S.String,
-          comments: S.optional(__S(964, __c30, 4)),
+          comments: S.optional(__S(1156, __c36, 4)),
           comments_truncated: S.optional(S.Boolean),
           database: S.String,
           description: S.optional(S.String),
           id: S.String,
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           note: S.optional(S.String),
           relations: S.optional(S.Unknown),
           sub_tenant_id: S.String,
@@ -4308,11 +4896,11 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ListV2SourceItem" });
     case 6:
-      return S.Array(__S(965, __c30, 5));
+      return S.Array(__S(1157, __c36, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
           app_external_id: S.optional(S.NullOr(S.String)),
           app_kind: S.optional(S.NullOr(S.String)),
           app_parent_id: S.optional(S.String),
@@ -4323,7 +4911,7 @@ function __c30(j: number): any {
           database: S.String,
           description: S.optional(S.String),
           memory_id: S.String,
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           note: S.optional(S.String),
           relations: S.optional(S.Unknown),
           sub_tenant_id: S.String,
@@ -4334,21 +4922,21 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ListV2MemoryItem" });
     case 8:
-      return S.Array(__S(967, __c30, 7));
+      return S.Array(__S(1159, __c36, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          pagination: S.optional(__S(963, __c30, 3)),
-          sources: S.optional(__S(966, __c30, 6)),
+          pagination: S.optional(__S(1155, __c36, 3)),
+          sources: S.optional(__S(1158, __c36, 6)),
           success: S.optional(S.Boolean),
           total: S.optional(S.Number),
-          user_memories: S.optional(__S(968, __c30, 8)),
+          user_memories: S.optional(__S(1160, __c36, 8)),
         }),
       ).annotate({ identifier: "ListV2ListResponse" });
   }
 }
-function __c31(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4361,25 +4949,25 @@ function __c31(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.Number.pipe(T.Query())),
-          acl: S.optional(__S(1632, __c51, 0).pipe(T.Query())),
+          acl: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/context/relations", code: 200 })),
       ).annotate({ identifier: "ListContextRelationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          auxiliary_relations: S.optional(__S(516, __c16, 4)),
+          auxiliary_relations: S.optional(__S(676, __c21, 4)),
           auxiliary_truncated: S.optional(S.Boolean),
           is_truncated: S.optional(S.Boolean),
           message: S.optional(S.String),
           next_cursor: S.optional(S.NullOr(S.Number)),
           read_status: S.optional(S.String),
-          relations: S.optional(__S(516, __c16, 4)),
+          relations: S.optional(__S(676, __c21, 4)),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GraphGraphRelationsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4389,25 +4977,35 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TenantsDatabaseDetail" });
+    case 2:
+      return S.Array(__S(1217, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.optional(S.String),
           error: S.optional(S.String),
           tenant_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TenantsFailedTenant" });
-    case 2:
-      return S.Array(__S(1025, __c32, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(1219, __c38, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          databases: S.optional(__S(1632, __c51, 0)),
-          failed_databases: S.optional(__S(1026, __c32, 2)),
-          failed_tenant_ids: S.optional(__S(1026, __c32, 2)),
+          databases: S.optional(__S(1728, __c54, 0)),
+          details: S.optional(__S(1218, __c38, 2)),
+          failed_databases: S.optional(__S(1220, __c38, 4)),
+          failed_tenant_ids: S.optional(__S(1220, __c38, 4)),
           message: S.optional(S.String),
-          tenant_ids: S.optional(__S(1632, __c51, 0)),
+          tenant_ids: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "TenantsTenantIdsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4418,18 +5016,18 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/webhooks/indexing/deliveries", code: 200 })),
       ).annotate({ identifier: "ListWebhookDeliveriesRequest" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(896, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          deliveries: S.optional(__S(1057, __c33, 1)),
+          deliveries: S.optional(__S(1249, __c39, 1)),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhooksDeliveryListResponse" });
   }
 }
-function __c34(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4439,7 +5037,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PauseConnectorRequest" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4451,44 +5049,47 @@ function __c35(j: number): any {
       ).annotate({ identifier: "HandlerConnectorPauseResponse" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.String, S.Number]);
     case 1:
       return S.Record(S.String, S.Number);
     case 2:
-      return S.Union([__S(1632, __c51, 0), __S(1153, __c36, 1)]);
+      return S.Union([__S(1728, __c54, 0), __S(1345, __c42, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           additional_context: S.optional(S.String),
-          alpha: S.optional(__S(1152, __c36, 0)),
+          additional_graph_context: S.optional(S.String),
+          alpha: S.optional(__S(1344, __c42, 0)),
           code_search: S.optional(S.Boolean),
           collection: S.optional(S.String),
-          collections: S.optional(__S(1154, __c36, 2)),
+          collections: S.optional(__S(1346, __c42, 2)),
           database: S.optional(S.String),
+          follow_forceful_relations: S.optional(S.Boolean),
           graph_context: S.optional(S.Boolean),
-          ids: S.optional(__S(1632, __c51, 0)),
+          ids: S.optional(__S(1728, __c54, 0)),
           include_table_sql: S.optional(S.Boolean),
           max_results: S.optional(S.Number),
-          metadata_filters: S.optional(__S(1728, __c54, 0)),
+          metadata_filters: S.optional(__S(2016, __c63, 0)),
           mode: S.optional(S.String),
           num_related_chunks: S.optional(S.Number),
           operator: S.optional(S.String),
           query: S.optional(S.String),
           query_apps: S.optional(S.Boolean),
           query_by: S.optional(S.String),
+          query_explicit_relations: S.optional(S.Boolean),
           query_forceful_relations: S.optional(S.Boolean),
           recency_bias: S.optional(S.Number),
           response_format: S.optional(S.String),
           sub_tenant_id: S.optional(S.String),
-          sub_tenant_ids: S.optional(__S(1154, __c36, 2)),
+          sub_tenant_ids: S.optional(__S(1346, __c42, 2)),
           table_limit: S.optional(S.Number),
           temporal_reasoning: S.optional(S.Boolean),
           tenant_id: S.optional(S.String),
-          titles: S.optional(__S(1632, __c51, 0)),
+          titles: S.optional(__S(1728, __c54, 0)),
           type: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/query", code: 200 })),
       ).annotate({ identifier: "QueryRequest" });
@@ -4504,15 +5105,15 @@ function __c36(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          additional_metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          additional_metadata: S.optional(S.NullOr(__S(2016, __c63, 0))),
           chunk_content: S.optional(S.String),
-          chunk_metadata: S.optional(__S(1156, __c36, 4)),
+          chunk_metadata: S.optional(__S(1348, __c42, 4)),
           chunk_uuid: S.optional(S.String),
           collection: S.optional(S.String),
-          extra_context_ids: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          extra_context_ids: S.optional(S.NullOr(__S(1728, __c54, 0))),
           id: S.optional(S.String),
           layout: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          metadata: S.optional(S.NullOr(__S(2016, __c63, 0))),
           relevancy_score: S.optional(S.NullOr(S.Number)),
           source_last_updated_time: S.optional(S.String),
           source_title: S.optional(S.String),
@@ -4522,7 +5123,7 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SearchV2Chunk" });
     case 6:
-      return S.Record(S.String, __S(1157, __c36, 5));
+      return S.Record(S.String, __S(1349, __c42, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -4531,9 +5132,9 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SearchAliasExpansionNote" });
     case 8:
-      return S.Array(__S(1159, __c36, 7));
+      return S.Array(__S(1351, __c42, 7));
     case 9:
-      return S.Array(__S(1157, __c36, 5));
+      return S.Array(__S(1349, __c42, 5));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -4547,20 +5148,41 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SearchCodeSearchRepoResult" });
     case 11:
-      return S.Array(__S(1162, __c36, 10));
+      return S.Array(__S(1354, __c42, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           decided_by: S.optional(S.String),
           duration_ms: S.optional(S.Number),
           reason: S.optional(S.String),
-          repos: S.optional(__S(1163, __c36, 11)),
+          repos: S.optional(__S(1355, __c42, 11)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchCodeSearchResult" });
     case 13:
-      return S.Record(S.String, __S(1632, __c51, 0));
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchRelationVia" });
     case 14:
+      return S.suspend(() =>
+        S.Struct({
+          chunk: S.optional(__S(1349, __c42, 5)),
+          via: S.optional(__S(1357, __c42, 13)),
+        }),
+      ).annotate({ identifier: "SearchForcefulRelationEntry" });
+    case 15:
+      return S.Array(__S(1358, __c42, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          declared: S.optional(__S(1359, __c42, 15)),
+          inferred: S.optional(__S(1359, __c42, 15)),
+        }),
+      ).annotate({ identifier: "SearchForcefulRelationsBucket" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           canonical_predicate: S.optional(S.String),
@@ -4574,7 +5196,7 @@ function __c36(j: number): any {
           timestamp: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "SearchQueryPathRelation" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           entity_id: S.optional(S.NullOr(S.String)),
@@ -4585,37 +5207,56 @@ function __c36(j: number): any {
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SearchQueryPathEntity" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          relation: S.optional(__S(1166, __c36, 14)),
-          source: S.optional(__S(1167, __c36, 15)),
-          target: S.optional(__S(1167, __c36, 15)),
+          relation: S.optional(__S(1361, __c42, 17)),
+          source: S.optional(__S(1362, __c42, 18)),
+          target: S.optional(__S(1362, __c42, 18)),
         }),
       ).annotate({ identifier: "SearchPathTriplet" });
-    case 17:
-      return S.Array(__S(1168, __c36, 16));
-    case 18:
+    case 20:
+      return S.Array(__S(1363, __c42, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          chunk_ids: S.optional(__S(1728, __c54, 0)),
+          combined_context: S.optional(S.String),
+          relevancy_score: S.optional(S.Number),
+          triplets: S.optional(__S(1364, __c42, 20)),
+        }),
+      ).annotate({ identifier: "SearchGraphPath" });
+    case 22:
+      return S.Array(__S(1365, __c42, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          paths: S.optional(__S(1366, __c42, 22)),
+        }),
+      ).annotate({ identifier: "SearchGraphPlane" });
+    case 24:
+      return S.Record(S.String, __S(1728, __c54, 0));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           combined_context: S.optional(S.NullOr(S.String)),
           group_id: S.optional(S.NullOr(S.String)),
           relevancy_score: S.optional(S.Number),
-          source_chunk_ids: S.optional(S.NullOr(__S(1632, __c51, 0))),
-          triplets: S.optional(__S(1169, __c36, 17)),
+          source_chunk_ids: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          triplets: S.optional(__S(1364, __c42, 20)),
         }),
       ).annotate({ identifier: "SearchScoredPathResponse" });
-    case 19:
-      return S.Array(__S(1170, __c36, 18));
-    case 20:
+    case 26:
+      return S.Array(__S(1369, __c42, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          chunk_id_to_group_ids: S.optional(__S(1165, __c36, 13)),
-          chunk_relations: S.optional(__S(1171, __c36, 19)),
-          query_paths: S.optional(__S(1171, __c36, 19)),
+          chunk_id_to_group_ids: S.optional(__S(1368, __c42, 24)),
+          chunk_relations: S.optional(__S(1370, __c42, 26)),
+          query_paths: S.optional(__S(1370, __c42, 26)),
         }),
       ).annotate({ identifier: "SearchGraphContext" });
-    case 21:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           chunk_id: S.optional(S.String),
@@ -4624,9 +5265,9 @@ function __c36(j: number): any {
           value: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "SearchTabularConstant" });
-    case 22:
-      return S.Array(__S(1173, __c36, 21));
-    case 23:
+    case 29:
+      return S.Array(__S(1372, __c42, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           chunk_id: S.optional(S.String),
@@ -4635,16 +5276,20 @@ function __c36(j: number): any {
           source_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTabularRowCitation" });
-    case 24:
-      return S.Array(__S(1175, __c36, 23));
-    case 25:
+    case 31:
+      return S.Array(__S(1374, __c42, 30));
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          constants: S.optional(__S(1174, __c36, 22)),
-          rows: S.optional(__S(1176, __c36, 24)),
+          constants: S.optional(__S(1373, __c42, 29)),
+          rows: S.optional(__S(1375, __c42, 31)),
         }),
       ).annotate({ identifier: "SearchTabularCitations" });
-    case 26:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
@@ -4652,20 +5297,20 @@ function __c36(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTabularColumn" });
-    case 27:
-      return S.Array(__S(1178, __c36, 26));
-    case 28:
+    case 2:
+      return S.Array(__S(1377, __c43, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTabularError" });
-    case 29:
+    case 4:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
-    case 30:
-      return S.Array(__S(1181, __c36, 29));
-    case 31:
+    case 5:
+      return S.Array(__S(1380, __c43, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           collection: S.optional(S.String),
@@ -4675,28 +5320,24 @@ function __c36(j: number): any {
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTabularSourceRef" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1183, __c36, 31));
-    case 1:
+    case 7:
+      return S.Array(__S(1382, __c43, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           answer_type: S.optional(S.String),
-          citations: S.optional(__S(1177, __c36, 25)),
-          columns: S.optional(__S(1179, __c36, 27)),
-          error: S.optional(__S(1180, __c36, 28)),
+          citations: S.optional(__S(1376, __c43, 0)),
+          columns: S.optional(__S(1378, __c43, 2)),
+          error: S.optional(__S(1379, __c43, 3)),
           reason: S.optional(S.String),
-          records: S.optional(__S(1182, __c36, 30)),
-          sources: S.optional(__S(1184, __c37, 0)),
+          records: S.optional(__S(1381, __c43, 5)),
+          sources: S.optional(__S(1383, __c43, 7)),
           sql: S.optional(S.String),
           status: S.optional(S.String),
           truncated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SearchTabularData" });
-    case 2:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           chunk_id: S.optional(S.String),
@@ -4714,48 +5355,179 @@ function __c37(j: number): any {
           subject: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTemporalFact" });
-    case 3:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           approximate: S.optional(S.Boolean),
           days: S.optional(S.Number),
-          from: S.optional(__S(1186, __c37, 2)),
+          from: S.optional(__S(1385, __c43, 9)),
           from_date: S.optional(S.String),
           pairing_confidence: S.optional(S.Number),
-          to: S.optional(__S(1186, __c37, 2)),
+          to: S.optional(__S(1385, __c43, 9)),
           to_date: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchTemporalDuration" });
-    case 4:
-      return S.Array(__S(1186, __c37, 2));
-    case 5:
+    case 11:
+      return S.Array(__S(1385, __c43, 9));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          additional_context: S.optional(__S(1158, __c36, 6)),
-          alias_expansions: S.optional(__S(1160, __c36, 8)),
-          chunks: S.optional(__S(1161, __c36, 9)),
-          code_search: S.optional(__S(1164, __c36, 12)),
-          graph_context: S.optional(__S(1172, __c36, 20)),
+          additional_context: S.optional(__S(1350, __c42, 6)),
+          additional_graph_context: S.optional(__S(1350, __c42, 6)),
+          alias_expansions: S.optional(__S(1352, __c42, 8)),
+          chunks: S.optional(__S(1353, __c42, 9)),
+          code_search: S.optional(__S(1356, __c42, 12)),
+          forceful_relations: S.optional(__S(1360, __c42, 16)),
+          graph: S.optional(__S(1367, __c42, 23)),
+          graph_context: S.optional(__S(1371, __c42, 27)),
           llm_prompt: S.optional(S.String),
-          tabular_data: S.optional(S.NullOr(__S(1185, __c37, 1))),
-          temporal_duration: S.optional(__S(1187, __c37, 3)),
-          temporal_facts: S.optional(__S(1188, __c37, 4)),
+          tabular_data: S.optional(S.NullOr(__S(1384, __c43, 8))),
+          temporal_duration: S.optional(__S(1386, __c43, 10)),
+          temporal_facts: S.optional(__S(1387, __c43, 11)),
         }),
       ).annotate({ identifier: "SearchV2RetrievalResult" });
-    case 6:
-      return S.Union([__S(1189, __c37, 5), S.String]);
-    case 7:
-      return S.suspend(() => __S(1190, __c37, 6).pipe(T.RawResponseRoot())).annotate({
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          generation: S.String,
+          row_end: S.Number,
+          row_start: S.Number,
+          table_id: S.String,
+        }),
+      ).annotate({ identifier: "SearchRowMetadata" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          end_date: S.NullOr(S.String),
+          start_date: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SearchQueryChunkTemporal" });
+    case 15:
+      return S.Array(__S(1390, __c43, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          chunk_id: S.String,
+          chunk_metadata: S.optional(__S(1389, __c43, 13)),
+          content: S.String,
+          context_id: S.String,
+          enrichment: S.optional(S.String),
+          received_at: S.optional(S.String),
+          score: S.Number,
+          temporal: S.optional(__S(1391, __c43, 15)),
+        }),
+      ).annotate({ identifier: "SearchQueryChunk" });
+    case 17:
+      return S.Array(__S(1392, __c43, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          chunk: __S(1392, __c43, 16),
+          via: __S(1357, __c42, 13),
+        }),
+      ).annotate({ identifier: "SearchQueryForcefulRelation" });
+    case 19:
+      return S.Array(__S(1394, __c43, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          chunk_id: S.String,
+          context: S.String,
+          predicate: S.String,
+          relationship_id: S.String,
+          temporal_details: S.optional(S.String),
+          timestamp: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "SearchQueryGraphEdge" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          entity_id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SearchQueryGraphEntity" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          relation: __S(1396, __c43, 20),
+          source: __S(1397, __c43, 21),
+          target: __S(1397, __c43, 21),
+        }),
+      ).annotate({ identifier: "SearchQueryGraphTriplet" });
+    case 23:
+      return S.Array(__S(1398, __c43, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.String,
+          path_summary: S.String,
+          triplets: __S(1399, __c43, 23),
+        }),
+      ).annotate({ identifier: "SearchQueryGraphPath" });
+    case 25:
+      return S.Array(__S(1400, __c43, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          chunks: __S(1393, __c43, 17),
+          forceful_relations: __S(1395, __c43, 19),
+          graph: __S(1401, __c43, 25),
+          llm_prompt: S.String,
+          tabular_data: S.NullOr(__S(1384, __c43, 8)),
+        }),
+      ).annotate({ identifier: "SearchQueryResult" });
+    case 27:
+      return S.Union([__S(1388, __c43, 12), __S(1402, __c43, 26), S.String]);
+    case 28:
+      return S.suspend(() => __S(1403, __c43, 27).pipe(T.RawResponseRoot())).annotate({
         identifier: "QueryResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          event_types: S.optional(__S(1632, __c51, 0)),
+          collection: S.optional(S.String),
+          database: S.String,
+          params: S.optional(__S(2016, __c63, 0)),
+          query: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/byog/query", code: 200 })),
+      ).annotate({ identifier: "QueryByogRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2016, __c63, 0));
+    case 1:
+      return S.suspend(() => __S(1440, __c45, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "QueryByogResponse",
+      });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(S.String),
+          database: S.String,
+          params: S.optional(__S(2016, __c63, 0)),
+          query: S.String,
+          type: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/byog", code: 200 })),
+      ).annotate({ identifier: "QueryByogManagedRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          event_types: S.optional(__S(1728, __c54, 0)),
           generate_signing_secret: S.optional(S.Boolean),
           signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           url: S.optional(S.String),
@@ -4763,7 +5535,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "RegisterWebhookRequest" });
   }
 }
-function __c39(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4773,7 +5545,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ResumeConnectorRequest" });
   }
 }
-function __c40(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4797,7 +5569,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "WebhooksRetryResponse" });
   }
 }
-function __c41(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4815,13 +5587,13 @@ function __c41(j: number): any {
       ).annotate({ identifier: "WebhooksSigningSecretResponse" });
   }
 }
-function __c42(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           answer: S.optional(S.String),
-          source_ids: S.optional(__S(1632, __c51, 0)),
+          source_ids: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "FeedbackGroundTruth" });
     case 1:
@@ -4830,7 +5602,7 @@ function __c42(j: number): any {
           collection: S.optional(S.String),
           database: S.optional(S.String),
           feedback: S.optional(S.String),
-          ground_truth: S.optional(__S(1344, __c42, 0)),
+          ground_truth: S.optional(__S(1632, __c51, 0)),
           metadata: S.optional(__S(0, __c0, 0)),
           rating: S.optional(S.String),
           request_id: S.String,
@@ -4851,7 +5623,38 @@ function __c42(j: number): any {
       ).annotate({ identifier: "FeedbackSubmitResponse" });
   }
 }
-function __c43(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "DELETE", uri: "/webhooks/indexing/signing-secret", code: 200 }),
+        ),
+      ).annotate({ identifier: "ClearWebhookSigningSecretRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          event_types: S.optional(__S(1728, __c54, 0)),
+          message: S.optional(S.String),
+          registered: S.optional(S.Boolean),
+          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          signing_secret_configured: S.optional(S.Boolean),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebhooksWebhookRegisterResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4868,7 +5671,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "HandlerConnectorSyncResponse" });
   }
 }
-function __c44(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4884,13 +5687,13 @@ function __c44(j: number): any {
       ).annotate({ identifier: "WebhooksWebhookTestResponse" });
   }
 }
-function __c45(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          credentials: S.optional(__S(1728, __c54, 0)),
+          credentials: S.optional(__S(2016, __c63, 0)),
           custom_instructions: S.optional(S.String),
           enforce_acl: S.optional(S.Boolean),
           sync_interval_seconds: S.optional(S.Number),
@@ -4911,14 +5714,14 @@ function __c45(j: number): any {
       ).annotate({ identifier: "HandlerConnectorUpdateResponse" });
   }
 }
-function __c46(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           resource_id: S.String.pipe(T.Label()),
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           custom_instructions: S.optional(S.String),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/connectors/{id}/resources/{resource_id}", code: 200 }),
@@ -4927,7 +5730,7 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           connector_id: S.String,
           custom_instructions: S.optional(S.String),
           custom_instructions_updated: S.optional(S.Boolean),
@@ -4936,33 +5739,34 @@ function __c46(j: number): any {
       ).annotate({ identifier: "HandlerResourceUpdateResponse" });
   }
 }
-function __c47(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          acl: S.optional(__S(1632, __c51, 0)),
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
+          acl_inherit: S.optional(S.Boolean),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
           collection: S.optional(S.String),
           database: S.optional(S.String),
-          database_metadata: S.optional(__S(1728, __c54, 0)),
-          document_metadata: S.optional(__S(1728, __c54, 0)),
+          database_metadata: S.optional(__S(2016, __c63, 0)),
+          document_metadata: S.optional(__S(2016, __c63, 0)),
           sub_tenant_id: S.optional(S.String),
           tenant_id: S.optional(S.String),
-          tenant_metadata: S.optional(__S(1728, __c54, 0)),
+          tenant_metadata: S.optional(__S(2016, __c63, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/context/{id}/metadata", code: 200 })),
       ).annotate({ identifier: "UpdateContextMetadataRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           acl_updated: S.optional(S.Boolean),
-          additional_metadata_keys: S.optional(__S(1632, __c51, 0)),
+          additional_metadata_keys: S.optional(__S(1728, __c54, 0)),
           chunk_rows_matched: S.optional(S.Number),
           chunk_rows_modified: S.optional(S.Number),
           collection: S.optional(S.String),
           database: S.optional(S.String),
-          database_metadata_keys: S.optional(__S(1632, __c51, 0)),
+          database_metadata_keys: S.optional(__S(1728, __c54, 0)),
           id: S.optional(S.String),
           milvus_rows_synced: S.optional(S.Number),
           milvus_sync_required: S.optional(S.Boolean),
@@ -4970,7 +5774,7 @@ function __c47(j: number): any {
           partial_commit: S.optional(S.String),
           sub_tenant_id: S.optional(S.String),
           tenant_id: S.optional(S.String),
-          tenant_metadata_keys: S.optional(__S(1632, __c51, 0)),
+          tenant_metadata_keys: S.optional(__S(1728, __c54, 0)),
           updated: S.optional(S.Boolean),
           vector_acl_synced: S.optional(S.Boolean),
           vector_rows_synced: S.optional(S.Number),
@@ -4983,13 +5787,13 @@ function __c47(j: number): any {
       });
   }
 }
-function __c48(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           database: S.String.pipe(T.Label()),
-          add_fields: S.optional(__S(1889, __c59, 1)),
+          add_fields: S.optional(__S(129, __c4, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/databases/{database}/metadata-schema", code: 200 }),
         ),
@@ -4997,55 +5801,25 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          added_fields: __S(1632, __c51, 0),
+          added_fields: __S(1728, __c54, 0),
           database: S.String,
           tenant_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandlerMetadataSchemaUpdateResponse" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "DELETE", uri: "/webhooks/indexing/signing-secret", code: 200 }),
-        ),
-      ).annotate({ identifier: "ClearWebhookSigningSecretRequest" });
-  }
-}
-function __c50(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          event_types: S.optional(__S(1632, __c51, 0)),
-          message: S.optional(S.String),
-          registered: S.optional(S.Boolean),
-          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          signing_secret_configured: S.optional(S.Boolean),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WebhooksWebhookRegisterResponse" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
+          calendar_binding: S.optional(__S(2048, __c64, 0)),
           collection: S.optional(S.String),
           custom_instructions: S.optional(S.String),
           database: S.optional(S.String),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           name: S.optional(S.String),
           resource_id: S.String,
           resource_type: S.optional(S.String),
@@ -5055,7 +5829,7 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "HandlerResourceMapping" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1952, __c61, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5065,15 +5839,15 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "HandlerTableConfigEntry" });
     case 3:
-      return S.Array(__S(1666, __c52, 2));
+      return S.Array(__S(1954, __c61, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          full_visibility_roles: S.optional(__S(1632, __c51, 0)),
+          full_visibility_roles: S.optional(__S(1728, __c54, 0)),
           lookback_days: S.optional(S.Number),
-          resources: __S(1665, __c52, 1),
-          table_configs: S.optional(__S(1667, __c52, 3)),
+          resources: __S(1953, __c61, 1),
+          table_configs: S.optional(__S(1955, __c61, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/connectors/{id}/configure", code: 200 })),
       ).annotate({ identifier: "ConfigureConnectorRequest" });
     case 5:
@@ -5084,14 +5858,14 @@ function __c52(j: number): any {
           connector_id: S.String,
           first_sync_at: S.optional(S.String),
           message: S.optional(S.String),
-          meta: S.optional(__S(1698, __c53, 2)),
-          unverified: S.optional(__S(1632, __c51, 0)),
-          warnings: S.optional(__S(1632, __c51, 0)),
+          meta: S.optional(__S(1986, __c62, 2)),
+          unverified: S.optional(__S(1728, __c54, 0)),
+          warnings: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "HandlerConfigureResponse" });
   }
 }
-function __c53(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5104,29 +5878,63 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "HandlerDeprecationNotice" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deprecation: S.optional(__S(1697, __c53, 1)),
+          deprecation: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "HandlerConfigureResponseMeta" });
   }
 }
-function __c54(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c55(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          calendar_id: S.optional(S.String),
+          connector_id: S.optional(S.String),
+          resource_id: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GithubComHydradbHydradbApplicationInternalConnectorsProvidersGmailCalendarBinding",
+      });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          database: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/byog/databases", code: 200 })),
+      ).annotate({ identifier: "CreateByogDatabaseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cluster: S.optional(S.String),
+          database: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HandlerBYOGDatabaseCreated" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           auth_type: S.optional(S.String),
           collection: S.optional(S.String),
-          credentials: S.optional(__S(1728, __c54, 0)),
+          credential_id: S.optional(S.String),
+          credentials: S.optional(__S(2016, __c63, 0)),
           custom_instructions: S.optional(S.String),
           database: S.optional(S.String),
           enforce_acl: S.optional(S.Boolean),
@@ -5156,7 +5964,7 @@ function __c55(j: number): any {
           last_successful_sync_at: S.optional(S.String),
           lifecycle: S.optional(S.String),
           message: S.optional(S.String),
-          meta: S.optional(__S(1698, __c53, 2)),
+          meta: S.optional(__S(1986, __c62, 2)),
           name: S.optional(S.String),
           needs_reauth: S.optional(S.Boolean),
           needs_reauth_at: S.optional(S.String),
@@ -5180,21 +5988,22 @@ function __c55(j: number): any {
       ).annotate({ identifier: "HandlerConnectorCreateResponse" });
   }
 }
-function __c56(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          acl: S.optional(__S(1632, __c51, 0)),
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
+          calendar_binding: S.optional(__S(2048, __c64, 0)),
           collection_override: S.optional(S.String),
           custom_instructions: S.optional(S.String),
           database_override: S.optional(S.String),
           display_name: S.optional(S.String),
-          filters: S.optional(__S(1728, __c54, 0)),
-          metadata: S.optional(__S(1728, __c54, 0)),
-          provider_metadata: S.optional(__S(1728, __c54, 0)),
+          filters: S.optional(__S(2016, __c63, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
+          provider_metadata: S.optional(__S(2016, __c63, 0)),
           resource_id: S.String,
           resource_type: S.optional(S.String),
           sub_tenant_id_override: S.optional(S.String),
@@ -5204,10 +6013,10 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1632, __c51, 0)),
+          acl: S.optional(__S(1728, __c54, 0)),
           acl_warning: S.optional(S.String),
           acl_warning_at: S.optional(S.String),
-          additional_metadata: S.optional(__S(1728, __c54, 0)),
+          additional_metadata: S.optional(__S(2016, __c63, 0)),
           backfill_error: S.optional(S.String),
           backfill_error_at: S.optional(S.String),
           backfill_oldest: S.optional(S.String),
@@ -5216,12 +6025,12 @@ function __c56(j: number): any {
           custom_instructions: S.optional(S.String),
           database_override: S.optional(S.String),
           display_name: S.optional(S.String),
-          filters: S.optional(__S(1728, __c54, 0)),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          filters: S.optional(__S(2016, __c63, 0)),
+          metadata: S.optional(__S(2016, __c63, 0)),
           page_acl_warning: S.optional(S.String),
           page_acl_warning_at: S.optional(S.String),
           provider_cursor: S.optional(S.String),
-          provider_metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          provider_metadata: S.optional(S.NullOr(__S(2016, __c63, 0))),
           resource_id: S.optional(S.String),
           resource_type: S.optional(S.String),
           status: S.optional(S.String),
@@ -5230,55 +6039,10 @@ function __c56(j: number): any {
           sync_blocked_at: S.optional(S.String),
           sync_blocked_reason: S.optional(S.String),
           tenant_id_override: S.optional(S.String),
-          unverified: S.optional(__S(1632, __c51, 0)),
-          warnings: S.optional(__S(1632, __c51, 0)),
+          unverified: S.optional(__S(1728, __c54, 0)),
+          warnings: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "HandlerResourceCreateResponse" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database: S.optional(S.String),
-          database_metadata_schema: S.optional(__S(1889, __c59, 1)),
-          embeddings_dimension: S.optional(S.Number),
-          is_embeddings_tenant: S.optional(S.Boolean),
-          tenant_id: S.optional(S.String),
-          tenant_metadata_schema: S.optional(__S(1889, __c59, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/databases", code: 200 })),
-      ).annotate({ identifier: "CreateDatabaseRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          database: S.String,
-          message: S.optional(S.String),
-          status: S.String,
-          tenant_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TenantsTenantCreateAcceptedResponse" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data_type: S.optional(S.String),
-          enable_dense_embedding: S.optional(S.Boolean),
-          enable_match: S.optional(S.Boolean),
-          enable_sparse_embedding: S.optional(S.Boolean),
-          max_length: S.optional(S.Number),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TenantsCustomPropertyDefinition" });
-    case 1:
-      return S.Array(__S(1888, __c59, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

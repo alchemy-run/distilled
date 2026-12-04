@@ -383,6 +383,12 @@
       "path": "./packages/chronosphere/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/clawhub/tsconfig.json"
+    },
+    {
+      "path": "./packages/clawhub/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/customerio/tsconfig.json"
     },
     {

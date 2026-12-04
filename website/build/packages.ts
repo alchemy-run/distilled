@@ -197,6 +197,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "forgejo",
       "entire",
       "npm",
+      "clawhub",
       "linear",
       "temporal",
       "inngest",
@@ -250,6 +251,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   neon: "postgres serverless",
+  clawhub: "openclaw skills plugins templates registry catalog packages",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",
   prisma: "postgres",
