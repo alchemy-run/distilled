@@ -5900,10 +5900,7 @@ export interface CreateNotificationUnsubscribeRequest2 {
 }
 export interface CreateNotificationUnsubscribe2Response {}
 export interface CreateNotificationUnsubscribeUndoRequest {
-  email: string;
-  hash: string;
-  /** value must be an integer greater than zero. */
-  notification_handler_id: number;
+  undo_token: string | Redacted.Redacted<string>;
 }
 export interface CreateNotificationUnsubscribeUndoResponse {}
 export interface CreateNotifyDbAttachedDatawarehouseRequest {
@@ -6159,10 +6156,7 @@ export interface CreatePulseUnsubscribeRequest {
 }
 export interface CreatePulseUnsubscribeResponse {}
 export interface CreatePulseUnsubscribeUndoRequest {
-  email: string;
-  hash: string;
-  /** value must be an integer greater than zero. */
-  pulse_id: number;
+  undo_token: string | Redacted.Redacted<string>;
 }
 export interface CreatePulseUnsubscribeUndoResponse {}
 export type CreateRevisionRevertRequestEntity =
@@ -14579,7 +14573,7 @@ export const createNotificationUnsubscribe2: API.OperationMethod<
 }));
 
 export type CreateNotificationUnsubscribeUndoError = MetabaseOpError;
-/** POST /api/notification/unsubscribe/undo Allow non-users to undo an unsubscribe from notifications, with the hash given through email. */
+/** POST /api/notification/unsubscribe/undo Restore a notification recipient using the token returned by a successful unsubscribe. */
 export const createNotificationUnsubscribeUndo: API.OperationMethod<
   CreateNotificationUnsubscribeUndoRequest,
   CreateNotificationUnsubscribeUndoResponse,
@@ -14903,7 +14897,7 @@ export const createPulseUnsubscribe: API.OperationMethod<
 }));
 
 export type CreatePulseUnsubscribeUndoError = MetabaseOpError;
-/** POST /api/pulse/unsubscribe/undo Allow non-users to undo an unsubscribe from pulses/subscriptions, with the hash given through email. */
+/** POST /api/pulse/unsubscribe/undo Restore a pulse recipient using the token returned by a successful unsubscribe. */
 export const createPulseUnsubscribeUndo: API.OperationMethod<
   CreatePulseUnsubscribeUndoRequest,
   CreatePulseUnsubscribeUndoResponse,
@@ -26033,9 +26027,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.String,
-          hash: S.String,
-          notification_handler_id: S.Number.pipe(T.Body("notification-handler-id")),
+          undo_token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/api/notification/unsubscribe/undo", code: 200 })),
       ).annotate({ identifier: "CreateNotificationUnsubscribeUndoRequest" });
   }
@@ -26328,9 +26320,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.String,
-          hash: S.String,
-          pulse_id: S.Number.pipe(T.Body("pulse-id")),
+          undo_token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/api/pulse/unsubscribe/undo", code: 200 })),
       ).annotate({ identifier: "CreatePulseUnsubscribeUndoRequest" });
   }
