@@ -96,6 +96,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "technitium",
       "proxmox",
       "mux",
+      "shotstack",
     ],
   ],
   [
@@ -358,6 +359,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   unifi:
     "ubiquiti unifi network protect innerspace mobility site manager carrier fabric wifi cameras switches access points firewall vlan hotspot",
   technitium: "dns server zones records self-hosted",
+  shotstack: "video editing render media ingest serve cdn ai generation",
   core: "runtime shared",
 };
 

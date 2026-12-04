@@ -584,6 +584,12 @@
       "path": "./packages/sentry/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/shotstack/tsconfig.json"
+    },
+    {
+      "path": "./packages/shotstack/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/squarespace/tsconfig.json"
     },
     {
