@@ -323,7 +323,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   "fly-io": "machines",
   modal: "ai gpu",
   namespacelabs: "namespace nsc compute devbox ci runners",
-  daytona: "sandboxes dev environments",
+  daytona: "sandboxes dev environments agents code execution computer use",
   e2b: "sandboxes agents code interpreter firecracker",
   steel: "headless browsers agents scraping captcha",
   browserbase: "headless browsers agents scraping stagehand playwright",
