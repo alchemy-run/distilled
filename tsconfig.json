@@ -705,13 +705,6 @@
       "path": "./packages/growthbook/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/google-workspace/tsconfig.json"
-    },
-    { "path": "./packages/google-workspace/tsconfig.test.json" },
-    {
-      "path": "./packages/google-workspace/tsconfig.scripts.json"
-    },
-    {
       "path": "./packages/forgejo/tsconfig.json"
     },
     {

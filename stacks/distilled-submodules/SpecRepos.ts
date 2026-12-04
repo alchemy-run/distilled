@@ -86,7 +86,6 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "forgejo" },
   { package: "gcp" },
   { package: "github" },
-  { package: "google-workspace" },
   { package: "grafana" },
   { package: "growthbook" },
   { package: "gusto" },

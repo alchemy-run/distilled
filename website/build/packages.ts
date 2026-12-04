@@ -208,7 +208,6 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
   [
     "Business & analytics",
     [
-      "google-workspace",
       "notion",
       "squarespace",
       "porkbun",
@@ -263,7 +262,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   aws: "s3 lambda dynamodb sqs iam ec2 smithy",
   stackit: "schwarz german cloud iaas",
   scaleway: "french cloud iaas instances kubernetes serverless scw",
-  gcp: "google compute storage discovery",
+  gcp: "google compute storage discovery workspace gmail drive calendar",
   azure: "microsoft arm",
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
@@ -333,7 +332,6 @@ export const SEARCH_HINTS: Record<string, string> = {
   kubernetes: "k8s",
   proxmox: "pve virtualization vms lxc qemu kvm containers self-hosted",
   "expo-eas": "react native builds",
-  "google-workspace": "gmail drive calendar",
   notion: "docs wiki pages databases blocks",
   entire: "git forge agents sessions trails checkpoints",
   porkbun: "domains dns",
