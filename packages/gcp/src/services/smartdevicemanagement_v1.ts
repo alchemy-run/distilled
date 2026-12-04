@@ -115,14 +115,14 @@ export type GoogleHomeEnterpriseSdmV1ParentRelationList =
   Array<GoogleHomeEnterpriseSdmV1ParentRelation>;
 /** Device resource represents an instance of enterprise managed device in the property. */
 export interface GoogleHomeEnterpriseSdmV1Device {
-  /** Required. The resource name of the device. For example: "enterprises/XYZ/devices/123". */
-  name?: string | undefined;
   /** Output only. Type of the device for general display purposes. For example: "THERMOSTAT". The device type should not be used to deduce or infer functionality of the actual device it is assigned to. Instead, use the returned traits for the device. */
   type?: string | undefined;
-  /** Output only. Device traits. */
-  traits?: DocumentMap | undefined;
   /** Assignee details of the device. */
   parentRelations?: GoogleHomeEnterpriseSdmV1ParentRelationList | undefined;
+  /** Required. The resource name of the device. For example: "enterprises/XYZ/devices/123". */
+  name?: string | undefined;
+  /** Output only. Device traits. */
+  traits?: DocumentMap | undefined;
 }
 export interface GetEnterprisesStructuresRequest {
   /** The name of the structure requested. For example: "enterprises/XYZ/structures/ABC". */
@@ -130,10 +130,10 @@ export interface GetEnterprisesStructuresRequest {
 }
 /** Structure resource represents an instance of enterprise managed home or hotel room. */
 export interface GoogleHomeEnterpriseSdmV1Structure {
-  /** Output only. The resource name of the structure. For example: "enterprises/XYZ/structures/ABC". */
-  name?: string | undefined;
   /** Structure traits. */
   traits?: DocumentMap | undefined;
+  /** Output only. The resource name of the structure. For example: "enterprises/XYZ/structures/ABC". */
+  name?: string | undefined;
 }
 export interface GetEnterprisesStructuresRoomsRequest {
   /** The name of the room requested. For example: "enterprises/XYZ/structures/ABC/rooms/123". */
@@ -141,16 +141,16 @@ export interface GetEnterprisesStructuresRoomsRequest {
 }
 /** Room resource represents an instance of sub-space within a structure such as rooms in a hotel suite or rental apartment. */
 export interface GoogleHomeEnterpriseSdmV1Room {
-  /** Output only. The resource name of the room. For example: "enterprises/XYZ/structures/ABC/rooms/123". */
-  name?: string | undefined;
   /** Room traits. */
   traits?: DocumentMap | undefined;
+  /** Output only. The resource name of the room. For example: "enterprises/XYZ/structures/ABC/rooms/123". */
+  name?: string | undefined;
 }
 export interface ListEnterprisesDevicesRequest {
-  /** Optional filter to list devices. Filters can be done on: Device custom name (substring match): 'customName=wing' */
-  filter?: string | undefined;
   /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
   parent: string;
+  /** Optional filter to list devices. Filters can be done on: Device custom name (substring match): 'customName=wing' */
+  filter?: string | undefined;
 }
 export type GoogleHomeEnterpriseSdmV1DeviceList = Array<GoogleHomeEnterpriseSdmV1Device>;
 /** Response message for SmartDeviceManagementService.ListDevices */
@@ -403,10 +403,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           type: S.optional(S.String),
-          traits: S.optional(__S(8, __c2, 0)),
           parentRelations: S.optional(__S(17, __c4, 1)),
+          name: S.optional(S.String),
+          traits: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Device" });
   }
@@ -432,8 +432,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           traits: S.optional(__S(8, __c2, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Structure" });
   }
@@ -459,8 +459,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

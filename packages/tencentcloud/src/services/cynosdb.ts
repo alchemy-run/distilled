@@ -4329,6 +4329,7 @@ export interface ModifyClusterParamRequest {
 }
 export interface ModifyClusterParamResponse {
   AsyncRequestId?: string | undefined;
+  TaskId?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyClusterPasswordComplexityRequest {
@@ -4438,6 +4439,7 @@ export interface ModifyInstanceParamRequest {
   region?: string | undefined;
 }
 export interface ModifyInstanceParamResponse {
+  TaskId?: number | undefined;
   FlowId?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -5026,6 +5028,7 @@ export interface RollBackClusterRequest {
   region?: string | undefined;
 }
 export interface RollBackClusterResponse {
+  TaskId?: number | undefined;
   FlowId?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -5343,8 +5346,8 @@ export const activateLibraDBInstance: API.OperationMethod<
   ActivateLibraDBInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<ActivateLibraDBInstanceRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<ActivateLibraDBInstanceResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ActivateLibraDBInstanceRequest>,
+  output: __S(4160, __c130, 0) as any as S.Schema<ActivateLibraDBInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5360,8 +5363,8 @@ export const addClusterSlaveZone: API.OperationMethod<
   AddClusterSlaveZoneError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<AddClusterSlaveZoneRequest>,
-  output: __S(6369, __c199, 1) as any as S.Schema<AddClusterSlaveZoneResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<AddClusterSlaveZoneRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<AddClusterSlaveZoneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5377,8 +5380,8 @@ export const addInstances: API.OperationMethod<
   AddInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<AddInstancesRequest>,
-  output: __S(6849, __c214, 1) as any as S.Schema<AddInstancesResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<AddInstancesRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<AddInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5394,8 +5397,8 @@ export const addLibraDBInstances: API.OperationMethod<
   AddLibraDBInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7297, __c228, 1) as any as S.Schema<AddLibraDBInstancesRequest>,
-  output: __S(7298, __c228, 2) as any as S.Schema<AddLibraDBInstancesResponse>,
+  input: __S(7329, __c229, 1) as any as S.Schema<AddLibraDBInstancesRequest>,
+  output: __S(7330, __c229, 2) as any as S.Schema<AddLibraDBInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5411,8 +5414,8 @@ export const addServerlessRoInstances: API.OperationMethod<
   AddServerlessRoInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<AddServerlessRoInstancesRequest>,
-  output: __S(7777, __c243, 1) as any as S.Schema<AddServerlessRoInstancesResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<AddServerlessRoInstancesRequest>,
+  output: __S(7809, __c244, 1) as any as S.Schema<AddServerlessRoInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5428,8 +5431,8 @@ export const associateSecurityGroups: API.OperationMethod<
   AssociateSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<AssociateSecurityGroupsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<AssociateSecurityGroupsResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<AssociateSecurityGroupsRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<AssociateSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5445,8 +5448,8 @@ export const bindClusterResourcePackages: API.OperationMethod<
   BindClusterResourcePackagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<BindClusterResourcePackagesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<BindClusterResourcePackagesResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<BindClusterResourcePackagesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<BindClusterResourcePackagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5462,8 +5465,8 @@ export const calculateBackupSaveSecExpires: API.OperationMethod<
   CalculateBackupSaveSecExpiresError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<CalculateBackupSaveSecExpiresRequest>,
-  output: __S(9635, __c301, 3) as any as S.Schema<CalculateBackupSaveSecExpiresResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<CalculateBackupSaveSecExpiresRequest>,
+  output: __S(9667, __c302, 3) as any as S.Schema<CalculateBackupSaveSecExpiresResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5497,7 +5500,7 @@ export const cancelTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CancelTaskRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CancelTaskResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<CancelTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5548,7 +5551,7 @@ export const closeAuditService: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<CloseAuditServiceRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CloseAuditServiceResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<CloseAuditServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5632,7 +5635,7 @@ export const closeWan: API.OperationMethod<
   CloseWanError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<CloseWanRequest>,
+  input: __S(3776, __c118, 0) as any as S.Schema<CloseWanRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CloseWanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5649,7 +5652,7 @@ export const copyBackupToVault: API.OperationMethod<
   CopyBackupToVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<CopyBackupToVaultRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<CopyBackupToVaultRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<CopyBackupToVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5666,7 +5669,7 @@ export const copyClusterPasswordComplexity: API.OperationMethod<
   CopyClusterPasswordComplexityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<CopyClusterPasswordComplexityRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<CopyClusterPasswordComplexityRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CopyClusterPasswordComplexityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5683,7 +5686,7 @@ export const createAccounts: API.OperationMethod<
   CreateAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<CreateAccountsRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<CreateAccountsRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<CreateAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5700,8 +5703,8 @@ export const createAuditLogFile: API.OperationMethod<
   CreateAuditLogFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<CreateAuditLogFileRequest>,
-  output: __S(5281, __c165, 1) as any as S.Schema<CreateAuditLogFileResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<CreateAuditLogFileRequest>,
+  output: __S(5313, __c166, 1) as any as S.Schema<CreateAuditLogFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5717,8 +5720,8 @@ export const createAuditRuleTemplate: API.OperationMethod<
   CreateAuditRuleTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<CreateAuditRuleTemplateRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<CreateAuditRuleTemplateResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<CreateAuditRuleTemplateRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<CreateAuditRuleTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5734,7 +5737,7 @@ export const createBackup: API.OperationMethod<
   CreateBackupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<CreateBackupRequest>,
+  input: __S(5984, __c187, 0) as any as S.Schema<CreateBackupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateBackupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5751,7 +5754,7 @@ export const createCLSDelivery: API.OperationMethod<
   CreateCLSDeliveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6050, __c189, 2) as any as S.Schema<CreateCLSDeliveryRequest>,
+  input: __S(6082, __c190, 2) as any as S.Schema<CreateCLSDeliveryRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<CreateCLSDeliveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5768,8 +5771,8 @@ export const createClusterDatabase: API.OperationMethod<
   CreateClusterDatabaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<CreateClusterDatabaseRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CreateClusterDatabaseResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<CreateClusterDatabaseRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<CreateClusterDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5785,8 +5788,8 @@ export const createClusterPeriodScalePolicy: API.OperationMethod<
   CreateClusterPeriodScalePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<CreateClusterPeriodScalePolicyRequest>,
-  output: __S(6145, __c192, 1) as any as S.Schema<CreateClusterPeriodScalePolicyResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<CreateClusterPeriodScalePolicyRequest>,
+  output: __S(6177, __c193, 1) as any as S.Schema<CreateClusterPeriodScalePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5802,8 +5805,8 @@ export const createClusters: API.OperationMethod<
   CreateClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6177, __c193, 1) as any as S.Schema<CreateClustersRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<CreateClustersResponse>,
+  input: __S(6209, __c194, 1) as any as S.Schema<CreateClustersRequest>,
+  output: __S(6304, __c197, 0) as any as S.Schema<CreateClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5819,8 +5822,8 @@ export const createIntegrateCluster: API.OperationMethod<
   CreateIntegrateClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6408, __c200, 8) as any as S.Schema<CreateIntegrateClusterRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<CreateIntegrateClusterResponse>,
+  input: __S(6440, __c201, 8) as any as S.Schema<CreateIntegrateClusterRequest>,
+  output: __S(6304, __c197, 0) as any as S.Schema<CreateIntegrateClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5836,8 +5839,8 @@ export const createLibraDBClusterAccounts: API.OperationMethod<
   CreateLibraDBClusterAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<CreateLibraDBClusterAccountsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CreateLibraDBClusterAccountsResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<CreateLibraDBClusterAccountsRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<CreateLibraDBClusterAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5853,8 +5856,8 @@ export const createLibraDBClusters: API.OperationMethod<
   CreateLibraDBClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6466, __c202, 2) as any as S.Schema<CreateLibraDBClustersRequest>,
-  output: __S(6467, __c202, 3) as any as S.Schema<CreateLibraDBClustersResponse>,
+  input: __S(6498, __c203, 2) as any as S.Schema<CreateLibraDBClustersRequest>,
+  output: __S(6499, __c203, 3) as any as S.Schema<CreateLibraDBClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5870,8 +5873,8 @@ export const createParamTemplate: API.OperationMethod<
   CreateParamTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<CreateParamTemplateRequest>,
-  output: __S(6497, __c203, 1) as any as S.Schema<CreateParamTemplateResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<CreateParamTemplateRequest>,
+  output: __S(6529, __c204, 1) as any as S.Schema<CreateParamTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5887,8 +5890,8 @@ export const createProxy: API.OperationMethod<
   CreateProxyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<CreateProxyRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<CreateProxyResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<CreateProxyRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<CreateProxyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5904,8 +5907,8 @@ export const createProxyEndPoint: API.OperationMethod<
   CreateProxyEndPointError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<CreateProxyEndPointRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<CreateProxyEndPointResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<CreateProxyEndPointRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<CreateProxyEndPointResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5921,7 +5924,7 @@ export const createProxyEndPoints: API.OperationMethod<
   CreateProxyEndPointsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6658, __c208, 2) as any as S.Schema<CreateProxyEndPointsRequest>,
+  input: __S(6690, __c209, 2) as any as S.Schema<CreateProxyEndPointsRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<CreateProxyEndPointsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5938,8 +5941,8 @@ export const createResourcePackage: API.OperationMethod<
   CreateResourcePackageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<CreateResourcePackageRequest>,
-  output: __S(6689, __c209, 1) as any as S.Schema<CreateResourcePackageResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<CreateResourcePackageRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<CreateResourcePackageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5955,7 +5958,7 @@ export const createVault: API.OperationMethod<
   CreateVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<CreateVaultRequest>,
+  input: __S(6752, __c211, 0) as any as S.Schema<CreateVaultRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<CreateVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5972,7 +5975,7 @@ export const deleteAccounts: API.OperationMethod<
   DeleteAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<DeleteAccountsRequest>,
+  input: __S(6784, __c212, 0) as any as S.Schema<DeleteAccountsRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5989,8 +5992,8 @@ export const deleteAuditLogFile: API.OperationMethod<
   DeleteAuditLogFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<DeleteAuditLogFileRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteAuditLogFileResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<DeleteAuditLogFileRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteAuditLogFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6006,8 +6009,8 @@ export const deleteAuditRuleTemplates: API.OperationMethod<
   DeleteAuditRuleTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<DeleteAuditRuleTemplatesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteAuditRuleTemplatesResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteAuditRuleTemplatesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteAuditRuleTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6023,8 +6026,8 @@ export const deleteBackup: API.OperationMethod<
   DeleteBackupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DeleteBackupRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteBackupResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteBackupRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteBackupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6040,7 +6043,7 @@ export const deleteBackupVault: API.OperationMethod<
   DeleteBackupVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DeleteBackupVaultRequest>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteBackupVaultRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteBackupVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6057,7 +6060,7 @@ export const deleteCLSDelivery: API.OperationMethod<
   DeleteCLSDeliveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DeleteCLSDeliveryRequest>,
+  input: __S(7136, __c223, 0) as any as S.Schema<DeleteCLSDeliveryRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteCLSDeliveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6074,8 +6077,8 @@ export const deleteClusterDatabase: API.OperationMethod<
   DeleteClusterDatabaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<DeleteClusterDatabaseRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteClusterDatabaseResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteClusterDatabaseRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteClusterDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6091,8 +6094,8 @@ export const deleteClusterPeriodScalePolicy: API.OperationMethod<
   DeleteClusterPeriodScalePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<DeleteClusterPeriodScalePolicyRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteClusterPeriodScalePolicyResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DeleteClusterPeriodScalePolicyRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteClusterPeriodScalePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6108,7 +6111,7 @@ export const deleteClusterSaveBackup: API.OperationMethod<
   DeleteClusterSaveBackupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<DeleteClusterSaveBackupRequest>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeleteClusterSaveBackupRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteClusterSaveBackupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6125,7 +6128,7 @@ export const deleteLibraDBCluster: API.OperationMethod<
   DeleteLibraDBClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<DeleteLibraDBClusterRequest>,
+  input: __S(7264, __c227, 0) as any as S.Schema<DeleteLibraDBClusterRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteLibraDBClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6142,8 +6145,8 @@ export const deleteLibraDBClusterAccounts: API.OperationMethod<
   DeleteLibraDBClusterAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<DeleteLibraDBClusterAccountsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteLibraDBClusterAccountsResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<DeleteLibraDBClusterAccountsRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteLibraDBClusterAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6159,8 +6162,8 @@ export const deleteParamTemplate: API.OperationMethod<
   DeleteParamTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<DeleteParamTemplateRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DeleteParamTemplateResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DeleteParamTemplateRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DeleteParamTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6176,8 +6179,8 @@ export const deleteVaults: API.OperationMethod<
   DeleteVaultsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<DeleteVaultsRequest>,
-  output: __S(7395, __c231, 3) as any as S.Schema<DeleteVaultsResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<DeleteVaultsRequest>,
+  output: __S(7427, __c232, 3) as any as S.Schema<DeleteVaultsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6193,8 +6196,8 @@ export const describeAccountAllGrantPrivileges: API.OperationMethod<
   DescribeAccountAllGrantPrivilegesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<DescribeAccountAllGrantPrivilegesRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<DescribeAccountAllGrantPrivilegesResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<DescribeAccountAllGrantPrivilegesRequest>,
+  output: __S(7457, __c233, 1) as any as S.Schema<DescribeAccountAllGrantPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6210,8 +6213,8 @@ export const describeAccountPrivileges: API.OperationMethod<
   DescribeAccountPrivilegesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<DescribeAccountPrivilegesRequest>,
-  output: __S(7489, __c234, 1) as any as S.Schema<DescribeAccountPrivilegesResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<DescribeAccountPrivilegesRequest>,
+  output: __S(7521, __c235, 1) as any as S.Schema<DescribeAccountPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6227,8 +6230,8 @@ export const describeAccounts: API.OperationMethod<
   DescribeAccountsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<DescribeAccountsRequest>,
-  output: __S(7554, __c236, 2) as any as S.Schema<DescribeAccountsResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<DescribeAccountsRequest>,
+  output: __S(7586, __c237, 2) as any as S.Schema<DescribeAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6244,8 +6247,8 @@ export const describeAuditInstanceList: API.OperationMethod<
   DescribeAuditInstanceListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7586, __c237, 2) as any as S.Schema<DescribeAuditInstanceListRequest>,
-  output: __S(7592, __c237, 8) as any as S.Schema<DescribeAuditInstanceListResponse>,
+  input: __S(7618, __c238, 2) as any as S.Schema<DescribeAuditInstanceListRequest>,
+  output: __S(7624, __c238, 8) as any as S.Schema<DescribeAuditInstanceListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6261,8 +6264,8 @@ export const describeAuditLogFiles: API.OperationMethod<
   DescribeAuditLogFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<DescribeAuditLogFilesRequest>,
-  output: __S(7619, __c238, 3) as any as S.Schema<DescribeAuditLogFilesResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<DescribeAuditLogFilesRequest>,
+  output: __S(7651, __c239, 3) as any as S.Schema<DescribeAuditLogFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6278,8 +6281,8 @@ export const describeAuditLogs: API.OperationMethod<
   DescribeAuditLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<DescribeAuditLogsRequest>,
-  output: __S(7653, __c239, 5) as any as S.Schema<DescribeAuditLogsResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<DescribeAuditLogsRequest>,
+  output: __S(7685, __c240, 5) as any as S.Schema<DescribeAuditLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6295,8 +6298,8 @@ export const describeAuditRuleTemplates: API.OperationMethod<
   DescribeAuditRuleTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<DescribeAuditRuleTemplatesRequest>,
-  output: __S(7683, __c240, 3) as any as S.Schema<DescribeAuditRuleTemplatesResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<DescribeAuditRuleTemplatesRequest>,
+  output: __S(7715, __c241, 3) as any as S.Schema<DescribeAuditRuleTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6312,8 +6315,8 @@ export const describeAuditRuleWithInstanceIds: API.OperationMethod<
   DescribeAuditRuleWithInstanceIdsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<DescribeAuditRuleWithInstanceIdsRequest>,
-  output: __S(7717, __c241, 5) as any as S.Schema<DescribeAuditRuleWithInstanceIdsResponse>,
+  input: __S(7744, __c242, 0) as any as S.Schema<DescribeAuditRuleWithInstanceIdsRequest>,
+  output: __S(7749, __c242, 5) as any as S.Schema<DescribeAuditRuleWithInstanceIdsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6329,8 +6332,8 @@ export const describeBackupConfig: API.OperationMethod<
   DescribeBackupConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<DescribeBackupConfigRequest>,
-  output: __S(7811, __c244, 3) as any as S.Schema<DescribeBackupConfigResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<DescribeBackupConfigRequest>,
+  output: __S(7843, __c245, 3) as any as S.Schema<DescribeBackupConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6346,8 +6349,8 @@ export const describeBackupDownloadRestriction: API.OperationMethod<
   DescribeBackupDownloadRestrictionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<DescribeBackupDownloadRestrictionRequest>,
-  output: __S(7873, __c246, 1) as any as S.Schema<DescribeBackupDownloadRestrictionResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<DescribeBackupDownloadRestrictionRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<DescribeBackupDownloadRestrictionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6363,8 +6366,8 @@ export const describeBackupDownloadUrl: API.OperationMethod<
   DescribeBackupDownloadUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<DescribeBackupDownloadUrlRequest>,
-  output: __S(8032, __c251, 0) as any as S.Schema<DescribeBackupDownloadUrlResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<DescribeBackupDownloadUrlRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<DescribeBackupDownloadUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6380,8 +6383,8 @@ export const describeBackupDownloadUserRestriction: API.OperationMethod<
   DescribeBackupDownloadUserRestrictionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<DescribeBackupDownloadUserRestrictionRequest>,
-  output: __S(8065, __c252, 1) as any as S.Schema<DescribeBackupDownloadUserRestrictionResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<DescribeBackupDownloadUserRestrictionRequest>,
+  output: __S(8097, __c253, 1) as any as S.Schema<DescribeBackupDownloadUserRestrictionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6397,8 +6400,8 @@ export const describeBackupList: API.OperationMethod<
   DescribeBackupListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<DescribeBackupListRequest>,
-  output: __S(8098, __c253, 2) as any as S.Schema<DescribeBackupListResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<DescribeBackupListRequest>,
+  output: __S(8130, __c254, 2) as any as S.Schema<DescribeBackupListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6414,8 +6417,8 @@ export const describeBackupListByVault: API.OperationMethod<
   DescribeBackupListByVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<DescribeBackupListByVaultRequest>,
-  output: __S(8195, __c256, 3) as any as S.Schema<DescribeBackupListByVaultResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<DescribeBackupListByVaultRequest>,
+  output: __S(8227, __c257, 3) as any as S.Schema<DescribeBackupListByVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6431,8 +6434,8 @@ export const describeBackupOverview: API.OperationMethod<
   DescribeBackupOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<DescribeBackupOverviewRequest>,
-  output: __S(8227, __c257, 3) as any as S.Schema<DescribeBackupOverviewResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<DescribeBackupOverviewRequest>,
+  output: __S(8259, __c258, 3) as any as S.Schema<DescribeBackupOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6448,8 +6451,8 @@ export const describeBinlogConfig: API.OperationMethod<
   DescribeBinlogConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<DescribeBinlogConfigRequest>,
-  output: __S(8257, __c258, 1) as any as S.Schema<DescribeBinlogConfigResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<DescribeBinlogConfigRequest>,
+  output: __S(8289, __c259, 1) as any as S.Schema<DescribeBinlogConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6465,8 +6468,8 @@ export const describeBinlogDownloadUrl: API.OperationMethod<
   DescribeBinlogDownloadUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<DescribeBinlogDownloadUrlRequest>,
-  output: __S(8032, __c251, 0) as any as S.Schema<DescribeBinlogDownloadUrlResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<DescribeBinlogDownloadUrlRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<DescribeBinlogDownloadUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6482,8 +6485,8 @@ export const describeBinlogListByVault: API.OperationMethod<
   DescribeBinlogListByVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<DescribeBinlogListByVaultRequest>,
-  output: __S(8355, __c261, 3) as any as S.Schema<DescribeBinlogListByVaultResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<DescribeBinlogListByVaultRequest>,
+  output: __S(8387, __c262, 3) as any as S.Schema<DescribeBinlogListByVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6499,8 +6502,8 @@ export const describeBinlogs: API.OperationMethod<
   DescribeBinlogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<DescribeBinlogsRequest>,
-  output: __S(8482, __c265, 2) as any as S.Schema<DescribeBinlogsResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<DescribeBinlogsRequest>,
+  output: __S(8514, __c266, 2) as any as S.Schema<DescribeBinlogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6516,8 +6519,8 @@ export const describeBinlogSaveDays: API.OperationMethod<
   DescribeBinlogSaveDaysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<DescribeBinlogSaveDaysRequest>,
-  output: __S(8513, __c266, 1) as any as S.Schema<DescribeBinlogSaveDaysResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<DescribeBinlogSaveDaysRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<DescribeBinlogSaveDaysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6533,8 +6536,8 @@ export const describeChangedParamsAfterUpgrade: API.OperationMethod<
   DescribeChangedParamsAfterUpgradeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<DescribeChangedParamsAfterUpgradeRequest>,
-  output: __S(8547, __c267, 3) as any as S.Schema<DescribeChangedParamsAfterUpgradeResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<DescribeChangedParamsAfterUpgradeRequest>,
+  output: __S(8579, __c268, 3) as any as S.Schema<DescribeChangedParamsAfterUpgradeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6550,8 +6553,8 @@ export const describeClusterDatabases: API.OperationMethod<
   DescribeClusterDatabasesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<DescribeClusterDatabasesRequest>,
-  output: __S(8577, __c268, 1) as any as S.Schema<DescribeClusterDatabasesResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<DescribeClusterDatabasesRequest>,
+  output: __S(8609, __c269, 1) as any as S.Schema<DescribeClusterDatabasesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6567,8 +6570,8 @@ export const describeClusterDatabaseTables: API.OperationMethod<
   DescribeClusterDatabaseTablesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<DescribeClusterDatabaseTablesRequest>,
-  output: __S(8609, __c269, 1) as any as S.Schema<DescribeClusterDatabaseTablesResponse>,
+  input: __S(8640, __c270, 0) as any as S.Schema<DescribeClusterDatabaseTablesRequest>,
+  output: __S(8641, __c270, 1) as any as S.Schema<DescribeClusterDatabaseTablesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6584,8 +6587,8 @@ export const describeClusterDetail: API.OperationMethod<
   DescribeClusterDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<DescribeClusterDetailRequest>,
-  output: __S(8645, __c270, 5) as any as S.Schema<DescribeClusterDetailResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<DescribeClusterDetailRequest>,
+  output: __S(8677, __c271, 5) as any as S.Schema<DescribeClusterDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6601,8 +6604,8 @@ export const describeClusterDetailDatabases: API.OperationMethod<
   DescribeClusterDetailDatabasesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<DescribeClusterDetailDatabasesRequest>,
-  output: __S(8931, __c279, 3) as any as S.Schema<DescribeClusterDetailDatabasesResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<DescribeClusterDetailDatabasesRequest>,
+  output: __S(8963, __c280, 3) as any as S.Schema<DescribeClusterDetailDatabasesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6618,8 +6621,8 @@ export const describeClusterInstanceGroups: API.OperationMethod<
   DescribeClusterInstanceGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<DescribeClusterInstanceGroupsRequest>,
-  output: __S(8995, __c281, 3) as any as S.Schema<DescribeClusterInstanceGroupsResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<DescribeClusterInstanceGroupsRequest>,
+  output: __S(9027, __c282, 3) as any as S.Schema<DescribeClusterInstanceGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6635,8 +6638,8 @@ export const describeClusterInstanceGrps: API.OperationMethod<
   DescribeClusterInstanceGrpsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<DescribeClusterInstanceGrpsRequest>,
-  output: __S(8995, __c281, 3) as any as S.Schema<DescribeClusterInstanceGrpsResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<DescribeClusterInstanceGrpsRequest>,
+  output: __S(9027, __c282, 3) as any as S.Schema<DescribeClusterInstanceGrpsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6652,8 +6655,8 @@ export const describeClusterLevels: API.OperationMethod<
   DescribeClusterLevelsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<DescribeClusterLevelsRequest>,
-  output: __S(9089, __c284, 1) as any as S.Schema<DescribeClusterLevelsResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<DescribeClusterLevelsRequest>,
+  output: __S(9121, __c285, 1) as any as S.Schema<DescribeClusterLevelsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6669,8 +6672,8 @@ export const describeClusterParamLogs: API.OperationMethod<
   DescribeClusterParamLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<DescribeClusterParamLogsRequest>,
-  output: __S(9155, __c286, 3) as any as S.Schema<DescribeClusterParamLogsResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<DescribeClusterParamLogsRequest>,
+  output: __S(9187, __c287, 3) as any as S.Schema<DescribeClusterParamLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6686,8 +6689,8 @@ export const describeClusterParams: API.OperationMethod<
   DescribeClusterParamsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<DescribeClusterParamsRequest>,
-  output: __S(9186, __c287, 2) as any as S.Schema<DescribeClusterParamsResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<DescribeClusterParamsRequest>,
+  output: __S(9218, __c288, 2) as any as S.Schema<DescribeClusterParamsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6703,8 +6706,8 @@ export const describeClusterPasswordComplexity: API.OperationMethod<
   DescribeClusterPasswordComplexityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<DescribeClusterPasswordComplexityRequest>,
-  output: __S(9281, __c290, 1) as any as S.Schema<DescribeClusterPasswordComplexityResponse>,
+  input: __S(9312, __c291, 0) as any as S.Schema<DescribeClusterPasswordComplexityRequest>,
+  output: __S(9313, __c291, 1) as any as S.Schema<DescribeClusterPasswordComplexityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6720,8 +6723,8 @@ export const describeClusterPeriodScalePolicy: API.OperationMethod<
   DescribeClusterPeriodScalePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<DescribeClusterPeriodScalePolicyRequest>,
-  output: __S(9315, __c291, 3) as any as S.Schema<DescribeClusterPeriodScalePolicyResponse>,
+  input: __S(9344, __c292, 0) as any as S.Schema<DescribeClusterPeriodScalePolicyRequest>,
+  output: __S(9347, __c292, 3) as any as S.Schema<DescribeClusterPeriodScalePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6737,8 +6740,8 @@ export const describeClusterReadOnly: API.OperationMethod<
   DescribeClusterReadOnlyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<DescribeClusterReadOnlyRequest>,
-  output: __S(9347, __c292, 3) as any as S.Schema<DescribeClusterReadOnlyResponse>,
+  input: __S(9376, __c293, 0) as any as S.Schema<DescribeClusterReadOnlyRequest>,
+  output: __S(9379, __c293, 3) as any as S.Schema<DescribeClusterReadOnlyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6754,8 +6757,8 @@ export const describeClusters: API.OperationMethod<
   DescribeClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<DescribeClustersRequest>,
-  output: __S(9379, __c293, 3) as any as S.Schema<DescribeClustersResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<DescribeClustersRequest>,
+  output: __S(9411, __c294, 3) as any as S.Schema<DescribeClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6771,8 +6774,8 @@ export const describeClusterServerlessScalePlans: API.OperationMethod<
   DescribeClusterServerlessScalePlansError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<DescribeClusterServerlessScalePlansRequest>,
-  output: __S(9475, __c296, 3) as any as S.Schema<DescribeClusterServerlessScalePlansResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<DescribeClusterServerlessScalePlansRequest>,
+  output: __S(9507, __c297, 3) as any as S.Schema<DescribeClusterServerlessScalePlansResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6788,8 +6791,8 @@ export const describeClusterStorageAutoExpand: API.OperationMethod<
   DescribeClusterStorageAutoExpandError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<DescribeClusterStorageAutoExpandRequest>,
-  output: __S(9505, __c297, 1) as any as S.Schema<DescribeClusterStorageAutoExpandResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<DescribeClusterStorageAutoExpandRequest>,
+  output: __S(9537, __c298, 1) as any as S.Schema<DescribeClusterStorageAutoExpandResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6805,8 +6808,8 @@ export const describeClusterTransparentEncryptInfo: API.OperationMethod<
   DescribeClusterTransparentEncryptInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<DescribeClusterTransparentEncryptInfoRequest>,
-  output: __S(9537, __c298, 1) as any as S.Schema<DescribeClusterTransparentEncryptInfoResponse>,
+  input: __S(9568, __c299, 0) as any as S.Schema<DescribeClusterTransparentEncryptInfoRequest>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DescribeClusterTransparentEncryptInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6822,8 +6825,8 @@ export const describeDBSecurityGroups: API.OperationMethod<
   DescribeDBSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<DescribeDBSecurityGroupsRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<DescribeDBSecurityGroupsResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<DescribeDBSecurityGroupsRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<DescribeDBSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6839,8 +6842,8 @@ export const describeFlow: API.OperationMethod<
   DescribeFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DescribeFlowRequest>,
-  output: __S(9665, __c302, 1) as any as S.Schema<DescribeFlowResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DescribeFlowRequest>,
+  output: __S(9697, __c303, 1) as any as S.Schema<DescribeFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6856,8 +6859,8 @@ export const describeInstanceCLSLogDelivery: API.OperationMethod<
   DescribeInstanceCLSLogDeliveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DescribeInstanceCLSLogDeliveryRequest>,
-  output: __S(9697, __c303, 1) as any as S.Schema<DescribeInstanceCLSLogDeliveryResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<DescribeInstanceCLSLogDeliveryRequest>,
+  output: __S(9729, __c304, 1) as any as S.Schema<DescribeInstanceCLSLogDeliveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6873,8 +6876,8 @@ export const describeInstanceDetail: API.OperationMethod<
   DescribeInstanceDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DescribeInstanceDetailRequest>,
-  output: __S(9762, __c305, 2) as any as S.Schema<DescribeInstanceDetailResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<DescribeInstanceDetailRequest>,
+  output: __S(9794, __c306, 2) as any as S.Schema<DescribeInstanceDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6890,8 +6893,8 @@ export const describeInstanceErrorLogs: API.OperationMethod<
   DescribeInstanceErrorLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DescribeInstanceErrorLogsRequest>,
-  output: __S(9795, __c306, 3) as any as S.Schema<DescribeInstanceErrorLogsResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DescribeInstanceErrorLogsRequest>,
+  output: __S(9827, __c307, 3) as any as S.Schema<DescribeInstanceErrorLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6907,8 +6910,8 @@ export const describeInstanceParams: API.OperationMethod<
   DescribeInstanceParamsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<DescribeInstanceParamsRequest>,
-  output: __S(9829, __c307, 5) as any as S.Schema<DescribeInstanceParamsResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<DescribeInstanceParamsRequest>,
+  output: __S(9861, __c308, 5) as any as S.Schema<DescribeInstanceParamsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6924,8 +6927,8 @@ export const describeInstances: API.OperationMethod<
   DescribeInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DescribeInstancesRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<DescribeInstancesResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DescribeInstancesRequest>,
+  output: __S(9920, __c310, 0) as any as S.Schema<DescribeInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6941,8 +6944,8 @@ export const describeInstanceServerlessQuota: API.OperationMethod<
   DescribeInstanceServerlessQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DescribeInstanceServerlessQuotaRequest>,
-  output: __S(9924, __c310, 4) as any as S.Schema<DescribeInstanceServerlessQuotaResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DescribeInstanceServerlessQuotaRequest>,
+  output: __S(9956, __c311, 4) as any as S.Schema<DescribeInstanceServerlessQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6958,8 +6961,8 @@ export const describeInstanceSlowQueries: API.OperationMethod<
   DescribeInstanceSlowQueriesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DescribeInstanceSlowQueriesRequest>,
-  output: __S(9955, __c311, 3) as any as S.Schema<DescribeInstanceSlowQueriesResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DescribeInstanceSlowQueriesRequest>,
+  output: __S(9987, __c312, 3) as any as S.Schema<DescribeInstanceSlowQueriesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6975,8 +6978,8 @@ export const describeInstanceSpecs: API.OperationMethod<
   DescribeInstanceSpecsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<DescribeInstanceSpecsRequest>,
-  output: __S(10020, __c313, 4) as any as S.Schema<DescribeInstanceSpecsResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<DescribeInstanceSpecsRequest>,
+  output: __S(10052, __c314, 4) as any as S.Schema<DescribeInstanceSpecsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6992,8 +6995,8 @@ export const describeInstanceSpecsByOperationType: API.OperationMethod<
   DescribeInstanceSpecsByOperationTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<DescribeInstanceSpecsByOperationTypeRequest>,
-  output: __S(10020, __c313, 4) as any as S.Schema<DescribeInstanceSpecsByOperationTypeResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<DescribeInstanceSpecsByOperationTypeRequest>,
+  output: __S(10052, __c314, 4) as any as S.Schema<DescribeInstanceSpecsByOperationTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7044,7 +7047,7 @@ export const describeIsolatedInstances: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DescribeIsolatedInstancesRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<DescribeIsolatedInstancesResponse>,
+  output: __S(9920, __c310, 0) as any as S.Schema<DescribeIsolatedInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7095,7 +7098,7 @@ export const describeLibraDBClusterAccounts: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DescribeLibraDBClusterAccountsRequest>,
-  output: __S(7554, __c236, 2) as any as S.Schema<DescribeLibraDBClusterAccountsResponse>,
+  output: __S(7586, __c237, 2) as any as S.Schema<DescribeLibraDBClusterAccountsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7248,7 +7251,7 @@ export const describeLibraDBSlowLogs: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(770, __c24, 2) as any as S.Schema<DescribeLibraDBSlowLogsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DescribeLibraDBSlowLogsResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DescribeLibraDBSlowLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7724,7 +7727,7 @@ export const disassociateSecurityGroups: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<DisassociateSecurityGroupsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<DisassociateSecurityGroupsResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<DisassociateSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7809,7 +7812,7 @@ export const grantAccountPrivileges: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<GrantAccountPrivilegesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<GrantAccountPrivilegesResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<GrantAccountPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7962,7 +7965,7 @@ export const modifyAccountDescription: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<ModifyAccountDescriptionRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAccountDescriptionResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAccountDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7979,7 +7982,7 @@ export const modifyAccountHost: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<ModifyAccountHostRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAccountHostResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAccountHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7996,7 +7999,7 @@ export const modifyAccountParams: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2562, __c80, 2) as any as S.Schema<ModifyAccountParamsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAccountParamsResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAccountParamsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8013,7 +8016,7 @@ export const modifyAccountPrivileges: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<ModifyAccountPrivilegesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAccountPrivilegesResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAccountPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8030,7 +8033,7 @@ export const modifyAuditRuleTemplates: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<ModifyAuditRuleTemplatesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAuditRuleTemplatesResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAuditRuleTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8047,7 +8050,7 @@ export const modifyAuditService: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<ModifyAuditServiceRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyAuditServiceResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyAuditServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8064,7 +8067,7 @@ export const modifyBackupConfig: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2754, __c86, 2) as any as S.Schema<ModifyBackupConfigRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBackupConfigResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBackupConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8081,7 +8084,7 @@ export const modifyBackupDownloadRestriction: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ModifyBackupDownloadRestrictionRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBackupDownloadRestrictionResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBackupDownloadRestrictionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8098,7 +8101,7 @@ export const modifyBackupDownloadUserRestriction: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<ModifyBackupDownloadUserRestrictionRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBackupDownloadUserRestrictionResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBackupDownloadUserRestrictionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8115,7 +8118,7 @@ export const modifyBackupName: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<ModifyBackupNameRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBackupNameResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBackupNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8132,7 +8135,7 @@ export const modifyBinlogConfig: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<ModifyBinlogConfigRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBinlogConfigResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBinlogConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8149,7 +8152,7 @@ export const modifyBinlogSaveDays: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<ModifyBinlogSaveDaysRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyBinlogSaveDaysResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyBinlogSaveDaysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8183,7 +8186,7 @@ export const modifyClusterDatabase: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<ModifyClusterDatabaseRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyClusterDatabaseResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyClusterDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8234,7 +8237,7 @@ export const modifyClusterName: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<ModifyClusterNameRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyClusterNameResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyClusterNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8285,7 +8288,7 @@ export const modifyClusterPeriodScalePolicy: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<ModifyClusterPeriodScalePolicyRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyClusterPeriodScalePolicyResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyClusterPeriodScalePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8353,7 +8356,7 @@ export const modifyDBInstanceSecurityGroups: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8370,7 +8373,7 @@ export const modifyInstanceName: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<ModifyInstanceNameRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyInstanceNameResponse>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyInstanceNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8387,7 +8390,7 @@ export const modifyInstanceParam: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3456, __c108, 0) as any as S.Schema<ModifyInstanceParamRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<ModifyInstanceParamResponse>,
+  output: __S(3488, __c109, 0) as any as S.Schema<ModifyInstanceParamResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8403,8 +8406,8 @@ export const modifyInstanceUpgradeLimitDays: API.OperationMethod<
   ModifyInstanceUpgradeLimitDaysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<ModifyInstanceUpgradeLimitDaysRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyInstanceUpgradeLimitDaysResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<ModifyInstanceUpgradeLimitDaysRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyInstanceUpgradeLimitDaysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8420,8 +8423,8 @@ export const modifyLibraDBClusterAccountDescription: API.OperationMethod<
   ModifyLibraDBClusterAccountDescriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<ModifyLibraDBClusterAccountDescriptionRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyLibraDBClusterAccountDescriptionResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ModifyLibraDBClusterAccountDescriptionRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyLibraDBClusterAccountDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8437,8 +8440,8 @@ export const modifyLibraDBClusterAccountHost: API.OperationMethod<
   ModifyLibraDBClusterAccountHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ModifyLibraDBClusterAccountHostRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyLibraDBClusterAccountHostResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ModifyLibraDBClusterAccountHostRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyLibraDBClusterAccountHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8454,8 +8457,8 @@ export const modifyLibraDBClusterAccountPrivilege: API.OperationMethod<
   ModifyLibraDBClusterAccountPrivilegeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ModifyLibraDBClusterAccountPrivilegeRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyLibraDBClusterAccountPrivilegeResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ModifyLibraDBClusterAccountPrivilegeRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyLibraDBClusterAccountPrivilegeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8471,7 +8474,7 @@ export const modifyLibraDBClusterDataSource: API.OperationMethod<
   ModifyLibraDBClusterDataSourceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3618, __c113, 2) as any as S.Schema<ModifyLibraDBClusterDataSourceRequest>,
+  input: __S(3650, __c114, 2) as any as S.Schema<ModifyLibraDBClusterDataSourceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyLibraDBClusterDataSourceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8488,8 +8491,8 @@ export const modifyLibraDBClusterName: API.OperationMethod<
   ModifyLibraDBClusterNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ModifyLibraDBClusterNameRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyLibraDBClusterNameResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ModifyLibraDBClusterNameRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyLibraDBClusterNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8505,8 +8508,8 @@ export const modifyLibraDBClusterProject: API.OperationMethod<
   ModifyLibraDBClusterProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ModifyLibraDBClusterProjectRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<ModifyLibraDBClusterProjectResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ModifyLibraDBClusterProjectRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ModifyLibraDBClusterProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8522,7 +8525,7 @@ export const modifyLibraDBClusterReplicationObject: API.OperationMethod<
   ModifyLibraDBClusterReplicationObjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3715, __c116, 3) as any as S.Schema<ModifyLibraDBClusterReplicationObjectRequest>,
+  input: __S(3747, __c117, 3) as any as S.Schema<ModifyLibraDBClusterReplicationObjectRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyLibraDBClusterReplicationObjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8539,8 +8542,8 @@ export const modifyLibraDBForwardConfig: API.OperationMethod<
   ModifyLibraDBForwardConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ModifyLibraDBForwardConfigRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyLibraDBForwardConfigResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ModifyLibraDBForwardConfigRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyLibraDBForwardConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8556,8 +8559,8 @@ export const modifyMaintainPeriodConfig: API.OperationMethod<
   ModifyMaintainPeriodConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ModifyMaintainPeriodConfigRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyMaintainPeriodConfigResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ModifyMaintainPeriodConfigRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyMaintainPeriodConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8573,8 +8576,8 @@ export const modifyParamTemplate: API.OperationMethod<
   ModifyParamTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ModifyParamTemplateRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyParamTemplateResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ModifyParamTemplateRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyParamTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8590,8 +8593,8 @@ export const modifyProxyDesc: API.OperationMethod<
   ModifyProxyDescError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<ModifyProxyDescRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyProxyDescResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ModifyProxyDescRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyProxyDescResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8607,7 +8610,7 @@ export const modifyProxyRwSplit: API.OperationMethod<
   ModifyProxyRwSplitError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ModifyProxyRwSplitRequest>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ModifyProxyRwSplitRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<ModifyProxyRwSplitResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8624,8 +8627,8 @@ export const modifyResourcePackageClusters: API.OperationMethod<
   ModifyResourcePackageClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<ModifyResourcePackageClustersRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyResourcePackageClustersResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<ModifyResourcePackageClustersRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyResourcePackageClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8641,8 +8644,8 @@ export const modifyResourcePackageName: API.OperationMethod<
   ModifyResourcePackageNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ModifyResourcePackageNameRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyResourcePackageNameResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ModifyResourcePackageNameRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyResourcePackageNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8658,8 +8661,8 @@ export const modifyResourcePackagesDeductionPriority: API.OperationMethod<
   ModifyResourcePackagesDeductionPriorityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4002, __c125, 2) as any as S.Schema<ModifyResourcePackagesDeductionPriorityRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ModifyResourcePackagesDeductionPriorityResponse>,
+  input: __S(4034, __c126, 2) as any as S.Schema<ModifyResourcePackagesDeductionPriorityRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ModifyResourcePackagesDeductionPriorityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8675,7 +8678,7 @@ export const modifyServerlessStrategy: API.OperationMethod<
   ModifyServerlessStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<ModifyServerlessStrategyRequest>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ModifyServerlessStrategyRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<ModifyServerlessStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8692,7 +8695,7 @@ export const modifySnapBackupCrossRegionConfig: API.OperationMethod<
   ModifySnapBackupCrossRegionConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ModifySnapBackupCrossRegionConfigRequest>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ModifySnapBackupCrossRegionConfigRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<ModifySnapBackupCrossRegionConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8709,7 +8712,7 @@ export const modifyVault: API.OperationMethod<
   ModifyVaultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ModifyVaultRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<ModifyVaultRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<ModifyVaultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8726,7 +8729,7 @@ export const modifyVipVport: API.OperationMethod<
   ModifyVipVportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<ModifyVipVportRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ModifyVipVportRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyVipVportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8743,7 +8746,7 @@ export const offlineCluster: API.OperationMethod<
   OfflineClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<OfflineClusterRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<OfflineClusterRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OfflineClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8760,7 +8763,7 @@ export const offlineInstance: API.OperationMethod<
   OfflineInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<OfflineInstanceRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<OfflineInstanceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OfflineInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8777,7 +8780,7 @@ export const offlineLibraDBCluster: API.OperationMethod<
   OfflineLibraDBClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<OfflineLibraDBClusterRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<OfflineLibraDBClusterRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OfflineLibraDBClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8794,8 +8797,8 @@ export const offlineLibraDBInstance: API.OperationMethod<
   OfflineLibraDBInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<OfflineLibraDBInstanceRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<OfflineLibraDBInstanceResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<OfflineLibraDBInstanceRequest>,
+  output: __S(4160, __c130, 0) as any as S.Schema<OfflineLibraDBInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8811,7 +8814,7 @@ export const openAIOptimizer: API.OperationMethod<
   OpenAIOptimizerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<OpenAIOptimizerRequest>,
+  input: __S(4448, __c139, 0) as any as S.Schema<OpenAIOptimizerRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<OpenAIOptimizerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8828,8 +8831,8 @@ export const openAuditService: API.OperationMethod<
   OpenAuditServiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<OpenAuditServiceRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<OpenAuditServiceResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<OpenAuditServiceRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<OpenAuditServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8845,7 +8848,7 @@ export const openClusterPasswordComplexity: API.OperationMethod<
   OpenClusterPasswordComplexityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<OpenClusterPasswordComplexityRequest>,
+  input: __S(4512, __c141, 0) as any as S.Schema<OpenClusterPasswordComplexityRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OpenClusterPasswordComplexityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8862,7 +8865,7 @@ export const openClusterReadOnlyInstanceGroupAccess: API.OperationMethod<
   OpenClusterReadOnlyInstanceGroupAccessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<OpenClusterReadOnlyInstanceGroupAccessRequest>,
+  input: __S(4544, __c142, 0) as any as S.Schema<OpenClusterReadOnlyInstanceGroupAccessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OpenClusterReadOnlyInstanceGroupAccessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8879,7 +8882,7 @@ export const openClusterTransparentEncrypt: API.OperationMethod<
   OpenClusterTransparentEncryptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<OpenClusterTransparentEncryptRequest>,
+  input: __S(4608, __c144, 0) as any as S.Schema<OpenClusterTransparentEncryptRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<OpenClusterTransparentEncryptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8896,7 +8899,7 @@ export const openReadOnlyInstanceExclusiveAccess: API.OperationMethod<
   OpenReadOnlyInstanceExclusiveAccessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<OpenReadOnlyInstanceExclusiveAccessRequest>,
+  input: __S(4640, __c145, 0) as any as S.Schema<OpenReadOnlyInstanceExclusiveAccessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OpenReadOnlyInstanceExclusiveAccessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8913,7 +8916,7 @@ export const openSSL: API.OperationMethod<
   OpenSSLError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<OpenSSLRequest>,
+  input: __S(4672, __c146, 0) as any as S.Schema<OpenSSLRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<OpenSSLResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8930,7 +8933,7 @@ export const openWan: API.OperationMethod<
   OpenWanError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<OpenWanRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<OpenWanRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OpenWanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8947,7 +8950,7 @@ export const pauseServerless: API.OperationMethod<
   PauseServerlessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<PauseServerlessRequest>,
+  input: __S(4736, __c148, 0) as any as S.Schema<PauseServerlessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PauseServerlessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8964,8 +8967,8 @@ export const refundResourcePackage: API.OperationMethod<
   RefundResourcePackageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<RefundResourcePackageRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<RefundResourcePackageResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<RefundResourcePackageRequest>,
+  output: __S(4769, __c149, 1) as any as S.Schema<RefundResourcePackageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8981,7 +8984,7 @@ export const reloadBalanceProxyNode: API.OperationMethod<
   ReloadBalanceProxyNodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ReloadBalanceProxyNodeRequest>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ReloadBalanceProxyNodeRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<ReloadBalanceProxyNodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8998,7 +9001,7 @@ export const removeClusterSlaveZone: API.OperationMethod<
   RemoveClusterSlaveZoneError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<RemoveClusterSlaveZoneRequest>,
+  input: __S(4832, __c151, 0) as any as S.Schema<RemoveClusterSlaveZoneRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RemoveClusterSlaveZoneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9015,8 +9018,8 @@ export const renewClusters: API.OperationMethod<
   RenewClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<RenewClustersRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<RenewClustersResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<RenewClustersRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<RenewClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9032,8 +9035,8 @@ export const renewLibraDBClusters: API.OperationMethod<
   RenewLibraDBClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<RenewLibraDBClustersRequest>,
-  output: __S(4865, __c152, 1) as any as S.Schema<RenewLibraDBClustersResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<RenewLibraDBClustersRequest>,
+  output: __S(4897, __c153, 1) as any as S.Schema<RenewLibraDBClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9049,7 +9052,7 @@ export const replayInstanceAuditLog: API.OperationMethod<
   ReplayInstanceAuditLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ReplayInstanceAuditLogRequest>,
+  input: __S(4992, __c156, 0) as any as S.Schema<ReplayInstanceAuditLogRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<ReplayInstanceAuditLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9066,8 +9069,8 @@ export const resetAccountPassword: API.OperationMethod<
   ResetAccountPasswordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<ResetAccountPasswordRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ResetAccountPasswordResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<ResetAccountPasswordRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ResetAccountPasswordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9083,8 +9086,8 @@ export const resetLibraDBClusterAccountPassword: API.OperationMethod<
   ResetLibraDBClusterAccountPasswordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ResetLibraDBClusterAccountPasswordRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<ResetLibraDBClusterAccountPasswordResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ResetLibraDBClusterAccountPasswordRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<ResetLibraDBClusterAccountPasswordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9100,7 +9103,7 @@ export const restartInstance: API.OperationMethod<
   RestartInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<RestartInstanceRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<RestartInstanceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RestartInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9117,8 +9120,8 @@ export const restartLibraDBInstance: API.OperationMethod<
   RestartLibraDBInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<RestartLibraDBInstanceRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<RestartLibraDBInstanceResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<RestartLibraDBInstanceRequest>,
+  output: __S(4160, __c130, 0) as any as S.Schema<RestartLibraDBInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9134,7 +9137,7 @@ export const resumeServerless: API.OperationMethod<
   ResumeServerlessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<ResumeServerlessRequest>,
+  input: __S(5152, __c161, 0) as any as S.Schema<ResumeServerlessRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResumeServerlessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9151,8 +9154,8 @@ export const revokeAccountPrivileges: API.OperationMethod<
   RevokeAccountPrivilegesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<RevokeAccountPrivilegesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<RevokeAccountPrivilegesResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<RevokeAccountPrivilegesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<RevokeAccountPrivilegesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9168,8 +9171,8 @@ export const rollBackCluster: API.OperationMethod<
   RollBackClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<RollBackClusterRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<RollBackClusterResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<RollBackClusterRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<RollBackClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9185,8 +9188,8 @@ export const rollbackToNewCluster: API.OperationMethod<
   RollbackToNewClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<RollbackToNewClusterRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<RollbackToNewClusterResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<RollbackToNewClusterRequest>,
+  output: __S(6304, __c197, 0) as any as S.Schema<RollbackToNewClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9202,8 +9205,8 @@ export const searchClusterDatabases: API.OperationMethod<
   SearchClusterDatabasesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<SearchClusterDatabasesRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<SearchClusterDatabasesResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<SearchClusterDatabasesRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<SearchClusterDatabasesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9219,8 +9222,8 @@ export const searchClusterTables: API.OperationMethod<
   SearchClusterTablesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<SearchClusterTablesRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<SearchClusterTablesResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<SearchClusterTablesRequest>,
+  output: __S(5377, __c168, 1) as any as S.Schema<SearchClusterTablesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9236,7 +9239,7 @@ export const setInstanceServerlessQuota: API.OperationMethod<
   SetInstanceServerlessQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<SetInstanceServerlessQuotaRequest>,
+  input: __S(5408, __c169, 0) as any as S.Schema<SetInstanceServerlessQuotaRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<SetInstanceServerlessQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9253,8 +9256,8 @@ export const setLibraDBClusterRenewFlag: API.OperationMethod<
   SetLibraDBClusterRenewFlagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<SetLibraDBClusterRenewFlagRequest>,
-  output: __S(5440, __c170, 0) as any as S.Schema<SetLibraDBClusterRenewFlagResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<SetLibraDBClusterRenewFlagRequest>,
+  output: __S(5472, __c171, 0) as any as S.Schema<SetLibraDBClusterRenewFlagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9270,8 +9273,8 @@ export const setRenewFlag: API.OperationMethod<
   SetRenewFlagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<SetRenewFlagRequest>,
-  output: __S(5440, __c170, 0) as any as S.Schema<SetRenewFlagResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<SetRenewFlagRequest>,
+  output: __S(5472, __c171, 0) as any as S.Schema<SetRenewFlagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9287,7 +9290,7 @@ export const startCLSDelivery: API.OperationMethod<
   StartCLSDeliveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<StartCLSDeliveryRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<StartCLSDeliveryRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<StartCLSDeliveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9304,7 +9307,7 @@ export const stopCLSDelivery: API.OperationMethod<
   StopCLSDeliveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<StopCLSDeliveryRequest>,
+  input: __S(5568, __c174, 0) as any as S.Schema<StopCLSDeliveryRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<StopCLSDeliveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9321,7 +9324,7 @@ export const switchClusterVpc: API.OperationMethod<
   SwitchClusterVpcError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<SwitchClusterVpcRequest>,
+  input: __S(5600, __c175, 0) as any as S.Schema<SwitchClusterVpcRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SwitchClusterVpcResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9338,8 +9341,8 @@ export const switchClusterZone: API.OperationMethod<
   SwitchClusterZoneError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<SwitchClusterZoneRequest>,
-  output: __S(5601, __c175, 1) as any as S.Schema<SwitchClusterZoneResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<SwitchClusterZoneRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<SwitchClusterZoneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9355,7 +9358,7 @@ export const switchProxyVpc: API.OperationMethod<
   SwitchProxyVpcError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<SwitchProxyVpcRequest>,
+  input: __S(5664, __c177, 0) as any as S.Schema<SwitchProxyVpcRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SwitchProxyVpcResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9372,8 +9375,8 @@ export const transferClusterPrepayToPostpay: API.OperationMethod<
   TransferClusterPrepayToPostpayError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<TransferClusterPrepayToPostpayRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<TransferClusterPrepayToPostpayResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<TransferClusterPrepayToPostpayRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<TransferClusterPrepayToPostpayResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9389,7 +9392,7 @@ export const transferClusterZone: API.OperationMethod<
   TransferClusterZoneError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<TransferClusterZoneRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<TransferClusterZoneRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<TransferClusterZoneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9406,8 +9409,8 @@ export const transferStoragePrepayToPostpay: API.OperationMethod<
   TransferStoragePrepayToPostpayError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<TransferStoragePrepayToPostpayRequest>,
-  output: __S(5761, __c180, 1) as any as S.Schema<TransferStoragePrepayToPostpayResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<TransferStoragePrepayToPostpayRequest>,
+  output: __S(5793, __c181, 1) as any as S.Schema<TransferStoragePrepayToPostpayResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9423,8 +9426,8 @@ export const unbindClusterResourcePackages: API.OperationMethod<
   UnbindClusterResourcePackagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<UnbindClusterResourcePackagesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UnbindClusterResourcePackagesResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<UnbindClusterResourcePackagesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UnbindClusterResourcePackagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9440,7 +9443,7 @@ export const upgradeClusterVersion: API.OperationMethod<
   UpgradeClusterVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<UpgradeClusterVersionRequest>,
+  input: __S(5856, __c183, 0) as any as S.Schema<UpgradeClusterVersionRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<UpgradeClusterVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9457,7 +9460,7 @@ export const upgradeInstance: API.OperationMethod<
   UpgradeInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<UpgradeInstanceRequest>,
+  input: __S(5888, __c184, 0) as any as S.Schema<UpgradeInstanceRequest>,
   output: __S(3328, __c104, 0) as any as S.Schema<UpgradeInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9474,7 +9477,7 @@ export const upgradeProxy: API.OperationMethod<
   UpgradeProxy_Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<UpgradeProxyRequest>,
+  input: __S(5920, __c185, 0) as any as S.Schema<UpgradeProxyRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<UpgradeProxyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9491,7 +9494,7 @@ export const upgradeProxyVersion: API.OperationMethod<
   UpgradeProxyVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<UpgradeProxyVersionRequest>,
+  input: __S(5952, __c186, 0) as any as S.Schema<UpgradeProxyVersionRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<UpgradeProxyVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9633,7 +9636,7 @@ function __c8(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           DbType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -9652,7 +9655,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -9667,8 +9670,8 @@ function __c9(j: number): any {
         S.Struct({
           PrivilegeStatements: S.optional(S.NullOr(__S(64, __c2, 0))),
           GlobalPrivileges: S.optional(S.NullOr(__S(64, __c2, 0))),
-          DatabasePrivileges: S.optional(S.NullOr(__S(7457, __c233, 1))),
-          TablePrivileges: S.optional(S.NullOr(__S(7459, __c233, 3))),
+          DatabasePrivileges: S.optional(S.NullOr(__S(7489, __c234, 1))),
+          TablePrivileges: S.optional(S.NullOr(__S(7491, __c234, 3))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLibraDBClusterAccountAllPrivilegesResponse" });
@@ -9801,7 +9804,7 @@ function __c14(j: number): any {
           MaintainStartTime: S.optional(S.Number),
           MaintainWeekDays: S.optional(__S(64, __c2, 0)),
           NodeList: S.optional(__S(64, __c2, 0)),
-          InstanceTasks: S.optional(__S(8769, __c274, 1)),
+          InstanceTasks: S.optional(__S(8801, __c275, 1)),
         }),
       ).annotate({ identifier: "InstanceSet" });
     case 2:
@@ -9824,10 +9827,10 @@ function __c14(j: number): any {
           UsedStorage: S.optional(S.Number),
           Vip: S.optional(S.String),
           Vport: S.optional(S.Number),
-          RoAddr: S.optional(__S(8673, __c271, 1)),
+          RoAddr: S.optional(__S(8705, __c272, 1)),
           CynosVersion: S.optional(S.String),
           IsFreeze: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           MasterZone: S.optional(S.String),
           InstanceSet: S.optional(__S(450, __c14, 2)),
           PayMode: S.optional(S.Number),
@@ -9872,7 +9875,7 @@ function __c16(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -9894,7 +9897,7 @@ function __c16(j: number): any {
           DbVersion: S.optional(S.String),
           InstanceNum: S.optional(S.Number),
           IsFreeze: S.optional(S.String),
-          NetAddrs: S.optional(__S(9409, __c294, 1)),
+          NetAddrs: S.optional(__S(9441, __c295, 1)),
           PayMode: S.optional(S.Number),
           PeriodEndTime: S.optional(S.String),
           ProjectID: S.optional(S.Number),
@@ -9904,7 +9907,7 @@ function __c16(j: number): any {
           StatusDesc: S.optional(S.String),
           Storage: S.optional(S.Number),
           SubnetId: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           Uin: S.optional(S.String),
           Vip: S.optional(S.String),
           VpcId: S.optional(S.String),
@@ -10134,8 +10137,8 @@ function __c22(j: number): any {
           SubnetId: S.optional(S.NullOr(S.String)),
           Vip: S.optional(S.NullOr(S.String)),
           Vport: S.optional(S.NullOr(S.Number)),
-          InstanceNetInfo: S.optional(S.NullOr(__S(8864, __c277, 0))),
-          ResourceTags: S.optional(S.NullOr(__S(6305, __c197, 1))),
+          InstanceNetInfo: S.optional(S.NullOr(__S(8896, __c278, 0))),
+          ResourceTags: S.optional(S.NullOr(__S(6337, __c198, 1))),
           NodeInfo: S.optional(__S(706, __c22, 2)),
           NodeCount: S.optional(S.Number),
           AnalysisUpgradeVersionInfo: S.optional(S.NullOr(__S(480, __c15, 0))),
@@ -10311,7 +10314,7 @@ function __c27(j: number): any {
           MatchValue: S.optional(S.String),
           IsFunc: S.optional(S.Boolean),
           Func: S.optional(S.String),
-          ModifiableInfo: S.optional(__S(9248, __c289, 0)),
+          ModifiableInfo: S.optional(__S(9280, __c290, 0)),
           FuncPattern: S.optional(S.String),
         }),
       ).annotate({ identifier: "ParamDetail" });
@@ -10339,7 +10342,7 @@ function __c28(j: number): any {
         S.Struct({
           EngineVersions: S.optional(__S(64, __c2, 0)),
           TemplateNames: S.optional(__S(64, __c2, 0)),
-          TemplateIds: S.optional(__S(4192, __c131, 0)),
+          TemplateIds: S.optional(__S(4224, __c132, 0)),
           DbModes: S.optional(__S(64, __c2, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -10413,7 +10416,7 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Groups: S.optional(__S(9603, __c300, 3)),
+          Groups: S.optional(__S(9635, __c301, 3)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
@@ -10505,7 +10508,7 @@ function __c31(j: number): any {
           WeightMode: S.optional(S.String),
           FailOver: S.optional(S.String),
           AutoAddRo: S.optional(S.String),
-          InstanceWeights: S.optional(__S(6625, __c207, 1)),
+          InstanceWeights: S.optional(__S(6657, __c208, 1)),
           OpenRw: S.optional(S.String),
           RwType: S.optional(S.String),
           TransSplit: S.optional(S.Boolean),
@@ -10531,8 +10534,8 @@ function __c31(j: number): any {
           ProxyGroupRwInfo: S.optional(__S(996, __c31, 4)),
           ProxyNodes: S.optional(S.NullOr(__S(1025, __c32, 1))),
           ConnectionPool: S.optional(__S(997, __c31, 5)),
-          NetAddrInfos: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          NetAddrInfos: S.optional(S.NullOr(__S(9441, __c295, 1))),
+          Tasks: S.optional(__S(8801, __c275, 1)),
         }),
       ).annotate({ identifier: "ProxyGroupInfo" });
     case 7:
@@ -10582,7 +10585,7 @@ function __c33(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "DescribeProxyNodes" }),
@@ -10668,7 +10671,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VaultId: S.String,
-          BackupIds: S.optional(__S(4192, __c131, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
           ClusterId: S.optional(S.String),
           BackupNames: S.optional(__S(64, __c2, 0)),
           FileNames: S.optional(__S(64, __c2, 0)),
@@ -10715,11 +10718,11 @@ function __c37(j: number): any {
           FileSize: S.optional(S.Number),
           BackupTime: S.optional(S.String),
           RedoLogId: S.optional(S.Number),
-          RedoCrossRegions: S.optional(__S(8161, __c255, 1)),
+          RedoCrossRegions: S.optional(__S(8193, __c256, 1)),
           Status: S.optional(S.String),
           StartTime: S.optional(S.String),
           FinishTime: S.optional(S.String),
-          VaultInfos: S.optional(__S(8163, __c255, 3)),
+          VaultInfos: S.optional(__S(8195, __c256, 3)),
           CopyStatus: S.optional(S.String),
           EncryptKeyId: S.optional(S.String),
           EncryptRegion: S.optional(S.String),
@@ -10950,7 +10953,7 @@ function __c43(j: number): any {
         S.Struct({
           ClusterId: S.String,
           DstZone: S.String,
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -11046,7 +11049,7 @@ function __c45(j: number): any {
           DbVersion: S.optional(S.String),
           DbMode: S.optional(S.String),
           ClusterStatus: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
         }),
       ).annotate({ identifier: "SaveBackupClusterInfo" });
     case 4:
@@ -11083,7 +11086,7 @@ function __c46(j: number): any {
           Zone: S.optional(S.String),
           StockCount: S.optional(S.Number),
           HasStock: S.optional(S.Boolean),
-          SlaveZoneStockInfos: S.optional(__S(10049, __c314, 1)),
+          SlaveZoneStockInfos: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "ServerlessZoneStockInfo" });
     case 2:
@@ -11309,7 +11312,7 @@ function __c52(j: number): any {
         S.Struct({
           StartTimeBegin: S.optional(S.String),
           StartTimeEnd: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -11449,8 +11452,8 @@ function __c52(j: number): any {
           OldSlaveZone: S.optional(S.NullOr(__S(64, __c2, 0))),
           NewMasterZone: S.optional(S.String),
           NewSlaveZone: S.optional(S.NullOr(__S(64, __c2, 0))),
-          NewSlaveZoneAttr: S.optional(__S(8705, __c272, 1)),
-          OldSlaveZoneAttr: S.optional(__S(8705, __c272, 1)),
+          NewSlaveZoneAttr: S.optional(__S(8737, __c273, 1)),
+          OldSlaveZoneAttr: S.optional(__S(8737, __c273, 1)),
         }),
       ).annotate({ identifier: "ClusterSlaveData" });
     case 16:
@@ -11463,7 +11466,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
-          ModifyInstanceParamList: S.optional(__S(6945, __c217, 1)),
+          ModifyInstanceParamList: S.optional(__S(6977, __c218, 1)),
         }),
       ).annotate({ identifier: "BizTaskModifyInstanceParam" });
     case 18:
@@ -11472,7 +11475,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.optional(S.String),
-          ClusterParamList: S.optional(__S(6945, __c217, 1)),
+          ClusterParamList: S.optional(__S(6977, __c218, 1)),
           ModifyInstanceParams: S.optional(__S(1682, __c52, 18)),
         }),
       ).annotate({ identifier: "BizTaskModifyParamsData" });
@@ -11550,7 +11553,7 @@ function __c52(j: number): any {
           SwitchClusterLogBin: S.optional(S.NullOr(__S(1680, __c52, 16))),
           ModifyInstanceParamsData: S.optional(S.NullOr(__S(1683, __c52, 19))),
           TaskMaintainInfo: S.optional(__S(1684, __c52, 20)),
-          InstanceCLSDeliveryInfos: S.optional(__S(9729, __c304, 1)),
+          InstanceCLSDeliveryInfos: S.optional(__S(9761, __c305, 1)),
           TaskProgressInfo: S.optional(__S(1685, __c52, 21)),
           GdnTaskInfo: S.optional(__S(1686, __c52, 22)),
           VaultId: S.optional(S.String),
@@ -11694,7 +11697,7 @@ function __c56(j: number): any {
           Status: S.optional(S.String),
           BackupSaveSeconds: S.optional(S.Number),
           LockedTime: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           VaultRegion: S.optional(S.String),
           AutoCopyConfigs: S.optional(__S(1794, __c56, 2)),
         }),
@@ -11795,7 +11798,7 @@ function __c59(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -11982,7 +11985,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           DbTablePrivileges: __S(64, __c2, 0),
           DbTables: __S(2081, __c65, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -12179,7 +12182,7 @@ function __c73(j: number): any {
         S.Struct({
           ClusterId: S.String,
           DbType: S.optional(S.String),
-          IsolateReasonTypes: S.optional(__S(4192, __c131, 0)),
+          IsolateReasonTypes: S.optional(__S(4224, __c132, 0)),
           IsolateReason: S.optional(S.String),
           SaveBackup: S.optional(S.Boolean),
           ImmediateRecycleRo: S.optional(S.Boolean),
@@ -12208,7 +12211,7 @@ function __c75(j: number): any {
           ClusterId: S.String,
           InstanceIdList: __S(64, __c2, 0),
           DbType: S.optional(S.String),
-          IsolateReasonTypes: S.optional(__S(4192, __c131, 0)),
+          IsolateReasonTypes: S.optional(__S(4224, __c132, 0)),
           IsolateReason: S.optional(S.String),
           SaveBackup: S.optional(S.Boolean),
           ImmediateRecycleRo: S.optional(S.Boolean),
@@ -12223,7 +12226,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          IsolateReasonTypes: S.optional(__S(4192, __c131, 0)),
+          IsolateReasonTypes: S.optional(__S(4224, __c132, 0)),
           IsolateReason: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12248,7 +12251,7 @@ function __c77(j: number): any {
           ClusterId: S.String,
           InstanceIdList: __S(64, __c2, 0),
           ForceIsolate: S.optional(S.Boolean),
-          IsolateReasonTypes: S.optional(__S(4192, __c131, 0)),
+          IsolateReasonTypes: S.optional(__S(4224, __c132, 0)),
           IsolateReason: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12292,7 +12295,7 @@ function __c79(j: number): any {
         S.Struct({
           ClusterId: S.String,
           NewHost: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "ModifyAccountHost" }),
@@ -12315,7 +12318,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           AccountParams: __S(2561, __c80, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12330,10 +12333,10 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           GlobalPrivileges: S.optional(__S(64, __c2, 0)),
-          DatabasePrivileges: S.optional(__S(7457, __c233, 1)),
-          TablePrivileges: S.optional(__S(7459, __c233, 3)),
+          DatabasePrivileges: S.optional(__S(7489, __c234, 1)),
+          TablePrivileges: S.optional(__S(7491, __c234, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -12376,7 +12379,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RuleTemplateIds: __S(64, __c2, 0),
-          RuleFilters: S.optional(__S(5313, __c166, 1)),
+          RuleFilters: S.optional(__S(5345, __c167, 1)),
           RuleTemplateName: S.optional(S.String),
           Description: S.optional(S.String),
           AlarmLevel: S.optional(S.Number),
@@ -12401,7 +12404,7 @@ function __c85(j: number): any {
           LogExpireDay: S.optional(S.Number),
           HighLogExpireDay: S.optional(S.Number),
           AuditAll: S.optional(S.Boolean),
-          AuditRuleFilters: S.optional(__S(7745, __c242, 1)),
+          AuditRuleFilters: S.optional(__S(7777, __c243, 1)),
           RuleTemplateIds: S.optional(__S(64, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12422,14 +12425,14 @@ function __c86(j: number): any {
           BackupIntervalTime: S.optional(S.Number),
           ReserveDuration: S.optional(S.Number),
           BackupTriggerStrategy: S.optional(S.String),
-          AutoCopyVaults: S.optional(__S(6017, __c188, 1)),
+          AutoCopyVaults: S.optional(__S(6049, __c189, 1)),
         }),
       ).annotate({ identifier: "SnapshotBackupConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           SparseBackupSwitch: S.optional(S.String),
-          SparseBackupConfigInfos: S.optional(__S(7845, __c245, 5)),
+          SparseBackupConfigInfos: S.optional(__S(7877, __c246, 5)),
         }),
       ).annotate({ identifier: "SparseBackupConfig" });
     case 2:
@@ -12441,7 +12444,7 @@ function __c86(j: number): any {
           ReserveDuration: S.optional(S.Number),
           BackupFreq: S.optional(__S(64, __c2, 0)),
           BackupType: S.optional(S.String),
-          LogicBackupConfig: S.optional(__S(7840, __c245, 0)),
+          LogicBackupConfig: S.optional(__S(7872, __c246, 0)),
           DeleteAutoLogicBackup: S.optional(S.Boolean),
           SnapshotSecondaryBackupConfig: S.optional(__S(2752, __c86, 0)),
           SparseBackupConfig: S.optional(__S(2753, __c86, 1)),
@@ -12461,7 +12464,7 @@ function __c87(j: number): any {
           LimitType: S.String,
           VpcComparisonSymbol: S.optional(S.String),
           IpComparisonSymbol: S.optional(S.String),
-          LimitVpcs: S.optional(__S(7937, __c248, 1)),
+          LimitVpcs: S.optional(__S(7969, __c249, 1)),
           LimitIps: S.optional(__S(64, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12482,7 +12485,7 @@ function __c88(j: number): any {
           LimitType: S.String,
           VpcComparisonSymbol: S.optional(S.String),
           IpComparisonSymbol: S.optional(S.String),
-          LimitVpcs: S.optional(__S(7937, __c248, 1)),
+          LimitVpcs: S.optional(__S(7969, __c249, 1)),
           LimitIps: S.optional(__S(64, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12516,7 +12519,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          BinlogConfig: __S(8288, __c259, 0),
+          BinlogConfig: __S(8320, __c260, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "ModifyBinlogConfig" }),
@@ -12545,7 +12548,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          AutoCopyVaults: S.optional(__S(6017, __c188, 1)),
+          AutoCopyVaults: S.optional(__S(6049, __c189, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -12564,9 +12567,9 @@ function __c93(j: number): any {
         S.Struct({
           ClusterId: S.String,
           DbName: S.String,
-          NewUserHostPrivileges: S.optional(__S(6113, __c191, 1)),
+          NewUserHostPrivileges: S.optional(__S(6145, __c192, 1)),
           Description: S.optional(S.String),
-          OldUserHostPrivileges: S.optional(__S(6113, __c191, 1)),
+          OldUserHostPrivileges: S.optional(__S(6145, __c192, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "ModifyClusterDatabase" }),
@@ -12640,7 +12643,7 @@ function __c98(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          ParamList: __S(6337, __c198, 1),
+          ParamList: __S(6369, __c199, 1),
           IsInMaintainPeriod: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12651,6 +12654,7 @@ function __c98(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AsyncRequestId: S.optional(S.String),
+          TaskId: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyClusterParamResponse" });
@@ -12691,7 +12695,7 @@ function __c100(j: number): any {
           PolicyStartTime: S.optional(S.String),
           PolicyEndTime: S.optional(S.String),
           PeriodType: S.optional(S.String),
-          PeriodConfig: S.optional(__S(4192, __c131, 0)),
+          PeriodConfig: S.optional(__S(4224, __c132, 0)),
           MinCpu: S.optional(S.Number),
           MaxCpu: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -12837,8 +12841,8 @@ function __c108(j: number): any {
         S.Struct({
           ClusterId: S.String,
           InstanceIds: S.optional(__S(64, __c2, 0)),
-          ClusterParamList: S.optional(__S(6945, __c217, 1)),
-          InstanceParamList: S.optional(__S(6945, __c217, 1)),
+          ClusterParamList: S.optional(__S(6977, __c218, 1)),
+          InstanceParamList: S.optional(__S(6977, __c218, 1)),
           IsInMaintainPeriod: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12848,6 +12852,18 @@ function __c108(j: number): any {
   }
 }
 function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.Number),
+          FlowId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyInstanceParamResponse" });
+  }
+}
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12866,7 +12882,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "ModifyInstanceUpgradeLimitDaysRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12886,13 +12902,13 @@ function __c110(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterAccountDescriptionRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           NewHost: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -12905,16 +12921,16 @@ function __c111(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterAccountHostRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           GlobalPrivileges: S.optional(__S(64, __c2, 0)),
-          DatabasePrivileges: S.optional(__S(7457, __c233, 1)),
-          TablePrivileges: S.optional(__S(7459, __c233, 3)),
+          DatabasePrivileges: S.optional(__S(7489, __c234, 1)),
+          TablePrivileges: S.optional(__S(7491, __c234, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -12926,7 +12942,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterAccountPrivilegeRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12949,13 +12965,13 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "LibraDBClusterSrcInfo" });
     case 1:
-      return S.Array(__S(3616, __c113, 0));
+      return S.Array(__S(3648, __c114, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
           InstanceId: S.String,
-          SrcInfo: S.optional(__S(3617, __c113, 1)),
+          SrcInfo: S.optional(__S(3649, __c114, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -12967,7 +12983,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterDataSourceRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12985,7 +13001,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterNameRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13010,12 +13026,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterProjectResponse" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DatabaseTables: S.optional(__S(7332, __c229, 4)),
+          DatabaseTables: S.optional(__S(7364, __c230, 4)),
         }),
       ).annotate({ identifier: "MigrateOpt" });
     case 1:
@@ -13025,18 +13041,18 @@ function __c116(j: number): any {
           SrcClusterId: S.optional(S.NullOr(S.String)),
           SrcInstanceId: S.optional(S.NullOr(S.String)),
           ReplicationJobId: S.optional(S.NullOr(S.String)),
-          MigrateObjects: S.optional(S.NullOr(__S(3712, __c116, 0))),
+          MigrateObjects: S.optional(S.NullOr(__S(3744, __c117, 0))),
         }),
       ).annotate({ identifier: "ReplicationObject" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
           InstanceId: S.String,
           ForceDefaultMapRule: S.optional(S.String),
-          Objects: S.optional(__S(3714, __c116, 2)),
+          Objects: S.optional(__S(3746, __c117, 2)),
           AutoMapRules: S.optional(__S(417, __c13, 1)),
           RefreshMapping: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -13050,7 +13066,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBClusterReplicationObjectRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13062,7 +13078,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CloseWanRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13081,7 +13097,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ModifyLibraDBForwardConfigRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13101,7 +13117,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ModifyMaintainPeriodConfigRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13109,7 +13125,7 @@ function __c120(j: number): any {
           TemplateId: S.Number,
           TemplateName: S.optional(S.String),
           TemplateDescription: S.optional(S.String),
-          ParamList: S.optional(__S(6945, __c217, 1)),
+          ParamList: S.optional(__S(6977, __c218, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "ModifyParamTemplate" }),
@@ -13117,7 +13133,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ModifyParamTemplateRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13130,7 +13146,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "ModifyProxyDescRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13140,7 +13156,7 @@ function __c122(j: number): any {
           ConsistencyType: S.optional(S.String),
           ConsistencyTimeOut: S.optional(S.String),
           WeightMode: S.optional(S.String),
-          InstanceWeights: S.optional(__S(6625, __c207, 1)),
+          InstanceWeights: S.optional(__S(6657, __c208, 1)),
           FailOver: S.optional(S.String),
           AutoAddRo: S.optional(S.String),
           OpenRw: S.optional(S.String),
@@ -13161,7 +13177,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "ModifyProxyRwSplitRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13180,7 +13196,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "ModifyResourcePackageClustersRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13198,7 +13214,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ModifyResourcePackageNameRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13208,13 +13224,13 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "PackagePriority" });
     case 1:
-      return S.Array(__S(4000, __c125, 0));
+      return S.Array(__S(4032, __c126, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           PackageType: S.String,
           ClusterId: S.String,
-          DeductionPriorities: __S(4001, __c125, 1),
+          DeductionPriorities: __S(4033, __c126, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -13226,7 +13242,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "ModifyResourcePackagesDeductionPriorityRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13256,7 +13272,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ModifyServerlessStrategyRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13276,7 +13292,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "ModifySnapBackupCrossRegionConfigRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13294,7 +13310,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ActivateLibraDBInstanceRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13305,13 +13321,13 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ActivateLibraDBInstanceResponse" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           VaultId: S.optional(S.String),
-          BackupIds: S.optional(__S(4192, __c131, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "CopyBackupToVault" }),
@@ -13319,13 +13335,13 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CopyBackupToVaultRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13345,7 +13361,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ModifyVaultRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13361,7 +13377,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ModifyVipVportRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13372,7 +13388,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "OfflineClusterRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13384,7 +13400,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "OfflineInstanceRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13397,7 +13413,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "OfflineLibraDBClusterRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13411,7 +13427,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "OfflineLibraDBInstanceRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13423,7 +13439,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "OpenAIOptimizerRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13440,7 +13456,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "OpenAuditServiceRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13463,7 +13479,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "OpenClusterPasswordComplexityRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13482,7 +13498,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "OpenClusterReadOnlyInstanceGroupAccessRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13500,7 +13516,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "CopyClusterPasswordComplexityRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13521,7 +13537,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "OpenClusterTransparentEncryptRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13543,7 +13559,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "OpenReadOnlyInstanceExclusiveAccessRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13557,7 +13573,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "OpenSSLRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13569,7 +13585,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "OpenWanRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13581,7 +13597,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "PauseServerlessRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13601,7 +13617,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "RefundResourcePackageResponse" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13615,7 +13631,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ReloadBalanceProxyNodeRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13629,7 +13645,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "RemoveClusterSlaveZoneRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13654,7 +13670,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "RenewClustersResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13681,19 +13697,19 @@ function __c152(j: number): any {
       ).annotate({ identifier: "RenewLibraDBClustersResponse" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Accounts: __S(4929, __c154, 1),
+          Accounts: __S(4961, __c155, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateAccounts" })),
       ).annotate({ identifier: "CreateAccountsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13707,10 +13723,10 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "NewAccount" });
     case 1:
-      return S.Array(__S(4928, __c154, 0));
+      return S.Array(__S(4960, __c155, 0));
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13730,7 +13746,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ReplayInstanceAuditLogRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13746,7 +13762,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "ResetAccountPasswordRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13767,7 +13783,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ResetLibraDBClusterAccountPasswordRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13778,7 +13794,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "RestartInstanceRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13791,7 +13807,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "RestartLibraDBInstanceRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13804,13 +13820,13 @@ function __c160(j: number): any {
       ).annotate({ identifier: "ResumeServerlessRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           DbTablePrivileges: __S(64, __c2, 0),
           DbTables: __S(2081, __c65, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -13824,7 +13840,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "RevokeAccountPrivilegesRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13843,7 +13859,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "RollBackClusterRequest" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13856,7 +13872,7 @@ function __c163(j: number): any {
           RollbackId: S.optional(S.Number),
           ExpectTime: S.optional(S.String),
           AutoVoucher: S.optional(S.Number),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           DbMode: S.optional(S.String),
           MinCpu: S.optional(S.Number),
           MaxCpu: S.optional(S.Number),
@@ -13864,9 +13880,9 @@ function __c163(j: number): any {
           AutoPauseDelay: S.optional(S.Number),
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           AlarmPolicyIds: S.optional(__S(64, __c2, 0)),
-          ClusterParams: S.optional(__S(6337, __c198, 1)),
+          ClusterParams: S.optional(__S(6369, __c199, 1)),
           ParamTemplateId: S.optional(S.Number),
-          InstanceInitInfos: S.optional(__S(6209, __c194, 1)),
+          InstanceInitInfos: S.optional(__S(6241, __c195, 1)),
           DealMode: S.optional(S.Number),
           PayMode: S.optional(S.Number),
           TimeSpan: S.optional(S.Number),
@@ -13887,7 +13903,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "RollbackToNewClusterRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13909,7 +13925,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "SearchClusterDatabasesResponse" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13919,7 +13935,7 @@ function __c165(j: number): any {
           EndTime: S.String,
           Order: S.optional(S.String),
           OrderBy: S.optional(S.String),
-          LogFilter: S.optional(__S(5313, __c166, 1)),
+          LogFilter: S.optional(__S(5345, __c167, 1)),
           ColumnFilter: S.optional(__S(64, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -13935,7 +13951,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "CreateAuditLogFileResponse" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13946,10 +13962,10 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "InstanceAuditLogFilter" });
     case 1:
-      return S.Array(__S(5312, __c166, 0));
+      return S.Array(__S(5344, __c167, 0));
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13966,19 +13982,19 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Tables: S.optional(__S(5985, __c187, 1)),
+          Tables: S.optional(__S(6017, __c188, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchClusterTablesResponse" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          ServerlessQuotaConfigs: S.optional(__S(6241, __c195, 1)),
+          ServerlessQuotaConfigs: S.optional(__S(6273, __c196, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -13990,7 +14006,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "SetInstanceServerlessQuotaRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14008,7 +14024,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "SetLibraDBClusterRenewFlagRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14019,7 +14035,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "SetLibraDBClusterRenewFlagResponse" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14031,7 +14047,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "SetRenewFlagRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14047,7 +14063,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "StartCLSDeliveryRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14061,7 +14077,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "StopCLSDeliveryRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14077,7 +14093,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "SwitchClusterVpcRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14091,17 +14107,9 @@ function __c175(j: number): any {
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "SwitchClusterZone" }),
         ),
       ).annotate({ identifier: "SwitchClusterZoneRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.Number),
-          FlowId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SwitchClusterZoneResponse" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14116,7 +14124,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "SwitchProxyVpcRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14144,12 +14152,12 @@ function __c177(j: number): any {
       ).annotate({ identifier: "TransferClusterPrepayToPostpayResponse" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RuleFilters: __S(5313, __c166, 1),
+          RuleFilters: __S(5345, __c167, 1),
           RuleTemplateName: S.String,
           Description: S.optional(S.String),
           AlarmLevel: S.optional(S.Number),
@@ -14172,7 +14180,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "CreateAuditRuleTemplateResponse" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14182,7 +14190,7 @@ function __c179(j: number): any {
           MaxLag: S.Number,
           TransferType: S.String,
           DstSlaveZone: S.optional(S.String),
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "TransferClusterZone" }),
@@ -14190,7 +14198,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "TransferClusterZoneRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14217,7 +14225,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "TransferStoragePrepayToPostpayResponse" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14235,7 +14243,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "UnbindClusterResourcePackagesRequest" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14250,7 +14258,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "UpgradeClusterVersionRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14265,13 +14273,13 @@ function __c183(j: number): any {
           DbType: S.optional(S.String),
           DealMode: S.optional(S.Number),
           UpgradeMode: S.optional(S.String),
-          UpgradeProxy: S.optional(__S(6912, __c216, 0)),
+          UpgradeProxy: S.optional(__S(6944, __c217, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "UpgradeInstance" })),
       ).annotate({ identifier: "UpgradeInstanceRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14283,7 +14291,7 @@ function __c184(j: number): any {
           ProxyGroupId: S.optional(S.String),
           ReloadBalance: S.optional(S.String),
           IsInMaintainPeriod: S.optional(S.String),
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
           IsRollUpgrade: S.optional(S.String),
           RollUpgradeWaitingTime: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14291,7 +14299,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "UpgradeProxyRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14308,7 +14316,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "UpgradeProxyVersionRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14316,15 +14324,15 @@ function __c186(j: number): any {
           ClusterId: S.String,
           BackupType: S.optional(S.String),
           BackupDatabases: S.optional(__S(64, __c2, 0)),
-          BackupTables: S.optional(__S(5985, __c187, 1)),
+          BackupTables: S.optional(__S(6017, __c188, 1)),
           BackupName: S.optional(S.String),
-          Vaults: S.optional(__S(6017, __c188, 1)),
+          Vaults: S.optional(__S(6049, __c189, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateBackup" })),
       ).annotate({ identifier: "CreateBackupRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14334,10 +14342,10 @@ function __c187(j: number): any {
         }),
       ).annotate({ identifier: "DatabaseTables" });
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6016, __c188, 0));
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14347,10 +14355,10 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "CreateBackupVaultItem" });
     case 1:
-      return S.Array(__S(6016, __c188, 0));
+      return S.Array(__S(6048, __c189, 0));
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14365,12 +14373,12 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "CLSInfo" });
     case 1:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          CLSInfoList: __S(6049, __c189, 1),
+          CLSInfoList: __S(6081, __c190, 1),
           LogType: S.optional(S.String),
           IsInMaintainPeriod: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14380,7 +14388,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "CreateCLSDeliveryRequest" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14389,7 +14397,7 @@ function __c190(j: number): any {
           DbName: S.String,
           CharacterSet: S.String,
           CollateRule: S.String,
-          UserHostPrivileges: S.optional(__S(6113, __c191, 1)),
+          UserHostPrivileges: S.optional(__S(6145, __c192, 1)),
           Description: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -14398,7 +14406,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "CreateClusterDatabaseRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14410,10 +14418,10 @@ function __c191(j: number): any {
         }),
       ).annotate({ identifier: "UserHostPrivilege" });
     case 1:
-      return S.Array(__S(6112, __c191, 0));
+      return S.Array(__S(6144, __c192, 0));
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14427,7 +14435,7 @@ function __c192(j: number): any {
           PeriodType: S.String,
           MinCpu: S.optional(S.Number),
           MaxCpu: S.optional(S.Number),
-          PeriodConfig: S.optional(__S(4192, __c131, 0)),
+          PeriodConfig: S.optional(__S(4224, __c132, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -14446,7 +14454,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "CreateClusterPeriodScalePolicyResponse" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14457,7 +14465,7 @@ function __c193(j: number): any {
           OpenConnectionPool: S.optional(S.String),
           ConnectionPoolTimeOut: S.optional(S.Number),
           Description: S.optional(S.String),
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
           ProxyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProxyConfig" });
@@ -14491,7 +14499,7 @@ function __c193(j: number): any {
           AutoVoucher: S.optional(S.Number),
           HaCount: S.optional(S.Number),
           OrderSource: S.optional(S.String),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           DbMode: S.optional(S.String),
           MinCpu: S.optional(S.Number),
           MaxCpu: S.optional(S.Number),
@@ -14500,26 +14508,26 @@ function __c193(j: number): any {
           StoragePayMode: S.optional(S.Number),
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           AlarmPolicyIds: S.optional(__S(64, __c2, 0)),
-          ClusterParams: S.optional(__S(6337, __c198, 1)),
+          ClusterParams: S.optional(__S(6369, __c199, 1)),
           DealMode: S.optional(S.Number),
           ParamTemplateId: S.optional(S.Number),
           SlaveZone: S.optional(S.String),
-          InstanceInitInfos: S.optional(__S(6209, __c194, 1)),
+          InstanceInitInfos: S.optional(__S(6241, __c195, 1)),
           GdnId: S.optional(S.String),
-          ProxyConfig: S.optional(__S(6176, __c193, 0)),
+          ProxyConfig: S.optional(__S(6208, __c194, 0)),
           AutoArchive: S.optional(S.String),
           AutoArchiveDelayHours: S.optional(S.Number),
           ClusterLevel: S.optional(S.String),
           CynosVersion: S.optional(S.String),
           SyncWay: S.optional(S.String),
           SemiSyncTimeout: S.optional(S.Number),
-          ServerlessQuotaConfigs: S.optional(__S(6241, __c195, 1)),
+          ServerlessQuotaConfigs: S.optional(__S(6273, __c196, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateClusters" })),
       ).annotate({ identifier: "CreateClustersRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14536,10 +14544,10 @@ function __c194(j: number): any {
         }),
       ).annotate({ identifier: "InstanceInitInfo" });
     case 1:
-      return S.Array(__S(6208, __c194, 0));
+      return S.Array(__S(6240, __c195, 0));
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14550,10 +14558,10 @@ function __c195(j: number): any {
         }),
       ).annotate({ identifier: "ServerlessQuotaConfig" });
     case 1:
-      return S.Array(__S(6240, __c195, 0));
+      return S.Array(__S(6272, __c196, 0));
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14568,7 +14576,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "CreateClustersResponse" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14578,10 +14586,10 @@ function __c197(j: number): any {
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
-      return S.Array(__S(6304, __c197, 0));
+      return S.Array(__S(6336, __c198, 0));
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14592,10 +14600,10 @@ function __c198(j: number): any {
         }),
       ).annotate({ identifier: "ParamItem" });
     case 1:
-      return S.Array(__S(6336, __c198, 0));
+      return S.Array(__S(6368, __c199, 0));
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14621,7 +14629,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "AddClusterSlaveZoneResponse" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14634,7 +14642,7 @@ function __c200(j: number): any {
         }),
       ).annotate({ identifier: "IntegrateInstanceInfo" });
     case 1:
-      return S.Array(__S(6400, __c200, 0));
+      return S.Array(__S(6432, __c201, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14642,7 +14650,7 @@ function __c200(j: number): any {
           Cpu: S.optional(S.Number),
           Mem: S.optional(S.Number),
           Description: S.optional(S.String),
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
         }),
       ).annotate({ identifier: "ProxyConfigInfo" });
     case 3:
@@ -14653,7 +14661,7 @@ function __c200(j: number): any {
         }),
       ).annotate({ identifier: "InstanceNameWeight" });
     case 4:
-      return S.Array(__S(6403, __c200, 3));
+      return S.Array(__S(6435, __c201, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -14663,18 +14671,18 @@ function __c200(j: number): any {
           WeightMode: S.optional(S.String),
           AutoAddRo: S.optional(S.String),
           RwType: S.optional(S.String),
-          InstanceNameWeights: S.optional(__S(6404, __c200, 4)),
+          InstanceNameWeights: S.optional(__S(6436, __c201, 4)),
         }),
       ).annotate({ identifier: "ProxyEndPointConfigInfo" });
     case 6:
-      return S.Array(__S(6405, __c200, 5));
+      return S.Array(__S(6437, __c201, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           BinlogSaveDays: S.optional(S.Number),
           BackupSaveDays: S.optional(S.Number),
           SemiSyncTimeout: S.optional(S.Number),
-          ProxyEndPointConfigs: S.optional(__S(6406, __c200, 6)),
+          ProxyEndPointConfigs: S.optional(__S(6438, __c201, 6)),
         }),
       ).annotate({ identifier: "IntegrateCreateClusterConfig" });
     case 8:
@@ -14695,21 +14703,21 @@ function __c200(j: number): any {
           TimeUnit: S.optional(S.String),
           AutoRenewFlag: S.optional(S.Number),
           AutoVoucher: S.optional(S.Number),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           StoragePayMode: S.optional(S.Number),
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           AlarmPolicyIds: S.optional(__S(64, __c2, 0)),
-          ClusterParams: S.optional(__S(6337, __c198, 1)),
+          ClusterParams: S.optional(__S(6369, __c199, 1)),
           DealMode: S.optional(S.Number),
           ParamTemplateId: S.optional(S.Number),
           SlaveZone: S.optional(S.String),
-          InstanceInitInfos: S.optional(__S(6401, __c200, 1)),
+          InstanceInitInfos: S.optional(__S(6433, __c201, 1)),
           GdnId: S.optional(S.String),
-          ProxyConfig: S.optional(__S(6402, __c200, 2)),
+          ProxyConfig: S.optional(__S(6434, __c201, 2)),
           AutoArchive: S.optional(S.String),
           AutoArchiveDelayHours: S.optional(S.Number),
           EncryptMethod: S.optional(S.String),
-          IntegrateCreateClusterConfig: S.optional(__S(6407, __c200, 7)),
+          IntegrateCreateClusterConfig: S.optional(__S(6439, __c201, 7)),
           StorageVersion: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -14718,13 +14726,13 @@ function __c200(j: number): any {
       ).annotate({ identifier: "CreateIntegrateClusterRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Accounts: __S(4929, __c154, 1),
+          Accounts: __S(4961, __c155, 1),
           EncryptMethod: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -14737,7 +14745,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "CreateLibraDBClusterAccountsRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14756,13 +14764,13 @@ function __c202(j: number): any {
         }),
       ).annotate({ identifier: "LibraDBInstanceInitInfo" });
     case 1:
-      return S.Array(__S(6464, __c202, 0));
+      return S.Array(__S(6496, __c203, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Count: S.Number,
           Zone: S.String,
-          InstanceInitInfos: __S(6465, __c202, 1),
+          InstanceInitInfos: __S(6497, __c203, 1),
           AdminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           AutoRenewFlag: S.optional(S.Number),
           AutoVoucher: S.optional(S.Number),
@@ -14776,7 +14784,7 @@ function __c202(j: number): any {
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           TimeSpan: S.optional(S.Number),
           TimeUnit: S.optional(S.String),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           VpcId: S.optional(S.String),
           SubnetId: S.optional(S.String),
           Port: S.optional(S.String),
@@ -14798,7 +14806,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "CreateLibraDBClustersResponse" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14808,7 +14816,7 @@ function __c203(j: number): any {
           TemplateDescription: S.optional(S.String),
           TemplateId: S.optional(S.Number),
           DbMode: S.optional(S.String),
-          ParamList: S.optional(__S(6337, __c198, 1)),
+          ParamList: S.optional(__S(6369, __c199, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateParamTemplate" }),
@@ -14823,7 +14831,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "CreateParamTemplateResponse" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14840,13 +14848,13 @@ function __c204(j: number): any {
           ConnectionPoolTimeOut: S.optional(S.Number),
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           Description: S.optional(S.String),
-          ProxyZones: S.optional(__S(6881, __c215, 1)),
+          ProxyZones: S.optional(__S(6913, __c216, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateProxy" })),
       ).annotate({ identifier: "CreateProxyRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14859,7 +14867,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "CreateProxyResponse" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14881,7 +14889,7 @@ function __c206(j: number): any {
           ConsistencyTimeOut: S.optional(S.Number),
           TransSplit: S.optional(S.Boolean),
           AccessMode: S.optional(S.String),
-          InstanceWeights: S.optional(__S(6625, __c207, 1)),
+          InstanceWeights: S.optional(__S(6657, __c208, 1)),
           LoadBalanceMode: S.optional(S.String),
           TransAllSplit: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14891,7 +14899,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "CreateProxyEndPointRequest" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14901,10 +14909,10 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "ProxyInstanceWeight" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14920,7 +14928,7 @@ function __c208(j: number): any {
           ConsistencyType: S.optional(S.String),
           TransSplit: S.optional(S.Boolean),
           AccessMode: S.optional(S.String),
-          InstanceWeights: S.optional(__S(6625, __c207, 1)),
+          InstanceWeights: S.optional(__S(6657, __c208, 1)),
           Description: S.optional(S.String),
           LoadBalanceMode: S.optional(S.String),
           OpenConnectionPool: S.optional(S.String),
@@ -14929,12 +14937,12 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "ProxyEndPointItem" });
     case 1:
-      return S.Array(__S(6656, __c208, 0));
+      return S.Array(__S(6688, __c209, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          ProxyEndPointItems: __S(6657, __c208, 1),
+          ProxyEndPointItems: __S(6689, __c209, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "CreateProxyEndPoints" }),
@@ -14942,7 +14950,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "CreateProxyEndPointsRequest" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14970,7 +14978,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "CreateResourcePackageResponse" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14987,25 +14995,25 @@ function __c210(j: number): any {
       ).annotate({ identifier: "CreateVaultRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Accounts: S.optional(__S(6784, __c212, 0)),
+          Accounts: S.optional(__S(6816, __c213, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "DeleteAccounts" })),
       ).annotate({ identifier: "DeleteAccountsRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(6848, __c214, 0));
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15016,7 +15024,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "InputAccount" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15035,9 +15043,9 @@ function __c214(j: number): any {
           OrderSource: S.optional(S.String),
           DealMode: S.optional(S.Number),
           ParamTemplateId: S.optional(S.Number),
-          InstanceParams: S.optional(__S(6945, __c217, 1)),
+          InstanceParams: S.optional(__S(6977, __c218, 1)),
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
-          UpgradeProxy: S.optional(__S(6912, __c216, 0)),
+          UpgradeProxy: S.optional(__S(6944, __c217, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "AddInstances" })),
       ).annotate({ identifier: "AddInstancesRequest" });
@@ -15052,7 +15060,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "AddInstancesResponse" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15062,23 +15070,23 @@ function __c215(j: number): any {
         }),
       ).annotate({ identifier: "ProxyZone" });
     case 1:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(6912, __c216, 0));
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Cpu: S.Number,
           Mem: S.Number,
-          ProxyZones: __S(6881, __c215, 1),
+          ProxyZones: __S(6913, __c216, 1),
           ReloadBalance: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeProxy" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15090,10 +15098,10 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "ModifyParamItem" });
     case 1:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(6976, __c218, 0));
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15107,7 +15115,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "DeleteAuditLogFileRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15124,26 +15132,26 @@ function __c219(j: number): any {
       ).annotate({ identifier: "DeleteAuditRuleTemplatesRequest" });
   }
 }
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          SnapshotIdList: S.optional(__S(4192, __c131, 0)),
-          BackupIds: S.optional(__S(4192, __c131, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "DeleteBackup" })),
-      ).annotate({ identifier: "DeleteBackupRequest" });
-  }
-}
 function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ClusterId: S.String,
+          SnapshotIdList: S.optional(__S(4224, __c132, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "DeleteBackup" })),
+      ).annotate({ identifier: "DeleteBackupRequest" });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           VaultId: S.String,
-          BackupIds: __S(4192, __c131, 0),
+          BackupIds: __S(4224, __c132, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "DeleteBackupVault" }),
@@ -15151,7 +15159,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "DeleteBackupVaultRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15167,7 +15175,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "DeleteCLSDeliveryRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15181,7 +15189,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "DeleteClusterDatabaseRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15199,7 +15207,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "DeleteClusterPeriodScalePolicyRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15217,7 +15225,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "DeleteClusterSaveBackupRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15230,13 +15238,13 @@ function __c226(j: number): any {
       ).annotate({ identifier: "DeleteLibraDBClusterRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Accounts: __S(6784, __c212, 0),
+          Accounts: __S(6816, __c213, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -15248,12 +15256,12 @@ function __c227(j: number): any {
       ).annotate({ identifier: "DeleteLibraDBClusterAccountsRequest" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DatabaseTables: S.optional(S.NullOr(__S(7332, __c229, 4))),
+          DatabaseTables: S.optional(S.NullOr(__S(7364, __c230, 4))),
         }),
       ).annotate({ identifier: "Objects" });
     case 1:
@@ -15265,7 +15273,7 @@ function __c228(j: number): any {
           Mem: S.Number,
           StorageSize: S.Number,
           PayMode: S.Number,
-          Objects: __S(7296, __c228, 0),
+          Objects: __S(7328, __c229, 0),
           Port: S.optional(S.Number),
           GoodsNum: S.optional(S.Number),
           InstanceName: S.optional(S.String),
@@ -15299,7 +15307,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "AddLibraDBInstancesResponse" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15308,27 +15316,27 @@ function __c229(j: number): any {
         }),
       ).annotate({ identifier: "MigrateTableItem" });
     case 1:
-      return S.Array(__S(7328, __c229, 0));
+      return S.Array(__S(7360, __c230, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           DbName: S.optional(S.NullOr(S.String)),
           MigrateTableMode: S.optional(S.NullOr(S.String)),
-          Tables: S.optional(S.NullOr(__S(7329, __c229, 1))),
+          Tables: S.optional(S.NullOr(__S(7361, __c230, 1))),
         }),
       ).annotate({ identifier: "MigrateDBItem" });
     case 3:
-      return S.Array(__S(7330, __c229, 2));
+      return S.Array(__S(7362, __c230, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           MigrateDBMode: S.optional(S.NullOr(S.String)),
-          Databases: S.optional(S.NullOr(__S(7331, __c229, 3))),
+          Databases: S.optional(S.NullOr(__S(7363, __c230, 3))),
         }),
       ).annotate({ identifier: "MigrateObject" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15341,7 +15349,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "DeleteParamTemplateRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15358,23 +15366,23 @@ function __c231(j: number): any {
         }),
       ).annotate({ identifier: "DeleteVaultTask" });
     case 2:
-      return S.Array(__S(7393, __c231, 1));
+      return S.Array(__S(7425, __c232, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          VaultTask: S.optional(__S(7394, __c231, 2)),
+          VaultTask: S.optional(__S(7426, __c232, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteVaultsResponse" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
-          Account: __S(6816, __c213, 0),
+          Account: __S(6848, __c214, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -15389,14 +15397,14 @@ function __c232(j: number): any {
         S.Struct({
           PrivilegeStatements: S.optional(__S(64, __c2, 0)),
           GlobalPrivileges: S.optional(__S(64, __c2, 0)),
-          DatabasePrivileges: S.optional(__S(7457, __c233, 1)),
-          TablePrivileges: S.optional(__S(7459, __c233, 3)),
+          DatabasePrivileges: S.optional(__S(7489, __c234, 1)),
+          TablePrivileges: S.optional(__S(7491, __c234, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAccountAllGrantPrivilegesResponse" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15406,7 +15414,7 @@ function __c233(j: number): any {
         }),
       ).annotate({ identifier: "DatabasePrivileges" });
     case 1:
-      return S.Array(__S(7456, __c233, 0));
+      return S.Array(__S(7488, __c234, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15416,10 +15424,10 @@ function __c233(j: number): any {
         }),
       ).annotate({ identifier: "TablePrivileges" });
     case 3:
-      return S.Array(__S(7458, __c233, 2));
+      return S.Array(__S(7490, __c234, 2));
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15448,7 +15456,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DescribeAccountPrivilegesResponse" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15467,7 +15475,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DescribeAccountsRequest" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15482,18 +15490,18 @@ function __c236(j: number): any {
         }),
       ).annotate({ identifier: "Account" });
     case 1:
-      return S.Array(__S(7552, __c236, 0));
+      return S.Array(__S(7584, __c237, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AccountSet: S.optional(__S(7553, __c236, 1)),
+          AccountSet: S.optional(__S(7585, __c237, 1)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAccountsResponse" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15504,12 +15512,12 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "AuditInstanceFilters" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           AuditSwitch: S.optional(S.Number),
-          Filters: S.optional(__S(7585, __c237, 1)),
+          Filters: S.optional(__S(7617, __c238, 1)),
           AuditMode: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
@@ -15526,7 +15534,7 @@ function __c237(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProjectId: S.optional(S.Number),
-          TagList: S.optional(__S(6305, __c197, 1)),
+          TagList: S.optional(__S(6337, __c198, 1)),
         }),
       ).annotate({ identifier: "AuditInstanceInfo" });
     case 4:
@@ -15540,7 +15548,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "DeliverSummary" });
     case 5:
-      return S.Array(__S(7588, __c237, 4));
+      return S.Array(__S(7620, __c238, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -15554,26 +15562,26 @@ function __c237(j: number): any {
           LowRealStorage: S.optional(S.Number),
           AuditAll: S.optional(S.Boolean),
           CreateAt: S.optional(S.String),
-          InstanceInfo: S.optional(__S(7587, __c237, 3)),
+          InstanceInfo: S.optional(__S(7619, __c238, 3)),
           RealStorage: S.optional(S.Number),
           RuleTemplateIds: S.optional(__S(64, __c2, 0)),
           Deliver: S.optional(S.String),
-          DeliverSummary: S.optional(__S(7589, __c237, 5)),
+          DeliverSummary: S.optional(__S(7621, __c238, 5)),
         }),
       ).annotate({ identifier: "InstanceAuditStatus" });
     case 7:
-      return S.Array(__S(7590, __c237, 6));
+      return S.Array(__S(7622, __c238, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(7591, __c237, 7))),
+          Items: S.optional(S.NullOr(__S(7623, __c238, 7))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditInstanceListResponse" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15600,18 +15608,18 @@ function __c238(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogFile" });
     case 2:
-      return S.Array(__S(7617, __c238, 1));
+      return S.Array(__S(7649, __c239, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(7618, __c238, 2)),
+          Items: S.optional(__S(7650, __c239, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditLogFilesResponse" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15623,7 +15631,7 @@ function __c239(j: number): any {
           OrderBy: S.optional(S.String),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
-          LogFilter: S.optional(__S(5313, __c166, 1)),
+          LogFilter: S.optional(__S(5345, __c167, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "DescribeAuditLogs" }),
@@ -15639,7 +15647,7 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "LogRuleTemplateInfo" });
     case 2:
-      return S.Array(__S(7649, __c239, 1));
+      return S.Array(__S(7681, __c240, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15663,24 +15671,24 @@ function __c239(j: number): any {
           LockWaitTime: S.optional(S.Number),
           TrxLivingTime: S.optional(S.Number),
           NsTime: S.optional(S.Number),
-          TemplateInfo: S.optional(__S(7650, __c239, 2)),
+          TemplateInfo: S.optional(__S(7682, __c240, 2)),
           TrxId: S.optional(S.Number),
           ClientPort: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AuditLog" });
     case 4:
-      return S.Array(__S(7651, __c239, 3));
+      return S.Array(__S(7683, __c240, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(7652, __c239, 4))),
+          Items: S.optional(S.NullOr(__S(7684, __c240, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditLogsResponse" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15705,7 +15713,7 @@ function __c240(j: number): any {
         S.Struct({
           RuleTemplateId: S.optional(S.String),
           RuleTemplateName: S.optional(S.String),
-          RuleFilters: S.optional(__S(5313, __c166, 1)),
+          RuleFilters: S.optional(__S(5345, __c167, 1)),
           Description: S.optional(S.String),
           CreateAt: S.optional(S.String),
           UpdateAt: S.optional(S.String),
@@ -15716,18 +15724,18 @@ function __c240(j: number): any {
         }),
       ).annotate({ identifier: "AuditRuleTemplateInfo" });
     case 2:
-      return S.Array(__S(7681, __c240, 1));
+      return S.Array(__S(7713, __c241, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(7682, __c240, 2)),
+          Items: S.optional(__S(7714, __c241, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditRuleTemplatesResponse" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15747,49 +15755,49 @@ function __c241(j: number): any {
         S.Struct({
           RuleTemplateId: S.optional(S.String),
           RuleTemplateName: S.optional(S.String),
-          RuleFilters: S.optional(__S(5313, __c166, 1)),
+          RuleFilters: S.optional(__S(5345, __c167, 1)),
           AlarmLevel: S.optional(S.Number),
           AlarmPolicy: S.optional(S.Number),
           Description: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuleTemplateInfo" });
     case 2:
-      return S.Array(__S(7713, __c241, 1));
+      return S.Array(__S(7745, __c242, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
           AuditRule: S.optional(S.Boolean),
-          AuditRuleFilters: S.optional(__S(7745, __c242, 1)),
+          AuditRuleFilters: S.optional(__S(7777, __c243, 1)),
           OldRule: S.optional(S.Boolean),
-          RuleTemplates: S.optional(__S(7714, __c241, 2)),
+          RuleTemplates: S.optional(__S(7746, __c242, 2)),
         }),
       ).annotate({ identifier: "InstanceAuditRule" });
     case 4:
-      return S.Array(__S(7715, __c241, 3));
+      return S.Array(__S(7747, __c242, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(7716, __c241, 4))),
+          Items: S.optional(S.NullOr(__S(7748, __c242, 4))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAuditRuleWithInstanceIdsResponse" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RuleFilters: __S(5313, __c166, 1),
+          RuleFilters: __S(5345, __c167, 1),
         }),
       ).annotate({ identifier: "AuditRuleFilters" });
     case 1:
-      return S.Array(__S(7744, __c242, 0));
+      return S.Array(__S(7776, __c243, 0));
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15804,7 +15812,7 @@ function __c243(j: number): any {
           SecurityGroupIds: S.optional(__S(64, __c2, 0)),
           AutoPause: S.optional(S.String),
           AutoPauseDelay: S.optional(S.Number),
-          InstanceParams: S.optional(__S(6945, __c217, 1)),
+          InstanceParams: S.optional(__S(6977, __c218, 1)),
           ParamTemplateId: S.optional(S.Number),
           RoCount: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -15828,7 +15836,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "AddServerlessRoInstancesResponse" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15852,14 +15860,14 @@ function __c244(j: number): any {
           CrossRegions: S.optional(S.NullOr(__S(64, __c2, 0))),
           CrossRegionSaveDays: S.optional(S.Number),
           BackupTriggerStrategy: S.optional(S.String),
-          AutoCopyVaults: S.optional(__S(6017, __c188, 1)),
+          AutoCopyVaults: S.optional(__S(6049, __c189, 1)),
         }),
       ).annotate({ identifier: "BackupConfigInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           SparseBackupSwitch: S.optional(S.NullOr(S.String)),
-          SparseBackupConfigInfos: S.optional(S.NullOr(__S(7845, __c245, 5))),
+          SparseBackupConfigInfos: S.optional(S.NullOr(__S(7877, __c246, 5))),
         }),
       ).annotate({ identifier: "SparseBackupConfigRsp" });
     case 3:
@@ -15871,15 +15879,15 @@ function __c244(j: number): any {
           BackupFreq: S.optional(__S(64, __c2, 0)),
           BackupType: S.optional(S.String),
           LogicCrossRegionsConfigUpdateTime: S.optional(S.String),
-          LogicBackupConfig: S.optional(__S(7840, __c245, 0)),
-          SnapshotSecondaryBackupConfig: S.optional(S.NullOr(__S(7809, __c244, 1))),
-          SparseBackupConfig: S.optional(__S(7810, __c244, 2)),
+          LogicBackupConfig: S.optional(__S(7872, __c246, 0)),
+          SnapshotSecondaryBackupConfig: S.optional(S.NullOr(__S(7841, __c245, 1))),
+          SparseBackupConfig: S.optional(__S(7842, __c245, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupConfigResponse" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15890,7 +15898,7 @@ function __c245(j: number): any {
           LogicReserveDuration: S.optional(S.Number),
           LogicCrossRegionsEnable: S.optional(S.String),
           LogicCrossRegions: S.optional(S.NullOr(__S(64, __c2, 0))),
-          AutoCopyVaults: S.optional(__S(6017, __c188, 1)),
+          AutoCopyVaults: S.optional(__S(6049, __c189, 1)),
           LogicCrossRegionSaveDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LogicBackupConfigInfo" });
@@ -15902,13 +15910,13 @@ function __c245(j: number): any {
         }),
       ).annotate({ identifier: "MonthDay" });
     case 2:
-      return S.Array(__S(7841, __c245, 1));
+      return S.Array(__S(7873, __c246, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          WeekDays: S.optional(__S(4192, __c131, 0)),
-          Days: S.optional(__S(4192, __c131, 0)),
-          MonthDays: S.optional(__S(7842, __c245, 2)),
+          WeekDays: S.optional(__S(4224, __c132, 0)),
+          Days: S.optional(__S(4224, __c132, 0)),
+          MonthDays: S.optional(__S(7874, __c246, 2)),
         }),
       ).annotate({ identifier: "SparsePeriodTime" });
     case 4:
@@ -15917,15 +15925,15 @@ function __c245(j: number): any {
           OpType: S.String,
           ConfigId: S.optional(S.String),
           SparsePeriodConfig: S.optional(S.String),
-          SparsePeriodTime: S.optional(__S(7843, __c245, 3)),
+          SparsePeriodTime: S.optional(__S(7875, __c246, 3)),
           SparseBackupSaveDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SparseBackupConfigInfo" });
     case 5:
-      return S.Array(__S(7844, __c245, 4));
+      return S.Array(__S(7876, __c246, 4));
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15943,13 +15951,13 @@ function __c246(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          BackupLimitClusterRestrictions: S.optional(S.NullOr(__S(7969, __c249, 1))),
+          BackupLimitClusterRestrictions: S.optional(S.NullOr(__S(8001, __c250, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupDownloadRestrictionResponse" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15957,13 +15965,13 @@ function __c247(j: number): any {
           LimitType: S.optional(S.String),
           VpcComparisonSymbol: S.optional(S.String),
           IpComparisonSymbol: S.optional(S.String),
-          LimitVpcs: S.optional(__S(7937, __c248, 1)),
+          LimitVpcs: S.optional(__S(7969, __c249, 1)),
           LimitIps: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "BackupLimitRestriction" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15973,19 +15981,6 @@ function __c248(j: number): any {
         }),
       ).annotate({ identifier: "BackupLimitVpcItem" });
     case 1:
-      return S.Array(__S(7936, __c248, 0));
-  }
-}
-function __c249(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.optional(S.String),
-          BackupLimitRestriction: S.optional(__S(7904, __c247, 0)),
-        }),
-      ).annotate({ identifier: "BackupLimitClusterRestriction" });
-    case 1:
       return S.Array(__S(7968, __c249, 0));
   }
 }
@@ -15994,9 +15989,22 @@ function __c250(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ClusterId: S.optional(S.String),
+          BackupLimitRestriction: S.optional(__S(7936, __c248, 0)),
+        }),
+      ).annotate({ identifier: "BackupLimitClusterRestriction" });
+    case 1:
+      return S.Array(__S(8000, __c250, 0));
+  }
+}
+function __c251(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ClusterId: S.String,
           BackupId: S.Number,
-          DownloadRestriction: S.optional(__S(7904, __c247, 0)),
+          DownloadRestriction: S.optional(__S(7936, __c248, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -16008,7 +16016,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "DescribeBackupDownloadUrlRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16019,7 +16027,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "DescribeBackupDownloadUrlResponse" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16039,14 +16047,14 @@ function __c252(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          BackupLimitClusterRestrictions: S.optional(S.NullOr(__S(7969, __c249, 1))),
+          BackupLimitClusterRestrictions: S.optional(S.NullOr(__S(8001, __c250, 1))),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupDownloadUserRestrictionResponse" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16055,7 +16063,7 @@ function __c253(j: number): any {
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           DbType: S.optional(S.String),
-          BackupIds: S.optional(__S(4192, __c131, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
           BackupType: S.optional(S.String),
           BackupMethod: S.optional(S.String),
           SnapShotType: S.optional(S.String),
@@ -16063,7 +16071,7 @@ function __c253(j: number): any {
           EndTime: S.optional(S.String),
           FileNames: S.optional(__S(64, __c2, 0)),
           BackupNames: S.optional(__S(64, __c2, 0)),
-          SnapshotIdList: S.optional(__S(4192, __c131, 0)),
+          SnapshotIdList: S.optional(__S(4224, __c132, 0)),
           BackupRegion: S.optional(S.String),
           IsCrossRegionsBackup: S.optional(S.String),
           BackupStatus: S.optional(__S(64, __c2, 0)),
@@ -16073,18 +16081,18 @@ function __c253(j: number): any {
         ),
       ).annotate({ identifier: "DescribeBackupListRequest" });
     case 1:
-      return S.Array(__S(8128, __c254, 0));
+      return S.Array(__S(8160, __c255, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupList: S.optional(__S(8097, __c253, 1)),
+          BackupList: S.optional(__S(8129, __c254, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupListResponse" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16101,17 +16109,17 @@ function __c254(j: number): any {
           BackupId: S.optional(S.Number),
           SnapShotType: S.optional(S.String),
           BackupName: S.optional(S.String),
-          ExistRegions: S.optional(__S(8161, __c255, 1)),
+          ExistRegions: S.optional(__S(8193, __c256, 1)),
           CopyStatus: S.optional(S.String),
           EncryptKeyId: S.optional(S.String),
           EncryptRegion: S.optional(S.String),
-          VaultInfos: S.optional(__S(8163, __c255, 3)),
+          VaultInfos: S.optional(__S(8195, __c256, 3)),
           BackupPeriodStrategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupFileInfo" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16121,7 +16129,7 @@ function __c255(j: number): any {
         }),
       ).annotate({ identifier: "BackupRegionAndIds" });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16133,16 +16141,16 @@ function __c255(j: number): any {
         }),
       ).annotate({ identifier: "VaultInfo" });
     case 3:
-      return S.Array(__S(8162, __c255, 2));
+      return S.Array(__S(8194, __c256, 2));
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           VaultId: S.String,
-          BackupIds: S.optional(__S(4192, __c131, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
           ClusterId: S.optional(S.String),
           BackupNames: S.optional(__S(64, __c2, 0)),
           FileNames: S.optional(__S(64, __c2, 0)),
@@ -16165,22 +16173,22 @@ function __c256(j: number): any {
         S.Struct({
           ClusterId: S.optional(S.String),
           ClusterName: S.optional(S.String),
-          BackupFileInfo: S.optional(__S(8128, __c254, 0)),
+          BackupFileInfo: S.optional(__S(8160, __c255, 0)),
         }),
       ).annotate({ identifier: "DescribeBackupListByVaultItem" });
     case 2:
-      return S.Array(__S(8193, __c256, 1));
+      return S.Array(__S(8225, __c257, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BackupList: S.optional(__S(8194, __c256, 2)),
+          BackupList: S.optional(__S(8226, __c257, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupListByVaultResponse" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16200,7 +16208,7 @@ function __c257(j: number): any {
         }),
       ).annotate({ identifier: "BackupVolumeInfo" });
     case 2:
-      return S.Array(__S(8225, __c257, 1));
+      return S.Array(__S(8257, __c258, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16213,15 +16221,15 @@ function __c257(j: number): any {
           CrossTotalVolume: S.optional(S.Number),
           CrossRegionBackupVolume: S.optional(S.Number),
           CrossRegionLogVolume: S.optional(S.Number),
-          BackupVolumeInfos: S.optional(__S(8226, __c257, 2)),
-          CrossRegionBackupVolumeInfos: S.optional(__S(8226, __c257, 2)),
+          BackupVolumeInfos: S.optional(__S(8258, __c258, 2)),
+          CrossRegionBackupVolumeInfos: S.optional(__S(8258, __c258, 2)),
           CrossRegions: S.optional(__S(64, __c2, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBackupOverviewResponse" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16236,13 +16244,13 @@ function __c258(j: number): any {
       return S.suspend(() =>
         S.Struct({
           BinlogCrossRegionsConfigUpdateTime: S.optional(S.String),
-          BinlogConfig: S.optional(__S(8288, __c259, 0)),
+          BinlogConfig: S.optional(__S(8320, __c260, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBinlogConfigResponse" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16251,19 +16259,19 @@ function __c259(j: number): any {
           BinlogCrossRegionsEnable: S.String,
           BinlogCrossRegions: S.optional(S.NullOr(__S(64, __c2, 0))),
           BinlogCrossRegionSaveDays: S.optional(S.Number),
-          AutoCopyVaults: S.optional(__S(6017, __c188, 1)),
+          AutoCopyVaults: S.optional(__S(6049, __c189, 1)),
         }),
       ).annotate({ identifier: "BinlogConfigInfo" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
           BinlogId: S.Number,
-          DownloadRestriction: S.optional(__S(7904, __c247, 0)),
+          DownloadRestriction: S.optional(__S(7936, __c248, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -16275,14 +16283,14 @@ function __c260(j: number): any {
       ).annotate({ identifier: "DescribeBinlogDownloadUrlRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           VaultId: S.String,
           ClusterId: S.optional(S.String),
-          BackupIds: S.optional(__S(4192, __c131, 0)),
+          BackupIds: S.optional(__S(4224, __c132, 0)),
           BackupNames: S.optional(__S(64, __c2, 0)),
           FileNames: S.optional(__S(64, __c2, 0)),
           Limit: S.optional(S.Number),
@@ -16304,22 +16312,22 @@ function __c261(j: number): any {
         S.Struct({
           ClusterId: S.optional(S.String),
           ClusterName: S.optional(S.String),
-          BinlogFileInfo: S.optional(__S(8384, __c262, 0)),
+          BinlogFileInfo: S.optional(__S(8416, __c263, 0)),
         }),
       ).annotate({ identifier: "DescribeBinlogListByVaultItem" });
     case 2:
-      return S.Array(__S(8353, __c261, 1));
+      return S.Array(__S(8385, __c262, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BinlogList: S.optional(__S(8354, __c261, 2)),
+          BinlogList: S.optional(__S(8386, __c262, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBinlogListByVaultResponse" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16331,15 +16339,15 @@ function __c262(j: number): any {
           BinlogId: S.optional(S.Number),
           CrossRegions: S.optional(__S(64, __c2, 0)),
           CopyStatus: S.optional(S.String),
-          VaultInfos: S.optional(__S(8163, __c255, 3)),
+          VaultInfos: S.optional(__S(8195, __c256, 3)),
           EncryptKeyId: S.optional(S.String),
           EncryptRegion: S.optional(S.String),
-          ExistRegions: S.optional(__S(8161, __c255, 1)),
+          ExistRegions: S.optional(__S(8193, __c256, 1)),
         }),
       ).annotate({ identifier: "BinlogItem" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16357,7 +16365,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "AssociateSecurityGroupsRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16367,7 +16375,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "AssociateSecurityGroupsResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16381,18 +16389,18 @@ function __c265(j: number): any {
         }).pipe(T.Action({ service: "cynosdb", version: "2019-01-07", action: "DescribeBinlogs" })),
       ).annotate({ identifier: "DescribeBinlogsRequest" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8416, __c263, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Binlogs: S.optional(__S(8481, __c265, 1)),
+          Binlogs: S.optional(__S(8513, __c266, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBinlogsResponse" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16412,7 +16420,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "DescribeBinlogSaveDaysResponse" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16439,18 +16447,18 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "ParamItemInfo" });
     case 2:
-      return S.Array(__S(8545, __c267, 1));
+      return S.Array(__S(8577, __c268, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(8546, __c267, 2)),
+          Items: S.optional(__S(8578, __c268, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeChangedParamsAfterUpgradeResponse" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16480,7 +16488,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "DescribeClusterDatabasesResponse" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16511,7 +16519,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "DescribeClusterDatabaseTablesResponse" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16551,14 +16559,14 @@ function __c270(j: number): any {
           MaintainStartTime: S.optional(S.Number),
           MaintainDuration: S.optional(S.Number),
           MaintainWeekDays: S.optional(__S(64, __c2, 0)),
-          InstanceTasks: S.optional(__S(8769, __c274, 1)),
+          InstanceTasks: S.optional(__S(8801, __c275, 1)),
           DeviceType: S.optional(S.String),
           InstanceStorageType: S.optional(S.String),
           DbMode: S.optional(S.String),
           NodeList: S.optional(__S(64, __c2, 0)),
           ServerlessStatus: S.optional(S.String),
-          ServerlessQuotaInfo: S.optional(__S(8800, __c275, 0)),
-          AIOptimizerStatus: S.optional(__S(8641, __c270, 1)),
+          ServerlessQuotaInfo: S.optional(__S(8832, __c276, 0)),
+          AIOptimizerStatus: S.optional(__S(8673, __c271, 1)),
           ProjectId: S.optional(S.Number),
           Region: S.optional(S.String),
           Zone: S.optional(S.String),
@@ -16583,19 +16591,19 @@ function __c270(j: number): any {
           WanPort: S.optional(S.Number),
           WanStatus: S.optional(S.String),
           WanDomain: S.optional(S.String),
-          InstanceNetInfo: S.optional(__S(8832, __c276, 0)),
+          InstanceNetInfo: S.optional(__S(8864, __c277, 0)),
           PayMode: S.optional(S.Number),
           ProcessingTask: S.optional(S.String),
           RenewFlag: S.optional(S.Number),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           IsFreeze: S.optional(S.String),
-          ResourceTags: S.optional(S.NullOr(__S(6305, __c197, 1))),
-          InstanceAbility: S.optional(__S(8833, __c276, 1)),
+          ResourceTags: S.optional(S.NullOr(__S(6337, __c198, 1))),
+          InstanceAbility: S.optional(__S(8865, __c277, 1)),
           GdnId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterInstanceDetail" });
     case 3:
-      return S.Array(__S(8642, __c270, 2));
+      return S.Array(__S(8674, __c271, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -16625,30 +16633,30 @@ function __c270(j: number): any {
           UsedStorage: S.optional(S.Number),
           Vip: S.optional(S.String),
           Vport: S.optional(S.Number),
-          RoAddr: S.optional(__S(8673, __c271, 1)),
-          Ability: S.optional(__S(8896, __c278, 0)),
+          RoAddr: S.optional(__S(8705, __c272, 1)),
+          Ability: S.optional(__S(8928, __c279, 0)),
           CynosVersion: S.optional(S.String),
           BusinessType: S.optional(S.String),
           HasSlaveZone: S.optional(S.String),
           IsFreeze: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           MasterZone: S.optional(S.String),
           SlaveZones: S.optional(__S(64, __c2, 0)),
-          InstanceSet: S.optional(__S(8643, __c270, 3)),
+          InstanceSet: S.optional(__S(8675, __c271, 3)),
           PayMode: S.optional(S.Number),
           PeriodEndTime: S.optional(S.String),
           ProjectID: S.optional(S.Number),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           ProxyStatus: S.optional(S.String),
           LogBin: S.optional(S.String),
           IsSkipTrade: S.optional(S.String),
           PitrType: S.optional(S.String),
           IsOpenPasswordComplexity: S.optional(S.String.pipe(T.SensitiveValue({}))),
           NetworkStatus: S.optional(S.String),
-          ResourcePackages: S.optional(__S(8737, __c273, 1)),
+          ResourcePackages: S.optional(__S(8769, __c274, 1)),
           RenewFlag: S.optional(S.Number),
           NetworkType: S.optional(S.String),
-          SlaveZoneAttr: S.optional(__S(8705, __c272, 1)),
+          SlaveZoneAttr: S.optional(__S(8737, __c273, 1)),
           CynosVersionTag: S.optional(S.String),
           GdnId: S.optional(S.String),
           GdnRole: S.optional(S.String),
@@ -16666,13 +16674,13 @@ function __c270(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Detail: S.optional(__S(8644, __c270, 4)),
+          Detail: S.optional(__S(8676, __c271, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterDetailResponse" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16682,10 +16690,10 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "Addr" });
     case 1:
-      return S.Array(__S(8672, __c271, 0));
+      return S.Array(__S(8704, __c272, 0));
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16696,10 +16704,10 @@ function __c272(j: number): any {
         }),
       ).annotate({ identifier: "SlaveZoneAttrItem" });
     case 1:
-      return S.Array(__S(8704, __c272, 0));
+      return S.Array(__S(8736, __c273, 0));
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16710,10 +16718,10 @@ function __c273(j: number): any {
         }),
       ).annotate({ identifier: "ResourcePackage" });
     case 1:
-      return S.Array(__S(8736, __c273, 0));
+      return S.Array(__S(8768, __c274, 0));
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16726,10 +16734,10 @@ function __c274(j: number): any {
         }),
       ).annotate({ identifier: "ObjectTask" });
     case 1:
-      return S.Array(__S(8768, __c274, 0));
+      return S.Array(__S(8800, __c275, 0));
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16743,10 +16751,10 @@ function __c275(j: number): any {
       ).annotate({ identifier: "InstanceServerlessQuotaInfo" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -16756,7 +16764,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "InstanceAbility" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16776,7 +16784,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "InstanceNetInfo" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16797,7 +16805,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "Ability" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16823,7 +16831,7 @@ function __c279(j: number): any {
           Status: S.optional(S.String),
           CollateRule: S.optional(S.String),
           Description: S.optional(S.String),
-          UserHostPrivileges: S.optional(__S(6113, __c191, 1)),
+          UserHostPrivileges: S.optional(__S(6145, __c192, 1)),
           DbId: S.optional(S.Number),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -16833,18 +16841,18 @@ function __c279(j: number): any {
         }),
       ).annotate({ identifier: "DbInfo" });
     case 2:
-      return S.Array(__S(8929, __c279, 1));
+      return S.Array(__S(8961, __c280, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DbInfos: S.optional(__S(8930, __c279, 2)),
+          DbInfos: S.optional(__S(8962, __c280, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterDetailDatabasesResponse" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16861,7 +16869,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "DescribeClusterInstanceGroupsRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16888,28 +16896,28 @@ function __c281(j: number): any {
           WanIP: S.optional(S.String),
           WanPort: S.optional(S.Number),
           WanStatus: S.optional(S.String),
-          InstanceSet: S.optional(__S(9025, __c282, 1)),
+          InstanceSet: S.optional(__S(9057, __c283, 1)),
           UniqVpcId: S.optional(S.String),
           UniqSubnetId: S.optional(S.String),
-          OldAddrInfo: S.optional(__S(8992, __c281, 0)),
+          OldAddrInfo: S.optional(__S(9024, __c282, 0)),
           ProcessingTasks: S.optional(__S(64, __c2, 0)),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           NetServiceId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CynosdbInstanceGroup" });
     case 2:
-      return S.Array(__S(8993, __c281, 1));
+      return S.Array(__S(9025, __c282, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceGroupInfoList: S.optional(__S(8994, __c281, 2)),
+          InstanceGroupInfoList: S.optional(__S(9026, __c282, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterInstanceGroupsResponse" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16959,29 +16967,29 @@ function __c282(j: number): any {
           StoragePayMode: S.optional(S.Number),
           PhysicalZone: S.optional(S.String),
           BusinessType: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
           IsFreeze: S.optional(S.String),
-          ResourceTags: S.optional(S.NullOr(__S(6305, __c197, 1))),
+          ResourceTags: S.optional(S.NullOr(__S(6337, __c198, 1))),
           MasterZone: S.optional(S.String),
           SlaveZones: S.optional(S.NullOr(__S(64, __c2, 0))),
-          InstanceNetInfo: S.optional(__S(8832, __c276, 0)),
-          ResourcePackages: S.optional(S.NullOr(__S(8737, __c273, 1))),
+          InstanceNetInfo: S.optional(__S(8864, __c277, 0)),
+          ResourcePackages: S.optional(S.NullOr(__S(8769, __c274, 1))),
           InstanceIndexMode: S.optional(S.String),
-          InstanceAbility: S.optional(__S(8833, __c276, 1)),
+          InstanceAbility: S.optional(__S(8865, __c277, 1)),
           DeviceType: S.optional(S.String),
           InstanceStorageType: S.optional(S.String),
           CynosVersionTag: S.optional(S.String),
           NodeList: S.optional(__S(64, __c2, 0)),
           GdnId: S.optional(S.String),
           RealZone: S.optional(S.String),
-          ServerlessQuotaInfo: S.optional(__S(8800, __c275, 0)),
+          ServerlessQuotaInfo: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({ identifier: "CynosdbInstance" });
     case 1:
-      return S.Array(__S(9024, __c282, 0));
+      return S.Array(__S(9056, __c283, 0));
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16998,7 +17006,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "DescribeClusterInstanceGrpsRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17019,7 +17027,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DescribeClusterLevelsResponse" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17037,7 +17045,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "BindClusterResourcePackagesRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17071,18 +17079,18 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "ClusterParamModifyLog" });
     case 2:
-      return S.Array(__S(9153, __c286, 1));
+      return S.Array(__S(9185, __c287, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ClusterParamLogs: S.optional(__S(9154, __c286, 2)),
+          ClusterParamLogs: S.optional(__S(9186, __c287, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterParamLogsResponse" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17096,18 +17104,18 @@ function __c287(j: number): any {
         ),
       ).annotate({ identifier: "DescribeClusterParamsRequest" });
     case 1:
-      return S.Array(__S(9216, __c288, 0));
+      return S.Array(__S(9248, __c289, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(9185, __c287, 1)),
+          Items: S.optional(__S(9217, __c288, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterParamsResponse" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17124,7 +17132,7 @@ function __c288(j: number): any {
           MatchValue: S.optional(S.String),
           Description: S.optional(S.String),
           IsGlobal: S.optional(S.Number),
-          ModifiableInfo: S.optional(__S(9248, __c289, 0)),
+          ModifiableInfo: S.optional(__S(9280, __c290, 0)),
           IsFunc: S.optional(S.Boolean),
           Func: S.optional(S.String),
           FuncPattern: S.optional(S.String),
@@ -17132,7 +17140,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "ParamInfo" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17142,7 +17150,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "ModifiableInfo" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17160,18 +17168,18 @@ function __c290(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ValidatePasswordDictionary: S.optional(__S(9216, __c288, 0)),
-          ValidatePasswordLength: S.optional(__S(9216, __c288, 0)),
-          ValidatePasswordMixedCaseCount: S.optional(__S(9216, __c288, 0)),
-          ValidatePasswordNumberCount: S.optional(__S(9216, __c288, 0)),
-          ValidatePasswordPolicy: S.optional(__S(9216, __c288, 0)),
-          ValidatePasswordSpecialCharCount: S.optional(__S(9216, __c288, 0)),
+          ValidatePasswordDictionary: S.optional(__S(9248, __c289, 0)),
+          ValidatePasswordLength: S.optional(__S(9248, __c289, 0)),
+          ValidatePasswordMixedCaseCount: S.optional(__S(9248, __c289, 0)),
+          ValidatePasswordNumberCount: S.optional(__S(9248, __c289, 0)),
+          ValidatePasswordPolicy: S.optional(__S(9248, __c289, 0)),
+          ValidatePasswordSpecialCharCount: S.optional(__S(9248, __c289, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterPasswordComplexityResponse" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17198,24 +17206,24 @@ function __c291(j: number): any {
           PolicyStartTime: S.optional(S.String),
           PolicyEndTime: S.optional(S.String),
           PeriodType: S.optional(S.String),
-          PeriodConfig: S.optional(__S(4192, __c131, 0)),
+          PeriodConfig: S.optional(__S(4224, __c132, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterPeriodScalePolicy" });
     case 2:
-      return S.Array(__S(9313, __c291, 1));
+      return S.Array(__S(9345, __c292, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PolicyList: S.optional(__S(9314, __c291, 2)),
+          PolicyList: S.optional(__S(9346, __c292, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterPeriodScalePolicyResponse" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17238,17 +17246,17 @@ function __c292(j: number): any {
         }),
       ).annotate({ identifier: "ClusterReadOnlyValue" });
     case 2:
-      return S.Array(__S(9345, __c292, 1));
+      return S.Array(__S(9377, __c293, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClusterReadOnlyValues: S.optional(__S(9346, __c292, 2)),
+          ClusterReadOnlyValues: S.optional(__S(9378, __c293, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterReadOnlyResponse" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17258,7 +17266,7 @@ function __c293(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cynosdb", version: "2019-01-07", action: "DescribeClusters" }),
@@ -17292,8 +17300,8 @@ function __c293(j: number): any {
           StorageLimit: S.optional(S.Number),
           RenewFlag: S.optional(S.Number),
           ProcessingTask: S.optional(S.String),
-          Tasks: S.optional(__S(8769, __c274, 1)),
-          ResourceTags: S.optional(__S(6305, __c197, 1)),
+          Tasks: S.optional(__S(8801, __c275, 1)),
+          ResourceTags: S.optional(__S(6337, __c198, 1)),
           DbMode: S.optional(S.String),
           ServerlessStatus: S.optional(S.String),
           Storage: S.optional(S.Number),
@@ -17301,7 +17309,7 @@ function __c293(j: number): any {
           StoragePayMode: S.optional(S.Number),
           MinStorageSize: S.optional(S.Number),
           MaxStorageSize: S.optional(S.Number),
-          NetAddrs: S.optional(__S(9409, __c294, 1)),
+          NetAddrs: S.optional(__S(9441, __c295, 1)),
           PhysicalZone: S.optional(S.String),
           MasterZone: S.optional(S.String),
           HasSlaveZone: S.optional(S.String),
@@ -17309,25 +17317,25 @@ function __c293(j: number): any {
           BusinessType: S.optional(S.String),
           IsFreeze: S.optional(S.String),
           OrderSource: S.optional(S.String),
-          Ability: S.optional(__S(8896, __c278, 0)),
-          ResourcePackages: S.optional(__S(8737, __c273, 1)),
+          Ability: S.optional(__S(8928, __c279, 0)),
+          ResourcePackages: S.optional(__S(8769, __c274, 1)),
           GdnId: S.optional(S.String),
           GdnRole: S.optional(S.String),
         }),
       ).annotate({ identifier: "CynosdbCluster" });
     case 2:
-      return S.Array(__S(9377, __c293, 1));
+      return S.Array(__S(9409, __c294, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ClusterSet: S.optional(__S(9378, __c293, 2)),
+          ClusterSet: S.optional(__S(9410, __c294, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClustersResponse" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17346,10 +17354,10 @@ function __c294(j: number): any {
         }),
       ).annotate({ identifier: "NetAddr" });
     case 1:
-      return S.Array(__S(9408, __c294, 0));
+      return S.Array(__S(9440, __c295, 0));
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17361,10 +17369,10 @@ function __c295(j: number): any {
         }),
       ).annotate({ identifier: "QueryFilter" });
     case 1:
-      return S.Array(__S(9440, __c295, 0));
+      return S.Array(__S(9472, __c296, 0));
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17409,18 +17417,18 @@ function __c296(j: number): any {
         }),
       ).annotate({ identifier: "ClusterServerlessScalePlan" });
     case 2:
-      return S.Array(__S(9473, __c296, 1));
+      return S.Array(__S(9505, __c297, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ServerlessScalePlans: S.optional(__S(9474, __c296, 2)),
+          ServerlessScalePlans: S.optional(__S(9506, __c297, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterServerlessScalePlansResponse" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17447,7 +17455,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DescribeClusterStorageAutoExpandResponse" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17474,7 +17482,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DescribeClusterTransparentEncryptInfoResponse" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17492,13 +17500,13 @@ function __c299(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Groups: S.optional(__S(9603, __c300, 3)),
+          Groups: S.optional(__S(9635, __c301, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDBSecurityGroupsResponse" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17514,24 +17522,24 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "PolicyRule" });
     case 1:
-      return S.Array(__S(9600, __c300, 0));
+      return S.Array(__S(9632, __c301, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ProjectId: S.optional(S.Number),
           CreateTime: S.optional(S.String),
-          Inbound: S.optional(__S(9601, __c300, 1)),
-          Outbound: S.optional(__S(9601, __c300, 1)),
+          Inbound: S.optional(__S(9633, __c301, 1)),
+          Outbound: S.optional(__S(9633, __c301, 1)),
           SecurityGroupId: S.optional(S.String),
           SecurityGroupName: S.optional(S.String),
           SecurityGroupRemark: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityGroup" });
     case 3:
-      return S.Array(__S(9602, __c300, 2));
+      return S.Array(__S(9634, __c301, 2));
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17559,22 +17567,22 @@ function __c301(j: number): any {
         }),
       ).annotate({ identifier: "WillDeleteItem" });
     case 2:
-      return S.Array(__S(9633, __c301, 1));
+      return S.Array(__S(9665, __c302, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           WillDeleteBackupFileCount: S.optional(S.Number),
-          WillDeleteBackupFiles: S.optional(__S(9634, __c301, 2)),
+          WillDeleteBackupFiles: S.optional(__S(9666, __c302, 2)),
           WillDeleteBinlogFileCount: S.optional(S.Number),
-          WillDeleteBinlogFiles: S.optional(__S(9634, __c301, 2)),
+          WillDeleteBinlogFiles: S.optional(__S(9666, __c302, 2)),
           WillDeleteRedoLogFileCount: S.optional(S.Number),
-          WillDeleteRedoLogFiles: S.optional(__S(9634, __c301, 2)),
+          WillDeleteRedoLogFiles: S.optional(__S(9666, __c302, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CalculateBackupSaveSecExpiresResponse" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17592,7 +17600,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DescribeFlowResponse" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17612,13 +17620,13 @@ function __c303(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceCLSDeliveryInfos: S.optional(__S(9729, __c304, 1)),
+          InstanceCLSDeliveryInfos: S.optional(__S(9761, __c305, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceCLSLogDeliveryResponse" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17635,10 +17643,10 @@ function __c304(j: number): any {
         }),
       ).annotate({ identifier: "InstanceCLSDeliveryInfo" });
     case 1:
-      return S.Array(__S(9728, __c304, 0));
+      return S.Array(__S(9760, __c305, 0));
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17691,19 +17699,19 @@ function __c305(j: number): any {
           RealZone: S.optional(S.String),
           SlaveZones: S.optional(__S(64, __c2, 0)),
           StorageVersion: S.optional(S.String),
-          ServerlessQuotaInfo: S.optional(__S(8800, __c275, 0)),
+          ServerlessQuotaInfo: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({ identifier: "CynosdbInstanceDetail" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Detail: S.optional(__S(9761, __c305, 1)),
+          Detail: S.optional(__S(9793, __c306, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceDetailResponse" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17735,18 +17743,18 @@ function __c306(j: number): any {
         }),
       ).annotate({ identifier: "CynosdbErrorLogItem" });
     case 2:
-      return S.Array(__S(9793, __c306, 1));
+      return S.Array(__S(9825, __c307, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ErrorLogs: S.optional(__S(9794, __c306, 2)),
+          ErrorLogs: S.optional(__S(9826, __c307, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceErrorLogsResponse" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17772,7 +17780,7 @@ function __c307(j: number): any {
           NeedReboot: S.optional(S.Number),
           ParamName: S.optional(S.String),
           ParamType: S.optional(S.String),
-          ModifiableInfo: S.optional(__S(9248, __c289, 0)),
+          ModifiableInfo: S.optional(__S(9280, __c290, 0)),
           Description: S.optional(S.String),
           IsFunc: S.optional(S.Boolean),
           Func: S.optional(S.String),
@@ -17780,26 +17788,26 @@ function __c307(j: number): any {
         }),
       ).annotate({ identifier: "ParamItemDetail" });
     case 2:
-      return S.Array(__S(9825, __c307, 1));
+      return S.Array(__S(9857, __c308, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
-          ParamsItems: S.optional(__S(9826, __c307, 2)),
+          ParamsItems: S.optional(__S(9858, __c308, 2)),
         }),
       ).annotate({ identifier: "InstanceParamItem" });
     case 4:
-      return S.Array(__S(9827, __c307, 3));
+      return S.Array(__S(9859, __c308, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(9828, __c307, 4)),
+          Items: S.optional(__S(9860, __c308, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceParamsResponse" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17808,7 +17816,7 @@ function __c308(j: number): any {
           Offset: S.optional(S.Number),
           OrderBy: S.optional(S.String),
           OrderByType: S.optional(S.String),
-          Filters: S.optional(__S(9441, __c295, 1)),
+          Filters: S.optional(__S(9473, __c296, 1)),
           DbType: S.optional(S.String),
           Status: S.optional(S.String),
           InstanceIds: S.optional(__S(64, __c2, 0)),
@@ -17820,19 +17828,19 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DescribeInstancesRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceSet: S.optional(__S(9025, __c282, 1)),
+          InstanceSet: S.optional(__S(9057, __c283, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancesResponse" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17857,20 +17865,20 @@ function __c310(j: number): any {
         }),
       ).annotate({ identifier: "ClusterServerlessQuotaConfig" });
     case 2:
-      return S.Array(__S(9921, __c310, 1));
+      return S.Array(__S(9953, __c311, 1));
     case 3:
-      return S.Array(__S(8800, __c275, 0));
+      return S.Array(__S(8832, __c276, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          QuotaConfigs: S.optional(__S(9922, __c310, 2)),
-          InstanceQuotas: S.optional(__S(9923, __c310, 3)),
+          QuotaConfigs: S.optional(__S(9954, __c311, 2)),
+          InstanceQuotas: S.optional(__S(9955, __c311, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceServerlessQuotaResponse" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17919,18 +17927,18 @@ function __c311(j: number): any {
         }),
       ).annotate({ identifier: "SlowQueriesItem" });
     case 2:
-      return S.Array(__S(9953, __c311, 1));
+      return S.Array(__S(9985, __c312, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SlowQueries: S.optional(__S(9954, __c311, 2)),
+          SlowQueries: S.optional(__S(9986, __c312, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceSlowQueriesResponse" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17947,7 +17955,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "DescribeInstanceSpecsRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17955,11 +17963,11 @@ function __c313(j: number): any {
           Zone: S.optional(S.String),
           HasStock: S.optional(S.Boolean),
           StockCount: S.optional(S.Number),
-          SlaveZoneStockInfos: S.optional(__S(10049, __c314, 1)),
+          SlaveZoneStockInfos: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "ZoneStockInfo" });
     case 1:
-      return S.Array(__S(10016, __c313, 0));
+      return S.Array(__S(10048, __c314, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17971,24 +17979,24 @@ function __c313(j: number): any {
           MachineType: S.optional(S.String),
           MaxIops: S.optional(S.Number),
           MaxIoBandWidth: S.optional(S.Number),
-          ZoneStockInfos: S.optional(__S(10017, __c313, 1)),
+          ZoneStockInfos: S.optional(__S(10049, __c314, 1)),
           StockCount: S.optional(S.Number),
           MaxCpu: S.optional(S.Number),
           MinCpu: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceSpec" });
     case 3:
-      return S.Array(__S(10018, __c313, 2));
+      return S.Array(__S(10050, __c314, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          InstanceSpecSet: S.optional(__S(10019, __c313, 3)),
+          InstanceSpecSet: S.optional(__S(10051, __c314, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceSpecsResponse" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17999,10 +18007,10 @@ function __c314(j: number): any {
         }),
       ).annotate({ identifier: "SlaveZoneStockInfo" });
     case 1:
-      return S.Array(__S(10048, __c314, 0));
+      return S.Array(__S(10080, __c315, 0));
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

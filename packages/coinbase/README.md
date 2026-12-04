@@ -31,14 +31,14 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 ## Beta APIs
 
-Coinbase tiers some API groups `beta` (`x-slo-tier` on the tag): Accounts,
-Customers, Transfers, Mandates, x402 Facilitator and others. Their operations
+Coinbase tiers some API groups `beta` (`x-slo-tier` on the tag): Customers,
+Transfers, Mandates, Lend, x402 Facilitator and others. Their operations
 import from `unstable/`:
 
 ```ts
 import * as CdpUnstable from "@distilled.cloud/coinbase/unstable/cdp";
 
-const balances = yield* CdpUnstable.listBalances({ accountId });
+const customers = yield* CdpUnstable.listCustomers({});
 ```
 
 ## Auth

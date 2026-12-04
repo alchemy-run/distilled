@@ -229,6 +229,11 @@ export interface UpdateLibsqlRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateLibsqlRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateLibsqlRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateLibsqlRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateLibsqlRequestLogDriverSwarmOptionsMap | undefined;
+}
 export type UpdateLibsqlRequestNetworkIdsList = Array<string>;
 export interface UpdateLibsqlRequest {
   libsqlId: string;
@@ -261,6 +266,7 @@ export interface UpdateLibsqlRequest {
   networkSwarm?: UpdateLibsqlRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateLibsqlRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateLibsqlRequestLogDriverSwarm | null | undefined;
   replicas?: number | undefined;
   networkIds?: UpdateLibsqlRequestNetworkIdsList | null | undefined;
   detachDokployNetwork?: boolean | undefined;
@@ -533,7 +539,7 @@ export const updateLibsql: API.OperationMethod<
   UpdateLibsqlError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(243, __c7, 19) as any as S.Schema<UpdateLibsqlRequest>,
+  input: __S(244, __c7, 20) as any as S.Schema<UpdateLibsqlRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<UpdateLibsqlResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -750,6 +756,13 @@ function __c7(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(237, __c7, 13)),
+        }),
+      ).annotate({ identifier: "UpdateLibsqlRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           libsqlId: S.String,
           name: S.optional(S.String),
           appName: S.optional(S.String),
@@ -780,6 +793,7 @@ function __c7(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(239, __c7, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(242, __c7, 18))),
+          logDriverSwarm: S.optional(S.NullOr(__S(243, __c7, 19))),
           replicas: S.optional(S.Number),
           networkIds: S.optional(S.NullOr(__S(224, __c7, 0))),
           detachDokployNetwork: S.optional(S.Boolean),

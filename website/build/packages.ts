@@ -171,8 +171,12 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "twitch",
       "x",
       "meta-threads",
+      "linkedin",
+      "pinterest",
+      "line",
       "resend",
       "whatsapp",
+      "wechat",
       "intercom",
       "zendesk",
       "customerio",
@@ -192,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "temporal",
       "inngest",
       "trigger-dev",
+      "n8n",
       "huggingface",
       "anthropic",
       "typesafe-ai",
@@ -209,6 +214,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "metabase",
       "apache-superset",
       "meta-business",
+      "tiktok-business",
     ],
   ],
 ];
@@ -216,14 +222,22 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
   mux: "video streaming live hls playback analytics",
+  n8n: "workflow automation executions credentials data tables low-code",
   telegram: "bot api messaging chat groups channels forum topics",
   bluesky: "at protocol atproto xrpc lexicon social posts feeds chat",
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
+  pinterest: "pins boards social media ads analytics catalogs",
   whatsapp: "meta messaging cloud api business templates chat",
+  line: "messaging api bot chat official account rich menu liff audiences insight",
+  wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
   "meta-business":
     "facebook instagram graph api marketing ads campaigns pages messenger insights audiences",
   "meta-threads": "threads social posts replies publishing graph api instagram",
+  linkedin:
+    "social posts pages organizations community management marketing ads campaigns analytics rest.li",
+  "tiktok-business":
+    "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   neon: "postgres serverless",
   supabase: "postgres auth storage",
   planetscale: "mysql postgres",

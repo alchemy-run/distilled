@@ -128,12 +128,14 @@ export interface ListInvitationsRequest {
   /** ID of the requested organization. */
   organizationId: string;
 }
+/** List of results. */
 export type ListInvitationsResponseBodyList = Array<Invitation>;
 export type ListInvitationsResponse = ListInvitationsResponseBodyList;
 export interface ListMembersRequest {
   /** ID of the requested organization. */
   organizationId: string;
 }
+/** List of results. */
 export type ListMembersResponseBodyList = Array<Member>;
 export type ListMembersResponse = ListMembersResponseBodyList;
 /** DEPRECATED. Use `assignedRoleIds` instead. Role of the member in the organization. */

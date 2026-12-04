@@ -212,8 +212,8 @@ export interface CapabilitiesMapInput {
   /** Transfer stablecoin to another party. */
   transferStablecoin?: CapabilityInput | undefined;
 }
-/** Primary residential address. Only US addresses are currently supported. Non-US `countryCode` values are rejected with a 400. */
-export interface IndividualInputAddress {
+/** A US customer address. `line1` and `line2` are each at most 35 characters, `city` is at most 40 characters, and `postCode` is at most 16 characters. `state` is a two-letter US state or territory code. Non-US `countryCode` values are rejected with a 400. A value over the maximum is rejected, not truncated. Shorten a long street the way IRS Publication 4164 shortens electronic `AddressLine1Txt` (35 characters). Use a postal suffix (`Street` as `St`, `Avenue` as `Ave`, `Boulevard` as `Blvd`, `Road` as `Rd`), write a half as `1/2` with no spaces, replace each period with a single space, and do not use two spaces in a row. Do not prefix a house, apartment, route, or PO Box number with `No.`, `Num`, `#`, or `Number` (`859 Adams Avenue No 7` fits as `859 Adams Ave 7`). Keep the apartment, suite, or box number, and put it on `line2` when it does not fit on `line1`. */
+export interface CustomerAddress {
   /** Primary street address. */
   line1?: string | undefined;
   /** Secondary address information. */
@@ -345,12 +345,12 @@ export type IndividualInputExpectedVolume =
   | "1_5m_plus";
 /** Individual customer data submitted on create / update requests. Fields are organized by the capabilities they unlock; not all are required for all customers (the requirements depend on which capabilities are requested). Read responses return the narrower `Individual` object (only `firstName`, `lastName`, and `email`), not this full request shape. */
 export interface IndividualInput {
-  /** First name (given name). */
+  /** First name (given name). At most 60 characters. */
   firstName?: string | undefined;
-  /** Last name (family name/surname). */
+  /** Last name (family name/surname). At most 60 characters. */
   lastName?: string | undefined;
-  /** Primary residential address. Only US addresses are currently supported. Non-US `countryCode` values are rejected with a 400. */
-  address?: IndividualInputAddress | undefined;
+  /** Primary residential address. Only US addresses are currently supported. Non-US `countryCode` values are rejected with a 400. `line1` and `line2` are each at most 35 characters, `city` at most 40, and `postCode` at most 16. Abbreviate a long street as described on `CustomerAddress`. */
+  address?: CustomerAddress | undefined;
   /** Last 4 digits of the Social Security Number (US only). Used for identity verification. */
   ssnLast4?: string | undefined;
   /** Date of birth. */
@@ -481,7 +481,7 @@ export interface TermsOfService {
 export type RequirementTosVersionsList = Array<TermsOfService>;
 /** Identifier for a tax attestation form a Customer may need to complete. The same identifier is surfaced on `Customer.requirements.taxAttestation.taxForms[]` (the forms a Customer still needs to attest to) and submitted back as `form` on `Customer.taxAttestations[]` to record the attestation. */
 export type TaxForm = "us_w9";
-/** Required tax attestation forms the Customer has not yet completed. This field appears only under the requirement key `taxAttestation`. Submit each `form` back via `taxAttestations[].form` on `Update Customer` (or `Create Customer`) together with the other fields required for that form to clear the requirement. */
+/** Required tax attestation forms the Customer has not yet completed. This field appears only under the requirement key `taxAttestation`. Submit each `form` back via `taxAttestations[].form` on `Update Customer` (or `Create Customer`) together with the other fields required for that form to clear the requirement. A recorded form stays valid while the name and taxpayer identification number it certified stay the same. Changing `firstName`, `lastName`, or `fullSsn` afterwards voids it: this requirement returns as `due` with the form listed again and the capabilities in `impact[]` move back to `pending` until a new attestation for that form is recorded. Sending the new attestation in the same update as the change keeps the capabilities active. */
 export type RequirementTaxFormsList = Array<TaxForm>;
 /** A single requirement that a customer must submit to enable capabilities. Requirements are only shown for requested capabilities. */
 export interface Requirement {
@@ -492,7 +492,7 @@ export interface Requirement {
   impact?: RequirementImpactList | undefined;
   /** Required Terms of Service versions the Customer has not yet accepted, with the metadata needed to render an acceptance UI (each entry carries a stable `versionId`, the BCP 47 `languages` the version is published in, an optional per-version `deadline`, and a language-agnostic `url`). A missing deadline means acceptance is required immediately while the requirement status remains `due`; only a set deadline in the past produces `past_due`. This field appears only under the requirement key `tos`; do not infer meaning from `tosVersions` on other requirement keys. Only populated for the `tos` requirement; omitted on every other requirement key. Submit each `versionId` back via `tosAcceptances[].versionId` on `Update Customer` (or `Create Customer`) together with `language` and `acceptedAt` to clear the requirement. */
   tosVersions?: RequirementTosVersionsList | undefined;
-  /** Required tax attestation forms the Customer has not yet completed. This field appears only under the requirement key `taxAttestation`. Submit each `form` back via `taxAttestations[].form` on `Update Customer` (or `Create Customer`) together with the other fields required for that form to clear the requirement. */
+  /** Required tax attestation forms the Customer has not yet completed. This field appears only under the requirement key `taxAttestation`. Submit each `form` back via `taxAttestations[].form` on `Update Customer` (or `Create Customer`) together with the other fields required for that form to clear the requirement. A recorded form stays valid while the name and taxpayer identification number it certified stay the same. Changing `firstName`, `lastName`, or `fullSsn` afterwards voids it: this requirement returns as `due` with the form listed again and the capabilities in `impact[]` move back to `pending` until a new attestation for that form is recorded. Sending the new attestation in the same update as the change keeps the capabilities active. */
   taxForms?: RequirementTaxFormsList | undefined;
 }
 /** Map of requirements to be submitted. Each key is the field name (e.g., "ssnLast4"), with values to describe its state. Requirements are only shown for requested capabilities. When a requirement is verified, it disappears from this map. For the `tos` key, each entry in `tosVersions[]` has its own optional deadline. The requirement-level `deadline` is an aggregate of those rows: the earliest set deadline among unaccepted versions, not a separate clock. A version with no deadline requires immediate acceptance but keeps the aggregate status `due`. A future deadline is also `due` and represents non-blocking grace. The aggregate status is `past_due` only when at least one unaccepted version has a deadline set in the past. Do not infer status or blocking behavior from omission of the aggregate deadline. */
@@ -546,6 +546,7 @@ export type PaymentNetwork =
   | "solana"
   | "arbitrum"
   | "optimism"
+  | "polygon"
   | "monad"
   | "sui"
   | "avacchain"
@@ -555,9 +556,8 @@ export interface OnchainAddress {
   /** The onchain crypto address of the recipient. Examples: - EVM address: 0xabc1234567890abcdef1234567890abcdef123456 - Solana address: HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT - XRP address: rhccc5p23aKiCGFcEqqnjEfLRZ6xEvfy3s */
   address: string;
   network: PaymentNetwork | (string & {});
-  /** The destination tag of the onchain address. Destination tags are used by certain networks (primarily XRP/Ripple) to identify specific recipients when multiple users share a single address. The tag ensures funds are credited to the correct account within the shared address. Examples by network: - XRP/Ripple: Numeric values like "1234567890" or "123456" - Stellar (XLM): Memos which can be text, ID, or hash format Note: Most networks (Ethereum, Bitcoin, Solana) do not use destination tags. */
   destinationTag?: string | undefined;
-  /** Asset symbol of the payment received by the recipient. Supported values are `usdc` and `eurc`. */
+  /** Asset symbol of the payment received by the recipient. - Supported: `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`. */
   asset: string;
 }
 /** The intended target for deposited funds. */
@@ -802,25 +802,6 @@ export interface SwapUnavailableResponse {
 /** A wrapper for the response of a swap quote operation. */
 export type CreateSwapQuoteResponseWrapper = CreateSwapQuoteResponse | SwapUnavailableResponse;
 export type CreateEvmSwapQuoteResponse = CreateSwapQuoteResponseWrapper;
-export interface CreateFoundationAccountRequest {
-  /** The Owner of the Account to create. * If omitted, the account will be owned by the Entity making the request. * If the account is for a customer, the value will be a Customer ID, e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`. * Further, the corresponding Customer must have all of the following capabilities enabled: - `custodyCrypto` - `custodyFiat` - `custodyStablecoin`. */
-  owner?: string | undefined;
-  name?: string | undefined;
-  /** Required when `owner` is a Customer ID; omit for Entity-owned accounts. */
-  compliance?: Compliance | undefined;
-}
-/** The type of the Account. - `prime`: a linked Coinbase Prime account. - `business`: a linked Coinbase Business account. - `cdp`: a CDP-native account created via this API. Used for accounts created on behalf of an Entity and for Customer-owned accounts. */
-export type AccountType = "prime" | "business" | "cdp";
-export interface Account {
-  accountId: string;
-  type: AccountType;
-  owner: string;
-  name?: string | undefined;
-  /** The timestamp when the account was created. */
-  createdAt: string;
-  /** The timestamp when the account was last updated. */
-  updatedAt: string;
-}
 export interface CreateMandateRequest {
   /** The unit of account the mandate's `policy` caps are denominated in (e.g., `500` means 500 of this asset). Fixed at creation. This is only the denomination for the limits; the funding `source` may hold a different asset (for example, limits in `usdc` against a `usdt` source). Each authorization's amount is converted into this asset at authorization time to evaluate the caps, so the caps are always enforced in a single denomination. */
   asset: string;
@@ -879,7 +860,7 @@ export interface TopUpLink {
 export interface TransfersAccount {
   /** The ID of the Account. */
   accountId: string;
-  /** The asset symbol. Supported values are `usdc`, `eurc`, `usd`, and `eur`. */
+  /** The asset symbol. Supported values are `usdc`, `eurc`, `ousd`, `pyusd`, `rlusd`, `usd`, and `eur`. */
   asset: string;
 }
 /** The Payment Method specific details for the transfer. */
@@ -901,15 +882,31 @@ export type TransferTarget = TransfersAccount | PaymentMethod | OnchainAddress |
 /** Specifies whether the given amount is to be received by the target or taken from the source. - `target`: The transfer `target` receives the exact value specified in `amount`. Fees are added to the amount taken from the transfer `source`. - `source`: The transfer `target` receives the value specified in `amount`, minus any fees. */
 export type CreateTransferRequestAmountType = "target" | "source";
 /** A physical address with standard address components including street, city, state/province, postal code, and country. */
-export type PhysicalAddress = IndividualInputAddress;
-/** Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers. */
+export type PhysicalAddress = CustomerAddress;
+/** The identifier scheme used by `value`. Accepted schemes depend on the party; see the `financialServiceProvider` property on each party. */
+export type FinancialServiceProviderIdentifierType = "registry_id" | "lei";
+/** Identifier for a financial service provider. The scheme in `type` determines how `value` is interpreted and validated. */
+export interface FinancialServiceProviderIdentifier {
+  /** The identifier scheme used by `value`. Accepted schemes depend on the party; see the `financialServiceProvider` property on each party. */
+  type: FinancialServiceProviderIdentifierType | (string & {});
+  /** The identifier value, in the scheme declared by `type`: a UUID for `registry_id`, or a 20-character ISO 17442 LEI for `lei`. */
+  value: string;
+}
+/** A financial service provider associated with a travel rule party: the institution that holds the party's account and moves funds on their behalf. Use this instead of the deprecated `financialInstitution` and `virtualAssetServiceProvider` inputs. */
+export interface FinancialServiceProvider {
+  /** Display name of the financial service provider. */
+  name?: string | undefined;
+  identifier?: FinancialServiceProviderIdentifier | undefined;
+  address?: CustomerAddress | undefined;
+}
+/** Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers. > **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted > for backward compatibility; no removal date has been announced. Replacement: > `financialServiceProvider` with the same `name` and `address` and a typed > `identifier`. This party, the intermediary send originator, accepts > `identifier.type` of `registry_id` (a UUID) or `lei`. The legacy `identifier` > string is passed through unchanged and is not converted into a typed > identifier. Do not send this field and `financialServiceProvider` for the > same party. */
 export interface TravelRuleOriginatorVirtualAssetServiceProvider {
-  /** The Legal Entity Identifier of the originating Virtual Asset Service Provider (VASP). */
+  /** Identifier of the originating Virtual Asset Service Provider (VASP), passed through as provided. */
   identifier?: string | undefined;
   /** The name of the originating Virtual Asset Service Provider (VASP). */
   name?: string | undefined;
   /** The address of the originating Virtual Asset Service Provider (VASP). */
-  address?: IndividualInputAddress | undefined;
+  address?: CustomerAddress | undefined;
 }
 /** Date of birth. */
 export interface DateOfBirth {
@@ -924,10 +921,14 @@ export interface DateOfBirth {
 export interface TravelRuleOriginator {
   /** Full name of the party. */
   name?: string | undefined;
-  address?: IndividualInputAddress | undefined;
-  /** Name of the financial institution. */
+  address?: CustomerAddress | undefined;
+  /** Name of the financial institution. > **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted > for backward compatibility; no removal date has been announced. Replacement: > `financialServiceProvider.name` with a typed `identifier` -- `registry_id` on > the beneficiary, `registry_id` or `lei` on the intermediary send originator. > Do not send both fields for the same party. */
   financialInstitution?: string | undefined;
-  /** Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers. */
+  /** Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true. */
+  financialServiceProvider?: FinancialServiceProvider | undefined;
+  /** The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise. */
+  accountNumber?: string | undefined;
+  /** Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers. > **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted > for backward compatibility; no removal date has been announced. Replacement: > `financialServiceProvider` with the same `name` and `address` and a typed > `identifier`. This party, the intermediary send originator, accepts > `identifier.type` of `registry_id` (a UUID) or `lei`. The legacy `identifier` > string is passed through unchanged and is not converted into a typed > identifier. Do not send this field and `financialServiceProvider` for the > same party. */
   virtualAssetServiceProvider?: TravelRuleOriginatorVirtualAssetServiceProvider | undefined;
   /** Personal identifier for travel rule compliance. For individuals: passport number, national ID, or driver's license. For institutions: LEI (Legal Entity Identifier). */
   personalId?: string | undefined;
@@ -940,9 +941,11 @@ export type TravelRuleBeneficiaryWalletType = "custodial" | "self_custody";
 export interface TravelRuleBeneficiary {
   /** Full name of the party. */
   name?: string | undefined;
-  address?: IndividualInputAddress | undefined;
-  /** Name of the financial institution. */
+  address?: CustomerAddress | undefined;
+  /** Name of the financial institution. > **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted > for backward compatibility; no removal date has been announced. Replacement: > `financialServiceProvider.name` with a typed `identifier` -- `registry_id` on > the beneficiary, `registry_id` or `lei` on the intermediary send originator. > Do not send both fields for the same party. */
   financialInstitution?: string | undefined;
+  /** Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true. */
+  financialServiceProvider?: FinancialServiceProvider | undefined;
   /** The type of the beneficiary's wallet. */
   walletType?: TravelRuleBeneficiaryWalletType | (string & {}) | undefined;
 }
@@ -961,7 +964,7 @@ export interface CreateTransferRequest {
   target: TransferTarget;
   /** The amount of the transfer, as a decimal string in standard unit denomination of the asset specified by `asset` (e.g., "100.00" for 100 USD, "0.05" for 0.05 ETH). */
   amount: string;
-  /** The symbol of the asset for the amount. This must be one of the assets of the source or target. */
+  /** The symbol of the asset for the amount. It must match the asset of the source when `amountType` is `source` (the default), or the asset of the target when `amountType` is `target`. */
   asset: string;
   /** Specifies whether the given amount is to be received by the target or taken from the source. - `target`: The transfer `target` receives the exact value specified in `amount`. Fees are added to the amount taken from the transfer `source`. - `source`: The transfer `target` receives the value specified in `amount`, minus any fees. */
   amountType?: CreateTransferRequestAmountType | (string & {}) | undefined;
@@ -986,19 +989,19 @@ export interface AchDepositSource {
   /** The individual identification number from the ACH entry detail record. For Person-to-Person WEB credit Entries, this field is required and contains the name of the consumer Originator. Masked on webhook payloads. */
   individualIdentificationNumber?: string | undefined;
 }
-/** The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. */
+/** The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. May be absent for entity Fedwire deposits. */
 export type FedwireDepositSourceOriginatorToBeneficiaryList = Array<string>;
-/** The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. */
+/** The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (`omad`, `accountNumber`, `originatorName`, and `originatorToBeneficiary`) are not captured for entity-owned Fedwire deposits: the first three are returned empty and `originatorToBeneficiary` may be absent. Match those deposits by deposit destination and reference code rather than by sender. */
 export interface FedwireDepositSource {
   /** The fiat currency of the Fedwire deposit (e.g., `usd`). */
   currency: string;
-  /** The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message. */
+  /** The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message. Returned empty for entity Fedwire deposits. */
   omad: string;
-  /** The originator's bank account number. Masked on webhook payloads. */
+  /** The originator's bank account number. Masked on webhook payloads. Returned empty for entity Fedwire deposits. */
   accountNumber: string;
-  /** The name of the originator. Masked on webhook payloads. */
+  /** The name of the originator. Masked on webhook payloads. Returned empty for entity Fedwire deposits. */
   originatorName: string;
-  /** The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. */
+  /** The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. May be absent for entity Fedwire deposits. */
   originatorToBeneficiary?: FedwireDepositSourceOriginatorToBeneficiaryList | undefined;
 }
 /** The source of the transfer. */
@@ -1042,6 +1045,26 @@ export interface TransferEstimate {
   fees?: TransferFees | undefined;
   /** The date and time when this estimate was captured. */
   estimatedAt: string;
+}
+/** A stable, machine-readable code indicating why the transfer reached the terminal `failed` state. New values may be added over time, so clients should tolerate an unrecognized value by falling back to `failureMessage`. See the [failures reference](https://docs.cdp.coinbase.com/api-reference/v2/failures#transfers) for per-code detail, including retry guidance. */
+export type TransferFailureCode =
+  | "risk_review_rejected"
+  | "insufficient_balance"
+  | "quote_validation_failed"
+  | "validation_failed"
+  | "timeout"
+  | "reversed"
+  | "provider_error"
+  | "internal_error"
+  | "capability_rejected"
+  | "generic_failure";
+/** Structured, machine-readable information about why a transfer failed. Always present when `status` is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise. */
+export interface TransferFailureDetails {
+  failureCode: TransferFailureCode;
+  /** A human-readable description of why the transfer failed. */
+  failureMessage: string;
+  /** A link to documentation with detail on this `failureCode`, including cause, resolution steps, and retry guidance. */
+  failureLink: string;
 }
 /** A reference to the deposit destination associated with the transfer. */
 export interface DepositDestinationReference {
@@ -1095,6 +1118,8 @@ export interface Transfer {
   completedAt?: string | undefined;
   /** The reason for failure, if the transfer failed. Only present when status is `failed`. */
   failureReason?: string | undefined;
+  /** Structured, machine-readable failure information. Always present when status is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise. Prefer this over the free-text `failureReason` for programmatic error handling. */
+  failureDetails?: TransferFailureDetails | undefined;
   /** The date and time when this transfer will expire if not executed. Only present for `quoted` status. A new transfer must be created to obtain an updated quote after expiration. Required when validateOnly is false. */
   expiresAt?: string | undefined;
   /** The date and time the transfer was executed and moved to processing. Only present when status has progressed beyond `quoted`. */
@@ -1154,41 +1179,39 @@ export interface DeleteCustomerRequest {
   customerId: string;
 }
 export interface DeleteCustomerResponse {}
+export interface DepositToVaultWithEvmAccountRequest {
+  /** The 0x-prefixed address of the EVM account to deposit from. */
+  address: string;
+  vaultId?: string | undefined;
+  amount?: string | undefined;
+  receiver?: string | undefined;
+  maxSlippageBps?: number | undefined;
+}
+/** The result of a vault deposit from an EOA after broadcast. */
+export interface EoaVaultDepositResponse {
+  /** The hash of the broadcast deposit transaction, as a 0x-prefixed hex string. */
+  transactionHash: string;
+}
+/** The ERC-7677 `context` object forwarded to the paymaster service as part of the `paymasterService` capability. The fields in this object are defined by the paymaster service provider; CDP forwards them to the paymaster unchanged. This field is only valid when a paymaster is configured for the request. Providing `paymasterContext` without a paymaster configured results in an `invalid_request` error. */
+export type PaymasterContext = { [key: string]: unknown | undefined };
+export interface DepositToVaultWithEvmSmartAccountRequest {
+  /** The 0x-prefixed address of the EVM Smart Account to deposit from. */
+  address: string;
+  vaultId?: string | undefined;
+  amount?: string | undefined;
+  receiver?: string | undefined;
+  useCdpPaymaster?: boolean | undefined;
+  paymasterUrl?: string | undefined;
+  paymasterContext?: PaymasterContext | undefined;
+}
+/** The result of a vault deposit from an EVM Smart Account after broadcast. */
+export interface SmartAccountVaultDepositResponse {
+  /** The hash of the user operation executing the deposit, as a 0x-prefixed hex string. */
+  userOpHash: string;
+}
 export interface ExecuteFundTransferRequest {
   /** The ID of the transfer. */
   transferId: string;
-}
-export interface GetBalanceByAssetRequest {
-  /** The unique identifier of the account. */
-  accountId: string;
-  /** The symbol of the asset. */
-  asset: string;
-}
-/** The type of the asset. */
-export type AssetType = "fiat" | "crypto";
-/** An asset, e.g. fiat or crypto. */
-export interface BalancesAsset {
-  symbol: string;
-  type: AssetType;
-  /** The name of the asset. */
-  name: string;
-  /** The number of decimals (i.e. significant digits to the right of the decimal point) supported for the asset. */
-  decimals: number;
-}
-/** Available and total amounts for a specific currency. */
-export interface AmountDetail {
-  /** The amount that is currently available to be used. */
-  available: string;
-  /** The total amount, including the amount that is currently on hold. */
-  total: string;
-}
-/** Amount details denominated in different assets. - The keys represent the asset symbols (e.g., "btc", "usd"), - Each value contains available and total amounts. - There will always be an entry for the asset specified in the `asset` field. */
-export type BalanceAmountMap = { [key: string]: AmountDetail | undefined };
-/** A balance of an asset. */
-export interface Balance {
-  asset: BalancesAsset;
-  /** Amount details denominated in different assets. - The keys represent the asset symbols (e.g., "btc", "usd"), - Each value contains available and total amounts. - There will always be an entry for the asset specified in the `asset` field. */
-  amount: BalanceAmountMap;
 }
 export interface GetCustomerRequest {
   /** The ID of the customer. */
@@ -1252,10 +1275,6 @@ export interface GetSwapPriceResponse {
 /** A wrapper for the response of a swap price operation. */
 export type GetSwapPriceResponseWrapper = GetSwapPriceResponse | SwapUnavailableResponse;
 export type GetEvmSwapPriceResponse = GetSwapPriceResponseWrapper;
-export interface GetFoundationAccountByIdRequest {
-  /** The ID of the account to retrieve. */
-  accountId: string;
-}
 export interface GetMandateRequest {
   /** The unique identifier of the mandate. */
   mandateId: string;
@@ -1314,7 +1333,7 @@ export interface FedwireDetails {
 /** A Fedwire (domestic USD wire) payment method linked to your entity. */
 export interface FedwirePaymentMethod {
   paymentMethodId: string;
-  /** Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions. */
+  /** Whether the payment method is active and can be used in transfers. */
   active: boolean;
   /** The timestamp when the payment method was created. */
   createdAt: string;
@@ -1343,7 +1362,7 @@ export interface SwiftDetails {
 /** A SWIFT (international wire) payment method linked to your entity. */
 export interface SwiftPaymentMethod {
   paymentMethodId: string;
-  /** Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions. */
+  /** Whether the payment method is active and can be used in transfers. */
   active: boolean;
   /** The timestamp when the payment method was created. */
   createdAt: string;
@@ -1370,7 +1389,7 @@ export interface SepaDetails {
 /** A SEPA (Single Euro Payments Area) payment method linked to your entity. */
 export interface SepaPaymentMethod {
   paymentMethodId: string;
-  /** Whether the payment method is active and can be used in transfers. A payment method may be inactive due to verification requirements or entity-level restrictions. */
+  /** Whether the payment method is active and can be used in transfers. */
   active: boolean;
   /** The timestamp when the payment method was created. */
   createdAt: string;
@@ -1390,6 +1409,44 @@ export type GetPaymentMethodResponse = PaymentMethodsPaymentMethod;
 export interface GetTransferRequest {
   /** The unique identifier of the transfer. */
   transferId: string;
+}
+export interface GetVaultRequest {
+  /** The ID of the vault to retrieve. */
+  vaultId: string;
+}
+/** The network on which the lend resource (catalog vault or vault) is deployed. */
+export type LendNetwork = "base";
+/** The lifecycle status of the vault. A vault is `pending` from creation until its deployment user operation succeeds onchain, then `active`. If the deployment user operation fails onchain, then the status is `failed`. */
+export type VaultStatus = "pending" | "active" | "failed";
+/** The current performance metrics of a vault. */
+export interface VaultMetrics {
+  /** The trailing 30-day net APY, in basis points, after fees. It includes incentive rewards as well as base yield. For example, `590` equates to 5.9%. Only present once sufficient history has been observed. */
+  apyBps?: number | undefined;
+  /** The time the APY metrics were last updated, in RFC 3339 format. Only present when `apyBps` is present. */
+  apyUpdatedAt?: string | undefined;
+  /** The total value locked in the vault, equivalent to the amount of funds deposited. It is expressed as a decimal string in standard unit denomination of the underlying asset. For example, `1000` equates to 1000 USDC. Only present once a TVL snapshot has been observed for the vault. */
+  tvl?: string | undefined;
+  /** The time the TVL metrics were last updated, in RFC 3339 format. Only present when `tvl` is present. */
+  tvlUpdatedAt?: string | undefined;
+}
+/** A vault created on top of a catalog vault. */
+export interface Vault {
+  vaultId: string;
+  /** The 0x-prefixed onchain address of the vault. The address is deterministic and known at creation; the vault deploys at this address once the deployment user operation is included onchain. */
+  address: string;
+  catalogVaultId: string;
+  /** Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee. The fee applies to base yield only and does not apply to incentive rewards. `metrics.apyBps` includes those rewards. */
+  performanceFeeBps: number;
+  /** The 0x-prefixed address that receives the vault's performance fees. */
+  feeRecipientAddress: string;
+  network: LendNetwork;
+  status: VaultStatus;
+  /** The time the vault was created, in RFC 3339 format. */
+  createdAt: string;
+  /** The symbol of the vault's underlying asset. */
+  underlyingAsset: string;
+  /** The vault's current metrics. Only present once at least one metrics snapshot has been observed for the vault. */
+  metrics?: VaultMetrics | undefined;
 }
 export type GetWalletApprovalOptionsRequestAddressesList = Array<string>;
 export interface GetWalletApprovalOptionsRequest {
@@ -1562,7 +1619,7 @@ export interface GetX402BundleRequest {
 export type X402DiscoveryResourceType = "http" | "mcp";
 /** The version of the x402 protocol. */
 export type X402Version = 1 | 2;
-/** The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`. */
+/** The scheme of the payment protocol to use. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
 export type X402V2PaymentRequirementsScheme = "exact" | "upto" | "batch-settlement";
 /** The x402 v2 network identifier in CAIP-2 format. x402 v2 identifies networks by their CAIP-2 chain ID (e.g. `eip155:<chainId>` for EVM networks, `solana:<genesisHash>` for Solana). Supported networks: Base, Polygon, Arbitrum One, World Chain (EVM), Monad (EVM), and Solana. */
 export type X402V2Network =
@@ -1579,7 +1636,7 @@ export type X402V2Network =
 export type X402V2PaymentRequirementsExtraMap = { [key: string]: unknown | undefined };
 /** The x402 v2 payment requirements. Uses CAIP-2 network identifiers and supports `exact`, `upto`, and `batch-settlement` schemes. Carries only the payment fields (no resource metadata -- that is in the enclosing `x402V2PaymentPayload.resource`). */
 export interface X402V2PaymentRequirements {
-  /** The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`. */
+  /** The scheme of the payment protocol to use. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
   scheme: X402V2PaymentRequirementsScheme | (string & {});
   /** The network of the blockchain to send payment on in CAIP-2 format. */
   network: X402V2Network | (string & {});
@@ -1687,22 +1744,6 @@ export interface GetX402BundleResponse {
   /** The bundle's member resources in bundle-defined order. Each entry is the full discovery metadata for a curated endpoint belonging to this bundle. Bundle membership is capped at 50 resources. */
   resources: GetX402BundleResponseResourcesList;
 }
-export interface ListBalancesRequest {
-  /** The unique identifier of the account. */
-  accountId: string;
-  /** The number of resources to return per page. */
-  pageSize?: number | undefined;
-  /** The token for the next page of resources, if any. */
-  pageToken?: string | undefined;
-}
-/** The list of balances. */
-export type ListBalancesResponseBalancesList = Array<Balance>;
-export interface ListBalancesResponse {
-  /** The list of balances. */
-  balances: ListBalancesResponseBalancesList;
-  /** The token for the next page of items, if any. */
-  nextPageToken?: string | undefined;
-}
 export interface ListCustomersRequest {
   /** The number of resources to return per page. */
   pageSize?: number | undefined;
@@ -1741,22 +1782,33 @@ export interface ListDepositDestinationsResponse {
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
-export type ListFoundationAccountsRequestOwnerList = Array<string>;
-export interface ListFoundationAccountsRequest {
+export type ListLendPositionsRequestVaultIdsList = Array<string>;
+export interface ListLendPositionsRequest {
+  /** The 0x-prefixed address of the EVM account or EVM Smart Account to list lend positions for. */
+  address: string;
+  /** Filter positions to these project-owned vaults. Provide 1 to 100 unique, comma-separated vault IDs. Omit to list positions in the vaults discovered for the address. */
+  vaultIds?: ListLendPositionsRequestVaultIdsList | undefined;
   /** The number of resources to return per page. */
   pageSize?: number | undefined;
   /** The token for the next page of resources, if any. */
   pageToken?: string | undefined;
-  /** Filter accounts by owner. Values can be specific Owner IDs or owner type wildcards. Multiple values can be combined as a comma-separated list. **Specific Owner IDs:** * `entity_<uuid>` - Accounts owned by a specific entity * `customer_<uuid>` - Accounts owned by a specific customer **Owner type wildcards:** * `entity` - All entity-owned accounts * `customer` - All customer-owned accounts **Examples:** * `owner=customer_af29...` - A specific customer's accounts * `owner=customer` - All customer accounts * `owner=entity,customer_af29...` - Entity accounts and a specific customer's accounts * When omitted, accounts with any owner are returned. */
-  owner?: ListFoundationAccountsRequestOwnerList | undefined;
-  /** Filter accounts by account type. When omitted, accounts of any type are returned. Combined with `owner` using AND. */
-  type?: AccountType | (string & {}) | undefined;
 }
-/** The list of accounts. */
-export type ListFoundationAccountsResponseAccountsList = Array<Account>;
-export interface ListFoundationAccountsResponse {
-  /** The list of accounts. */
-  accounts: ListFoundationAccountsResponseAccountsList;
+/** An account's current share balance and underlying asset value in a lend vault. */
+export interface LendPosition {
+  vaultId: string;
+  network: LendNetwork;
+  /** The symbol of the vault's underlying asset. */
+  underlyingAsset: string;
+  /** The account's vault share balance in standard units of the share token. */
+  vaultShares: string;
+  /** The current underlying asset value of the shares, in standard units of underlyingAsset. */
+  assetBalance: string;
+}
+/** The lend positions on this page. Empty when no matching positions remain. */
+export type ListLendPositionsResponseLendPositionsList = Array<LendPosition>;
+export interface ListLendPositionsResponse {
+  /** The lend positions on this page. Empty when no matching positions remain. */
+  lendPositions: ListLendPositionsResponseLendPositionsList;
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
@@ -1868,6 +1920,20 @@ export interface ListTransfersResponse {
   /** The token for the next page of items, if any. */
   nextPageToken?: string | undefined;
 }
+export interface ListVaultsRequest {
+  /** The number of vaults to return per page. */
+  pageSize?: number | undefined;
+  /** The token for the next page of resources, if any. */
+  pageToken?: string | undefined;
+}
+/** The list of vaults created by the project. */
+export type ListVaultsResponseVaultsList = Array<Vault>;
+export interface ListVaultsResponse {
+  /** The list of vaults created by the project. */
+  vaults: ListVaultsResponseVaultsList;
+  /** The token for the next page of items, if any. */
+  nextPageToken?: string | undefined;
+}
 export interface ListX402BundlesRequest {}
 /** A curated workflow bundle: an ordered, named grouping of curated x402 resources that together cover a common agent workflow. This metadata shape is returned by the bundle list endpoint; the per-bundle detail endpoint additionally returns the joined member resources. */
 export interface X402Bundle {
@@ -1939,6 +2005,35 @@ export interface X402DiscoveryResourcesResponse {
   items: X402DiscoveryResourcesResponseItemsList;
   /** Pagination information for the response. */
   pagination: X402DiscoveryResourcesResponsePagination;
+}
+export interface RedeemVaultFeesWithEvmAccountRequest {
+  /** The 0x-prefixed address of the EVM account that is the vault's fee recipient. */
+  address: string;
+  vaultId: string;
+  /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
+  maxSlippageBps?: number | undefined;
+}
+/** The result of a vault fee redemption from an EVM account after broadcast. */
+export interface EoaVaultRedeemFeesResponse {
+  /** The hash of the broadcast fee redemption transaction, as a 0x-prefixed hex string. */
+  transactionHash: string;
+}
+export interface RedeemVaultFeesWithEvmSmartAccountRequest {
+  /** The 0x-prefixed address of the EVM Smart Account that is the vault's fee recipient. */
+  address: string;
+  vaultId: string;
+  /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
+  maxSlippageBps?: number | undefined;
+  /** Whether to use CDP Paymaster to sponsor gas fees. When true, the user operation gas will be paid by the Paymaster, allowing the account to redeem fees without holding native gas tokens. Cannot be used together with `paymasterUrl`. */
+  useCdpPaymaster?: boolean | undefined;
+  /** Optional custom Paymaster URL to use for gas sponsorship. This allows you to use your own Paymaster service instead of CDP's Paymaster. Cannot be used together with `useCdpPaymaster`. */
+  paymasterUrl?: string | undefined;
+  paymasterContext?: PaymasterContext | undefined;
+}
+/** The result of a vault fee redemption from an EVM Smart Account after broadcast. */
+export interface SmartAccountVaultRedeemFeesResponse {
+  /** The hash of the user operation executing the fee redemption, as a 0x-prefixed hex string. Poll `getUserOperation` for the operation's status. */
+  userOpHash: string;
 }
 /** The processed payloads from the customer, corresponding to the payloads in the selected option. */
 export type RevokeWalletMandateRequestSignedPayloadsList = Array<OnchainSignedPayload>;
@@ -2527,9 +2622,9 @@ export interface SettleX402PaymentResponse {
   /** Optional scheme-specific success metadata returned by the facilitator. */
   extra?: SettleX402PaymentResponseExtraMap | undefined;
 }
-/** Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission. */
+/** Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission. > **Deprecation Notice:** Superseded by > `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward > compatibility; no removal date has been announced. The deposit originator > accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The > legacy `identifier` string is passed through unchanged and is not a substitute > for a registry ID. Do not send this field and `financialServiceProvider` for the > same party. */
 export interface DepositTravelRuleVasp {
-  /** The Legal Entity Identifier (LEI) of the Virtual Asset Service Provider (VASP). */
+  /** Identifier of the Virtual Asset Service Provider (VASP), passed through as provided. */
   identifier?: string | undefined;
   /** The name of the Virtual Asset Service Provider (VASP). */
   name?: string | undefined;
@@ -2538,12 +2633,16 @@ export interface DepositTravelRuleVasp {
 export type DepositTravelRuleOriginatorWalletType = "custodial" | "self_custody";
 /** Originator information for a deposit travel rule submission. */
 export interface DepositTravelRuleOriginator {
+  /** The originator's account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise. */
+  accountNumber?: string | undefined;
   /** Full name of the originator. */
   name?: string | undefined;
-  address?: IndividualInputAddress | undefined;
-  /** Name of the financial institution. */
+  address?: CustomerAddress | undefined;
+  /** Name of the financial institution. > **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted > for backward compatibility; no removal date has been announced. Replacement: > `financialServiceProvider.name` with `identifier.type: registry_id`. Do not > send both fields for the same party. */
   financialInstitution?: string | undefined;
   virtualAssetServiceProvider?: DepositTravelRuleVasp | undefined;
+  /** Structured financial service provider for the originator. `identifier.type` must be `registry_id`; `lei` is not accepted on deposit submissions. */
+  financialServiceProvider?: FinancialServiceProvider | undefined;
   /** Personal identifier for travel rule compliance. For individuals: passport number, national ID, or driver's license. For institutions: LEI (Legal Entity Identifier). */
   personalId?: string | undefined;
   /** Date of birth of the originator. */
@@ -2580,7 +2679,7 @@ export interface DepositTravelRuleResponse {
   reason?: string | undefined;
 }
 export interface SupportedX402PaymentKindsRequest {}
-/** The scheme of the payment protocol. */
+/** The scheme of the payment protocol. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
 export type X402SupportedPaymentKindScheme = "exact" | "upto" | "batch-settlement";
 /** The network of the blockchain. The format corresponds to the `x402Version` of the enclosing `x402SupportedPaymentKind`: v1 uses human-readable names (see `X402V1Network`); v2 uses CAIP-2 chain IDs (see `X402V2Network`). */
 export type X402SupportedPaymentKindNetwork =
@@ -2597,16 +2696,16 @@ export type X402SupportedPaymentKindNetwork =
   | "eip155:4801"
   | "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
   | "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
-/** The optional additional scheme-specific payment info. Common scheme-specific fields: - `exact` on Solana: `feePayer` -- the base58-encoded Solana address that pays transaction fees. - `upto` on EVM: `name`, `version`, and `facilitatorAddress` -- the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload. - `batch-settlement` on EVM: `name`, `version`, `receiverAuthorizer` (the EVM address authorized to sign claim batches), `withdrawDelay` (channel non-cooperative withdraw delay in seconds, 900-2,592,000), and optionally `assetTransferMethod` (e.g., `"eip3009"`). */
+/** The optional additional scheme-specific payment info. Common scheme-specific fields: - `exact` on Solana: `feePayer` (the base58-encoded Solana address that pays transaction fees) and `transactionVersions` (the Solana transaction message versions the facilitator settles, as JSON numbers; currently `[0]`, version 0). - `upto` on EVM: `facilitatorAddress` -- the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload. - `batch-settlement` on EVM: `receiverAuthorizer` (the EVM address authorized to sign claim batches) and `delegatedRefund` (`true` when cooperative refunds are bound to the authenticated caller). */
 export type X402SupportedPaymentKindExtraMap = { [key: string]: unknown | undefined };
 /** The supported payment kind for the x402 protocol. A kind is comprised of a scheme and a network, which together uniquely identify a way to move money on the x402 protocol. For more details, please see [x402 Schemes](https://github.com/coinbase/x402?tab=readme-ov-file#schemes). */
 export interface X402SupportedPaymentKind {
   x402Version: X402Version;
-  /** The scheme of the payment protocol. */
+  /** The scheme of the payment protocol. - `exact`: pays exactly the amount the payment requirements ask for. - `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used. - `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction. */
   scheme: X402SupportedPaymentKindScheme;
   /** The network of the blockchain. The format corresponds to the `x402Version` of the enclosing `x402SupportedPaymentKind`: v1 uses human-readable names (see `X402V1Network`); v2 uses CAIP-2 chain IDs (see `X402V2Network`). */
   network: X402SupportedPaymentKindNetwork;
-  /** The optional additional scheme-specific payment info. Common scheme-specific fields: - `exact` on Solana: `feePayer` -- the base58-encoded Solana address that pays transaction fees. - `upto` on EVM: `name`, `version`, and `facilitatorAddress` -- the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload. - `batch-settlement` on EVM: `name`, `version`, `receiverAuthorizer` (the EVM address authorized to sign claim batches), `withdrawDelay` (channel non-cooperative withdraw delay in seconds, 900-2,592,000), and optionally `assetTransferMethod` (e.g., `"eip3009"`). */
+  /** The optional additional scheme-specific payment info. Common scheme-specific fields: - `exact` on Solana: `feePayer` (the base58-encoded Solana address that pays transaction fees) and `transactionVersions` (the Solana transaction message versions the facilitator settles, as JSON numbers; currently `[0]`, version 0). - `upto` on EVM: `facilitatorAddress` -- the EVM address of the facilitator that the client must bind into the Permit2 witness when constructing the payment payload. - `batch-settlement` on EVM: `receiverAuthorizer` (the EVM address authorized to sign claim batches) and `delegatedRefund` (`true` when cooperative refunds are bound to the authenticated caller). */
   extra?: X402SupportedPaymentKindExtraMap | undefined;
 }
 /** The list of supported payment kinds. */
@@ -2932,6 +3031,37 @@ export interface VerifyX402PaymentResponse {
   /** Optional scheme-specific verify metadata returned by the facilitator. */
   extra?: VerifyX402PaymentResponseExtraMap | undefined;
 }
+export interface WithdrawFromVaultWithEvmAccountRequest {
+  /** The 0x-prefixed address of the EVM account to withdraw from. */
+  address: string;
+  vaultId: string;
+  amount?: string | undefined;
+  withdrawAll?: boolean | undefined;
+  receiver?: string | undefined;
+  maxSlippageBps?: number | undefined;
+}
+/** The result of a vault withdrawal from an EOA after broadcast. */
+export interface EoaVaultWithdrawResponse {
+  /** The hash of the broadcast withdrawal transaction, as a 0x-prefixed hex string. */
+  transactionHash: string;
+}
+export interface WithdrawFromVaultWithEvmSmartAccountRequest {
+  /** The 0x-prefixed address of the EVM Smart Account to withdraw from. */
+  address: string;
+  vaultId: string;
+  amount?: string | undefined;
+  withdrawAll?: boolean | undefined;
+  receiver?: string | undefined;
+  maxSlippageBps?: number | undefined;
+  useCdpPaymaster?: boolean | undefined;
+  paymasterUrl?: string | undefined;
+  paymasterContext?: PaymasterContext | undefined;
+}
+/** The result of a vault withdrawal from an EVM Smart Account after broadcast. */
+export interface SmartAccountVaultWithdrawResponse {
+  /** The hash of the user operation executing the withdrawal, as a 0x-prefixed hex string. */
+  userOpHash: string;
+}
 export type ApproveWalletMandateError = CoinbaseOpError;
 /** Approve a mandate with a wallet **Customer-initiated.** Approves a mandate on a wallet source using the customer's signed payloads from **Get wallet approval options**. The customer signs the payloads themselves, so this call is unauthenticated. The mandate must be in `created` or `approval_failed` status, not expired, and have no approval or revocation in flight. Returns a `pending` approval and moves the mandate to `approval_pending`. On success the mandate's `source` is set and `status` becomes `approval_succeeded`; it can then be used by **Authorize a payment session with a mandate**. On failure `status` becomes `approval_failed` and a new approval can be submitted. Follow progress with **Get a mandate approval** or the `acceptance.mandate.approval_*` webhooks. */
 export const approveWalletMandate: API.OperationMethod<
@@ -2976,8 +3106,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(389, __c24, 5) as any as S.Schema<Customer>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(421, __c26, 5) as any as S.Schema<Customer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -2987,15 +3117,15 @@ export const createCustomer: API.OperationMethod<
 }));
 
 export type CreateDepositDestinationError = CoinbaseOpError;
-/** Create deposit destination Create a new deposit destination for an account. Two types are supported: - `crypto` (public): provisions a cryptocurrency address on the requested network. The returned `crypto.address` is the deposit address; funds sent to it are credited to the `target` account in the specified asset. For Customer-owned accounts, the Customer must have the `custodyCrypto` and `custodyStablecoin` capabilities enabled. - `fiat` (private-beta): provisions a bank account at a CDP banking partner. The server picks the account type (e.g. `us_bank`) and supported payment rails based on the account's eligibility; pass `fiat.paymentRail` to influence partner selection. The returned `fiat` object contains the bank account details the depositor needs to send funds. For Customer-owned accounts, the Customer must have the `custodyFiat` capability enabled. Requires account enablement -- contact your Coinbase representative for access. Fields and behavior may change before general availability. For Customer-owned accounts not authorized for the required capabilities, the request is rejected with `customer_not_authorized` (HTTP 403). The created destination's `status` starts as `pending` for fiat (it becomes `active` once the partner provisioning callback completes) and `active` for crypto. */
+/** Create deposit destination Create a new deposit destination for an account. Two types are supported: - `crypto` (public): provisions a cryptocurrency address on the requested network. The returned `crypto.address` is the deposit address; funds sent to it are credited to the `target` account in the specified asset. For Customer-owned accounts, the Customer must have the `custodyCrypto` and `custodyStablecoin` capabilities enabled. - `fiat` (private-beta): provisions a bank account at a CDP banking partner. The server picks the account type (e.g. `us_bank`) and supported payment rails based on the account's eligibility; pass `fiat.paymentRail` to influence partner selection. The returned `fiat` object contains the bank account details the depositor needs to send funds. For Customer-owned accounts, the Customer must have the `custodyFiat` capability enabled, plus target-specific capabilities: `custodyStablecoin` and `tradeStablecoin` for a stablecoin account target (plus `transferStablecoin` for a stablecoin onchain address target), or the `custodyCrypto`/`tradeCrypto`/`transferCrypto` equivalents for a crypto target. A fiat asset cannot be an onchain target. Requires account enablement -- contact your Coinbase representative for access. Fields and behavior may change before general availability. For Customer-owned accounts not authorized for the required capabilities, the request is rejected with `customer_not_authorized` (HTTP 403). The created destination's `status` starts as `pending` for fiat (it becomes `active` once the partner provisioning callback completes) and `active` for crypto. */
 export const createDepositDestination: API.OperationMethod<
   CreateDepositDestinationRequest2,
   CreateDepositDestinationResponse,
   CreateDepositDestinationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CreateDepositDestinationRequest2>,
-  output: __S(672, __c42, 0) as any as S.Schema<CreateDepositDestinationResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<CreateDepositDestinationRequest2>,
+  output: __S(688, __c43, 0) as any as S.Schema<CreateDepositDestinationResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3012,32 +3142,14 @@ export const createEvmSwapQuote: API.OperationMethod<
   CreateEvmSwapQuoteError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<CreateEvmSwapQuoteRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<CreateEvmSwapQuoteResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<CreateEvmSwapQuoteRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<CreateEvmSwapQuoteResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEvmSwapQuote",
-}));
-
-export type CreateFoundationAccountError = CoinbaseOpError;
-/** Create account Create an account. Two ownership modes are supported: - **Entity-owned**: when `owner` is omitted, the account is owned by the Entity making the request. Returns an account with `owner: entity_<uuid>`. Omit `compliance`; it has no effect for Entity-owned accounts. - **Customer-owned**: pass a Customer ID as `owner` (e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`). The Customer must have the `custodyCrypto`, `custodyFiat`, and `custodyStablecoin` capabilities enabled, otherwise the request is rejected with `customer_not_authorized` (HTTP 403). `compliance.requesterIpAddress` is required; use the IP address of the end-customer who initiated the request (not the partner server's IP). */
-export const createFoundationAccount: API.OperationMethod<
-  CreateFoundationAccountRequest,
-  Account,
-  CreateFoundationAccountError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<CreateFoundationAccountRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<Account>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateFoundationAccount",
 }));
 
 export type CreateMandateError = CoinbaseOpError;
@@ -3048,7 +3160,7 @@ export const createMandate: API.OperationMethod<
   CreateMandateError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<CreateMandateRequest>,
+  input: __S(1056, __c66, 0) as any as S.Schema<CreateMandateRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<Mandate>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
@@ -3066,8 +3178,8 @@ export const createTopUpLink: API.OperationMethod<
   CreateTopUpLinkError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<CreateTopUpLinkRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<TopUpLink>,
+  input: __S(1072, __c67, 0) as any as S.Schema<CreateTopUpLinkRequest>,
+  output: __S(1074, __c67, 2) as any as S.Schema<TopUpLink>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3084,8 +3196,8 @@ export const createTransfer: API.OperationMethod<
   CreateTransferError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1045, __c65, 5) as any as S.Schema<CreateTransferRequest>,
-  output: __S(1063, __c66, 7) as any as S.Schema<Transfer>,
+  input: __S(1093, __c68, 5) as any as S.Schema<CreateTransferRequest>,
+  output: __S(1112, __c69, 8) as any as S.Schema<Transfer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3102,8 +3214,8 @@ export const createX402DiscoveryMcp: API.OperationMethod<
   CreateX402DiscoveryMcpError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<CreateX402DiscoveryMcpRequest>,
-  output: __S(1074, __c67, 2) as any as S.Schema<X402McpResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<CreateX402DiscoveryMcpRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<X402McpResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3120,14 +3232,50 @@ export const deleteCustomer: API.OperationMethod<
   DeleteCustomerError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeleteCustomerRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<DeleteCustomerResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<DeleteCustomerRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<DeleteCustomerResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCustomer",
+}));
+
+export type DepositToVaultWithEvmAccountError = CoinbaseOpError;
+/** Deposit into a vault with an EVM account Deposits the vault's underlying asset (e.g. USDC) from an EVM account into a vault. The account signs an EIP-2612 permit authorizing the deposit, and the token approval and deposit are executed in a single transaction. The transaction hash is returned in the response. For deposits from EVM Smart Accounts, use `depositToVaultWithEvmSmartAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
+export const depositToVaultWithEvmAccount: API.OperationMethod<
+  DepositToVaultWithEvmAccountRequest,
+  EoaVaultDepositResponse,
+  DepositToVaultWithEvmAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<DepositToVaultWithEvmAccountRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<EoaVaultDepositResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DepositToVaultWithEvmAccount",
+}));
+
+export type DepositToVaultWithEvmSmartAccountError = CoinbaseOpError;
+/** Deposit into a vault with an EVM Smart Account Deposits the vault's underlying asset (e.g. USDC) from an EVM Smart Account into a vault. The Smart Account's owner must be a CDP EVM account. The token approval and deposit are batched into a single user operation, whose hash is returned in `userOpHash`. Because the approval and deposit execute atomically in a single user operation, no share-price guard is required. Poll `getUserOperation` until the user operation reaches a terminal status. For deposits from EVM accounts, use `depositToVaultWithEvmAccount` instead. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. */
+export const depositToVaultWithEvmSmartAccount: API.OperationMethod<
+  DepositToVaultWithEvmSmartAccountRequest,
+  SmartAccountVaultDepositResponse,
+  DepositToVaultWithEvmSmartAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<DepositToVaultWithEvmSmartAccountRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SmartAccountVaultDepositResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DepositToVaultWithEvmSmartAccount",
 }));
 
 export type ExecuteFundTransferError = CoinbaseOpError;
@@ -3138,32 +3286,14 @@ export const executeFundTransfer: API.OperationMethod<
   ExecuteFundTransferError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ExecuteFundTransferRequest>,
-  output: __S(1063, __c66, 7) as any as S.Schema<Transfer>,
+  input: __S(224, __c14, 0) as any as S.Schema<ExecuteFundTransferRequest>,
+  output: __S(1112, __c69, 8) as any as S.Schema<Transfer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExecuteFundTransfer",
-}));
-
-export type GetBalanceByAssetError = CoinbaseOpError;
-/** Get balance for account Get the balance for an account by asset. */
-export const getBalanceByAsset: API.OperationMethod<
-  GetBalanceByAssetRequest,
-  Balance,
-  GetBalanceByAssetError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetBalanceByAssetRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<Balance>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetBalanceByAsset",
 }));
 
 export type GetCustomerError = CoinbaseOpError;
@@ -3174,8 +3304,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(389, __c24, 5) as any as S.Schema<Customer>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(421, __c26, 5) as any as S.Schema<Customer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3185,15 +3315,15 @@ export const getCustomer: API.OperationMethod<
 }));
 
 export type GetCustomerRequirementsError = CoinbaseOpError;
-/** Get customer requirements Preview the requirements a hypothetical customer of the given `customerType` and jurisdiction would need to satisfy to enable the requested `capabilities`, without creating a customer record. Partner onboarding UIs can use this to render the collection flow before any customer state exists. Today this endpoint only previews the Terms of Service requirement: the response's `RequirementsMap` will only ever contain a `tos` key. Other requirement families (PII / CDD inputs) are not yet available through this endpoint; use `POST /v2/customers` or `PUT /v2/customers/{customerId}` to discover those via `Customer.requirements`. Only `customerType: individual` customers resident in or citizens of the US are currently supported; every other combination returns `400 invalid_request`. */
+/** Get customer requirements Preview the requirements a hypothetical customer of the given `customerType` and jurisdiction would need to satisfy to enable the requested `capabilities`, without creating a customer record. Partner onboarding UIs can use this to render the collection flow before any customer state exists. The response is a `RequirementsMap`. Each field the requested capabilities still need is `due`. Terms of Service versions that still need acceptance appear on the `tos` key. Only `customerType: individual` customers resident in or citizens of the US are currently supported; every other combination returns `400 invalid_request`. */
 export const getCustomerRequirements: API.OperationMethod<
   GetCustomerRequirementsRequest,
   GetCustomerRequirementsResponse,
   GetCustomerRequirementsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetCustomerRequirementsRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<GetCustomerRequirementsResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetCustomerRequirementsRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<GetCustomerRequirementsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3210,8 +3340,8 @@ export const getDepositDestination: API.OperationMethod<
   GetDepositDestinationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetDepositDestinationRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<GetDepositDestinationResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetDepositDestinationRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<GetDepositDestinationResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3228,32 +3358,14 @@ export const getEvmSwapPrice: API.OperationMethod<
   GetEvmSwapPriceError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetEvmSwapPriceRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetEvmSwapPriceResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetEvmSwapPriceRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<GetEvmSwapPriceResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEvmSwapPrice",
-}));
-
-export type GetFoundationAccountByIdError = CoinbaseOpError;
-/** Get account Get an account by its ID. */
-export const getFoundationAccountById: API.OperationMethod<
-  GetFoundationAccountByIdRequest,
-  Account,
-  GetFoundationAccountByIdError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetFoundationAccountByIdRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<Account>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFoundationAccountById",
 }));
 
 export type GetMandateError = CoinbaseOpError;
@@ -3300,8 +3412,8 @@ export const getMandateRevocation: API.OperationMethod<
   GetMandateRevocationError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetMandateRevocationRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<Revocation>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetMandateRevocationRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<Revocation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3318,8 +3430,8 @@ export const getPaymentMethod: API.OperationMethod<
   GetPaymentMethodError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetPaymentMethodRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<GetPaymentMethodResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetPaymentMethodRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<GetPaymentMethodResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3336,14 +3448,32 @@ export const getTransfer: API.OperationMethod<
   GetTransferError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetTransferRequest>,
-  output: __S(1063, __c66, 7) as any as S.Schema<Transfer>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetTransferRequest>,
+  output: __S(1112, __c69, 8) as any as S.Schema<Transfer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTransfer",
+}));
+
+export type GetVaultError = CoinbaseOpError;
+/** Get a vault Retrieves a vault created by the project, including its current metrics such as APY and TVL. */
+export const getVault: API.OperationMethod<
+  GetVaultRequest,
+  Vault,
+  GetVaultError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<GetVaultRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<Vault>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVault",
 }));
 
 export type GetWalletApprovalOptionsError = CoinbaseOpError;
@@ -3354,8 +3484,8 @@ export const getWalletApprovalOptions: API.OperationMethod<
   GetWalletApprovalOptionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetWalletApprovalOptionsRequest>,
-  output: __S(520, __c32, 8) as any as S.Schema<WalletMandateApprovalOptionsResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetWalletApprovalOptionsRequest>,
+  output: __S(536, __c33, 8) as any as S.Schema<WalletMandateApprovalOptionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3372,8 +3502,8 @@ export const getWalletRevocationOptions: API.OperationMethod<
   GetWalletRevocationOptionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetWalletRevocationOptionsRequest>,
-  output: __S(532, __c33, 4) as any as S.Schema<WalletMandateRevocationOptionsResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetWalletRevocationOptionsRequest>,
+  output: __S(548, __c34, 4) as any as S.Schema<WalletMandateRevocationOptionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3390,32 +3520,14 @@ export const getX402Bundle: API.OperationMethod<
   GetX402BundleError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetX402BundleRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<GetX402BundleResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetX402BundleRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<GetX402BundleResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetX402Bundle",
-}));
-
-export type ListBalancesError = CoinbaseOpError;
-/** List balances for account List the balances for an account. Results are sorted by native-fiat equivalent balance in descending order. */
-export const listBalances: API.OperationMethod<
-  ListBalancesRequest,
-  ListBalancesResponse,
-  ListBalancesError,
-  CoinbaseOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListBalancesRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<ListBalancesResponse>,
-  errors: [],
-  serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListBalances",
 }));
 
 export type ListCustomersError = CoinbaseOpError;
@@ -3454,22 +3566,22 @@ export const listDepositDestinations: API.OperationMethod<
   span: "ListDepositDestinations",
 }));
 
-export type ListFoundationAccountsError = CoinbaseOpError;
-/** List accounts List all accounts. The API will return all accounts that the API Key has Permissions to access. You can filter the results by using query parameters, which will be treated as a single conjunction (i.e. AND). Results are sorted by creation date in descending order (newest first). */
-export const listFoundationAccounts: API.OperationMethod<
-  ListFoundationAccountsRequest,
-  ListFoundationAccountsResponse,
-  ListFoundationAccountsError,
+export type ListLendPositionsError = CoinbaseOpError;
+/** List lend positions Lists non-zero lend positions for an EVM account or EVM Smart Account in the project. Each position reports the account's vault share balance and its current value in the vault's underlying asset. When `vaultIds` is omitted, only vaults where the address received shares through a Lend deposit are listed. Shares received any other way are not discovered, including transfers, deposits made outside the Lend deposit APIs, and fee shares CDP distributes to a vault's fee recipient, so an empty list does not mean the address holds no shares. Supply `vaultIds` to read specific project-owned vaults. Positions are ordered by vault ID. `pageSize` defaults to 20 and must be between 1 and 100. Keep the address and vault filter unchanged when following `nextPageToken`. Each page fetches fresh balances, so positions and balances may change between page requests as deposits, withdrawals, or yield accrual occur. */
+export const listLendPositions: API.OperationMethod<
+  ListLendPositionsRequest,
+  ListLendPositionsResponse,
+  ListLendPositionsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ListFoundationAccountsRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<ListFoundationAccountsResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListLendPositionsRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<ListLendPositionsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListFoundationAccounts",
+  span: "ListLendPositions",
 }));
 
 export type ListMandateApprovalsError = CoinbaseOpError;
@@ -3480,8 +3592,8 @@ export const listMandateApprovals: API.OperationMethod<
   ListMandateApprovalsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListMandateApprovalsRequest>,
-  output: __S(690, __c43, 2) as any as S.Schema<ListMandateApprovalsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListMandateApprovalsRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<ListMandateApprovalsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3562,6 +3674,24 @@ export const listTransfers: API.OperationMethod<
   span: "ListTransfers",
 }));
 
+export type ListVaultsError = CoinbaseOpError;
+/** List vaults Lists the vaults created by the project. Use `pageSize` and `pageToken` to page through the results. Each vault includes its current metrics, when a metrics snapshot has been observed for it. */
+export const listVaults: API.OperationMethod<
+  ListVaultsRequest,
+  ListVaultsResponse,
+  ListVaultsError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<ListVaultsRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListVaultsResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVaults",
+}));
+
 export type ListX402BundlesError = CoinbaseOpError;
 /** List x402 bundles Lists the available curated x402 workflow bundles. A bundle is an ordered, named grouping of curated x402 resources that together cover a common agent workflow. The result set is small and server-controlled, so this endpoint is not paginated. */
 export const listX402Bundles: API.OperationMethod<
@@ -3570,8 +3700,8 @@ export const listX402Bundles: API.OperationMethod<
   ListX402BundlesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListX402BundlesRequest>,
-  output: __S(771, __c48, 3) as any as S.Schema<X402BundlesResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListX402BundlesRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<X402BundlesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3588,8 +3718,8 @@ export const listX402DiscoveryMerchant: API.OperationMethod<
   ListX402DiscoveryMerchantError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListX402DiscoveryMerchantRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<X402DiscoveryMerchantResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListX402DiscoveryMerchantRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<X402DiscoveryMerchantResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3606,14 +3736,50 @@ export const listX402DiscoveryResources: API.OperationMethod<
   ListX402DiscoveryResourcesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListX402DiscoveryResourcesRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<X402DiscoveryResourcesResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListX402DiscoveryResourcesRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<X402DiscoveryResourcesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListX402DiscoveryResources",
+}));
+
+export type RedeemVaultFeesWithEvmAccountError = CoinbaseOpError;
+/** Redeem vault fees with an EVM account Redeems every vault share held by the vault's fee recipient EVM account for the vault's underlying asset (e.g. USDC). The account must be the vault's fee recipient. CDP periodically distributes each vault's accrued fees to its fee recipient as vault shares. This API redeems the account's full share balance, including any shares from the account's own deposits into the vault, so use a dedicated fee recipient account. The account signs an EIP-2612 permit over its vault shares, and the share approval and redemption are executed in a single transaction. For fee recipients that are EVM Smart Accounts, use `redeemVaultFeesWithEvmSmartAccount` instead. */
+export const redeemVaultFeesWithEvmAccount: API.OperationMethod<
+  RedeemVaultFeesWithEvmAccountRequest,
+  EoaVaultRedeemFeesResponse,
+  RedeemVaultFeesWithEvmAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(848, __c53, 0) as any as S.Schema<RedeemVaultFeesWithEvmAccountRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<EoaVaultRedeemFeesResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RedeemVaultFeesWithEvmAccount",
+}));
+
+export type RedeemVaultFeesWithEvmSmartAccountError = CoinbaseOpError;
+/** Redeem vault fees with an EVM Smart Account Redeems every vault share held by the vault's fee recipient EVM Smart Account for the vault's underlying asset (e.g. USDC). The Smart Account must be the vault's fee recipient, and its owner must be a CDP EVM account. CDP periodically distributes each vault's accrued fees to its fee recipient as vault shares. This API redeems the Smart Account's full share balance, including any shares from the Smart Account's own deposits into the vault, so use a dedicated fee recipient Smart Account. The share approval and redemption are batched into a single user operation. For fee recipients that are EVM accounts, use `redeemVaultFeesWithEvmAccount` instead. */
+export const redeemVaultFeesWithEvmSmartAccount: API.OperationMethod<
+  RedeemVaultFeesWithEvmSmartAccountRequest,
+  SmartAccountVaultRedeemFeesResponse,
+  RedeemVaultFeesWithEvmSmartAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c54, 0) as any as S.Schema<RedeemVaultFeesWithEvmSmartAccountRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SmartAccountVaultRedeemFeesResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RedeemVaultFeesWithEvmSmartAccount",
 }));
 
 export type RevokeWalletMandateError = CoinbaseOpError;
@@ -3624,8 +3790,8 @@ export const revokeWalletMandate: API.OperationMethod<
   RevokeWalletMandateError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<RevokeWalletMandateRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<Revocation>,
+  input: __S(896, __c56, 0) as any as S.Schema<RevokeWalletMandateRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<Revocation>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3642,8 +3808,8 @@ export const searchX402Resources: API.OperationMethod<
   SearchX402ResourcesError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<SearchX402ResourcesRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<X402SearchResourcesResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<SearchX402ResourcesRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<X402SearchResourcesResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3660,8 +3826,8 @@ export const settleX402Payment: API.OperationMethod<
   SettleX402PaymentError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<SettleX402PaymentRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<SettleX402PaymentResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<SettleX402PaymentRequest>,
+  output: __S(929, __c58, 1) as any as S.Schema<SettleX402PaymentResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3671,15 +3837,15 @@ export const settleX402Payment: API.OperationMethod<
 }));
 
 export type SubmitDepositTravelRuleError = CoinbaseOpError;
-/** Submit deposit travel rule information Submit travel rule information for a deposit transfer held pending compliance review. Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, and VASP information. If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided. */
+/** Submit deposit travel rule information Submit travel rule information for a deposit transfer held pending compliance review. Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, `accountNumber`, and `financialServiceProvider`. If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided. */
 export const submitDepositTravelRule: API.OperationMethod<
   SubmitDepositTravelRuleRequest,
   DepositTravelRuleResponse,
   SubmitDepositTravelRuleError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(899, __c56, 3) as any as S.Schema<SubmitDepositTravelRuleRequest>,
-  output: __S(900, __c56, 4) as any as S.Schema<DepositTravelRuleResponse>,
+  input: __S(947, __c59, 3) as any as S.Schema<SubmitDepositTravelRuleRequest>,
+  output: __S(948, __c59, 4) as any as S.Schema<DepositTravelRuleResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3696,8 +3862,8 @@ export const supportedX402PaymentKinds: API.OperationMethod<
   SupportedX402PaymentKindsError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<SupportedX402PaymentKindsRequest>,
-  output: __S(916, __c57, 4) as any as S.Schema<SupportedX402PaymentKindsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<SupportedX402PaymentKindsRequest>,
+  output: __S(964, __c60, 4) as any as S.Schema<SupportedX402PaymentKindsResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3714,8 +3880,8 @@ export const updateCustomerById: API.OperationMethod<
   UpdateCustomerByIdError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<UpdateCustomerByIdRequest>,
-  output: __S(389, __c24, 5) as any as S.Schema<Customer>,
+  input: __S(976, __c61, 0) as any as S.Schema<UpdateCustomerByIdRequest>,
+  output: __S(421, __c26, 5) as any as S.Schema<Customer>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3732,8 +3898,8 @@ export const validateX402Resource: API.OperationMethod<
   ValidateX402ResourceError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ValidateX402ResourceRequest>,
-  output: __S(949, __c59, 5) as any as S.Schema<X402ValidateResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ValidateX402ResourceRequest>,
+  output: __S(997, __c62, 5) as any as S.Schema<X402ValidateResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
@@ -3750,14 +3916,50 @@ export const verifyX402Payment: API.OperationMethod<
   VerifyX402PaymentError,
   CoinbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<VerifyX402PaymentRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<VerifyX402PaymentResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<VerifyX402PaymentRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<VerifyX402PaymentResponse>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
   protocol: CoinbaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "VerifyX402Payment",
+}));
+
+export type WithdrawFromVaultWithEvmAccountError = CoinbaseOpError;
+/** Withdraw from a vault with an EVM account Withdraws the vault's underlying asset (e.g. USDC) from an EVM account's position in a vault. The account signs an EIP-2612 permit over its vault shares authorizing the withdrawal, and the share approval and withdrawal are executed in a single transaction. The transaction hash is returned in the response. For withdrawals from EVM Smart Accounts, use `withdrawFromVaultWithEvmSmartAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
+export const withdrawFromVaultWithEvmAccount: API.OperationMethod<
+  WithdrawFromVaultWithEvmAccountRequest,
+  EoaVaultWithdrawResponse,
+  WithdrawFromVaultWithEvmAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1024, __c64, 0) as any as S.Schema<WithdrawFromVaultWithEvmAccountRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<EoaVaultWithdrawResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WithdrawFromVaultWithEvmAccount",
+}));
+
+export type WithdrawFromVaultWithEvmSmartAccountError = CoinbaseOpError;
+/** Withdraw from a vault with an EVM Smart Account Withdraws the vault's underlying asset (e.g. USDC) from an EVM Smart Account's position in a vault. The Smart Account's owner must be a CDP EVM account. The share approval and withdrawal are batched into a single user operation, whose hash is returned in `userOpHash`. The withdrawal reverts if the vault's share price moves beyond `maxSlippageBps` before the user operation is included onchain. Poll `getUserOperation` until the user operation reaches a terminal status. For withdrawals from EVM accounts, use `withdrawFromVaultWithEvmAccount` instead. Provide either `amount` or `withdrawAll: true`. The `amount` field accepts human-readable amounts as decimal strings (e.g., "1.5", "25.50") in the standard unit denomination of the vault's underlying asset. Set `withdrawAll` to `true` to withdraw the entire position: every vault share held by the account is redeemed, so no residual shares remain from interest that accrues before execution. */
+export const withdrawFromVaultWithEvmSmartAccount: API.OperationMethod<
+  WithdrawFromVaultWithEvmSmartAccountRequest,
+  SmartAccountVaultWithdrawResponse,
+  WithdrawFromVaultWithEvmSmartAccountError,
+  CoinbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1040, __c65, 0) as any as S.Schema<WithdrawFromVaultWithEvmSmartAccountRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<SmartAccountVaultWithdrawResponse>,
+  errors: [],
+  serviceErrors: CoinbaseServiceErrors,
+  protocol: CoinbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WithdrawFromVaultWithEvmSmartAccount",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -3923,14 +4125,60 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customerId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v2/customers/{customerId}", code: 200 })),
-      ).annotate({ identifier: "DeleteCustomerRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteCustomerResponse" });
+          address: S.String.pipe(T.Label()),
+          vaultId: S.optional(S.String),
+          amount: S.optional(S.String),
+          receiver: S.optional(S.String),
+          maxSlippageBps: S.optional(S.Number),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/deposit", code: 200 }),
+        ),
+      ).annotate({ identifier: "DepositToVaultWithEvmAccountRequest" });
   }
 }
 function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          transactionHash: S.String,
+        }),
+      ).annotate({ identifier: "EoaVaultDepositResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          vaultId: S.optional(S.String),
+          amount: S.optional(S.String),
+          receiver: S.optional(S.String),
+          useCdpPaymaster: S.optional(S.Boolean),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1152, __c72, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/evm/smart-accounts/{address}/lend/deposit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DepositToVaultWithEvmSmartAccountRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userOpHash: S.String,
+        }),
+      ).annotate({ identifier: "SmartAccountVaultDepositResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3940,49 +4188,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ExecuteFundTransferRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label()),
-          asset: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v2/accounts/{accountId}/balances/{asset}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBalanceByAssetRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          symbol: S.String,
-          type: S.String,
-          name: S.String,
-          decimals: S.Number,
-        }),
-      ).annotate({ identifier: "BalancesAsset" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          available: S.String,
-          total: S.String,
-        }),
-      ).annotate({ identifier: "AmountDetail" });
-    case 2:
-      return S.Record(S.String, __S(209, __c13, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          asset: __S(208, __c13, 0),
-          amount: __S(210, __c13, 2),
-        }),
-      ).annotate({ identifier: "Balance" });
-  }
-}
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3992,24 +4198,24 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetCustomerRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customerType: S.String.pipe(T.Query()),
-          capabilities: __S(368, __c23, 0).pipe(T.Query()),
+          capabilities: __S(400, __c25, 0).pipe(T.Query()),
           countryCode: S.optional(S.String.pipe(T.Query())),
           citizenship: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/customers/requirements", code: 200 })),
       ).annotate({ identifier: "GetCustomerRequirementsRequest" });
     case 1:
-      return S.suspend(() => __S(372, __c23, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(404, __c25, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCustomerRequirementsResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4025,7 +4231,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetDepositDestinationRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4044,16 +4250,6 @@ function __c17(j: number): any {
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEvmSwapPriceResponse",
       });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts/{accountId}", code: 200 })),
-      ).annotate({ identifier: "GetFoundationAccountByIdRequest" });
   }
 }
 function __c19(j: number): any {
@@ -4088,24 +4284,58 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          capabilities: S.optional(__S(401, __c25, 1)),
-          individual: S.optional(__S(402, __c25, 2)),
-          projectIds: S.optional(__S(352, __c22, 0)),
-          tosAcceptances: S.optional(__S(385, __c24, 1)),
-          taxAttestations: S.optional(__S(404, __c25, 4)),
-          compliance: S.optional(__S(416, __c26, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/customers", code: 200 })),
-      ).annotate({ identifier: "CreateCustomerRequest" });
+          mandateId: S.String.pipe(T.Label()),
+          revocationId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/mandates/{mandateId}/revocations/{revocationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMandateRevocationRequest" });
   }
 }
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          revocationId: S.String,
+          mandateId: S.String,
+          status: S.String,
+          onchainTransactions: S.optional(__S(97, __c6, 1)),
+          error: S.optional(__S(48, __c3, 0)),
+          metadata: S.optional(__S(32, __c2, 0)),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "Revocation" });
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          capabilities: S.optional(__S(433, __c27, 1)),
+          individual: S.optional(__S(434, __c27, 2)),
+          projectIds: S.optional(__S(384, __c24, 0)),
+          tosAcceptances: S.optional(__S(417, __c26, 1)),
+          taxAttestations: S.optional(__S(436, __c27, 4)),
+          compliance: S.optional(__S(437, __c27, 5)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/customers", code: 200 })),
+      ).annotate({ identifier: "CreateCustomerRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -4114,27 +4344,27 @@ function __c23(j: number): any {
         S.Struct({
           versionId: S.String,
           deadline: S.optional(S.String),
-          languages: __S(352, __c22, 0),
+          languages: __S(384, __c24, 0),
           url: S.String,
         }),
       ).annotate({ identifier: "TermsOfService" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           deadline: S.optional(S.String),
-          impact: S.optional(__S(368, __c23, 0)),
-          tosVersions: S.optional(__S(370, __c23, 2)),
-          taxForms: S.optional(__S(368, __c23, 0)),
+          impact: S.optional(__S(400, __c25, 0)),
+          tosVersions: S.optional(__S(402, __c25, 2)),
+          taxForms: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "Requirement" });
     case 4:
-      return S.Record(S.String, __S(371, __c23, 3));
+      return S.Record(S.String, __S(403, __c25, 3));
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4145,7 +4375,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "TosAcceptance" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4156,14 +4386,14 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          custodyCrypto: S.optional(__S(386, __c24, 2)),
-          custodyFiat: S.optional(__S(386, __c24, 2)),
-          custodyStablecoin: S.optional(__S(386, __c24, 2)),
-          tradeCrypto: S.optional(__S(386, __c24, 2)),
-          tradeStablecoin: S.optional(__S(386, __c24, 2)),
-          transferCrypto: S.optional(__S(386, __c24, 2)),
-          transferFiat: S.optional(__S(386, __c24, 2)),
-          transferStablecoin: S.optional(__S(386, __c24, 2)),
+          custodyCrypto: S.optional(__S(418, __c26, 2)),
+          custodyFiat: S.optional(__S(418, __c26, 2)),
+          custodyStablecoin: S.optional(__S(418, __c26, 2)),
+          tradeCrypto: S.optional(__S(418, __c26, 2)),
+          tradeStablecoin: S.optional(__S(418, __c26, 2)),
+          transferCrypto: S.optional(__S(418, __c26, 2)),
+          transferFiat: S.optional(__S(418, __c26, 2)),
+          transferStablecoin: S.optional(__S(418, __c26, 2)),
         }),
       ).annotate({ identifier: "CapabilitiesMap" });
     case 4:
@@ -4179,18 +4409,18 @@ function __c24(j: number): any {
         S.Struct({
           customerId: S.String,
           type: S.String,
-          capabilities: __S(387, __c24, 3),
-          requirements: __S(372, __c23, 4),
+          capabilities: __S(419, __c26, 3),
+          requirements: __S(404, __c25, 4),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          individual: S.optional(__S(388, __c24, 4)),
-          projectIds: S.optional(__S(352, __c22, 0)),
-          tosAcceptances: S.optional(__S(385, __c24, 1)),
+          individual: S.optional(__S(420, __c26, 4)),
+          projectIds: S.optional(__S(384, __c24, 0)),
+          tosAcceptances: S.optional(__S(417, __c26, 1)),
         }),
       ).annotate({ identifier: "Customer" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4201,14 +4431,14 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          custodyCrypto: S.optional(__S(400, __c25, 0)),
-          custodyFiat: S.optional(__S(400, __c25, 0)),
-          custodyStablecoin: S.optional(__S(400, __c25, 0)),
-          tradeCrypto: S.optional(__S(400, __c25, 0)),
-          tradeStablecoin: S.optional(__S(400, __c25, 0)),
-          transferCrypto: S.optional(__S(400, __c25, 0)),
-          transferFiat: S.optional(__S(400, __c25, 0)),
-          transferStablecoin: S.optional(__S(400, __c25, 0)),
+          custodyCrypto: S.optional(__S(432, __c27, 0)),
+          custodyFiat: S.optional(__S(432, __c27, 0)),
+          custodyStablecoin: S.optional(__S(432, __c27, 0)),
+          tradeCrypto: S.optional(__S(432, __c27, 0)),
+          tradeStablecoin: S.optional(__S(432, __c27, 0)),
+          transferCrypto: S.optional(__S(432, __c27, 0)),
+          transferFiat: S.optional(__S(432, __c27, 0)),
+          transferStablecoin: S.optional(__S(432, __c27, 0)),
         }),
       ).annotate({ identifier: "CapabilitiesMapInput" });
     case 2:
@@ -4216,9 +4446,9 @@ function __c25(j: number): any {
         S.Struct({
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
-          address: S.optional(__S(432, __c27, 0)),
+          address: S.optional(__S(448, __c28, 0)),
           ssnLast4: S.optional(S.String),
-          dateOfBirth: S.optional(__S(433, __c27, 1)),
+          dateOfBirth: S.optional(__S(449, __c28, 1)),
           fullSsn: S.optional(S.String),
           citizenship: S.optional(S.String),
           email: S.optional(S.String),
@@ -4240,12 +4470,8 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "UsW9Attestation" });
     case 4:
-      return S.Array(__S(403, __c25, 3));
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
+      return S.Array(__S(435, __c27, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           requesterIpAddress: S.optional(S.String),
@@ -4253,7 +4479,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "Compliance" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4265,7 +4491,7 @@ function __c27(j: number): any {
           postCode: S.optional(S.String),
           countryCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IndividualInputAddress" });
+      ).annotate({ identifier: "CustomerAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4276,41 +4502,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DateOfBirthLenient" });
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mandateId: S.String.pipe(T.Label()),
-          revocationId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v2/mandates/{mandateId}/revocations/{revocationId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMandateRevocationRequest" });
-  }
-}
 function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          revocationId: S.String,
-          mandateId: S.String,
-          status: S.String,
-          onchainTransactions: S.optional(__S(97, __c6, 1)),
-          error: S.optional(__S(48, __c3, 0)),
-          metadata: S.optional(__S(32, __c2, 0)),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "Revocation" });
-  }
-}
-function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4324,7 +4516,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4334,13 +4526,51 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetTransferRequest" });
   }
 }
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vaultId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/vaults/{vaultId}", code: 200 })),
+      ).annotate({ identifier: "GetVaultRequest" });
+  }
+}
 function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          apyBps: S.optional(S.Number),
+          apyUpdatedAt: S.optional(S.String),
+          tvl: S.optional(S.String),
+          tvlUpdatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VaultMetrics" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          vaultId: S.String,
+          address: S.String,
+          catalogVaultId: S.String,
+          performanceFeeBps: S.Number,
+          feeRecipientAddress: S.String,
+          network: S.String,
+          status: S.String,
+          createdAt: S.String,
+          underlyingAsset: S.String,
+          metrics: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "Vault" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           mandateId: S.String.pipe(T.Label()),
-          addresses: __S(352, __c22, 0).pipe(T.Query()),
+          addresses: __S(384, __c24, 0).pipe(T.Query()),
           network: S.optional(S.String.pipe(T.Query())),
           asset: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4358,11 +4588,11 @@ function __c32(j: number): any {
         S.Struct({
           optionId: S.String,
           source: __S(16, __c1, 0),
-          payloads: __S(513, __c32, 1),
+          payloads: __S(529, __c33, 1),
         }),
       ).annotate({ identifier: "WalletMandateApprovalOption" });
     case 3:
-      return S.Array(__S(514, __c32, 2));
+      return S.Array(__S(530, __c33, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4373,28 +4603,28 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "WalletMandateApprovalFundsRequirement" });
     case 5:
-      return S.Array(__S(516, __c32, 4));
+      return S.Array(__S(532, __c33, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           code: S.String,
           message: S.String,
-          fundsRequired: S.optional(__S(517, __c32, 5)),
+          fundsRequired: S.optional(__S(533, __c33, 5)),
         }),
       ).annotate({ identifier: "IneligibleWalletMandateApprovalAddresses" });
     case 7:
-      return S.Array(__S(518, __c32, 6));
+      return S.Array(__S(534, __c33, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          options: __S(515, __c32, 3),
-          ineligibleAddresses: __S(519, __c32, 7),
+          options: __S(531, __c33, 3),
+          ineligibleAddresses: __S(535, __c33, 7),
         }),
       ).annotate({ identifier: "WalletMandateApprovalOptionsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4415,20 +4645,20 @@ function __c33(j: number): any {
         S.Struct({
           optionId: S.String,
           source: __S(16, __c1, 0),
-          payloads: __S(529, __c33, 1),
+          payloads: __S(545, __c34, 1),
         }),
       ).annotate({ identifier: "WalletMandateRevocationOption" });
     case 3:
-      return S.Array(__S(530, __c33, 2));
+      return S.Array(__S(546, __c34, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          options: __S(531, __c33, 3),
+          options: __S(547, __c34, 3),
         }),
       ).annotate({ identifier: "WalletMandateRevocationOptionsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4444,12 +4674,12 @@ function __c34(j: number): any {
           slug: S.String,
           name: S.String,
           description: S.optional(S.String),
-          resources: __S(562, __c35, 2),
+          resources: __S(578, __c36, 2),
         }),
       ).annotate({ identifier: "GetX402BundleResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -4461,22 +4691,22 @@ function __c35(j: number): any {
           type: S.String,
           x402Version: S.Number,
           lastUpdated: S.optional(S.String),
-          accepts: S.optional(__S(560, __c35, 0)),
-          extensions: S.optional(__S(1088, __c68, 0)),
-          quality: S.optional(__S(576, __c36, 0)),
+          accepts: S.optional(__S(576, __c36, 0)),
+          extensions: S.optional(__S(1152, __c72, 0)),
+          quality: S.optional(__S(592, __c37, 0)),
           serviceName: S.optional(S.String),
-          tags: S.optional(__S(352, __c22, 0)),
-          bundleSlugs: S.optional(__S(352, __c22, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
+          bundleSlugs: S.optional(__S(384, __c24, 0)),
           iconUrl: S.optional(S.String),
           curated: S.optional(S.Boolean),
           skillUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "X402DiscoveryResource" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(577, __c36, 1));
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,27 +4716,6 @@ function __c36(j: number): any {
           lastCalledAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "X402ResourceQuality" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts/{accountId}/balances", code: 200 })),
-      ).annotate({ identifier: "ListBalancesRequest" });
-    case 1:
-      return S.Array(__S(211, __c13, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          balances: __S(593, __c37, 1),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListBalancesResponse" });
   }
 }
 function __c38(j: number): any {
@@ -4519,7 +4728,7 @@ function __c38(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/customers", code: 200 })),
       ).annotate({ identifier: "ListCustomersRequest" });
     case 1:
-      return S.Array(__S(389, __c24, 5));
+      return S.Array(__S(421, __c26, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4559,42 +4768,34 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          address: S.String.pipe(T.Query()),
+          vaultIds: S.optional(__S(384, __c24, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          owner: S.optional(__S(352, __c22, 0).pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/accounts", code: 200 })),
-      ).annotate({ identifier: "ListFoundationAccountsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/positions", code: 200 })),
+      ).annotate({ identifier: "ListLendPositionsRequest" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(641, __c40, 1),
+          vaultId: S.String,
+          network: S.String,
+          underlyingAsset: S.String,
+          vaultShares: S.String,
+          assetBalance: S.String,
+        }),
+      ).annotate({ identifier: "LendPosition" });
+    case 2:
+      return S.Array(__S(641, __c40, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lendPositions: __S(642, __c40, 2),
           nextPageToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListFoundationAccountsResponse" });
+      ).annotate({ identifier: "ListLendPositionsResponse" });
   }
 }
 function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/deposit-destinations", code: 200 })),
-      ).annotate({ identifier: "CreateDepositDestinationRequest2" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateDepositDestinationResponse",
-      });
-  }
-}
-function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4609,10 +4810,28 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          approvals: __S(689, __c43, 1),
+          approvals: __S(657, __c41, 1),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMandateApprovalsResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/deposit-destinations", code: 200 })),
+      ).annotate({ identifier: "CreateDepositDestinationRequest2" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateDepositDestinationResponse",
+      });
   }
 }
 function __c44(j: number): any {
@@ -4626,7 +4845,7 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/mandates/{mandateId}/revocations", code: 200 })),
       ).annotate({ identifier: "ListMandateRevocationsRequest" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4703,7 +4922,7 @@ function __c47(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/transfers", code: 200 })),
       ).annotate({ identifier: "ListTransfersRequest" });
     case 1:
-      return S.Array(__S(1063, __c66, 7));
+      return S.Array(__S(1112, __c69, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4714,6 +4933,26 @@ function __c47(j: number): any {
   }
 }
 function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/lend/vaults", code: 200 })),
+      ).annotate({ identifier: "ListVaultsRequest" });
+    case 1:
+      return S.Array(__S(513, __c32, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          vaults: __S(769, __c48, 1),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListVaultsResponse" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4728,16 +4967,16 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "X402Bundle" });
     case 2:
-      return S.Array(__S(769, __c48, 1));
+      return S.Array(__S(785, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bundles: __S(770, __c48, 2),
+          bundles: __S(786, __c49, 2),
         }),
       ).annotate({ identifier: "X402BundlesResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4752,13 +4991,13 @@ function __c49(j: number): any {
         S.Struct({
           x402Version: S.Number,
           payTo: S.String,
-          resources: __S(562, __c35, 2),
-          pagination: __S(800, __c50, 0),
+          resources: __S(578, __c36, 2),
+          pagination: __S(816, __c51, 0),
         }),
       ).annotate({ identifier: "X402DiscoveryMerchantResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4770,7 +5009,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "X402DiscoveryMerchantResponsePagination" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4784,26 +5023,10 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           x402Version: S.Number,
-          items: __S(562, __c35, 2),
-          pagination: __S(800, __c50, 0),
+          items: __S(578, __c36, 2),
+          pagination: __S(816, __c51, 0),
         }),
       ).annotate({ identifier: "X402DiscoveryResourcesResponse" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mandateId: S.String.pipe(T.Label()),
-          optionId: S.String,
-          signedPayloads: __S(81, __c5, 1),
-          reason: S.optional(S.String),
-          metadata: S.optional(__S(32, __c2, 0)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v2/mandates/{mandateId}/revocations/wallet", code: 200 }),
-        ),
-      ).annotate({ identifier: "RevokeWalletMandateRequest" });
   }
 }
 function __c53(j: number): any {
@@ -4811,32 +5034,37 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          network: S.optional(S.String.pipe(T.Query())),
-          asset: S.optional(S.String.pipe(T.Query())),
-          scheme: S.optional(S.String.pipe(T.Query())),
-          payTo: S.optional(S.String.pipe(T.Query())),
-          urlSubstring: S.optional(S.String.pipe(T.Query())),
-          maxUsdPrice: S.optional(S.String.pipe(T.Query())),
-          extensions: S.optional(__S(352, __c22, 0).pipe(T.Query())),
-          tags: S.optional(__S(352, __c22, 0).pipe(T.Query())),
-          bundleSlugs: S.optional(__S(352, __c22, 0).pipe(T.Query())),
-          curatedOnly: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/x402/discovery/search", code: 200 })),
-      ).annotate({ identifier: "SearchX402ResourcesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resources: __S(562, __c35, 2),
-          partialResults: S.Boolean,
-          searchMethod: S.optional(S.String),
-          x402Version: S.Number,
-        }),
-      ).annotate({ identifier: "X402SearchResourcesResponse" });
+          address: S.String.pipe(T.Label()),
+          vaultId: S.String,
+          maxSlippageBps: S.optional(S.Number),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/redeem-fees", code: 200 }),
+        ),
+      ).annotate({ identifier: "RedeemVaultFeesWithEvmAccountRequest" });
   }
 }
 function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String.pipe(T.Label()),
+          vaultId: S.String,
+          maxSlippageBps: S.optional(S.Number),
+          useCdpPaymaster: S.optional(S.Boolean),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1152, __c72, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/evm/smart-accounts/{address}/lend/redeem-fees",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RedeemVaultFeesWithEvmSmartAccountRequest" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4857,7 +5085,53 @@ function __c54(j: number): any {
       });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mandateId: S.String.pipe(T.Label()),
+          optionId: S.String,
+          signedPayloads: __S(81, __c5, 1),
+          reason: S.optional(S.String),
+          metadata: S.optional(__S(32, __c2, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/mandates/{mandateId}/revocations/wallet", code: 200 }),
+        ),
+      ).annotate({ identifier: "RevokeWalletMandateRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String.pipe(T.Query())),
+          network: S.optional(S.String.pipe(T.Query())),
+          asset: S.optional(S.String.pipe(T.Query())),
+          scheme: S.optional(S.String.pipe(T.Query())),
+          payTo: S.optional(S.String.pipe(T.Query())),
+          urlSubstring: S.optional(S.String.pipe(T.Query())),
+          maxUsdPrice: S.optional(S.String.pipe(T.Query())),
+          extensions: S.optional(__S(384, __c24, 0).pipe(T.Query())),
+          tags: S.optional(__S(384, __c24, 0).pipe(T.Query())),
+          bundleSlugs: S.optional(__S(384, __c24, 0).pipe(T.Query())),
+          curatedOnly: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/x402/discovery/search", code: 200 })),
+      ).annotate({ identifier: "SearchX402ResourcesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          resources: __S(578, __c36, 2),
+          partialResults: S.Boolean,
+          searchMethod: S.optional(S.String),
+          x402Version: S.Number,
+        }),
+      ).annotate({ identifier: "X402SearchResourcesResponse" });
+  }
+}
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4877,12 +5151,12 @@ function __c55(j: number): any {
           transaction: S.String,
           network: S.String,
           amount: S.optional(S.String),
-          extra: S.optional(__S(1088, __c68, 0)),
+          extra: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "SettleX402PaymentResponse" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4894,12 +5168,14 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          accountNumber: S.optional(S.String),
           name: S.optional(S.String),
-          address: S.optional(__S(432, __c27, 0)),
+          address: S.optional(__S(448, __c28, 0)),
           financialInstitution: S.optional(S.String),
-          virtualAssetServiceProvider: S.optional(__S(896, __c56, 0)),
+          virtualAssetServiceProvider: S.optional(__S(944, __c59, 0)),
+          financialServiceProvider: S.optional(__S(1121, __c70, 1)),
           personalId: S.optional(S.String),
-          dateOfBirth: S.optional(__S(433, __c27, 1)),
+          dateOfBirth: S.optional(__S(449, __c28, 1)),
           walletType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DepositTravelRuleOriginator" });
@@ -4916,8 +5192,8 @@ function __c56(j: number): any {
           isSelf: S.optional(S.Boolean),
           isIntermediary: S.optional(S.Boolean),
           attestVerifiedWalletOwnership: S.optional(S.Boolean),
-          originator: S.optional(__S(897, __c56, 1)),
-          beneficiary: S.optional(__S(898, __c56, 2)),
+          originator: S.optional(__S(945, __c59, 1)),
+          beneficiary: S.optional(__S(946, __c59, 2)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/transfers/{transferId}/travel-rule", code: 200 }),
         ),
@@ -4926,13 +5202,13 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          missingFields: S.optional(__S(352, __c22, 0)),
+          missingFields: S.optional(__S(384, __c24, 0)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "DepositTravelRuleResponse" });
   }
 }
-function __c57(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4944,41 +5220,41 @@ function __c57(j: number): any {
           x402Version: S.Number,
           scheme: S.String,
           network: S.String,
-          extra: S.optional(__S(1088, __c68, 0)),
+          extra: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "X402SupportedPaymentKind" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(961, __c60, 1));
     case 3:
-      return S.Record(S.String, __S(352, __c22, 0));
+      return S.Record(S.String, __S(384, __c24, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kinds: __S(914, __c57, 2),
-          extensions: __S(352, __c22, 0),
-          signers: __S(915, __c57, 3),
+          kinds: __S(962, __c60, 2),
+          extensions: __S(384, __c24, 0),
+          signers: __S(963, __c60, 3),
         }),
       ).annotate({ identifier: "SupportedX402PaymentKindsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customerId: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          capabilities: S.optional(__S(401, __c25, 1)),
-          individual: S.optional(__S(402, __c25, 2)),
-          projectIds: S.optional(__S(352, __c22, 0)),
-          tosAcceptances: S.optional(__S(385, __c24, 1)),
-          taxAttestations: S.optional(__S(404, __c25, 4)),
-          compliance: S.optional(__S(416, __c26, 0)),
+          capabilities: S.optional(__S(433, __c27, 1)),
+          individual: S.optional(__S(434, __c27, 2)),
+          projectIds: S.optional(__S(384, __c24, 0)),
+          tosAcceptances: S.optional(__S(417, __c26, 1)),
+          taxAttestations: S.optional(__S(436, __c27, 4)),
+          compliance: S.optional(__S(437, __c27, 5)),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/customers/{customerId}", code: 200 })),
       ).annotate({ identifier: "UpdateCustomerByIdRequest" });
   }
 }
-function __c59(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4999,7 +5275,7 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "X402ValidateCheck" });
     case 2:
-      return S.Array(__S(945, __c59, 1));
+      return S.Array(__S(993, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5012,7 +5288,7 @@ function __c59(j: number): any {
         S.Struct({
           active: S.Boolean,
           lastCrawledAt: S.NullOr(S.String),
-          quality: S.optional(__S(576, __c36, 0)),
+          quality: S.optional(__S(592, __c37, 0)),
         }),
       ).annotate({ identifier: "X402ValidateIndex" });
     case 5:
@@ -5021,16 +5297,16 @@ function __c59(j: number): any {
           valid: S.Boolean,
           statusCode: S.NullOr(S.Number),
           x402Version: S.NullOr(S.Number),
-          preflight: __S(946, __c59, 2),
+          preflight: __S(994, __c62, 2),
           paymentRequirements: S.NullOr(S.Unknown),
-          bazaarExtension: S.NullOr(__S(1088, __c68, 0)),
-          simulation: __S(947, __c59, 3),
-          index: S.NullOr(__S(948, __c59, 4)),
+          bazaarExtension: S.NullOr(__S(1152, __c72, 0)),
+          simulation: __S(995, __c62, 3),
+          index: S.NullOr(__S(996, __c62, 4)),
         }),
       ).annotate({ identifier: "X402ValidateResponse" });
   }
 }
-function __c60(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5047,39 +5323,53 @@ function __c60(j: number): any {
           invalidReason: S.optional(S.String),
           invalidMessage: S.optional(S.String),
           payer: S.String,
-          extra: S.optional(__S(1088, __c68, 0)),
+          extra: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "VerifyX402PaymentResponse" });
   }
 }
-function __c61(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(S.String),
-          name: S.optional(S.String),
-          compliance: S.optional(__S(416, __c26, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/accounts", code: 200 })),
-      ).annotate({ identifier: "CreateFoundationAccountRequest" });
+          address: S.String.pipe(T.Label()),
+          vaultId: S.String,
+          amount: S.optional(S.String),
+          withdrawAll: S.optional(S.Boolean),
+          receiver: S.optional(S.String),
+          maxSlippageBps: S.optional(S.Number),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/lend/withdraw", code: 200 }),
+        ),
+      ).annotate({ identifier: "WithdrawFromVaultWithEvmAccountRequest" });
   }
 }
-function __c62(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String,
-          type: S.String,
-          owner: S.String,
-          name: S.optional(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "Account" });
+          address: S.String.pipe(T.Label()),
+          vaultId: S.String,
+          amount: S.optional(S.String),
+          withdrawAll: S.optional(S.Boolean),
+          receiver: S.optional(S.String),
+          maxSlippageBps: S.optional(S.Number),
+          useCdpPaymaster: S.optional(S.Boolean),
+          paymasterUrl: S.optional(S.String),
+          paymasterContext: S.optional(__S(1152, __c72, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v2/evm/smart-accounts/{address}/lend/withdraw",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WithdrawFromVaultWithEvmSmartAccountRequest" });
   }
 }
-function __c63(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5095,7 +5385,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateMandateRequest" });
   }
 }
-function __c64(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5105,7 +5395,7 @@ function __c64(j: number): any {
           asset: S.Unknown,
           redirectUrl: S.optional(S.String),
           customerDisplay: S.optional(__S(144, __c9, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/top-up-links", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/acceptance/top-up-links", code: 200 })),
       ).annotate({ identifier: "CreateTopUpLinkRequest" });
     case 1:
       return S.suspend(() =>
@@ -5121,7 +5411,7 @@ function __c64(j: number): any {
           asset: S.Unknown,
           orderTotalAmount: S.optional(S.Unknown),
           redirectUrl: S.optional(S.String),
-          customerDisplay: __S(1025, __c64, 1),
+          customerDisplay: __S(1073, __c67, 1),
           topUpUrl: S.String,
           expiresAt: S.String,
           createdAt: S.String,
@@ -5129,7 +5419,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "TopUpLink" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5143,26 +5433,29 @@ function __c65(j: number): any {
         S.Struct({
           identifier: S.optional(S.String),
           name: S.optional(S.String),
-          address: S.optional(__S(432, __c27, 0)),
+          address: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "TravelRuleOriginatorVirtualAssetServiceProvider" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          address: S.optional(__S(432, __c27, 0)),
+          address: S.optional(__S(448, __c28, 0)),
           financialInstitution: S.optional(S.String),
-          virtualAssetServiceProvider: S.optional(__S(1041, __c65, 1)),
+          financialServiceProvider: S.optional(__S(1121, __c70, 1)),
+          accountNumber: S.optional(S.String),
+          virtualAssetServiceProvider: S.optional(__S(1089, __c68, 1)),
           personalId: S.optional(S.String),
-          dateOfBirth: S.optional(__S(433, __c27, 1)),
+          dateOfBirth: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "TravelRuleOriginator" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          address: S.optional(__S(432, __c27, 0)),
+          address: S.optional(__S(448, __c28, 0)),
           financialInstitution: S.optional(S.String),
+          financialServiceProvider: S.optional(__S(1121, __c70, 1)),
           walletType: S.optional(S.String),
         }),
       ).annotate({ identifier: "TravelRuleBeneficiary" });
@@ -5172,14 +5465,14 @@ function __c65(j: number): any {
           isSelf: S.optional(S.Boolean),
           isIntermediary: S.optional(S.Boolean),
           attestVerifiedWalletOwnership: S.optional(S.Boolean),
-          originator: S.optional(__S(1042, __c65, 2)),
-          beneficiary: S.optional(__S(1043, __c65, 3)),
+          originator: S.optional(__S(1090, __c68, 2)),
+          beneficiary: S.optional(__S(1091, __c68, 3)),
         }),
       ).annotate({ identifier: "TravelRule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          source: __S(1040, __c65, 0),
+          source: __S(1088, __c68, 0),
           target: S.Unknown,
           amount: S.String,
           asset: S.String,
@@ -5187,12 +5480,12 @@ function __c65(j: number): any {
           validateOnly: S.optional(S.Boolean),
           execute: S.Boolean,
           metadata: S.optional(__S(32, __c2, 0)),
-          travelRule: S.optional(__S(1044, __c65, 4)),
+          travelRule: S.optional(__S(1092, __c68, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/transfers", code: 200 })),
       ).annotate({ identifier: "CreateTransferRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5211,39 +5504,47 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "TransferFee" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1105, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exchangeRate: S.optional(__S(1056, __c66, 0)),
+          exchangeRate: S.optional(__S(1104, __c69, 0)),
           targetAmount: S.optional(S.String),
           targetAsset: S.optional(S.String),
-          fees: S.optional(__S(1058, __c66, 2)),
+          fees: S.optional(__S(1106, __c69, 2)),
           estimatedAt: S.String,
         }),
       ).annotate({ identifier: "TransferEstimate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          failureCode: S.String,
+          failureMessage: S.String,
+          failureLink: S.String,
+        }),
+      ).annotate({ identifier: "TransferFailureDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
         }),
       ).annotate({ identifier: "DepositDestinationReference" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           statusMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferDetailsTravelRule" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          depositDestination: S.optional(__S(1060, __c66, 4)),
+          depositDestination: S.optional(__S(1109, __c69, 5)),
           onchainTransactions: S.optional(__S(97, __c6, 1)),
-          travelRule: S.optional(__S(1061, __c66, 5)),
+          travelRule: S.optional(__S(1110, __c69, 6)),
         }),
       ).annotate({ identifier: "TransferDetails" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           transferId: S.optional(S.String),
@@ -5254,22 +5555,42 @@ function __c66(j: number): any {
           sourceAsset: S.optional(S.String),
           targetAmount: S.optional(S.String),
           targetAsset: S.optional(S.String),
-          exchangeRate: S.optional(__S(1056, __c66, 0)),
-          fees: S.optional(__S(1058, __c66, 2)),
-          estimate: S.optional(__S(1059, __c66, 3)),
+          exchangeRate: S.optional(__S(1104, __c69, 0)),
+          fees: S.optional(__S(1106, __c69, 2)),
+          estimate: S.optional(__S(1107, __c69, 3)),
           completedAt: S.optional(S.String),
           failureReason: S.optional(S.String),
+          failureDetails: S.optional(__S(1108, __c69, 4)),
           expiresAt: S.optional(S.String),
           executedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           metadata: S.optional(__S(32, __c2, 0)),
-          details: S.optional(__S(1062, __c66, 6)),
+          details: S.optional(__S(1111, __c69, 7)),
         }),
       ).annotate({ identifier: "Transfer" });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "FinancialServiceProviderIdentifier" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          identifier: S.optional(__S(1120, __c70, 0)),
+          address: S.optional(__S(448, __c28, 0)),
+        }),
+      ).annotate({ identifier: "FinancialServiceProvider" });
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5277,7 +5598,7 @@ function __c67(j: number): any {
           jsonrpc: S.String,
           id: S.optional(S.Unknown),
           method: S.String,
-          params: S.optional(__S(1088, __c68, 0)),
+          params: S.optional(__S(1152, __c72, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/x402/discovery/mcp", code: 200 })),
       ).annotate({ identifier: "CreateX402DiscoveryMcpRequest" });
     case 1:
@@ -5285,7 +5606,7 @@ function __c67(j: number): any {
         S.Struct({
           code: S.Number,
           message: S.String,
-          data: S.optional(__S(1088, __c68, 0)),
+          data: S.optional(__S(1152, __c72, 0)),
         }),
       ).annotate({ identifier: "X402McpError" });
     case 2:
@@ -5293,16 +5614,28 @@ function __c67(j: number): any {
         S.Struct({
           jsonrpc: S.String,
           id: S.optional(S.NullOr(S.Unknown)),
-          result: S.optional(__S(1088, __c68, 0)),
-          error: S.optional(__S(1073, __c67, 1)),
+          result: S.optional(__S(1152, __c72, 0)),
+          error: S.optional(__S(1137, __c71, 1)),
         }),
       ).annotate({ identifier: "X402McpResponse" });
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customerId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/customers/{customerId}", code: 200 })),
+      ).annotate({ identifier: "DeleteCustomerRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteCustomerResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

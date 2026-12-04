@@ -42,11 +42,15 @@ jobs:
       # Only spec-mirror-aws holds these secrets: its fetch script reads the
       # EventBridge schema registry, an AWS API. They are minted and written
       # by stacks/distilled-monorepo. Every other mirror sees them empty.
+      # GITHUB_TOKEN lets a fetch script that lists an upstream repository
+      # through api.github.com authenticate: anonymous calls share a
+      # 60-per-hour limit per runner IP and fail with 403.
       - name: Fetch specs
         working-directory: .meta
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm run fetch-specs
 
       - name: Commit and push if changed

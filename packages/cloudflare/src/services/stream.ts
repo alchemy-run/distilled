@@ -278,6 +278,8 @@ export interface CreateClipResponse {
   created?: string | null | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
+  /** The account's unique customer code. */
+  customerCode?: string | null | undefined;
   /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
@@ -400,6 +402,8 @@ export interface CreateCopyResponse {
   created?: string | null | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
+  /** The account's unique customer code. */
+  customerCode?: string | null | undefined;
   /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
@@ -934,6 +938,8 @@ export interface EditStreamResponse {
   created?: string | null | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
+  /** The account's unique customer code. */
+  customerCode?: string | null | undefined;
   /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
@@ -1238,6 +1244,8 @@ export interface GetStreamResponse {
   created?: string | null | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
+  /** The account's unique customer code. */
+  customerCode?: string | null | undefined;
   /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
@@ -1461,6 +1469,8 @@ export interface ListResultItem {
   created?: string | null | undefined;
   /** A user-defined identifier for the media creator. */
   creator?: string | null | undefined;
+  /** The account's unique customer code. */
+  customerCode?: string | null | undefined;
   /** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
   duration?: number | null | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
@@ -3468,6 +3478,7 @@ function __c40(j: number): any {
           clippedFrom: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
           creator: S.optional(S.NullOr(S.String)),
+          customerCode: S.optional(S.NullOr(S.String)),
           duration: S.optional(S.NullOr(S.Number)),
           encodingMode: S.optional(S.NullOr(S.String)),
           input: S.optional(S.NullOr(__S(456, __c57, 0))),
@@ -3795,6 +3806,7 @@ function __c56(j: number): any {
           clippedFrom: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
           creator: S.optional(S.NullOr(S.String)),
+          customerCode: S.optional(S.NullOr(S.String)),
           duration: S.optional(S.NullOr(S.Number)),
           encodingMode: S.optional(S.NullOr(S.String)),
           input: S.optional(S.NullOr(__S(456, __c57, 0))),

@@ -1058,9 +1058,9 @@ export type ListProjectTrailFacetsRequestPriorityNotList = Array<string>;
 export type ListProjectTrailFacetsRequestTypeList = Array<string>;
 /** Exclude these types (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestTypeNotList = Array<string>;
-/** Match any of these author account ULIDs (repeatable or comma-separated) */
+/** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestAuthorList = Array<string>;
-/** Exclude these author account ULIDs (repeatable or comma-separated) */
+/** Exclude these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestAuthorNotList = Array<string>;
 /** Match any of these assignee account ULIDs, bare or ulid:-prefixed (repeatable or comma-separated); a value that is not a ULID matches nothing */
 export type ListProjectTrailFacetsRequestAssigneeList = Array<string>;
@@ -1088,9 +1088,9 @@ export interface ListProjectTrailFacetsRequest {
   type?: ListProjectTrailFacetsRequestTypeList | undefined;
   /** Exclude these types (repeatable or comma-separated) */
   typeNot?: ListProjectTrailFacetsRequestTypeNotList | undefined;
-  /** Match any of these author account ULIDs (repeatable or comma-separated) */
+  /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailFacetsRequestAuthorList | undefined;
-  /** Exclude these author account ULIDs (repeatable or comma-separated) */
+  /** Exclude these author facet values, including saved Agent refs (repeatable or comma-separated) */
   authorNot?: ListProjectTrailFacetsRequestAuthorNotList | undefined;
   /** Match any of these assignee account ULIDs, bare or ulid:-prefixed (repeatable or comma-separated); a value that is not a ULID matches nothing */
   assignee?: ListProjectTrailFacetsRequestAssigneeList | undefined;
@@ -1110,10 +1110,10 @@ export interface GlobalProjectTrailFacetBucketResponse {
   avatarUrl?: string | undefined;
   /** Trails selected by this value; assignee buckets can overlap */
   count: number;
-  /** Core display name when available, otherwise GitHub login or account ULID */
+  /** Display label for the account or author ref, including the pinned name for a saved Agent. */
   label: string;
   login?: string | undefined;
-  /** Account ULID accepted by the corresponding Trail filter */
+  /** Value accepted by the corresponding Trail filter: an account ULID or an author ref (for example agent:<ULID>). */
   value: string;
 }
 export type GlobalProjectTrailFacetResponseBucketsList =
@@ -1163,9 +1163,9 @@ export type ListProjectTrailsRequestPriorityNotList = Array<string>;
 export type ListProjectTrailsRequestTypeList = Array<string>;
 /** Exclude these types (repeatable or comma-separated) */
 export type ListProjectTrailsRequestTypeNotList = Array<string>;
-/** Match any of these author account ULIDs (repeatable or comma-separated) */
+/** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailsRequestAuthorList = Array<string>;
-/** Exclude these author account ULIDs (repeatable or comma-separated) */
+/** Exclude these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailsRequestAuthorNotList = Array<string>;
 /** Match any of these assignee account ULIDs, bare or ulid:-prefixed (repeatable or comma-separated); a value that is not a ULID matches nothing */
 export type ListProjectTrailsRequestAssigneeList = Array<string>;
@@ -1205,9 +1205,9 @@ export interface ListProjectTrailsRequest {
   type?: ListProjectTrailsRequestTypeList | undefined;
   /** Exclude these types (repeatable or comma-separated) */
   typeNot?: ListProjectTrailsRequestTypeNotList | undefined;
-  /** Match any of these author account ULIDs (repeatable or comma-separated) */
+  /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailsRequestAuthorList | undefined;
-  /** Exclude these author account ULIDs (repeatable or comma-separated) */
+  /** Exclude these author facet values, including saved Agent refs (repeatable or comma-separated) */
   authorNot?: ListProjectTrailsRequestAuthorNotList | undefined;
   /** Match any of these assignee account ULIDs, bare or ulid:-prefixed (repeatable or comma-separated); a value that is not a ULID matches nothing */
   assignee?: ListProjectTrailsRequestAssigneeList | undefined;
@@ -1500,7 +1500,7 @@ export const ensureProjectTrailBodyDocument: API.OperationMethod<
 }));
 
 export type GetProjectDiscussionError = EntireOpError;
-/** Read a project Trail discussion Returns a discussion, its messages, and a resumable event cursor after checking project-Trail access and discussion containment. Unknown, mismatched, and denied resources return 404. */
+/** Read a project Trail discussion Returns a discussion, its messages, and a resumable event cursor after checking project-Trail access and discussion containment. Unknown, mismatched, and denied resources return 404. Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const getProjectDiscussion: API.OperationMethod<
   GetProjectDiscussionRequest,
   DiscussionDetailResponseBody,
@@ -1518,7 +1518,7 @@ export const getProjectDiscussion: API.OperationMethod<
 }));
 
 export type GetProjectTrailError = EntireOpError;
-/** Get a project trail Get a project Trail by ULID or project-local number. With platform_read=true, a successful account read records a last-visited server timestamp on a best-effort basis. Unmarked reads and automation reads do not record visits. Trail timestamps and ETag are unchanged. */
+/** Get a project trail Get a project Trail by ULID or project-local number. Signed-out reads require X-Anon-Repo naming a public repository in the Trail's scope. With platform_read=true, a successful account read records a last-visited server timestamp on a best-effort basis. Unmarked reads, signed-out reads and automation reads do not record visits. Trail timestamps and ETag are unchanged. */
 export const getProjectTrail: API.OperationMethod<
   GetProjectTrailRequest,
   TrailResponse,
@@ -1536,7 +1536,7 @@ export const getProjectTrail: API.OperationMethod<
 }));
 
 export type GetProjectTrailTimelineError = EntireOpError;
-/** Get a project Trail's merged event timeline Newest-first, cursor-paginated merge of the Trail's creation, lifecycle events (status changes, field updates, Change attach/detach) and discussion comments. Change events are omitted for repositories the caller cannot read. */
+/** Get a project Trail's merged event timeline Newest-first, cursor-paginated merge of the Trail's creation, lifecycle events (status changes, field updates, Change attach/detach) and discussion comments. Change events are omitted for repositories the caller cannot read. Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const getProjectTrailTimeline: API.PaginatedOperationMethod<
   GetProjectTrailTimelineRequest,
   ProjectTrailTimelineResponse,
@@ -1564,7 +1564,7 @@ export const getProjectTrailTimeline: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetTrailChangeError = EntireOpError;
-/** Get a Trail's Change by stable ID Returns repository code work owned by a project Trail under its stable Change ID. Repository access is checked independently; a denied or unknown Change returns the same 404. Repository and branch are display attributes and do not affect the URL. */
+/** Get a Trail's Change by stable ID Returns repository code work owned by a project Trail under its stable Change ID. Repository access is checked independently; a denied or unknown Change returns the same 404. Repository and branch are display attributes and do not affect the URL. Signed-out reads require a public Trail scope (X-Anon-Repo) and independent public access to the Change repository. They return basic Change detail without automation, runs, or live checks. */
 export const getTrailChange: API.OperationMethod<
   GetTrailChangeRequest,
   ChangeResponse,
@@ -1600,7 +1600,7 @@ export const listProjectDiscussionEvents: API.OperationMethod<
 }));
 
 export type ListProjectDiscussionsError = EntireOpError;
-/** List a project Trail's discussions Lists general discussions owned directly by this project Trail, including empty Trails. Uses the parent's project-view or relevant-repository-pull policy. Returns a resumable event cursor and updated-at/ID pagination; no repository or Change is required. */
+/** List a project Trail's discussions Lists general discussions owned directly by this project Trail, including empty Trails. Uses the parent's project-view or relevant-repository-pull policy. Returns a resumable event cursor and updated-at/ID pagination; no repository or Change is required. Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const listProjectDiscussions: API.PaginatedOperationMethod<
   ListProjectDiscussionsRequest,
   DiscussionsListResponseBody,
@@ -1628,7 +1628,7 @@ export const listProjectDiscussions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectTrailFacetsError = EntireOpError;
-/** Calculate facets for one explicitly addressed project Returns requested facets within exactly one required projectId, with the same scoped authorization as GET /trails. Each facet ignores only its own selected values, so the picker remains usable while all other filters continue to constrain its counts. */
+/** Calculate facets for one explicitly addressed project Returns requested facets within exactly one required projectId, with the same scoped authorization as GET /trails. Each facet ignores only its own selected values, so the picker remains usable while all other filters continue to constrain its counts. Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const listProjectTrailFacets: API.OperationMethod<
   ListProjectTrailFacetsRequest,
   GlobalProjectTrailFacetsResponse,
@@ -1646,7 +1646,7 @@ export const listProjectTrailFacets: API.OperationMethod<
 }));
 
 export type ListProjectTrailRepositoriesError = EntireOpError;
-/** List repositories with Trails enabled in one project Returns repositories owned by exactly one required project_id with Trails enabled whose processing-primary placement is recorded in this cell, including repositories with no Trails yet. Only repositories the caller can read (repo/pull, or an automation's read_trails) are returned; project authority does not bypass repository access. Only the processing-primary placement is returned for each repo group; secondary placements are never used as a fallback. Read-time permission filtering may temporarily omit newly granted repositories; when the readable set is empty, repository denials are rechecked at full consistency before the empty-list or 404 decision. Results contain id, full_name, and forge, ordered by case-insensitive full_name then id, with no pagination. Project viewers/managers receive an empty repositories array when none are readable and enabled; other callers receive 404. Use the project's jurisdiction, as for GET /trails. */
+/** List repositories with Trails enabled in one project Returns repositories owned by exactly one required project_id with Trails enabled whose processing-primary placement is recorded in this cell, including repositories with no Trails yet. Only repositories the caller can read (repo/pull, or an automation's read_trails) are returned; project authority does not bypass repository access. Only the processing-primary placement is returned for each repo group; secondary placements are never used as a fallback. Read-time permission filtering may temporarily omit newly granted repositories; when the readable set is empty, repository denials are rechecked at full consistency before the empty-list or 404 decision. Results contain id, full_name, and forge, ordered by case-insensitive full_name then id, with no pagination. Project viewers/managers receive an empty repositories array when none are readable and enabled; other callers receive 404. Use the project's jurisdiction, as for GET /trails. Signed-out reads require X-Anon-Repo naming a public repository in the addressed Trail's or project's scope and return only what that repository's readers may see. */
 export const listProjectTrailRepositories: API.OperationMethod<
   ListProjectTrailRepositoriesRequest,
   ProjectTrailRepositoriesResponse,
@@ -1664,7 +1664,7 @@ export const listProjectTrailRepositories: API.OperationMethod<
 }));
 
 export type ListProjectTrailsError = EntireOpError;
-/** List Trails in one explicitly addressed project Lists Trails in exactly one required projectId. Missing or multiple project scopes are rejected; there is no global discovery or cross-cell merge. Project authority or read access to a repository in the stored scope admits a Trail; empty scopes require project authority. repoId is an optional filter within that project, not an alternative scope, and requires repository read access. Authorization and independently readable Change phases apply before filtering, counts, grouping, and keyset pagination. Each page includes exact totals and a project- and filter-bound nextPageToken. */
+/** List Trails in one explicitly addressed project Lists Trails in exactly one required projectId. Missing or multiple project scopes are rejected; there is no global discovery or cross-cell merge. Project authority or read access to a repository in the stored scope admits a Trail; empty scopes require project authority. repoId is an optional filter within that project, not an alternative scope, and requires repository read access. Authorization and independently readable Change phases apply before filtering, counts, grouping, and keyset pagination. Each page includes exact totals and a project- and filter-bound nextPageToken. Signed-out reads require X-Anon-Repo naming a public repository in projectId and are limited to Trails scoped to that repository. */
 export const listProjectTrails: API.PaginatedOperationMethod<
   ListProjectTrailsRequest,
   ProjectTrailsListResponse,

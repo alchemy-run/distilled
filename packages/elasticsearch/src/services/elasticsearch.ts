@@ -2547,49 +2547,8 @@ export type TypesQueryDslMoreLikeThisQueryLikeCase1List = Array<TypesQueryDslLik
 export type TypesQueryDslMoreLikeThisQueryLike =
   | TypesQueryDslLike
   | TypesQueryDslMoreLikeThisQueryLikeCase1List;
-export type TypesAnalysisStopWordLanguage =
-  | "_arabic_"
-  | "_armenian_"
-  | "_basque_"
-  | "_bengali_"
-  | "_brazilian_"
-  | "_bulgarian_"
-  | "_catalan_"
-  | "_cjk_"
-  | "_czech_"
-  | "_danish_"
-  | "_dutch_"
-  | "_english_"
-  | "_estonian_"
-  | "_finnish_"
-  | "_french_"
-  | "_galician_"
-  | "_german_"
-  | "_greek_"
-  | "_hindi_"
-  | "_hungarian_"
-  | "_indonesian_"
-  | "_irish_"
-  | "_italian_"
-  | "_latvian_"
-  | "_lithuanian_"
-  | "_norwegian_"
-  | "_persian_"
-  | "_portuguese_"
-  | "_romanian_"
-  | "_russian_"
-  | "_serbian_"
-  | "_sorani_"
-  | "_spanish_"
-  | "_swedish_"
-  | "_thai_"
-  | "_turkish_"
-  | "_none_";
-export type TypesAnalysisStopWordsCase1List = Array<string>;
-/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts an array of stop words. */
-export type TypesAnalysisStopWords =
-  | TypesAnalysisStopWordLanguage
-  | TypesAnalysisStopWordsCase1List;
+/** An array of stop words. Any word in this set is ignored. Predefined stop word lists such as `_english_` aren't expanded. */
+export type TypesQueryDslMoreLikeThisQueryStopWordsList = Array<string>;
 export type TypesQueryDslMoreLikeThisQueryUnlikeCase1List = Array<TypesQueryDslLike>;
 /** Used in combination with `like` to exclude documents that match a set of terms. */
 export type TypesQueryDslMoreLikeThisQueryUnlike =
@@ -2625,8 +2584,8 @@ export interface TypesQueryDslMoreLikeThisQuery {
   min_term_freq?: number | undefined;
   /** The minimum word length below which the terms are ignored. */
   min_word_length?: number | undefined;
-  /** An array of stop words. Any word in this set is ignored. */
-  stop_words?: TypesAnalysisStopWords | undefined;
+  /** An array of stop words. Any word in this set is ignored. Predefined stop word lists such as `_english_` aren't expanded. */
+  stop_words?: TypesQueryDslMoreLikeThisQueryStopWordsList | undefined;
   /** Used in combination with `like` to exclude documents that match a set of terms. */
   unlike?: TypesQueryDslMoreLikeThisQueryUnlike | undefined;
 }
@@ -11264,6 +11223,49 @@ export interface TypesAnalysisCustomAnalyzer {
   tokenizer: string;
 }
 export type TypesAnalysisFingerprintAnalyzerType = "fingerprint";
+export type TypesAnalysisStopWordLanguageCase0 =
+  | "_arabic_"
+  | "_armenian_"
+  | "_basque_"
+  | "_bengali_"
+  | "_brazilian_"
+  | "_bulgarian_"
+  | "_catalan_"
+  | "_czech_"
+  | "_danish_"
+  | "_dutch_"
+  | "_english_"
+  | "_estonian_"
+  | "_finnish_"
+  | "_french_"
+  | "_galician_"
+  | "_german_"
+  | "_greek_"
+  | "_hindi_"
+  | "_hungarian_"
+  | "_indonesian_"
+  | "_irish_"
+  | "_italian_"
+  | "_latvian_"
+  | "_lithuanian_"
+  | "_norwegian_"
+  | "_persian_"
+  | "_portuguese_"
+  | "_romanian_"
+  | "_russian_"
+  | "_serbian_"
+  | "_sorani_"
+  | "_spanish_"
+  | "_swedish_"
+  | "_thai_"
+  | "_turkish_"
+  | "_none_";
+export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
+export type TypesAnalysisStopWordsCase1List = Array<string>;
+/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
+export type TypesAnalysisStopWords =
+  | TypesAnalysisStopWordLanguage
+  | TypesAnalysisStopWordsCase1List;
 export interface TypesAnalysisFingerprintAnalyzer {
   type: TypesAnalysisFingerprintAnalyzerType;
   version?: string | undefined;
@@ -11343,12 +11345,22 @@ export interface TypesAnalysisIcuAnalyzer {
   method: TypesAnalysisIcuNormalizationType | (string & {});
   mode: TypesAnalysisIcuNormalizationMode | (string & {});
 }
+export type TypesAnalysisPolishAnalyzerType = "polish";
+/** An analyzer for Polish text, provided by the `analysis-stempel` plugin. The analyzer is not configurable. */
+export interface TypesAnalysisPolishAnalyzer {
+  type: TypesAnalysisPolishAnalyzerType;
+}
 export type TypesAnalysisKuromojiAnalyzerType = "kuromoji";
 export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
 export interface TypesAnalysisKuromojiAnalyzer {
   type: TypesAnalysisKuromojiAnalyzerType;
   mode?: TypesAnalysisKuromojiTokenizationMode | (string & {}) | undefined;
   user_dictionary?: string | undefined;
+}
+export type TypesAnalysisSmartcnAnalyzerType = "smartcn";
+/** An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin. It uses probabilistic knowledge to find the optimal word segmentation. The analyzer is not configurable. */
+export interface TypesAnalysisSmartcnAnalyzer {
+  type: TypesAnalysisSmartcnAnalyzerType;
 }
 export type TypesAnalysisSnowballAnalyzerType = "snowball";
 export type TypesAnalysisSnowballLanguage =
@@ -11676,7 +11688,9 @@ export type TypesAnalysisAnalyzer =
   | TypesAnalysisStopAnalyzer
   | TypesAnalysisWhitespaceAnalyzer
   | TypesAnalysisIcuAnalyzer
+  | TypesAnalysisPolishAnalyzer
   | TypesAnalysisKuromojiAnalyzer
+  | TypesAnalysisSmartcnAnalyzer
   | TypesAnalysisSnowballAnalyzer
   | TypesAnalysisArabicAnalyzer
   | TypesAnalysisArmenianAnalyzer
@@ -12505,6 +12519,26 @@ export interface TypesAnalysisPhoneticTokenFilter {
   replace?: boolean | undefined;
   rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
 }
+export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
+/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
+export interface TypesAnalysisPolishStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStemTokenFilterType;
+}
+export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
+/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
+export interface TypesAnalysisPolishStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
 /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
 export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
 export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
@@ -12523,6 +12557,26 @@ export interface TypesAnalysisDictionaryDecompounderTokenFilter {
   /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
   word_list_path?: string | undefined;
   type: TypesAnalysisDictionaryDecompounderTokenFilterType;
+}
+export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
+/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
+export interface TypesAnalysisSmartcnStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
+/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
+export interface TypesAnalysisSmartcnWordTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnWordTokenFilterType;
 }
 export type TypesAnalysisTokenFilterDefinition =
   | TypesAnalysisApostropheTokenFilter
@@ -12598,7 +12652,11 @@ export type TypesAnalysisTokenFilterDefinition =
   | TypesAnalysisIcuNormalizationTokenFilter
   | TypesAnalysisIcuTransformTokenFilter
   | TypesAnalysisPhoneticTokenFilter
-  | TypesAnalysisDictionaryDecompounderTokenFilter;
+  | TypesAnalysisPolishStemTokenFilter
+  | TypesAnalysisPolishStopTokenFilter
+  | TypesAnalysisDictionaryDecompounderTokenFilter
+  | TypesAnalysisSmartcnStopTokenFilter
+  | TypesAnalysisSmartcnWordTokenFilter;
 export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisFilterMap = {
   [key: string]: TypesAnalysisTokenFilter | undefined;
@@ -12764,6 +12822,18 @@ export interface TypesAnalysisNoriTokenizer {
   user_dictionary?: string | undefined;
   user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
 }
+export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
+/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
+export interface TypesAnalysisSmartcnTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnTokenizerType;
+}
+export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
+/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
+export interface TypesAnalysisSmartcnSentenceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnSentenceTokenizerType;
+}
 export type TypesAnalysisTokenizerDefinition =
   | TypesAnalysisCharGroupTokenizer
   | TypesAnalysisClassicTokenizer
@@ -12782,7 +12852,9 @@ export type TypesAnalysisTokenizerDefinition =
   | TypesAnalysisWhitespaceTokenizer
   | TypesAnalysisIcuTokenizer
   | TypesAnalysisKuromojiTokenizer
-  | TypesAnalysisNoriTokenizer;
+  | TypesAnalysisNoriTokenizer
+  | TypesAnalysisSmartcnTokenizer
+  | TypesAnalysisSmartcnSentenceTokenizer;
 export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
 export type IndicesTypesIndexSettingsAnalysisTokenizerMap = {
   [key: string]: TypesAnalysisTokenizer | undefined;
@@ -56729,7 +56801,7 @@ function __c15(j: number): any {
           minimum_should_match: S.optional(S.Unknown),
           min_term_freq: S.optional(S.Number),
           min_word_length: S.optional(S.Number),
-          stop_words: S.optional(S.Unknown),
+          stop_words: S.optional(__S(160, __c5, 0)),
           unlike: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "TypesQueryDslMoreLikeThisQuery" });

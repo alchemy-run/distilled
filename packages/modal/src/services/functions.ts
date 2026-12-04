@@ -598,6 +598,7 @@ export interface FunctionHandleMetadata {
   appId: string;
   /** The base Function ID for a variant, or the Function's own ID otherwise. */
   baseFunctionId: string;
+  regionalBlobsEnabled: boolean;
 }
 export type WarningWarningType =
   | "WARNING_TYPE_UNSPECIFIED"
@@ -618,6 +619,35 @@ export interface CreateFunctionResponse {
   handleMetadata?: FunctionHandleMetadata | undefined;
   serverWarnings: WarningList;
   functionData?: FunctionData | undefined;
+}
+export interface CreateFunctionBlobRequest {
+  /** Blobs have no owning object; a bucket lifecycle rule expires them. */
+  contentMd5?: string | undefined;
+  contentSha256Base64?: string | undefined;
+  contentLength?: string | undefined;
+  /** Only for FunctionBlobCreate, which stores the blob under the caller's workspace and this function. */
+  functionId?: string | undefined;
+}
+export interface MultiPartUpload {
+  /** split upload based on this part length - all except the last part must have this length */
+  partLength: string;
+  uploadUrls: StringList;
+  completionUrl: string;
+}
+export interface UploadUrlList {
+  items: StringList;
+}
+export type MultiPartUploadList2 = Array<MultiPartUpload>;
+export interface MultiPartUploadList {
+  items: MultiPartUploadList2;
+}
+export interface CreateFunctionBlobResponse {
+  blobId: string;
+  uploadUrl?: string | undefined;
+  multipart?: MultiPartUpload | undefined;
+  blobIds: StringList;
+  uploadUrls?: UploadUrlList | undefined;
+  multiparts?: MultiPartUploadList | undefined;
 }
 export interface FetchFunctionCallRequestTail {
   /** Number of most recent inputs to return. Must be between 1 and 1000. */
@@ -1207,6 +1237,7 @@ export interface GetFunctionInputsItem {
   functionMapIdx?: number | undefined;
   attemptToken: string;
   fromInputPlane: boolean;
+  usesRegionalBlobs: boolean;
 }
 export type GetFunctionInputsItemList = Array<GetFunctionInputsItem>;
 export interface GetFunctionInputsResponse {
@@ -1301,6 +1332,23 @@ export const createFunction: API.OperationMethod<
   span: "CreateFunction",
 }));
 
+export type CreateFunctionBlobError = ModalOpError;
+export const createFunctionBlob: API.OperationMethod<
+  CreateFunctionBlobRequest & MaxMessageBytesInput,
+  CreateFunctionBlobResponse,
+  CreateFunctionBlobError,
+  ModalOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateFunctionBlobRequest>,
+  output: __S(1349, __c42, 5) as any as S.Schema<CreateFunctionBlobResponse>,
+  errors: [],
+  serviceErrors: ModalServiceErrors,
+  protocol: ModalProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateFunctionBlob",
+}));
+
 export type FetchFunctionCallError = ModalOpError;
 export const fetchFunctionCall: API.OperationMethod<
   FetchFunctionCallRequest & MaxMessageBytesInput,
@@ -1308,8 +1356,8 @@ export const fetchFunctionCall: API.OperationMethod<
   FetchFunctionCallError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1314, __c41, 2) as any as S.Schema<FetchFunctionCallRequest>,
-  output: __S(1317, __c41, 5) as any as S.Schema<FetchFunctionCallResponse>,
+  input: __S(1378, __c43, 2) as any as S.Schema<FetchFunctionCallRequest>,
+  output: __S(1381, __c43, 5) as any as S.Schema<FetchFunctionCallResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1325,8 +1373,8 @@ export const functionBindParams: API.OperationMethod<
   FunctionBindParamsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<FunctionBindParamsRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<FunctionBindParamsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<FunctionBindParamsRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<FunctionBindParamsResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1342,8 +1390,8 @@ export const functionCallCount: API.OperationMethod<
   FunctionCallCountError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<FunctionCallCountRequest>,
-  output: __S(1411, __c44, 3) as any as S.Schema<FunctionCallCountResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<FunctionCallCountRequest>,
+  output: __S(1475, __c46, 3) as any as S.Schema<FunctionCallCountResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1359,8 +1407,8 @@ export const functionCallFromId: API.OperationMethod<
   FunctionCallFromIdError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<FunctionCallFromIdRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<FunctionCallFromIdResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<FunctionCallFromIdRequest>,
+  output: __S(1506, __c47, 2) as any as S.Schema<FunctionCallFromIdResponse>,
   errors: [FunctionCallNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1376,8 +1424,8 @@ export const functionCallGetDataIn: API.StreamingOperationMethod<
   FunctionCallGetDataInError,
   ModalOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<FunctionCallGetDataInRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<FunctionCallGetDataInStream>,
+  input: __S(1536, __c48, 0) as any as S.Schema<FunctionCallGetDataInRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<FunctionCallGetDataInStream>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1393,8 +1441,8 @@ export const functionCallGetDataOut: API.StreamingOperationMethod<
   FunctionCallGetDataOutError,
   ModalOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<FunctionCallGetDataOutRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<FunctionCallGetDataOutStream>,
+  input: __S(0, __c0, 0) as any as S.Schema<FunctionCallGetDataOutRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<FunctionCallGetDataOutStream>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1410,8 +1458,8 @@ export const functionCallGetInfo: API.OperationMethod<
   FunctionCallGetInfoError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<FunctionCallGetInfoRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<FunctionCallGetInfoResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<FunctionCallGetInfoRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<FunctionCallGetInfoResponse>,
   errors: [FunctionCallNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1427,7 +1475,7 @@ export const functionCallPutDataOut: API.OperationMethod<
   FunctionCallPutDataOutError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<FunctionCallPutDataOutRequest>,
+  input: __S(96, __c3, 0) as any as S.Schema<FunctionCallPutDataOutRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<FunctionCallPutDataOutResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
@@ -1445,7 +1493,7 @@ export const functionFinishInputs: API.OperationMethod<
   FunctionFinishInputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<FunctionFinishInputsRequest>,
+  input: __S(128, __c4, 0) as any as S.Schema<FunctionFinishInputsRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<FunctionFinishInputsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
@@ -1462,8 +1510,8 @@ export const functionGetById: API.OperationMethod<
   FunctionGetByIdError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<FunctionGetByIdRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<FunctionGetByIdResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<FunctionGetByIdRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<FunctionGetByIdResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1479,8 +1527,8 @@ export const functionGetCallGraph: API.OperationMethod<
   FunctionGetCallGraphError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<FunctionGetCallGraphRequest>,
-  output: __S(165, __c5, 5) as any as S.Schema<FunctionGetCallGraphResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<FunctionGetCallGraphRequest>,
+  output: __S(197, __c6, 5) as any as S.Schema<FunctionGetCallGraphResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1496,8 +1544,8 @@ export const functionGetCurrentStats: API.OperationMethod<
   FunctionGetCurrentStatsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<FunctionGetCurrentStatsRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<FunctionGetCurrentStatsResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<FunctionGetCurrentStatsRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<FunctionGetCurrentStatsResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1513,8 +1561,8 @@ export const functionGetDynamicConcurrency: API.OperationMethod<
   FunctionGetDynamicConcurrencyError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<FunctionGetDynamicConcurrencyRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<FunctionGetDynamicConcurrencyResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<FunctionGetDynamicConcurrencyRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<FunctionGetDynamicConcurrencyResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1530,8 +1578,8 @@ export const functionGetFlashAuthToken: API.OperationMethod<
   FunctionGetFlashAuthTokenError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<FunctionGetFlashAuthTokenRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<FunctionGetFlashAuthTokenResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<FunctionGetFlashAuthTokenRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<FunctionGetFlashAuthTokenResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1547,8 +1595,8 @@ export const functionGetMetrics: API.OperationMethod<
   FunctionGetMetricsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<FunctionGetMetricsRequest>,
-  output: __S(293, __c9, 5) as any as S.Schema<FunctionGetMetricsResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<FunctionGetMetricsRequest>,
+  output: __S(325, __c10, 5) as any as S.Schema<FunctionGetMetricsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1564,8 +1612,8 @@ export const functionGetSchedulingParams: API.OperationMethod<
   FunctionGetSchedulingParamsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<FunctionGetSchedulingParamsRequest>,
-  output: __S(324, __c10, 4) as any as S.Schema<FunctionGetSchedulingParamsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<FunctionGetSchedulingParamsRequest>,
+  output: __S(420, __c13, 4) as any as S.Schema<FunctionGetSchedulingParamsResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1581,8 +1629,8 @@ export const functionGetSerialized: API.OperationMethod<
   FunctionGetSerializedError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<FunctionGetSerializedRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<FunctionGetSerializedResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<FunctionGetSerializedRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<FunctionGetSerializedResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1598,8 +1646,8 @@ export const functionGetTimeRangeStats: API.OperationMethod<
   FunctionGetTimeRangeStatsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<FunctionGetTimeRangeStatsRequest>,
-  output: __S(453, __c14, 5) as any as S.Schema<FunctionGetTimeRangeStatsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<FunctionGetTimeRangeStatsRequest>,
+  output: __S(485, __c15, 5) as any as S.Schema<FunctionGetTimeRangeStatsResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1615,8 +1663,8 @@ export const functionListVariants: API.OperationMethod<
   FunctionListVariantsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c15, 1) as any as S.Schema<FunctionListVariantsRequest>,
-  output: __S(484, __c15, 4) as any as S.Schema<FunctionListVariantsResponse>,
+  input: __S(513, __c16, 1) as any as S.Schema<FunctionListVariantsRequest>,
+  output: __S(516, __c16, 4) as any as S.Schema<FunctionListVariantsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1632,8 +1680,8 @@ export const functionMap: API.OperationMethod<
   FunctionMapError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<FunctionMapRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<FunctionMapResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<FunctionMapRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<FunctionMapResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1649,8 +1697,8 @@ export const functionPrecreate: API.OperationMethod<
   FunctionPrecreateError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<FunctionPrecreateRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<FunctionPrecreateResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<FunctionPrecreateRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<FunctionPrecreateResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1666,8 +1714,8 @@ export const functionPutInputs: API.OperationMethod<
   FunctionPutInputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<FunctionPutInputsRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<FunctionPutInputsResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<FunctionPutInputsRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<FunctionPutInputsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1684,7 +1732,7 @@ export const functionPutOutputs: API.OperationMethod<
   FunctionPutOutputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(674, __c21, 2) as any as S.Schema<FunctionPutOutputsRequest>,
+  input: __S(706, __c22, 2) as any as S.Schema<FunctionPutOutputsRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<FunctionPutOutputsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
@@ -1701,8 +1749,8 @@ export const functionRetryInputs: API.OperationMethod<
   FunctionRetryInputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(738, __c23, 2) as any as S.Schema<FunctionRetryInputsRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<FunctionRetryInputsResponse>,
+  input: __S(770, __c24, 2) as any as S.Schema<FunctionRetryInputsRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<FunctionRetryInputsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1718,7 +1766,7 @@ export const functionStartPtyShell: API.OperationMethod<
   FunctionStartPtyShellError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<FunctionStartPtyShellRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<FunctionStartPtyShellRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<FunctionStartPtyShellResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
@@ -1735,8 +1783,8 @@ export const functionUpdateSchedulingParams: API.OperationMethod<
   FunctionUpdateSchedulingParamsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<FunctionUpdateSchedulingParamsRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<FunctionUpdateSchedulingParamsResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<FunctionUpdateSchedulingParamsRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<FunctionUpdateSchedulingParamsResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1752,8 +1800,8 @@ export const getFunction: API.OperationMethod<
   GetFunctionError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetFunctionRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<GetFunctionResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetFunctionRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<GetFunctionResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1769,8 +1817,8 @@ export const getFunctionBlob: API.OperationMethod<
   GetFunctionBlobError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetFunctionBlobRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<GetFunctionBlobResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetFunctionBlobRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<GetFunctionBlobResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1787,8 +1835,8 @@ export const getFunctionInputs: API.OperationMethod<
   GetFunctionInputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetFunctionInputsRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<GetFunctionInputsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetFunctionInputsRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<GetFunctionInputsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1805,8 +1853,8 @@ export const getFunctionOutputs: API.OperationMethod<
   GetFunctionOutputsError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetFunctionOutputsRequest>,
-  output: __S(1220, __c38, 4) as any as S.Schema<GetFunctionOutputsResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetFunctionOutputsRequest>,
+  output: __S(1252, __c39, 4) as any as S.Schema<GetFunctionOutputsResponse>,
   errors: [FunctionCallNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1823,8 +1871,8 @@ export const invokeFunctionAsync: API.OperationMethod<
   InvokeFunctionAsyncError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<InvokeFunctionAsyncRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<InvokeFunctionAsyncResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<InvokeFunctionAsyncRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<InvokeFunctionAsyncResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1840,8 +1888,8 @@ export const listFunctionCall: API.OperationMethod<
   ListFunctionCallError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListFunctionCallRequest>,
-  output: __S(1282, __c40, 2) as any as S.Schema<ListFunctionCallResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<ListFunctionCallRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<ListFunctionCallResponse>,
   errors: [FunctionNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1852,6 +1900,24 @@ export const listFunctionCall: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionCallId: S.optional(S.String),
+          attemptToken: S.optional(S.String),
+          lastIndex: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.client.ModalClient/FunctionCallGetDataOut",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "FunctionCallGetDataOutRequest" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1869,12 +1935,12 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          info: S.optional(__S(35, __c1, 3)),
+          info: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "FunctionCallGetInfoResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1889,12 +1955,12 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "InputInfo" });
     case 1:
-      return S.Array(__S(32, __c1, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          latest: __S(33, __c1, 1),
+          latest: __S(65, __c2, 1),
         }),
       ).annotate({ identifier: "InputCategoryInfo" });
     case 3:
@@ -1904,24 +1970,24 @@ function __c1(j: number): any {
           idx: S.Number,
           createdAt: S.Number,
           scheduledAt: S.Number,
-          pendingInputs: S.optional(__S(34, __c1, 2)),
-          failedInputs: S.optional(__S(34, __c1, 2)),
-          succeededInputs: S.optional(__S(34, __c1, 2)),
-          timeoutInputs: S.optional(__S(34, __c1, 2)),
-          cancelledInputs: S.optional(__S(34, __c1, 2)),
+          pendingInputs: S.optional(__S(66, __c2, 2)),
+          failedInputs: S.optional(__S(66, __c2, 2)),
+          succeededInputs: S.optional(__S(66, __c2, 2)),
+          timeoutInputs: S.optional(__S(66, __c2, 2)),
+          cancelledInputs: S.optional(__S(66, __c2, 2)),
           totalInputs: S.Number,
         }),
       ).annotate({ identifier: "FunctionCallInfo" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           functionCallId: S.optional(S.String),
           attemptToken: S.optional(S.String),
-          dataChunks: S.optional(__S(1537, __c48, 1)),
+          dataChunks: S.optional(__S(1601, __c50, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1932,7 +1998,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "FunctionCallPutDataOutRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1950,7 +2016,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "FunctionFinishInputsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1969,7 +2035,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "FunctionGetByIdResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1993,7 +2059,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "InputCallGraphInfo" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2004,18 +2070,18 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "FunctionCallCallGraphInfo" });
     case 4:
-      return S.Array(__S(163, __c5, 3));
+      return S.Array(__S(195, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          inputs: __S(162, __c5, 2),
-          functionCalls: __S(164, __c5, 4),
+          inputs: __S(194, __c6, 2),
+          functionCalls: __S(196, __c6, 4),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "FunctionGetCallGraphResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2040,7 +2106,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "FunctionGetCurrentStatsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,7 +2130,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "FunctionGetDynamicConcurrencyResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,7 +2152,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "FunctionGetFlashAuthTokenResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2113,70 +2179,27 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "FunctionMetricPoint" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           unit: S.String,
-          points: __S(290, __c9, 2),
+          points: __S(322, __c10, 2),
           description: S.String,
         }),
       ).annotate({ identifier: "FunctionMetricSeries" });
     case 4:
-      return S.Array(__S(291, __c9, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           since: S.optional(S.String),
           until: S.optional(S.String),
           bucketSecs: S.Number,
-          series: __S(292, __c9, 4),
+          series: __S(324, __c10, 4),
         }),
       ).annotate({ identifier: "FunctionGetMetricsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          functionId: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/modal.client.ModalClient/FunctionGetSchedulingParams",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "FunctionGetSchedulingParamsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String,
-          serviceUserId: S.String,
-          timestamp: S.Number,
-          requestedBy: S.String,
-        }),
-      ).annotate({ identifier: "UserActionInfo" });
-    case 2:
-      return S.Record(S.String, __S(321, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.optional(__S(864, __c27, 0)),
-          overrideEvents: __S(322, __c10, 2),
-          defaultSettings: S.optional(__S(864, __c27, 0)),
-          staticSettings: S.optional(__S(864, __c27, 0)),
-          overrideSettings: S.optional(__S(864, __c27, 0)),
-        }),
-      ).annotate({ identifier: "AutoscalerConfiguration" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          autoscalerConfiguration: S.optional(__S(323, __c10, 3)),
-        }),
-      ).annotate({ identifier: "FunctionGetSchedulingParamsResponse" });
   }
 }
 function __c11(j: number): any {
@@ -2212,6 +2235,49 @@ function __c13(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
+            uri: "/modal.client.ModalClient/FunctionGetSchedulingParams",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "FunctionGetSchedulingParamsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+          serviceUserId: S.String,
+          timestamp: S.Number,
+          requestedBy: S.String,
+        }),
+      ).annotate({ identifier: "UserActionInfo" });
+    case 2:
+      return S.Record(S.String, __S(417, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.optional(__S(864, __c27, 0)),
+          overrideEvents: __S(418, __c13, 2),
+          defaultSettings: S.optional(__S(864, __c27, 0)),
+          staticSettings: S.optional(__S(864, __c27, 0)),
+          overrideSettings: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "AutoscalerConfiguration" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          autoscalerConfiguration: S.optional(__S(419, __c13, 3)),
+        }),
+      ).annotate({ identifier: "FunctionGetSchedulingParamsResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
             uri: "/modal.client.ModalClient/FunctionGetSerialized",
             code: 200,
           }),
@@ -2226,7 +2292,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "FunctionGetSerializedResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2252,16 +2318,16 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "StatsPercentile" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(481, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           unit: S.String,
-          percentiles: __S(450, __c14, 2),
+          percentiles: __S(482, __c15, 2),
         }),
       ).annotate({ identifier: "StatsPercentileDistribution" });
     case 4:
-      return S.Record(S.String, __S(451, __c14, 3));
+      return S.Record(S.String, __S(483, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2271,18 +2337,18 @@ function __c14(j: number): any {
           inputFailureCount: S.String,
           inputTimeoutCount: S.String,
           inputRunningAtEndCount: S.String,
-          inputPercentileStats: __S(452, __c14, 4),
+          inputPercentileStats: __S(484, __c15, 4),
           containerStartedCount: S.String,
           containerErrorCount: S.String,
           containerCreatingAtEndCount: S.String,
-          containerPercentileStats: __S(452, __c14, 4),
+          containerPercentileStats: __S(484, __c15, 4),
           variantCount: S.Number,
           containerTotalCount: S.String,
         }),
       ).annotate({ identifier: "FunctionGetTimeRangeStatsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2295,7 +2361,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           functionId: S.optional(S.String),
-          cursor: S.optional(__S(480, __c15, 0)),
+          cursor: S.optional(__S(512, __c16, 0)),
           limit: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -2310,22 +2376,22 @@ function __c15(j: number): any {
         S.Struct({
           functionId: S.String,
           serializedParams: S.String,
-          functionOptions: S.optional(__S(1376, __c43, 0)),
+          functionOptions: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "FunctionVariantInfo" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
+      return S.Array(__S(514, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          infos: __S(483, __c15, 3),
-          nextCursor: S.optional(__S(480, __c15, 0)),
+          infos: __S(515, __c16, 3),
+          nextCursor: S.optional(__S(512, __c16, 0)),
           orderedByTaskCount: S.Boolean,
         }),
       ).annotate({ identifier: "FunctionListVariantsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2334,7 +2400,7 @@ function __c16(j: number): any {
           parentInputId: S.optional(S.String),
           returnExceptions: S.optional(S.Boolean),
           functionCallType: S.optional(S.String),
-          pipelinedInputs: S.optional(__S(547, __c17, 3)),
+          pipelinedInputs: S.optional(__S(579, __c18, 3)),
           functionCallInvocationType: S.optional(S.String),
           fromSpawnMap: S.optional(S.Boolean),
         }).pipe(
@@ -2345,7 +2411,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           functionCallId: S.String,
-          pipelinedInputs: __S(549, __c17, 5),
+          pipelinedInputs: __S(581, __c18, 5),
           retryPolicy: S.optional(__S(1024, __c32, 0)),
           functionCallJwt: S.String,
           syncClientRetriesEnabled: S.Boolean,
@@ -2354,7 +2420,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "FunctionMapResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2365,19 +2431,19 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "BlobUploadResult" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(576, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           idx: S.optional(S.Number),
-          input: S.optional(__S(576, __c18, 0)),
+          input: S.optional(__S(608, __c19, 0)),
           r2Failed: S.optional(S.Boolean),
           r2ThroughputBytesS: S.optional(S.String),
-          blobUploadResults: S.optional(__S(545, __c17, 1)),
+          blobUploadResults: S.optional(__S(577, __c18, 1)),
         }),
       ).annotate({ identifier: "FunctionPutInputsItem" });
     case 3:
-      return S.Array(__S(546, __c17, 2));
+      return S.Array(__S(578, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2387,10 +2453,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "FunctionPutInputsResponseItem" });
     case 5:
-      return S.Array(__S(548, __c17, 4));
+      return S.Array(__S(580, __c18, 4));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2404,7 +2470,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "FunctionInput" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2431,14 +2497,14 @@ function __c19(j: number): any {
       ).annotate({ identifier: "FunctionPrecreateResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           functionId: S.optional(S.String),
           functionCallId: S.optional(S.String),
-          inputs: S.optional(__S(547, __c17, 3)),
+          inputs: S.optional(__S(579, __c18, 3)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/FunctionPutInputs", code: 200 }),
         ),
@@ -2446,18 +2512,18 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inputs: __S(549, __c17, 5),
+          inputs: __S(581, __c18, 5),
         }),
       ).annotate({ identifier: "FunctionPutInputsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           inputId: S.optional(S.String),
-          result: S.optional(__S(704, __c22, 0)),
+          result: S.optional(__S(736, __c23, 0)),
           inputStartedAt: S.optional(S.Number),
           outputCreatedAt: S.optional(S.Number),
           dataFormat: S.optional(S.String),
@@ -2468,11 +2534,11 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "FunctionPutOutputsItem" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          outputs: S.optional(__S(673, __c21, 1)),
+          outputs: S.optional(__S(705, __c22, 1)),
           requestedAt: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -2484,7 +2550,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "FunctionPutOutputsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2502,23 +2568,23 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GenericResult" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           inputJwt: S.optional(S.String),
-          input: S.optional(__S(576, __c18, 0)),
+          input: S.optional(__S(608, __c19, 0)),
           retryCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FunctionRetryInputsItem" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           functionCallJwt: S.optional(S.String),
-          inputs: S.optional(__S(737, __c23, 1)),
+          inputs: S.optional(__S(769, __c24, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2535,7 +2601,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "FunctionRetryInputsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2547,30 +2613,6 @@ function __c24(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FunctionStartPtyShellRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          functionId: S.optional(S.String),
-          warmPoolSizeOverride: S.optional(S.Number),
-          settings: S.optional(__S(864, __c27, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/modal.client.ModalClient/FunctionUpdateSchedulingParams",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "FunctionUpdateSchedulingParamsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          currentSettings: S.optional(__S(864, __c27, 0)),
-        }),
-      ).annotate({ identifier: "FunctionUpdateSchedulingParamsResponse" });
   }
 }
 function __c26(j: number): any {
@@ -3123,11 +3165,36 @@ function __c34(j: number): any {
           supportedOutputFormats: __S(1094, __c34, 6),
           appId: S.String,
           baseFunctionId: S.String,
+          regionalBlobsEnabled: S.Boolean,
         }),
       ).annotate({ identifier: "FunctionHandleMetadata" });
   }
 }
 function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          functionId: S.optional(S.String),
+          warmPoolSizeOverride: S.optional(S.Number),
+          settings: S.optional(__S(864, __c27, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.client.ModalClient/FunctionUpdateSchedulingParams",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "FunctionUpdateSchedulingParamsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          currentSettings: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "FunctionUpdateSchedulingParamsResponse" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3151,7 +3218,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetFunctionResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3170,7 +3237,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetFunctionBlobResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3187,7 +3254,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inputId: S.String,
-          input: S.optional(__S(576, __c18, 0)),
+          input: S.optional(__S(608, __c19, 0)),
           killSwitch: S.Boolean,
           functionCallId: S.String,
           functionCallInvocationType: S.String,
@@ -3195,20 +3262,21 @@ function __c37(j: number): any {
           functionMapIdx: S.optional(S.Number),
           attemptToken: S.String,
           fromInputPlane: S.Boolean,
+          usesRegionalBlobs: S.Boolean,
         }),
       ).annotate({ identifier: "GetFunctionInputsItem" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inputs: __S(1186, __c37, 2),
+          inputs: __S(1218, __c38, 2),
           rateLimitSleepDuration: S.Number,
         }),
       ).annotate({ identifier: "GetFunctionInputsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3235,7 +3303,7 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(704, __c22, 0)),
+          result: S.optional(__S(736, __c23, 0)),
           idx: S.Number,
           inputId: S.String,
           dataFormat: S.String,
@@ -3247,26 +3315,26 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "GetFunctionOutputsItem" });
     case 3:
-      return S.Array(__S(1218, __c38, 2));
+      return S.Array(__S(1250, __c39, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          idxs: __S(1217, __c38, 1),
-          outputs: __S(1219, __c38, 3),
+          idxs: __S(1249, __c39, 1),
+          outputs: __S(1251, __c39, 3),
           lastEntryId: S.String,
           numUnfinishedInputs: S.Number,
         }),
       ).annotate({ identifier: "GetFunctionOutputsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           functionId: S.optional(S.String),
           parentInputId: S.optional(S.String),
-          input: S.optional(__S(576, __c18, 0)),
+          input: S.optional(__S(608, __c19, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3284,7 +3352,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "InvokeFunctionAsyncResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3295,16 +3363,68 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListFunctionCallRequest" });
     case 1:
-      return S.Array(__S(35, __c1, 3));
+      return S.Array(__S(67, __c2, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          functionCalls: __S(1281, __c40, 1),
+          functionCalls: __S(1313, __c41, 1),
         }),
       ).annotate({ identifier: "ListFunctionCallResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contentMd5: S.optional(S.String),
+          contentSha256Base64: S.optional(S.String),
+          contentLength: S.optional(S.String),
+          functionId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.client.ModalClient/FunctionBlobCreate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateFunctionBlobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          partLength: S.String,
+          uploadUrls: __S(992, __c31, 0),
+          completionUrl: S.String,
+        }),
+      ).annotate({ identifier: "MultiPartUpload" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(992, __c31, 0),
+        }),
+      ).annotate({ identifier: "UploadUrlList" });
+    case 3:
+      return S.Array(__S(1345, __c42, 1));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1347, __c42, 3),
+        }),
+      ).annotate({ identifier: "MultiPartUploadList" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          blobId: S.String,
+          uploadUrl: S.optional(S.String),
+          multipart: S.optional(__S(1345, __c42, 1)),
+          blobIds: __S(992, __c31, 0),
+          uploadUrls: S.optional(__S(1346, __c42, 2)),
+          multiparts: S.optional(__S(1348, __c42, 4)),
+        }),
+      ).annotate({ identifier: "CreateFunctionBlobResponse" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3324,8 +3444,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           functionId: S.optional(S.String),
-          tail: S.optional(__S(1312, __c41, 0)),
-          range: S.optional(__S(1313, __c41, 1)),
+          tail: S.optional(__S(1376, __c43, 0)),
+          range: S.optional(__S(1377, __c43, 1)),
           allVariants: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/FunctionCallFetch", code: 200 }),
@@ -3345,23 +3465,23 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "FunctionCallInputInfo" });
     case 4:
-      return S.Array(__S(1315, __c41, 3));
+      return S.Array(__S(1379, __c43, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          functionCallInputs: __S(1316, __c41, 4),
+          functionCallInputs: __S(1380, __c43, 4),
         }),
       ).annotate({ identifier: "FetchFunctionCallResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           functionId: S.optional(S.String),
           serializedParams: S.optional(S.String),
-          functionOptions: S.optional(__S(1376, __c43, 0)),
+          functionOptions: S.optional(__S(1440, __c45, 0)),
           environmentName: S.optional(S.String),
           authSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
@@ -3381,7 +3501,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "FunctionBindParamsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3412,7 +3532,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "FunctionOptions" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3434,16 +3554,16 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "FunctionCallCountResponseInputBucket" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buckets: __S(1410, __c44, 2),
+          buckets: __S(1474, __c46, 2),
         }),
       ).annotate({ identifier: "FunctionCallCountResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3469,12 +3589,12 @@ function __c45(j: number): any {
         S.Struct({
           functionCallId: S.String,
           numInputs: S.Number,
-          metadata: S.optional(__S(1441, __c45, 1)),
+          metadata: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "FunctionCallFromIdResponse" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3492,17 +3612,17 @@ function __c46(j: number): any {
       ).annotate({ identifier: "FunctionCallGetDataInRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1537, __c48, 1),
+          items: __S(1601, __c50, 1),
         }),
       ).annotate({ identifier: "FunctionCallGetDataInStream" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3514,25 +3634,7 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "DataChunk" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          functionCallId: S.optional(S.String),
-          attemptToken: S.optional(S.String),
-          lastIndex: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/modal.client.ModalClient/FunctionCallGetDataOut",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "FunctionCallGetDataOutRequest" });
+      return S.Array(__S(1600, __c50, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

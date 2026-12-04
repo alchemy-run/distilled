@@ -112,7 +112,7 @@ export interface ApproveRollingReleaseStageResponseRollingReleaseActiveStage {
 export type ApproveRollingReleaseStageResponseRollingReleaseAdvancementType =
   | "automatic"
   | "manual-approval";
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -145,7 +145,7 @@ export interface ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymen
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -158,7 +158,7 @@ export interface ApproveRollingReleaseStageResponseRollingReleaseCanaryDeploymen
   /** A string with the unique URL of the deployment */
   url: string;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -191,7 +191,7 @@ export interface ApproveRollingReleaseStageResponseRollingReleaseCurrentDeployme
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: ApproveRollingReleaseStageResponseRollingReleaseCurrentDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -268,7 +268,7 @@ export type CompleteRollingReleaseResponseRollingReleaseActiveStage =
 export type CompleteRollingReleaseResponseRollingReleaseAdvancementType =
   | "automatic"
   | "manual-approval";
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CompleteRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -301,7 +301,7 @@ export interface CompleteRollingReleaseResponseRollingReleaseCanaryDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CompleteRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -311,7 +311,7 @@ export interface CompleteRollingReleaseResponseRollingReleaseCanaryDeployment {
   /** A string with the unique URL of the deployment */
   url: string;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CompleteRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -344,7 +344,7 @@ export interface CompleteRollingReleaseResponseRollingReleaseCurrentDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CompleteRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -428,7 +428,7 @@ export type GetRollingReleaseResponseRollingReleaseActiveStage =
 export type GetRollingReleaseResponseRollingReleaseAdvancementType =
   | "automatic"
   | "manual-approval";
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -461,7 +461,7 @@ export interface GetRollingReleaseResponseRollingReleaseCanaryDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -471,7 +471,7 @@ export interface GetRollingReleaseResponseRollingReleaseCanaryDeployment {
   /** A string with the unique URL of the deployment */
   url: string;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -504,7 +504,7 @@ export interface GetRollingReleaseResponseRollingReleaseCurrentDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -653,7 +653,7 @@ export type StartRollingReleaseResponseRollingReleaseActiveStage =
 export type StartRollingReleaseResponseRollingReleaseAdvancementType =
   | "automatic"
   | "manual-approval";
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type StartRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -686,7 +686,7 @@ export interface StartRollingReleaseResponseRollingReleaseCanaryDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: StartRollingReleaseResponseRollingReleaseCanaryDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
@@ -696,7 +696,7 @@ export interface StartRollingReleaseResponseRollingReleaseCanaryDeployment {
   /** A string with the unique URL of the deployment */
   url: string;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type StartRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -729,7 +729,7 @@ export interface StartRollingReleaseResponseRollingReleaseCurrentDeployment {
   id: string;
   /** The name of the project associated with the deployment at the time that the deployment was created */
   name: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: StartRollingReleaseResponseRollingReleaseCurrentDeploymentReadyState;
   readyStateAt?: number | undefined;
   /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */

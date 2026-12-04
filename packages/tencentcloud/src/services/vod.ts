@@ -5266,8 +5266,15 @@ export interface SceneAigcVideoTask {
   SessionId?: string | undefined;
   SessionContext?: string | undefined;
 }
+export interface ImageMaskInfo {
+  Type?: string | undefined;
+  FileId?: string | undefined;
+  Url?: string | undefined;
+  Base64?: string | undefined;
+}
 export interface ProcessImageAsyncInputExtendedParameter {
   Prompts?: StringList | undefined;
+  MaskInfo?: ImageMaskInfo | undefined;
 }
 export interface ProcessImageAsyncTaskInput {
   Definition: number;
@@ -14567,7 +14574,7 @@ function __c81(j: number): any {
         S.Struct({
           FileId: S.optional(S.String),
           Url: S.optional(S.String),
-          ImageTaskInput: S.optional(__S(2785, __c87, 1)),
+          ImageTaskInput: S.optional(__S(2786, __c87, 2)),
           OutputConfig: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "ProcessImageAsyncInput" });
@@ -15081,14 +15088,24 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Prompts: S.optional(__S(96, __c3, 0)),
+          Type: S.optional(S.String),
+          FileId: S.optional(S.String),
+          Url: S.optional(S.String),
+          Base64: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProcessImageAsyncInputExtendedParameter" });
+      ).annotate({ identifier: "ImageMaskInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          Prompts: S.optional(__S(96, __c3, 0)),
+          MaskInfo: S.optional(__S(2784, __c87, 0)),
+        }),
+      ).annotate({ identifier: "ProcessImageAsyncInputExtendedParameter" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           Definition: S.Number,
-          ExtendedParameter: S.optional(__S(2784, __c87, 0)),
+          ExtendedParameter: S.optional(__S(2785, __c87, 1)),
         }),
       ).annotate({ identifier: "ProcessImageAsyncTaskInput" });
   }
@@ -19233,7 +19250,7 @@ function __c177(j: number): any {
           FileId: S.optional(S.String),
           Url: S.optional(S.String),
           Base64: S.optional(S.String),
-          ImageTaskInput: S.optional(__S(2785, __c87, 1)),
+          ImageTaskInput: S.optional(__S(2786, __c87, 2)),
           OutputConfig: S.optional(__S(2720, __c85, 0)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),

@@ -646,6 +646,20 @@ export interface TaskRunArtifactPreviewResponse {
   /** Whether the caller can request a preview that runs scripts. False when whoever wrote this artifact version had limited network access, or when the version has no record of it. */
   scripts_available: boolean;
 }
+export interface GetTasksRunsComputeUsageRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  task_id: string;
+  id: string;
+}
+/** * `posthog_code` - PostHog Desktop credits * `ai_credits` - PostHog AI credits */
+export type ComputeBillingMeterEnum = "posthog_code" | "ai_credits";
+export interface TaskRunComputeUsageResponse {
+  /** Estimated sandbox compute cost of this run that billing_meter bills, in US dollars. Zero when billing_meter is null. */
+  compute_cost_usd: number;
+  /** Credits meter that bills this run's compute: posthog_code is PostHog Desktop credits, ai_credits is PostHog AI credits. Null when no meter bills compute for the task's origin. * `posthog_code` - PostHog Desktop credits * `ai_credits` - PostHog AI credits */
+  billing_meter: ComputeBillingMeterEnum | null;
+}
 export interface GetTasksRunsConnectionTokenRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -657,6 +671,7 @@ export interface ConnectionTokenResponse {
   /** JWT token for authenticating with the sandbox */
   token?: string | Redacted.Redacted<string> | undefined;
 }
+export type GetTasksRunsLogRequestScope = "chain" | "run";
 export type GetTasksRunsLogRequestView = "full" | "thread";
 export interface GetTasksRunsLogRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -665,6 +680,8 @@ export interface GetTasksRunsLogRequest {
   id: string;
   /** With tail_bytes, end the window before this entry index, so a client can page back through older turns: pass the X-Log-Offset of the oldest page it holds. */
   before?: number | undefined;
+  /** 'chain' returns the run's whole history: the logs of the runs it continues, oldest first, then its own log. 'run' returns only this run's own log. It applies to the full log and to every slice. * `chain` - chain * `run` - run */
+  scope?: GetTasksRunsLogRequestScope | (string & {}) | undefined;
   /** With tail_bytes, return every entry from this index to the end, with no preamble, so a client that holds the entries before it can catch up after a disconnect: pass the X-Log-Count of its last read. When those entries are too large, the response holds the latest turns as tail_bytes alone returns them, and X-Log-Offset is greater than start. */
   start?: number | undefined;
   /** Return only the latest turns of the log: the shortest suffix that starts at a user turn and holds at least this many bytes. The X-Log-Offset and X-Log-Count headers give the index of the first tail entry and the size of the full log. The slice starts with X-Log-Preamble earlier entries that still set run state, such as the run start, usage, mode, commands and open permission requests. X-Log-Turns-Before counts the user turns before the slice, so a client numbers turns the way the full log does. */
@@ -1100,8 +1117,8 @@ export const createTasksRun: API.OperationMethod<
   CreateTasksRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(254, __c31, 6) as any as S.Schema<CreateTasksRunRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(262, __c32, 6) as any as S.Schema<CreateTasksRunRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, Forbidden, Conflict, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1122,8 +1139,8 @@ export const createTasksRunsAnalysisActivity: API.OperationMethod<
   CreateTasksRunsAnalysisActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<CreateTasksRunsAnalysisActivityRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<TaskRunAnalysisActivityResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<CreateTasksRunsAnalysisActivityRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<TaskRunAnalysisActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1140,8 +1157,8 @@ export const createTasksRunsAnalyze: API.OperationMethod<
   CreateTasksRunsAnalyzeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<CreateTasksRunsAnalyzeRequest>,
-  output: __S(289, __c36, 1) as any as S.Schema<TaskRunAnalyzeResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<CreateTasksRunsAnalyzeRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<TaskRunAnalyzeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1158,8 +1175,8 @@ export const createTasksRunsAppendLog: API.OperationMethod<
   CreateTasksRunsAppendLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(297, __c37, 1) as any as S.Schema<CreateTasksRunsAppendLogRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(305, __c38, 1) as any as S.Schema<CreateTasksRunsAppendLogRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1176,8 +1193,8 @@ export const createTasksRunsArtifact: API.OperationMethod<
   CreateTasksRunsArtifactError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(306, __c38, 2) as any as S.Schema<CreateTasksRunsArtifactRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<TaskRunArtifactsUploadResponse>,
+  input: __S(314, __c39, 2) as any as S.Schema<CreateTasksRunsArtifactRequest>,
+  output: __S(320, __c40, 0) as any as S.Schema<TaskRunArtifactsUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1194,8 +1211,8 @@ export const createTasksRunsArtifactsDismiss: API.OperationMethod<
   CreateTasksRunsArtifactsDismissError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<CreateTasksRunsArtifactsDismissRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<TaskRunArtifactsDismissResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<CreateTasksRunsArtifactsDismissRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<TaskRunArtifactsDismissResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1235,7 +1252,7 @@ export const createTasksRunsArtifactsReference: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(26, __c3, 2) as any as S.Schema<CreateTasksRunsArtifactsReferenceRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<TaskRunPostHogReferencesResponse>,
+  output: __S(344, __c43, 0) as any as S.Schema<TaskRunPostHogReferencesResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1253,7 +1270,7 @@ export const createTasksRunsClearConversation: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<CreateTasksRunsClearConversationRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1376,7 +1393,7 @@ export const getTasksRun: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<GetTasksRunRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1403,6 +1420,24 @@ export const getTasksRunsArtifactsPreview: API.OperationMethod<
   span: "GetTasksRunsArtifactsPreview",
 }));
 
+export type GetTasksRunsComputeUsageError = NotFound | PosthogOpError;
+/** Get task run compute usage Return the estimated sandbox compute cost of a task run and the credits meter that bills it. Unlike the task usage endpoint, it does not read model spend. */
+export const getTasksRunsComputeUsage: API.OperationMethod<
+  GetTasksRunsComputeUsageRequest,
+  TaskRunComputeUsageResponse,
+  GetTasksRunsComputeUsageError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<GetTasksRunsComputeUsageRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<TaskRunComputeUsageResponse>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTasksRunsComputeUsage",
+}));
+
 export type GetTasksRunsConnectionTokenError = Forbidden | NotFound | PosthogOpError;
 /** Get sandbox connection token Generate a JWT token for direct connection to the sandbox. Valid for 24 hours. */
 export const getTasksRunsConnectionToken: API.OperationMethod<
@@ -1411,8 +1446,8 @@ export const getTasksRunsConnectionToken: API.OperationMethod<
   GetTasksRunsConnectionTokenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetTasksRunsConnectionTokenRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<ConnectionTokenResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetTasksRunsConnectionTokenRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<ConnectionTokenResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1422,14 +1457,14 @@ export const getTasksRunsConnectionToken: API.OperationMethod<
 }));
 
 export type GetTasksRunsLogError = Forbidden | NotFound | PosthogOpError;
-/** Get task run logs Fetch the logs for a task run as JSONL. If the run resumes from another (state.resume_from_run_id), each ancestor's log is concatenated first (oldest ancestor -> ... -> this run) so resume consumers see a single continuous history. A resumed Pi run includes the earlier runs of its task session the same way, each preceded by a pi_run_started entry that names its run. For a live presence-gated run, the request marks the stream as watched before it reads the log, so events after the snapshot reach the live stream. Pass tail_bytes to read only the latest turns first, add before to page back through older turns, or add start to read every entry after the ones a client holds. X-Log-Origin names the first run of the chain: indexes from responses with different origins do not match. A Pi run returns its full log without the X-Log headers. Pass view=thread to drop the duplicate tool response copy that a rendered conversation does not use. */
+/** Get task run logs Fetch the logs for a task run as JSONL. If the run resumes from another (state.resume_from_run_id), each ancestor's log is concatenated first (oldest ancestor -> ... -> this run) so resume consumers see a single continuous history. A resumed Pi run includes the earlier runs of its task session the same way, each preceded by a pi_run_started entry that names its run. For a live presence-gated run, the request marks the stream as watched before it reads the log, so events after the snapshot reach the live stream. Pass tail_bytes to read only the latest turns first, add before to page back through older turns, or add start to read every entry after the ones a client holds. X-Log-Origin names the first run of the chain: indexes from responses with different origins do not match. A Pi run returns its full log without the X-Log headers. Pass view=thread to drop the duplicate tool response copy that a rendered conversation does not use. Pass scope=run to read only this run's own log. */
 export const getTasksRunsLog: API.OperationMethod<
   GetTasksRunsLogRequest,
   GetTasksRunsLogResponse,
   GetTasksRunsLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetTasksRunsLogRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetTasksRunsLogRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetTasksRunsLogResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1447,7 +1482,7 @@ export const getTasksRunsPreview: API.OperationMethod<
   GetTasksRunsPreviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetTasksRunsPreviewRequest>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetTasksRunsPreviewRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetTasksRunsPreviewResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1465,7 +1500,7 @@ export const getTasksRunsSessionLog: API.OperationMethod<
   GetTasksRunsSessionLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetTasksRunsSessionLogRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetTasksRunsSessionLogRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetTasksRunsSessionLogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1483,7 +1518,7 @@ export const getTasksRunsStream: API.OperationMethod<
   GetTasksRunsStreamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetTasksRunsStreamRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetTasksRunsStreamRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetTasksRunsStreamResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1501,8 +1536,8 @@ export const getTasksRunsStreamToken: API.OperationMethod<
   GetTasksRunsStreamTokenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetTasksRunsStreamTokenRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<StreamReadTokenResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetTasksRunsStreamTokenRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<StreamReadTokenResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1519,8 +1554,8 @@ export const getTasksRunsTaskSession: API.OperationMethod<
   GetTasksRunsTaskSessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetTasksRunsTaskSessionRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<TaskSessionResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetTasksRunsTaskSessionRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<TaskSessionResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1537,8 +1572,8 @@ export const listTasksRuns: API.OperationMethod<
   ListTasksRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListTasksRunsRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<PaginatedTaskRunDetailDTOList>,
+  input: __S(168, __c21, 0) as any as S.Schema<ListTasksRunsRequest>,
+  output: __S(170, __c21, 2) as any as S.Schema<PaginatedTaskRunDetailDTOList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1559,7 +1594,7 @@ export const tasksRunsArtifactsDownloadCreate: API.OperationMethod<
   TasksRunsArtifactsDownloadCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<TasksRunsArtifactsDownloadCreateRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<TasksRunsArtifactsDownloadCreateRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<TasksRunsArtifactsDownloadCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1577,7 +1612,7 @@ export const tasksRunsArtifactsDownloadRetrieve: API.OperationMethod<
   TasksRunsArtifactsDownloadRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<TasksRunsArtifactsDownloadRetrieveRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<TasksRunsArtifactsDownloadRetrieveRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<TasksRunsArtifactsDownloadRetrieveResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1599,8 +1634,8 @@ export const tasksRunsArtifactsFinalizeUploadCreate: API.OperationMethod<
   TasksRunsArtifactsFinalizeUploadCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(186, __c23, 2) as any as S.Schema<TasksRunsArtifactsFinalizeUploadCreateRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<TaskRunArtifactsFinalizeUploadResponse>,
+  input: __S(194, __c24, 2) as any as S.Schema<TasksRunsArtifactsFinalizeUploadCreateRequest>,
+  output: __S(320, __c40, 0) as any as S.Schema<TaskRunArtifactsFinalizeUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1621,8 +1656,8 @@ export const tasksRunsArtifactsPrepareUploadCreate: API.OperationMethod<
   TasksRunsArtifactsPrepareUploadCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(194, __c24, 2) as any as S.Schema<TasksRunsArtifactsPrepareUploadCreateRequest>,
-  output: __S(199, __c24, 7) as any as S.Schema<TaskRunArtifactsPrepareUploadResponse>,
+  input: __S(202, __c25, 2) as any as S.Schema<TasksRunsArtifactsPrepareUploadCreateRequest>,
+  output: __S(207, __c25, 7) as any as S.Schema<TaskRunArtifactsPrepareUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1639,8 +1674,8 @@ export const tasksRunsCancelCreate: API.OperationMethod<
   TasksRunsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<TasksRunsCancelCreateRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(208, __c26, 0) as any as S.Schema<TasksRunsCancelCreateRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1662,8 +1697,8 @@ export const tasksRunsResumeInCloudCreate: API.OperationMethod<
   TasksRunsResumeInCloudCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<TasksRunsResumeInCloudCreateRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(216, __c27, 0) as any as S.Schema<TasksRunsResumeInCloudCreateRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, Forbidden, Conflict, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1685,8 +1720,8 @@ export const tasksRunsStartCreate: API.OperationMethod<
   TasksRunsStartCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<TasksRunsStartCreateRequest>,
-  output: __S(220, __c27, 4) as any as S.Schema<TaskDetailDTO>,
+  input: __S(224, __c28, 0) as any as S.Schema<TasksRunsStartCreateRequest>,
+  output: __S(228, __c28, 4) as any as S.Schema<TaskDetailDTO>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1703,8 +1738,8 @@ export const updateTasksRunsPartial: API.OperationMethod<
   UpdateTasksRunsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateTasksRunsPartialRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(232, __c29, 0) as any as S.Schema<UpdateTasksRunsPartialRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1725,8 +1760,8 @@ export const updateTasksRunsSetOutputPartial: API.OperationMethod<
   UpdateTasksRunsSetOutputPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<UpdateTasksRunsSetOutputPartialRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(240, __c30, 0) as any as S.Schema<UpdateTasksRunsSetOutputPartialRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1743,8 +1778,8 @@ export const updateTasksRunsSetSummaryPartial: API.OperationMethod<
   UpdateTasksRunsSetSummaryPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UpdateTasksRunsSetSummaryPartialRequest>,
-  output: __S(264, __c33, 0) as any as S.Schema<TaskRunDetailDTO>,
+  input: __S(248, __c31, 0) as any as S.Schema<UpdateTasksRunsSetSummaryPartialRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<TaskRunDetailDTO>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1865,7 +1900,7 @@ function __c5(j: number): any {
           id: S.String.pipe(T.Label()),
           jsonrpc: S.optional(S.String),
           method: S.optional(S.String),
-          params: S.optional(__S(256, __c32, 0)),
+          params: S.optional(__S(264, __c33, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1880,7 +1915,7 @@ function __c5(j: number): any {
           jsonrpc: S.optional(S.String),
           id: S.optional(S.Unknown),
           result: S.optional(S.Unknown),
-          error: S.optional(__S(256, __c32, 0)),
+          error: S.optional(__S(264, __c33, 0)),
         }),
       ).annotate({ identifier: "TaskRunCommandResponse" });
   }
@@ -2050,6 +2085,31 @@ function __c13(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
+            uri: "/api/projects/{project_id}/tasks/{task_id}/runs/{id}/compute_usage/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTasksRunsComputeUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          compute_cost_usd: S.Number,
+          billing_meter: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TaskRunComputeUsageResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          task_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
             uri: "/api/projects/{project_id}/tasks/{task_id}/runs/{id}/connection_token/",
             code: 200,
           }),
@@ -2063,7 +2123,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ConnectionTokenResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2072,6 +2132,7 @@ function __c14(j: number): any {
           task_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           before: S.optional(S.Number.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.Number.pipe(T.Query())),
           tail_bytes: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2085,7 +2146,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetTasksRunsLogRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2103,7 +2164,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetTasksRunsPreviewRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2126,7 +2187,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetTasksRunsSessionLogRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2145,7 +2206,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetTasksRunsStreamRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2171,7 +2232,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "StreamReadTokenResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2197,7 +2258,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "TaskSessionResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2215,19 +2276,19 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListTasksRunsRequest" });
     case 1:
-      return S.Array(__S(264, __c33, 0));
+      return S.Array(__S(272, __c34, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(161, __c20, 1),
+          results: __S(169, __c21, 1),
         }),
       ).annotate({ identifier: "PaginatedTaskRunDetailDTOList" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2246,7 +2307,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "TasksRunsArtifactsDownloadCreateRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2265,7 +2326,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "TasksRunsArtifactsDownloadRetrieveRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2276,19 +2337,19 @@ function __c23(j: number): any {
           source: S.optional(S.String),
           storage_path: S.optional(S.String),
           content_type: S.optional(S.String),
-          metadata: S.optional(__S(320, __c40, 0)),
+          metadata: S.optional(__S(328, __c41, 0)),
           base_artifact_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskRunArtifactFinalizeUpload" });
     case 1:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           task_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          artifacts: S.optional(__S(185, __c23, 1)),
+          artifacts: S.optional(__S(193, __c24, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2299,7 +2360,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "TasksRunsArtifactsFinalizeUploadCreateRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2309,18 +2370,18 @@ function __c24(j: number): any {
           source: S.optional(S.String),
           size: S.optional(S.Number),
           content_type: S.optional(S.String),
-          metadata: S.optional(__S(320, __c40, 0)),
+          metadata: S.optional(__S(328, __c41, 0)),
         }),
       ).annotate({ identifier: "TaskRunArtifactPrepareUpload" });
     case 1:
-      return S.Array(__S(192, __c24, 0));
+      return S.Array(__S(200, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           task_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          artifacts: S.optional(__S(193, __c24, 1)),
+          artifacts: S.optional(__S(201, __c25, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2335,7 +2396,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          fields: S.optional(__S(195, __c24, 3)),
+          fields: S.optional(__S(203, __c25, 3)),
         }),
       ).annotate({ identifier: "S3PresignedPost" });
     case 5:
@@ -2347,23 +2408,23 @@ function __c24(j: number): any {
           source: S.optional(S.String),
           size: S.optional(S.Number),
           content_type: S.optional(S.String),
-          metadata: S.optional(__S(320, __c40, 0)),
+          metadata: S.optional(__S(328, __c41, 0)),
           storage_path: S.optional(S.String),
           expires_in: S.optional(S.Number),
-          presigned_post: S.optional(__S(196, __c24, 4)),
+          presigned_post: S.optional(__S(204, __c25, 4)),
         }),
       ).annotate({ identifier: "TaskRunArtifactPrepareUploadResponse" });
     case 6:
-      return S.Array(__S(197, __c24, 5));
+      return S.Array(__S(205, __c25, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          artifacts: S.optional(__S(198, __c24, 6)),
+          artifacts: S.optional(__S(206, __c25, 6)),
         }),
       ).annotate({ identifier: "TaskRunArtifactsPrepareUploadResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2383,7 +2444,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "TasksRunsCancelCreateRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2401,7 +2462,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "TasksRunsResumeInCloudCreateRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2429,7 +2490,7 @@ function __c27(j: number): any {
           last_name: S.String,
           email: S.String,
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(256, __c32, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(264, __c33, 0))),
           role_at_organization: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TaskUserBasicInfo" });
@@ -2442,7 +2503,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "SlackThreadReferenceDTO" });
     case 3:
-      return S.Array(__S(218, __c27, 2));
+      return S.Array(__S(226, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2459,18 +2520,18 @@ function __c27(j: number): any {
           github_integration: S.NullOr(S.Number),
           github_user_integration: S.NullOr(S.String),
           signal_report: S.NullOr(S.String),
-          json_schema: S.NullOr(__S(256, __c32, 0)),
+          json_schema: S.NullOr(__S(264, __c33, 0)),
           internal: S.Boolean,
           archived: S.Boolean,
           archived_at: S.NullOr(S.String),
-          latest_run: S.optional(S.NullOr(__S(264, __c33, 0))),
+          latest_run: S.optional(S.NullOr(__S(272, __c34, 0))),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           last_activity_at: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(S.NullOr(__S(217, __c27, 1))),
+          created_by: S.optional(S.NullOr(__S(225, __c28, 1))),
           ci_prompt: S.NullOr(S.String),
           channel: S.optional(S.NullOr(S.String)),
-          slack_thread_references: __S(219, __c27, 3),
+          slack_thread_references: __S(227, __c28, 3),
           origin_key: S.optional(S.NullOr(S.String)),
           client_provenance: S.optional(S.NullOr(S.String)),
           last_client: S.optional(S.NullOr(S.String)),
@@ -2483,7 +2544,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "TaskDetailDTO" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2495,9 +2556,9 @@ function __c28(j: number): any {
           branch: S.optional(S.NullOr(S.String)),
           stage: S.optional(S.NullOr(S.String)),
           output: S.optional(S.Unknown),
-          state: S.optional(__S(256, __c32, 0)),
+          state: S.optional(__S(264, __c33, 0)),
           state_remove_keys: S.optional(__S(8, __c1, 0)),
-          state_append: S.optional(__S(256, __c32, 0)),
+          state_append: S.optional(__S(264, __c33, 0)),
           error_message: S.optional(S.NullOr(S.String)),
           error_type: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -2510,7 +2571,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateTasksRunsPartialRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2529,7 +2590,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateTasksRunsSetOutputPartialRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2549,7 +2610,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateTasksRunsSetSummaryPartialRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2559,18 +2620,18 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "ImportedMcpServerHeader" });
     case 1:
-      return S.Array(__S(248, __c31, 0));
+      return S.Array(__S(256, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
           url: S.String,
-          headers: S.optional(__S(249, __c31, 1)),
+          headers: S.optional(__S(257, __c32, 1)),
         }),
       ).annotate({ identifier: "ImportedMcpServer" });
     case 3:
-      return S.Array(__S(250, __c31, 2));
+      return S.Array(__S(258, __c32, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2578,14 +2639,14 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "RelayedMcpServer" });
     case 5:
-      return S.Array(__S(252, __c31, 4));
+      return S.Array(__S(260, __c32, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           task_id: S.String.pipe(T.Label()),
-          imported_mcp_servers: S.optional(S.NullOr(__S(251, __c31, 3))),
-          relayed_mcp_servers: S.optional(S.NullOr(__S(253, __c31, 5))),
+          imported_mcp_servers: S.optional(S.NullOr(__S(259, __c32, 3))),
+          relayed_mcp_servers: S.optional(S.NullOr(__S(261, __c32, 5))),
           rtk_enabled: S.optional(S.NullOr(S.Boolean)),
           benjamin_enabled: S.optional(S.NullOr(S.Boolean)),
           claude_model_access: S.optional(S.NullOr(S.String)),
@@ -2616,13 +2677,13 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateTasksRunRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2639,11 +2700,11 @@ function __c33(j: number): any {
           reasoning_effort: S.optional(S.NullOr(S.String)),
           log_url: S.optional(S.NullOr(S.String)),
           error_message: S.NullOr(S.String),
-          output: S.NullOr(__S(256, __c32, 0)),
+          output: S.NullOr(__S(264, __c33, 0)),
           task_summary: S.NullOr(S.String),
           task_tags: __S(8, __c1, 0),
-          state: __S(256, __c32, 0),
-          artifacts: __S(273, __c34, 1),
+          state: __S(264, __c33, 0),
+          artifacts: __S(281, __c35, 1),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           completed_at: S.optional(S.NullOr(S.String)),
@@ -2653,7 +2714,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "TaskRunDetailDTO" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2674,10 +2735,10 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "TaskRunArtifactResponse" });
     case 1:
-      return S.Array(__S(272, __c34, 0));
+      return S.Array(__S(280, __c35, 0));
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2716,7 +2777,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "TaskRunAnalysisActivityResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2741,17 +2802,17 @@ function __c36(j: number): any {
       ).annotate({ identifier: "TaskRunAnalyzeResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(256, __c32, 0));
+      return S.Array(__S(264, __c33, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           task_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          entries: S.optional(__S(296, __c37, 0)),
+          entries: S.optional(__S(304, __c38, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2762,7 +2823,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateTasksRunsAppendLogRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2773,18 +2834,18 @@ function __c38(j: number): any {
           content: S.optional(S.String),
           content_encoding: S.optional(S.String),
           content_type: S.optional(S.String),
-          metadata: S.optional(__S(320, __c40, 0)),
+          metadata: S.optional(__S(328, __c41, 0)),
         }),
       ).annotate({ identifier: "TaskRunArtifactUpload" });
     case 1:
-      return S.Array(__S(304, __c38, 0));
+      return S.Array(__S(312, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           task_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          artifacts: S.optional(__S(305, __c38, 1)),
+          artifacts: S.optional(__S(313, __c39, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2795,17 +2856,17 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateTasksRunsArtifactRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          artifacts: S.optional(__S(273, __c34, 1)),
+          artifacts: S.optional(__S(281, __c35, 1)),
         }),
       ).annotate({ identifier: "TaskRunArtifactsUploadResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2819,7 +2880,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "TaskRunSkillBundleMetadata" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2839,12 +2900,12 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateTasksRunsArtifactsDismissRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          artifacts: __S(273, __c34, 1),
+          artifacts: __S(281, __c35, 1),
         }),
       ).annotate({ identifier: "TaskRunArtifactsDismissResponse" });
   }

@@ -3126,6 +3126,24 @@ export type V1UpdateActionRunStatusRequestDeploy =
   | "REMOVING"
   | "RESTARTING"
   | "RUNNING";
+export type V1UpdateActionRunStatusRequestApiErrorsItemStep =
+  | "clone"
+  | "pull"
+  | "health"
+  | "configure"
+  | "migrate"
+  | "seed"
+  | "deploy";
+export interface V1UpdateActionRunStatusRequestApiErrorsItem {
+  step: V1UpdateActionRunStatusRequestApiErrorsItemStep | (string & {});
+  method: string;
+  path: string;
+  /** HTTP status code of the response, or 0 if the request timed out */
+  status_code: number;
+}
+/** Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored. */
+export type V1UpdateActionRunStatusRequestApiErrorsList =
+  Array<V1UpdateActionRunStatusRequestApiErrorsItem>;
 export interface V1UpdateActionRunStatusRequest {
   /** Project ref */
   ref: string;
@@ -3138,6 +3156,8 @@ export interface V1UpdateActionRunStatusRequest {
   migrate?: V1UpdateActionRunStatusRequestMigrate | (string & {}) | undefined;
   seed?: V1UpdateActionRunStatusRequestSeed | (string & {}) | undefined;
   deploy?: V1UpdateActionRunStatusRequestDeploy | (string & {}) | undefined;
+  /** Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored. */
+  api_errors?: V1UpdateActionRunStatusRequestApiErrorsList | undefined;
 }
 export type UpdateRunStatusResponseOutputMessage = "ok";
 export interface UpdateRunStatusResponseOutput {
@@ -5836,7 +5856,7 @@ export const v1UpdateActionRunStatus: API.OperationMethod<
   V1UpdateActionRunStatusError,
   SupabaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<V1UpdateActionRunStatusRequest>,
+  input: __S(322, __c20, 2) as any as S.Schema<V1UpdateActionRunStatusRequest>,
   output: __S(880, __c55, 0) as any as S.Schema<UpdateRunStatusResponseOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SupabaseServiceErrors,
@@ -6467,6 +6487,17 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          step: S.String,
+          method: S.String,
+          path: S.String,
+          status_code: S.Number,
+        }),
+      ).annotate({ identifier: "V1UpdateActionRunStatusRequestApiErrorsItem" });
+    case 1:
+      return S.Array(__S(320, __c20, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ref: S.String.pipe(T.Label()),
           run_id: S.String.pipe(T.Label()),
           clone: S.optional(S.String),
@@ -6476,6 +6507,7 @@ function __c20(j: number): any {
           migrate: S.optional(S.String),
           seed: S.optional(S.String),
           deploy: S.optional(S.String),
+          api_errors: S.optional(__S(321, __c20, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{ref}/actions/{run_id}/status", code: 200 }),
         ),

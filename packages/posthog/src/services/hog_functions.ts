@@ -75,7 +75,7 @@ export type HogFunctionTypeEnum =
   | "transformation"
   | "transformation_log"
   | "legacy_destination";
-/** * `string` - string * `number` - number * `boolean` - boolean * `dictionary` - dictionary * `choice` - choice * `json` - json * `integration` - integration * `integration_multi` - integration_multi * `integration_field` - integration_field * `email` - email * `native_email` - native_email * `posthog_assignee` - posthog_assignee * `posthog_ticket_tags` - posthog_ticket_tags * `posthog_business_hours` - posthog_business_hours * `non_failure_status_codes` - non_failure_status_codes * `customer_analytics_account_properties` - customer_analytics_account_properties * `customer_analytics_account_relationships` - customer_analytics_account_relationships * `task_model` - task_model * `task_repository` - task_repository * `task_mcp_installations` - task_mcp_installations * `signals_scout` - signals_scout * `posthog_survey` - posthog_survey * `task_skills` - task_skills * `replay_vision_scan` - replay_vision_scan */
+/** * `string` - string * `number` - number * `boolean` - boolean * `dictionary` - dictionary * `choice` - choice * `json` - json * `integration` - integration * `integration_multi` - integration_multi * `integration_field` - integration_field * `email` - email * `native_email` - native_email * `posthog_assignee` - posthog_assignee * `posthog_ticket_tags` - posthog_ticket_tags * `posthog_business_hours` - posthog_business_hours * `non_failure_status_codes` - non_failure_status_codes * `customer_analytics_account_properties` - customer_analytics_account_properties * `customer_analytics_account_relationships` - customer_analytics_account_relationships * `task_model` - task_model * `task_repository` - task_repository * `task_mcp_installations` - task_mcp_installations * `task_sandbox_environment` - task_sandbox_environment * `signals_scout` - signals_scout * `posthog_survey` - posthog_survey * `task_skills` - task_skills * `replay_vision_scan` - replay_vision_scan */
 export type InputsSchemaItemTypeEnum =
   | "string"
   | "number"
@@ -97,6 +97,7 @@ export type InputsSchemaItemTypeEnum =
   | "task_model"
   | "task_repository"
   | "task_mcp_installations"
+  | "task_sandbox_environment"
   | "signals_scout"
   | "posthog_survey"
   | "task_skills"
@@ -157,6 +158,8 @@ export interface HogFunctionFilters {
   bytecode?: unknown | undefined;
   transpiled?: unknown | undefined;
   filter_test_accounts?: boolean | undefined;
+  /** Log transformations only. An AND/OR tree of log property filters; only matching records are transformed. */
+  filter_group?: unknown | undefined;
   bytecode_error?: string | undefined;
   bytecode_contract?: string | undefined;
 }
@@ -215,6 +218,8 @@ export interface CreateHogFunctionRequest {
   /** Optimistic concurrency: the updated_at (or draft_updated_at when editing a staged draft) you last read. If the stored side is newer, the write fails with 409 instead of overwriting the concurrent edit. Omit to overwrite unconditionally. */
   base_updated_at?: string | undefined;
 }
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -233,6 +238,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -415,7 +422,7 @@ export interface CreateHogFunctionsInvocationRequest {
   project_id: string;
   /** A UUID string identifying this hog function. */
   id: string;
-  /** Full function configuration to test. Omit when use_draft is true. */
+  /** Function configuration to test. Omit it to test the saved function, or set use_draft to test its staged draft. */
   configuration?: HogFunctionInput | undefined;
   /** Test the function's staged draft instead of passing a configuration. Staged secret inputs are used; secrets the draft doesn't change fall back to the live values. 400 when nothing is staged. */
   use_draft?: boolean | undefined;
@@ -706,6 +713,8 @@ export interface HogFunctionsRevisionsRestoreCreateRequest {
   version: number;
   /** Replace the open staged draft with this revision's config. Without it, restoring while a draft is open returns 409. */
   overwrite?: boolean | undefined;
+  /** The draft_updated_at of the staged draft this overwrite was confirmed against. If a draft exists with a different stamp (it was staged or edited since the confirmation was shown), the restore returns 409 instead of overwriting it. Omit to overwrite unconditionally. */
+  expected_draft_updated_at?: string | null | undefined;
 }
 export type ListHogFunctionsRequestTypeList = Array<string>;
 export interface ListHogFunctionsRequest {
@@ -1506,6 +1515,7 @@ function __c10(j: number): any {
           id: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Label()),
           overwrite: S.optional(S.Boolean),
+          expected_draft_updated_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1767,6 +1777,7 @@ function __c18(j: number): any {
           bytecode: S.optional(S.Unknown),
           transpiled: S.optional(S.Unknown),
           filter_test_accounts: S.optional(S.Boolean),
+          filter_group: S.optional(S.Unknown),
           bytecode_error: S.optional(S.String),
           bytecode_contract: S.optional(S.String),
         }),
@@ -1796,6 +1807,7 @@ function __c20(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

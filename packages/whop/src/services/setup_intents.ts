@@ -185,6 +185,16 @@ export interface PaymentInstrumentCard {
   network_transaction_id: string | null;
 }
 export interface PaymentInstrumentCrypto {
+  /** Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it. */
+  deposit_address: string | null;
+  /** Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it. */
+  network: string | null;
+  /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
+  sender_address: string | null;
+  /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
+  token: string | Redacted.Redacted<string> | null;
+  /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
+  token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */
   transaction_hash: string | null;
 }
@@ -213,7 +223,7 @@ export interface PaymentMethodIcons {
 export interface PaymentInstrument {
   /** Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id. */
   card: PaymentInstrumentCard | null;
-  /** Crypto payments only: the on-chain transaction that the buyer sent. */
+  /** Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`. */
   crypto: PaymentInstrumentCrypto | null;
   /** Buyer-facing instrument name -- "Visa **** 4242" when the card surfaced, else the method's own name ("Klarna"). */
   display_name: string;
@@ -968,6 +978,11 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          deposit_address: S.NullOr(S.String),
+          network: S.NullOr(S.String),
+          sender_address: S.NullOr(S.String),
+          token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          token_amount: S.NullOr(S.String),
           transaction_hash: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentInstrumentCrypto" });

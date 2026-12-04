@@ -10,7 +10,7 @@
  * `repos`, `mirrors`, `nativeMirrors`, `serviceAccounts`, `identity`,
  * `plugins`, `billing`, `clusters`. The regional cell: `trails`,
  * `trailReviews`, `sessions`, `checkpoints`, `repositories` (git),
- * `environments`, `agents`, `runs`, `search`, `brainstore`, ...
+ * `environments`, `agents`, `runs`, `search`, `brain`, ...
  *
  * An operation Entire marks experimental (`x-entire-experimental: true`, or
  * the cell's `experimental` tag: "Shapes may change without notice") is

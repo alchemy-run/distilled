@@ -1660,6 +1660,7 @@ export type AggregationAxisFormat =
   | "currency"
   | "short";
 export type AnnotationScope = "dashboard_item" | "dashboard" | "project" | "organization";
+export type AnnotationsStyle = "markers" | "lines" | "hover";
 export type Curve = "linear" | "smooth";
 export type SeriesColorMode = "palette" | "opacity";
 export interface ChartStyle {
@@ -1768,6 +1769,8 @@ export interface TrendsFilter {
   aggregationAxisPrefix?: string | null | undefined;
   /** Render only annotations with this scope. Unset renders every scope. */
   annotationsScope?: AnnotationScope | (string & {}) | null | undefined;
+  /** How annotations are drawn: badges on the x-axis only, badges with a dashed line through the plot, or a line only for the badge being hovered. */
+  annotationsStyle?: AnnotationsStyle | (string & {}) | null | undefined;
   breakdown_histogram_bin_count?: number | null | undefined;
   /** Chart rendering style overrides (line shape). */
   chartStyle?: ChartStyle | null | undefined;
@@ -3793,6 +3796,52 @@ export interface ListPersonsEmailsRequest {
   /** Number of assets to skip, for pagination. */
   offset?: number | undefined;
 }
+export interface PersonEmail {
+  /** The workflow run this email was sent in. */
+  invocation_id: string;
+  /** The email step (action node) within the workflow that sent this email. */
+  action_id: string;
+  /** The workflow id that sent this email -- used to navigate from a person's Emails tab back into the originating workflow. */
+  function_id: string;
+  /** Human-readable workflow name for display. Empty when the workflow has been deleted; clients should fall back to function_id in that case. */
+  function_name: string;
+  /** The batch run this email belongs to, for batch-triggered workflows. Empty for event-triggered runs. */
+  parent_run_id: string;
+  /** Message channel this asset was sent on: 'email' or 'push'. The per-person endpoints return one channel each. */
+  kind: string;
+  /** The recipient's distinct_id. */
+  distinct_id: string;
+  /** The recipient's person UUID, if resolved. */
+  person_id: string;
+  /** Who the message went to: the email address for 'email', or the recipient's distinct ID for 'push'. */
+  recipient: string;
+  /** The email subject line, or the push notification title. */
+  subject: string;
+  /** Delivery status at capture time. Currently always 'sent' - only delivered messages are captured. */
+  status: string;
+  /** When the message was sent. */
+  sent_at: string;
+  /** For a transactional email: true when the transactional email log still keeps the send and the user may view it, so its send page opens. Null for a workflow email, for a token without hog_flow:read, or when the log could not be checked. */
+  in_transactional_email_log: boolean | null;
+}
+export type ListPersonsEmailsResponseBodyList = Array<PersonEmail>;
+export type ListPersonsEmailsResponse = ListPersonsEmailsResponseBodyList;
+export type ListPersonsPushNotificationsRequestFormat = "csv" | "json";
+export interface ListPersonsPushNotificationsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A unique integer value identifying this person. */
+  id: number;
+  /** Start of the time range, matched on sent time. Relative ('-30d', '-24h') or ISO 8601. Defaults to -30d (the retention window) -- bounds the ClickHouse partition scan. */
+  after?: string | undefined;
+  /** End of the time range, matched on sent time. Same format as 'after'. Defaults to now. */
+  before?: string | undefined;
+  format?: ListPersonsPushNotificationsRequestFormat | (string & {}) | undefined;
+  /** Maximum number of assets to return (1-500, default 50). */
+  limit?: number | undefined;
+  /** Number of assets to skip, for pagination. */
+  offset?: number | undefined;
+}
 export interface MessageAsset {
   /** The workflow run this email was sent in. */
   invocation_id: string;
@@ -3818,24 +3867,6 @@ export interface MessageAsset {
   status: string;
   /** When the message was sent. */
   sent_at: string;
-}
-export type ListPersonsEmailsResponseBodyList = Array<MessageAsset>;
-export type ListPersonsEmailsResponse = ListPersonsEmailsResponseBodyList;
-export type ListPersonsPushNotificationsRequestFormat = "csv" | "json";
-export interface ListPersonsPushNotificationsRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** A unique integer value identifying this person. */
-  id: number;
-  /** Start of the time range, matched on sent time. Relative ('-30d', '-24h') or ISO 8601. Defaults to -30d (the retention window) -- bounds the ClickHouse partition scan. */
-  after?: string | undefined;
-  /** End of the time range, matched on sent time. Same format as 'after'. Defaults to now. */
-  before?: string | undefined;
-  format?: ListPersonsPushNotificationsRequestFormat | (string & {}) | undefined;
-  /** Maximum number of assets to return (1-500, default 50). */
-  limit?: number | undefined;
-  /** Number of assets to skip, for pagination. */
-  offset?: number | undefined;
 }
 export type ListPersonsPushNotificationsResponseBodyList = Array<MessageAsset>;
 export type ListPersonsPushNotificationsResponse = ListPersonsPushNotificationsResponseBodyList;
@@ -3927,8 +3958,8 @@ export const createPersonsBatchByDistinctIds: API.OperationMethod<
   CreatePersonsBatchByDistinctIdsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<CreatePersonsBatchByDistinctIdsRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreatePersonsBatchByDistinctIdsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreatePersonsBatchByDistinctIdsRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreatePersonsBatchByDistinctIdsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3945,8 +3976,8 @@ export const createPersonsBatchByUuid: API.OperationMethod<
   CreatePersonsBatchByUuidError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreatePersonsBatchByUuidRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreatePersonsBatchByUuidResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreatePersonsBatchByUuidRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreatePersonsBatchByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3963,8 +3994,8 @@ export const createPersonsPropertiesTimeline: API.OperationMethod<
   CreatePersonsPropertiesTimelineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(542, __c16, 30) as any as S.Schema<CreatePersonsPropertiesTimelineRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<PropertiesTimelineResponse>,
+  input: __S(510, __c15, 30) as any as S.Schema<CreatePersonsPropertiesTimelineRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<PropertiesTimelineResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3981,8 +4012,8 @@ export const createPersonsSplit: API.OperationMethod<
   CreatePersonsSplitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreatePersonsSplitRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<PersonSplitResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreatePersonsSplitRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<PersonSplitResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3999,8 +4030,8 @@ export const getPerson: API.OperationMethod<
   GetPersonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetPersonRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<PersonRecord>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetPersonRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<PersonRecord>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4017,8 +4048,8 @@ export const getPersonsActivity: API.OperationMethod<
   GetPersonsActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetPersonsActivityRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetPersonsActivityResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetPersonsActivityRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetPersonsActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4035,8 +4066,8 @@ export const getPersonsAllActivity: API.OperationMethod<
   GetPersonsAllActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetPersonsAllActivityRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetPersonsAllActivityResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetPersonsAllActivityRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetPersonsAllActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4090,7 +4121,7 @@ export const getPersonsValue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetPersonsValueRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetPersonsValueResponse>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetPersonsValueResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4144,7 +4175,7 @@ export const listPersonsEmails: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListPersonsEmailsRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<ListPersonsEmailsResponse>,
+  output: __S(163, __c5, 3) as any as S.Schema<ListPersonsEmailsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4161,8 +4192,8 @@ export const listPersonsPushNotifications: API.OperationMethod<
   ListPersonsPushNotificationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListPersonsPushNotificationsRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<ListPersonsPushNotificationsResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListPersonsPushNotificationsRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<ListPersonsPushNotificationsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4179,8 +4210,8 @@ export const personsBulkDeleteCreate: API.OperationMethod<
   PersonsBulkDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<PersonsBulkDeleteCreateRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<PersonsBulkDeleteCreateResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<PersonsBulkDeleteCreateRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<PersonsBulkDeleteCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4197,8 +4228,8 @@ export const personsDeletePropertyCreate: API.OperationMethod<
   PersonsDeletePropertyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<PersonsDeletePropertyCreateRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<PersonsDeletePropertyCreateResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<PersonsDeletePropertyCreateRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<PersonsDeletePropertyCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4215,8 +4246,8 @@ export const personsUpdatePropertyCreate: API.OperationMethod<
   PersonsUpdatePropertyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PersonsUpdatePropertyCreateRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<PersonsUpdatePropertyCreateResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<PersonsUpdatePropertyCreateRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<PersonsUpdatePropertyCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4233,8 +4264,8 @@ export const updatePerson: API.OperationMethod<
   UpdatePersonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<UpdatePersonRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<PersonRecord>,
+  input: __S(320, __c10, 0) as any as S.Schema<UpdatePersonRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<PersonRecord>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4251,8 +4282,8 @@ export const updatePersonsPartial: API.OperationMethod<
   UpdatePersonsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<UpdatePersonsPartialRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<PersonRecord>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdatePersonsPartialRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<PersonRecord>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4321,7 +4352,7 @@ function __c1(j: number): any {
           distinct_id_used: S.optional(S.NullOr(S.String)),
           person_id_used: S.optional(S.NullOr(S.String)),
           query_mode: S.optional(S.String),
-          distinct_ids_queried: S.optional(__S(608, __c19, 0)),
+          distinct_ids_queried: S.optional(__S(576, __c18, 0)),
           distinct_ids_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PersonPropertiesAtTimeMetadata" });
@@ -4330,7 +4361,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          distinct_ids: S.optional(__S(608, __c19, 0)),
+          distinct_ids: S.optional(__S(576, __c18, 0)),
           properties: S.optional(__S(33, __c1, 1)),
           created_at: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -4399,7 +4430,7 @@ function __c3(j: number): any {
         S.Struct({
           id: S.Number,
           name: S.String,
-          distinct_ids: __S(608, __c19, 0),
+          distinct_ids: __S(576, __c18, 0),
           properties: S.optional(S.Unknown),
           created_at: S.String,
           uuid: S.String,
@@ -4481,11 +4512,7 @@ function __c5(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListPersonsEmailsRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           invocation_id: S.String,
@@ -4500,17 +4527,18 @@ function __c6(j: number): any {
           subject: S.String,
           status: S.String,
           sent_at: S.String,
+          in_transactional_email_log: S.NullOr(S.Boolean),
         }),
-      ).annotate({ identifier: "MessageAsset" });
-    case 1:
-      return S.Array(__S(192, __c6, 0));
+      ).annotate({ identifier: "PersonEmail" });
     case 2:
-      return S.suspend(() => __S(193, __c6, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() => __S(162, __c5, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPersonsEmailsResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4530,17 +4558,40 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListPersonsPushNotificationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          invocation_id: S.String,
+          action_id: S.String,
+          function_id: S.String,
+          function_name: S.String,
+          parent_run_id: S.String,
+          kind: S.String,
+          distinct_id: S.String,
+          person_id: S.String,
+          recipient: S.String,
+          subject: S.String,
+          status: S.String,
+          sent_at: S.String,
+        }),
+      ).annotate({ identifier: "MessageAsset" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+    case 3:
+      return S.suspend(() => __S(194, __c6, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPersonsPushNotificationsResponse",
+      });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(608, __c19, 0)),
-          distinct_ids: S.optional(__S(608, __c19, 0)),
+          ids: S.optional(__S(576, __c18, 0)),
+          distinct_ids: S.optional(__S(576, __c18, 0)),
           delete_events: S.optional(S.Boolean),
           delete_recordings: S.optional(S.Boolean),
           keep_person: S.optional(S.Boolean),
@@ -4554,7 +4605,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PersonsBulkDeleteCreateRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4573,7 +4624,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PersonsDeletePropertyCreateRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4583,7 +4634,7 @@ function __c10(j: number): any {
           format: S.optional(S.String.pipe(T.Query())),
           key: S.optional(S.String),
           value: S.optional(S.Unknown),
-          properties: S.optional(__S(576, __c18, 0)),
+          properties: S.optional(__S(544, __c17, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4594,7 +4645,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PersonsUpdatePropertyCreateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4609,7 +4660,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdatePersonRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4624,7 +4675,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdatePersonsPartialRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4642,7 +4693,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreatePersonsBatchByDistinctIdsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4650,7 +4701,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4668,7 +4719,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreatePersonsBatchByUuidRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4680,19 +4731,19 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "CustomBotCondition" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(480, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.NullOr(S.String)),
           combiner: S.String,
           id: S.String,
-          items: __S(513, __c16, 1),
+          items: __S(481, __c15, 1),
           name: S.String,
         }),
       ).annotate({ identifier: "CustomBotRule" });
     case 3:
-      return S.Array(__S(514, __c16, 2));
+      return S.Array(__S(482, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4703,18 +4754,18 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "CustomChannelCondition" });
     case 5:
-      return S.Array(__S(516, __c16, 4));
+      return S.Array(__S(484, __c15, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           channel_type: S.String,
           combiner: S.String,
           id: S.String,
-          items: __S(517, __c16, 5),
+          items: __S(485, __c15, 5),
         }),
       ).annotate({ identifier: "CustomChannelRule" });
     case 7:
-      return S.Array(__S(518, __c16, 6));
+      return S.Array(__S(486, __c15, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -4725,7 +4776,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "DataWarehouseEventsModifier" });
     case 9:
-      return S.Array(__S(520, __c16, 8));
+      return S.Array(__S(488, __c15, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -4733,11 +4784,11 @@ function __c16(j: number): any {
           bounceRatePageViewMode: S.optional(S.NullOr(S.String)),
           convertToProjectTimezone: S.optional(S.NullOr(S.Boolean)),
           cookielessTrafficIsRegular: S.optional(S.NullOr(S.Boolean)),
-          customBotDefinitions: S.optional(S.NullOr(__S(515, __c16, 3))),
-          customChannelTypeRules: S.optional(S.NullOr(__S(519, __c16, 7))),
-          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(521, __c16, 9))),
+          customBotDefinitions: S.optional(S.NullOr(__S(483, __c15, 3))),
+          customChannelTypeRules: S.optional(S.NullOr(__S(487, __c15, 7))),
+          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(489, __c15, 9))),
           debug: S.optional(S.NullOr(S.Boolean)),
-          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(608, __c19, 0))),
+          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(576, __c18, 0))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
           inlineCohortCalculation: S.optional(S.NullOr(S.String)),
@@ -4799,12 +4850,12 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "QueryScanWarning" });
     case 14:
-      return S.Array(__S(525, __c16, 13));
+      return S.Array(__S(493, __c15, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           assistant_prompt: S.optional(S.NullOr(S.String)),
-          findings: __S(526, __c16, 14),
+          findings: __S(494, __c15, 14),
           project_share: S.optional(S.NullOr(S.Number)),
           range_share: S.optional(S.NullOr(S.Number)),
         }),
@@ -4812,7 +4863,7 @@ function __c16(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          analysis: S.optional(S.NullOr(__S(527, __c16, 15))),
+          analysis: S.optional(S.NullOr(__S(495, __c15, 15))),
           analysis_requested: S.optional(S.NullOr(S.Boolean)),
           duration_ms: S.Number,
           killed: S.optional(S.NullOr(S.Boolean)),
@@ -4834,11 +4885,11 @@ function __c16(j: number): any {
           expiration_time: S.optional(S.NullOr(S.String)),
           id: S.String,
           insight_id: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(S.NullOr(__S(608, __c19, 0))),
+          labels: S.optional(S.NullOr(__S(576, __c18, 0))),
           pickup_time: S.optional(S.NullOr(S.String)),
           query_async: S.optional(S.Boolean),
-          query_progress: S.optional(S.NullOr(__S(524, __c16, 12))),
-          query_scan: S.optional(S.NullOr(__S(528, __c16, 16))),
+          query_progress: S.optional(S.NullOr(__S(492, __c15, 12))),
+          query_scan: S.optional(S.NullOr(__S(496, __c15, 16))),
           results: S.optional(S.Unknown),
           start_time: S.optional(S.NullOr(S.String)),
           task_id: S.optional(S.NullOr(S.String)),
@@ -4854,7 +4905,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ResolvedDateRangeResponse" });
     case 19:
-      return S.Array(__S(523, __c16, 11));
+      return S.Array(__S(491, __c15, 11));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -4863,7 +4914,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "QueryTiming" });
     case 21:
-      return S.Array(__S(532, __c16, 20));
+      return S.Array(__S(500, __c15, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -4874,7 +4925,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "DataWarehouseSourceUsage" });
     case 23:
-      return S.Array(__S(534, __c16, 22));
+      return S.Array(__S(502, __c15, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -4887,29 +4938,29 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "WarehouseSuggestionNote" });
     case 25:
-      return S.Array(__S(536, __c16, 24));
+      return S.Array(__S(504, __c15, 24));
     case 26:
       return S.Array(S.Unknown);
     case 27:
       return S.suspend(() =>
         S.Struct({
-          columns: __S(523, __c16, 11),
+          columns: __S(491, __c15, 11),
           error: S.optional(S.NullOr(S.String)),
           hasMore: S.optional(S.NullOr(S.Boolean)),
           hogql: S.String,
           limit: S.Number,
           missing_actors_count: S.optional(S.NullOr(S.Number)),
-          modifiers: S.optional(S.NullOr(__S(522, __c16, 10))),
+          modifiers: S.optional(S.NullOr(__S(490, __c15, 10))),
           offset: S.Number,
-          query_status: S.optional(S.NullOr(__S(529, __c16, 17))),
-          resolved_compare_date_range: S.optional(S.NullOr(__S(530, __c16, 18))),
-          resolved_date_range: S.optional(S.NullOr(__S(530, __c16, 18))),
-          results: __S(531, __c16, 19),
-          timings: S.optional(S.NullOr(__S(533, __c16, 21))),
-          types: S.optional(S.NullOr(__S(608, __c19, 0))),
-          used_data_warehouse_sources: S.optional(S.NullOr(__S(535, __c16, 23))),
-          warehouse_suggestions: S.optional(S.NullOr(__S(537, __c16, 25))),
-          warnings: S.optional(S.NullOr(__S(538, __c16, 26))),
+          query_status: S.optional(S.NullOr(__S(497, __c15, 17))),
+          resolved_compare_date_range: S.optional(S.NullOr(__S(498, __c15, 18))),
+          resolved_date_range: S.optional(S.NullOr(__S(498, __c15, 18))),
+          results: __S(499, __c15, 19),
+          timings: S.optional(S.NullOr(__S(501, __c15, 21))),
+          types: S.optional(S.NullOr(__S(576, __c18, 0))),
+          used_data_warehouse_sources: S.optional(S.NullOr(__S(503, __c15, 23))),
+          warehouse_suggestions: S.optional(S.NullOr(__S(505, __c15, 25))),
+          warnings: S.optional(S.NullOr(__S(506, __c15, 26))),
         }),
       ).annotate({ identifier: "ActorsQueryResponse" });
     case 28:
@@ -4930,12 +4981,12 @@ function __c16(j: number): any {
           includeRecordings: S.optional(S.NullOr(S.Boolean)),
           interval: S.optional(S.NullOr(S.Number)),
           kind: S.optional(S.String),
-          modifiers: S.optional(S.NullOr(__S(522, __c16, 10))),
-          response: S.optional(S.NullOr(__S(539, __c16, 27))),
+          modifiers: S.optional(S.NullOr(__S(490, __c15, 10))),
+          response: S.optional(S.NullOr(__S(507, __c15, 27))),
           series: S.optional(S.NullOr(S.Number)),
           source: S.Unknown,
           status: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(540, __c16, 28))),
+          tags: S.optional(S.NullOr(__S(508, __c15, 28))),
           version: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "InsightActorsQuery" });
@@ -4945,7 +4996,7 @@ function __c16(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          query: __S(541, __c16, 29),
+          query: __S(509, __c15, 29),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4958,40 +5009,40 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
-          properties: __S(576, __c18, 0),
+          properties: __S(544, __c17, 0),
           relevant_event_count: S.Number,
         }),
       ).annotate({ identifier: "PropertiesTimelinePoint" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(543, __c16, 31));
+      return S.Array(__S(511, __c15, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          points: __S(544, __c17, 0),
-          crucial_property_keys: __S(608, __c19, 0),
+          points: __S(512, __c16, 0),
+          crucial_property_keys: __S(576, __c18, 0),
           effective_date_from: S.String,
           effective_date_to: S.String,
         }),
       ).annotate({ identifier: "PropertiesTimelineResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5000,7 +5051,7 @@ function __c20(j: number): any {
           id: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
           main_distinct_id: S.optional(S.NullOr(S.String)),
-          distinct_ids_to_split: S.optional(S.NullOr(__S(608, __c19, 0))),
+          distinct_ids_to_split: S.optional(S.NullOr(__S(576, __c18, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5017,7 +5068,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "PersonSplitResponse" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5031,14 +5082,14 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetPersonRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          distinct_ids: S.optional(__S(608, __c19, 0)),
+          distinct_ids: S.optional(__S(576, __c18, 0)),
           properties: S.optional(S.Unknown),
           created_at: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -5047,7 +5098,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PersonRecord" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5065,7 +5116,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetPersonsActivityRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

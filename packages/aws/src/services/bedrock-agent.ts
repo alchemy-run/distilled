@@ -1688,6 +1688,17 @@ export interface StorageConfiguration {
   neptuneAnalyticsConfiguration?: NeptuneAnalyticsConfiguration | undefined;
   s3VectorsConfiguration?: S3VectorsConfiguration | undefined;
 }
+export type UserContextModeForRetrieval =
+  | "API_INPUT_ONLY"
+  | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+  | "IDENTITY_ENHANCED_SESSION"
+  | (string & {});
+export type IdentityStoreArn = string;
+export type IdentityProviderArn = string;
+export type TrustedIdentitySource =
+  | { identityStoreArn: string; identityProviderArn?: undefined }
+  | { identityStoreArn?: undefined; identityProviderArn: string };
+export type TrustedIdentitySources = TrustedIdentitySource[];
 export interface CreateKnowledgeBaseRequest {
   clientToken?: string | undefined;
   name: string;
@@ -1695,6 +1706,8 @@ export interface CreateKnowledgeBaseRequest {
   roleArn: string;
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type KnowledgeBaseArn = string;
@@ -1729,6 +1742,8 @@ export interface KnowledgeBase {
   updatedAt: Date;
   failureReasons?: string[] | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface CreateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -4242,6 +4257,8 @@ export interface UpdateKnowledgeBaseRequest {
   knowledgeBaseConfiguration: KnowledgeBaseConfiguration;
   storageConfiguration?: StorageConfiguration | undefined;
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 export interface UpdateKnowledgeBaseResponse {
   knowledgeBase: KnowledgeBase;
@@ -4684,7 +4701,7 @@ export const createKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CreateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<CreateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<CreateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5822,7 +5839,7 @@ export const getKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<GetKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<GetKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<GetKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -7318,7 +7335,7 @@ export const updateKnowledgeBase: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<UpdateKnowledgeBaseRequest>,
-  output: __S(782, __c24, 14) as any as S.Schema<UpdateKnowledgeBaseResponse>,
+  output: __S(784, __c24, 16) as any as S.Schema<UpdateKnowledgeBaseResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -8447,6 +8464,8 @@ function __c22(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
           tags: S.optional(__S(3712, __c116, 0)),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/knowledgebases/" }), svc, auth, proto, ver, rules),
@@ -8728,12 +8747,19 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "StorageConfiguration" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
-      ).annotate({ identifier: "MetadataConfiguration" });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ identityStoreArn: S.String }),
+        /*@__PURE__*/ S.Struct({ identityProviderArn: S.String }),
+      ]);
     case 12:
       return S.Array(__S(779, __c24, 11));
     case 13:
+      return S.suspend(() =>
+        S.Struct({ name: SensitiveString, type: S.String, searchability: S.String }),
+      ).annotate({ identifier: "MetadataConfiguration" });
+    case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           knowledgeBaseId: S.String,
@@ -8747,11 +8773,13 @@ function __c24(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           failureReasons: S.optional(__S(3744, __c117, 0)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }),
       ).annotate({ identifier: "KnowledgeBase" });
-    case 14:
-      return S.suspend(() => S.Struct({ knowledgeBase: __S(781, __c24, 13) })).annotate({
+    case 16:
+      return S.suspend(() => S.Struct({ knowledgeBase: __S(783, __c24, 15) })).annotate({
         identifier: "CreateKnowledgeBaseResponse",
       });
   }
@@ -11260,7 +11288,9 @@ function __c114(j: number): any {
           roleArn: S.String,
           knowledgeBaseConfiguration: __S(766, __c23, 30),
           storageConfiguration: S.optional(__S(778, __c24, 10)),
-          metadataConfigurations: S.optional(__S(780, __c24, 12)),
+          metadataConfigurations: S.optional(__S(782, __c24, 14)),
+          userContextModeForRetrieval: S.optional(S.String),
+          trustedIdentitySources: S.optional(__S(780, __c24, 12)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/knowledgebases/{knowledgeBaseId}" }),

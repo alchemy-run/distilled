@@ -238,6 +238,8 @@
     {
       "path": "./packages/vercel/tsconfig.scripts.json"
     },
+    { "path": "./packages/wechat/tsconfig.json" },
+    { "path": "./packages/wechat/tsconfig.scripts.json" },
     {
       "path": "./packages/whatsapp/tsconfig.json"
     },
@@ -461,11 +463,23 @@
       "path": "./packages/launchdarkly/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/line/tsconfig.json"
+    },
+    {
+      "path": "./packages/line/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/linear/tsconfig.json"
     },
     { "path": "./packages/linear/tsconfig.test.json" },
     {
       "path": "./packages/linear/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/linkedin/tsconfig.json"
+    },
+    {
+      "path": "./packages/linkedin/tsconfig.scripts.json"
     },
     {
       "path": "./packages/mailchimp/tsconfig.json"
@@ -576,6 +590,12 @@
       "path": "./packages/tencentcloud/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/tiktok-business/tsconfig.json"
+    },
+    {
+      "path": "./packages/tiktok-business/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/trigger-dev/tsconfig.json"
     },
     {
@@ -619,6 +639,12 @@
       "path": "./packages/mollie/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/pinterest/tsconfig.json"
+    },
+    {
+      "path": "./packages/pinterest/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/x/tsconfig.json"
     },
     {
@@ -629,6 +655,12 @@
     },
     {
       "path": "./packages/mux/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/n8n/tsconfig.json"
+    },
+    {
+      "path": "./packages/n8n/tsconfig.scripts.json"
     },
     {
       "path": "./packages/namespacelabs/tsconfig.json"

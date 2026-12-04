@@ -142,12 +142,14 @@ export interface ListOrganizationRolesRequest {
   /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
   cursor?: string | undefined;
 }
+/** List of results. */
 export type ListOrganizationRolesResponseResultList = Array<RBACRole>;
 export interface ListOrganizationRolesResponse {
   /** HTTP status code. */
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+  /** List of results. */
   result: ListOrganizationRolesResponseResultList;
   /** Maximum number of results returned in this page. */
   limit?: number | undefined;

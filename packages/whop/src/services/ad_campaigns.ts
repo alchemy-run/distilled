@@ -96,8 +96,8 @@ export interface StorefrontAccount {
 export type AdCampaignBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
 export type AdCampaignBudgetType = "daily" | "lifetime";
-/** The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. */
-export type AdCampaignCampaignType = "standard" | "search";
+/** The type of campaign. It can't change after the campaign is created. */
+export type AdCampaignCampaignType = "standard" | "search" | "physical";
 /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
 export type AdCampaignDeliveryStatus =
   | "payment_failed"
@@ -178,7 +178,7 @@ export interface AdCampaign {
   budget_optimization: AdCampaignBudgetOptimization | null;
   /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
   budget_type: AdCampaignBudgetType | null;
-  /** The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. */
+  /** The type of campaign. It can't change after the campaign is created. */
   campaign_type: AdCampaignCampaignType;
   /** Clicks divided by impressions, between 0 and 1. */
   click_through_rate: number;
@@ -297,8 +297,8 @@ export interface AdCampaign {
 export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
 /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
 export type CreateAdCampaignRequestBudgetType = "daily" | "lifetime";
-/** The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation. */
-export type CreateAdCampaignRequestCampaignType = "standard" | "search";
+/** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
+export type CreateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
 /** The goal the campaign optimizes toward. */
 export type CreateAdCampaignRequestObjective = "awareness" | "traffic" | "leads" | "sales";
 export type CreateAdCampaignRequestSpecialAdCategoriesItem =
@@ -321,7 +321,7 @@ export interface CreateAdCampaignRequest {
   budget_optimization?: CreateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
   /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
   budget_type?: CreateAdCampaignRequestBudgetType | (string & {}) | undefined;
-  /** The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation. */
+  /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
   /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
   desired_cost_per_result?: number | null | undefined;
@@ -391,7 +391,7 @@ export type ListAdCampaignsRequestOrder =
   | "cost_per_result"
   | "return_on_ad_spend";
 export type ListAdCampaignsRequestDirection = "asc" | "desc";
-export type ListAdCampaignsRequestCampaignType = "standard" | "search";
+export type ListAdCampaignsRequestCampaignType = "standard" | "search" | "physical";
 export type ListAdCampaignsRequestAttributionModel = "last_touch" | "first_touch";
 export interface ListAdCampaignsRequest {
   /** The account the campaigns belong to. Defaults to the account-scoped key's own account. */
@@ -455,7 +455,7 @@ export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_grou
 /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
 export type UpdateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
-export type UpdateAdCampaignRequestCampaignType = "standard" | "search";
+export type UpdateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
 export type UpdateAdCampaignRequestSpecialAdCategoriesItem =
   | "housing"
   | "employment"
@@ -486,7 +486,7 @@ export interface UpdateAdCampaignRequest {
   ends_at?: string | undefined;
   /** Regulated categories the campaign falls under. Editable on any campaign, draft or launched; pass an empty array to clear. */
   special_ad_categories?: UpdateAdCampaignRequestSpecialAdCategoriesList | undefined;
-  /** When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
+  /** When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier. */
   starts_at?: string | undefined;
   /** Set to active to launch a draft campaign (moderates and pushes it live). Live-campaign pause and resume use the pause and unpause actions. */
   status?: UpdateAdCampaignRequestStatus | (string & {}) | undefined;

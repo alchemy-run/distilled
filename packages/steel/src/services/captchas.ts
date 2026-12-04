@@ -41,6 +41,22 @@ export class BadRequest
   declare readonly body?: ErrorResponse | string;
 }
 
+export class Forbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403 }],
+  )
+{
+  declare readonly body?: ErrorResponse | string;
+}
+
 export interface GetCaptchaStatusRequest {
   /** Session ID */
   sessionId: string;
@@ -116,7 +132,7 @@ export interface ErrorResponse {
   /** Where a person turns on the refused feature, e.g. verifying the account. Pass it to your user. */
   unlockUrl?: string | undefined;
 }
-export type GetCaptchaStatusError = BadRequest | SteelOpError;
+export type GetCaptchaStatusError = BadRequest | Forbidden | SteelOpError;
 /** Get captcha status Gets the current captcha status for a session */
 export const getCaptchaStatus: API.OperationMethod<
   GetCaptchaStatusRequest,
@@ -126,7 +142,7 @@ export const getCaptchaStatus: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetCaptchaStatusRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<GetCaptchaStatusResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
   retry: Retry.Retry,
@@ -134,7 +150,7 @@ export const getCaptchaStatus: API.OperationMethod<
   span: "GetCaptchaStatus",
 }));
 
-export type SolveCaptchaError = BadRequest | SteelOpError;
+export type SolveCaptchaError = BadRequest | Forbidden | SteelOpError;
 /** Solve captcha(s) Solves captcha(s) for the session. If pageId, url, or taskId is provided, solves that specific captcha. If no parameters are provided, solves all detected captchas. Use this when autoCaptchaSolving is disabled in stealthConfig. */
 export const solveCaptcha: API.OperationMethod<
   SolveCaptchaRequest,
@@ -144,7 +160,7 @@ export const solveCaptcha: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<SolveCaptchaRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CaptchaActionResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
   retry: Retry.Retry,
@@ -152,7 +168,7 @@ export const solveCaptcha: API.OperationMethod<
   span: "SolveCaptcha",
 }));
 
-export type SolveImageCaptchaError = BadRequest | SteelOpError;
+export type SolveImageCaptchaError = BadRequest | Forbidden | SteelOpError;
 /** Solve image captcha Solves an image captcha using XPath selectors */
 export const solveImageCaptcha: API.OperationMethod<
   SolveImageCaptchaRequest,
@@ -162,7 +178,7 @@ export const solveImageCaptcha: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<SolveImageCaptchaRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<CaptchaActionResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
   retry: Retry.Retry,

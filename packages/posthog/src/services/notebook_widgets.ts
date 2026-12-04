@@ -315,6 +315,8 @@ export type WidgetFrameRowsItemList = Array<unknown>;
 /** Requested page of dataframe rows. */
 export type WidgetFrameRowsList = Array<WidgetFrameRowsItemList>;
 export interface WidgetFrame {
+  /** Notebook cell authorized for this version and dataframe slot. */
+  sourceNodeId?: string | undefined;
   /** Logical dataframe name. */
   name: string;
   /** Completed notebook run used for every page in this iframe load. */
@@ -1080,6 +1082,7 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          sourceNodeId: S.optional(S.String),
           name: S.String,
           runId: S.String,
           columns: __S(73, __c9, 1),

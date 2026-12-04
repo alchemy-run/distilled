@@ -242,6 +242,11 @@ export interface ServerRuntimeInfo {
   /** The unique identifier of the physical server hosting this Instance. */
   physical_host_id?: string | undefined;
 }
+export interface ServerMaintenanceInfo {
+  description?: string | undefined;
+  /** (RFC 3339 format) */
+  planned_start_at?: string | null | undefined;
+}
 export interface Server {
   /** Unique ID of the server. */
   id?: string | undefined;
@@ -285,6 +290,8 @@ export interface Server {
   zone?: string | undefined;
   /** Runtime information of this server, only available only when it is running. */
   runtime_info?: ServerRuntimeInfo | undefined;
+  /** Maintenance information of this server, only available when there is a planned maintenance on this server. */
+  maintenance_info?: ServerMaintenanceInfo | undefined;
 }
 export type AttachServerIPRequestZone =
   | "fr-par-1"
@@ -1523,8 +1530,11 @@ export type ListServerCompatibleTypesRequestZone =
 export interface ListServerCompatibleTypesRequest {
   /** The zone you want to target */
   zone?: ListServerCompatibleTypesRequestZone | (string & {}) | undefined;
+  /** ID of the server. */
   server_id: string;
+  /** Token for pagination. */
   page_token?: string | undefined;
+  /** Number of server types to return per page. */
   page_size?: number | undefined;
 }
 export type ServerTypeArchitecture = "unknown_architecture" | "x86_64" | "aarch64";
@@ -2390,7 +2400,7 @@ export const attachServerFileSystem: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<AttachServerFileSystemRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2408,7 +2418,7 @@ export const attachServerIP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<AttachServerIPRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2426,7 +2436,7 @@ export const attachServerPrivateNetworkInterface: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<AttachServerPrivateNetworkInterfaceRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2444,7 +2454,7 @@ export const attachServerVolume: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(656, __c41, 0) as any as S.Schema<AttachServerVolumeRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2534,7 +2544,7 @@ export const createServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1159, __c72, 7) as any as S.Schema<CreateServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2552,7 +2562,7 @@ export const createServerFromTemplate: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<CreateServerFromTemplateRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2749,7 +2759,7 @@ export const detachServerFileSystem: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<DetachServerFileSystemRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2767,7 +2777,7 @@ export const detachServerIP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<DetachServerIPRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2785,7 +2795,7 @@ export const detachServerPrivateNetworkInterface: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<DetachServerPrivateNetworkInterfaceRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2803,7 +2813,7 @@ export const detachServerVolume: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<DetachServerVolumeRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2893,7 +2903,7 @@ export const getServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<GetServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3262,7 +3272,7 @@ export const pauseServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(752, __c47, 0) as any as S.Schema<PauseServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3280,7 +3290,7 @@ export const rebootServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c48, 0) as any as S.Schema<RebootServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3334,7 +3344,7 @@ export const setServerDefaultIP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(816, __c51, 0) as any as S.Schema<SetServerDefaultIPRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3406,7 +3416,7 @@ export const startServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(912, __c57, 0) as any as S.Schema<StartServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3424,7 +3434,7 @@ export const stopAndDeleteServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<StopAndDeleteServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3442,7 +3452,7 @@ export const stopServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<StopServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3532,7 +3542,7 @@ export const updateServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1041, __c65, 1) as any as S.Schema<UpdateServerRequest>,
-  output: __S(91, __c5, 11) as any as S.Schema<Server>,
+  output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3750,6 +3760,13 @@ function __c5(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
+          planned_start_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ServerMaintenanceInfo" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           srn: S.optional(S.String),
           name: S.optional(S.String),
@@ -3771,6 +3788,7 @@ function __c5(j: number): any {
           public_network_interface: S.optional(__S(89, __c5, 9)),
           zone: S.optional(S.String),
           runtime_info: S.optional(__S(90, __c5, 10)),
+          maintenance_info: S.optional(__S(91, __c5, 11)),
         }),
       ).annotate({ identifier: "Server" });
   }

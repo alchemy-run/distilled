@@ -392,6 +392,8 @@ export interface RabbitMQClusterInfo {
   ElasticTpsRatio?: number | undefined;
   MaxRedeliverCount?: number | undefined;
   ConsumerTimeout?: number | undefined;
+  StoreEncryptEnabled?: boolean | undefined;
+  KmsKeyId?: string | undefined;
 }
 export interface RabbitMQClusterSpecInfo {
   SpecName?: string | undefined;
@@ -421,6 +423,9 @@ export interface RabbitMQServerlessAccessInfo {
   PublicAccessEndpoint?: string | undefined;
   PublicDataStreamStatus?: string | undefined;
   PublicClbId?: string | undefined;
+  TlsPublicClbId?: string | undefined;
+  TlsPublicAccessEndpoint?: string | undefined;
+  TlsPublicDataStreamStatus?: string | undefined;
 }
 export interface RabbitMQServerlessWhiteListInfo {
   PublicDataStreamWhiteList?: string | undefined;
@@ -504,6 +509,7 @@ export interface DescribeRabbitMQServerlessQueueDetailResponse {
   Exclusive?: boolean | undefined;
   Policy?: string | undefined;
   Arguments?: string | undefined;
+  ConsumerTimeout?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeRabbitMQServerlessQueuesRequest {
@@ -657,6 +663,7 @@ export interface RabbitMQServerlessInstance {
   IsolatedTime?: number | undefined;
   ServerlessExt?: string | undefined;
   Tags?: RabbitMQServerlessTagList | undefined;
+  TlsPublicAccessEndpoint?: string | undefined;
 }
 export type RabbitMQServerlessInstanceList = Array<RabbitMQServerlessInstance>;
 export interface ListRabbitMQServerlessInstancesResponse {
@@ -713,6 +720,8 @@ export interface ModifyRabbitMQServerlessQueueRequest {
   MessageTTL?: number | undefined;
   DeadLetterExchange?: string | undefined;
   DeadLetterRoutingKey?: string | undefined;
+  DeliveryLimit?: number | undefined;
+  ConsumerTimeout?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1644,6 +1653,8 @@ function __c11(j: number): any {
           ElasticTpsRatio: S.optional(S.Number),
           MaxRedeliverCount: S.optional(S.Number),
           ConsumerTimeout: S.optional(S.Number),
+          StoreEncryptEnabled: S.optional(S.Boolean),
+          KmsKeyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RabbitMQClusterInfo" });
     case 5:
@@ -1688,6 +1699,9 @@ function __c11(j: number): any {
           PublicAccessEndpoint: S.optional(S.String),
           PublicDataStreamStatus: S.optional(S.String),
           PublicClbId: S.optional(S.String),
+          TlsPublicClbId: S.optional(S.String),
+          TlsPublicAccessEndpoint: S.optional(S.String),
+          TlsPublicDataStreamStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "RabbitMQServerlessAccessInfo" });
     case 10:
@@ -1827,6 +1841,7 @@ function __c14(j: number): any {
           Exclusive: S.optional(S.Boolean),
           Policy: S.optional(S.String),
           Arguments: S.optional(S.String),
+          ConsumerTimeout: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQServerlessQueueDetailResponse" });
@@ -2122,6 +2137,7 @@ function __c21(j: number): any {
           IsolatedTime: S.optional(S.Number),
           ServerlessExt: S.optional(S.String),
           Tags: S.optional(__S(193, __c12, 1)),
+          TlsPublicAccessEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "RabbitMQServerlessInstance" });
     case 5:
@@ -2221,6 +2237,8 @@ function __c25(j: number): any {
           MessageTTL: S.optional(S.Number),
           DeadLetterExchange: S.optional(S.String),
           DeadLetterRoutingKey: S.optional(S.String),
+          DeliveryLimit: S.optional(S.Number),
+          ConsumerTimeout: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

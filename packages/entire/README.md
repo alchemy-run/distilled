@@ -43,7 +43,7 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 | Module | API | Host |
 | --- | --- | --- |
 | `orgs`, `projects`, `repos`, `mirrors`, `nativeMirrors`, `serviceAccounts`, `identity`, `plugins`, `billing`, `clusters`, `meta` | Core control plane | `coreBaseUrl` |
-| `trails`, `trailReviews`, `trailDiscussions`, `sessions`, `checkpoints`, `repositories`, `code`, `environments`, `agents`, `runs`, `search`, `brainstore`, … | regional cell | `apiBaseUrl` |
+| `trails`, `trailReviews`, `trailDiscussions`, `sessions`, `checkpoints`, `repositories`, `code`, `environments`, `agents`, `runs`, `search`, `brain`, … | regional cell | `apiBaseUrl` |
 
 Every operation binds the protocol for its API (`EntireCoreProtocol` or `EntireCellProtocol`), so a
 program only provides `Credentials` and an `HttpClient`. `listClusters` (`@distilled.cloud/entire/unstable/clusters`) returns

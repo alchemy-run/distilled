@@ -273,6 +273,8 @@ export type CancelDeploymentResponseCreatorType =
 export interface CancelDeploymentResponseCreator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CancelDeploymentResponseCreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -574,12 +576,29 @@ export interface CancelDeploymentResponseGitRepoCase4 {
   repoId: string;
   type: CancelDeploymentResponseGitRepoCase4Type;
 }
+export type CancelDeploymentResponseGitRepoCase5OwnerType = "team" | "user";
+export type CancelDeploymentResponseGitRepoCase5Type = "entire";
+export interface CancelDeploymentResponseGitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: CancelDeploymentResponseGitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: CancelDeploymentResponseGitRepoCase5Type;
+}
 export type CancelDeploymentResponseGitRepo =
   | CancelDeploymentResponseGitRepoCase0
   | CancelDeploymentResponseGitRepoCase1
   | CancelDeploymentResponseGitRepoCase2
   | CancelDeploymentResponseGitRepoCase3
-  | CancelDeploymentResponseGitRepoCase4;
+  | CancelDeploymentResponseGitRepoCase4
+  | CancelDeploymentResponseGitRepoCase5;
 export type CancelDeploymentResponseGitSourceCase0RepoId = string | number;
 export type CancelDeploymentResponseGitSourceCase0Type = "github";
 export interface CancelDeploymentResponseGitSourceCase0 {
@@ -699,26 +718,36 @@ export interface CancelDeploymentResponseGitSourceCase10 {
   sha?: string | undefined;
   type: CancelDeploymentResponseGitSourceCase10Type;
 }
-export type CancelDeploymentResponseGitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type CancelDeploymentResponseGitSourceCase11Type = "entire";
 export interface CancelDeploymentResponseGitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: CancelDeploymentResponseGitSourceCase11Type;
+}
+export type CancelDeploymentResponseGitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface CancelDeploymentResponseGitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase11Type;
-}
-export type CancelDeploymentResponseGitSourceCase12Type = "github";
-export interface CancelDeploymentResponseGitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: CancelDeploymentResponseGitSourceCase12Type;
 }
-export type CancelDeploymentResponseGitSourceCase13Type = "github-custom-host";
+export type CancelDeploymentResponseGitSourceCase13Type = "github";
 export interface CancelDeploymentResponseGitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -726,8 +755,9 @@ export interface CancelDeploymentResponseGitSourceCase13 {
   sha: string;
   type: CancelDeploymentResponseGitSourceCase13Type;
 }
-export type CancelDeploymentResponseGitSourceCase14Type = "github-limited";
+export type CancelDeploymentResponseGitSourceCase14Type = "github-custom-host";
 export interface CancelDeploymentResponseGitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -735,31 +765,40 @@ export interface CancelDeploymentResponseGitSourceCase14 {
   sha: string;
   type: CancelDeploymentResponseGitSourceCase14Type;
 }
-export type CancelDeploymentResponseGitSourceCase15Type = "gitlab";
+export type CancelDeploymentResponseGitSourceCase15Type = "github-limited";
 export interface CancelDeploymentResponseGitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: CancelDeploymentResponseGitSourceCase15Type;
 }
-export type CancelDeploymentResponseGitSourceCase16Type = "bitbucket";
+export type CancelDeploymentResponseGitSourceCase16Type = "gitlab";
 export interface CancelDeploymentResponseGitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: CancelDeploymentResponseGitSourceCase16Type;
+}
+export type CancelDeploymentResponseGitSourceCase17Type = "bitbucket";
+export interface CancelDeploymentResponseGitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: CancelDeploymentResponseGitSourceCase16Type;
+  type: CancelDeploymentResponseGitSourceCase17Type;
   workspaceUuid: string;
 }
-export type CancelDeploymentResponseGitSourceCase17CommitMetadataAuthor =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CancelDeploymentResponseGitSourceCase17CommitMetadataCommitter =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CancelDeploymentResponseGitSourceCase17CommitMetadata =
+export type CancelDeploymentResponseGitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type CancelDeploymentResponseGitSourceCase17Type = "vercel";
-export interface CancelDeploymentResponseGitSourceCase17 {
+export type CancelDeploymentResponseGitSourceCase18Type = "vercel";
+export interface CancelDeploymentResponseGitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -767,16 +806,29 @@ export interface CancelDeploymentResponseGitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase17Type;
+  type: CancelDeploymentResponseGitSourceCase18Type;
 }
-export type CancelDeploymentResponseGitSourceCase18Type = "cursor-origin";
-export interface CancelDeploymentResponseGitSourceCase18 {
+export type CancelDeploymentResponseGitSourceCase19Type = "cursor-origin";
+export interface CancelDeploymentResponseGitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: CancelDeploymentResponseGitSourceCase18Type;
+  type: CancelDeploymentResponseGitSourceCase19Type;
+}
+export type CancelDeploymentResponseGitSourceCase20Type = "entire";
+export interface CancelDeploymentResponseGitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: CancelDeploymentResponseGitSourceCase20Type;
 }
 export type CancelDeploymentResponseGitSource =
   | CancelDeploymentResponseGitSourceCase0
@@ -797,7 +849,9 @@ export type CancelDeploymentResponseGitSource =
   | CancelDeploymentResponseGitSourceCase15
   | CancelDeploymentResponseGitSourceCase16
   | CancelDeploymentResponseGitSourceCase17
-  | CancelDeploymentResponseGitSourceCase18;
+  | CancelDeploymentResponseGitSourceCase18
+  | CancelDeploymentResponseGitSourceCase19
+  | CancelDeploymentResponseGitSourceCase20;
 export type CancelDeploymentResponseImagesContentDispositionType = "attachment" | "inline";
 export type CancelDeploymentResponseImagesDomainsList = Array<string>;
 export type CancelDeploymentResponseImagesFormatsItem = "image/avif" | "image/webp";
@@ -1112,7 +1166,7 @@ export interface CancelDeploymentResponseProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CancelDeploymentResponseReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -1121,7 +1175,7 @@ export type CancelDeploymentResponseReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CancelDeploymentResponseReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CancelDeploymentResponseRegionsList = Array<string>;
@@ -1567,7 +1621,9 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1577,7 +1633,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -1759,6 +1815,8 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -1914,7 +1972,9 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Bindings to services in the same deployment. */
   bindings?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonBindingsList | undefined;
   command?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonCommandList | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonInstancesMap | undefined;
   /** A Kubernetes-style HTTP liveness probe. */
@@ -1924,7 +1984,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonResources | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -2090,6 +2150,8 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -2360,6 +2422,17 @@ export interface CancelDeploymentResponseServicesItemCase1HeadersItem {
 }
 export type CancelDeploymentResponseServicesItemCase1HeadersList =
   Array<CancelDeploymentResponseServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CancelDeploymentResponseServicesItemCase1ProxyMatcher =
+  | string
+  | CancelDeploymentResponseServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CancelDeploymentResponseServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CancelDeploymentResponseServicesItemCase1ProxyMatcher | undefined;
+}
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type CancelDeploymentResponseServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -3041,9 +3114,13 @@ export interface CancelDeploymentResponseServicesItemCase1 {
   functions?: CancelDeploymentResponseServicesItemCase1FunctionsMap | undefined;
   headers?: CancelDeploymentResponseServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CancelDeploymentResponseServicesItemCase1Proxy | undefined;
   redirects?: CancelDeploymentResponseServicesItemCase1RedirectsList | undefined;
   rewrites?: CancelDeploymentResponseServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -3189,10 +3266,10 @@ export interface CancelDeploymentResponse {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CancelDeploymentResponseReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CancelDeploymentResponseReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CancelDeploymentResponseRegionsList;
@@ -3211,7 +3288,6 @@ export interface CancelDeploymentResponse {
   target?: CancelDeploymentResponseTarget | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CancelDeploymentResponseType;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -3360,6 +3436,21 @@ export interface CreateDeploymentRequestGitSourceCase8 {
   sha?: string | undefined;
   type: CreateDeploymentRequestGitSourceCase8Type;
 }
+export type CreateDeploymentRequestGitSourceCase9Type = "entire";
+/** Deploys from the Entire repository linked to the target project. The repository ID must match the linked repository; Vercel resolves routing and repository names from the project link. */
+export interface CreateDeploymentRequestGitSourceCase9 {
+  /** The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project. */
+  owner?: string | undefined;
+  /** The branch or Git reference to deploy. */
+  ref: string;
+  /** The Entire repository name. Optional because Vercel resolves it from the linked project. */
+  repo?: string | undefined;
+  /** The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API. */
+  repoId: string;
+  /** The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`. */
+  sha?: string | undefined;
+  type: CreateDeploymentRequestGitSourceCase9Type;
+}
 /** Defines the Git Repository source to be deployed. This property can not be used in combination with `files`. */
 export type CreateDeploymentRequestGitSource =
   | CreateDeploymentRequestGitSourceCase0
@@ -3370,7 +3461,8 @@ export type CreateDeploymentRequestGitSource =
   | CreateDeploymentRequestGitSourceCase5
   | CreateDeploymentRequestGitSourceCase6
   | CreateDeploymentRequestGitSourceCase7
-  | CreateDeploymentRequestGitSourceCase8;
+  | CreateDeploymentRequestGitSourceCase8
+  | CreateDeploymentRequestGitSourceCase9;
 /** An object containing the deployment's metadata. Multiple key-value pairs can be attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and `cursorOriginPrId` for pull request deployments. */
 export type CreateDeploymentRequestMetaMap = { [key: string]: string | undefined };
 /** The framework that is being used for this project. When `null` is used no framework is selected */
@@ -3531,7 +3623,7 @@ export type CreateDeploymentResponseBodyCase0AliasList = Array<string>;
 export type CreateDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type CreateDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type CreateDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -3554,7 +3646,7 @@ export interface CreateDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: CreateDeploymentResponseBodyCase0Target | null | undefined;
@@ -3726,6 +3818,8 @@ export type CreateDeploymentResponseBodyCase1CreatorType =
 export interface CreateDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: CreateDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -3997,12 +4091,29 @@ export interface CreateDeploymentResponseBodyCase1GitRepoCase4 {
   repoId: string;
   type: CreateDeploymentResponseBodyCase1GitRepoCase4Type;
 }
+export type CreateDeploymentResponseBodyCase1GitRepoCase5OwnerType = "team" | "user";
+export type CreateDeploymentResponseBodyCase1GitRepoCase5Type = "entire";
+export interface CreateDeploymentResponseBodyCase1GitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: CreateDeploymentResponseBodyCase1GitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: CreateDeploymentResponseBodyCase1GitRepoCase5Type;
+}
 export type CreateDeploymentResponseBodyCase1GitRepo =
   | CreateDeploymentResponseBodyCase1GitRepoCase0
   | CreateDeploymentResponseBodyCase1GitRepoCase1
   | CreateDeploymentResponseBodyCase1GitRepoCase2
   | CreateDeploymentResponseBodyCase1GitRepoCase3
-  | CreateDeploymentResponseBodyCase1GitRepoCase4;
+  | CreateDeploymentResponseBodyCase1GitRepoCase4
+  | CreateDeploymentResponseBodyCase1GitRepoCase5;
 export type CreateDeploymentResponseBodyCase1GitSourceCase0RepoId = string | number;
 export type CreateDeploymentResponseBodyCase1GitSourceCase0Type = "github";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase0 {
@@ -4116,26 +4227,36 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase10 {
   sha?: string | undefined;
   type: CreateDeploymentResponseBodyCase1GitSourceCase10Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type CreateDeploymentResponseBodyCase1GitSourceCase11Type = "entire";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase11Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface CreateDeploymentResponseBodyCase1GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase11Type;
-}
-export type CreateDeploymentResponseBodyCase1GitSourceCase12Type = "github";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase12Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase13Type = "github-custom-host";
+export type CreateDeploymentResponseBodyCase1GitSourceCase13Type = "github";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -4143,8 +4264,9 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase13 {
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase13Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase14Type = "github-limited";
+export type CreateDeploymentResponseBodyCase1GitSourceCase14Type = "github-custom-host";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -4152,31 +4274,40 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase14 {
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase14Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase15Type = "gitlab";
+export type CreateDeploymentResponseBodyCase1GitSourceCase15Type = "github-limited";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: CreateDeploymentResponseBodyCase1GitSourceCase15Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase16Type = "bitbucket";
+export type CreateDeploymentResponseBodyCase1GitSourceCase16Type = "gitlab";
 export interface CreateDeploymentResponseBodyCase1GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase16Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase17Type = "bitbucket";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase16Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadataAuthor =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadataCommitter =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17CommitMetadata =
+export type CreateDeploymentResponseBodyCase1GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type CreateDeploymentResponseBodyCase1GitSourceCase17Type = "vercel";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
+export type CreateDeploymentResponseBodyCase1GitSourceCase18Type = "vercel";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -4184,16 +4315,29 @@ export interface CreateDeploymentResponseBodyCase1GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase17Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase18Type;
 }
-export type CreateDeploymentResponseBodyCase1GitSourceCase18Type = "cursor-origin";
-export interface CreateDeploymentResponseBodyCase1GitSourceCase18 {
+export type CreateDeploymentResponseBodyCase1GitSourceCase19Type = "cursor-origin";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: CreateDeploymentResponseBodyCase1GitSourceCase18Type;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase19Type;
+}
+export type CreateDeploymentResponseBodyCase1GitSourceCase20Type = "entire";
+export interface CreateDeploymentResponseBodyCase1GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: CreateDeploymentResponseBodyCase1GitSourceCase20Type;
 }
 export type CreateDeploymentResponseBodyCase1GitSource =
   | CreateDeploymentResponseBodyCase1GitSourceCase0
@@ -4214,7 +4358,9 @@ export type CreateDeploymentResponseBodyCase1GitSource =
   | CreateDeploymentResponseBodyCase1GitSourceCase15
   | CreateDeploymentResponseBodyCase1GitSourceCase16
   | CreateDeploymentResponseBodyCase1GitSourceCase17
-  | CreateDeploymentResponseBodyCase1GitSourceCase18;
+  | CreateDeploymentResponseBodyCase1GitSourceCase18
+  | CreateDeploymentResponseBodyCase1GitSourceCase19
+  | CreateDeploymentResponseBodyCase1GitSourceCase20;
 export type CreateDeploymentResponseBodyCase1ImagesContentDispositionType = "attachment" | "inline";
 export type CreateDeploymentResponseBodyCase1ImagesDomainsList = Array<string>;
 export type CreateDeploymentResponseBodyCase1ImagesFormatsItem = "image/avif" | "image/webp";
@@ -4507,7 +4653,7 @@ export interface CreateDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type CreateDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -4516,7 +4662,7 @@ export type CreateDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type CreateDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type CreateDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -5011,7 +5157,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -5027,7 +5175,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5202,6 +5350,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -5373,7 +5523,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   command?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -5389,7 +5541,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   resources?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -5564,6 +5716,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -5851,6 +6005,17 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: CreateDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type =
   "host";
@@ -6583,9 +6748,13 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: CreateDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: CreateDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: CreateDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: CreateDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -6728,10 +6897,10 @@ export interface CreateDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: CreateDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: CreateDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: CreateDeploymentResponseBodyCase1RegionsList;
@@ -6750,7 +6919,6 @@ export interface CreateDeploymentResponseBodyCase1 {
   target?: CreateDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: CreateDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -6800,7 +6968,7 @@ export type GetDeploymentResponseBodyCase0AliasList = Array<string>;
 export type GetDeploymentResponseBodyCase0AliasError = CancelDeploymentResponseAliasError;
 export type GetDeploymentResponseBodyCase0AliasWarning = CancelDeploymentResponseAliasWarning;
 export type GetDeploymentResponseBodyCase0Duration = CancelDeploymentResponseDuration;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase0ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -6823,7 +6991,7 @@ export interface GetDeploymentResponseBodyCase0 {
   errorMessage?: string | null | undefined;
   /** A string holding the unique ID of the deployment */
   id: string;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase0ReadyState;
   /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
   target?: GetDeploymentResponseBodyCase0Target | null | undefined;
@@ -6994,6 +7162,8 @@ export type GetDeploymentResponseBodyCase1CreatorType =
 export interface GetDeploymentResponseBodyCase1Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase1CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -7264,12 +7434,29 @@ export interface GetDeploymentResponseBodyCase1GitRepoCase4 {
   repoId: string;
   type: GetDeploymentResponseBodyCase1GitRepoCase4Type;
 }
+export type GetDeploymentResponseBodyCase1GitRepoCase5OwnerType = "team" | "user";
+export type GetDeploymentResponseBodyCase1GitRepoCase5Type = "entire";
+export interface GetDeploymentResponseBodyCase1GitRepoCase5 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  defaultBranch: string;
+  entireCloneUrl?: string | undefined;
+  name: string;
+  owner: string;
+  ownerType: GetDeploymentResponseBodyCase1GitRepoCase5OwnerType;
+  path: string;
+  private: boolean;
+  repo: string;
+  repoId: string;
+  type: GetDeploymentResponseBodyCase1GitRepoCase5Type;
+}
 export type GetDeploymentResponseBodyCase1GitRepo =
   | GetDeploymentResponseBodyCase1GitRepoCase0
   | GetDeploymentResponseBodyCase1GitRepoCase1
   | GetDeploymentResponseBodyCase1GitRepoCase2
   | GetDeploymentResponseBodyCase1GitRepoCase3
-  | GetDeploymentResponseBodyCase1GitRepoCase4;
+  | GetDeploymentResponseBodyCase1GitRepoCase4
+  | GetDeploymentResponseBodyCase1GitRepoCase5;
 export type GetDeploymentResponseBodyCase1GitSourceCase0RepoId = string | number;
 export type GetDeploymentResponseBodyCase1GitSourceCase0Type = "github";
 export interface GetDeploymentResponseBodyCase1GitSourceCase0 {
@@ -7383,26 +7570,36 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase10 {
   sha?: string | undefined;
   type: GetDeploymentResponseBodyCase1GitSourceCase10Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type GetDeploymentResponseBodyCase1GitSourceCase11Type = "entire";
 export interface GetDeploymentResponseBodyCase1GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentResponseBodyCase1GitSourceCase11Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface GetDeploymentResponseBodyCase1GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase11Type;
-}
-export type GetDeploymentResponseBodyCase1GitSourceCase12Type = "github";
-export interface GetDeploymentResponseBodyCase1GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase12Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase13Type = "github-custom-host";
+export type GetDeploymentResponseBodyCase1GitSourceCase13Type = "github";
 export interface GetDeploymentResponseBodyCase1GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -7410,8 +7607,9 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase13 {
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase13Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase14Type = "github-limited";
+export type GetDeploymentResponseBodyCase1GitSourceCase14Type = "github-custom-host";
 export interface GetDeploymentResponseBodyCase1GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -7419,31 +7617,40 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase14 {
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase14Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase15Type = "gitlab";
+export type GetDeploymentResponseBodyCase1GitSourceCase15Type = "github-limited";
 export interface GetDeploymentResponseBodyCase1GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: GetDeploymentResponseBodyCase1GitSourceCase15Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase16Type = "bitbucket";
+export type GetDeploymentResponseBodyCase1GitSourceCase16Type = "gitlab";
 export interface GetDeploymentResponseBodyCase1GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase1GitSourceCase16Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase17Type = "bitbucket";
+export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: GetDeploymentResponseBodyCase1GitSourceCase16Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadataAuthor =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadataCommitter =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase1GitSourceCase17CommitMetadata =
+export type GetDeploymentResponseBodyCase1GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type GetDeploymentResponseBodyCase1GitSourceCase17Type = "vercel";
-export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
+export type GetDeploymentResponseBodyCase1GitSourceCase18Type = "vercel";
+export interface GetDeploymentResponseBodyCase1GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -7451,16 +7658,29 @@ export interface GetDeploymentResponseBodyCase1GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase17Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase18Type;
 }
-export type GetDeploymentResponseBodyCase1GitSourceCase18Type = "cursor-origin";
-export interface GetDeploymentResponseBodyCase1GitSourceCase18 {
+export type GetDeploymentResponseBodyCase1GitSourceCase19Type = "cursor-origin";
+export interface GetDeploymentResponseBodyCase1GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase1GitSourceCase18Type;
+  type: GetDeploymentResponseBodyCase1GitSourceCase19Type;
+}
+export type GetDeploymentResponseBodyCase1GitSourceCase20Type = "entire";
+export interface GetDeploymentResponseBodyCase1GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase1GitSourceCase20Type;
 }
 export type GetDeploymentResponseBodyCase1GitSource =
   | GetDeploymentResponseBodyCase1GitSourceCase0
@@ -7481,7 +7701,9 @@ export type GetDeploymentResponseBodyCase1GitSource =
   | GetDeploymentResponseBodyCase1GitSourceCase15
   | GetDeploymentResponseBodyCase1GitSourceCase16
   | GetDeploymentResponseBodyCase1GitSourceCase17
-  | GetDeploymentResponseBodyCase1GitSourceCase18;
+  | GetDeploymentResponseBodyCase1GitSourceCase18
+  | GetDeploymentResponseBodyCase1GitSourceCase19
+  | GetDeploymentResponseBodyCase1GitSourceCase20;
 export type GetDeploymentResponseBodyCase1ImagesContentDispositionType = "attachment" | "inline";
 export type GetDeploymentResponseBodyCase1ImagesDomainsList = Array<string>;
 export type GetDeploymentResponseBodyCase1ImagesFormatsItem = "image/avif" | "image/webp";
@@ -7768,7 +7990,7 @@ export interface GetDeploymentResponseBodyCase1ProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase1ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -7777,7 +7999,7 @@ export type GetDeploymentResponseBodyCase1ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase1ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase1RegionsList = Array<string>;
@@ -8254,7 +8476,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonInstancesMap
@@ -8270,7 +8494,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -8443,6 +8667,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -8608,7 +8834,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   command?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonCommandList
     | undefined;
-  entrypoint: string;
+  entrypoint?: string | undefined;
+  /** Prebuilt Vercel Container Registry image to run instead of building one. */
+  image?: string | undefined;
   /** Instance counts by region. */
   instances?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonInstancesMap
@@ -8624,7 +8852,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   resources?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonResources
     | undefined;
-  root: string;
+  root?: string | undefined;
   terminationGracePeriodSeconds?: number | undefined;
   /** Dockerfile stage from an `entrypoint` like `Dockerfile#worker`. */
   buildTarget?: string | undefined;
@@ -8797,6 +9025,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
+  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
   schedulesEntrypoint?: boolean | undefined;
@@ -9080,6 +9310,17 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem {
 }
 export type GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1HeadersItem>;
+/** Path matcher or matchers that select requests for the proxy. */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List = Array<string>;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher =
+  | string
+  | GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcherCase1List;
+/** Routing Middleware for this service. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1Proxy {
+  /** A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`. */
+  entrypoint: string;
+  matcher?: GetDeploymentResponseBodyCase1ServicesItemCase1ProxyMatcher | undefined;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemEnvList = Array<string>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0Type = "host";
 export type GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsItemHasItemCase0ValueCase1Eq =
@@ -9801,9 +10042,13 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1 {
   functions?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap | undefined;
   headers?: GetDeploymentResponseBodyCase1ServicesItemCase1HeadersList | undefined;
   ignoreCommand?: string | undefined;
+  /** Prebuilt image the service runs instead of building one. */
+  image?: string | undefined;
   installCommand?: string | undefined;
   name: string;
   outputDirectory?: string | undefined;
+  /** Routing Middleware for this service. */
+  proxy?: GetDeploymentResponseBodyCase1ServicesItemCase1Proxy | undefined;
   redirects?: GetDeploymentResponseBodyCase1ServicesItemCase1RedirectsList | undefined;
   rewrites?: GetDeploymentResponseBodyCase1ServicesItemCase1RewritesList | undefined;
   /** Path to the service root, relative to the project root. */
@@ -9945,10 +10190,10 @@ export interface GetDeploymentResponseBodyCase1 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase1ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase1ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase1RegionsList;
@@ -9967,7 +10212,6 @@ export interface GetDeploymentResponseBodyCase1 {
   target?: GetDeploymentResponseBodyCase1Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase1Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10003,6 +10247,8 @@ export type GetDeploymentResponseBodyCase2CreatorType =
 export interface GetDeploymentResponseBodyCase2Creator {
   /** The avatar of the user that created the deployment */
   avatar?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. */
   type?: GetDeploymentResponseBodyCase2CreatorType | undefined;
   /** Stable creator id across principal types (user id, app id, integration configuration id, or `system`). */
@@ -10209,26 +10455,36 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase10 {
   sha?: string | undefined;
   type: GetDeploymentResponseBodyCase2GitSourceCase10Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase11Type = "custom";
-/** Allows custom git sources (local folder mounted to the container) in test mode */
+export type GetDeploymentResponseBodyCase2GitSourceCase11Type = "entire";
 export interface GetDeploymentResponseBodyCase2GitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentResponseBodyCase2GitSourceCase11Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase12Type = "custom";
+/** Allows custom git sources (local folder mounted to the container) in test mode */
+export interface GetDeploymentResponseBodyCase2GitSourceCase12 {
   gitUrl: string;
   ref: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase11Type;
-}
-export type GetDeploymentResponseBodyCase2GitSourceCase12Type = "github";
-export interface GetDeploymentResponseBodyCase2GitSourceCase12 {
-  org?: string | undefined;
-  ref: string;
-  repo?: string | undefined;
-  repoId: number;
-  sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase12Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase13Type = "github-custom-host";
+export type GetDeploymentResponseBodyCase2GitSourceCase13Type = "github";
 export interface GetDeploymentResponseBodyCase2GitSourceCase13 {
-  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -10236,8 +10492,9 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase13 {
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase13Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase14Type = "github-limited";
+export type GetDeploymentResponseBodyCase2GitSourceCase14Type = "github-custom-host";
 export interface GetDeploymentResponseBodyCase2GitSourceCase14 {
+  host: string;
   org?: string | undefined;
   ref: string;
   repo?: string | undefined;
@@ -10245,31 +10502,40 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase14 {
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase14Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase15Type = "gitlab";
+export type GetDeploymentResponseBodyCase2GitSourceCase15Type = "github-limited";
 export interface GetDeploymentResponseBodyCase2GitSourceCase15 {
-  projectId: number;
+  org?: string | undefined;
   ref: string;
+  repo?: string | undefined;
+  repoId: number;
   sha: string;
   type: GetDeploymentResponseBodyCase2GitSourceCase15Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase16Type = "bitbucket";
+export type GetDeploymentResponseBodyCase2GitSourceCase16Type = "gitlab";
 export interface GetDeploymentResponseBodyCase2GitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase2GitSourceCase16Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase17Type = "bitbucket";
+export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
   owner?: string | undefined;
   ref: string;
   repoUuid: string;
   sha: string;
   slug?: string | undefined;
-  type: GetDeploymentResponseBodyCase2GitSourceCase16Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase17Type;
   workspaceUuid: string;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadataAuthor =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadataAuthor =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadataCommitter =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadataCommitter =
   CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
-export type GetDeploymentResponseBodyCase2GitSourceCase17CommitMetadata =
+export type GetDeploymentResponseBodyCase2GitSourceCase18CommitMetadata =
   CancelDeploymentResponseGitSourceCase9CommitMetadata;
-export type GetDeploymentResponseBodyCase2GitSourceCase17Type = "vercel";
-export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
+export type GetDeploymentResponseBodyCase2GitSourceCase18Type = "vercel";
+export interface GetDeploymentResponseBodyCase2GitSourceCase18 {
   commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
   org: string;
   ref: string;
@@ -10277,16 +10543,29 @@ export interface GetDeploymentResponseBodyCase2GitSourceCase17 {
   repoId?: string | undefined;
   repoPushedAt?: number | undefined;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase17Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase18Type;
 }
-export type GetDeploymentResponseBodyCase2GitSourceCase18Type = "cursor-origin";
-export interface GetDeploymentResponseBodyCase2GitSourceCase18 {
+export type GetDeploymentResponseBodyCase2GitSourceCase19Type = "cursor-origin";
+export interface GetDeploymentResponseBodyCase2GitSourceCase19 {
   owner: string;
   ref: string;
   repo: string;
   repoId: string;
   sha: string;
-  type: GetDeploymentResponseBodyCase2GitSourceCase18Type;
+  type: GetDeploymentResponseBodyCase2GitSourceCase19Type;
+}
+export type GetDeploymentResponseBodyCase2GitSourceCase20Type = "entire";
+export interface GetDeploymentResponseBodyCase2GitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentResponseBodyCase2GitSourceCase20Type;
 }
 export type GetDeploymentResponseBodyCase2GitSource =
   | GetDeploymentResponseBodyCase2GitSourceCase0
@@ -10307,7 +10586,9 @@ export type GetDeploymentResponseBodyCase2GitSource =
   | GetDeploymentResponseBodyCase2GitSourceCase15
   | GetDeploymentResponseBodyCase2GitSourceCase16
   | GetDeploymentResponseBodyCase2GitSourceCase17
-  | GetDeploymentResponseBodyCase2GitSourceCase18;
+  | GetDeploymentResponseBodyCase2GitSourceCase18
+  | GetDeploymentResponseBodyCase2GitSourceCase19
+  | GetDeploymentResponseBodyCase2GitSourceCase20;
 export type GetDeploymentResponseBodyCase2LambdasItemReadyState =
   | "BUILDING"
   | "ERROR"
@@ -10374,7 +10655,7 @@ export type GetDeploymentResponseBodyCase2OomReport = "out-of-memory";
 export type GetDeploymentResponseBodyCase2PassiveRegionsList = Array<string>;
 /** The public project information associated with the deployment. */
 export type GetDeploymentResponseBodyCase2Project = CancelDeploymentResponseProject;
-/** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentResponseBodyCase2ReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -10383,7 +10664,7 @@ export type GetDeploymentResponseBodyCase2ReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentResponseBodyCase2ReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The regions the deployment exists in */
 export type GetDeploymentResponseBodyCase2RegionsList = Array<string>;
@@ -10479,10 +10760,10 @@ export interface GetDeploymentResponseBodyCase2 {
   /** A boolean representing if the deployment is public or not. By default this is `false` */
   public: boolean;
   ready?: number | undefined;
-  /** The state of the deployment depending on the process of deploying, or if it is ready or in an error state */
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentResponseBodyCase2ReadyState;
   readyStateReason?: string | undefined;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentResponseBodyCase2ReadySubstate | undefined;
   /** The regions the deployment exists in */
   regions: GetDeploymentResponseBodyCase2RegionsList;
@@ -10495,7 +10776,6 @@ export interface GetDeploymentResponseBodyCase2 {
   target?: GetDeploymentResponseBodyCase2Target | null | undefined;
   /** The team that owns the deployment if any */
   team?: CancelDeploymentResponseTeam | undefined;
-  ttyBuildLogs?: boolean | undefined;
   type: GetDeploymentResponseBodyCase2Type;
   /** A number containing the date when the deployment was undeleted at milliseconds */
   undeletedAt?: number | undefined;
@@ -10796,6 +11076,8 @@ export interface GetDeploymentsRequest {
   to?: number | undefined;
   /** Filter out deployments based on users who have created the deployment. */
   users?: string | undefined;
+  /** Filter out deployments based on their creators. */
+  creators?: string | undefined;
   /** Get Deployments created after this JavaScript timestamp. */
   since?: number | undefined;
   /** Get Deployments created before this JavaScript timestamp. */
@@ -10804,9 +11086,9 @@ export interface GetDeploymentsRequest {
   state?: string | undefined;
   /** Filter deployments based on their rollback candidacy */
   rollbackCandidate?: boolean | undefined;
-  /** Filter deployments based on the branch name */
+  /** Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`. */
   branch?: string | undefined;
-  /** Filter deployments based on the SHA */
+  /** Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`. */
   sha?: string | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -10889,6 +11171,8 @@ export interface GetDeploymentsResponseDeploymentsItemCreator {
   githubLogin?: string | undefined;
   /** The GitLab login of the user. */
   gitlabLogin?: string | undefined;
+  /** The display name of an app or integration creator. Not set for users; use `username`. */
+  name?: string | undefined;
   /** Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded). */
   type?: GetDeploymentsResponseDeploymentsItemCreatorType | undefined;
   /** Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`. */
@@ -10901,6 +11185,273 @@ export interface GetDeploymentsResponseDeploymentsItemCustomEnvironment {
   id: string;
   slug?: string | undefined;
 }
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase0Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase0 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase0RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase0Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase1Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase1 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase1Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase2Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase2 {
+  host: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase2RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase2Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase3Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase3 {
+  host: string;
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase3Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase4Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase4 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoId: GetDeploymentsResponseDeploymentsItemGitSourceCase4RepoId;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase4Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase5Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase5 {
+  org: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase5Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId = string | number;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase6Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase6 {
+  prId?: number | null | undefined;
+  projectId: GetDeploymentsResponseDeploymentsItemGitSourceCase6ProjectId;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase6Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase7Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase7 {
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repoUuid: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase7Type;
+  workspaceUuid?: string | undefined;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase8Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase8 {
+  owner: string;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  sha?: string | undefined;
+  slug: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase8Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase9Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase9 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  repoId: string;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase9Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase10Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase10 {
+  /** Owner (namespace) slug. */
+  owner?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Origin repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase10Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase11Type = "entire";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase11 {
+  /** Base URL for repository API calls at the processing primary placement. */
+  apiBaseUrl?: string | undefined;
+  /** HTTPS clone URL for build-container. */
+  cloneUrl?: string | undefined;
+  /** Entire remote-helper clone URL. */
+  entireCloneUrl?: string | undefined;
+  /** Entire project/repository slug pieces, hydrated from the linked project. */
+  owner?: string | undefined;
+  /** Entire web/repository path such as `/et/acme/api`. */
+  path?: string | undefined;
+  prId?: number | null | undefined;
+  ref?: string | null | undefined;
+  repo?: string | undefined;
+  /** Stable Entire repository id. */
+  repoId: string;
+  sha?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase11Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase12Type = "custom";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase12 {
+  gitUrl: string;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase12Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase13Type = "github";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase13 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase13Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase14Type = "github-custom-host";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase14 {
+  host: string;
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase14Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase15Type = "github-limited";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase15 {
+  org?: string | undefined;
+  ref: string;
+  repo?: string | undefined;
+  repoId: number;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase15Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase16Type = "gitlab";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase16 {
+  projectId: number;
+  ref: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase16Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase17Type = "bitbucket";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase17 {
+  owner?: string | undefined;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug?: string | undefined;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase17Type;
+  workspaceUuid: string;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadataAuthor =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadataCommitter =
+  CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18CommitMetadata =
+  CancelDeploymentResponseGitSourceCase9CommitMetadata;
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase18Type = "vercel";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase18 {
+  commitMetadata?: CancelDeploymentResponseGitSourceCase9CommitMetadata | undefined;
+  org: string;
+  ref: string;
+  repo: string;
+  repoId?: string | undefined;
+  repoPushedAt?: number | undefined;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase18Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase19Type = "cursor-origin";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase19 {
+  owner: string;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase19Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSourceCase20Type = "entire";
+/** The Git source the deployment was created from, if any. */
+export interface GetDeploymentsResponseDeploymentsItemGitSourceCase20 {
+  apiBaseUrl?: string | undefined;
+  cloneUrl?: string | undefined;
+  entireCloneUrl?: string | undefined;
+  owner: string;
+  path?: string | undefined;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+  type: GetDeploymentsResponseDeploymentsItemGitSourceCase20Type;
+}
+export type GetDeploymentsResponseDeploymentsItemGitSource =
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase0
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase1
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase2
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase3
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase4
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase5
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase6
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase7
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase8
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase9
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase10
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase11
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase12
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase13
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase14
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase15
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase16
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase17
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase18
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase19
+  | GetDeploymentsResponseDeploymentsItemGitSourceCase20;
 /** Current provisioning state */
 export type GetDeploymentsResponseDeploymentsItemManualProvisioningState =
   | "COMPLETE"
@@ -11069,6 +11620,7 @@ export interface GetDeploymentsResponseDeploymentsItemProjectSettings {
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
   webAnalytics?: CancelDeploymentResponseProjectSettingsWebAnalytics | undefined;
 }
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
 export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "BLOCKED"
   | "BUILDING"
@@ -11078,7 +11630,7 @@ export type GetDeploymentsResponseDeploymentsItemReadyState =
   | "INITIALIZING"
   | "QUEUED"
   | "READY";
-/** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+/** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
 export type GetDeploymentsResponseDeploymentsItemReadySubstate = "PROMOTED" | "ROLLING" | "STAGED";
 /** The NSNB decision code for the seat block. TODO: We should consolidate block types. */
 export type GetDeploymentsResponseDeploymentsItemSeatBlockBlockCode =
@@ -11126,6 +11678,8 @@ export type GetDeploymentsResponseDeploymentsItemState =
   | "READY";
 /** On which environment has the deployment been deployed to. */
 export type GetDeploymentsResponseDeploymentsItemTarget = "production" | "staging";
+/** The team the deployment belongs to. */
+export type GetDeploymentsResponseDeploymentsItemTeam = CancelDeploymentResponseTeam;
 /** The type of the deployment. */
 export type GetDeploymentsResponseDeploymentsItemType = "LAMBDAS";
 export interface GetDeploymentsResponseDeploymentsItem {
@@ -11163,6 +11717,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   errorMessage?: string | null | undefined;
   /** The expiration configured by the project retention policy */
   expiration?: number | undefined;
+  gitSource?: GetDeploymentsResponseDeploymentsItemGitSource | undefined;
+  /** The unique identifier of the deployment. Same value as `uid`. */
+  id: string;
   /** Vercel URL to inspect the deployment. */
   inspectorUrl: string | null;
   /** Deployment can be used for instant rollback */
@@ -11174,6 +11731,8 @@ export interface GetDeploymentsResponseDeploymentsItem {
   name: string;
   /** Indicates if the deployment encountered an out-of-memory error. */
   oomReport?: GetDeploymentsResponseDeploymentsItemOomReport | undefined;
+  /** The unique ID of the user or team the deployment belongs to. */
+  ownerId: string;
   /** The ID of Secure Compute network used for this deployment's passive functions */
   passiveConnectConfigurationId?: string | undefined;
   /** Metadata about the source platform that triggered the deployment. */
@@ -11187,8 +11746,9 @@ export interface GetDeploymentsResponseDeploymentsItem {
   proposedExpiration?: number | undefined;
   /** Timestamp of when the deployment got ready. */
   ready?: number | undefined;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
   readyState: GetDeploymentsResponseDeploymentsItemReadyState;
-  /** Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic */
+  /** The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production. */
   readySubstate?: GetDeploymentsResponseDeploymentsItemReadySubstate | undefined;
   /** NSNB Blocked metadata */
   seatBlock?: GetDeploymentsResponseDeploymentsItemSeatBlock | undefined;
@@ -11200,9 +11760,11 @@ export interface GetDeploymentsResponseDeploymentsItem {
   state?: GetDeploymentsResponseDeploymentsItemState | undefined;
   /** On which environment has the deployment been deployed to. */
   target?: GetDeploymentsResponseDeploymentsItemTarget | null | undefined;
+  /** The team the deployment belongs to. */
+  team: CancelDeploymentResponseTeam;
   /** The type of the deployment. */
   type: GetDeploymentsResponseDeploymentsItemType;
-  /** The unique identifier of the deployment. */
+  /** The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID. */
   uid: string;
   /** Timestamp of when the deployment was undeleted. */
   undeleted?: number | undefined;
@@ -11355,7 +11917,7 @@ export const cancelDeployment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelDeploymentRequest>,
-  output: __S(264, __c8, 8) as any as S.Schema<CancelDeploymentResponse>,
+  output: __S(263, __c8, 7) as any as S.Schema<CancelDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -11466,7 +12028,7 @@ export type GetDeploymentsError =
   | NotFound
   | UnprocessableEntity
   | VercelOpError;
-/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. */
+/** List deployments List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`. */
 export const getDeployments: API.OperationMethod<
   GetDeploymentsRequest,
   GetDeploymentsResponse,
@@ -11604,6 +12166,7 @@ function __c3(j: number): any {
           target: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
           users: S.optional(S.String.pipe(T.Query())),
+          creators: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
@@ -11637,6 +12200,7 @@ function __c3(j: number): any {
           email: S.optional(S.String),
           githubLogin: S.optional(S.String),
           gitlabLogin: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -11710,12 +12274,15 @@ function __c3(j: number): any {
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.NullOr(S.String)),
           expiration: S.optional(S.Number),
+          gitSource: S.optional(S.Unknown),
+          id: S.String,
           inspectorUrl: S.NullOr(S.String),
           isRollbackCandidate: S.optional(S.NullOr(S.Boolean)),
           manualProvisioning: S.optional(__S(294, __c9, 6)),
           meta: S.optional(__S(320, __c10, 0)),
           name: S.String,
           oomReport: S.optional(S.String),
+          ownerId: S.String,
           passiveConnectConfigurationId: S.optional(S.String),
           platform: S.optional(__S(298, __c9, 10)),
           prebuilt: S.optional(S.Boolean),
@@ -11730,6 +12297,7 @@ function __c3(j: number): any {
           source: S.optional(S.String),
           state: S.optional(S.String),
           target: S.optional(S.NullOr(S.String)),
+          team: __S(302, __c9, 14),
           type: S.String,
           uid: S.String,
           undeleted: S.optional(S.Number),
@@ -11923,6 +12491,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.String,
           username: S.optional(S.String),
@@ -12117,15 +12686,6 @@ function __c8(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          avatar: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-          slug: S.String,
-        }),
-      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           alias: S.optional(__S(288, __c9, 0)),
           aliasAssigned: S.Boolean,
           aliasAssignedAt: S.optional(S.NullOr(S.Unknown)),
@@ -12212,8 +12772,7 @@ function __c8(j: number): any {
           source: S.optional(S.String),
           status: S.String,
           target: S.optional(S.NullOr(S.String)),
-          team: S.optional(__S(263, __c8, 7)),
-          ttyBuildLogs: S.optional(S.Boolean),
+          team: S.optional(__S(302, __c9, 14)),
           type: S.String,
           undeletedAt: S.optional(S.Number),
           url: S.String,
@@ -12329,6 +12888,15 @@ function __c9(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsWebAnalytics" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseTeam" });
   }
 }
 function __c10(j: number): any {

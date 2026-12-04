@@ -1474,6 +1474,58 @@ export interface ListSilencesResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface PoliciesEmailDetailsRequest {
+  /** The account id */
+  accountId: string;
+  /** The unique identifier of a notification policy */
+  policyId: string;
+  token: string | Redacted.Redacted<string>;
+  email: string;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PoliciesEmailDetailsResponse {
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
+  token?: string | Redacted.Redacted<string> | null | undefined;
+  /** The account id */
+  accountId?: string | null | undefined;
+  email?: string | null | undefined;
+  /** Name of the policy. */
+  name?: string | null | undefined;
+}
+export type TestPolicyRequestSeverity = 0 | 1 | 2 | 3 | 4;
+export type TestPolicyRequestStateEvent = 0 | 1 | 2;
+export interface TestPolicyRequest {
+  /** The account id */
+  accountId: string;
+  /** The unique identifier of a notification policy */
+  policyId: string;
+  /** Severity level for the test alert. Defaults to INFO (1) if omitted. */
+  severity?: TestPolicyRequestSeverity | (number & {}) | undefined;
+  /** Source identifier for the test alert. */
+  source?: string | undefined;
+  /** Correlation ID for stateful test alerts. Required when state_event is set. */
+  stateCorrelationId?: string | undefined;
+  /** State event type for stateful test alerts. Use with state_correlation_id. */
+  stateEvent?: TestPolicyRequestStateEvent | (number & {}) | undefined;
+}
+export interface TestPolicyResponse {}
+export interface UnsubscribePoliciesEmailRequest {
+  /** The account id */
+  accountId: string;
+  /** The unique identifier of a notification policy */
+  policyId: string;
+  token: string | Redacted.Redacted<string>;
+  email: string;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UnsubscribePoliciesEmailResponse {
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
+  /** The account id */
+  accountId?: string | null | undefined;
+  email?: string | null | undefined;
+}
 export interface UpdateDestinationWebhookRequest {
   /** The account id */
   accountId: string;
@@ -2201,6 +2253,60 @@ export const listSilences: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type PoliciesEmailDetailsError = CloudflareOpError;
+/** Shows details for unsubscribing an email address from a notification policy. */
+export const policiesEmailDetails: API.OperationMethod<
+  PoliciesEmailDetailsRequest,
+  PoliciesEmailDetailsResponse,
+  PoliciesEmailDetailsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(200, __c25, 0) as any as S.Schema<PoliciesEmailDetailsRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<PoliciesEmailDetailsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PoliciesEmailDetails",
+}));
+
+export type TestPolicyError = CloudflareOpError;
+/** Send a test notification for a policy to verify delivery mechanisms are working as expected. */
+export const testPolicy: API.OperationMethod<
+  TestPolicyRequest,
+  TestPolicyResponse,
+  TestPolicyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<TestPolicyRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<TestPolicyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TestPolicy",
+}));
+
+export type UnsubscribePoliciesEmailError = CloudflareOpError;
+/** Unsubscribes an email address from a notification policy. */
+export const unsubscribePoliciesEmail: API.OperationMethod<
+  UnsubscribePoliciesEmailRequest,
+  UnsubscribePoliciesEmailResponse,
+  UnsubscribePoliciesEmailError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(216, __c27, 0) as any as S.Schema<UnsubscribePoliciesEmailRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<UnsubscribePoliciesEmailResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnsubscribePoliciesEmail",
+}));
+
 export type UpdateDestinationWebhookError =
   | InvalidRoute
   | InvalidWebhookId
@@ -2213,7 +2319,7 @@ export const updateDestinationWebhook: API.OperationMethod<
   UpdateDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<UpdateDestinationWebhookRequest>,
+  input: __S(224, __c28, 0) as any as S.Schema<UpdateDestinationWebhookRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateDestinationWebhookResponse>,
   errors: [InvalidRoute, InvalidWebhookId, WebhookTestFailed],
   serviceErrors: CloudflareServiceErrors,
@@ -2238,7 +2344,7 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdatePolicyRequest>,
+  input: __S(232, __c29, 0) as any as S.Schema<UpdatePolicyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdatePolicyResponse>,
   errors: [
     InvalidRoute,
@@ -2265,7 +2371,7 @@ export const updateSilence: API.PaginatedOperationMethod<
   SilencesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(218, __c27, 2) as any as S.Schema<UpdateSilenceRequest>,
+    input: __S(242, __c30, 2) as any as S.Schema<UpdateSilenceRequest>,
     output: __S(194, __c24, 2) as any as S.Schema<UpdateSilenceResponse>,
     errors: [SilenceNotFound, InvalidSilence],
     serviceErrors: CloudflareServiceErrors,
@@ -3060,6 +3166,89 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
+          email: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PoliciesEmailDetailsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          email: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PoliciesEmailDetailsResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+          severity: S.optional(S.Number),
+          source: S.optional(S.String),
+          stateCorrelationId: S.optional(S.String.pipe(T.Body("state_correlation_id"))),
+          stateEvent: S.optional(S.Number.pipe(T.Body("state_event"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/test",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TestPolicyRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
+          email: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UnsubscribePoliciesEmailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          email: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UnsubscribePoliciesEmailResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           webhookId: S.String.pipe(T.Label("webhook_id")),
           name: S.String,
         })
@@ -3074,7 +3263,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateDestinationWebhookRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3100,7 +3289,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3111,12 +3300,12 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "SilencesUpdateRequestBodyItem" });
     case 1:
-      return S.Array(__S(216, __c27, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(217, __c27, 1).pipe(T.HttpBody()),
+          body: __S(241, __c30, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({

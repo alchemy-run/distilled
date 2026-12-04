@@ -271,7 +271,7 @@ export interface CreateBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -873,11 +873,27 @@ export type CreateClientAuthenticationMethodSelfSignedTLSClientAuthCredentials =
 export interface CreateClientAuthenticationMethodSelfSignedTLSClientAuth {
   credentials: CreateClientAuthenticationMethodSelfSignedTLSClientAuthCredentials;
 }
+export interface ClientCreateAuthenticationMethodWorkloadFederationRule {
+  /** The claim this rule checks. Must be a claim the referenced issuer maps. */
+  claim: string;
+  /** The value the claim must match. An exact value, or a prefix ending in `*`. */
+  pattern: string;
+}
+/** The rules an incoming token must match to authenticate as this client. Every rule must match. A claim may be used by at most one rule. Requires `issuer_id`. */
+export type ClientCreateAuthenticationMethodWorkloadFederationRules =
+  Array<ClientCreateAuthenticationMethodWorkloadFederationRule>;
+/** Defines the workload_federation client authentication method. If this property is defined, the client is enabled to use the Workload Federation authentication method. It can only be set when the client is created, and the authentication method cannot be changed afterwards. Its issuer_id and rules can be updated, provided that rules are not set without an issuer_id and all rule claims are mapped by the referenced issuer */
+export interface ClientCreateAuthenticationMethodWorkloadFederation {
+  /** The ID of the workload identity issuer this client trusts. Must reference an existing workload identity issuer in the tenant. */
+  issuer_id?: string | undefined;
+  rules?: ClientCreateAuthenticationMethodWorkloadFederationRules | undefined;
+}
 /** Defines client authentication methods. */
 export interface ClientCreateAuthenticationMethod {
   private_key_jwt?: ClientCreateAuthenticationMethodPrivateKeyJWT | undefined;
   tls_client_auth?: ClientCreateAuthenticationMethodTLSClientAuth | undefined;
   self_signed_tls_client_auth?: CreateClientAuthenticationMethodSelfSignedTLSClientAuth | undefined;
+  workload_federation?: ClientCreateAuthenticationMethodWorkloadFederation | undefined;
 }
 export type ClientSignedRequestObjectWithPublicKeyCredentialsList = Array<PublicKeyCredential>;
 /** JWT-secured Authorization Requests (JAR) settings. */
@@ -1215,11 +1231,23 @@ export type ClientAuthenticationMethodSelfSignedTLSClientAuthCredentials = Array
 export interface ClientAuthenticationMethodSelfSignedTLSClientAuth {
   credentials: ClientAuthenticationMethodSelfSignedTLSClientAuthCredentials;
 }
+export type ClientAuthenticationMethodWorkloadFederationRule =
+  ClientCreateAuthenticationMethodWorkloadFederationRule;
+/** The rules an incoming token must match to authenticate as this client. Every rule must match. A claim may be used by at most one rule. Requires `issuer_id`. */
+export type ClientAuthenticationMethodWorkloadFederationRules =
+  Array<ClientCreateAuthenticationMethodWorkloadFederationRule>;
+/** Defines the workload_federation client authentication method. If this property is defined, the client is enabled to use the Workload Federation authentication method. It can only be set when the client is created, and the authentication method cannot be changed afterwards. Its issuer_id and rules can be updated, provided that rules are not set without an issuer_id and all rule claims are mapped by the referenced issuer */
+export interface ClientAuthenticationMethodWorkloadFederation {
+  /** The ID of the workload identity issuer this client trusts. Must reference an existing workload identity issuer in the tenant. */
+  issuer_id?: string | undefined;
+  rules?: ClientAuthenticationMethodWorkloadFederationRules | undefined;
+}
 /** Defines client authentication methods. */
 export interface ClientAuthenticationMethod {
   private_key_jwt?: ClientAuthenticationMethodPrivateKeyJWT | undefined;
   tls_client_auth?: ClientAuthenticationMethodTLSClientAuth | undefined;
   self_signed_tls_client_auth?: ClientAuthenticationMethodSelfSignedTLSClientAuth | undefined;
+  workload_federation?: ClientAuthenticationMethodWorkloadFederation | undefined;
 }
 export type ClientSignedRequestObjectWithCredentialIdCredentialsList = Array<CredentialId>;
 /** JWT-secured Authorization Requests (JAR) settings. */
@@ -7936,7 +7964,7 @@ export interface GetBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -8508,6 +8536,8 @@ export interface GetClientsRequest {
   external_client_id?: string | undefined;
   /** Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul> */
   agent_id?: string | undefined;
+  /** Optional filter by the workload identity issuer associated with the client. */
+  workload_identity_issuer_id?: string | undefined;
   /** Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i> */
   q?: string | undefined;
 }
@@ -9326,7 +9356,7 @@ export interface GetBrandingDefaultThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -9364,6 +9394,9 @@ export type EventStreamDeliveryEventTypeEnum =
   | "group.role.assigned"
   | "group.role.deleted"
   | "group.updated"
+  | "organization.client.added"
+  | "organization.client.removed"
+  | "organization.client.updated"
   | "organization.connection.added"
   | "organization.connection.removed"
   | "organization.connection.updated"
@@ -9376,8 +9409,13 @@ export type EventStreamDeliveryEventTypeEnum =
   | "organization.member.role.assigned"
   | "organization.member.role.deleted"
   | "organization.updated"
+  | "role.created"
+  | "role.deleted"
+  | "role.updated"
   | "user.created"
   | "user.deleted"
+  | "user.role.assigned"
+  | "user.role.deleted"
   | "user.updated";
 export interface EventStreamDeliveryAttempt {
   status: EventStreamDeliveryStatusEnum;
@@ -15296,6 +15334,9 @@ export type EventStreamEventTypeEnum =
   | "group.role.assigned"
   | "group.role.deleted"
   | "group.updated"
+  | "organization.client.added"
+  | "organization.client.removed"
+  | "organization.client.updated"
   | "organization.connection.added"
   | "organization.connection.removed"
   | "organization.connection.updated"
@@ -15308,8 +15349,13 @@ export type EventStreamEventTypeEnum =
   | "organization.member.role.assigned"
   | "organization.member.role.deleted"
   | "organization.updated"
+  | "role.created"
+  | "role.deleted"
+  | "role.updated"
   | "user.created"
   | "user.deleted"
+  | "user.role.assigned"
+  | "user.role.deleted"
   | "user.updated";
 /** Filter by event type */
 export type PostRedeliverRequestEventTypesList = Array<EventStreamEventTypeEnum | (string & {})>;
@@ -15789,6 +15835,9 @@ export type EventStreamTestEventTypeEnum =
   | "group.role.assigned"
   | "group.role.deleted"
   | "group.updated"
+  | "organization.client.added"
+  | "organization.client.removed"
+  | "organization.client.updated"
   | "organization.connection.added"
   | "organization.connection.removed"
   | "organization.connection.updated"
@@ -15801,8 +15850,13 @@ export type EventStreamTestEventTypeEnum =
   | "organization.member.role.assigned"
   | "organization.member.role.deleted"
   | "organization.updated"
+  | "role.created"
+  | "role.deleted"
+  | "role.updated"
   | "user.created"
   | "user.deleted"
+  | "user.role.assigned"
+  | "user.role.deleted"
   | "user.updated";
 /** The raw payload of the test event. */
 export type TestEventDataContent = { [key: string]: unknown | undefined };
@@ -16579,6 +16633,9 @@ export type EventStreamSubscribeEventsEventTypeEnum =
   | "group.role.assigned"
   | "group.role.deleted"
   | "group.updated"
+  | "organization.client.added"
+  | "organization.client.removed"
+  | "organization.client.updated"
   | "organization.connection.added"
   | "organization.connection.removed"
   | "organization.connection.updated"
@@ -16591,8 +16648,13 @@ export type EventStreamSubscribeEventsEventTypeEnum =
   | "organization.member.role.assigned"
   | "organization.member.role.deleted"
   | "organization.updated"
+  | "role.created"
+  | "role.deleted"
+  | "role.updated"
   | "user.created"
   | "user.deleted"
+  | "user.role.assigned"
+  | "user.role.deleted"
   | "user.updated";
 /** Event type(s) to listen for. Specify multiple times for multiple types (e.g., ?event_type=user.created&event_type=user.updated). If not provided, all event types will be streamed. */
 export type EventStreamSubscribeEventsEventTypeParam = Array<
@@ -16765,7 +16827,7 @@ export interface UpdateBrandingThemeResponseContent {
   borders: BrandingThemeBorders;
   colors: BrandingThemeColors;
   /** Display Name */
-  displayName: string;
+  displayName?: string | undefined;
   fonts: BrandingThemeFonts;
   identifiers?: BrandingThemeIdentifiers | undefined;
   page_background: BrandingThemePageBackground;
@@ -18127,7 +18189,7 @@ export const createClient: API.OperationMethod<
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14412, __c450, 12) as any as S.Schema<CreateClientRequest>,
-  output: __S(14615, __c456, 23) as any as S.Schema<CreateClientResponseContent>,
+  output: __S(14618, __c456, 26) as any as S.Schema<CreateClientResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -20244,7 +20306,7 @@ export const getClient: API.OperationMethod<
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<GetClientRequest>,
-  output: __S(14615, __c456, 23) as any as S.Schema<GetClientResponseContent>,
+  output: __S(14618, __c456, 26) as any as S.Schema<GetClientResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -24089,7 +24151,7 @@ export const postRotateSecret: API.OperationMethod<
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10688, __c334, 0) as any as S.Schema<PostRotateSecretRequest>,
-  output: __S(14615, __c456, 23) as any as S.Schema<RotateClientSecretResponseContent>,
+  output: __S(14618, __c456, 26) as any as S.Schema<RotateClientSecretResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -24891,7 +24953,7 @@ export const putUniversalLogin: API.OperationMethod<
   span: "PutUniversalLogin",
 }));
 
-export type ResetPhoneTemplateError = BadRequest | Forbidden | Auth0OpError;
+export type ResetPhoneTemplateError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Resets a phone notification template values */
 export const resetPhoneTemplate: API.OperationMethod<
   ResetPhoneTemplateRequest,
@@ -24901,7 +24963,7 @@ export const resetPhoneTemplate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12416, __c388, 0) as any as S.Schema<ResetPhoneTemplateRequest>,
   output: __S(8802, __c275, 2) as any as S.Schema<ResetPhoneTemplateResponseContent>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -25116,7 +25178,7 @@ export const updateClient: API.OperationMethod<
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12834, __c401, 2) as any as S.Schema<UpdateClientRequest>,
-  output: __S(14615, __c456, 23) as any as S.Schema<UpdateClientResponseContent>,
+  output: __S(14618, __c456, 26) as any as S.Schema<UpdateClientResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -27074,6 +27136,7 @@ function __c50(j: number): any {
           app_type: S.optional(S.String.pipe(T.Query())),
           external_client_id: S.optional(S.String.pipe(T.Query())),
           agent_id: S.optional(S.String.pipe(T.Query())),
+          workload_identity_issuer_id: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/clients", code: 200 })),
       ).annotate({ identifier: "GetClientsRequest" });
@@ -33988,20 +34051,20 @@ function __c401(j: number): any {
           organization_usage: S.optional(S.NullOr(S.String)),
           organization_require_behavior: S.optional(S.NullOr(S.String)),
           organization_discovery_methods: S.optional(S.NullOr(__S(14432, __c451, 0))),
-          client_authentication_methods: S.optional(S.NullOr(__S(14611, __c456, 19))),
+          client_authentication_methods: S.optional(S.NullOr(__S(14614, __c456, 22))),
           require_pushed_authorization_requests: S.optional(S.Boolean),
           require_proof_of_possession: S.optional(S.Boolean),
           allow_personal_agent_browser_join: S.optional(S.NullOr(S.Boolean)),
-          signed_request_object: S.optional(__S(14612, __c456, 20)),
-          token_vault_privileged_access: S.optional(__S(14613, __c456, 21)),
+          signed_request_object: S.optional(__S(14615, __c456, 23)),
+          token_vault_privileged_access: S.optional(__S(14616, __c456, 24)),
           compliance_level: S.optional(S.NullOr(S.String)),
           skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.NullOr(S.Boolean)),
-          token_exchange: S.optional(S.NullOr(__S(14600, __c456, 8))),
+          token_exchange: S.optional(S.NullOr(__S(14603, __c456, 11))),
           par_request_expiry: S.optional(S.NullOr(S.Number)),
-          express_configuration: S.optional(S.NullOr(__S(14603, __c456, 11))),
-          b2b_integration_configuration: S.optional(__S(14604, __c456, 12)),
-          my_organization_configuration: S.optional(S.NullOr(__S(14606, __c456, 14))),
-          google_account_linking: S.optional(S.NullOr(__S(14607, __c456, 15))),
+          express_configuration: S.optional(S.NullOr(__S(14606, __c456, 14))),
+          b2b_integration_configuration: S.optional(__S(14607, __c456, 15)),
+          my_organization_configuration: S.optional(S.NullOr(__S(14609, __c456, 17))),
+          google_account_linking: S.optional(S.NullOr(__S(14610, __c456, 18))),
           async_approval_notification_channels: S.optional(S.NullOr(__S(14432, __c451, 0))),
           third_party_security_mode: S.optional(S.String),
           redirection_policy: S.optional(S.String),
@@ -34690,7 +34753,7 @@ function __c439(j: number): any {
         S.Struct({
           borders: __S(14048, __c439, 0),
           colors: __S(14049, __c439, 1),
-          displayName: S.String,
+          displayName: S.optional(S.String),
           fonts: __S(14051, __c439, 3),
           identifiers: S.optional(__S(14053, __c439, 5)),
           page_background: __S(14054, __c439, 6),
@@ -34882,6 +34945,7 @@ function __c450(j: number): any {
           private_key_jwt: S.optional(__S(14402, __c450, 2)),
           tls_client_auth: S.optional(__S(14405, __c450, 5)),
           self_signed_tls_client_auth: S.optional(__S(14408, __c450, 8)),
+          workload_federation: S.optional(__S(14600, __c456, 8)),
         }),
       ).annotate({ identifier: "ClientCreateAuthenticationMethod" });
     case 10:
@@ -34896,7 +34960,7 @@ function __c450(j: number): any {
         S.Struct({
           credentials: __S(14401, __c450, 1),
           ip_allowlist: S.optional(__S(14752, __c461, 0)),
-          grants: S.optional(__S(14599, __c456, 7)),
+          grants: S.optional(__S(14602, __c456, 10)),
         }),
       ).annotate({ identifier: "ClientTokenVaultPrivilegedAccessWithPublicKey" });
     case 12:
@@ -34949,7 +35013,7 @@ function __c450(j: number): any {
           token_vault_privileged_access: S.optional(__S(14411, __c450, 11)),
           compliance_level: S.optional(S.NullOr(S.String)),
           skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.Boolean),
-          token_exchange: S.optional(__S(14600, __c456, 8)),
+          token_exchange: S.optional(__S(14603, __c456, 11)),
           par_request_expiry: S.optional(S.NullOr(S.Number)),
           token_quota: S.optional(__S(14688, __c459, 0)),
           resource_server_identifier: S.optional(S.String),
@@ -34958,10 +35022,10 @@ function __c450(j: number): any {
           enforce_anon_session_transfer_network_binding: S.optional(S.String),
           third_party_security_mode: S.optional(S.String),
           redirection_policy: S.optional(S.String),
-          express_configuration: S.optional(__S(14603, __c456, 11)),
-          b2b_integration_configuration: S.optional(__S(14604, __c456, 12)),
-          my_organization_configuration: S.optional(__S(14606, __c456, 14)),
-          google_account_linking: S.optional(__S(14607, __c456, 15)),
+          express_configuration: S.optional(__S(14606, __c456, 14)),
+          b2b_integration_configuration: S.optional(__S(14607, __c456, 15)),
+          my_organization_configuration: S.optional(__S(14609, __c456, 17)),
+          google_account_linking: S.optional(__S(14610, __c456, 18)),
           async_approval_notification_channels: S.optional(__S(14432, __c451, 0)),
           agent_id: S.optional(S.NullOr(S.String)),
           oidc_support: S.optional(__S(14720, __c460, 0)),
@@ -35429,27 +35493,43 @@ function __c456(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          connection: S.String,
-          scopes: __S(14752, __c461, 0),
+          claim: S.String,
+          pattern: S.String,
         }),
-      ).annotate({ identifier: "TokenVaultPrivilegedAccessGrant" });
+      ).annotate({ identifier: "ClientCreateAuthenticationMethodWorkloadFederationRule" });
     case 7:
       return S.Array(__S(14598, __c456, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
+          issuer_id: S.optional(S.String),
+          rules: S.optional(__S(14599, __c456, 7)),
+        }),
+      ).annotate({ identifier: "ClientCreateAuthenticationMethodWorkloadFederation" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.String,
+          scopes: __S(14752, __c461, 0),
+        }),
+      ).annotate({ identifier: "TokenVaultPrivilegedAccessGrant" });
+    case 10:
+      return S.Array(__S(14601, __c456, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           allow_any_profile_of_type: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "ClientTokenExchangeConfiguration" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           client_id: S.String,
         }),
       ).annotate({ identifier: "LinkedClientConfiguration" });
-    case 10:
-      return S.Array(__S(14601, __c456, 9));
-    case 11:
+    case 13:
+      return S.Array(__S(14604, __c456, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           initiate_login_uri_template: S.String,
@@ -35457,47 +35537,47 @@ function __c456(j: number): any {
           connection_profile_id: S.String,
           enable_client: S.Boolean,
           enable_organization: S.Boolean,
-          linked_clients: S.optional(__S(14602, __c456, 10)),
+          linked_clients: S.optional(__S(14605, __c456, 13)),
           okta_oin_client_id: S.String,
           admin_login_domain: S.String,
           oin_submission_id: S.optional(S.String),
           okta_oin_listing_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExpressConfiguration" });
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           sso_profiles: S.optional(__S(14752, __c461, 0)),
           integration_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "B2bIntegrationConfiguration" });
-    case 13:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           default_value: S.String,
           allowed_values: __S(14432, __c451, 0),
         }),
       ).annotate({ identifier: "ClientMyOrganizationThirdPartyClientAccessConfiguration" });
-    case 14:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           connection_profile_id: S.optional(S.String),
           user_attribute_profile_id: S.optional(S.String),
           allowed_strategies: __S(14432, __c451, 0),
-          third_party_client_access: S.optional(__S(14605, __c456, 13)),
+          third_party_client_access: S.optional(__S(14608, __c456, 16)),
           connection_deletion_behavior: S.String,
           invitation_landing_client_id: S.optional(S.String),
           enforce_permission_ceiling: S.optional(S.Boolean),
           enforce_self_assignment_restriction: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClientMyOrganizationPostConfiguration" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           allow_streamlined_linking: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAccountLinkingConfigurationCreate" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -35508,38 +35588,39 @@ function __c456(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ClientSigningKey" });
-    case 17:
-      return S.Array(__S(14608, __c456, 16));
-    case 18:
+    case 20:
+      return S.Array(__S(14611, __c456, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           credentials: __S(14625, __c457, 1),
         }),
       ).annotate({ identifier: "ClientAuthenticationMethodPrivateKeyJWT" });
-    case 19:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          private_key_jwt: S.optional(__S(14610, __c456, 18)),
-          tls_client_auth: S.optional(__S(14610, __c456, 18)),
-          self_signed_tls_client_auth: S.optional(__S(14610, __c456, 18)),
+          private_key_jwt: S.optional(__S(14613, __c456, 21)),
+          tls_client_auth: S.optional(__S(14613, __c456, 21)),
+          self_signed_tls_client_auth: S.optional(__S(14613, __c456, 21)),
+          workload_federation: S.optional(__S(14600, __c456, 8)),
         }),
       ).annotate({ identifier: "ClientAuthenticationMethod" });
-    case 20:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           required: S.optional(S.Boolean),
           credentials: S.optional(__S(14625, __c457, 1)),
         }),
       ).annotate({ identifier: "ClientSignedRequestObjectWithCredentialId" });
-    case 21:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           credentials: __S(14625, __c457, 1),
           ip_allowlist: S.optional(__S(14752, __c461, 0)),
-          grants: S.optional(__S(14599, __c456, 7)),
+          grants: S.optional(__S(14602, __c456, 10)),
         }),
       ).annotate({ identifier: "ClientTokenVaultPrivilegedAccessWithCredentialId" });
-    case 22:
+    case 25:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -35550,7 +35631,7 @@ function __c456(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ClientOidcSupport" });
-    case 23:
+    case 26:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -35576,7 +35657,7 @@ function __c456(j: number): any {
             oidc_logout: S.optional(__S(14562, __c455, 2)),
             grant_types: S.optional(__S(14752, __c461, 0)),
             jwt_configuration: S.optional(__S(14565, __c455, 5)),
-            signing_keys: S.optional(S.NullOr(__S(14609, __c456, 17))),
+            signing_keys: S.optional(S.NullOr(__S(14612, __c456, 20))),
             encryption_key: S.optional(S.NullOr(__S(14566, __c455, 6))),
             sso: S.optional(S.Boolean),
             sso_disabled: S.optional(S.Boolean),
@@ -35599,26 +35680,26 @@ function __c456(j: number): any {
             organization_usage: S.optional(S.String),
             organization_require_behavior: S.optional(S.String),
             organization_discovery_methods: S.optional(__S(14432, __c451, 0)),
-            client_authentication_methods: S.optional(S.NullOr(__S(14611, __c456, 19))),
+            client_authentication_methods: S.optional(S.NullOr(__S(14614, __c456, 22))),
             require_pushed_authorization_requests: S.optional(S.Boolean),
             require_proof_of_possession: S.optional(S.Boolean),
             allow_personal_agent_browser_join: S.optional(S.Boolean),
-            signed_request_object: S.optional(__S(14612, __c456, 20)),
-            token_vault_privileged_access: S.optional(__S(14613, __c456, 21)),
+            signed_request_object: S.optional(__S(14615, __c456, 23)),
+            token_vault_privileged_access: S.optional(__S(14616, __c456, 24)),
             compliance_level: S.optional(S.NullOr(S.String)),
             skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.Boolean),
-            token_exchange: S.optional(__S(14600, __c456, 8)),
+            token_exchange: S.optional(__S(14603, __c456, 11)),
             par_request_expiry: S.optional(S.NullOr(S.Number)),
             token_quota: S.optional(__S(14688, __c459, 0)),
-            express_configuration: S.optional(__S(14603, __c456, 11)),
-            b2b_integration_configuration: S.optional(__S(14604, __c456, 12)),
-            my_organization_configuration: S.optional(__S(14606, __c456, 14)),
-            google_account_linking: S.optional(__S(14607, __c456, 15)),
+            express_configuration: S.optional(__S(14606, __c456, 14)),
+            b2b_integration_configuration: S.optional(__S(14607, __c456, 15)),
+            my_organization_configuration: S.optional(__S(14609, __c456, 17)),
+            google_account_linking: S.optional(__S(14610, __c456, 18)),
             identity_assertion_authorization_grant: S.optional(__S(14464, __c452, 0)),
             anonymous_sessions: S.optional(__S(14464, __c452, 0)),
             enforce_anon_session_transfer_network_binding: S.optional(S.String),
             third_party_security_mode: S.optional(S.String),
-            oidc_support: S.optional(__S(14614, __c456, 22)),
+            oidc_support: S.optional(__S(14617, __c456, 25)),
             redirection_policy: S.optional(S.String),
             resource_server_identifier: S.optional(S.String),
             async_approval_notification_channels: S.optional(__S(14432, __c451, 0)),

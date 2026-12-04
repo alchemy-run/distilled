@@ -1537,6 +1537,11 @@ export interface AsUserResponse {
   odataNextLink?: string | null | undefined;
   value: AsUserResponseValueList;
 }
+export interface AttestRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+}
+export interface AttestResponse {}
 export type CheckMemberGroupsRequestGroupIdsList = Array<string>;
 export interface CheckMemberGroupsRequest {
   /** The unique identifier of servicePrincipal */
@@ -2525,6 +2530,13 @@ export interface DeleteJobsRequest {
   ifMatch?: string | undefined;
 }
 export interface DeleteJobsResponse {}
+export interface DeleteLifecycleRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeleteLifecycleResponse {}
 export interface DeleteRefClaimsMappingPoliciesRequest {
   /** The unique identifier of servicePrincipal */
   servicePrincipalId: string;
@@ -3208,6 +3220,40 @@ export interface GetClaimsMappingPoliciesCountRequest {
   filter?: string | undefined;
 }
 export interface GetClaimsMappingPoliciesCountResponse {}
+export type GetComplianceIssuesRequestSelectList = Array<string>;
+export type GetComplianceIssuesRequestExpandList = Array<string>;
+export interface GetComplianceIssuesRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** The unique identifier of complianceIssue */
+  complianceIssueId: string;
+  /** Select properties to be returned */
+  select?: GetComplianceIssuesRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetComplianceIssuesRequestExpandList | undefined;
+}
+export interface GetComplianceIssuesResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** A human-readable description of the compliance issue. */
+  description?: string | undefined;
+  /** The identifier of the lifecycle policy that generated the compliance issue. */
+  governingPolicyReferenceId?: string | undefined;
+  /** A code that identifies the type of compliance issue. */
+  issueCode?: string | undefined;
+  /** The type of rule that generated the compliance issue, so callers can identify which rule caused non-compliance. */
+  ruleType?: string | null | undefined;
+}
+export interface GetComplianceIssuesCountRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+}
+export interface GetComplianceIssuesCountResponse {}
 export interface GetCountRequest {
   /** Search items by search phrases */
   search?: string | undefined;
@@ -3532,6 +3578,64 @@ export interface GetDirectoriesCountRequest {
   filter?: string | undefined;
 }
 export interface GetDirectoriesCountResponse {}
+export type GetEffectiveGoverningPolicyRequestSelectList = Array<string>;
+export type GetEffectiveGoverningPolicyRequestExpandList = Array<string>;
+export interface GetEffectiveGoverningPolicyRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** Select properties to be returned */
+  select?: GetEffectiveGoverningPolicyRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetEffectiveGoverningPolicyRequestExpandList | undefined;
+}
+export type IdentityGovernanceLifecyclePolicyEnforcementAction = CustomSecurityAttributeValue;
+/** The email addresses used when no targeted notification recipient has a valid email address. These addresses aren't copied on every notification or used alongside a valid targeted recipient. */
+export type IdentityGovernanceLifecyclePolicyNotificationSettingsAdditionalFallbackRecipientsList =
+  Array<string | null>;
+/** The offsets, in days after an identity becomes non-compliant, at which notifications are sent. */
+export type IdentityGovernanceLifecyclePolicyNotificationSettingsOffsetsAfterNonComplianceInDaysList =
+  Array<number | null>;
+export interface IdentityGovernanceLifecyclePolicyNotificationSettings {
+  /** The email addresses used when no targeted notification recipient has a valid email address. These addresses aren't copied on every notification or used alongside a valid targeted recipient. */
+  additionalFallbackRecipients?:
+    | IdentityGovernanceLifecyclePolicyNotificationSettingsAdditionalFallbackRecipientsList
+    | undefined;
+  /** The offsets, in days after an identity becomes non-compliant, at which notifications are sent. */
+  offsetsAfterNonComplianceInDays?:
+    | IdentityGovernanceLifecyclePolicyNotificationSettingsOffsetsAfterNonComplianceInDaysList
+    | undefined;
+  odataType?: string | undefined;
+}
+export type IdentityGovernanceLifecyclePolicySource =
+  | "userCreated"
+  | "systemDefault"
+  | "unknownFutureValue";
+export type SubjectSet = CustomSecurityAttributeValue;
+export interface GetEffectiveGoverningPolicyResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the policy was created. */
+  createdDateTime?: string | undefined;
+  /** The description of the policy. */
+  description?: string | null | undefined;
+  /** The display name of the policy. */
+  displayName?: string | undefined;
+  enforcementAction?: CustomSecurityAttributeValue | undefined;
+  /** The number of days after an identity becomes non-compliant before the enforcement action is applied. */
+  gracePeriodInDays?: number | null | undefined;
+  /** Indicates whether the policy is enabled and actively evaluated. */
+  isEnabled?: boolean | undefined;
+  /** The date and time when the policy was last modified. */
+  lastModifiedDateTime?: string | undefined;
+  /** The notification settings for the policy, including the offsets, in days after non-compliance, at which notifications are sent. */
+  notificationSchedule?: IdentityGovernanceLifecyclePolicyNotificationSettings | null | undefined;
+  policySource?: IdentityGovernanceLifecyclePolicySource | undefined;
+  /** The set of subjects that the policy applies to. For example, use an allExcludingGroupsSubjectSet to exclude specific groups from evaluation. */
+  scope?: CustomSecurityAttributeValue | null | undefined;
+  /** The version number of the policy, which increments each time the policy is updated. */
+  versionNumber?: number | undefined;
+}
 export type GetEndpointsRequestSelectList = Array<string>;
 export type GetEndpointsRequestExpandList = Array<string>;
 export interface GetEndpointsRequest {
@@ -3648,6 +3752,23 @@ export interface GetJobsCountRequest {
   filter?: string | undefined;
 }
 export interface GetJobsCountResponse {}
+export type GetLifecycleRequestSelectList = Array<string>;
+export type GetLifecycleRequestExpandList = Array<string>;
+export interface GetLifecycleRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** Select properties to be returned */
+  select?: GetLifecycleRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetLifecycleRequestExpandList | undefined;
+}
+export interface GetLifecycleResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the identity was last attested. This value can be null if the identity hasn't yet been attested. */
+  lastAttestationDateTime?: string | null | undefined;
+}
 export interface GetMemberGroupsRequest {
   /** The unique identifier of servicePrincipal */
   servicePrincipalId: string;
@@ -5865,6 +5986,50 @@ export interface ListClaimsMappingPoliciesResponse {
   odataNextLink?: string | null | undefined;
   value: ListClaimsMappingPoliciesResponseValueList;
 }
+export type ListComplianceIssuesRequestOrderbyList = Array<string>;
+export type ListComplianceIssuesRequestSelectList = Array<string>;
+export type ListComplianceIssuesRequestExpandList = Array<string>;
+export interface ListComplianceIssuesRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** Show only the first n items */
+  top?: number | undefined;
+  /** Skip the first n items */
+  skip?: number | undefined;
+  /** Search items by search phrases */
+  search?: string | undefined;
+  /** Filter items by property values */
+  filter?: string | undefined;
+  /** Include count of items */
+  count?: boolean | undefined;
+  /** Order items by property values */
+  orderby?: ListComplianceIssuesRequestOrderbyList | undefined;
+  /** Select properties to be returned */
+  select?: ListComplianceIssuesRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: ListComplianceIssuesRequestExpandList | undefined;
+  /** The `@odata.nextLink` of the previous page. When set, the request goes to this URL as-is and the other query members are ignored. */
+  nextLink?: string | undefined;
+}
+export interface IdentityGovernanceComplianceIssue {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** A human-readable description of the compliance issue. */
+  description?: string | undefined;
+  /** The identifier of the lifecycle policy that generated the compliance issue. */
+  governingPolicyReferenceId?: string | undefined;
+  /** A code that identifies the type of compliance issue. */
+  issueCode?: string | undefined;
+  /** The type of rule that generated the compliance issue, so callers can identify which rule caused non-compliance. */
+  ruleType?: string | null | undefined;
+}
+export type ListComplianceIssuesResponseValueList = Array<IdentityGovernanceComplianceIssue>;
+export interface ListComplianceIssuesResponse {
+  odataCount?: number | null | undefined;
+  odataNextLink?: string | null | undefined;
+  value: ListComplianceIssuesResponseValueList;
+}
 export type ListCreatedObjectsRequestOrderbyList = Array<string>;
 export type ListCreatedObjectsRequestSelectList = Array<string>;
 export type ListCreatedObjectsRequestExpandList = Array<string>;
@@ -7638,6 +7803,22 @@ export interface UpdateJobsResponse {
   /** Identifier of the synchronization template this job is based on. */
   templateId?: string | null | undefined;
 }
+export interface UpdateLifecycleRequest {
+  /** The unique identifier of servicePrincipal */
+  servicePrincipalId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the identity was last attested. This value can be null if the identity hasn't yet been attested. */
+  lastAttestationDateTime?: string | null | undefined;
+}
+export interface UpdateLifecycleResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** The date and time when the identity was last attested. This value can be null if the identity hasn't yet been attested. */
+  lastAttestationDateTime?: string | null | undefined;
+}
 export interface UpdateRemoteDesktopSecurityConfigurationRequest {
   /** The unique identifier of servicePrincipal */
   servicePrincipalId: string;
@@ -8265,7 +8446,7 @@ export const acquireAccessToken: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AcquireAccessTokenRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<AcquireAccessTokenResponse>,
+  output: __S(32, __c1, 0) as any as S.Schema<AcquireAccessTokenResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8300,7 +8481,7 @@ export const addPassword: API.OperationMethod<
   AddPasswordError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<AddPasswordRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<AddPasswordRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<PasswordCredential>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -8318,8 +8499,8 @@ export const addTokenSigningCertificate: API.OperationMethod<
   AddTokenSigningCertificateError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<AddTokenSigningCertificateRequest>,
-  output: __S(5505, __c172, 1) as any as S.Schema<SelfSignedCertificate>,
+  input: __S(5792, __c181, 0) as any as S.Schema<AddTokenSigningCertificateRequest>,
+  output: __S(5793, __c181, 1) as any as S.Schema<SelfSignedCertificate>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8338,8 +8519,8 @@ export const asAdministrativeUnit: API.PaginatedOperationMethod<
   AdministrativeUnit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5888, __c184, 0) as any as S.Schema<AsAdministrativeUnitRequest>,
-    output: __S(5953, __c186, 1) as any as S.Schema<AsAdministrativeUnitResponse>,
+    input: __S(6176, __c193, 0) as any as S.Schema<AsAdministrativeUnitRequest>,
+    output: __S(6241, __c195, 1) as any as S.Schema<AsAdministrativeUnitResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8367,8 +8548,8 @@ export const asApplication: API.PaginatedOperationMethod<
   Application
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6336, __c198, 0) as any as S.Schema<AsApplicationRequest>,
-    output: __S(6338, __c198, 2) as any as S.Schema<AsApplicationResponse>,
+    input: __S(6624, __c207, 0) as any as S.Schema<AsApplicationRequest>,
+    output: __S(6626, __c207, 2) as any as S.Schema<AsApplicationResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8396,8 +8577,8 @@ export const asAppRoleAssignment: API.PaginatedOperationMethod<
   AppRoleAssignment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6848, __c214, 0) as any as S.Schema<AsAppRoleAssignmentRequest>,
-    output: __S(6913, __c216, 1) as any as S.Schema<AsAppRoleAssignmentResponse>,
+    input: __S(7136, __c223, 0) as any as S.Schema<AsAppRoleAssignmentRequest>,
+    output: __S(7201, __c225, 1) as any as S.Schema<AsAppRoleAssignmentResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8425,8 +8606,8 @@ export const asDirectoryRole: API.PaginatedOperationMethod<
   DirectoryRole
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7392, __c231, 0) as any as S.Schema<AsDirectoryRoleRequest>,
-    output: __S(7457, __c233, 1) as any as S.Schema<AsDirectoryRoleResponse>,
+    input: __S(7680, __c240, 0) as any as S.Schema<AsDirectoryRoleRequest>,
+    output: __S(7745, __c242, 1) as any as S.Schema<AsDirectoryRoleResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8454,8 +8635,8 @@ export const asEndpoint: API.PaginatedOperationMethod<
   Endpoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7904, __c247, 0) as any as S.Schema<AsEndpointRequest>,
-    output: __S(7937, __c248, 1) as any as S.Schema<AsEndpointResponse>,
+    input: __S(8128, __c254, 0) as any as S.Schema<AsEndpointRequest>,
+    output: __S(8161, __c255, 1) as any as S.Schema<AsEndpointResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8483,8 +8664,8 @@ export const asGroup: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8320, __c260, 0) as any as S.Schema<AsGroupRequest>,
-    output: __S(8417, __c263, 1) as any as S.Schema<AsGroupResponse>,
+    input: __S(8640, __c270, 0) as any as S.Schema<AsGroupRequest>,
+    output: __S(8737, __c273, 1) as any as S.Schema<AsGroupResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8541,8 +8722,8 @@ export const asUser: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<AsUserRequest>,
-    output: __S(674, __c21, 2) as any as S.Schema<AsUserResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<AsUserRequest>,
+    output: __S(706, __c22, 2) as any as S.Schema<AsUserResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8560,6 +8741,24 @@ export const asUser: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type AttestError = MicrosoftGraphOpError;
+/** Invoke action attest */
+export const attest: API.OperationMethod<
+  AttestRequest,
+  AttestResponse,
+  AttestError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c35, 0) as any as S.Schema<AttestRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<AttestResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Attest",
+}));
+
 export type CheckMemberGroupsError = MicrosoftGraphOpError;
 /** Invoke action checkMemberGroups Check for membership in a specified list of group IDs, and return from that list the IDs of groups where a specified object is a member. The specified object can be of one of the following types: - user - group - service principal - organizational contact - device - directory object This function is transitive. You can check up to a maximum of 20 groups per request. This function supports all groups provisioned in Microsoft Entra ID. Because Microsoft 365 groups cannot contain other groups, membership in a Microsoft 365 group is always direct. */
 export const checkMemberGroups: API.PaginatedOperationMethod<
@@ -8570,8 +8769,8 @@ export const checkMemberGroups: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1088, __c34, 0) as any as S.Schema<CheckMemberGroupsRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<CheckMemberGroupsResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<CheckMemberGroupsRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<CheckMemberGroupsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8598,8 +8797,8 @@ export const checkMemberObjects: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c49, 0) as any as S.Schema<CheckMemberObjectsRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<CheckMemberObjectsResponse>,
+    input: __S(1984, __c62, 0) as any as S.Schema<CheckMemberObjectsRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<CheckMemberObjectsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -8624,8 +8823,8 @@ export const createAppRoleAssignedTo: API.OperationMethod<
   CreateAppRoleAssignedToError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<CreateAppRoleAssignedToRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<CreateAppRoleAssignedToResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<CreateAppRoleAssignedToRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<CreateAppRoleAssignedToResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8642,8 +8841,8 @@ export const createAppRoleAssignments: API.OperationMethod<
   CreateAppRoleAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateAppRoleAssignmentsRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<CreateAppRoleAssignmentsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<CreateAppRoleAssignmentsRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<CreateAppRoleAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8660,8 +8859,8 @@ export const createApprovedClientApps: API.OperationMethod<
   CreateApprovedClientAppsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CreateApprovedClientAppsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<CreateApprovedClientAppsResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<CreateApprovedClientAppsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<CreateApprovedClientAppsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8678,8 +8877,8 @@ export const createDelegatedPermissionClassifications: API.OperationMethod<
   CreateDelegatedPermissionClassificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateDelegatedPermissionClassificationsRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<CreateDelegatedPermissionClassificationsResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CreateDelegatedPermissionClassificationsRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<CreateDelegatedPermissionClassificationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8696,8 +8895,8 @@ export const createDirectories: API.OperationMethod<
   CreateDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<CreateDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<CreateDirectoriesResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<CreateDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<CreateDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8714,8 +8913,8 @@ export const createdObjectsGetCountAsServicePrincipal: API.OperationMethod<
   CreatedObjectsGetCountAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CreatedObjectsGetCountAsServicePrincipalRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreatedObjectsGetCountAsServicePrincipalResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<CreatedObjectsGetCountAsServicePrincipalRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreatedObjectsGetCountAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8732,8 +8931,8 @@ export const createEndpoints: API.OperationMethod<
   CreateEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<CreateEndpointsRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<CreateEndpointsResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<CreateEndpointsRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<CreateEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8750,8 +8949,8 @@ export const createFederatedIdentityCredentials: API.OperationMethod<
   CreateFederatedIdentityCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<CreateFederatedIdentityCredentialsRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<CreateFederatedIdentityCredentialsResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<CreateFederatedIdentityCredentialsRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateFederatedIdentityCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8768,8 +8967,8 @@ export const createJobs: API.OperationMethod<
   CreateJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<CreateJobsRequest>,
-  output: __S(5163, __c161, 11) as any as S.Schema<CreateJobsResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<CreateJobsRequest>,
+  output: __S(5547, __c173, 11) as any as S.Schema<CreateJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8786,8 +8985,8 @@ export const createRefClaimsMappingPolicies: API.OperationMethod<
   CreateRefClaimsMappingPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<CreateRefClaimsMappingPoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateRefClaimsMappingPoliciesResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<CreateRefClaimsMappingPoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateRefClaimsMappingPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8804,8 +9003,8 @@ export const createRefHomeRealmDiscoveryPolicies: API.OperationMethod<
   CreateRefHomeRealmDiscoveryPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<CreateRefHomeRealmDiscoveryPoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateRefHomeRealmDiscoveryPoliciesResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<CreateRefHomeRealmDiscoveryPoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateRefHomeRealmDiscoveryPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8822,8 +9021,8 @@ export const createRefOwners: API.OperationMethod<
   CreateRefOwnersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<CreateRefOwnersRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateRefOwnersResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<CreateRefOwnersRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateRefOwnersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8840,8 +9039,8 @@ export const createRefTokenIssuancePolicies: API.OperationMethod<
   CreateRefTokenIssuancePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<CreateRefTokenIssuancePoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateRefTokenIssuancePoliciesResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<CreateRefTokenIssuancePoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateRefTokenIssuancePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8858,8 +9057,8 @@ export const createRefTokenLifetimePolicies: API.OperationMethod<
   CreateRefTokenLifetimePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<CreateRefTokenLifetimePoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateRefTokenLifetimePoliciesResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<CreateRefTokenLifetimePoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateRefTokenLifetimePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8876,8 +9075,8 @@ export const createSchemaDirectories: API.OperationMethod<
   CreateSchemaDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<CreateSchemaDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<CreateSchemaDirectoriesResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<CreateSchemaDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<CreateSchemaDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8894,7 +9093,7 @@ export const createServicePrincipal: API.OperationMethod<
   CreateServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<CreateServicePrincipalRequest>,
+  input: __S(5824, __c182, 0) as any as S.Schema<CreateServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<CreateServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -8912,8 +9111,8 @@ export const createTargetDeviceGroups: API.OperationMethod<
   CreateTargetDeviceGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<CreateTargetDeviceGroupsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<CreateTargetDeviceGroupsResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<CreateTargetDeviceGroupsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<CreateTargetDeviceGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8930,8 +9129,8 @@ export const createTemplates: API.OperationMethod<
   CreateTemplatesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<CreateTemplatesRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<CreateTemplatesResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<CreateTemplatesRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<CreateTemplatesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8948,8 +9147,8 @@ export const deleteAppRoleAssignedTo: API.OperationMethod<
   DeleteAppRoleAssignedToError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<DeleteAppRoleAssignedToRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteAppRoleAssignedToResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<DeleteAppRoleAssignedToRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteAppRoleAssignedToResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8966,8 +9165,8 @@ export const deleteAppRoleAssignments: API.OperationMethod<
   DeleteAppRoleAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DeleteAppRoleAssignmentsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteAppRoleAssignmentsResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<DeleteAppRoleAssignmentsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteAppRoleAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8984,8 +9183,8 @@ export const deleteApprovedClientApps: API.OperationMethod<
   DeleteApprovedClientAppsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<DeleteApprovedClientAppsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteApprovedClientAppsResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<DeleteApprovedClientAppsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteApprovedClientAppsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9002,8 +9201,8 @@ export const deleteBulkUpload: API.OperationMethod<
   DeleteBulkUploadError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<DeleteBulkUploadRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteBulkUploadResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<DeleteBulkUploadRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteBulkUploadResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9020,8 +9219,8 @@ export const deleteBulkUploadContent: API.OperationMethod<
   DeleteBulkUploadContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<DeleteBulkUploadContentRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteBulkUploadContentResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<DeleteBulkUploadContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteBulkUploadContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9038,8 +9237,8 @@ export const deleteByName: API.OperationMethod<
   DeleteByNameError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<DeleteByNameRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteByNameResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<DeleteByNameRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteByNameResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9056,8 +9255,8 @@ export const deleteDelegatedPermissionClassifications: API.OperationMethod<
   DeleteDelegatedPermissionClassificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<DeleteDelegatedPermissionClassificationsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteDelegatedPermissionClassificationsResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<DeleteDelegatedPermissionClassificationsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteDelegatedPermissionClassificationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9074,8 +9273,8 @@ export const deleteDirectories: API.OperationMethod<
   DeleteDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<DeleteDirectoriesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteDirectoriesResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<DeleteDirectoriesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9092,8 +9291,8 @@ export const deleteEndpoints: API.OperationMethod<
   DeleteEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<DeleteEndpointsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteEndpointsResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<DeleteEndpointsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9110,8 +9309,8 @@ export const deleteFederatedIdentityCredentials: API.OperationMethod<
   DeleteFederatedIdentityCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<DeleteFederatedIdentityCredentialsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteFederatedIdentityCredentialsResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<DeleteFederatedIdentityCredentialsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteFederatedIdentityCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9128,14 +9327,32 @@ export const deleteJobs: API.OperationMethod<
   DeleteJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<DeleteJobsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteJobsResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<DeleteJobsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteJobs",
+}));
+
+export type DeleteLifecycleError = MicrosoftGraphOpError;
+/** Delete navigation property lifecycle for servicePrincipals */
+export const deleteLifecycle: API.OperationMethod<
+  DeleteLifecycleRequest,
+  DeleteLifecycleResponse,
+  DeleteLifecycleError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6432, __c201, 0) as any as S.Schema<DeleteLifecycleRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteLifecycleResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLifecycle",
 }));
 
 export type DeleteRefClaimsMappingPoliciesError = MicrosoftGraphOpError;
@@ -9146,8 +9363,8 @@ export const deleteRefClaimsMappingPolicies: API.OperationMethod<
   DeleteRefClaimsMappingPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<DeleteRefClaimsMappingPoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefClaimsMappingPoliciesResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<DeleteRefClaimsMappingPoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefClaimsMappingPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9164,8 +9381,8 @@ export const deleteRefClaimsMappingPolicy: API.OperationMethod<
   DeleteRefClaimsMappingPolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<DeleteRefClaimsMappingPolicyRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefClaimsMappingPolicyResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<DeleteRefClaimsMappingPolicyRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefClaimsMappingPolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9182,8 +9399,8 @@ export const deleteRefDirectoryObject: API.OperationMethod<
   DeleteRefDirectoryObjectError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<DeleteRefDirectoryObjectRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefDirectoryObjectResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<DeleteRefDirectoryObjectRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefDirectoryObjectResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9200,8 +9417,8 @@ export const deleteRefHomeRealmDiscoveryPolicies: API.OperationMethod<
   DeleteRefHomeRealmDiscoveryPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPoliciesResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9218,8 +9435,8 @@ export const deleteRefHomeRealmDiscoveryPolicy: API.OperationMethod<
   DeleteRefHomeRealmDiscoveryPolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPolicyRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPolicyResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPolicyRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefHomeRealmDiscoveryPolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9236,8 +9453,8 @@ export const deleteRefOwners: API.OperationMethod<
   DeleteRefOwnersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<DeleteRefOwnersRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefOwnersResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<DeleteRefOwnersRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefOwnersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9254,8 +9471,8 @@ export const deleteRefTokenIssuancePolicies: API.OperationMethod<
   DeleteRefTokenIssuancePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<DeleteRefTokenIssuancePoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefTokenIssuancePoliciesResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<DeleteRefTokenIssuancePoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefTokenIssuancePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9272,8 +9489,8 @@ export const deleteRefTokenIssuancePolicy: API.OperationMethod<
   DeleteRefTokenIssuancePolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<DeleteRefTokenIssuancePolicyRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefTokenIssuancePolicyResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<DeleteRefTokenIssuancePolicyRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefTokenIssuancePolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9290,8 +9507,8 @@ export const deleteRefTokenLifetimePolicies: API.OperationMethod<
   DeleteRefTokenLifetimePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<DeleteRefTokenLifetimePoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefTokenLifetimePoliciesResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<DeleteRefTokenLifetimePoliciesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefTokenLifetimePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9308,8 +9525,8 @@ export const deleteRefTokenLifetimePolicy: API.OperationMethod<
   DeleteRefTokenLifetimePolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<DeleteRefTokenLifetimePolicyRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRefTokenLifetimePolicyResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<DeleteRefTokenLifetimePolicyRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRefTokenLifetimePolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9326,8 +9543,8 @@ export const deleteRemoteDesktopSecurityConfiguration: API.OperationMethod<
   DeleteRemoteDesktopSecurityConfigurationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<DeleteRemoteDesktopSecurityConfigurationRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteRemoteDesktopSecurityConfigurationResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<DeleteRemoteDesktopSecurityConfigurationRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteRemoteDesktopSecurityConfigurationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9344,8 +9561,8 @@ export const deleteSchema: API.OperationMethod<
   DeleteSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<DeleteSchemaRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteSchemaResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<DeleteSchemaRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9362,8 +9579,8 @@ export const deleteSchemaDirectories: API.OperationMethod<
   DeleteSchemaDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<DeleteSchemaDirectoriesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteSchemaDirectoriesResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteSchemaDirectoriesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteSchemaDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9380,8 +9597,8 @@ export const deleteServicePrincipal: API.OperationMethod<
   DeleteServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<DeleteServicePrincipalRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteServicePrincipalResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteServicePrincipalRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9398,8 +9615,8 @@ export const deleteServicePrincipalByAppId: API.OperationMethod<
   DeleteServicePrincipalByAppIdError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<DeleteServicePrincipalByAppIdRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteServicePrincipalByAppIdResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteServicePrincipalByAppIdRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteServicePrincipalByAppIdResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9416,8 +9633,8 @@ export const deleteSynchronization: API.OperationMethod<
   DeleteSynchronizationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<DeleteSynchronizationRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteSynchronizationResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeleteSynchronizationRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteSynchronizationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9434,8 +9651,8 @@ export const deleteTargetDeviceGroups: API.OperationMethod<
   DeleteTargetDeviceGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<DeleteTargetDeviceGroupsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteTargetDeviceGroupsResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<DeleteTargetDeviceGroupsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteTargetDeviceGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9452,8 +9669,8 @@ export const deleteTemplates: API.OperationMethod<
   DeleteTemplatesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<DeleteTemplatesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteTemplatesResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<DeleteTemplatesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteTemplatesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9470,8 +9687,8 @@ export const deleteTemplatesSchema: API.OperationMethod<
   DeleteTemplatesSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<DeleteTemplatesSchemaRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<DeleteTemplatesSchemaResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<DeleteTemplatesSchemaRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<DeleteTemplatesSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9490,8 +9707,8 @@ export const delta: API.PaginatedOperationMethod<
   ServicePrincipal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7008, __c219, 0) as any as S.Schema<DeltaRequest>,
-    output: __S(7009, __c219, 1) as any as S.Schema<DeltaResponse>,
+    input: __S(7360, __c230, 0) as any as S.Schema<DeltaRequest>,
+    output: __S(7361, __c230, 1) as any as S.Schema<DeltaResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -9517,8 +9734,8 @@ export const directoryDefinitionDiscover: API.OperationMethod<
   DirectoryDefinitionDiscoverError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DirectoryDefinitionDiscoverRequest>,
-  output: __S(7072, __c221, 0) as any as S.Schema<DirectoryDefinitionDiscoverResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DirectoryDefinitionDiscoverRequest>,
+  output: __S(7424, __c232, 0) as any as S.Schema<DirectoryDefinitionDiscoverResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9535,8 +9752,8 @@ export const discover: API.OperationMethod<
   DiscoverError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DiscoverRequest>,
-  output: __S(7072, __c221, 0) as any as S.Schema<DiscoverResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<DiscoverRequest>,
+  output: __S(7424, __c232, 0) as any as S.Schema<DiscoverResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9555,8 +9772,8 @@ export const filterOperators: API.PaginatedOperationMethod<
   FilterOperatorSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7136, __c223, 0) as any as S.Schema<FilterOperatorsRequest>,
-    output: __S(7171, __c224, 3) as any as S.Schema<FilterOperatorsResponse>,
+    input: __S(7488, __c234, 0) as any as S.Schema<FilterOperatorsRequest>,
+    output: __S(7523, __c235, 3) as any as S.Schema<FilterOperatorsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -9584,8 +9801,8 @@ export const functions: API.PaginatedOperationMethod<
   AttributeMappingFunctionSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7200, __c225, 0) as any as S.Schema<FunctionsRequest>,
-    output: __S(7236, __c226, 4) as any as S.Schema<FunctionsResponse>,
+    input: __S(7552, __c236, 0) as any as S.Schema<FunctionsRequest>,
+    output: __S(7588, __c237, 4) as any as S.Schema<FunctionsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -9611,8 +9828,8 @@ export const getAppManagementPolicies: API.OperationMethod<
   GetAppManagementPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetAppManagementPoliciesRequest>,
-  output: __S(7305, __c228, 9) as any as S.Schema<GetAppManagementPoliciesResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetAppManagementPoliciesRequest>,
+  output: __S(7657, __c239, 9) as any as S.Schema<GetAppManagementPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9629,8 +9846,8 @@ export const getAppManagementPoliciesCount: API.OperationMethod<
   GetAppManagementPoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetAppManagementPoliciesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetAppManagementPoliciesCountResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetAppManagementPoliciesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetAppManagementPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9647,8 +9864,8 @@ export const getAppRoleAssignedTo: API.OperationMethod<
   GetAppRoleAssignedToError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<GetAppRoleAssignedToRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<GetAppRoleAssignedToResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<GetAppRoleAssignedToRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<GetAppRoleAssignedToResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9665,8 +9882,8 @@ export const getAppRoleAssignedToCount: API.OperationMethod<
   GetAppRoleAssignedToCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<GetAppRoleAssignedToCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetAppRoleAssignedToCountResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<GetAppRoleAssignedToCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetAppRoleAssignedToCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9683,8 +9900,8 @@ export const getAppRoleAssignments: API.OperationMethod<
   GetAppRoleAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetAppRoleAssignmentsRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<GetAppRoleAssignmentsResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetAppRoleAssignmentsRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<GetAppRoleAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9701,8 +9918,8 @@ export const getAppRoleAssignmentsCount: API.OperationMethod<
   GetAppRoleAssignmentsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<GetAppRoleAssignmentsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetAppRoleAssignmentsCountResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<GetAppRoleAssignmentsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetAppRoleAssignmentsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9719,8 +9936,8 @@ export const getApprovedClientApps: API.OperationMethod<
   GetApprovedClientAppsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<GetApprovedClientAppsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GetApprovedClientAppsResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetApprovedClientAppsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GetApprovedClientAppsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9737,8 +9954,8 @@ export const getApprovedClientAppsCount: API.OperationMethod<
   GetApprovedClientAppsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<GetApprovedClientAppsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetApprovedClientAppsCountResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetApprovedClientAppsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetApprovedClientAppsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9757,8 +9974,8 @@ export const getAvailableExtensionProperties: API.PaginatedOperationMethod<
   ExtensionProperty
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7648, __c239, 0) as any as S.Schema<GetAvailableExtensionPropertiesRequest>,
-    output: __S(7651, __c239, 3) as any as S.Schema<GetAvailableExtensionPropertiesResponse>,
+    input: __S(8000, __c250, 0) as any as S.Schema<GetAvailableExtensionPropertiesRequest>,
+    output: __S(8003, __c250, 3) as any as S.Schema<GetAvailableExtensionPropertiesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -9783,8 +10000,8 @@ export const getBulkUpload: API.OperationMethod<
   GetBulkUploadError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetBulkUploadRequest>,
-  output: __S(7712, __c241, 0) as any as S.Schema<GetBulkUploadResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetBulkUploadRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<GetBulkUploadResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9801,8 +10018,8 @@ export const getBulkUploadContent: API.OperationMethod<
   GetBulkUploadContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<GetBulkUploadContentRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetBulkUploadContentResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetBulkUploadContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetBulkUploadContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9821,8 +10038,8 @@ export const getByIds: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7776, __c243, 0) as any as S.Schema<GetByIdsRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<GetByIdsResponse>,
+    input: __S(8224, __c257, 0) as any as S.Schema<GetByIdsRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<GetByIdsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -9847,8 +10064,8 @@ export const getByName: API.OperationMethod<
   GetByNameError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<GetByNameRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<GetByNameResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetByNameRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<GetByNameResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9865,14 +10082,50 @@ export const getClaimsMappingPoliciesCount: API.OperationMethod<
   GetClaimsMappingPoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<GetClaimsMappingPoliciesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetClaimsMappingPoliciesCountResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetClaimsMappingPoliciesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetClaimsMappingPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetClaimsMappingPoliciesCount",
+}));
+
+export type GetComplianceIssuesError = MicrosoftGraphOpError;
+/** Get complianceIssues from servicePrincipals The collection of compliance issues that describe why the identity is currently non-compliant with its governing policy. */
+export const getComplianceIssues: API.OperationMethod<
+  GetComplianceIssuesRequest,
+  GetComplianceIssuesResponse,
+  GetComplianceIssuesError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8384, __c262, 0) as any as S.Schema<GetComplianceIssuesRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<GetComplianceIssuesResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetComplianceIssues",
+}));
+
+export type GetComplianceIssuesCountError = MicrosoftGraphOpError;
+/** Get the number of the resource */
+export const getComplianceIssuesCount: API.OperationMethod<
+  GetComplianceIssuesCountRequest,
+  GetComplianceIssuesCountResponse,
+  GetComplianceIssuesCountError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8448, __c264, 0) as any as S.Schema<GetComplianceIssuesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetComplianceIssuesCountResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetComplianceIssuesCount",
 }));
 
 export type GetCountError = MicrosoftGraphOpError;
@@ -9883,8 +10136,8 @@ export const getCount: API.OperationMethod<
   GetCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<GetCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9901,8 +10154,8 @@ export const getCountAsAdministrativeUnit: API.OperationMethod<
   GetCountAsAdministrativeUnitError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GetCountAsAdministrativeUnitRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsAdministrativeUnitResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetCountAsAdministrativeUnitRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsAdministrativeUnitResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9919,8 +10172,8 @@ export const getCountAsApplication: API.OperationMethod<
   GetCountAsApplicationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetCountAsApplicationRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsApplicationResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<GetCountAsApplicationRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsApplicationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9937,8 +10190,8 @@ export const getCountAsAppRoleAssignment: API.OperationMethod<
   GetCountAsAppRoleAssignmentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<GetCountAsAppRoleAssignmentRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsAppRoleAssignmentResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetCountAsAppRoleAssignmentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsAppRoleAssignmentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9955,8 +10208,8 @@ export const getCountAsDirectoryRole: API.OperationMethod<
   GetCountAsDirectoryRoleError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetCountAsDirectoryRoleRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsDirectoryRoleResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<GetCountAsDirectoryRoleRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsDirectoryRoleResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9973,8 +10226,8 @@ export const getCountAsEndpoint: API.OperationMethod<
   GetCountAsEndpointError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<GetCountAsEndpointRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsEndpointResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetCountAsEndpointRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsEndpointResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9991,8 +10244,8 @@ export const getCountAsGroup: API.OperationMethod<
   GetCountAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<GetCountAsGroupRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsGroupResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<GetCountAsGroupRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10009,8 +10262,8 @@ export const getCountAsServicePrincipal: API.OperationMethod<
   GetCountAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetCountAsServicePrincipalRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsServicePrincipalResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<GetCountAsServicePrincipalRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10027,8 +10280,8 @@ export const getCountAsUser: API.OperationMethod<
   GetCountAsUserError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetCountAsUserRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCountAsUserResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<GetCountAsUserRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCountAsUserResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10045,8 +10298,8 @@ export const getCreatedObjects: API.OperationMethod<
   GetCreatedObjectsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<GetCreatedObjectsRequest>,
-  output: __S(7840, __c245, 0) as any as S.Schema<GetCreatedObjectsResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<GetCreatedObjectsRequest>,
+  output: __S(8288, __c259, 0) as any as S.Schema<GetCreatedObjectsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10063,7 +10316,7 @@ export const getCreatedObjectsAsServicePrincipal: API.OperationMethod<
   GetCreatedObjectsAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<GetCreatedObjectsAsServicePrincipalRequest>,
+  input: __S(8928, __c279, 0) as any as S.Schema<GetCreatedObjectsAsServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<GetCreatedObjectsAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -10081,8 +10334,8 @@ export const getCreatedObjectsCount: API.OperationMethod<
   GetCreatedObjectsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<GetCreatedObjectsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetCreatedObjectsCountResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<GetCreatedObjectsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetCreatedObjectsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10099,8 +10352,8 @@ export const getDelegatedPermissionClassifications: API.OperationMethod<
   GetDelegatedPermissionClassificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<GetDelegatedPermissionClassificationsRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<GetDelegatedPermissionClassificationsResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<GetDelegatedPermissionClassificationsRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<GetDelegatedPermissionClassificationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10117,8 +10370,8 @@ export const getDelegatedPermissionClassificationsCount: API.OperationMethod<
   GetDelegatedPermissionClassificationsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<GetDelegatedPermissionClassificationsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetDelegatedPermissionClassificationsCountResponse>,
+  input: __S(9024, __c282, 0) as any as S.Schema<GetDelegatedPermissionClassificationsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetDelegatedPermissionClassificationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10135,8 +10388,8 @@ export const getDirectories: API.OperationMethod<
   GetDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<GetDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<GetDirectoriesResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<GetDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<GetDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10153,14 +10406,32 @@ export const getDirectoriesCount: API.OperationMethod<
   GetDirectoriesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetDirectoriesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetDirectoriesCountResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetDirectoriesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetDirectoriesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDirectoriesCount",
+}));
+
+export type GetEffectiveGoverningPolicyError = MicrosoftGraphOpError;
+/** Get effectiveGoverningPolicy from servicePrincipals The highest-priority lifecycle policy that currently governs the identity. Supports $expand. */
+export const getEffectiveGoverningPolicy: API.OperationMethod<
+  GetEffectiveGoverningPolicyRequest,
+  GetEffectiveGoverningPolicyResponse,
+  GetEffectiveGoverningPolicyError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<GetEffectiveGoverningPolicyRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<GetEffectiveGoverningPolicyResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEffectiveGoverningPolicy",
 }));
 
 export type GetEndpointsError = MicrosoftGraphOpError;
@@ -10171,8 +10442,8 @@ export const getEndpoints: API.OperationMethod<
   GetEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<GetEndpointsRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<GetEndpointsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetEndpointsRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<GetEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10189,8 +10460,8 @@ export const getEndpointsCount: API.OperationMethod<
   GetEndpointsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<GetEndpointsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetEndpointsCountResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetEndpointsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetEndpointsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10207,8 +10478,8 @@ export const getFederatedIdentityCredentials: API.OperationMethod<
   GetFederatedIdentityCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<GetFederatedIdentityCredentialsRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<GetFederatedIdentityCredentialsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetFederatedIdentityCredentialsRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<GetFederatedIdentityCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10225,8 +10496,8 @@ export const getFederatedIdentityCredentialsCount: API.OperationMethod<
   GetFederatedIdentityCredentialsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetFederatedIdentityCredentialsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetFederatedIdentityCredentialsCountResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetFederatedIdentityCredentialsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetFederatedIdentityCredentialsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10243,8 +10514,8 @@ export const getHomeRealmDiscoveryPoliciesCount: API.OperationMethod<
   GetHomeRealmDiscoveryPoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetHomeRealmDiscoveryPoliciesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetHomeRealmDiscoveryPoliciesCountResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetHomeRealmDiscoveryPoliciesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetHomeRealmDiscoveryPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10261,8 +10532,8 @@ export const getJobs: API.OperationMethod<
   GetJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetJobsRequest>,
-  output: __S(5163, __c161, 11) as any as S.Schema<GetJobsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetJobsRequest>,
+  output: __S(5547, __c173, 11) as any as S.Schema<GetJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10279,14 +10550,32 @@ export const getJobsCount: API.OperationMethod<
   GetJobsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetJobsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetJobsCountResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetJobsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetJobsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetJobsCount",
+}));
+
+export type GetLifecycleError = MicrosoftGraphOpError;
+/** Get lifecycle from servicePrincipals The lifecycle policy state of the service principal. Read-only. */
+export const getLifecycle: API.OperationMethod<
+  GetLifecycleRequest,
+  GetLifecycleResponse,
+  GetLifecycleError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<GetLifecycleRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<GetLifecycleResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLifecycle",
 }));
 
 export type GetMemberGroupsError = MicrosoftGraphOpError;
@@ -10299,8 +10588,8 @@ export const getMemberGroups: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c15, 0) as any as S.Schema<GetMemberGroupsRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<GetMemberGroupsResponse>,
+    input: __S(768, __c24, 0) as any as S.Schema<GetMemberGroupsRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<GetMemberGroupsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -10327,8 +10616,8 @@ export const getMemberObjects: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<GetMemberObjectsRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<GetMemberObjectsResponse>,
+    input: __S(800, __c25, 0) as any as S.Schema<GetMemberObjectsRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<GetMemberObjectsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -10353,8 +10642,8 @@ export const getMemberOf: API.OperationMethod<
   GetMemberOfError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetMemberOfRequest>,
-  output: __S(7840, __c245, 0) as any as S.Schema<GetMemberOfResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetMemberOfRequest>,
+  output: __S(8288, __c259, 0) as any as S.Schema<GetMemberOfResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10371,8 +10660,8 @@ export const getMemberOfAsAdministrativeUnit: API.OperationMethod<
   GetMemberOfAsAdministrativeUnitError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetMemberOfAsAdministrativeUnitRequest>,
-  output: __S(5920, __c185, 0) as any as S.Schema<GetMemberOfAsAdministrativeUnitResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetMemberOfAsAdministrativeUnitRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<GetMemberOfAsAdministrativeUnitResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10389,8 +10678,8 @@ export const getMemberOfAsDirectoryRole: API.OperationMethod<
   GetMemberOfAsDirectoryRoleError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetMemberOfAsDirectoryRoleRequest>,
-  output: __S(7424, __c232, 0) as any as S.Schema<GetMemberOfAsDirectoryRoleResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetMemberOfAsDirectoryRoleRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<GetMemberOfAsDirectoryRoleResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10407,8 +10696,8 @@ export const getMemberOfAsGroup: API.OperationMethod<
   GetMemberOfAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetMemberOfAsGroupRequest>,
-  output: __S(8355, __c261, 3) as any as S.Schema<GetMemberOfAsGroupResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetMemberOfAsGroupRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<GetMemberOfAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10425,8 +10714,8 @@ export const getMemberOfCount: API.OperationMethod<
   GetMemberOfCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetMemberOfCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetMemberOfCountResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetMemberOfCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetMemberOfCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10443,8 +10732,8 @@ export const getOauth2PermissionGrants: API.OperationMethod<
   GetOauth2PermissionGrantsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetOauth2PermissionGrantsRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<GetOauth2PermissionGrantsResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetOauth2PermissionGrantsRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetOauth2PermissionGrantsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10461,8 +10750,8 @@ export const getOauth2PermissionGrantsCount: API.OperationMethod<
   GetOauth2PermissionGrantsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetOauth2PermissionGrantsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetOauth2PermissionGrantsCountResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetOauth2PermissionGrantsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetOauth2PermissionGrantsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10479,8 +10768,8 @@ export const getOwnedObjects: API.OperationMethod<
   GetOwnedObjectsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetOwnedObjectsRequest>,
-  output: __S(7840, __c245, 0) as any as S.Schema<GetOwnedObjectsResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetOwnedObjectsRequest>,
+  output: __S(8288, __c259, 0) as any as S.Schema<GetOwnedObjectsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10497,8 +10786,8 @@ export const getOwnedObjectsAsApplication: API.OperationMethod<
   GetOwnedObjectsAsApplicationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetOwnedObjectsAsApplicationRequest>,
-  output: __S(6516, __c203, 20) as any as S.Schema<GetOwnedObjectsAsApplicationResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetOwnedObjectsAsApplicationRequest>,
+  output: __S(6804, __c212, 20) as any as S.Schema<GetOwnedObjectsAsApplicationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10515,8 +10804,8 @@ export const getOwnedObjectsAsAppRoleAssignment: API.OperationMethod<
   GetOwnedObjectsAsAppRoleAssignmentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetOwnedObjectsAsAppRoleAssignmentRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<GetOwnedObjectsAsAppRoleAssignmentResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetOwnedObjectsAsAppRoleAssignmentRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<GetOwnedObjectsAsAppRoleAssignmentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10533,8 +10822,8 @@ export const getOwnedObjectsAsEndpoint: API.OperationMethod<
   GetOwnedObjectsAsEndpointError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetOwnedObjectsAsEndpointRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<GetOwnedObjectsAsEndpointResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetOwnedObjectsAsEndpointRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<GetOwnedObjectsAsEndpointResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10551,8 +10840,8 @@ export const getOwnedObjectsAsGroup: API.OperationMethod<
   GetOwnedObjectsAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetOwnedObjectsAsGroupRequest>,
-  output: __S(8355, __c261, 3) as any as S.Schema<GetOwnedObjectsAsGroupResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetOwnedObjectsAsGroupRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<GetOwnedObjectsAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10569,7 +10858,7 @@ export const getOwnedObjectsAsServicePrincipal: API.OperationMethod<
   GetOwnedObjectsAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetOwnedObjectsAsServicePrincipalRequest>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetOwnedObjectsAsServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<GetOwnedObjectsAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -10587,8 +10876,8 @@ export const getOwnedObjectsCount: API.OperationMethod<
   GetOwnedObjectsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetOwnedObjectsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetOwnedObjectsCountResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetOwnedObjectsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetOwnedObjectsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10605,8 +10894,8 @@ export const getOwnersAsAppRoleAssignment: API.OperationMethod<
   GetOwnersAsAppRoleAssignmentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetOwnersAsAppRoleAssignmentRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<GetOwnersAsAppRoleAssignmentResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetOwnersAsAppRoleAssignmentRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<GetOwnersAsAppRoleAssignmentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10623,8 +10912,8 @@ export const getOwnersAsEndpoint: API.OperationMethod<
   GetOwnersAsEndpointError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetOwnersAsEndpointRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<GetOwnersAsEndpointResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetOwnersAsEndpointRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<GetOwnersAsEndpointResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10641,7 +10930,7 @@ export const getOwnersAsServicePrincipal: API.OperationMethod<
   GetOwnersAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetOwnersAsServicePrincipalRequest>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetOwnersAsServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<GetOwnersAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -10659,8 +10948,8 @@ export const getOwnersAsUser: API.OperationMethod<
   GetOwnersAsUserError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetOwnersAsUserRequest>,
-  output: __S(723, __c22, 19) as any as S.Schema<GetOwnersAsUserResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetOwnersAsUserRequest>,
+  output: __S(755, __c23, 19) as any as S.Schema<GetOwnersAsUserResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10677,8 +10966,8 @@ export const getOwnersCount: API.OperationMethod<
   GetOwnersCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetOwnersCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetOwnersCountResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetOwnersCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetOwnersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10695,8 +10984,8 @@ export const getRemoteDesktopSecurityConfiguration: API.OperationMethod<
   GetRemoteDesktopSecurityConfigurationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetRemoteDesktopSecurityConfigurationRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<GetRemoteDesktopSecurityConfigurationResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetRemoteDesktopSecurityConfigurationRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<GetRemoteDesktopSecurityConfigurationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10713,8 +11002,8 @@ export const getSchema: API.OperationMethod<
   GetSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetSchemaRequest>,
-  output: __S(1454, __c45, 14) as any as S.Schema<GetSchemaResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetSchemaRequest>,
+  output: __S(1710, __c53, 14) as any as S.Schema<GetSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10731,8 +11020,8 @@ export const getSchemaDirectories: API.OperationMethod<
   GetSchemaDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetSchemaDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<GetSchemaDirectoriesResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetSchemaDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<GetSchemaDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10749,8 +11038,8 @@ export const getSchemaDirectoriesCount: API.OperationMethod<
   GetSchemaDirectoriesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetSchemaDirectoriesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetSchemaDirectoriesCountResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetSchemaDirectoriesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetSchemaDirectoriesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10767,8 +11056,8 @@ export const getSecretsCount: API.OperationMethod<
   GetSecretsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetSecretsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetSecretsCountResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetSecretsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetSecretsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10785,7 +11074,7 @@ export const getServicePrincipal: API.OperationMethod<
   GetServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetServicePrincipalRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<GetServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -10803,7 +11092,7 @@ export const getServicePrincipalByAppId: API.OperationMethod<
   GetServicePrincipalByAppIdError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetServicePrincipalByAppIdRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetServicePrincipalByAppIdRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<GetServicePrincipalByAppIdResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -10821,8 +11110,8 @@ export const getSynchronization: API.OperationMethod<
   GetSynchronizationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetSynchronizationRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<GetSynchronizationResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetSynchronizationRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<GetSynchronizationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10839,8 +11128,8 @@ export const getTargetDeviceGroups: API.OperationMethod<
   GetTargetDeviceGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetTargetDeviceGroupsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GetTargetDeviceGroupsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetTargetDeviceGroupsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GetTargetDeviceGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10857,8 +11146,8 @@ export const getTargetDeviceGroupsCount: API.OperationMethod<
   GetTargetDeviceGroupsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetTargetDeviceGroupsCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetTargetDeviceGroupsCountResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetTargetDeviceGroupsCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetTargetDeviceGroupsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10875,8 +11164,8 @@ export const getTemplates: API.OperationMethod<
   GetTemplatesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetTemplatesRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<GetTemplatesResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetTemplatesRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<GetTemplatesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10893,8 +11182,8 @@ export const getTemplatesCount: API.OperationMethod<
   GetTemplatesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetTemplatesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetTemplatesCountResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetTemplatesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetTemplatesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10911,8 +11200,8 @@ export const getTemplatesSchema: API.OperationMethod<
   GetTemplatesSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetTemplatesSchemaRequest>,
-  output: __S(1454, __c45, 14) as any as S.Schema<GetTemplatesSchemaResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetTemplatesSchemaRequest>,
+  output: __S(1710, __c53, 14) as any as S.Schema<GetTemplatesSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10929,8 +11218,8 @@ export const getTokenIssuancePoliciesCount: API.OperationMethod<
   GetTokenIssuancePoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetTokenIssuancePoliciesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetTokenIssuancePoliciesCountResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetTokenIssuancePoliciesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetTokenIssuancePoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10947,8 +11236,8 @@ export const getTokenLifetimePoliciesCount: API.OperationMethod<
   GetTokenLifetimePoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetTokenLifetimePoliciesCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetTokenLifetimePoliciesCountResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetTokenLifetimePoliciesCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetTokenLifetimePoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10965,8 +11254,8 @@ export const getTransitiveMemberOf: API.OperationMethod<
   GetTransitiveMemberOfError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetTransitiveMemberOfRequest>,
-  output: __S(7840, __c245, 0) as any as S.Schema<GetTransitiveMemberOfResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetTransitiveMemberOfRequest>,
+  output: __S(8288, __c259, 0) as any as S.Schema<GetTransitiveMemberOfResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10983,10 +11272,10 @@ export const getTransitiveMemberOfAsAdministrativeUnit: API.OperationMethod<
   GetTransitiveMemberOfAsAdministrativeUnitError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetTransitiveMemberOfAsAdministrativeUnitRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetTransitiveMemberOfAsAdministrativeUnitRequest>,
   output: __S(
-    5920,
-    __c185,
+    6208,
+    __c194,
     0,
   ) as any as S.Schema<GetTransitiveMemberOfAsAdministrativeUnitResponse>,
   errors: [],
@@ -11005,8 +11294,8 @@ export const getTransitiveMemberOfAsDirectoryRole: API.OperationMethod<
   GetTransitiveMemberOfAsDirectoryRoleError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetTransitiveMemberOfAsDirectoryRoleRequest>,
-  output: __S(7424, __c232, 0) as any as S.Schema<GetTransitiveMemberOfAsDirectoryRoleResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetTransitiveMemberOfAsDirectoryRoleRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<GetTransitiveMemberOfAsDirectoryRoleResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -11023,8 +11312,8 @@ export const getTransitiveMemberOfAsGroup: API.OperationMethod<
   GetTransitiveMemberOfAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetTransitiveMemberOfAsGroupRequest>,
-  output: __S(8355, __c261, 3) as any as S.Schema<GetTransitiveMemberOfAsGroupResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetTransitiveMemberOfAsGroupRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<GetTransitiveMemberOfAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -11041,8 +11330,8 @@ export const getTransitiveMemberOfCount: API.OperationMethod<
   GetTransitiveMemberOfCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetTransitiveMemberOfCountRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetTransitiveMemberOfCountResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetTransitiveMemberOfCountRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<GetTransitiveMemberOfCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -11061,8 +11350,8 @@ export const listAppManagementPolicies: API.PaginatedOperationMethod<
   AppManagementPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2144, __c67, 0) as any as S.Schema<ListAppManagementPoliciesRequest>,
-    output: __S(2146, __c67, 2) as any as S.Schema<ListAppManagementPoliciesResponse>,
+    input: __S(2400, __c75, 0) as any as S.Schema<ListAppManagementPoliciesRequest>,
+    output: __S(2402, __c75, 2) as any as S.Schema<ListAppManagementPoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11090,8 +11379,8 @@ export const listAppRoleAssignedTo: API.PaginatedOperationMethod<
   AppRoleAssignment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2176, __c68, 0) as any as S.Schema<ListAppRoleAssignedToRequest>,
-    output: __S(6913, __c216, 1) as any as S.Schema<ListAppRoleAssignedToResponse>,
+    input: __S(2432, __c76, 0) as any as S.Schema<ListAppRoleAssignedToRequest>,
+    output: __S(7201, __c225, 1) as any as S.Schema<ListAppRoleAssignedToResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11119,8 +11408,8 @@ export const listAppRoleAssignments: API.PaginatedOperationMethod<
   AppRoleAssignment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2208, __c69, 0) as any as S.Schema<ListAppRoleAssignmentsRequest>,
-    output: __S(6913, __c216, 1) as any as S.Schema<ListAppRoleAssignmentsResponse>,
+    input: __S(2464, __c77, 0) as any as S.Schema<ListAppRoleAssignmentsRequest>,
+    output: __S(7201, __c225, 1) as any as S.Schema<ListAppRoleAssignmentsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11148,8 +11437,8 @@ export const listApprovedClientApps: API.PaginatedOperationMethod<
   ApprovedClientApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2240, __c70, 0) as any as S.Schema<ListApprovedClientAppsRequest>,
-    output: __S(2273, __c71, 1) as any as S.Schema<ListApprovedClientAppsResponse>,
+    input: __S(2496, __c78, 0) as any as S.Schema<ListApprovedClientAppsRequest>,
+    output: __S(2529, __c79, 1) as any as S.Schema<ListApprovedClientAppsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11177,14 +11466,43 @@ export const listClaimsMappingPolicies: API.PaginatedOperationMethod<
   ClaimsMappingPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2304, __c72, 0) as any as S.Schema<ListClaimsMappingPoliciesRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListClaimsMappingPoliciesResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ListClaimsMappingPoliciesRequest>,
+    output: __S(2594, __c81, 2) as any as S.Schema<ListClaimsMappingPoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListClaimsMappingPolicies",
+    pagination: {
+      mode: "cursor",
+      inputToken: "nextLink",
+      outputToken: "odataNextLink",
+      items: "value",
+      pageSize: "top",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListComplianceIssuesError = MicrosoftGraphOpError;
+/** Get complianceIssues from servicePrincipals The collection of compliance issues that describe why the identity is currently non-compliant with its governing policy. */
+export const listComplianceIssues: API.PaginatedOperationMethod<
+  ListComplianceIssuesRequest,
+  ListComplianceIssuesResponse,
+  ListComplianceIssuesError,
+  MicrosoftGraphOpContext,
+  IdentityGovernanceComplianceIssue
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2624, __c82, 0) as any as S.Schema<ListComplianceIssuesRequest>,
+    output: __S(2626, __c82, 2) as any as S.Schema<ListComplianceIssuesResponse>,
+    errors: [],
+    serviceErrors: MicrosoftGraphServiceErrors,
+    protocol: MicrosoftGraphProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListComplianceIssues",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -11206,8 +11524,8 @@ export const listCreatedObjects: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<ListCreatedObjectsRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<ListCreatedObjectsResponse>,
+    input: __S(2656, __c83, 0) as any as S.Schema<ListCreatedObjectsRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<ListCreatedObjectsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11235,7 +11553,7 @@ export const listCreatedObjectsAsServicePrincipal: API.PaginatedOperationMethod<
   ServicePrincipal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2432, __c76, 0) as any as S.Schema<ListCreatedObjectsAsServicePrincipalRequest>,
+    input: __S(2688, __c84, 0) as any as S.Schema<ListCreatedObjectsAsServicePrincipalRequest>,
     output: __S(256, __c8, 0) as any as S.Schema<ListCreatedObjectsAsServicePrincipalResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
@@ -11264,8 +11582,8 @@ export const listDelegatedPermissionClassifications: API.PaginatedOperationMetho
   DelegatedPermissionClassification
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2464, __c77, 0) as any as S.Schema<ListDelegatedPermissionClassificationsRequest>,
-    output: __S(2466, __c77, 2) as any as S.Schema<ListDelegatedPermissionClassificationsResponse>,
+    input: __S(2720, __c85, 0) as any as S.Schema<ListDelegatedPermissionClassificationsRequest>,
+    output: __S(2722, __c85, 2) as any as S.Schema<ListDelegatedPermissionClassificationsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11293,8 +11611,8 @@ export const listDirectories: API.PaginatedOperationMethod<
   DirectoryDefinition
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2496, __c78, 0) as any as S.Schema<ListDirectoriesRequest>,
-    output: __S(2529, __c79, 1) as any as S.Schema<ListDirectoriesResponse>,
+    input: __S(2784, __c87, 0) as any as S.Schema<ListDirectoriesRequest>,
+    output: __S(2817, __c88, 1) as any as S.Schema<ListDirectoriesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11322,8 +11640,8 @@ export const listEndpoints: API.PaginatedOperationMethod<
   Endpoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2560, __c80, 0) as any as S.Schema<ListEndpointsRequest>,
-    output: __S(7937, __c248, 1) as any as S.Schema<ListEndpointsResponse>,
+    input: __S(2848, __c89, 0) as any as S.Schema<ListEndpointsRequest>,
+    output: __S(8161, __c255, 1) as any as S.Schema<ListEndpointsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11351,8 +11669,8 @@ export const listFederatedIdentityCredentials: API.PaginatedOperationMethod<
   FederatedIdentityCredential
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2592, __c81, 0) as any as S.Schema<ListFederatedIdentityCredentialsRequest>,
-    output: __S(2594, __c81, 2) as any as S.Schema<ListFederatedIdentityCredentialsResponse>,
+    input: __S(2880, __c90, 0) as any as S.Schema<ListFederatedIdentityCredentialsRequest>,
+    output: __S(2882, __c90, 2) as any as S.Schema<ListFederatedIdentityCredentialsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11380,8 +11698,8 @@ export const listHomeRealmDiscoveryPolicies: API.PaginatedOperationMethod<
   HomeRealmDiscoveryPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2624, __c82, 0) as any as S.Schema<ListHomeRealmDiscoveryPoliciesRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListHomeRealmDiscoveryPoliciesResponse>,
+    input: __S(2912, __c91, 0) as any as S.Schema<ListHomeRealmDiscoveryPoliciesRequest>,
+    output: __S(2594, __c81, 2) as any as S.Schema<ListHomeRealmDiscoveryPoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11409,8 +11727,8 @@ export const listJobs: API.PaginatedOperationMethod<
   SynchronizationJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2656, __c83, 0) as any as S.Schema<ListJobsRequest>,
-    output: __S(2658, __c83, 2) as any as S.Schema<ListJobsResponse>,
+    input: __S(2944, __c92, 0) as any as S.Schema<ListJobsRequest>,
+    output: __S(2946, __c92, 2) as any as S.Schema<ListJobsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11438,8 +11756,8 @@ export const listMemberOf: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2688, __c84, 0) as any as S.Schema<ListMemberOfRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<ListMemberOfResponse>,
+    input: __S(2976, __c93, 0) as any as S.Schema<ListMemberOfRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<ListMemberOfResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11467,8 +11785,8 @@ export const listOauth2PermissionGrants: API.PaginatedOperationMethod<
   OAuth2PermissionGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2720, __c85, 0) as any as S.Schema<ListOauth2PermissionGrantsRequest>,
-    output: __S(2722, __c85, 2) as any as S.Schema<ListOauth2PermissionGrantsResponse>,
+    input: __S(3008, __c94, 0) as any as S.Schema<ListOauth2PermissionGrantsRequest>,
+    output: __S(3010, __c94, 2) as any as S.Schema<ListOauth2PermissionGrantsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11496,8 +11814,8 @@ export const listOwnedObjects: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2816, __c88, 0) as any as S.Schema<ListOwnedObjectsRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<ListOwnedObjectsResponse>,
+    input: __S(3040, __c95, 0) as any as S.Schema<ListOwnedObjectsRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<ListOwnedObjectsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11525,8 +11843,8 @@ export const listOwnedObjectsAsAppRoleAssignment: API.PaginatedOperationMethod<
   AppRoleAssignment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2848, __c89, 0) as any as S.Schema<ListOwnedObjectsAsAppRoleAssignmentRequest>,
-    output: __S(6913, __c216, 1) as any as S.Schema<ListOwnedObjectsAsAppRoleAssignmentResponse>,
+    input: __S(3072, __c96, 0) as any as S.Schema<ListOwnedObjectsAsAppRoleAssignmentRequest>,
+    output: __S(7201, __c225, 1) as any as S.Schema<ListOwnedObjectsAsAppRoleAssignmentResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11554,8 +11872,8 @@ export const listOwnedObjectsAsEndpoint: API.PaginatedOperationMethod<
   Endpoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2880, __c90, 0) as any as S.Schema<ListOwnedObjectsAsEndpointRequest>,
-    output: __S(7937, __c248, 1) as any as S.Schema<ListOwnedObjectsAsEndpointResponse>,
+    input: __S(3104, __c97, 0) as any as S.Schema<ListOwnedObjectsAsEndpointRequest>,
+    output: __S(8161, __c255, 1) as any as S.Schema<ListOwnedObjectsAsEndpointResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11583,8 +11901,8 @@ export const listOwnedObjectsAsGroup: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2912, __c91, 0) as any as S.Schema<ListOwnedObjectsAsGroupRequest>,
-    output: __S(8417, __c263, 1) as any as S.Schema<ListOwnedObjectsAsGroupResponse>,
+    input: __S(3200, __c100, 0) as any as S.Schema<ListOwnedObjectsAsGroupRequest>,
+    output: __S(8737, __c273, 1) as any as S.Schema<ListOwnedObjectsAsGroupResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11612,7 +11930,7 @@ export const listOwnedObjectsAsServicePrincipal: API.PaginatedOperationMethod<
   ServicePrincipal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2944, __c92, 0) as any as S.Schema<ListOwnedObjectsAsServicePrincipalRequest>,
+    input: __S(3232, __c101, 0) as any as S.Schema<ListOwnedObjectsAsServicePrincipalRequest>,
     output: __S(256, __c8, 0) as any as S.Schema<ListOwnedObjectsAsServicePrincipalResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
@@ -11641,8 +11959,8 @@ export const listOwners: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2976, __c93, 0) as any as S.Schema<ListOwnersRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<ListOwnersResponse>,
+    input: __S(3264, __c102, 0) as any as S.Schema<ListOwnersRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<ListOwnersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11670,8 +11988,8 @@ export const listRefClaimsMappingPolicies: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c94, 0) as any as S.Schema<ListRefClaimsMappingPoliciesRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<ListRefClaimsMappingPoliciesResponse>,
+    input: __S(3296, __c103, 0) as any as S.Schema<ListRefClaimsMappingPoliciesRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<ListRefClaimsMappingPoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11699,8 +12017,8 @@ export const listRefHomeRealmDiscoveryPolicies: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3040, __c95, 0) as any as S.Schema<ListRefHomeRealmDiscoveryPoliciesRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<ListRefHomeRealmDiscoveryPoliciesResponse>,
+    input: __S(3328, __c104, 0) as any as S.Schema<ListRefHomeRealmDiscoveryPoliciesRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<ListRefHomeRealmDiscoveryPoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11728,8 +12046,8 @@ export const listRefOwners: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3072, __c96, 0) as any as S.Schema<ListRefOwnersRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<ListRefOwnersResponse>,
+    input: __S(3360, __c105, 0) as any as S.Schema<ListRefOwnersRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<ListRefOwnersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11757,8 +12075,8 @@ export const listRefTokenIssuancePolicies: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3104, __c97, 0) as any as S.Schema<ListRefTokenIssuancePoliciesRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<ListRefTokenIssuancePoliciesResponse>,
+    input: __S(3392, __c106, 0) as any as S.Schema<ListRefTokenIssuancePoliciesRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<ListRefTokenIssuancePoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11786,8 +12104,8 @@ export const listRefTokenLifetimePolicies: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3200, __c100, 0) as any as S.Schema<ListRefTokenLifetimePoliciesRequest>,
-    output: __S(1120, __c35, 0) as any as S.Schema<ListRefTokenLifetimePoliciesResponse>,
+    input: __S(3424, __c107, 0) as any as S.Schema<ListRefTokenLifetimePoliciesRequest>,
+    output: __S(1504, __c47, 0) as any as S.Schema<ListRefTokenLifetimePoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11815,8 +12133,8 @@ export const listSchemaDirectories: API.PaginatedOperationMethod<
   DirectoryDefinition
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3232, __c101, 0) as any as S.Schema<ListSchemaDirectoriesRequest>,
-    output: __S(2529, __c79, 1) as any as S.Schema<ListSchemaDirectoriesResponse>,
+    input: __S(3456, __c108, 0) as any as S.Schema<ListSchemaDirectoriesRequest>,
+    output: __S(2817, __c88, 1) as any as S.Schema<ListSchemaDirectoriesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11844,7 +12162,7 @@ export const listServicePrincipal: API.PaginatedOperationMethod<
   ServicePrincipal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3264, __c102, 0) as any as S.Schema<ListServicePrincipalRequest>,
+    input: __S(3488, __c109, 0) as any as S.Schema<ListServicePrincipalRequest>,
     output: __S(256, __c8, 0) as any as S.Schema<ListServicePrincipalResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
@@ -11873,8 +12191,8 @@ export const listTargetDeviceGroups: API.PaginatedOperationMethod<
   TargetDeviceGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3296, __c103, 0) as any as S.Schema<ListTargetDeviceGroupsRequest>,
-    output: __S(2273, __c71, 1) as any as S.Schema<ListTargetDeviceGroupsResponse>,
+    input: __S(3584, __c112, 0) as any as S.Schema<ListTargetDeviceGroupsRequest>,
+    output: __S(2529, __c79, 1) as any as S.Schema<ListTargetDeviceGroupsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11902,8 +12220,8 @@ export const listTemplates: API.PaginatedOperationMethod<
   SynchronizationTemplate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3328, __c104, 0) as any as S.Schema<ListTemplatesRequest>,
-    output: __S(3330, __c104, 2) as any as S.Schema<ListTemplatesResponse>,
+    input: __S(3616, __c113, 0) as any as S.Schema<ListTemplatesRequest>,
+    output: __S(3618, __c113, 2) as any as S.Schema<ListTemplatesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11931,8 +12249,8 @@ export const listTokenIssuancePolicies: API.PaginatedOperationMethod<
   TokenIssuancePolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3360, __c105, 0) as any as S.Schema<ListTokenIssuancePoliciesRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListTokenIssuancePoliciesResponse>,
+    input: __S(3648, __c114, 0) as any as S.Schema<ListTokenIssuancePoliciesRequest>,
+    output: __S(2594, __c81, 2) as any as S.Schema<ListTokenIssuancePoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11960,8 +12278,8 @@ export const listTokenLifetimePolicies: API.PaginatedOperationMethod<
   TokenLifetimePolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3392, __c106, 0) as any as S.Schema<ListTokenLifetimePoliciesRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListTokenLifetimePoliciesResponse>,
+    input: __S(3680, __c115, 0) as any as S.Schema<ListTokenLifetimePoliciesRequest>,
+    output: __S(2594, __c81, 2) as any as S.Schema<ListTokenLifetimePoliciesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -11989,8 +12307,8 @@ export const listTransitiveMemberOf: API.PaginatedOperationMethod<
   DirectoryObject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3424, __c107, 0) as any as S.Schema<ListTransitiveMemberOfRequest>,
-    output: __S(7809, __c244, 1) as any as S.Schema<ListTransitiveMemberOfResponse>,
+    input: __S(3712, __c116, 0) as any as S.Schema<ListTransitiveMemberOfRequest>,
+    output: __S(8257, __c258, 1) as any as S.Schema<ListTransitiveMemberOfResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -12019,13 +12337,13 @@ export const listTransitiveMemberOfAsAdministrativeUnit: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      3456,
-      __c108,
+      3744,
+      __c117,
       0,
     ) as any as S.Schema<ListTransitiveMemberOfAsAdministrativeUnitRequest>,
     output: __S(
-      5953,
-      __c186,
+      6241,
+      __c195,
       1,
     ) as any as S.Schema<ListTransitiveMemberOfAsAdministrativeUnitResponse>,
     errors: [],
@@ -12055,8 +12373,8 @@ export const listTransitiveMemberOfAsDirectoryRole: API.PaginatedOperationMethod
   DirectoryRole
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3488, __c109, 0) as any as S.Schema<ListTransitiveMemberOfAsDirectoryRoleRequest>,
-    output: __S(7457, __c233, 1) as any as S.Schema<ListTransitiveMemberOfAsDirectoryRoleResponse>,
+    input: __S(3776, __c118, 0) as any as S.Schema<ListTransitiveMemberOfAsDirectoryRoleRequest>,
+    output: __S(7745, __c242, 1) as any as S.Schema<ListTransitiveMemberOfAsDirectoryRoleResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -12084,8 +12402,8 @@ export const listTransitiveMemberOfAsGroup: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3648, __c114, 0) as any as S.Schema<ListTransitiveMemberOfAsGroupRequest>,
-    output: __S(8417, __c263, 1) as any as S.Schema<ListTransitiveMemberOfAsGroupResponse>,
+    input: __S(3808, __c119, 0) as any as S.Schema<ListTransitiveMemberOfAsGroupRequest>,
+    output: __S(8737, __c273, 1) as any as S.Schema<ListTransitiveMemberOfAsGroupResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -12111,8 +12429,8 @@ export const ownedObjectsGetCountAsAppRoleAssignment: API.OperationMethod<
   OwnedObjectsGetCountAsAppRoleAssignmentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<OwnedObjectsGetCountAsAppRoleAssignmentRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<OwnedObjectsGetCountAsAppRoleAssignmentResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<OwnedObjectsGetCountAsAppRoleAssignmentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<OwnedObjectsGetCountAsAppRoleAssignmentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12129,8 +12447,8 @@ export const ownedObjectsGetCountAsEndpoint: API.OperationMethod<
   OwnedObjectsGetCountAsEndpointError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<OwnedObjectsGetCountAsEndpointRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<OwnedObjectsGetCountAsEndpointResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<OwnedObjectsGetCountAsEndpointRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<OwnedObjectsGetCountAsEndpointResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12147,8 +12465,8 @@ export const ownedObjectsGetCountAsGroup: API.OperationMethod<
   OwnedObjectsGetCountAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<OwnedObjectsGetCountAsGroupRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<OwnedObjectsGetCountAsGroupResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<OwnedObjectsGetCountAsGroupRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<OwnedObjectsGetCountAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12165,8 +12483,8 @@ export const ownedObjectsGetCountAsServicePrincipal: API.OperationMethod<
   OwnedObjectsGetCountAsServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<OwnedObjectsGetCountAsServicePrincipalRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<OwnedObjectsGetCountAsServicePrincipalResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<OwnedObjectsGetCountAsServicePrincipalRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<OwnedObjectsGetCountAsServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12183,8 +12501,8 @@ export const parseExpression: API.OperationMethod<
   ParseExpressionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ParseExpressionRequest>,
-  output: __S(3848, __c120, 8) as any as S.Schema<ParseExpressionResponse2>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ParseExpressionRequest>,
+  output: __S(4136, __c129, 8) as any as S.Schema<ParseExpressionResponse2>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12201,8 +12519,8 @@ export const pause: API.OperationMethod<
   PauseError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<PauseRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<PauseResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<PauseRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<PauseResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12219,8 +12537,8 @@ export const provisionOnDemand: API.OperationMethod<
   ProvisionOnDemandError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3910, __c122, 6) as any as S.Schema<ProvisionOnDemandRequest>,
-  output: __S(6368, __c199, 0) as any as S.Schema<StringKeyStringValuePair>,
+  input: __S(4198, __c131, 6) as any as S.Schema<ProvisionOnDemandRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<StringKeyStringValuePair>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12237,8 +12555,8 @@ export const removeKey: API.OperationMethod<
   RemoveKeyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RemoveKeyRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<RemoveKeyResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<RemoveKeyRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<RemoveKeyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12255,8 +12573,8 @@ export const removePassword: API.OperationMethod<
   RemovePasswordError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<RemovePasswordRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<RemovePasswordResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<RemovePasswordRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<RemovePasswordResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12273,8 +12591,8 @@ export const restart: API.OperationMethod<
   RestartError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4033, __c126, 1) as any as S.Schema<RestartRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<RestartResponse>,
+  input: __S(4289, __c134, 1) as any as S.Schema<RestartRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<RestartResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12291,8 +12609,8 @@ export const restore: API.OperationMethod<
   RestoreError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<RestoreRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<RestoreResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<RestoreRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<RestoreResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12311,8 +12629,8 @@ export const schemaFilterOperators: API.PaginatedOperationMethod<
   FilterOperatorSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4096, __c128, 0) as any as S.Schema<SchemaFilterOperatorsRequest>,
-    output: __S(7171, __c224, 3) as any as S.Schema<SchemaFilterOperatorsResponse>,
+    input: __S(4352, __c136, 0) as any as S.Schema<SchemaFilterOperatorsRequest>,
+    output: __S(7523, __c235, 3) as any as S.Schema<SchemaFilterOperatorsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -12340,8 +12658,8 @@ export const schemaFunctions: API.PaginatedOperationMethod<
   AttributeMappingFunctionSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4128, __c129, 0) as any as S.Schema<SchemaFunctionsRequest>,
-    output: __S(7236, __c226, 4) as any as S.Schema<SchemaFunctionsResponse>,
+    input: __S(4448, __c139, 0) as any as S.Schema<SchemaFunctionsRequest>,
+    output: __S(7588, __c237, 4) as any as S.Schema<SchemaFunctionsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -12367,8 +12685,8 @@ export const schemaParseExpression: API.OperationMethod<
   SchemaParseExpressionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<SchemaParseExpressionRequest>,
-  output: __S(3848, __c120, 8) as any as S.Schema<SchemaParseExpressionResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<SchemaParseExpressionRequest>,
+  output: __S(4136, __c129, 8) as any as S.Schema<SchemaParseExpressionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12385,8 +12703,8 @@ export const setSecrets: API.OperationMethod<
   SetSecretsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<SetSecretsRequest>,
-  output: __S(4193, __c131, 1) as any as S.Schema<SetSecretsResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<SetSecretsRequest>,
+  output: __S(4513, __c141, 1) as any as S.Schema<SetSecretsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12403,8 +12721,8 @@ export const setSynchronization: API.OperationMethod<
   SetSynchronizationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<SetSynchronizationRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<SetSynchronizationResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<SetSynchronizationRequest>,
+  output: __S(1920, __c60, 0) as any as S.Schema<SetSynchronizationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12421,8 +12739,8 @@ export const start: API.OperationMethod<
   StartError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<StartRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<StartResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<StartRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<StartResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12439,8 +12757,8 @@ export const synchronizationJobValidateCredentials: API.OperationMethod<
   SynchronizationJobValidateCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<SynchronizationJobValidateCredentialsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<SynchronizationJobValidateCredentialsResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<SynchronizationJobValidateCredentialsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<SynchronizationJobValidateCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12458,13 +12776,13 @@ export const transitiveMemberOfGetCountAsAdministrativeUnit: API.OperationMethod
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4320,
-    __c135,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<TransitiveMemberOfGetCountAsAdministrativeUnitRequest>,
   output: __S(
-    64,
-    __c2,
+    32,
+    __c1,
     0,
   ) as any as S.Schema<TransitiveMemberOfGetCountAsAdministrativeUnitResponse>,
   errors: [],
@@ -12483,8 +12801,8 @@ export const transitiveMemberOfGetCountAsDirectoryRole: API.OperationMethod<
   TransitiveMemberOfGetCountAsDirectoryRoleError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<TransitiveMemberOfGetCountAsDirectoryRoleRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<TransitiveMemberOfGetCountAsDirectoryRoleResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<TransitiveMemberOfGetCountAsDirectoryRoleRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<TransitiveMemberOfGetCountAsDirectoryRoleResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12501,8 +12819,8 @@ export const transitiveMemberOfGetCountAsGroup: API.OperationMethod<
   TransitiveMemberOfGetCountAsGroupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<TransitiveMemberOfGetCountAsGroupRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<TransitiveMemberOfGetCountAsGroupResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<TransitiveMemberOfGetCountAsGroupRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<TransitiveMemberOfGetCountAsGroupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12519,8 +12837,8 @@ export const updateAppRoleAssignedTo: API.OperationMethod<
   UpdateAppRoleAssignedToError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<UpdateAppRoleAssignedToRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<UpdateAppRoleAssignedToResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<UpdateAppRoleAssignedToRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<UpdateAppRoleAssignedToResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12537,8 +12855,8 @@ export const updateAppRoleAssignments: API.OperationMethod<
   UpdateAppRoleAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<UpdateAppRoleAssignmentsRequest>,
-  output: __S(6880, __c215, 0) as any as S.Schema<UpdateAppRoleAssignmentsResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<UpdateAppRoleAssignmentsRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<UpdateAppRoleAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12555,8 +12873,8 @@ export const updateApprovedClientApps: API.OperationMethod<
   UpdateApprovedClientAppsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<UpdateApprovedClientAppsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UpdateApprovedClientAppsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<UpdateApprovedClientAppsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<UpdateApprovedClientAppsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12573,8 +12891,8 @@ export const updateBulkUpload: API.OperationMethod<
   UpdateBulkUploadError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<UpdateBulkUploadRequest>,
-  output: __S(7712, __c241, 0) as any as S.Schema<UpdateBulkUploadResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<UpdateBulkUploadRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<UpdateBulkUploadResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12591,8 +12909,8 @@ export const updateBulkUploadContent: API.OperationMethod<
   UpdateBulkUploadContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<UpdateBulkUploadContentRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<UpdateBulkUploadContentResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<UpdateBulkUploadContentRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<UpdateBulkUploadContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12609,8 +12927,8 @@ export const updateByName: API.OperationMethod<
   UpdateByNameError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<UpdateByNameRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<UpdateByNameResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<UpdateByNameRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<UpdateByNameResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12627,8 +12945,8 @@ export const updateDelegatedPermissionClassifications: API.OperationMethod<
   UpdateDelegatedPermissionClassificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<UpdateDelegatedPermissionClassificationsRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<UpdateDelegatedPermissionClassificationsResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<UpdateDelegatedPermissionClassificationsRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<UpdateDelegatedPermissionClassificationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12645,8 +12963,8 @@ export const updateDirectories: API.OperationMethod<
   UpdateDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<UpdateDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<UpdateDirectoriesResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<UpdateDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<UpdateDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12663,8 +12981,8 @@ export const updateEndpoints: API.OperationMethod<
   UpdateEndpointsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<UpdateEndpointsRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<UpdateEndpointsResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<UpdateEndpointsRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<UpdateEndpointsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12681,8 +12999,8 @@ export const updateFederatedIdentityCredentials: API.OperationMethod<
   UpdateFederatedIdentityCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<UpdateFederatedIdentityCredentialsRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<UpdateFederatedIdentityCredentialsResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<UpdateFederatedIdentityCredentialsRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<UpdateFederatedIdentityCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12699,14 +13017,32 @@ export const updateJobs: API.OperationMethod<
   UpdateJobsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<UpdateJobsRequest>,
-  output: __S(5163, __c161, 11) as any as S.Schema<UpdateJobsResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<UpdateJobsRequest>,
+  output: __S(5547, __c173, 11) as any as S.Schema<UpdateJobsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateJobs",
+}));
+
+export type UpdateLifecycleError = MicrosoftGraphOpError;
+/** Update the navigation property lifecycle in servicePrincipals */
+export const updateLifecycle: API.OperationMethod<
+  UpdateLifecycleRequest,
+  UpdateLifecycleResponse,
+  UpdateLifecycleError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5184, __c162, 0) as any as S.Schema<UpdateLifecycleRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<UpdateLifecycleResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLifecycle",
 }));
 
 export type UpdateRemoteDesktopSecurityConfigurationError = MicrosoftGraphOpError;
@@ -12717,8 +13053,8 @@ export const updateRemoteDesktopSecurityConfiguration: API.OperationMethod<
   UpdateRemoteDesktopSecurityConfigurationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<UpdateRemoteDesktopSecurityConfigurationRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<UpdateRemoteDesktopSecurityConfigurationResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<UpdateRemoteDesktopSecurityConfigurationRequest>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdateRemoteDesktopSecurityConfigurationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12735,8 +13071,8 @@ export const updateSchema: API.OperationMethod<
   UpdateSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<UpdateSchemaRequest>,
-  output: __S(1454, __c45, 14) as any as S.Schema<UpdateSchemaResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<UpdateSchemaRequest>,
+  output: __S(1710, __c53, 14) as any as S.Schema<UpdateSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12753,8 +13089,8 @@ export const updateSchemaDirectories: API.OperationMethod<
   UpdateSchemaDirectoriesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<UpdateSchemaDirectoriesRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<UpdateSchemaDirectoriesResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<UpdateSchemaDirectoriesRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<UpdateSchemaDirectoriesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12771,7 +13107,7 @@ export const updateServicePrincipal: API.OperationMethod<
   UpdateServicePrincipalError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<UpdateServicePrincipalRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<UpdateServicePrincipalRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<UpdateServicePrincipalResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -12789,7 +13125,7 @@ export const updateServicePrincipalByAppId: API.OperationMethod<
   UpdateServicePrincipalByAppIdError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<UpdateServicePrincipalByAppIdRequest>,
+  input: __S(5344, __c167, 0) as any as S.Schema<UpdateServicePrincipalByAppIdRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<UpdateServicePrincipalByAppIdResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -12807,8 +13143,8 @@ export const updateTargetDeviceGroups: API.OperationMethod<
   UpdateTargetDeviceGroupsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<UpdateTargetDeviceGroupsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UpdateTargetDeviceGroupsResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<UpdateTargetDeviceGroupsRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<UpdateTargetDeviceGroupsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12825,8 +13161,8 @@ export const updateTemplates: API.OperationMethod<
   UpdateTemplatesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<UpdateTemplatesRequest>,
-  output: __S(5600, __c175, 0) as any as S.Schema<UpdateTemplatesResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<UpdateTemplatesRequest>,
+  output: __S(5920, __c185, 0) as any as S.Schema<UpdateTemplatesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12843,8 +13179,8 @@ export const updateTemplatesSchema: API.OperationMethod<
   UpdateTemplatesSchemaError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<UpdateTemplatesSchemaRequest>,
-  output: __S(1454, __c45, 14) as any as S.Schema<UpdateTemplatesSchemaResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<UpdateTemplatesSchemaRequest>,
+  output: __S(1710, __c53, 14) as any as S.Schema<UpdateTemplatesSchemaResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12861,8 +13197,8 @@ export const validateCredentials: API.OperationMethod<
   ValidateCredentialsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ValidateCredentialsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<ValidateCredentialsResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ValidateCredentialsRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<ValidateCredentialsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12879,8 +13215,8 @@ export const validateProperties: API.OperationMethod<
   ValidatePropertiesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ValidatePropertiesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<ValidatePropertiesResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<ValidatePropertiesRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<ValidatePropertiesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -12896,7 +13232,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
-          credentials: S.optional(__S(33, __c1, 1)),
+          credentials: S.optional(__S(65, __c2, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12910,6 +13246,12 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AcquireAccessTokenResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
@@ -12918,13 +13260,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "SynchronizationSecretKeyStringValuePair" });
     case 1:
-      return S.Array(__S(32, __c1, 0));
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AcquireAccessTokenResponse" });
+      return S.Array(__S(64, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -12992,9 +13328,9 @@ function __c6(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -13058,41 +13394,41 @@ function __c9(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           deletedDateTime: S.optional(S.NullOr(S.String)),
           accountEnabled: S.optional(S.NullOr(S.Boolean)),
-          addIns: S.optional(__S(6433, __c201, 1)),
-          alternativeNames: S.optional(__S(5984, __c187, 0)),
+          addIns: S.optional(__S(6721, __c210, 1)),
+          alternativeNames: S.optional(__S(6272, __c196, 0)),
           appDescription: S.optional(S.NullOr(S.String)),
           appDisplayName: S.optional(S.NullOr(S.String)),
           appId: S.optional(S.NullOr(S.String)),
           applicationTemplateId: S.optional(S.NullOr(S.String)),
           appOwnerOrganizationId: S.optional(S.NullOr(S.String)),
           appRoleAssignmentRequired: S.optional(S.Boolean),
-          appRoles: S.optional(__S(6437, __c201, 5)),
+          appRoles: S.optional(__S(6725, __c210, 5)),
           createdByAppId: S.optional(S.NullOr(S.String)),
           customSecurityAttributes: S.optional(S.NullOr(__S(224, __c7, 0))),
           description: S.optional(S.NullOr(S.String)),
           disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           homepage: S.optional(S.NullOr(S.String)),
-          info: S.optional(S.NullOr(__S(6438, __c201, 6))),
+          info: S.optional(S.NullOr(__S(6726, __c210, 6))),
           isDisabled: S.optional(S.NullOr(S.Boolean)),
-          keyCredentials: S.optional(__S(6439, __c201, 7)),
+          keyCredentials: S.optional(__S(6727, __c210, 7)),
           loginUrl: S.optional(S.NullOr(S.String)),
           logoutUrl: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
-          notificationEmailAddresses: S.optional(__S(5984, __c187, 0)),
-          oauth2PermissionScopes: S.optional(__S(6435, __c201, 3)),
-          passwordCredentials: S.optional(__S(6440, __c201, 8)),
+          notificationEmailAddresses: S.optional(__S(6272, __c196, 0)),
+          oauth2PermissionScopes: S.optional(__S(6723, __c210, 3)),
+          passwordCredentials: S.optional(__S(6728, __c210, 8)),
           preferredSingleSignOnMode: S.optional(S.NullOr(S.String)),
           preferredTokenSigningKeyThumbprint: S.optional(S.NullOr(S.String)),
-          replyUrls: S.optional(__S(5984, __c187, 0)),
+          replyUrls: S.optional(__S(6272, __c196, 0)),
           resourceSpecificApplicationPermissions: S.optional(__S(289, __c9, 1)),
           samlSingleSignOnSettings: S.optional(S.NullOr(__S(290, __c9, 2))),
-          servicePrincipalNames: S.optional(__S(5984, __c187, 0)),
+          servicePrincipalNames: S.optional(__S(6272, __c196, 0)),
           servicePrincipalType: S.optional(S.NullOr(S.String)),
           signInAudience: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(6272, __c196, 0)),
           tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
-          verifiedPublisher: S.optional(S.NullOr(__S(6441, __c201, 9))),
+          verifiedPublisher: S.optional(S.NullOr(__S(6729, __c210, 9))),
         }),
       ).annotate({ identifier: "ServicePrincipal" });
   }
@@ -13104,6 +13440,127 @@ function __c10(j: number): any {
   }
 }
 function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationJobId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDirectoriesCountRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle/effectiveGoverningPolicy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEffectiveGoverningPolicyRequest" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          additionalFallbackRecipients: S.optional(__S(6752, __c211, 0)),
+          offsetsAfterNonComplianceInDays: S.optional(__S(385, __c12, 1)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "IdentityGovernanceLifecyclePolicyNotificationSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          createdDateTime: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.String),
+          enforcementAction: S.optional(__S(224, __c7, 0)),
+          gracePeriodInDays: S.optional(S.NullOr(S.Number)),
+          isEnabled: S.optional(S.Boolean),
+          lastModifiedDateTime: S.optional(S.String),
+          notificationSchedule: S.optional(S.NullOr(__S(386, __c12, 2))),
+          policySource: S.optional(S.String),
+          scope: S.optional(S.NullOr(__S(224, __c7, 0))),
+          versionNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetEffectiveGoverningPolicyResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          endpointId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/endpoints/{endpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEndpointsRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/endpoints/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEndpointsCountRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          federatedIdentityCredentialId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials/{federatedIdentityCredentialId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetFederatedIdentityCredentialsRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13121,7 +13578,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetFederatedIdentityCredentialsCountRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13139,15 +13596,15 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetHomeRealmDiscoveryPoliciesCountRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13158,7 +13615,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetJobsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13176,123 +13633,37 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetJobsCountRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          securityEnabledOnly: S.optional(S.NullOr(S.Boolean)),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/getMemberGroups",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMemberGroupsRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          securityEnabledOnly: S.optional(S.NullOr(S.Boolean)),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/getMemberObjects",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMemberObjectsRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMemberOfRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.administrativeUnit",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMemberOfAsAdministrativeUnitRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.directoryRole",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMemberOfAsDirectoryRoleRequest" });
-  }
-}
 function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.group",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetMemberOfAsGroupRequest" });
+      ).annotate({ identifier: "GetLifecycleRequest" });
   }
 }
 function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          lastAttestationDateTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetLifecycleResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13303,9 +13674,9 @@ function __c21(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -13317,18 +13688,18 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "AsUserRequest" });
     case 1:
-      return S.Array(__S(723, __c22, 19));
+      return S.Array(__S(755, __c23, 19));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(673, __c21, 1),
+          value: __S(705, __c22, 1),
         }),
       ).annotate({ identifier: "AsUserResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13341,11 +13712,11 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "AssignedPlan" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificateUserIds: S.optional(__S(6464, __c202, 0)),
+          certificateUserIds: S.optional(__S(6752, __c211, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AuthorizationInfo" });
@@ -13367,12 +13738,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ObjectIdentity" });
     case 5:
-      return S.Array(__S(708, __c22, 4));
+      return S.Array(__S(740, __c23, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           assignedByGroup: S.optional(S.NullOr(S.String)),
-          disabledPlans: S.optional(__S(6464, __c202, 0)),
+          disabledPlans: S.optional(__S(6752, __c211, 0)),
           error: S.optional(S.NullOr(S.String)),
           lastUpdatedDateTime: S.optional(S.NullOr(S.String)),
           skuId: S.optional(S.NullOr(S.String)),
@@ -13381,7 +13752,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "LicenseAssignmentState" });
     case 7:
-      return S.Array(__S(710, __c22, 6));
+      return S.Array(__S(742, __c23, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -13396,8 +13767,8 @@ function __c22(j: number): any {
           externalAudience: S.optional(S.NullOr(S.String)),
           externalReplyMessage: S.optional(S.NullOr(S.String)),
           internalReplyMessage: S.optional(S.NullOr(S.String)),
-          scheduledEndDateTime: S.optional(S.NullOr(__S(712, __c22, 8))),
-          scheduledStartDateTime: S.optional(S.NullOr(__S(712, __c22, 8))),
+          scheduledEndDateTime: S.optional(S.NullOr(__S(744, __c23, 8))),
+          scheduledStartDateTime: S.optional(S.NullOr(__S(744, __c23, 8))),
           status: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -13422,10 +13793,10 @@ function __c22(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: S.optional(__S(715, __c22, 11)),
+          daysOfWeek: S.optional(__S(747, __c23, 11)),
           endTime: S.optional(S.NullOr(S.String)),
           startTime: S.optional(S.NullOr(S.String)),
-          timeZone: S.optional(S.NullOr(__S(716, __c22, 12))),
+          timeZone: S.optional(S.NullOr(__S(748, __c23, 12))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "WorkingHours" });
@@ -13433,14 +13804,14 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           archiveFolder: S.optional(S.NullOr(S.String)),
-          automaticRepliesSetting: S.optional(S.NullOr(__S(713, __c22, 9))),
+          automaticRepliesSetting: S.optional(S.NullOr(__S(745, __c23, 9))),
           dateFormat: S.optional(S.NullOr(S.String)),
           delegateMeetingMessageDeliveryOptions: S.optional(S.NullOr(S.String)),
-          language: S.optional(S.NullOr(__S(714, __c22, 10))),
+          language: S.optional(S.NullOr(__S(746, __c23, 10))),
           timeFormat: S.optional(S.NullOr(S.String)),
           timeZone: S.optional(S.NullOr(S.String)),
           userPurpose: S.optional(S.NullOr(S.String)),
-          workingHours: S.optional(S.NullOr(__S(717, __c22, 13))),
+          workingHours: S.optional(S.NullOr(__S(749, __c23, 13))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "MailboxSettings" });
@@ -13463,7 +13834,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ProvisionedPlan" });
     case 17:
-      return S.Array(__S(720, __c22, 16));
+      return S.Array(__S(752, __c23, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -13485,11 +13856,11 @@ function __c22(j: number): any {
           aboutMe: S.optional(S.NullOr(S.String)),
           accountEnabled: S.optional(S.NullOr(S.Boolean)),
           ageGroup: S.optional(S.NullOr(S.String)),
-          assignedLicenses: S.optional(__S(8385, __c262, 1)),
-          assignedPlans: S.optional(__S(705, __c22, 1)),
-          authorizationInfo: S.optional(S.NullOr(__S(706, __c22, 2))),
+          assignedLicenses: S.optional(__S(8673, __c271, 1)),
+          assignedPlans: S.optional(__S(737, __c23, 1)),
+          authorizationInfo: S.optional(S.NullOr(__S(738, __c23, 2))),
           birthday: S.optional(S.String),
-          businessPhones: S.optional(__S(5984, __c187, 0)),
+          businessPhones: S.optional(__S(6272, __c196, 0)),
           city: S.optional(S.NullOr(S.String)),
           companyName: S.optional(S.NullOr(S.String)),
           consentProvidedForMinor: S.optional(S.NullOr(S.String)),
@@ -13503,58 +13874,58 @@ function __c22(j: number): any {
           employeeHireDate: S.optional(S.NullOr(S.String)),
           employeeId: S.optional(S.NullOr(S.String)),
           employeeLeaveDateTime: S.optional(S.NullOr(S.String)),
-          employeeOrgData: S.optional(S.NullOr(__S(707, __c22, 3))),
+          employeeOrgData: S.optional(S.NullOr(__S(739, __c23, 3))),
           employeeType: S.optional(S.NullOr(S.String)),
           externalUserState: S.optional(S.NullOr(S.String)),
           externalUserStateChangeDateTime: S.optional(S.NullOr(S.String)),
           faxNumber: S.optional(S.NullOr(S.String)),
           givenName: S.optional(S.NullOr(S.String)),
           hireDate: S.optional(S.String),
-          identities: S.optional(__S(709, __c22, 5)),
+          identities: S.optional(__S(741, __c23, 5)),
           identityParentId: S.optional(S.NullOr(S.String)),
-          imAddresses: S.optional(__S(6464, __c202, 0)),
-          interests: S.optional(__S(6464, __c202, 0)),
+          imAddresses: S.optional(__S(6752, __c211, 0)),
+          interests: S.optional(__S(6752, __c211, 0)),
           isManagementRestricted: S.optional(S.NullOr(S.Boolean)),
           isResourceAccount: S.optional(S.NullOr(S.Boolean)),
           jobTitle: S.optional(S.NullOr(S.String)),
           lastPasswordChangeDateTime: S.optional(S.NullOr(S.String)),
           legalAgeGroupClassification: S.optional(S.NullOr(S.String)),
-          licenseAssignmentStates: S.optional(__S(711, __c22, 7)),
+          licenseAssignmentStates: S.optional(__S(743, __c23, 7)),
           mail: S.optional(S.NullOr(S.String)),
-          mailboxSettings: S.optional(S.NullOr(__S(718, __c22, 14))),
+          mailboxSettings: S.optional(S.NullOr(__S(750, __c23, 14))),
           mailNickname: S.optional(S.NullOr(S.String)),
           mobilePhone: S.optional(S.NullOr(S.String)),
           mySite: S.optional(S.NullOr(S.String)),
           officeLocation: S.optional(S.NullOr(S.String)),
           onPremisesDistinguishedName: S.optional(S.NullOr(S.String)),
           onPremisesDomainName: S.optional(S.NullOr(S.String)),
-          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(8386, __c262, 2))),
+          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(8674, __c271, 2))),
           onPremisesImmutableId: S.optional(S.NullOr(S.String)),
           onPremisesLastSyncDateTime: S.optional(S.NullOr(S.String)),
-          onPremisesProvisioningErrors: S.optional(__S(8388, __c262, 4)),
+          onPremisesProvisioningErrors: S.optional(__S(8676, __c271, 4)),
           onPremisesSamAccountName: S.optional(S.NullOr(S.String)),
           onPremisesSecurityIdentifier: S.optional(S.NullOr(S.String)),
           onPremisesSyncEnabled: S.optional(S.NullOr(S.Boolean)),
           onPremisesUserPrincipalName: S.optional(S.NullOr(S.String)),
-          otherMails: S.optional(__S(5984, __c187, 0)),
+          otherMails: S.optional(__S(6272, __c196, 0)),
           passwordPolicies: S.optional(S.NullOr(S.String)),
-          passwordProfile: S.optional(S.NullOr(__S(719, __c22, 15))),
-          pastProjects: S.optional(__S(6464, __c202, 0)),
+          passwordProfile: S.optional(S.NullOr(__S(751, __c23, 15))),
+          pastProjects: S.optional(__S(6752, __c211, 0)),
           postalCode: S.optional(S.NullOr(S.String)),
           preferredDataLocation: S.optional(S.NullOr(S.String)),
           preferredLanguage: S.optional(S.NullOr(S.String)),
           preferredName: S.optional(S.NullOr(S.String)),
           print: S.optional(S.NullOr(__S(224, __c7, 0))),
-          provisionedPlans: S.optional(__S(721, __c22, 17)),
-          proxyAddresses: S.optional(__S(5984, __c187, 0)),
-          responsibilities: S.optional(__S(6464, __c202, 0)),
-          schools: S.optional(__S(6464, __c202, 0)),
+          provisionedPlans: S.optional(__S(753, __c23, 17)),
+          proxyAddresses: S.optional(__S(6272, __c196, 0)),
+          responsibilities: S.optional(__S(6752, __c211, 0)),
+          schools: S.optional(__S(6752, __c211, 0)),
           securityIdentifier: S.optional(S.NullOr(S.String)),
-          serviceProvisioningErrors: S.optional(__S(8390, __c262, 6)),
+          serviceProvisioningErrors: S.optional(__S(8678, __c271, 6)),
           showInAddressList: S.optional(S.NullOr(S.Boolean)),
-          signInActivity: S.optional(S.NullOr(__S(722, __c22, 18))),
+          signInActivity: S.optional(S.NullOr(__S(754, __c23, 18))),
           signInSessionsValidFromDateTime: S.optional(S.NullOr(S.String)),
-          skills: S.optional(__S(6464, __c202, 0)),
+          skills: S.optional(__S(6752, __c211, 0)),
           state: S.optional(S.NullOr(S.String)),
           streetAddress: S.optional(S.NullOr(S.String)),
           surname: S.optional(S.NullOr(S.String)),
@@ -13565,7 +13936,123 @@ function __c22(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          securityEnabledOnly: S.optional(S.NullOr(S.Boolean)),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/getMemberGroups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberGroupsRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          securityEnabledOnly: S.optional(S.NullOr(S.Boolean)),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/getMemberObjects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberObjectsRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberOfRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.administrativeUnit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberOfAsAdministrativeUnitRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.directoryRole",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberOfAsDirectoryRoleRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/{directoryObjectId}/graph.group",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMemberOfAsGroupRequest" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13584,15 +14071,15 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetMemberOfCountRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           oAuth2PermissionGrantId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13603,7 +14090,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetOauth2PermissionGrantsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13619,7 +14106,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetOauth2PermissionGrantsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13637,15 +14124,15 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetOauth2PermissionGrantsCountRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13656,15 +14143,31 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/microsoft.graph.identityGovernance.attest",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AttestRequest" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13675,15 +14178,15 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsAsApplicationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13694,15 +14197,15 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsAsAppRoleAssignmentRequest" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13713,15 +14216,15 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsAsEndpointRequest" });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13732,15 +14235,15 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsAsGroupRequest" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13751,7 +14254,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsAsServicePrincipalRequest" });
   }
 }
-function __c33(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13769,45 +14272,15 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetOwnedObjectsCountRequest" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          groupIds: S.optional(__S(5984, __c187, 0)),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/checkMemberGroups",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CheckMemberGroupsRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5984, __c187, 0),
-        }),
-      ).annotate({ identifier: "CheckMemberGroupsResponse" });
-  }
-}
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -13819,15 +14292,15 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetOwnersAsAppRoleAssignmentRequest" });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -13839,15 +14312,15 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetOwnersAsEndpointRequest" });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -13859,15 +14332,15 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetOwnersAsServicePrincipalRequest" });
   }
 }
-function __c39(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
         }).pipe(
           T.Http({
@@ -13879,7 +14352,37 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetOwnersAsUserRequest" });
   }
 }
-function __c40(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          groupIds: S.optional(__S(6272, __c196, 0)),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/checkMemberGroups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CheckMemberGroupsRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(6272, __c196, 0),
+        }),
+      ).annotate({ identifier: "CheckMemberGroupsResponse" });
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13898,14 +14401,14 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetOwnersCountRequest" });
   }
 }
-function __c41(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13916,7 +14419,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetRemoteDesktopSecurityConfigurationRequest" });
   }
 }
-function __c42(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13928,15 +14431,15 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetRemoteDesktopSecurityConfigurationResponse" });
   }
 }
-function __c43(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13947,43 +14450,43 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetSchemaRequest" });
   }
 }
-function __c44(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.suspend(() => __S(1410, __c44, 2)))),
+          value: S.optional(S.NullOr(S.suspend(() => __S(1666, __c52, 2)))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "StringKeyAttributeMappingSourceValuePair" });
     case 1:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1664, __c52, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           expression: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(1409, __c44, 1)),
+          parameters: S.optional(__S(1665, __c52, 1)),
           type: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AttributeMappingSource" });
   }
 }
-function __c45(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includedContainers: S.optional(__S(6464, __c202, 0)),
+          includedContainers: S.optional(__S(6752, __c211, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "ContainerFilter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          includedGroups: S.optional(__S(6464, __c202, 0)),
+          includedGroups: S.optional(__S(6752, __c211, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "GroupFilter" });
@@ -13995,17 +14498,17 @@ function __c45(j: number): any {
           flowBehavior: S.optional(S.String),
           flowType: S.optional(S.String),
           matchingPriority: S.optional(S.Number),
-          source: S.optional(S.NullOr(__S(1410, __c44, 2))),
+          source: S.optional(S.NullOr(__S(1666, __c52, 2))),
           targetAttributeName: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AttributeMapping" });
     case 3:
-      return S.Array(__S(1442, __c45, 2));
+      return S.Array(__S(1698, __c53, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(6464, __c202, 0)),
+          values: S.optional(__S(6752, __c211, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "FilterOperand" });
@@ -14014,57 +14517,57 @@ function __c45(j: number): any {
         S.Struct({
           operatorName: S.optional(S.NullOr(S.String)),
           sourceOperandName: S.optional(S.NullOr(S.String)),
-          targetOperand: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          targetOperand: S.optional(S.NullOr(__S(1700, __c53, 4))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "FilterClause" });
     case 6:
-      return S.Array(__S(1445, __c45, 5));
+      return S.Array(__S(1701, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          clauses: S.optional(__S(1446, __c45, 6)),
+          clauses: S.optional(__S(1702, __c53, 6)),
           name: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "FilterGroup" });
     case 8:
-      return S.Array(__S(1447, __c45, 7));
+      return S.Array(__S(1703, __c53, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          categoryFilterGroups: S.optional(__S(1448, __c45, 8)),
-          groups: S.optional(__S(1448, __c45, 8)),
-          inputFilterGroups: S.optional(__S(1448, __c45, 8)),
+          categoryFilterGroups: S.optional(__S(1704, __c53, 8)),
+          groups: S.optional(__S(1704, __c53, 8)),
+          inputFilterGroups: S.optional(__S(1704, __c53, 8)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "Filter" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          attributeMappings: S.optional(__S(1443, __c45, 3)),
+          attributeMappings: S.optional(__S(1699, __c53, 3)),
           enabled: S.optional(S.Boolean),
           flowTypes: S.optional(S.String),
-          metadata: S.optional(__S(3553, __c111, 1)),
+          metadata: S.optional(__S(3937, __c123, 1)),
           name: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(1449, __c45, 9))),
+          scope: S.optional(S.NullOr(__S(1705, __c53, 9))),
           sourceObjectName: S.optional(S.NullOr(S.String)),
           targetObjectName: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "ObjectMapping" });
     case 11:
-      return S.Array(__S(1450, __c45, 10));
+      return S.Array(__S(1706, __c53, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          containerFilter: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          containerFilter: S.optional(S.NullOr(__S(1696, __c53, 0))),
           editable: S.optional(S.Boolean),
-          groupFilter: S.optional(S.NullOr(__S(1441, __c45, 1))),
+          groupFilter: S.optional(S.NullOr(__S(1697, __c53, 1))),
           id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(6400, __c200, 0)),
+          metadata: S.optional(__S(6688, __c209, 0)),
           name: S.optional(S.NullOr(S.String)),
-          objectMappings: S.optional(__S(1451, __c45, 11)),
+          objectMappings: S.optional(__S(1707, __c53, 11)),
           priority: S.optional(S.Number),
           sourceDirectoryName: S.optional(S.NullOr(S.String)),
           targetDirectoryName: S.optional(S.NullOr(S.String)),
@@ -14072,19 +14575,19 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "SynchronizationRule" });
     case 13:
-      return S.Array(__S(1452, __c45, 12));
+      return S.Array(__S(1708, __c53, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          synchronizationRules: S.optional(__S(1453, __c45, 13)),
+          synchronizationRules: S.optional(__S(1709, __c53, 13)),
           version: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetSchemaResponse" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14092,8 +14595,8 @@ function __c46(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationTemplateId: S.String.pipe(T.Label()),
           directoryDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14104,7 +14607,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetSchemaDirectoriesRequest" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14123,7 +14626,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetSchemaDirectoriesCountRequest" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14141,13 +14644,88 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetSecretsCountRequest" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(5984, __c187, 0)),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/servicePrincipals/{servicePrincipalId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetServicePrincipalRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(T.Http({ method: "GET", uri: "/servicePrincipals(appId='{appId}')", code: 200 })),
+      ).annotate({ identifier: "GetServicePrincipalByAppIdRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetSynchronizationRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          secrets: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "GetSynchronizationResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          targetDeviceGroupId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/remoteDesktopSecurityConfiguration/targetDeviceGroups/{targetDeviceGroupId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTargetDeviceGroupsRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(6272, __c196, 0)),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14159,82 +14737,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CheckMemberObjectsRequest" });
   }
 }
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/servicePrincipals/{servicePrincipalId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetServicePrincipalRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/servicePrincipals(appId='{appId}')", code: 200 })),
-      ).annotate({ identifier: "GetServicePrincipalByAppIdRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetSynchronizationRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          secrets: S.optional(__S(33, __c1, 1)),
-        }),
-      ).annotate({ identifier: "GetSynchronizationResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          targetDeviceGroupId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/remoteDesktopSecurityConfiguration/targetDeviceGroups/{targetDeviceGroupId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTargetDeviceGroupsRequest" });
-  }
-}
-function __c55(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14252,15 +14755,15 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetTargetDeviceGroupsCountRequest" });
   }
 }
-function __c56(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationTemplateId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14271,7 +14774,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetTemplatesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14289,15 +14792,15 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetTemplatesCountRequest" });
   }
 }
-function __c58(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationTemplateId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14308,7 +14811,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetTemplatesSchemaRequest" });
   }
 }
-function __c59(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14326,7 +14829,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetTokenIssuancePoliciesCountRequest" });
   }
 }
-function __c60(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14344,7 +14847,87 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetTokenLifetimePoliciesCountRequest" });
   }
 }
-function __c61(j: number): any {
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransitiveMemberOfRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.administrativeUnit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransitiveMemberOfAsAdministrativeUnitRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.directoryRole",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransitiveMemberOfAsDirectoryRoleRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          directoryObjectId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.group",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTransitiveMemberOfAsGroupRequest" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14370,87 +14953,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateAppRoleAssignedToRequest" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTransitiveMemberOfRequest" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.administrativeUnit",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTransitiveMemberOfAsAdministrativeUnitRequest" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.directoryRole",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTransitiveMemberOfAsDirectoryRoleRequest" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/{directoryObjectId}/graph.group",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTransitiveMemberOfAsGroupRequest" });
-  }
-}
-function __c66(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14469,7 +14972,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetTransitiveMemberOfCountRequest" });
   }
 }
-function __c67(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14480,9 +14983,9 @@ function __c67(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14493,18 +14996,18 @@ function __c67(j: number): any {
         ),
       ).annotate({ identifier: "ListAppManagementPoliciesRequest" });
     case 1:
-      return S.Array(__S(7305, __c228, 9));
+      return S.Array(__S(7657, __c239, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2145, __c67, 1),
+          value: __S(2401, __c75, 1),
         }),
       ).annotate({ identifier: "ListAppManagementPoliciesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14515,9 +15018,9 @@ function __c68(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14529,7 +15032,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListAppRoleAssignedToRequest" });
   }
 }
-function __c69(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14540,9 +15043,9 @@ function __c69(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -14555,7 +15058,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ListAppRoleAssignmentsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14566,9 +15069,9 @@ function __c70(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14580,21 +15083,21 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ListApprovedClientAppsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(3168, __c99, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2272, __c71, 0),
+          value: __S(2528, __c79, 0),
         }),
       ).annotate({ identifier: "ListApprovedClientAppsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14605,9 +15108,9 @@ function __c72(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14619,7 +15122,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ListClaimsMappingPoliciesRequest" });
   }
 }
-function __c73(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14629,23 +15132,143 @@ function __c73(j: number): any {
           deletedDateTime: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
-          definition: S.optional(__S(5984, __c187, 0)),
+          definition: S.optional(__S(6272, __c196, 0)),
           isOrganizationDefault: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "ClaimsMappingPolicy" });
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2337, __c73, 1),
+          value: __S(2593, __c81, 1),
         }),
       ).annotate({ identifier: "ListClaimsMappingPoliciesResponse" });
   }
 }
-function __c74(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle/complianceIssues",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListComplianceIssuesRequest" });
+    case 1:
+      return S.Array(__S(8416, __c263, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2625, __c82, 1),
+        }),
+      ).annotate({ identifier: "ListComplianceIssuesResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/createdObjects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCreatedObjectsRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/createdObjects/graph.servicePrincipal",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCreatedObjectsAsServicePrincipalRequest" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/delegatedPermissionClassifications",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDelegatedPermissionClassificationsRequest" });
+    case 1:
+      return S.Array(__S(3552, __c111, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(2721, __c85, 1),
+        }),
+      ).annotate({ identifier: "ListDelegatedPermissionClassificationsResponse" });
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14671,92 +15294,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CreateAppRoleAssignmentsRequest" });
   }
 }
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/createdObjects",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCreatedObjectsRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/createdObjects/graph.servicePrincipal",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCreatedObjectsAsServicePrincipalRequest" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/delegatedPermissionClassifications",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListDelegatedPermissionClassificationsRequest" });
-    case 1:
-      return S.Array(__S(3168, __c99, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2465, __c77, 1),
-        }),
-      ).annotate({ identifier: "ListDelegatedPermissionClassificationsResponse" });
-  }
-}
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14768,9 +15306,9 @@ function __c78(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14782,21 +15320,21 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ListDirectoriesRequest" });
   }
 }
-function __c79(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3617, __c113, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2528, __c79, 0),
+          value: __S(2816, __c88, 0),
         }),
       ).annotate({ identifier: "ListDirectoriesResponse" });
   }
 }
-function __c80(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14807,9 +15345,9 @@ function __c80(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14821,7 +15359,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ListEndpointsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14832,9 +15370,9 @@ function __c81(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14845,18 +15383,18 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "ListFederatedIdentityCredentialsRequest" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2593, __c81, 1),
+          value: __S(2881, __c90, 1),
         }),
       ).annotate({ identifier: "ListFederatedIdentityCredentialsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14867,9 +15405,9 @@ function __c82(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14881,7 +15419,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "ListHomeRealmDiscoveryPoliciesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14892,9 +15430,9 @@ function __c83(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14905,18 +15443,18 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "ListJobsRequest" });
     case 1:
-      return S.Array(__S(5163, __c161, 11));
+      return S.Array(__S(5547, __c173, 11));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2657, __c83, 1),
+          value: __S(2945, __c92, 1),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14927,9 +15465,9 @@ function __c84(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -14942,7 +15480,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ListMemberOfRequest" });
   }
 }
-function __c85(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14953,9 +15491,9 @@ function __c85(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -14966,18 +15504,93 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "ListOauth2PermissionGrantsRequest" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(2721, __c85, 1),
+          value: __S(3009, __c94, 1),
         }),
       ).annotate({ identifier: "ListOauth2PermissionGrantsResponse" });
   }
 }
-function __c86(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOwnedObjectsRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects/graph.appRoleAssignment",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOwnedObjectsAsAppRoleAssignmentRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects/graph.endpoint",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOwnedObjectsAsEndpointRequest" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14996,7 +15609,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateApprovedClientAppsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15008,7 +15621,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateApprovedClientAppsResponse" });
   }
 }
-function __c88(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15019,84 +15632,9 @@ function __c88(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListOwnedObjectsRequest" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects/graph.appRoleAssignment",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListOwnedObjectsAsAppRoleAssignmentRequest" });
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/ownedObjects/graph.endpoint",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListOwnedObjectsAsEndpointRequest" });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15108,7 +15646,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ListOwnedObjectsAsGroupRequest" });
   }
 }
-function __c92(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15119,9 +15657,9 @@ function __c92(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15133,7 +15671,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ListOwnedObjectsAsServicePrincipalRequest" });
   }
 }
-function __c93(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15144,9 +15682,9 @@ function __c93(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -15159,7 +15697,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ListOwnersRequest" });
   }
 }
-function __c94(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15170,7 +15708,7 @@ function __c94(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15182,7 +15720,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "ListRefClaimsMappingPoliciesRequest" });
   }
 }
-function __c95(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15193,7 +15731,7 @@ function __c95(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15205,7 +15743,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ListRefHomeRealmDiscoveryPoliciesRequest" });
   }
 }
-function __c96(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15216,7 +15754,7 @@ function __c96(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -15229,7 +15767,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ListRefOwnersRequest" });
   }
 }
-function __c97(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15240,7 +15778,7 @@ function __c97(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15252,7 +15790,75 @@ function __c97(j: number): any {
       ).annotate({ identifier: "ListRefTokenIssuancePoliciesRequest" });
   }
 }
-function __c98(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/tokenLifetimePolicies/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListRefTokenLifetimePoliciesRequest" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationTemplateId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema/directories",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSchemaDirectoriesRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "GET", uri: "/servicePrincipals", code: 200 })),
+      ).annotate({ identifier: "ListServicePrincipalRequest" });
+  }
+}
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15273,7 +15879,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateDelegatedPermissionClassificationsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15287,7 +15893,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "CreateDelegatedPermissionClassificationsResponse" });
   }
 }
-function __c100(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15298,77 +15904,9 @@ function __c100(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/tokenLifetimePolicies/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListRefTokenLifetimePoliciesRequest" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationTemplateId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema/directories",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSchemaDirectoriesRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "GET", uri: "/servicePrincipals", code: 200 })),
-      ).annotate({ identifier: "ListServicePrincipalRequest" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15380,7 +15918,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ListTargetDeviceGroupsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15391,9 +15929,9 @@ function __c104(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -15404,245 +15942,15 @@ function __c104(j: number): any {
         ),
       ).annotate({ identifier: "ListTemplatesRequest" });
     case 1:
-      return S.Array(__S(5600, __c175, 0));
+      return S.Array(__S(5920, __c185, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(3329, __c104, 1),
+          value: __S(3617, __c113, 1),
         }),
       ).annotate({ identifier: "ListTemplatesResponse" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/tokenIssuancePolicies",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTokenIssuancePoliciesRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/tokenLifetimePolicies",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTokenLifetimePoliciesRequest" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTransitiveMemberOfRequest" });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/graph.administrativeUnit",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTransitiveMemberOfAsAdministrativeUnitRequest" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/graph.directoryRole",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListTransitiveMemberOfAsDirectoryRoleRequest" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationJobId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          discoverabilities: S.optional(S.String),
-          discoveryDateTime: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          objects: S.optional(__S(3616, __c113, 0)),
-          readOnly: S.optional(S.Boolean),
-          version: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateDirectoriesRequest" });
-  }
-}
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AttributeDefinitionMetadataEntry" });
-    case 1:
-      return S.Array(__S(3552, __c111, 0));
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          referencedObjectName: S.optional(S.NullOr(S.String)),
-          referencedProperty: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "ReferencedObject" });
-    case 1:
-      return S.Array(__S(3584, __c112, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          anchor: S.optional(S.Boolean),
-          apiExpressions: S.optional(__S(6400, __c200, 0)),
-          caseExact: S.optional(S.Boolean),
-          defaultValue: S.optional(S.NullOr(S.String)),
-          flowNullValues: S.optional(S.Boolean),
-          metadata: S.optional(__S(3553, __c111, 1)),
-          multivalued: S.optional(S.Boolean),
-          mutability: S.optional(S.String),
-          name: S.optional(S.NullOr(S.String)),
-          referencedObjects: S.optional(__S(3585, __c112, 1)),
-          required: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AttributeDefinition" });
-    case 3:
-      return S.Array(__S(3586, __c112, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: S.optional(__S(3587, __c112, 3)),
-          metadata: S.optional(__S(3553, __c111, 1)),
-          name: S.optional(S.NullOr(S.String)),
-          supportedApis: S.optional(__S(6464, __c202, 0)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "ObjectDefinition" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(3588, __c112, 4));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          discoverabilities: S.optional(S.String),
-          discoveryDateTime: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          objects: S.optional(__S(3616, __c113, 0)),
-          readOnly: S.optional(S.Boolean),
-          version: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateDirectoriesResponse" });
   }
 }
 function __c114(j: number): any {
@@ -15656,9 +15964,137 @@ function __c114(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/tokenIssuancePolicies",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTokenIssuancePoliciesRequest" });
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/tokenLifetimePolicies",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTokenLifetimePoliciesRequest" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTransitiveMemberOfRequest" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/graph.administrativeUnit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTransitiveMemberOfAsAdministrativeUnitRequest" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/transitiveMemberOf/graph.directoryRole",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListTransitiveMemberOfAsDirectoryRoleRequest" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -15671,7 +16107,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "ListTransitiveMemberOfAsGroupRequest" });
   }
 }
-function __c115(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15689,7 +16125,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "OwnedObjectsGetCountAsAppRoleAssignmentRequest" });
   }
 }
-function __c116(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15707,7 +16143,109 @@ function __c116(j: number): any {
       ).annotate({ identifier: "OwnedObjectsGetCountAsEndpointRequest" });
   }
 }
-function __c117(j: number): any {
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationJobId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          discoverabilities: S.optional(S.String),
+          discoveryDateTime: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          objects: S.optional(__S(4000, __c125, 0)),
+          readOnly: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDirectoriesRequest" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AttributeDefinitionMetadataEntry" });
+    case 1:
+      return S.Array(__S(3936, __c123, 0));
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referencedObjectName: S.optional(S.NullOr(S.String)),
+          referencedProperty: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "ReferencedObject" });
+    case 1:
+      return S.Array(__S(3968, __c124, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          anchor: S.optional(S.Boolean),
+          apiExpressions: S.optional(__S(6688, __c209, 0)),
+          caseExact: S.optional(S.Boolean),
+          defaultValue: S.optional(S.NullOr(S.String)),
+          flowNullValues: S.optional(S.Boolean),
+          metadata: S.optional(__S(3937, __c123, 1)),
+          multivalued: S.optional(S.Boolean),
+          mutability: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          referencedObjects: S.optional(__S(3969, __c124, 1)),
+          required: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AttributeDefinition" });
+    case 3:
+      return S.Array(__S(3970, __c124, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(__S(3971, __c124, 3)),
+          metadata: S.optional(__S(3937, __c123, 1)),
+          name: S.optional(S.NullOr(S.String)),
+          supportedApis: S.optional(__S(6752, __c211, 0)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "ObjectDefinition" });
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3972, __c124, 4));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          discoverabilities: S.optional(S.String),
+          discoveryDateTime: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          objects: S.optional(__S(4000, __c125, 0)),
+          readOnly: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateDirectoriesResponse" });
+  }
+}
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15725,7 +16263,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "OwnedObjectsGetCountAsGroupRequest" });
   }
 }
-function __c118(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15743,7 +16281,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "OwnedObjectsGetCountAsServicePrincipalRequest" });
   }
 }
-function __c119(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15751,8 +16289,8 @@ function __c119(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
           expression: S.optional(S.NullOr(S.String)),
-          testInputObject: S.optional(S.NullOr(__S(3842, __c120, 2))),
-          targetAttributeDefinition: S.optional(S.NullOr(__S(3586, __c112, 2))),
+          testInputObject: S.optional(S.NullOr(__S(4130, __c129, 2))),
+          targetAttributeDefinition: S.optional(S.NullOr(__S(3970, __c124, 2))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15763,7 +16301,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ParseExpressionRequest" });
   }
 }
-function __c120(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15773,12 +16311,12 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "StringKeyObjectValuePair" });
     case 1:
-      return S.Array(__S(3840, __c120, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          definition: S.optional(S.NullOr(__S(3588, __c112, 4))),
-          properties: S.optional(__S(3841, __c120, 1)),
+          definition: S.optional(S.NullOr(__S(3972, __c124, 4))),
+          properties: S.optional(__S(4129, __c129, 1)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "ExpressionInputObject" });
@@ -15792,12 +16330,12 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "PublicErrorDetail" });
     case 4:
-      return S.Array(__S(3843, __c120, 3));
+      return S.Array(__S(4131, __c129, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.NullOr(S.String)),
-          details: S.optional(__S(3844, __c120, 4)),
+          details: S.optional(__S(4132, __c129, 4)),
           message: S.optional(S.NullOr(S.String)),
           target: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
@@ -15807,8 +16345,8 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.NullOr(S.String)),
-          details: S.optional(__S(3844, __c120, 4)),
-          innerError: S.optional(S.NullOr(__S(3845, __c120, 5))),
+          details: S.optional(__S(4132, __c129, 4)),
+          innerError: S.optional(S.NullOr(__S(4133, __c129, 5))),
           message: S.optional(S.NullOr(S.String)),
           target: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
@@ -15817,21 +16355,21 @@ function __c120(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(3846, __c120, 6))),
-          evaluationResult: S.optional(__S(6464, __c202, 0)),
+          error: S.optional(S.NullOr(__S(4134, __c129, 6))),
+          evaluationResult: S.optional(__S(6752, __c211, 0)),
           evaluationSucceeded: S.optional(S.Boolean),
-          parsedExpression: S.optional(S.NullOr(__S(1410, __c44, 2))),
+          parsedExpression: S.optional(S.NullOr(__S(1666, __c52, 2))),
           parsingSucceeded: S.optional(S.Boolean),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "ParseExpressionResponse" });
     case 8:
-      return S.suspend(() => S.NullOr(__S(3847, __c120, 7)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4135, __c129, 7)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ParseExpressionResponse2",
       });
   }
 }
-function __c121(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15848,46 +16386,46 @@ function __c121(j: number): any {
       ).annotate({ identifier: "PauseRequest" });
   }
 }
-function __c122(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3906, __c122, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4194, __c131, 2)));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          manager: S.optional(S.NullOr(S.suspend(() => __S(3906, __c122, 2)))),
-          members: S.optional(__S(3904, __c122, 0)),
-          owners: S.optional(__S(3904, __c122, 0)),
+          manager: S.optional(S.NullOr(S.suspend(() => __S(4194, __c131, 2)))),
+          members: S.optional(__S(4192, __c131, 0)),
+          owners: S.optional(__S(4192, __c131, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "SynchronizationLinkedObjects" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(3905, __c122, 1))),
+          links: S.optional(S.NullOr(__S(4193, __c131, 1))),
           objectId: S.optional(S.NullOr(S.String)),
           objectTypeName: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "SynchronizationJobSubject" });
     case 3:
-      return S.Array(__S(3906, __c122, 2));
+      return S.Array(__S(4194, __c131, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ruleId: S.optional(S.NullOr(S.String)),
-          subjects: S.optional(__S(3907, __c122, 3)),
+          subjects: S.optional(__S(4195, __c131, 3)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "SynchronizationJobApplicationParameters" });
     case 5:
-      return S.Array(__S(3908, __c122, 4));
+      return S.Array(__S(4196, __c131, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
-          parameters: S.optional(__S(3909, __c122, 5)),
+          parameters: S.optional(__S(4197, __c131, 5)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15898,7 +16436,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "ProvisionOnDemandRequest" });
   }
 }
-function __c123(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15916,7 +16454,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "RemoveKeyRequest" });
   }
 }
-function __c124(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15933,7 +16471,95 @@ function __c124(j: number): any {
       ).annotate({ identifier: "RemovePasswordRequest" });
   }
 }
-function __c125(j: number): any {
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resetScope: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "SynchronizationJobRestartCriteria" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationJobId: S.String.pipe(T.Label()),
+          criteria: S.optional(S.NullOr(__S(4288, __c134, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/restart",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestartRequest" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/restore",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RestoreRequest" });
+    case 1:
+      return S.suspend(() => S.NullOr(__S(8288, __c259, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "RestoreResponse",
+      });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationTemplateId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema/filterOperators()",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SchemaFilterOperatorsRequest" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          passwordCredential: S.optional(S.NullOr(__S(128, __c4, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/addPassword",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddPasswordRequest" });
+  }
+}
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15951,52 +16577,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreatedObjectsGetCountAsServicePrincipalRequest" });
   }
 }
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resetScope: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "SynchronizationJobRestartCriteria" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationJobId: S.String.pipe(T.Label()),
-          criteria: S.optional(S.NullOr(__S(4032, __c126, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/restart",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RestartRequest" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/restore",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RestoreRequest" });
-    case 1:
-      return S.suspend(() => S.NullOr(__S(7840, __c245, 0)).pipe(T.RawResponseRoot())).annotate({
-        identifier: "RestoreResponse",
-      });
-  }
-}
-function __c128(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16008,35 +16589,9 @@ function __c128(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema/filterOperators()",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SchemaFilterOperatorsRequest" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationTemplateId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -16048,7 +16603,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "SchemaFunctionsRequest" });
   }
 }
-function __c130(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16056,8 +16611,8 @@ function __c130(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationTemplateId: S.String.pipe(T.Label()),
           expression: S.optional(S.NullOr(S.String)),
-          testInputObject: S.optional(S.NullOr(__S(3842, __c120, 2))),
-          targetAttributeDefinition: S.optional(S.NullOr(__S(3586, __c112, 2))),
+          testInputObject: S.optional(S.NullOr(__S(4130, __c129, 2))),
+          targetAttributeDefinition: S.optional(S.NullOr(__S(3970, __c124, 2))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16068,13 +16623,13 @@ function __c130(j: number): any {
       ).annotate({ identifier: "SchemaParseExpressionRequest" });
   }
 }
-function __c131(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
-          value: S.optional(__S(33, __c1, 1)),
+          value: S.optional(__S(65, __c2, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16086,12 +16641,12 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(33, __c1, 1)),
+          value: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "SetSecretsResponse" });
   }
 }
-function __c132(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16099,7 +16654,7 @@ function __c132(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          secrets: S.optional(__S(33, __c1, 1)),
+          secrets: S.optional(__S(65, __c2, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16110,7 +16665,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "SetSynchronizationRequest" });
   }
 }
-function __c133(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16127,7 +16682,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "StartRequest" });
   }
 }
-function __c134(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16137,7 +16692,7 @@ function __c134(j: number): any {
           applicationIdentifier: S.optional(S.NullOr(S.String)),
           templateId: S.optional(S.NullOr(S.String)),
           useSavedCredentials: S.optional(S.NullOr(S.Boolean)),
-          credentials: S.optional(__S(33, __c1, 1)),
+          credentials: S.optional(__S(65, __c2, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -16148,7 +16703,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "SynchronizationJobValidateCredentialsRequest" });
   }
 }
-function __c135(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16167,48 +16722,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "TransitiveMemberOfGetCountAsAdministrativeUnitRequest" });
   }
 }
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          passwordCredential: S.optional(S.NullOr(__S(128, __c4, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/addPassword",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddPasswordRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          deletedDateTime: S.optional(S.NullOr(S.String)),
-          capability: S.optional(S.String),
-          providerId: S.optional(S.NullOr(S.String)),
-          providerName: S.optional(S.NullOr(S.String)),
-          providerResourceId: S.optional(S.NullOr(S.String)),
-          uri: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/endpoints",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateEndpointsRequest" });
-  }
-}
-function __c138(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16227,7 +16741,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "TransitiveMemberOfGetCountAsDirectoryRoleRequest" });
   }
 }
-function __c139(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16246,7 +16760,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "TransitiveMemberOfGetCountAsGroupRequest" });
   }
 }
-function __c140(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16273,7 +16787,31 @@ function __c140(j: number): any {
       ).annotate({ identifier: "UpdateAppRoleAssignedToRequest" });
   }
 }
-function __c141(j: number): any {
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          deletedDateTime: S.optional(S.NullOr(S.String)),
+          capability: S.optional(S.String),
+          providerId: S.optional(S.NullOr(S.String)),
+          providerName: S.optional(S.NullOr(S.String)),
+          providerResourceId: S.optional(S.NullOr(S.String)),
+          uri: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/endpoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateEndpointsRequest" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16300,7 +16838,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "UpdateAppRoleAssignmentsRequest" });
   }
 }
-function __c142(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16320,7 +16858,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "UpdateApprovedClientAppsRequest" });
   }
 }
-function __c143(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16339,7 +16877,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "UpdateBulkUploadRequest" });
   }
 }
-function __c144(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16356,7 +16894,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "UpdateBulkUploadContentRequest" });
   }
 }
-function __c145(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16365,7 +16903,7 @@ function __c145(j: number): any {
           name: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          audiences: S.optional(__S(5984, __c187, 0)),
+          audiences: S.optional(__S(6272, __c196, 0)),
           description: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.String),
           subject: S.optional(S.NullOr(S.String)),
@@ -16379,7 +16917,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "UpdateByNameRequest" });
   }
 }
-function __c146(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16401,7 +16939,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "UpdateDelegatedPermissionClassificationsRequest" });
   }
 }
-function __c147(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16414,7 +16952,7 @@ function __c147(j: number): any {
           discoverabilities: S.optional(S.String),
           discoveryDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          objects: S.optional(__S(3616, __c113, 0)),
+          objects: S.optional(__S(4000, __c125, 0)),
           readOnly: S.optional(S.Boolean),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -16427,46 +16965,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "UpdateDirectoriesRequest" });
   }
 }
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          audiences: S.optional(__S(5984, __c187, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          issuer: S.optional(S.String),
-          name: S.optional(S.String),
-          subject: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateFederatedIdentityCredentialsRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          audiences: S.optional(__S(5984, __c187, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          issuer: S.optional(S.String),
-          name: S.optional(S.String),
-          subject: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateFederatedIdentityCredentialsResponse" });
-  }
-}
-function __c150(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16491,7 +16990,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "UpdateEndpointsRequest" });
   }
 }
-function __c151(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16500,7 +16999,7 @@ function __c151(j: number): any {
           federatedIdentityCredentialId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          audiences: S.optional(__S(5984, __c187, 0)),
+          audiences: S.optional(__S(6272, __c196, 0)),
           description: S.optional(S.NullOr(S.String)),
           issuer: S.optional(S.String),
           name: S.optional(S.String),
@@ -16515,7 +17014,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "UpdateFederatedIdentityCredentialsRequest" });
   }
 }
-function __c152(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16524,9 +17023,9 @@ function __c152(j: number): any {
           synchronizationJobId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          schedule: S.optional(S.NullOr(__S(5152, __c161, 0))),
-          status: S.optional(S.NullOr(__S(5160, __c161, 8))),
-          synchronizationJobSettings: S.optional(__S(5162, __c161, 10)),
+          schedule: S.optional(S.NullOr(__S(5536, __c173, 0))),
+          status: S.optional(S.NullOr(__S(5544, __c173, 8))),
+          synchronizationJobSettings: S.optional(__S(5546, __c173, 10)),
           templateId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -16538,7 +17037,65 @@ function __c152(j: number): any {
       ).annotate({ identifier: "UpdateJobsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          audiences: S.optional(__S(6272, __c196, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.String),
+          name: S.optional(S.String),
+          subject: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateFederatedIdentityCredentialsRequest" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          audiences: S.optional(__S(6272, __c196, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.String),
+          name: S.optional(S.String),
+          subject: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateFederatedIdentityCredentialsResponse" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          lastAttestationDateTime: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateLifecycleRequest" });
+  }
+}
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16557,7 +17114,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "UpdateRemoteDesktopSecurityConfigurationRequest" });
   }
 }
-function __c154(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16566,7 +17123,7 @@ function __c154(j: number): any {
           synchronizationJobId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          synchronizationRules: S.optional(__S(1453, __c45, 13)),
+          synchronizationRules: S.optional(__S(1709, __c53, 13)),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -16578,7 +17135,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "UpdateSchemaRequest" });
   }
 }
-function __c155(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16591,7 +17148,7 @@ function __c155(j: number): any {
           discoverabilities: S.optional(S.String),
           discoveryDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          objects: S.optional(__S(3616, __c113, 0)),
+          objects: S.optional(__S(4000, __c125, 0)),
           readOnly: S.optional(S.Boolean),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -16604,7 +17161,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "UpdateSchemaDirectoriesRequest" });
   }
 }
-function __c156(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16614,48 +17171,48 @@ function __c156(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           deletedDateTime: S.optional(S.NullOr(S.String)),
           accountEnabled: S.optional(S.NullOr(S.Boolean)),
-          addIns: S.optional(__S(6433, __c201, 1)),
-          alternativeNames: S.optional(__S(5984, __c187, 0)),
+          addIns: S.optional(__S(6721, __c210, 1)),
+          alternativeNames: S.optional(__S(6272, __c196, 0)),
           appDescription: S.optional(S.NullOr(S.String)),
           appDisplayName: S.optional(S.NullOr(S.String)),
           appId: S.optional(S.NullOr(S.String)),
           applicationTemplateId: S.optional(S.NullOr(S.String)),
           appOwnerOrganizationId: S.optional(S.NullOr(S.String)),
           appRoleAssignmentRequired: S.optional(S.Boolean),
-          appRoles: S.optional(__S(6437, __c201, 5)),
+          appRoles: S.optional(__S(6725, __c210, 5)),
           createdByAppId: S.optional(S.NullOr(S.String)),
           customSecurityAttributes: S.optional(S.NullOr(__S(224, __c7, 0))),
           description: S.optional(S.NullOr(S.String)),
           disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           homepage: S.optional(S.NullOr(S.String)),
-          info: S.optional(S.NullOr(__S(6438, __c201, 6))),
+          info: S.optional(S.NullOr(__S(6726, __c210, 6))),
           isDisabled: S.optional(S.NullOr(S.Boolean)),
-          keyCredentials: S.optional(__S(6439, __c201, 7)),
+          keyCredentials: S.optional(__S(6727, __c210, 7)),
           loginUrl: S.optional(S.NullOr(S.String)),
           logoutUrl: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
-          notificationEmailAddresses: S.optional(__S(5984, __c187, 0)),
-          oauth2PermissionScopes: S.optional(__S(6435, __c201, 3)),
-          passwordCredentials: S.optional(__S(6440, __c201, 8)),
+          notificationEmailAddresses: S.optional(__S(6272, __c196, 0)),
+          oauth2PermissionScopes: S.optional(__S(6723, __c210, 3)),
+          passwordCredentials: S.optional(__S(6728, __c210, 8)),
           preferredSingleSignOnMode: S.optional(S.NullOr(S.String)),
           preferredTokenSigningKeyThumbprint: S.optional(S.NullOr(S.String)),
-          replyUrls: S.optional(__S(5984, __c187, 0)),
+          replyUrls: S.optional(__S(6272, __c196, 0)),
           resourceSpecificApplicationPermissions: S.optional(__S(289, __c9, 1)),
           samlSingleSignOnSettings: S.optional(S.NullOr(__S(290, __c9, 2))),
-          servicePrincipalNames: S.optional(__S(5984, __c187, 0)),
+          servicePrincipalNames: S.optional(__S(6272, __c196, 0)),
           servicePrincipalType: S.optional(S.NullOr(S.String)),
           signInAudience: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(6272, __c196, 0)),
           tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
-          verifiedPublisher: S.optional(S.NullOr(__S(6441, __c201, 9))),
+          verifiedPublisher: S.optional(S.NullOr(__S(6729, __c210, 9))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/servicePrincipals/{servicePrincipalId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateServicePrincipalRequest" });
   }
 }
-function __c157(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16665,45 +17222,45 @@ function __c157(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           deletedDateTime: S.optional(S.NullOr(S.String)),
           accountEnabled: S.optional(S.NullOr(S.Boolean)),
-          addIns: S.optional(__S(6433, __c201, 1)),
-          alternativeNames: S.optional(__S(5984, __c187, 0)),
+          addIns: S.optional(__S(6721, __c210, 1)),
+          alternativeNames: S.optional(__S(6272, __c196, 0)),
           appDescription: S.optional(S.NullOr(S.String)),
           appDisplayName: S.optional(S.NullOr(S.String)),
           applicationTemplateId: S.optional(S.NullOr(S.String)),
           appOwnerOrganizationId: S.optional(S.NullOr(S.String)),
           appRoleAssignmentRequired: S.optional(S.Boolean),
-          appRoles: S.optional(__S(6437, __c201, 5)),
+          appRoles: S.optional(__S(6725, __c210, 5)),
           createdByAppId: S.optional(S.NullOr(S.String)),
           customSecurityAttributes: S.optional(S.NullOr(__S(224, __c7, 0))),
           description: S.optional(S.NullOr(S.String)),
           disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           homepage: S.optional(S.NullOr(S.String)),
-          info: S.optional(S.NullOr(__S(6438, __c201, 6))),
+          info: S.optional(S.NullOr(__S(6726, __c210, 6))),
           isDisabled: S.optional(S.NullOr(S.Boolean)),
-          keyCredentials: S.optional(__S(6439, __c201, 7)),
+          keyCredentials: S.optional(__S(6727, __c210, 7)),
           loginUrl: S.optional(S.NullOr(S.String)),
           logoutUrl: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
-          notificationEmailAddresses: S.optional(__S(5984, __c187, 0)),
-          oauth2PermissionScopes: S.optional(__S(6435, __c201, 3)),
-          passwordCredentials: S.optional(__S(6440, __c201, 8)),
+          notificationEmailAddresses: S.optional(__S(6272, __c196, 0)),
+          oauth2PermissionScopes: S.optional(__S(6723, __c210, 3)),
+          passwordCredentials: S.optional(__S(6728, __c210, 8)),
           preferredSingleSignOnMode: S.optional(S.NullOr(S.String)),
           preferredTokenSigningKeyThumbprint: S.optional(S.NullOr(S.String)),
-          replyUrls: S.optional(__S(5984, __c187, 0)),
+          replyUrls: S.optional(__S(6272, __c196, 0)),
           resourceSpecificApplicationPermissions: S.optional(__S(289, __c9, 1)),
           samlSingleSignOnSettings: S.optional(S.NullOr(__S(290, __c9, 2))),
-          servicePrincipalNames: S.optional(__S(5984, __c187, 0)),
+          servicePrincipalNames: S.optional(__S(6272, __c196, 0)),
           servicePrincipalType: S.optional(S.NullOr(S.String)),
           signInAudience: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5984, __c187, 0)),
+          tags: S.optional(__S(6272, __c196, 0)),
           tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
-          verifiedPublisher: S.optional(S.NullOr(__S(6441, __c201, 9))),
+          verifiedPublisher: S.optional(S.NullOr(__S(6729, __c210, 9))),
         }).pipe(T.Http({ method: "PATCH", uri: "/servicePrincipals(appId='{appId}')", code: 200 })),
       ).annotate({ identifier: "UpdateServicePrincipalByAppIdRequest" });
   }
 }
-function __c158(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16723,7 +17280,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "UpdateTargetDeviceGroupsRequest" });
   }
 }
-function __c159(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16737,7 +17294,7 @@ function __c159(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           discoverable: S.optional(S.Boolean),
           factoryTag: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(3553, __c111, 1)),
+          metadata: S.optional(__S(3937, __c123, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -16748,7 +17305,48 @@ function __c159(j: number): any {
       ).annotate({ identifier: "UpdateTemplatesRequest" });
   }
 }
-function __c160(j: number): any {
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationTemplateId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          synchronizationRules: S.optional(__S(1709, __c53, 13)),
+          version: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTemplatesSchemaRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          applicationIdentifier: S.optional(S.NullOr(S.String)),
+          templateId: S.optional(S.NullOr(S.String)),
+          useSavedCredentials: S.optional(S.NullOr(S.Boolean)),
+          credentials: S.optional(__S(65, __c2, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/validateCredentials",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateCredentialsRequest" });
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16756,9 +17354,9 @@ function __c160(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          schedule: S.optional(S.NullOr(__S(5152, __c161, 0))),
-          status: S.optional(S.NullOr(__S(5160, __c161, 8))),
-          synchronizationJobSettings: S.optional(__S(5162, __c161, 10)),
+          schedule: S.optional(S.NullOr(__S(5536, __c173, 0))),
+          status: S.optional(S.NullOr(__S(5544, __c173, 8))),
+          synchronizationJobSettings: S.optional(__S(5546, __c173, 10)),
           templateId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -16770,7 +17368,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "CreateJobsRequest" });
   }
 }
-function __c161(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16803,7 +17401,7 @@ function __c161(j: number): any {
           countImported: S.optional(S.Number),
           countImportedDeltas: S.optional(S.Number),
           countImportedReferenceDeltas: S.optional(S.Number),
-          error: S.optional(S.NullOr(__S(5153, __c161, 1))),
+          error: S.optional(S.NullOr(__S(5537, __c173, 1))),
           state: S.optional(S.String),
           timeBegan: S.optional(S.String),
           timeEnded: S.optional(S.String),
@@ -16821,12 +17419,12 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "SynchronizationProgress" });
     case 4:
-      return S.Array(__S(5155, __c161, 3));
+      return S.Array(__S(5539, __c173, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           currentBegan: S.optional(S.String),
-          error: S.optional(S.NullOr(__S(5153, __c161, 1))),
+          error: S.optional(S.NullOr(__S(5537, __c173, 1))),
           nextAttempt: S.optional(S.String),
           reason: S.optional(S.String),
           seriesBegan: S.optional(S.String),
@@ -16843,21 +17441,21 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "StringKeyLongValuePair" });
     case 7:
-      return S.Array(__S(5158, __c161, 6));
+      return S.Array(__S(5542, __c173, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           countSuccessiveCompleteFailures: S.optional(S.Number),
           escrowsPruned: S.optional(S.Boolean),
-          lastExecution: S.optional(S.NullOr(__S(5154, __c161, 2))),
-          lastSuccessfulExecution: S.optional(S.NullOr(__S(5154, __c161, 2))),
-          lastSuccessfulExecutionWithExports: S.optional(S.NullOr(__S(5154, __c161, 2))),
-          progress: S.optional(__S(5156, __c161, 4)),
-          quarantine: S.optional(S.NullOr(__S(5157, __c161, 5))),
+          lastExecution: S.optional(S.NullOr(__S(5538, __c173, 2))),
+          lastSuccessfulExecution: S.optional(S.NullOr(__S(5538, __c173, 2))),
+          lastSuccessfulExecutionWithExports: S.optional(S.NullOr(__S(5538, __c173, 2))),
+          progress: S.optional(__S(5540, __c173, 4)),
+          quarantine: S.optional(S.NullOr(__S(5541, __c173, 5))),
           steadyStateFirstAchievedTime: S.optional(S.String),
           steadyStateLastAchievedTime: S.optional(S.String),
-          synchronizedEntryCountByType: S.optional(__S(5159, __c161, 7)),
+          synchronizedEntryCountByType: S.optional(__S(5543, __c173, 7)),
           troubleshootingUrl: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -16871,62 +17469,21 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "KeyValuePair" });
     case 10:
-      return S.Array(__S(5161, __c161, 9));
+      return S.Array(__S(5545, __c173, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          schedule: S.optional(S.NullOr(__S(5152, __c161, 0))),
-          status: S.optional(S.NullOr(__S(5160, __c161, 8))),
-          synchronizationJobSettings: S.optional(__S(5162, __c161, 10)),
+          schedule: S.optional(S.NullOr(__S(5536, __c173, 0))),
+          status: S.optional(S.NullOr(__S(5544, __c173, 8))),
+          synchronizationJobSettings: S.optional(__S(5546, __c173, 10)),
           templateId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateJobsResponse" });
   }
 }
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationTemplateId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          synchronizationRules: S.optional(__S(1453, __c45, 13)),
-          version: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/templates/{synchronizationTemplateId}/schema",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTemplatesSchemaRequest" });
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          applicationIdentifier: S.optional(S.NullOr(S.String)),
-          templateId: S.optional(S.NullOr(S.String)),
-          useSavedCredentials: S.optional(S.NullOr(S.Boolean)),
-          credentials: S.optional(__S(33, __c1, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/validateCredentials",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateCredentialsRequest" });
-  }
-}
-function __c164(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16941,7 +17498,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ValidatePropertiesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16958,7 +17515,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "CreateRefClaimsMappingPoliciesRequest" });
   }
 }
-function __c166(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16975,7 +17532,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "CreateRefHomeRealmDiscoveryPoliciesRequest" });
   }
 }
-function __c167(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16992,7 +17549,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "CreateRefOwnersRequest" });
   }
 }
-function __c168(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17009,7 +17566,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "CreateRefTokenIssuancePoliciesRequest" });
   }
 }
-function __c169(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17026,7 +17583,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "CreateRefTokenLifetimePoliciesRequest" });
   }
 }
-function __c170(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17038,7 +17595,7 @@ function __c170(j: number): any {
           discoverabilities: S.optional(S.String),
           discoveryDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          objects: S.optional(__S(3616, __c113, 0)),
+          objects: S.optional(__S(4000, __c125, 0)),
           readOnly: S.optional(S.Boolean),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -17051,55 +17608,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "CreateSchemaDirectoriesRequest" });
   }
 }
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          deletedDateTime: S.optional(S.NullOr(S.String)),
-          accountEnabled: S.optional(S.NullOr(S.Boolean)),
-          addIns: S.optional(__S(6433, __c201, 1)),
-          alternativeNames: S.optional(__S(5984, __c187, 0)),
-          appDescription: S.optional(S.NullOr(S.String)),
-          appDisplayName: S.optional(S.NullOr(S.String)),
-          appId: S.optional(S.NullOr(S.String)),
-          applicationTemplateId: S.optional(S.NullOr(S.String)),
-          appOwnerOrganizationId: S.optional(S.NullOr(S.String)),
-          appRoleAssignmentRequired: S.optional(S.Boolean),
-          appRoles: S.optional(__S(6437, __c201, 5)),
-          createdByAppId: S.optional(S.NullOr(S.String)),
-          customSecurityAttributes: S.optional(S.NullOr(__S(224, __c7, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          homepage: S.optional(S.NullOr(S.String)),
-          info: S.optional(S.NullOr(__S(6438, __c201, 6))),
-          isDisabled: S.optional(S.NullOr(S.Boolean)),
-          keyCredentials: S.optional(__S(6439, __c201, 7)),
-          loginUrl: S.optional(S.NullOr(S.String)),
-          logoutUrl: S.optional(S.NullOr(S.String)),
-          notes: S.optional(S.NullOr(S.String)),
-          notificationEmailAddresses: S.optional(__S(5984, __c187, 0)),
-          oauth2PermissionScopes: S.optional(__S(6435, __c201, 3)),
-          passwordCredentials: S.optional(__S(6440, __c201, 8)),
-          preferredSingleSignOnMode: S.optional(S.NullOr(S.String)),
-          preferredTokenSigningKeyThumbprint: S.optional(S.NullOr(S.String)),
-          replyUrls: S.optional(__S(5984, __c187, 0)),
-          resourceSpecificApplicationPermissions: S.optional(__S(289, __c9, 1)),
-          samlSingleSignOnSettings: S.optional(S.NullOr(__S(290, __c9, 2))),
-          servicePrincipalNames: S.optional(__S(5984, __c187, 0)),
-          servicePrincipalType: S.optional(S.NullOr(S.String)),
-          signInAudience: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(5984, __c187, 0)),
-          tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
-          verifiedPublisher: S.optional(S.NullOr(__S(6441, __c201, 9))),
-        }).pipe(T.Http({ method: "POST", uri: "/servicePrincipals", code: 200 })),
-      ).annotate({ identifier: "CreateServicePrincipalRequest" });
-  }
-}
-function __c172(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17132,7 +17641,55 @@ function __c172(j: number): any {
       ).annotate({ identifier: "SelfSignedCertificate" });
   }
 }
-function __c173(j: number): any {
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          deletedDateTime: S.optional(S.NullOr(S.String)),
+          accountEnabled: S.optional(S.NullOr(S.Boolean)),
+          addIns: S.optional(__S(6721, __c210, 1)),
+          alternativeNames: S.optional(__S(6272, __c196, 0)),
+          appDescription: S.optional(S.NullOr(S.String)),
+          appDisplayName: S.optional(S.NullOr(S.String)),
+          appId: S.optional(S.NullOr(S.String)),
+          applicationTemplateId: S.optional(S.NullOr(S.String)),
+          appOwnerOrganizationId: S.optional(S.NullOr(S.String)),
+          appRoleAssignmentRequired: S.optional(S.Boolean),
+          appRoles: S.optional(__S(6725, __c210, 5)),
+          createdByAppId: S.optional(S.NullOr(S.String)),
+          customSecurityAttributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          homepage: S.optional(S.NullOr(S.String)),
+          info: S.optional(S.NullOr(__S(6726, __c210, 6))),
+          isDisabled: S.optional(S.NullOr(S.Boolean)),
+          keyCredentials: S.optional(__S(6727, __c210, 7)),
+          loginUrl: S.optional(S.NullOr(S.String)),
+          logoutUrl: S.optional(S.NullOr(S.String)),
+          notes: S.optional(S.NullOr(S.String)),
+          notificationEmailAddresses: S.optional(__S(6272, __c196, 0)),
+          oauth2PermissionScopes: S.optional(__S(6723, __c210, 3)),
+          passwordCredentials: S.optional(__S(6728, __c210, 8)),
+          preferredSingleSignOnMode: S.optional(S.NullOr(S.String)),
+          preferredTokenSigningKeyThumbprint: S.optional(S.NullOr(S.String)),
+          replyUrls: S.optional(__S(6272, __c196, 0)),
+          resourceSpecificApplicationPermissions: S.optional(__S(289, __c9, 1)),
+          samlSingleSignOnSettings: S.optional(S.NullOr(__S(290, __c9, 2))),
+          servicePrincipalNames: S.optional(__S(6272, __c196, 0)),
+          servicePrincipalType: S.optional(S.NullOr(S.String)),
+          signInAudience: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(6272, __c196, 0)),
+          tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
+          verifiedPublisher: S.optional(S.NullOr(__S(6729, __c210, 9))),
+        }).pipe(T.Http({ method: "POST", uri: "/servicePrincipals", code: 200 })),
+      ).annotate({ identifier: "CreateServicePrincipalRequest" });
+  }
+}
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17151,7 +17708,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "CreateTargetDeviceGroupsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17164,7 +17721,7 @@ function __c174(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           discoverable: S.optional(S.Boolean),
           factoryTag: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(3553, __c111, 1)),
+          metadata: S.optional(__S(3937, __c123, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17175,7 +17732,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "CreateTemplatesRequest" });
   }
 }
-function __c175(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17187,12 +17744,12 @@ function __c175(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           discoverable: S.optional(S.Boolean),
           factoryTag: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(3553, __c111, 1)),
+          metadata: S.optional(__S(3937, __c123, 1)),
         }),
       ).annotate({ identifier: "CreateTemplatesResponse" });
   }
 }
-function __c176(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17210,7 +17767,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "DeleteAppRoleAssignedToRequest" });
   }
 }
-function __c177(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17228,7 +17785,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DeleteAppRoleAssignmentsRequest" });
   }
 }
-function __c178(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17246,7 +17803,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "DeleteApprovedClientAppsRequest" });
   }
 }
-function __c179(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17264,7 +17821,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "DeleteBulkUploadRequest" });
   }
 }
-function __c180(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17282,7 +17839,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "DeleteBulkUploadContentRequest" });
   }
 }
-function __c181(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17300,7 +17857,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "DeleteByNameRequest" });
   }
 }
-function __c182(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17318,26 +17875,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "DeleteDelegatedPermissionClassificationsRequest" });
   }
 }
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationJobId: S.String.pipe(T.Label()),
-          directoryDefinitionId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteDirectoriesRequest" });
-  }
-}
-function __c184(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17348,9 +17886,9 @@ function __c184(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -17363,7 +17901,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "AsAdministrativeUnitRequest" });
   }
 }
-function __c185(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17382,27 +17920,46 @@ function __c185(j: number): any {
       ).annotate({ identifier: "AdministrativeUnit" });
   }
 }
-function __c186(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5920, __c185, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(5952, __c186, 0),
+          value: __S(6240, __c195, 0),
         }),
       ).annotate({ identifier: "AsAdministrativeUnitResponse" });
   }
 }
-function __c187(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c188(j: number): any {
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          synchronizationJobId: S.String.pipe(T.Label()),
+          directoryDefinitionId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDirectoriesRequest" });
+  }
+}
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17420,7 +17977,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "DeleteEndpointsRequest" });
   }
 }
-function __c189(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17438,7 +17995,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "DeleteFederatedIdentityCredentialsRequest" });
   }
 }
-function __c190(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17456,7 +18013,24 @@ function __c190(j: number): any {
       ).annotate({ identifier: "DeleteJobsRequest" });
   }
 }
-function __c191(j: number): any {
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteLifecycleRequest" });
+  }
+}
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17474,7 +18048,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "DeleteRefClaimsMappingPoliciesRequest" });
   }
 }
-function __c192(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17492,7 +18066,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "DeleteRefClaimsMappingPolicyRequest" });
   }
 }
-function __c193(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17510,7 +18084,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "DeleteRefDirectoryObjectRequest" });
   }
 }
-function __c194(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17528,7 +18102,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "DeleteRefHomeRealmDiscoveryPoliciesRequest" });
   }
 }
-function __c195(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17546,43 +18120,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "DeleteRefHomeRealmDiscoveryPolicyRequest" });
   }
 }
-function __c196(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Query("@id")),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/servicePrincipals/{servicePrincipalId}/owners/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefOwnersRequest" });
-  }
-}
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Query("@id")),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/servicePrincipals/{servicePrincipalId}/tokenIssuancePolicies/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteRefTokenIssuancePoliciesRequest" });
-  }
-}
-function __c198(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17593,9 +18131,9 @@ function __c198(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -17606,18 +18144,18 @@ function __c198(j: number): any {
         ),
       ).annotate({ identifier: "AsApplicationRequest" });
     case 1:
-      return S.Array(__S(6516, __c203, 20));
+      return S.Array(__S(6804, __c212, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(6337, __c198, 1),
+          value: __S(6625, __c207, 1),
         }),
       ).annotate({ identifier: "AsApplicationResponse" });
   }
 }
-function __c199(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17629,25 +18167,25 @@ function __c199(j: number): any {
       ).annotate({ identifier: "KeyValue" });
   }
 }
-function __c200(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6368, __c199, 0));
+      return S.Array(__S(6656, __c208, 0));
   }
 }
-function __c201(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          properties: S.optional(__S(6400, __c200, 0)),
+          properties: S.optional(__S(6688, __c209, 0)),
           type: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AddIn" });
     case 1:
-      return S.Array(__S(6432, __c201, 0));
+      return S.Array(__S(6720, __c210, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17664,11 +18202,11 @@ function __c201(j: number): any {
         }),
       ).annotate({ identifier: "PermissionScope" });
     case 3:
-      return S.Array(__S(6434, __c201, 2));
+      return S.Array(__S(6722, __c210, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          allowedMemberTypes: S.optional(__S(5984, __c187, 0)),
+          allowedMemberTypes: S.optional(__S(6272, __c196, 0)),
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           id: S.optional(S.String),
@@ -17679,7 +18217,7 @@ function __c201(j: number): any {
         }),
       ).annotate({ identifier: "AppRole" });
     case 5:
-      return S.Array(__S(6436, __c201, 4));
+      return S.Array(__S(6724, __c210, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -17706,31 +18244,31 @@ function __c201(j: number): any {
       ).annotate({ identifier: "VerifiedPublisher" });
   }
 }
-function __c202(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c203(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.NullOr(S.String)),
-          delegatedPermissionIds: S.optional(__S(5984, __c187, 0)),
+          delegatedPermissionIds: S.optional(__S(6272, __c196, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "PreAuthorizedApplication" });
     case 1:
-      return S.Array(__S(6496, __c203, 0));
+      return S.Array(__S(6784, __c212, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           acceptMappedClaims: S.optional(S.NullOr(S.Boolean)),
-          knownClientApplications: S.optional(__S(6464, __c202, 0)),
-          oauth2PermissionScopes: S.optional(__S(6435, __c201, 3)),
-          preAuthorizedApplications: S.optional(__S(6497, __c203, 1)),
+          knownClientApplications: S.optional(__S(6752, __c211, 0)),
+          oauth2PermissionScopes: S.optional(__S(6723, __c210, 3)),
+          preAuthorizedApplications: S.optional(__S(6785, __c212, 1)),
           requestedAccessTokenVersion: S.optional(S.NullOr(S.Number)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -17759,7 +18297,7 @@ function __c203(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          additionalProperties: S.optional(__S(6464, __c202, 0)),
+          additionalProperties: S.optional(__S(6752, __c211, 0)),
           essential: S.optional(S.Boolean),
           name: S.optional(S.String),
           source: S.optional(S.NullOr(S.String)),
@@ -17767,21 +18305,21 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "OptionalClaim" });
     case 6:
-      return S.Array(__S(6501, __c203, 5));
+      return S.Array(__S(6789, __c212, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(__S(6502, __c203, 6)),
-          idToken: S.optional(__S(6502, __c203, 6)),
-          kerberosTicket: S.optional(__S(6502, __c203, 6)),
-          saml2Token: S.optional(__S(6502, __c203, 6)),
+          accessToken: S.optional(__S(6790, __c212, 6)),
+          idToken: S.optional(__S(6790, __c212, 6)),
+          kerberosTicket: S.optional(__S(6790, __c212, 6)),
+          saml2Token: S.optional(__S(6790, __c212, 6)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "OptionalClaims" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          countriesBlockedForMinors: S.optional(__S(6464, __c202, 0)),
+          countriesBlockedForMinors: S.optional(__S(6752, __c211, 0)),
           legalAgeGroupRule: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -17789,7 +18327,7 @@ function __c203(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          redirectUris: S.optional(__S(5984, __c187, 0)),
+          redirectUris: S.optional(__S(6272, __c196, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "PublicClientApplication" });
@@ -17810,17 +18348,17 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "ResourceAccess" });
     case 12:
-      return S.Array(__S(6507, __c203, 11));
+      return S.Array(__S(6795, __c212, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          resourceAccess: S.optional(__S(6508, __c203, 12)),
+          resourceAccess: S.optional(__S(6796, __c212, 12)),
           resourceAppId: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "RequiredResourceAccess" });
     case 14:
-      return S.Array(__S(6509, __c203, 13));
+      return S.Array(__S(6797, __c212, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -17849,15 +18387,15 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "RedirectUriSettings" });
     case 18:
-      return S.Array(__S(6513, __c203, 17));
+      return S.Array(__S(6801, __c212, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           homePageUrl: S.optional(S.NullOr(S.String)),
-          implicitGrantSettings: S.optional(S.NullOr(__S(6512, __c203, 16))),
+          implicitGrantSettings: S.optional(S.NullOr(__S(6800, __c212, 16))),
           logoutUrl: S.optional(S.NullOr(S.String)),
-          redirectUris: S.optional(__S(5984, __c187, 0)),
-          redirectUriSettings: S.optional(__S(6514, __c203, 18)),
+          redirectUris: S.optional(__S(6272, __c196, 0)),
+          redirectUriSettings: S.optional(__S(6802, __c212, 18)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "WebApplication" });
@@ -17867,13 +18405,13 @@ function __c203(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           deletedDateTime: S.optional(S.NullOr(S.String)),
-          addIns: S.optional(__S(6433, __c201, 1)),
-          api: S.optional(S.NullOr(__S(6498, __c203, 2))),
+          addIns: S.optional(__S(6721, __c210, 1)),
+          api: S.optional(S.NullOr(__S(6786, __c212, 2))),
           appId: S.optional(S.NullOr(S.String)),
           applicationTemplateId: S.optional(S.NullOr(S.String)),
-          appRoles: S.optional(__S(6437, __c201, 5)),
-          authenticationBehaviors: S.optional(S.NullOr(__S(6499, __c203, 3))),
-          certification: S.optional(S.NullOr(__S(6500, __c203, 4))),
+          appRoles: S.optional(__S(6725, __c210, 5)),
+          authenticationBehaviors: S.optional(S.NullOr(__S(6787, __c212, 3))),
+          certification: S.optional(S.NullOr(__S(6788, __c212, 4))),
           createdByAppId: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           defaultRedirectUri: S.optional(S.NullOr(S.String)),
@@ -17881,39 +18419,75 @@ function __c203(j: number): any {
           disabledByMicrosoftStatus: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           groupMembershipClaims: S.optional(S.NullOr(S.String)),
-          identifierUris: S.optional(__S(5984, __c187, 0)),
-          info: S.optional(S.NullOr(__S(6438, __c201, 6))),
+          identifierUris: S.optional(__S(6272, __c196, 0)),
+          info: S.optional(S.NullOr(__S(6726, __c210, 6))),
           isDeviceOnlyAuthSupported: S.optional(S.NullOr(S.Boolean)),
           isDisabled: S.optional(S.NullOr(S.Boolean)),
           isFallbackPublicClient: S.optional(S.NullOr(S.Boolean)),
-          keyCredentials: S.optional(__S(6439, __c201, 7)),
+          keyCredentials: S.optional(__S(6727, __c210, 7)),
           logo: S.optional(S.String),
-          managerApplications: S.optional(__S(5984, __c187, 0)),
+          managerApplications: S.optional(__S(6272, __c196, 0)),
           nativeAuthenticationApisEnabled: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
           oauth2RequirePostResponse: S.optional(S.Boolean),
-          optionalClaims: S.optional(S.NullOr(__S(6503, __c203, 7))),
-          parentalControlSettings: S.optional(S.NullOr(__S(6504, __c203, 8))),
-          passwordCredentials: S.optional(__S(6440, __c201, 8)),
-          publicClient: S.optional(S.NullOr(__S(6505, __c203, 9))),
+          optionalClaims: S.optional(S.NullOr(__S(6791, __c212, 7))),
+          parentalControlSettings: S.optional(S.NullOr(__S(6792, __c212, 8))),
+          passwordCredentials: S.optional(__S(6728, __c210, 8)),
+          publicClient: S.optional(S.NullOr(__S(6793, __c212, 9))),
           publisherDomain: S.optional(S.NullOr(S.String)),
-          requestSignatureVerification: S.optional(S.NullOr(__S(6506, __c203, 10))),
-          requiredResourceAccess: S.optional(__S(6510, __c203, 14)),
+          requestSignatureVerification: S.optional(S.NullOr(__S(6794, __c212, 10))),
+          requiredResourceAccess: S.optional(__S(6798, __c212, 14)),
           samlMetadataUrl: S.optional(S.NullOr(S.String)),
           serviceManagementReference: S.optional(S.NullOr(S.String)),
-          servicePrincipalLockConfiguration: S.optional(S.NullOr(__S(6511, __c203, 15))),
+          servicePrincipalLockConfiguration: S.optional(S.NullOr(__S(6799, __c212, 15))),
           signInAudience: S.optional(S.NullOr(S.String)),
-          spa: S.optional(S.NullOr(__S(6505, __c203, 9))),
-          tags: S.optional(__S(5984, __c187, 0)),
+          spa: S.optional(S.NullOr(__S(6793, __c212, 9))),
+          tags: S.optional(__S(6272, __c196, 0)),
           tokenEncryptionKeyId: S.optional(S.NullOr(S.String)),
           uniqueName: S.optional(S.NullOr(S.String)),
-          verifiedPublisher: S.optional(S.NullOr(__S(6441, __c201, 9))),
-          web: S.optional(S.NullOr(__S(6515, __c203, 19))),
+          verifiedPublisher: S.optional(S.NullOr(__S(6729, __c210, 9))),
+          web: S.optional(S.NullOr(__S(6803, __c212, 19))),
         }),
       ).annotate({ identifier: "Application" });
   }
 }
-function __c204(j: number): any {
+function __c213(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Query("@id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/owners/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefOwnersRequest" });
+  }
+}
+function __c214(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Query("@id")),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/tokenIssuancePolicies/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRefTokenIssuancePoliciesRequest" });
+  }
+}
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17931,7 +18505,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "DeleteRefTokenIssuancePolicyRequest" });
   }
 }
-function __c205(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17949,7 +18523,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "DeleteRefTokenLifetimePoliciesRequest" });
   }
 }
-function __c206(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17967,7 +18541,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "DeleteRefTokenLifetimePolicyRequest" });
   }
 }
-function __c207(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17984,7 +18558,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "DeleteRemoteDesktopSecurityConfigurationRequest" });
   }
 }
-function __c208(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18002,7 +18576,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "DeleteSchemaRequest" });
   }
 }
-function __c209(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18021,7 +18595,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "DeleteSchemaDirectoriesRequest" });
   }
 }
-function __c210(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18034,7 +18608,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "DeleteServicePrincipalRequest" });
   }
 }
-function __c211(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18047,42 +18621,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "DeleteServicePrincipalByAppIdRequest" });
   }
 }
-function __c212(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSynchronizationRequest" });
-  }
-}
-function __c213(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          targetDeviceGroupId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/servicePrincipals/{servicePrincipalId}/remoteDesktopSecurityConfiguration/targetDeviceGroups/{targetDeviceGroupId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteTargetDeviceGroupsRequest" });
-  }
-}
-function __c214(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18093,9 +18632,9 @@ function __c214(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -18108,7 +18647,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "AsAppRoleAssignmentRequest" });
   }
 }
-function __c215(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18127,21 +18666,56 @@ function __c215(j: number): any {
       ).annotate({ identifier: "AppRoleAssignment" });
   }
 }
-function __c216(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(7168, __c224, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(6912, __c216, 0),
+          value: __S(7200, __c225, 0),
         }),
       ).annotate({ identifier: "AsAppRoleAssignmentResponse" });
   }
 }
-function __c217(j: number): any {
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/synchronization",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSynchronizationRequest" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          targetDeviceGroupId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/servicePrincipals/{servicePrincipalId}/remoteDesktopSecurityConfiguration/targetDeviceGroups/{targetDeviceGroupId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTargetDeviceGroupsRequest" });
+  }
+}
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18159,7 +18733,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "DeleteTemplatesRequest" });
   }
 }
-function __c218(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18177,7 +18751,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "DeleteTemplatesSchemaRequest" });
   }
 }
-function __c219(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18187,9 +18761,9 @@ function __c219(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/servicePrincipals/delta()", code: 200 })),
       ).annotate({ identifier: "DeltaRequest" });
@@ -18203,7 +18777,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "DeltaResponse" });
   }
 }
-function __c220(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18221,15 +18795,15 @@ function __c220(j: number): any {
       ).annotate({ identifier: "DirectoryDefinitionDiscoverRequest" });
   }
 }
-function __c221(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.NullOr(__S(3617, __c113, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4001, __c125, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "DirectoryDefinitionDiscoverResponse",
       });
   }
 }
-function __c222(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18247,7 +18821,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "DiscoverRequest" });
   }
 }
-function __c223(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18259,9 +18833,9 @@ function __c223(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18273,7 +18847,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "FilterOperatorsRequest" });
   }
 }
-function __c224(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -18284,22 +18858,22 @@ function __c224(j: number): any {
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           arity: S.optional(S.String),
           multivaluedComparisonType: S.optional(S.String),
-          supportedAttributeTypes: S.optional(__S(7168, __c224, 0)),
+          supportedAttributeTypes: S.optional(__S(7520, __c235, 0)),
         }),
       ).annotate({ identifier: "FilterOperatorSchema" });
     case 2:
-      return S.Array(__S(7169, __c224, 1));
+      return S.Array(__S(7521, __c235, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7170, __c224, 2),
+          value: __S(7522, __c235, 2),
         }),
       ).annotate({ identifier: "FilterOperatorsResponse" });
   }
 }
-function __c225(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18311,9 +18885,9 @@ function __c225(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -18325,7 +18899,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "FunctionsRequest" });
   }
 }
-function __c226(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18338,36 +18912,36 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "AttributeMappingParameterSchema" });
     case 1:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7584, __c237, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          parameters: S.optional(__S(7233, __c226, 1)),
+          parameters: S.optional(__S(7585, __c237, 1)),
         }),
       ).annotate({ identifier: "AttributeMappingFunctionSchema" });
     case 3:
-      return S.Array(__S(7234, __c226, 2));
+      return S.Array(__S(7586, __c237, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7235, __c226, 3),
+          value: __S(7587, __c237, 3),
         }),
       ).annotate({ identifier: "FunctionsResponse" });
   }
 }
-function __c227(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           appManagementPolicyId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18378,7 +18952,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetAppManagementPoliciesRequest" });
   }
 }
-function __c228(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18389,18 +18963,18 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "CustomSecurityAttributeExemption" });
     case 1:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(7648, __c239, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customSecurityAttributes: S.optional(__S(7297, __c228, 1)),
+          customSecurityAttributes: S.optional(__S(7649, __c239, 1)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AppManagementPolicyActorExemptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          excludeActors: S.optional(S.NullOr(__S(7298, __c228, 2))),
+          excludeActors: S.optional(S.NullOr(__S(7650, __c239, 2))),
           maxLifetime: S.optional(S.NullOr(S.String)),
           restrictForAppsCreatedAfterDateTime: S.optional(S.NullOr(S.String)),
           restrictionType: S.optional(S.NullOr(S.String)),
@@ -18409,11 +18983,11 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "KeyCredentialConfiguration" });
     case 4:
-      return S.Array(__S(7299, __c228, 3));
+      return S.Array(__S(7651, __c239, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          excludeActors: S.optional(S.NullOr(__S(7298, __c228, 2))),
+          excludeActors: S.optional(S.NullOr(__S(7650, __c239, 2))),
           excludeAppsReceivingV2Tokens: S.optional(S.NullOr(S.Boolean)),
           excludeSaml: S.optional(S.NullOr(S.Boolean)),
           isStateSetByMicrosoft: S.optional(S.Boolean),
@@ -18425,25 +18999,25 @@ function __c228(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          nonDefaultUriAddition: S.optional(S.NullOr(__S(7301, __c228, 5))),
-          uriAdditionWithoutUniqueTenantIdentifier: S.optional(S.NullOr(__S(7301, __c228, 5))),
+          nonDefaultUriAddition: S.optional(S.NullOr(__S(7653, __c239, 5))),
+          uriAdditionWithoutUniqueTenantIdentifier: S.optional(S.NullOr(__S(7653, __c239, 5))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "IdentifierUriConfiguration" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          identifierUris: S.optional(S.NullOr(__S(7302, __c228, 6))),
+          identifierUris: S.optional(S.NullOr(__S(7654, __c239, 6))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "CustomAppManagementApplicationConfiguration" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          keyCredentials: S.optional(__S(7300, __c228, 4)),
-          passwordCredentials: S.optional(__S(7300, __c228, 4)),
+          keyCredentials: S.optional(__S(7652, __c239, 4)),
+          passwordCredentials: S.optional(__S(7652, __c239, 4)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          applicationRestrictions: S.optional(S.NullOr(__S(7303, __c228, 7))),
+          applicationRestrictions: S.optional(S.NullOr(__S(7655, __c239, 7))),
         }),
       ).annotate({ identifier: "CustomAppManagementConfiguration" });
     case 9:
@@ -18455,12 +19029,67 @@ function __c228(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           isEnabled: S.optional(S.Boolean),
-          restrictions: S.optional(S.NullOr(__S(7304, __c228, 8))),
+          restrictions: S.optional(S.NullOr(__S(7656, __c239, 8))),
         }),
       ).annotate({ identifier: "GetAppManagementPoliciesResponse" });
   }
 }
-function __c229(j: number): any {
+function __c240(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          top: S.optional(S.Number.pipe(T.Query("$top"))),
+          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/graph.directoryRole",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AsDirectoryRoleRequest" });
+  }
+}
+function __c241(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          deletedDateTime: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          roleTemplateId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DirectoryRole" });
+  }
+}
+function __c242(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(7712, __c241, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(7744, __c242, 0),
+        }),
+      ).annotate({ identifier: "AsDirectoryRoleResponse" });
+  }
+}
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18478,15 +19107,15 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetAppManagementPoliciesCountRequest" });
   }
 }
-function __c230(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           appRoleAssignmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18497,62 +19126,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetAppRoleAssignedToRequest" });
   }
 }
-function __c231(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          top: S.optional(S.Number.pipe(T.Query("$top"))),
-          skip: S.optional(S.Number.pipe(T.Query("$skip"))),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-          nextLink: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/graph.directoryRole",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AsDirectoryRoleRequest" });
-  }
-}
-function __c232(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          deletedDateTime: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          roleTemplateId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DirectoryRole" });
-  }
-}
-function __c233(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(7424, __c232, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7456, __c233, 0),
-        }),
-      ).annotate({ identifier: "AsDirectoryRoleResponse" });
-  }
-}
-function __c234(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18570,15 +19144,15 @@ function __c234(j: number): any {
       ).annotate({ identifier: "GetAppRoleAssignedToCountRequest" });
   }
 }
-function __c235(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           appRoleAssignmentId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18589,7 +19163,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "GetAppRoleAssignmentsRequest" });
   }
 }
-function __c236(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18608,15 +19182,15 @@ function __c236(j: number): any {
       ).annotate({ identifier: "GetAppRoleAssignmentsCountRequest" });
   }
 }
-function __c237(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           approvedClientAppId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18627,7 +19201,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "GetApprovedClientAppsRequest" });
   }
 }
-function __c238(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18645,7 +19219,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "GetApprovedClientAppsCountRequest" });
   }
 }
-function __c239(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18671,30 +19245,30 @@ function __c239(j: number): any {
           isMultiValued: S.optional(S.Boolean),
           isSyncedFromOnPremises: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.String),
-          targetObjects: S.optional(__S(5984, __c187, 0)),
+          targetObjects: S.optional(__S(6272, __c196, 0)),
         }),
       ).annotate({ identifier: "ExtensionProperty" });
     case 2:
-      return S.Array(__S(7649, __c239, 1));
+      return S.Array(__S(8001, __c250, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7650, __c239, 2),
+          value: __S(8002, __c250, 2),
         }),
       ).annotate({ identifier: "GetAvailableExtensionPropertiesResponse" });
   }
 }
-function __c240(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18705,7 +19279,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetBulkUploadRequest" });
   }
 }
-function __c241(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18716,7 +19290,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "GetBulkUploadResponse" });
   }
 }
-function __c242(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18733,64 +19307,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "GetBulkUploadContentRequest" });
   }
 }
-function __c243(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ids: S.optional(__S(5984, __c187, 0)),
-          types: S.optional(__S(6464, __c202, 0)),
-          nextLink: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/servicePrincipals/getByIds", code: 200 })),
-      ).annotate({ identifier: "GetByIdsRequest" });
-  }
-}
-function __c244(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(7840, __c245, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
-          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7808, __c244, 0),
-        }),
-      ).annotate({ identifier: "GetByIdsResponse" });
-  }
-}
-function __c245(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          deletedDateTime: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DirectoryObject" });
-  }
-}
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials(name='{name}')",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetByNameRequest" });
-  }
-}
-function __c247(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18801,9 +19318,9 @@ function __c247(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -18816,21 +19333,21 @@ function __c247(j: number): any {
       ).annotate({ identifier: "AsEndpointRequest" });
   }
 }
-function __c248(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7968, __c249, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7936, __c248, 0),
+          value: __S(8160, __c255, 0),
         }),
       ).annotate({ identifier: "AsEndpointResponse" });
   }
 }
-function __c249(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18847,7 +19364,64 @@ function __c249(j: number): any {
       ).annotate({ identifier: "Endpoint" });
   }
 }
-function __c250(j: number): any {
+function __c257(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(__S(6272, __c196, 0)),
+          types: S.optional(__S(6752, __c211, 0)),
+          nextLink: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/servicePrincipals/getByIds", code: 200 })),
+      ).annotate({ identifier: "GetByIdsRequest" });
+  }
+}
+function __c258(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8288, __c259, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
+          odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
+          value: __S(8256, __c258, 0),
+        }),
+      ).annotate({ identifier: "GetByIdsResponse" });
+  }
+}
+function __c259(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          deletedDateTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DirectoryObject" });
+  }
+}
+function __c260(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials(name='{name}')",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetByNameRequest" });
+  }
+}
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18865,7 +19439,59 @@ function __c250(j: number): any {
       ).annotate({ identifier: "GetClaimsMappingPoliciesCountRequest" });
   }
 }
-function __c251(j: number): any {
+function __c262(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          complianceIssueId: S.String.pipe(T.Label()),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle/complianceIssues/{complianceIssueId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetComplianceIssuesRequest" });
+  }
+}
+function __c263(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          description: S.optional(S.String),
+          governingPolicyReferenceId: S.optional(S.String),
+          issueCode: S.optional(S.String),
+          ruleType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetComplianceIssuesResponse" });
+  }
+}
+function __c264(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/lifecycle/complianceIssues/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetComplianceIssuesCountRequest" });
+  }
+}
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18877,7 +19503,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "GetCountRequest" });
   }
 }
-function __c252(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18896,7 +19522,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "GetCountAsAdministrativeUnitRequest" });
   }
 }
-function __c253(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18914,7 +19540,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "GetCountAsApplicationRequest" });
   }
 }
-function __c254(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18933,7 +19559,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "GetCountAsAppRoleAssignmentRequest" });
   }
 }
-function __c255(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18952,83 +19578,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GetCountAsDirectoryRoleRequest" });
   }
 }
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.endpoint/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetCountAsEndpointRequest" });
-  }
-}
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/graph.group/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetCountAsGroupRequest" });
-  }
-}
-function __c258(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.servicePrincipal/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetCountAsServicePrincipalRequest" });
-  }
-}
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.user/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetCountAsUserRequest" });
-  }
-}
-function __c260(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19039,9 +19589,9 @@ function __c260(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(5984, __c187, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(6272, __c196, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
           consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -19054,98 +19604,18 @@ function __c260(j: number): any {
       ).annotate({ identifier: "AsGroupRequest" });
   }
 }
-function __c261(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.NullOr(S.String)),
-          labelId: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "AssignedLabel" });
-    case 1:
-      return S.Array(__S(8352, __c261, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.NullOr(S.String)),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "LicenseProcessingState" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          deletedDateTime: S.optional(S.NullOr(S.String)),
-          accessType: S.optional(S.NullOr(S.String)),
-          allowExternalSenders: S.optional(S.NullOr(S.Boolean)),
-          assignedLabels: S.optional(__S(8353, __c261, 1)),
-          assignedLicenses: S.optional(__S(8385, __c262, 1)),
-          autoSubscribeNewMembers: S.optional(S.NullOr(S.Boolean)),
-          classification: S.optional(S.NullOr(S.String)),
-          createdDateTime: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          expirationDateTime: S.optional(S.NullOr(S.String)),
-          groupTypes: S.optional(__S(5984, __c187, 0)),
-          hasMembersWithLicenseErrors: S.optional(S.NullOr(S.Boolean)),
-          hideFromAddressLists: S.optional(S.NullOr(S.Boolean)),
-          hideFromOutlookClients: S.optional(S.NullOr(S.Boolean)),
-          infoCatalogs: S.optional(__S(5984, __c187, 0)),
-          isArchived: S.optional(S.NullOr(S.Boolean)),
-          isAssignableToRole: S.optional(S.NullOr(S.Boolean)),
-          isFavorite: S.optional(S.NullOr(S.Boolean)),
-          isManagementRestricted: S.optional(S.NullOr(S.Boolean)),
-          isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
-          licenseProcessingState: S.optional(S.NullOr(__S(8354, __c261, 2))),
-          mail: S.optional(S.NullOr(S.String)),
-          mailEnabled: S.optional(S.NullOr(S.Boolean)),
-          mailNickname: S.optional(S.NullOr(S.String)),
-          membershipRule: S.optional(S.NullOr(S.String)),
-          membershipRuleProcessingState: S.optional(S.NullOr(S.String)),
-          onPremisesDomainName: S.optional(S.NullOr(S.String)),
-          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(8386, __c262, 2))),
-          onPremisesLastSyncDateTime: S.optional(S.NullOr(S.String)),
-          onPremisesNetBiosName: S.optional(S.NullOr(S.String)),
-          onPremisesProvisioningErrors: S.optional(__S(8388, __c262, 4)),
-          onPremisesSamAccountName: S.optional(S.NullOr(S.String)),
-          onPremisesSecurityIdentifier: S.optional(S.NullOr(S.String)),
-          onPremisesSyncEnabled: S.optional(S.NullOr(S.Boolean)),
-          organizationId: S.optional(S.NullOr(S.String)),
-          preferredDataLocation: S.optional(S.NullOr(S.String)),
-          preferredLanguage: S.optional(S.NullOr(S.String)),
-          proxyAddresses: S.optional(__S(5984, __c187, 0)),
-          renewedDateTime: S.optional(S.NullOr(S.String)),
-          resourceBehaviorOptions: S.optional(__S(5984, __c187, 0)),
-          resourceProvisioningOptions: S.optional(__S(5984, __c187, 0)),
-          securityEnabled: S.optional(S.NullOr(S.Boolean)),
-          securityIdentifier: S.optional(S.NullOr(S.String)),
-          serviceProvisioningErrors: S.optional(__S(8390, __c262, 6)),
-          theme: S.optional(S.NullOr(S.String)),
-          uniqueName: S.optional(S.NullOr(S.String)),
-          unseenConversationsCount: S.optional(S.NullOr(S.Number)),
-          unseenCount: S.optional(S.NullOr(S.Number)),
-          unseenMessagesCount: S.optional(S.NullOr(S.Number)),
-          visibility: S.optional(S.NullOr(S.String)),
-          welcomeMessageEnabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "Group" });
-  }
-}
-function __c262(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          disabledPlans: S.optional(__S(5984, __c187, 0)),
+          disabledPlans: S.optional(__S(6272, __c196, 0)),
           skuId: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AssignedLicense" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8672, __c271, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19178,7 +19648,7 @@ function __c262(j: number): any {
         }),
       ).annotate({ identifier: "OnPremisesProvisioningError" });
     case 4:
-      return S.Array(__S(8387, __c262, 3));
+      return S.Array(__S(8675, __c271, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -19189,32 +19659,188 @@ function __c262(j: number): any {
         }),
       ).annotate({ identifier: "ServiceProvisioningError" });
     case 6:
-      return S.Array(__S(8389, __c262, 5));
+      return S.Array(__S(8677, __c271, 5));
   }
 }
-function __c263(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8355, __c261, 3));
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.NullOr(S.String)),
+          labelId: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "AssignedLabel" });
+    case 1:
+      return S.Array(__S(8704, __c272, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.NullOr(S.String)),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "LicenseProcessingState" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          deletedDateTime: S.optional(S.NullOr(S.String)),
+          accessType: S.optional(S.NullOr(S.String)),
+          allowExternalSenders: S.optional(S.NullOr(S.Boolean)),
+          assignedLabels: S.optional(__S(8705, __c272, 1)),
+          assignedLicenses: S.optional(__S(8673, __c271, 1)),
+          autoSubscribeNewMembers: S.optional(S.NullOr(S.Boolean)),
+          classification: S.optional(S.NullOr(S.String)),
+          createdDateTime: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          expirationDateTime: S.optional(S.NullOr(S.String)),
+          groupTypes: S.optional(__S(6272, __c196, 0)),
+          hasMembersWithLicenseErrors: S.optional(S.NullOr(S.Boolean)),
+          hideFromAddressLists: S.optional(S.NullOr(S.Boolean)),
+          hideFromOutlookClients: S.optional(S.NullOr(S.Boolean)),
+          infoCatalogs: S.optional(__S(6272, __c196, 0)),
+          isArchived: S.optional(S.NullOr(S.Boolean)),
+          isAssignableToRole: S.optional(S.NullOr(S.Boolean)),
+          isFavorite: S.optional(S.NullOr(S.Boolean)),
+          isManagementRestricted: S.optional(S.NullOr(S.Boolean)),
+          isSubscribedByMail: S.optional(S.NullOr(S.Boolean)),
+          licenseProcessingState: S.optional(S.NullOr(__S(8706, __c272, 2))),
+          mail: S.optional(S.NullOr(S.String)),
+          mailEnabled: S.optional(S.NullOr(S.Boolean)),
+          mailNickname: S.optional(S.NullOr(S.String)),
+          membershipRule: S.optional(S.NullOr(S.String)),
+          membershipRuleProcessingState: S.optional(S.NullOr(S.String)),
+          onPremisesDomainName: S.optional(S.NullOr(S.String)),
+          onPremisesExtensionAttributes: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          onPremisesLastSyncDateTime: S.optional(S.NullOr(S.String)),
+          onPremisesNetBiosName: S.optional(S.NullOr(S.String)),
+          onPremisesProvisioningErrors: S.optional(__S(8676, __c271, 4)),
+          onPremisesSamAccountName: S.optional(S.NullOr(S.String)),
+          onPremisesSecurityIdentifier: S.optional(S.NullOr(S.String)),
+          onPremisesSyncEnabled: S.optional(S.NullOr(S.Boolean)),
+          organizationId: S.optional(S.NullOr(S.String)),
+          preferredDataLocation: S.optional(S.NullOr(S.String)),
+          preferredLanguage: S.optional(S.NullOr(S.String)),
+          proxyAddresses: S.optional(__S(6272, __c196, 0)),
+          renewedDateTime: S.optional(S.NullOr(S.String)),
+          resourceBehaviorOptions: S.optional(__S(6272, __c196, 0)),
+          resourceProvisioningOptions: S.optional(__S(6272, __c196, 0)),
+          securityEnabled: S.optional(S.NullOr(S.Boolean)),
+          securityIdentifier: S.optional(S.NullOr(S.String)),
+          serviceProvisioningErrors: S.optional(__S(8678, __c271, 6)),
+          theme: S.optional(S.NullOr(S.String)),
+          uniqueName: S.optional(S.NullOr(S.String)),
+          unseenConversationsCount: S.optional(S.NullOr(S.Number)),
+          unseenCount: S.optional(S.NullOr(S.Number)),
+          unseenMessagesCount: S.optional(S.NullOr(S.Number)),
+          visibility: S.optional(S.NullOr(S.String)),
+          welcomeMessageEnabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "Group" });
+  }
+}
+function __c273(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8707, __c272, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(8416, __c263, 0),
+          value: __S(8736, __c273, 0),
         }),
       ).annotate({ identifier: "AsGroupResponse" });
   }
 }
-function __c264(j: number): any {
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.endpoint/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCountAsEndpointRequest" });
+  }
+}
+function __c275(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/memberOf/graph.group/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCountAsGroupRequest" });
+  }
+}
+function __c276(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.servicePrincipal/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCountAsServicePrincipalRequest" });
+  }
+}
+function __c277(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servicePrincipalId: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query("$search"))),
+          filter: S.optional(S.String.pipe(T.Query("$filter"))),
+          consistencyLevel: S.optional(S.String.pipe(T.Header("ConsistencyLevel"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/servicePrincipals/{servicePrincipalId}/owners/graph.user/$count",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetCountAsUserRequest" });
+  }
+}
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19225,15 +19851,15 @@ function __c264(j: number): any {
       ).annotate({ identifier: "GetCreatedObjectsRequest" });
   }
 }
-function __c265(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           directoryObjectId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19244,7 +19870,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "GetCreatedObjectsAsServicePrincipalRequest" });
   }
 }
-function __c266(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19262,15 +19888,15 @@ function __c266(j: number): any {
       ).annotate({ identifier: "GetCreatedObjectsCountRequest" });
   }
 }
-function __c267(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           servicePrincipalId: S.String.pipe(T.Label()),
           delegatedPermissionClassificationId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19281,7 +19907,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "GetDelegatedPermissionClassificationsRequest" });
   }
 }
-function __c268(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19299,7 +19925,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "GetDelegatedPermissionClassificationsCountRequest" });
   }
 }
-function __c269(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19307,8 +19933,8 @@ function __c269(j: number): any {
           servicePrincipalId: S.String.pipe(T.Label()),
           synchronizationJobId: S.String.pipe(T.Label()),
           directoryDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(6272, __c196, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          expand: S.optional(__S(6272, __c196, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19317,81 +19943,6 @@ function __c269(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetDirectoriesRequest" });
-  }
-}
-function __c270(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          synchronizationJobId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}/schema/directories/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDirectoriesCountRequest" });
-  }
-}
-function __c271(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          endpointId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/endpoints/{endpointId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetEndpointsRequest" });
-  }
-}
-function __c272(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query("$search"))),
-          filter: S.optional(S.String.pipe(T.Query("$filter"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/endpoints/$count",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetEndpointsCountRequest" });
-  }
-}
-function __c273(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          servicePrincipalId: S.String.pipe(T.Label()),
-          federatedIdentityCredentialId: S.String.pipe(T.Label()),
-          select: S.optional(__S(5984, __c187, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(5984, __c187, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/servicePrincipals/{servicePrincipalId}/federatedIdentityCredentials/{federatedIdentityCredentialId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetFederatedIdentityCredentialsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

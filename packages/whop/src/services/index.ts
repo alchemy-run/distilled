@@ -49,6 +49,7 @@ export * as financingApplications from "./financing_applications.ts";
 export * as forumPosts from "./forum_posts.ts";
 export * as forums from "./forums.ts";
 export * as identityProfiles from "./identity_profiles.ts";
+export * as identityTokens from "./identity_tokens.ts";
 export * as invoices from "./invoices.ts";
 export * as ledgerAccounts from "./ledger_accounts.ts";
 export * as ledgers from "./ledgers.ts";
