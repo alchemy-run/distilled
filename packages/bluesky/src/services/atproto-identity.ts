@@ -28,7 +28,6 @@ const TELEMETRY = {
 export class DidDeactivated
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DidDeactivated>()("DidDeactivated", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -40,7 +39,6 @@ export class DidDeactivated
 export class DidNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DidNotFound>()("DidNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -52,7 +50,6 @@ export class DidNotFound
 export class HandleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<HandleNotFound>()("HandleNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),

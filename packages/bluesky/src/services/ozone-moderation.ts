@@ -28,7 +28,6 @@ const TELEMETRY = {
 export class DuplicateExternalId
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DuplicateExternalId>()("DuplicateExternalId", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -40,7 +39,6 @@ export class DuplicateExternalId
 export class DuplicateSubjects
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DuplicateSubjects>()("DuplicateSubjects", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -52,7 +50,6 @@ export class DuplicateSubjects
 export class EmptySubjects
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<EmptySubjects>()("EmptySubjects", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -64,7 +61,6 @@ export class EmptySubjects
 export class InvalidLabel
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<InvalidLabel>()("InvalidLabel", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -76,7 +72,6 @@ export class InvalidLabel
 export class RecordNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<RecordNotFound>()("RecordNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -88,7 +83,6 @@ export class RecordNotFound
 export class RepoNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<RepoNotFound>()("RepoNotFound", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -100,7 +94,6 @@ export class RepoNotFound
 export class SubjectHasAction
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<SubjectHasAction>()("SubjectHasAction", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
@@ -112,7 +105,6 @@ export class SubjectHasAction
 export class UnsupportedEvent
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<UnsupportedEvent>()("UnsupportedEvent", {
-      code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
