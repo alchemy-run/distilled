@@ -19,6 +19,7 @@
 import type * as Arr from "effect/Array";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as Stream from "effect/Stream";
 import { SdkError } from "./sdk-error.ts";
 
@@ -82,7 +83,8 @@ export interface PaginatedTrait {
   /**
    * The path to the output member containing the next page/cursor token. In
    * keyset mode it is a path within one item: the key the next page starts
-   * after.
+   * after. In page-number mode it may be omitted when an items path is
+   * provided.
    */
   readonly outputToken?: string;
   /**
@@ -146,6 +148,8 @@ export const paginateSingle: PaginationStrategy = (operation, input) =>
  * Stream of pages using page-number pagination. The next page is taken from
  * `outputToken` when it advances; otherwise the page number is incremented,
  * terminating when a page comes back with no items (or no token).
+ * Without an output token, stop at an empty collection or a repeated
+ * consecutive collection (the server may ignore the requested page).
  */
 export const paginatePageNumber = <Input extends Record<string, unknown>, Output, E, R>(
   operation: (input: Input) => Effect.Effect<Output, E, R>,
@@ -154,8 +158,40 @@ export const paginatePageNumber = <Input extends Record<string, unknown>, Output
 ): Stream.Stream<Output, E, R> => {
   const inputToken = pagination.inputToken;
   const outputToken = pagination.outputToken;
-  if (!inputToken || !outputToken) {
-    return missingPaginationConfig("Page-number pagination requires inputToken and outputToken");
+  if (!inputToken) {
+    return missingPaginationConfig("Page-number pagination requires inputToken");
+  }
+  if (!outputToken) {
+    const itemsPath = pagination.items;
+    if (!itemsPath) {
+      return missingPaginationConfig("Page-number pagination requires outputToken or items");
+    }
+    const startPage = getPath(input, inputToken) ?? 1;
+    if (typeof startPage !== "number" || !Number.isSafeInteger(startPage) || startPage < 0) {
+      return missingPaginationConfig(
+        "Page-number pagination requires a non-negative safe integer page",
+      );
+    }
+    type State = { page: number; previousItems?: readonly unknown[]; done: boolean };
+    return Stream.unfold({ page: startPage, done: false } as State, (state) =>
+      Effect.gen(function* () {
+        if (state.done) return undefined;
+        const response = yield* operation(setPath(input, inputToken, state.page));
+        const items = Array.isArray(response) ? response : getItems(response, itemsPath);
+        // Some endpoints ignore page. Do not emit the same collection twice.
+        if (state.previousItems !== undefined && Equal.equals(state.previousItems, items)) {
+          return undefined;
+        }
+        return [
+          response,
+          {
+            page: state.page + 1,
+            previousItems: items,
+            done: items.length === 0 || state.page === Number.MAX_SAFE_INTEGER,
+          },
+        ] as const;
+      }),
+    );
   }
   type State = { page: number; done: boolean };
   const startPage = typeof input[inputToken] === "number" ? (input[inputToken] as number) : 1;
