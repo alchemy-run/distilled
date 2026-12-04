@@ -410,7 +410,9 @@ export type RenditionResponseAttributesStatus =
   | "ready"
   | "failed"
   | "deleted"
-  | "overwritten";
+  | "overwritten"
+  | "waiting"
+  | "processing";
 /** The id and attributes of the generated rendition file. */
 export interface RenditionResponseAttributes {
   /** The rendition id. */
@@ -431,13 +433,27 @@ export interface RenditionResponseAttributes {
   duration?: number | undefined;
   /** The frame rate in frames per second of the source file, if a video file. */
   fps?: number | undefined;
+  /** An error message, displayed when the rendition failed. */
+  error?: string | undefined;
 }
 /** The list of renditions generated from the source file. */
 export type OutputsResponseRenditionsList = Array<RenditionResponseAttributes>;
+/** Status and output URL of a source transcription job. */
+export interface TranscriptionResponseAttributes {
+  /** The status of the transcription task, such as `waiting`, `processing`, `ready`, or `failed`. */
+  status?: string | undefined;
+  /** The URL of the generated transcription file once ready. */
+  url?: string | undefined;
+  /** An error message, displayed when transcription failed. */
+  error?: string | undefined;
+  [key: string]: unknown;
+}
 /** The list of outputs generated from the source file. Currently supports renditions which are versions of the source file with different transformations applied. */
 export interface OutputsResponse {
   /** The list of renditions generated from the source file. */
   renditions?: OutputsResponseRenditionsList | undefined;
+  /** The transcription output generated from the source file, when requested. */
+  transcription?: TranscriptionResponseAttributes | undefined;
 }
 /** The id and attributes of the source file. */
 export interface SourceResponseAttributes {
@@ -773,7 +789,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(44, __c5, 4),
+          data: __S(45, __c5, 5),
         }),
       ).annotate({ identifier: "SourceResponse" });
   }
@@ -792,17 +808,30 @@ function __c5(j: number): any {
           height: S.optional(S.Number),
           duration: S.optional(S.Number),
           fps: S.optional(S.Number),
+          error: S.optional(S.String),
         }),
       ).annotate({ identifier: "RenditionResponseAttributes" });
     case 1:
       return S.Array(__S(40, __c5, 0));
     case 2:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            status: S.optional(S.String),
+            url: S.optional(S.String),
+            error: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TranscriptionResponseAttributes" });
+    case 3:
+      return S.suspend(() =>
         S.Struct({
           renditions: S.optional(__S(41, __c5, 1)),
+          transcription: S.optional(__S(42, __c5, 2)),
         }),
       ).annotate({ identifier: "OutputsResponse" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -810,7 +839,7 @@ function __c5(j: number): any {
           input: S.optional(S.String),
           source: S.optional(S.String),
           status: S.optional(S.String),
-          outputs: S.optional(__S(42, __c5, 2)),
+          outputs: S.optional(__S(43, __c5, 3)),
           width: S.optional(S.Number),
           height: S.optional(S.Number),
           duration: S.optional(S.Number),
@@ -822,12 +851,12 @@ function __c5(j: number): any {
           filesize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SourceResponseAttributes" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: __S(43, __c5, 3),
+          attributes: __S(44, __c5, 4),
         }),
       ).annotate({ identifier: "SourceResponseData" });
   }
@@ -839,7 +868,7 @@ function __c6(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/sources", code: 200 })),
       ).annotate({ identifier: "GetSourcesRequest" });
     case 1:
-      return S.Array(__S(44, __c5, 4));
+      return S.Array(__S(45, __c5, 5));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
