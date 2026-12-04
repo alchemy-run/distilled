@@ -1807,6 +1807,43 @@ export class WebOperationInProgress
   ).pipe(Category.withThrottlingError) {}
 
 /**
+ * Microsoft.App answers a write to a container app or job while another
+ * operation on it runs with 409 "Cannot perform operation on container apps
+ * job '<name>' because another operation is in progress. Please retry the
+ * operation." Categorized as throttling so deploy retries wait it out.
+ */
+export class ContainerAppsOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<ContainerAppsOperationInProgress>()(
+    "ContainerAppsOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.DocumentDB answers a write to an account or fleetspace while
+ * another operation holds its lock with 412 "There is already an operation
+ * in progress which requires exclusive lock on this service <name>. Please
+ * retry the operation after sometime." Categorized as throttling so deploy
+ * retries wait it out.
+ */
+export class CosmosDBOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<CosmosDBOperationInProgress>()(
+    "CosmosDBOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
+ * Microsoft.Devices (IoT Hub, Device Provisioning Service) answers a write
+ * to a hub or DPS instance while another operation on it runs with 409
+ * "Operation in progress. ... errorcode: IH409304." Categorized as
+ * throttling so deploy retries wait it out.
+ */
+export class IotOperationInProgress
+  extends /*@__PURE__*/ Schema.TaggedError<IotOperationInProgress>()(
+    "IotOperationInProgress",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
  * Returned by Microsoft.DataShare when creating an account: "Creation of new
  * Azure Data Share accounts is no longer supported. You can continue to
  * manage existing accounts." The service is retired for new accounts.
@@ -2133,13 +2170,16 @@ export class CustomLocationClusterExtensionNotFound
  * returns HTTP 409 `InvalidResourceOperation` with "Another 'PUT'
  * operation ... is active/in-progress" or "... is being provisioned with
  * state" (matched by message); retry until it settles. Microsoft.Mission
- * (Virtual Enclaves) hubs return the same error.
+ * (Virtual Enclaves) hubs return the same error, and so do resources such
+ * as Confidential Ledgers written again while a previous write is still
+ * `Accepted`. Categorized as throttling as well, so deploy retries wait it
+ * out.
  */
 export class HybridNetworkOperationInProgress
   extends /*@__PURE__*/ Schema.TaggedError<HybridNetworkOperationInProgress>()(
     "HybridNetworkOperationInProgress",
     AzureErrorFields,
-  ).pipe(Category.withConflictError) {}
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
  * HTTP 409 `InvalidResourceOperation` ("Another 'DELETE' operation ... is
@@ -2805,6 +2845,18 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: WebOperationInProgress,
   },
   {
+    includes: "errorcode: IH409304",
+    error: IotOperationInProgress,
+  },
+  {
+    includes: "There is already an operation in progress which requires exclusive lock",
+    error: CosmosDBOperationInProgress,
+  },
+  {
+    includes: "because another operation is in progress. Please retry the operation",
+    error: ContainerAppsOperationInProgress,
+  },
+  {
     includes: "Creation of new Azure Data Share accounts is no longer supported",
     error: DataShareAccountCreationRetired,
   },
@@ -3422,6 +3474,9 @@ export type AzureApiError =
   | BatchPoolQuotaReached
   | DataShareAccountCreationRetired
   | WebOperationInProgress
+  | ContainerAppsOperationInProgress
+  | CosmosDBOperationInProgress
+  | IotOperationInProgress
   | SynapseClientIpNotAllowed
   | HybridComputeEsuNotAvailable
   | SynapseWorkspaceQuotaExceeded
