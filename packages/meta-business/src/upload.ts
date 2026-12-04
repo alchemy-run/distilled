@@ -19,7 +19,11 @@
  * Both take the access token as `Authorization: OAuth {token}`, and either
  * the bytes as the body, with `offset` (the first byte sent) and
  * `file_size` (the whole file's size) headers, or a `file_url` header for a
- * file hosted on a public server. An interrupted upload resumes from the
+ * file hosted on a public server. A body whose size is known (a string,
+ * bytes or a `Blob`) is one request with a `Content-Length`. A stream is
+ * read once with `@distilled.cloud/upload` and sent as consecutive
+ * requests of {@link STREAM_CHUNK_SIZE} bytes, each at its own `offset`, so
+ * it needs `file_size`. An interrupted upload resumes from the
  * `uploading_phase.bytes_transferred` the video's status reports
  * (`getAdVideo({ ad_video_id, fields: ["status"] })` for a reel).
  *
@@ -43,18 +47,26 @@
  */
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import { chunksOf, sizeOf, streamOf, type UploadBody } from "@distilled.cloud/upload";
 import * as Effect from "effect/Effect";
+import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
+
+export type { UploadBody };
 import { type Config, Credentials } from "./credentials.ts";
 import { MetaBusinessParseError } from "./errors.ts";
 
 /** rupload's origin. */
 export const DEFAULT_RUPLOAD_BASE_URL = "https://rupload.facebook.com";
+
+/** The bytes each request of a stream body carries (8 MiB). */
+export const STREAM_CHUNK_SIZE = 8 * 1024 * 1024;
 
 /** A refused upload. */
 export class MetaUploadError
@@ -71,6 +83,7 @@ export class MetaUploadError
 export type UploadError =
   | MetaUploadError
   | MetaBusinessParseError
+  | InvalidInput
   | HttpClientError.HttpClientError;
 
 /** What rupload answers an accepted upload with. */
@@ -80,18 +93,19 @@ export interface UploadResult {
   readonly message?: string;
 }
 
-/** The bytes to send: the file, or what is left of it from `offset`. */
-export type UploadData = Uint8Array | ArrayBuffer | Blob;
-
 interface Source {
   /**
-   * The bytes, starting at `offset`. Leave it out and pass `file_url`
-   * for a hosted file.
+   * The bytes, starting at `offset`: a string, bytes, a `Blob`, a
+   * `ReadableStream` or an Effect `Stream`. Leave it out and pass
+   * `file_url` for a hosted file.
    */
-  readonly data?: UploadData;
+  readonly data?: UploadBody;
   /** The byte offset of `data`'s first byte in the file. Defaults to `0`. */
   readonly offset?: number;
-  /** The whole file's size in bytes. Defaults to `offset` plus `data`'s size. */
+  /**
+   * The whole file's size in bytes. Defaults to `offset` plus `data`'s
+   * size; a stream has no size before it is read, so it needs this.
+   */
   readonly file_size?: number;
   /** The URL of the file on a public http(s) server, instead of `data`. */
   readonly file_url?: string;
@@ -112,8 +126,6 @@ export interface UploadInstagramVideoRequest extends Source {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-const sizeOf = (data: UploadData): number => (data instanceof Blob ? data.size : data.byteLength);
-
 /** The refusal in a rupload or Graph API error body. */
 const failure = (status: number, body: unknown): MetaUploadError => {
   const info = isRecord(body)
@@ -131,6 +143,30 @@ const failure = (status: number, body: unknown): MetaUploadError => {
   });
 };
 
+const unreadable = (cause: unknown) =>
+  new InvalidInput({
+    member: "data",
+    message: `the upload body could not be read: ${cause instanceof Error ? cause.message : String(cause)}`,
+  });
+
+/**
+ * A body whose size is known, as one request body with its length;
+ * `undefined` for a stream.
+ */
+const knownBody = (data: UploadBody): HttpBody.HttpBody | undefined => {
+  const contentType = "application/octet-stream";
+  if (typeof data === "string") return HttpBody.text(data, contentType);
+  if (data instanceof Uint8Array) return HttpBody.uint8Array(data, contentType);
+  if (data instanceof ArrayBuffer)
+    return HttpBody.raw(data, { contentType, contentLength: data.byteLength });
+  if (!(typeof Blob !== "undefined" && data instanceof Blob)) return undefined;
+  // A Blob is read lazily by fetch, so a large file is not held in memory.
+  return HttpBody.raw(data, {
+    contentType,
+    contentLength: data.size,
+  });
+};
+
 const upload = (
   path: string,
   id: string,
@@ -141,51 +177,71 @@ const upload = (
     const http = yield* HttpClient.HttpClient;
     const base = (source.baseUrl ?? DEFAULT_RUPLOAD_BASE_URL).replace(/\/+$/, "");
     const url = `${base}/${path}/${encodeURIComponent(creds.apiVersion)}/${encodeURIComponent(id)}`;
-    const offset = source.offset ?? 0;
     const headers: Record<string, string> = {
       Authorization: `OAuth ${Redacted.value(creds.accessToken)}`,
       Accept: "application/json",
     };
     if (source.file_url !== undefined) headers.file_url = source.file_url;
-    let request = HttpClientRequest.post(url);
-    if (source.data !== undefined) {
-      headers.offset = String(offset);
-      headers.file_size = String(source.file_size ?? offset + sizeOf(source.data));
-      const data = source.data;
-      request =
-        data instanceof Blob
-          ? request.pipe(
-              // Blob.stream() reads the file lazily, so a large file is not held in memory.
-              HttpClientRequest.bodyStream(
-                Stream.fromReadableStream({ evaluate: () => data.stream(), onError: (e) => e }),
-                { contentType: "application/octet-stream", contentLength: data.size },
-              ),
-            )
-          : request.pipe(
-              HttpClientRequest.bodyUint8Array(
-                data instanceof Uint8Array ? data : new Uint8Array(data),
-                "application/octet-stream",
-              ),
-            );
-    }
-    const response = yield* http.execute(request.pipe(HttpClientRequest.setHeaders(headers)));
-    const ok = response.status >= 200 && response.status < 300;
-    const text = yield* response.text;
-    const body = yield* Effect.try({
-      try: (): unknown => JSON.parse(text),
-      catch: (cause): UploadError =>
-        ok ? new MetaBusinessParseError({ body: text, cause }) : failure(response.status, text),
-    });
-    if (!ok || (isRecord(body) && (body.debug_info !== undefined || body.error !== undefined)))
-      return yield* Effect.fail(failure(response.status, body));
-    if (!isRecord(body) || typeof body.success !== "boolean")
-      return yield* Effect.fail(
-        new MetaBusinessParseError({ body, cause: "No success in the response" }),
-      );
-    return {
-      success: body.success,
-      message: typeof body.message === "string" ? body.message : undefined,
-    };
+
+    const send = (
+      body: HttpBody.HttpBody | undefined,
+      extra: Record<string, string>,
+    ): Effect.Effect<UploadResult, UploadError> =>
+      Effect.gen(function* () {
+        let request = HttpClientRequest.post(url).pipe(
+          HttpClientRequest.setHeaders({ ...headers, ...extra }),
+        );
+        if (body !== undefined) request = HttpClientRequest.setBody(request, body);
+        const response = yield* http.execute(request);
+        const ok = response.status >= 200 && response.status < 300;
+        const text = yield* response.text;
+        const parsed = yield* Effect.try({
+          try: (): unknown => JSON.parse(text),
+          catch: (cause): UploadError =>
+            ok ? new MetaBusinessParseError({ body: text, cause }) : failure(response.status, text),
+        });
+        if (
+          !ok ||
+          (isRecord(parsed) && (parsed.debug_info !== undefined || parsed.error !== undefined))
+        )
+          return yield* Effect.fail(failure(response.status, parsed));
+        if (!isRecord(parsed) || typeof parsed.success !== "boolean")
+          return yield* Effect.fail(
+            new MetaBusinessParseError({ body: parsed, cause: "No success in the response" }),
+          );
+        return {
+          success: parsed.success,
+          message: typeof parsed.message === "string" ? parsed.message : undefined,
+        };
+      });
+
+    const data = source.data;
+    if (data === undefined) return yield* send(undefined, {});
+    const offset = source.offset ?? 0;
+    const size = sizeOf(data);
+    const fileSize = source.file_size ?? (size === undefined ? undefined : offset + size);
+    if (fileSize === undefined)
+      return yield* new InvalidInput({
+        member: "file_size",
+        message: "a stream body has no size before it is read; pass file_size",
+      });
+    const known = knownBody(data);
+    if (known !== undefined)
+      return yield* send(known, { offset: String(offset), file_size: String(fileSize) });
+    // A stream: consecutive requests, each resuming where the last ended.
+    let last: UploadResult = { success: false };
+    yield* Stream.runForEach(chunksOf(streamOf(data, unreadable), STREAM_CHUNK_SIZE), (chunk) =>
+      Effect.map(
+        send(HttpBody.uint8Array(chunk.bytes, "application/octet-stream"), {
+          offset: String(offset + chunk.offset),
+          file_size: String(fileSize),
+        }),
+        (result) => {
+          last = result;
+        },
+      ),
+    );
+    return last;
   });
 
 /** Send a Page reel's video (`POST /video-upload/{version}/{video-id}`). */

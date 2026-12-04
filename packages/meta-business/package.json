@@ -81,7 +81,8 @@
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-meta-business"
   },
   "dependencies": {
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/upload": "workspace:*"
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",

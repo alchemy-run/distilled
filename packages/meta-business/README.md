@@ -149,7 +149,11 @@ Graph API. `@distilled.cloud/meta-business/Upload` makes that middle call
 with the `Credentials` layer's token (as `Authorization: OAuth …`) and
 version: `uploadPageVideo` for a reel's `video_id`, `uploadInstagramVideo`
 for a container created with `upload_type: "resumable"`. Pass the bytes as
-`data`, or a public `file_url`. To resume, pass the rest of the file as
+`data` (a string, bytes, a `Blob`, a `ReadableStream` or an Effect
+`Stream`, the bodies `@distilled.cloud/upload` reads), or a public
+`file_url`. A `Blob` is one request that fetch reads lazily. A stream has no
+size before it is read, so it needs `file_size`; it goes out as 8 MiB
+requests, each at its own `offset`. To resume, pass the rest of the file as
 `data` and the `bytes_transferred` the status reports as `offset`.
 
 ```ts
