@@ -100,6 +100,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "jira" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
+  { package: "limrun" },
   { package: "line" },
   { package: "linear" },
   // Markdown of the learn.microsoft.com/linkedin pages.

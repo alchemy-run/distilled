@@ -1,0 +1,21 @@
+{
+  "description": "`status.deviceState.restore` and `status.deviceState.save` echo the snapshot key, which the spec leaves out. On 2026-12-03, an iOS instance created with `spec.deviceState.key` returned `{\"restore\":{\"key\":\"distilled-ios-test\",\"phase\":\"empty\"},\"save\":{\"key\":\"distilled-ios-test\",\"phase\":\"idle\"}}` on create, and the same shape on get, including after termination (`save.phase` `requested`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#IOSDeviceStateRestoreStatus/members/key",
+      "before": "phase",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#IOSDeviceStateSaveStatus/members/key",
+      "before": "phase",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}
