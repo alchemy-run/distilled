@@ -723,3 +723,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-executor.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/clawhub/specs/spec-mirror-clawhub"]
+	path = packages/clawhub/specs/spec-mirror-clawhub
+	url = https://github.com/distilled-mirror/spec-mirror-clawhub.git
+	ignore = dirty
+	shallow = true

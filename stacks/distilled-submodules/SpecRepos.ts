@@ -62,6 +62,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
   { package: "chronosphere" },
+  { package: "clawhub" },
   { package: "clerk" },
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
