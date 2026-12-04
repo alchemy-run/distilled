@@ -1,0 +1,15 @@
+{
+  "description": "The Xcode snapshot configuration has a `ttlSeconds` the spec omits. On 2026-12-03, `GET` and `PUT /v1/xcode_instances/{id}/cache` returned `config.ttlSeconds: 2592000` (30 days, the default when the create sets none); strict decoding rejected `config`. The official TypeScript SDK accepts it on create (typescript-sdk src/xcode-snapshot.ts, `XcodeSnapshotConfig.ttlSeconds`: \"Maximum age of the saved archive in seconds, counted from publication. Defaults to 30 days.\").",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#XcodeCacheConfig/members/ttlSeconds",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "smithy.api#documentation": "Maximum age of the saved archive in seconds, counted from publication. Defaults to 30 days."
+        }
+      }
+    }
+  ]
+}

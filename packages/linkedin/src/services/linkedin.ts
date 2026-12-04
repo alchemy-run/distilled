@@ -1886,6 +1886,12 @@ export type BatchGetSocialMetadataResponseResultsValueReactionSummariesCELEBRATI
 export interface BatchGetSocialMetadataResponseResultsValueReactionSummaries {
   PRAISE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
   CELEBRATION?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  LIKE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  EMPATHY?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  INTEREST?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  APPRECIATION?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  ENTERTAINMENT?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  MAYBE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
 }
 export interface BatchGetSocialMetadataResponseResultsValueCommentSummary {
   count?: number | undefined;
@@ -3835,6 +3841,7 @@ export type DeleteReactionResponse = DeleteReactionResponseBodyMap;
 export interface DeleteSocialActionCommentRequest {
   socialActionId: string;
   commentId: string;
+  actor?: string | undefined;
 }
 export type DeleteSocialActionCommentResponseBodyMap = { [key: string]: unknown | undefined };
 export type DeleteSocialActionCommentResponse = DeleteSocialActionCommentResponseBodyMap;
@@ -8969,6 +8976,12 @@ export type GetSocialMetadataResponseReactionSummariesEMPATHY =
   BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE;
 export interface GetSocialMetadataResponseReactionSummaries {
   EMPATHY?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  LIKE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  PRAISE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  INTEREST?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  APPRECIATION?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  ENTERTAINMENT?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
+  MAYBE?: BatchGetSocialMetadataResponseResultsValueReactionSummariesPRAISE | undefined;
 }
 export type GetSocialMetadataResponseCommentSummary =
   BatchGetSocialMetadataResponseResultsValueCommentSummary;
@@ -17632,6 +17645,7 @@ function __c34(j: number): any {
         S.Struct({
           socialActionId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
+          actor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -23733,6 +23747,12 @@ function __c245(j: number): any {
       return S.suspend(() =>
         S.Struct({
           EMPATHY: S.optional(__S(12320, __c385, 0)),
+          LIKE: S.optional(__S(12320, __c385, 0)),
+          PRAISE: S.optional(__S(12320, __c385, 0)),
+          INTEREST: S.optional(__S(12320, __c385, 0)),
+          APPRECIATION: S.optional(__S(12320, __c385, 0)),
+          ENTERTAINMENT: S.optional(__S(12320, __c385, 0)),
+          MAYBE: S.optional(__S(12320, __c385, 0)),
         }),
       ).annotate({ identifier: "GetSocialMetadataResponseReactionSummaries" });
     case 2:
@@ -27764,6 +27784,12 @@ function __c384(j: number): any {
         S.Struct({
           PRAISE: S.optional(__S(12320, __c385, 0)),
           CELEBRATION: S.optional(__S(12320, __c385, 0)),
+          LIKE: S.optional(__S(12320, __c385, 0)),
+          EMPATHY: S.optional(__S(12320, __c385, 0)),
+          INTEREST: S.optional(__S(12320, __c385, 0)),
+          APPRECIATION: S.optional(__S(12320, __c385, 0)),
+          ENTERTAINMENT: S.optional(__S(12320, __c385, 0)),
+          MAYBE: S.optional(__S(12320, __c385, 0)),
         }),
       ).annotate({ identifier: "BatchGetSocialMetadataResponseResultsValueReactionSummaries" });
     case 2:

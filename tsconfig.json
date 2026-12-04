@@ -473,6 +473,12 @@
       "path": "./packages/launchdarkly/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/limrun/tsconfig.json"
+    },
+    {
+      "path": "./packages/limrun/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/line/tsconfig.json"
     },
     {

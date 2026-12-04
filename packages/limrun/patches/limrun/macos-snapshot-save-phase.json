@@ -1,0 +1,13 @@
+{
+  "description": "A macOS instance's snapshot save reports a `quiescing` phase the spec's enum omits. Observed on 2026-12-04: right after `DELETE /v1/macos_instances/{id}` on an instance whose guest had been given a snapshot key, `GET /v1/macos_instances/{id}` returned `status.state: terminated` with `status.snapshot.save.phase: quiescing`; the asset was published about 11 seconds later, after which the instance reported no `status.snapshot`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSSnapshotStatusSavePhase/members/QUIESCING",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": { "smithy.api#enumValue": "quiescing" }
+      }
+    }
+  ]
+}

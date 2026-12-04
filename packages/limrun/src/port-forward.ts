@@ -1,0 +1,268 @@
+/**
+ * TCP connections into a macOS instance's guest -- hand-written.
+ *
+ * A macOS instance has no public inbound address. `{apiUrl}/port-forward`
+ * carries TCP connections to one guest port over a WebSocket, as
+ * `MacosClient.startPortForward` in Limrun's TypeScript SDK does, in its
+ * multiplexed mode (`?port=<port>&mode=multiplexed`):
+ *
+ *   every binary frame is a 4-byte big-endian connection id the client
+ *   picks, then the payload. The instance dials the guest port when a new id
+ *   first carries a payload. A frame with the id alone closes that
+ *   connection, in either direction; there is no half-close. A guest port
+ *   that refuses the dial answers with the close frame and no payload.
+ *
+ * Nothing here listens on a local port, so it runs on Workers, Bun and Node
+ * alike. The bytes are raw TCP: HTTP through a connection is the caller's to
+ * frame and parse.
+ */
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import type * as Cause from "effect/Cause";
+import * as Effect from "effect/Effect";
+import * as Queue from "effect/Queue";
+import type * as Scope from "effect/Scope";
+import * as Stream from "effect/Stream";
+import {
+  GuestSocketError,
+  openGuestSocket,
+  type GuestSocketContext,
+  type GuestSocketOpenError,
+} from "./guest-socket.ts";
+
+/**
+ * The guest closed a connection before sending a byte. That is how the
+ * instance reports a dial nothing accepted: no process listens on the port.
+ */
+export class GuestPortRefused
+  extends /*@__PURE__*/ Schema.TaggedError<GuestPortRefused>()("GuestPortRefused", {
+    message: Schema.String,
+    port: Schema.Number,
+  }) {}
+
+/** A write to a connection that is closed, by either side. */
+export class GuestConnectionClosed
+  extends /*@__PURE__*/ Schema.TaggedError<GuestConnectionClosed>()("GuestConnectionClosed", {
+    message: Schema.String,
+    port: Schema.Number,
+    connectionId: Schema.Number,
+  }) {}
+
+export interface PortForwardRequest {
+  /** The guest TCP port, 1 to 65535. */
+  readonly port: number;
+}
+
+/** Why a guest connection's bytes stopped. */
+export type GuestConnectionReadError = GuestPortRefused | GuestSocketError;
+
+/** Why a write to a guest connection failed. */
+export type GuestConnectionWriteError = GuestConnectionClosed | GuestSocketError;
+
+/** Why a port forward did not open. */
+export type PortForwardOpenError = GuestSocketOpenError | InvalidInput;
+
+/**
+ * One TCP connection to a guest port. It closes with the scope it was
+ * opened in, or with `close`.
+ */
+export interface GuestConnection {
+  readonly port: number;
+  /** The connection id on the port forward's WebSocket. */
+  readonly id: number;
+  /**
+   * The bytes the guest sends, until it closes the connection. Read it once.
+   * Fails with {@link GuestPortRefused} when the guest closes before sending
+   * a byte, and with {@link GuestSocketError} when the WebSocket closes first.
+   */
+  readonly read: Stream.Stream<Uint8Array, GuestConnectionReadError>;
+  /** Sends bytes to the guest; a string is sent as UTF-8. */
+  readonly write: (data: Uint8Array | string) => Effect.Effect<void, GuestConnectionWriteError>;
+  /** Closes the connection in both directions and ends `read`. */
+  readonly close: Effect.Effect<void>;
+  /**
+   * Sends `data`, then reads until the guest closes the connection: one
+   * request and its whole response, for protocols where the server closes
+   * after answering (HTTP/1.1 with `Connection: close`).
+   */
+  readonly exchange: (
+    data: Uint8Array | string,
+  ) => Effect.Effect<Uint8Array, GuestConnectionReadError | GuestConnectionWriteError>;
+}
+
+/**
+ * A port forward: one WebSocket that carries any number of connections to
+ * one guest port. It closes, with every connection on it, with the scope it
+ * was opened in.
+ */
+export interface PortForward {
+  readonly port: number;
+  /** Opens a connection to the guest port in the ambient scope. */
+  readonly connect: Effect.Effect<GuestConnection, GuestSocketError, Scope.Scope>;
+}
+
+const MAX_CONNECTION_ID = 0xffff_ffff;
+
+const encoder = new TextEncoder();
+
+const connectionHeader = (id: number): Uint8Array => {
+  const header = new Uint8Array(4);
+  new DataView(header.buffer).setUint32(0, id, false);
+  return header;
+};
+
+const dataFrame = (id: number, payload: Uint8Array): Uint8Array => {
+  const frame = new Uint8Array(4 + payload.length);
+  new DataView(frame.buffer).setUint32(0, id, false);
+  frame.set(payload, 4);
+  return frame;
+};
+
+const concatBytes = (chunks: ReadonlyArray<Uint8Array>): Uint8Array => {
+  const out = new Uint8Array(chunks.reduce((size, chunk) => size + chunk.length, 0));
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return out;
+};
+
+interface OpenConnection {
+  readonly queue: Queue.Queue<Uint8Array, GuestConnectionReadError | Cause.Done>;
+  received: boolean;
+}
+
+const validPort = (port: number) => Number.isInteger(port) && port >= 1 && port <= 65535;
+
+/**
+ * Opens a port forward to a guest TCP port of the instance on the fiber's
+ * `InstanceConnection`, in the ambient scope. Needs a
+ * `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal`
+ * on any runtime with a global `WebSocket`).
+ */
+export const openPortForward = (
+  request: PortForwardRequest,
+): Effect.Effect<PortForward, PortForwardOpenError, Scope.Scope | GuestSocketContext> =>
+  Effect.gen(function* () {
+    const { port } = request;
+    if (!validPort(port)) {
+      return yield* Effect.fail(
+        new InvalidInput({
+          member: "port",
+          message: `port must be an integer from 1 to 65535, not ${port}`,
+        }),
+      );
+    }
+    const socket = yield* openGuestSocket("/port-forward", {
+      port: String(port),
+      mode: "multiplexed",
+    });
+    const connections = new Map<number, OpenConnection>();
+    let closedWith: GuestSocketError | undefined;
+    let nextId = 1;
+
+    const protocolError = (message: string) => new GuestSocketError({ path: socket.path, message });
+
+    const dispatch = (frame: Uint8Array | string) => {
+      if (typeof frame === "string") {
+        return Effect.fail(protocolError("/port-forward sent a text frame"));
+      }
+      if (frame.length < 4) {
+        return Effect.fail(protocolError(`/port-forward sent a ${frame.length}-byte frame`));
+      }
+      const id = new DataView(frame.buffer, frame.byteOffset, 4).getUint32(0, false);
+      const connection = connections.get(id);
+      if (connection === undefined) return Effect.void;
+      if (frame.length === 4) {
+        connections.delete(id);
+        return connection.received
+          ? Queue.end(connection.queue)
+          : Queue.fail(
+              connection.queue,
+              new GuestPortRefused({
+                port,
+                message: `guest port ${port} closed connection ${id} before sending a byte: nothing listens on it, or it closed at once`,
+              }),
+            );
+      }
+      connection.received = true;
+      return Queue.offer(connection.queue, frame.subarray(4));
+    };
+
+    yield* Effect.gen(function* () {
+      while (true) {
+        const frames = yield* socket.pull;
+        for (const frame of frames) yield* dispatch(frame);
+      }
+    }).pipe(
+      Effect.catch((error) =>
+        Effect.gen(function* () {
+          closedWith = error;
+          const open = [...connections.values()];
+          connections.clear();
+          for (const connection of open) yield* Queue.fail(connection.queue, error);
+        }),
+      ),
+      Effect.forkScoped,
+    );
+
+    const connect: PortForward["connect"] = Effect.gen(function* () {
+      if (closedWith !== undefined) return yield* Effect.fail(closedWith);
+      const id = nextId;
+      nextId = nextId === MAX_CONNECTION_ID ? 1 : nextId + 1;
+      const queue = yield* Queue.unbounded<Uint8Array, GuestConnectionReadError | Cause.Done>();
+      const connection: OpenConnection = { queue, received: false };
+      connections.set(id, connection);
+
+      const isOpen = () => connections.get(id) === connection;
+      const close = Effect.suspend(() => {
+        if (!isOpen()) return Effect.void;
+        connections.delete(id);
+        return Queue.end(queue).pipe(
+          Effect.andThen(socket.write(connectionHeader(id))),
+          Effect.ignore({ log: "Debug" }),
+        );
+      });
+      yield* Effect.addFinalizer(() => close);
+
+      const write = (data: Uint8Array | string) =>
+        Effect.suspend((): Effect.Effect<void, GuestConnectionWriteError> => {
+          if (!isOpen()) {
+            return Effect.fail(
+              new GuestConnectionClosed({
+                port,
+                connectionId: id,
+                message: `connection ${id} to guest port ${port} is closed`,
+              }),
+            );
+          }
+          const payload = typeof data === "string" ? encoder.encode(data) : data;
+          return payload.length === 0 ? Effect.void : socket.write(dataFrame(id, payload));
+        });
+
+      const read = Stream.fromQueue(queue);
+
+      return {
+        port,
+        id,
+        read,
+        write,
+        close,
+        exchange: (data) =>
+          write(data).pipe(Effect.andThen(Stream.runCollect(read)), Effect.map(concatBytes)),
+      } satisfies GuestConnection;
+    });
+
+    return { port, connect } satisfies PortForward;
+  });
+
+/**
+ * Opens a port forward and one connection on it, both in the ambient scope.
+ * Open a {@link PortForward} instead to make several connections over one
+ * WebSocket.
+ */
+export const connectGuestPort = (
+  request: PortForwardRequest,
+): Effect.Effect<GuestConnection, PortForwardOpenError, Scope.Scope | GuestSocketContext> =>
+  Effect.flatMap(openPortForward(request), (forward) => forward.connect);
