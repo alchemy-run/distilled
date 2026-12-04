@@ -58,10 +58,10 @@ export class NotFound
   ) {}
 
 export interface ListPlatformsRequest {
-  /** Required. The product, which owns this collection of platforms. Format: {product} */
-  parent: string;
   /** Optional. Optional limit on the number of channels to include in the response. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. The product, which owns this collection of platforms. Format: {product} */
+  parent: string;
   /** Optional. A page token, received from a previous `ListChannels` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
 }
@@ -84,26 +84,26 @@ export type PlatformPlatformTypeEnum =
   | "WIN_ARM64";
 /** Each Platform is owned by a Product and owns a collection of channels. Available platforms are listed in Platform enum below. Not all Channels are available for every Platform (e.g. CANARY does not exist for LINUX). */
 export interface Platform {
-  /** Type of platform. */
-  platformType?: PlatformPlatformTypeEnum | undefined;
   /** Platform name. Format is "{product}/platforms/{platform}" */
   name?: string | undefined;
+  /** Type of platform. */
+  platformType?: PlatformPlatformTypeEnum | undefined;
 }
 export type PlatformList = Array<Platform>;
 /** Response message for ListPlatforms. */
 export interface ListPlatformsResponse {
-  /** The list of platforms. */
-  platforms?: PlatformList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The list of platforms. */
+  platforms?: PlatformList | undefined;
 }
 export interface ListPlatformsChannelsRequest {
   /** Optional. A page token, received from a previous `ListChannels` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Required. The platform, which owns this collection of channels. Format: {product}/platforms/{platform} */
-  parent: string;
   /** Optional. Optional limit on the number of channels to include in the response. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. The platform, which owns this collection of channels. Format: {product}/platforms/{platform} */
+  parent: string;
 }
 export type ChannelChannelTypeEnum =
   | "CHANNEL_TYPE_UNSPECIFIED"
@@ -126,22 +126,22 @@ export interface Channel {
 export type ChannelList = Array<Channel>;
 /** Response message for ListChannels. */
 export interface ListChannelsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of channels. */
   channels?: ChannelList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPlatformsChannelsVersionsRequest {
-  /** Optional. Ordering string. Valid order_by strings are "version", "name", "platform", and "channel". Optionally, you can append " desc" or " asc" to specify the sorting order. Multiple order_by strings can be used in a comma separated list. Ordering by channel will sort by distance from the stable channel (not alphabetically). A list of channels sorted in this order is: stable, beta, dev, canary, and canary_asan. Sorting by name may cause unexpected behaviour as it is a naive string sort. For example, 1.0.0.8 will be before 1.0.0.10 in descending order. If order_by is not specified the response will be sorted by version in descending order. Ex) "...?order_by=version asc" Ex) "...?order_by=platform desc, channel, version" */
-  orderBy?: string | undefined;
-  /** Required. The channel, which owns this collection of versions. Format: {product}/platforms/{platform}/channels/{channel} */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListVersions` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Optional limit on the number of versions to include in the response. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Filter string. Format is a comma separated list of All comma separated filter clauses are conjoined with a logical "and". Valid field_names are "version", "name", "platform", and "channel". Valid operators are "<", "<=", "=", ">=", and ">". Channel comparison is done by distance from stable. Ex) stable < beta, beta < dev, canary < canary_asan. Version comparison is done numerically. If version is not entirely written, the version will be appended with 0 in missing fields. Ex) version > 80 becoms version > 80.0.0.0 Name and platform are filtered by string comparison. Ex) "...?filter=channel<=beta, version >= 80 Ex) "...?filter=version > 80, version < 81 */
   filter?: string | undefined;
+  /** Required. The channel, which owns this collection of versions. Format: {product}/platforms/{platform}/channels/{channel} */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListVersions` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Ordering string. Valid order_by strings are "version", "name", "platform", and "channel". Optionally, you can append " desc" or " asc" to specify the sorting order. Multiple order_by strings can be used in a comma separated list. Ordering by channel will sort by distance from the stable channel (not alphabetically). A list of channels sorted in this order is: stable, beta, dev, canary, and canary_asan. Sorting by name may cause unexpected behaviour as it is a naive string sort. For example, 1.0.0.8 will be before 1.0.0.10 in descending order. If order_by is not specified the response will be sorted by version in descending order. Ex) "...?order_by=version asc" Ex) "...?order_by=platform desc, channel, version" */
+  orderBy?: string | undefined;
 }
 /** Each Version is owned by a Channel. A Version only displays the Version number (e.g. 84.0.4147.38). A Version owns a collection of releases. */
 export interface Version {
@@ -153,29 +153,29 @@ export interface Version {
 export type VersionList = Array<Version>;
 /** Response message for ListVersions. */
 export interface ListVersionsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of versions. */
   versions?: VersionList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPlatformsChannelsVersionsReleasesRequest {
-  /** Optional. Ordering string. Valid order_by strings are "version", "name", "starttime", "endtime", "platform", "channel", and "fraction". Optionally, you can append "desc" or "asc" to specify the sorting order. Multiple order_by strings can be used in a comma separated list. Ordering by channel will sort by distance from the stable channel (not alphabetically). A list of channels sorted in this order is: stable, beta, dev, canary, and canary_asan. Sorting by name may cause unexpected behaviour as it is a naive string sort. For example, 1.0.0.8 will be before 1.0.0.10 in descending order. If order_by is not specified the response will be sorted by starttime in descending order. Ex) "...?order_by=starttime asc" Ex) "...?order_by=platform desc, channel, startime desc" */
-  orderBy?: string | undefined;
+  /** Optional. Optional limit on the number of releases to include in the response. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filter string. Format is a comma separated list of All comma separated filter clauses are conjoined with a logical "and". Valid field_names are "version", "name", "platform", "channel", "fraction" "starttime", and "endtime". Valid operators are "<", "<=", "=", ">=", and ">". Channel comparison is done by distance from stable. must be a valid channel when filtering by channel. Ex) stable < beta, beta < dev, canary < canary_asan. Version comparison is done numerically. Ex) 1.0.0.8 < 1.0.0.10. If version is not entirely written, the version will be appended with 0 for the missing fields. Ex) version > 80 becoms version > 80.0.0.0 When filtering by starttime or endtime, string must be in RFC 3339 date string format. Name and platform are filtered by string comparison. Ex) "...?filter=channel<=beta, version >= 80 Ex) "...?filter=version > 80, version < 81 Ex) "...?filter=starttime>2020-01-01T00:00:00Z */
   filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Optional. Optional limit on the number of releases to include in the response. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The version, which owns this collection of releases. Format: {product}/platforms/{platform}/channels/{channel}/versions/{version} */
   parent: string;
+  /** Optional. Ordering string. Valid order_by strings are "version", "name", "starttime", "endtime", "platform", "channel", and "fraction". Optionally, you can append "desc" or "asc" to specify the sorting order. Multiple order_by strings can be used in a comma separated list. Ordering by channel will sort by distance from the stable channel (not alphabetically). A list of channels sorted in this order is: stable, beta, dev, canary, and canary_asan. Sorting by name may cause unexpected behaviour as it is a naive string sort. For example, 1.0.0.8 will be before 1.0.0.10 in descending order. If order_by is not specified the response will be sorted by starttime in descending order. Ex) "...?order_by=starttime asc" Ex) "...?order_by=platform desc, channel, startime desc" */
+  orderBy?: string | undefined;
 }
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
   /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
   endTime?: string | undefined;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
 }
 export type StringList = Array<string>;
 /** Rollout-related metadata for a release. */
@@ -188,20 +188,20 @@ export interface RolloutData {
 export type RolloutDataList = Array<RolloutData>;
 /** A Release is owned by a Version. A Release contains information about the release(s) of its parent version. This includes when the release began and ended, as well as what percentage it was released at. If the version is released again, or if the serving percentage changes, it will create another release under the version. */
 export interface Release {
-  /** Rollout fraction. This fraction indicates the fraction of people that should receive this version in this release. If the fraction is not specified in ReleaseManager, the API will assume fraction is 1. */
-  fraction?: number | undefined;
+  /** Release name. Format is "{product}/platforms/{platform}/channels/{channel}/versions/{version}/releases/{release}" */
+  name?: string | undefined;
+  /** Rollout fraction group. Only fractions with the same fraction_group are statistically comparable: there may be non-fractional differences between different fraction groups. */
+  fractionGroup?: string | undefined;
   /** Timestamp interval of when the release was live. If end_time is unspecified, the release is currently live. */
   serving?: Interval | undefined;
   /** Whether or not the release was available for version pinning. */
   pinnable?: boolean | undefined;
-  /** Rollout fraction group. Only fractions with the same fraction_group are statistically comparable: there may be non-fractional differences between different fraction groups. */
-  fractionGroup?: string | undefined;
-  /** Release name. Format is "{product}/platforms/{platform}/channels/{channel}/versions/{version}/releases/{release}" */
-  name?: string | undefined;
-  /** Rollout-related metadata. Some releases are part of one or more A/B rollouts. This field contains the names and data describing this release's role in any rollouts. */
-  rolloutData?: RolloutDataList | undefined;
   /** String containing just the version number. e.g. "84.0.4147.38" */
   version?: string | undefined;
+  /** Rollout-related metadata. Some releases are part of one or more A/B rollouts. This field contains the names and data describing this release's role in any rollouts. */
+  rolloutData?: RolloutDataList | undefined;
+  /** Rollout fraction. This fraction indicates the fraction of people that should receive this version in this release. If the fraction is not specified in ReleaseManager, the API will assume fraction is 1. */
+  fraction?: number | undefined;
 }
 export type ReleaseList = Array<Release>;
 /** Response message for ListReleases. */
@@ -297,8 +297,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -311,8 +311,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          platformType: S.optional(S.String),
           name: S.optional(S.String),
+          platformType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Platform" });
     case 2:
@@ -320,8 +320,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(__S(2, __c0, 2)),
           nextPageToken: S.optional(S.String),
+          platforms: S.optional(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "ListPlatformsResponse" });
   }
@@ -332,8 +332,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -354,8 +354,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           channels: S.optional(__S(10, __c1, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListChannelsResponse" });
   }
@@ -365,11 +365,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -390,8 +390,8 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           versions: S.optional(__S(18, __c2, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
@@ -401,11 +401,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -417,8 +417,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
     case 2:
@@ -435,13 +435,13 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          fraction: S.optional(S.Number),
+          name: S.optional(S.String),
+          fractionGroup: S.optional(S.String),
           serving: S.optional(__S(25, __c3, 1)),
           pinnable: S.optional(S.Boolean),
-          fractionGroup: S.optional(S.String),
-          name: S.optional(S.String),
-          rolloutData: S.optional(__S(28, __c3, 4)),
           version: S.optional(S.String),
+          rolloutData: S.optional(__S(28, __c3, 4)),
+          fraction: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Release" });
     case 6:

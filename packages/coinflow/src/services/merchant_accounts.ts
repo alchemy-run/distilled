@@ -567,6 +567,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -1251,7 +1252,7 @@ export interface TierSettings {
   enabled: boolean;
 }
 /** Crypto pay-in providers, ordered by the merchant in edit settings (mirrors `CryptoPayoutProvider`). The first provider in the ordered list that supports a chosen chain/token services the payment. */
-export type CryptoPayinProvider = "glide" | "relay" | "flashnet";
+export type CryptoPayinProvider = "glide" | "relay" | "flashnet" | "solana_direct";
 export type CryptoPayInSettingsCryptoPayinProvidersList = Array<CryptoPayinProvider>;
 export interface CryptoPayInSettings {
   stables: TierSettings;
@@ -1270,6 +1271,7 @@ export interface CryptoPayInSettings {
   fixedFee?: Cents | undefined;
   enableStableDepositAddresses?: boolean | undefined;
   inlineCheckout?: boolean | undefined;
+  directSolanaUsdcEnabled?: boolean | undefined;
   /** Cap on the number of simultaneously-active customer pay-in passive deposit addresses for this merchant. Undefined = no cap. Paused addresses don't count against the cap. */
   maxActivePassiveAddresses?: number | undefined;
 }
@@ -1980,6 +1982,19 @@ export interface MpcMigrationTransfer {
   reason?: string | undefined;
 }
 export type MpcMigrationTransfersList = Array<MpcMigrationTransfer>;
+export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
+export interface MerchantEditor {
+  editor: string;
+  editorType: EditorType;
+  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
+  parentMerchantId?: string | undefined;
+  /** `publicUuid` of the API key the change was made with. */
+  apiKeyId?: string | undefined;
+  /** A Coinflow admin acting through merchant impersonation. */
+  impersonated?: boolean | undefined;
+  ipAddress: string;
+  userAgent?: string | undefined;
+}
 export interface MpcMigration {
   status: MpcMigrationStatus;
   priorAddress: string;
@@ -1989,6 +2004,9 @@ export interface MpcMigration {
   transfers?: MpcMigrationTransfersList | undefined;
   completedAt?: string | undefined;
   reason?: string | undefined;
+  /** Email of the dashboard user given signer access to the new Turnkey wallet */
+  grantAccessTo?: string | undefined;
+  startedBy?: MerchantEditor | undefined;
 }
 export interface MerchantBankSettlementOptions {
   token: string | Redacted.Redacted<string>;
@@ -2202,6 +2220,8 @@ export interface IMerchantString {
   firstPartyPayoutOverrides?: IMerchantStringFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */

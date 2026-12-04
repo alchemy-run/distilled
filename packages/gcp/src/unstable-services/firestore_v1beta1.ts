@@ -84,15 +84,15 @@ export class NotFound
   ) {}
 
 export type StringList = Array<string>;
-/** A set of field paths on a document. Used to restrict a get or update operation on a document to a subset of its fields. This is different from standard field masks, as this is always scoped to a Document, and takes in account the dynamic nature of Value. */
-export interface DocumentMask {
-  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
-  fieldPaths?: StringList | undefined;
-}
 /** Options for a request. */
 export interface RequestOptions {
   /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
   requestTags?: StringList | undefined;
+}
+/** A set of field paths on a document. Used to restrict a get or update operation on a document to a subset of its fields. This is different from standard field masks, as this is always scoped to a Document, and takes in account the dynamic nature of Value. */
+export interface DocumentMask {
+  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
+  fieldPaths?: StringList | undefined;
 }
 /** Options for a transaction that can only be used to read documents. */
 export interface ReadOnly {
@@ -119,18 +119,18 @@ export interface TransactionOptions {
 }
 /** The request for Firestore.BatchGetDocuments. */
 export interface BatchGetDocumentsRequest {
-  /** The fields to return. If not set, returns all fields. If a document has a field that is not present in this mask, that field will not be returned in the response. */
-  mask?: DocumentMask | undefined;
-  /** Optional. The request options for this request. */
-  requestOptions?: RequestOptions | undefined;
-  /** The names of the documents to retrieve. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. The request will fail if any of the document is not a child resource of the given `database`. Duplicate names will be elided. */
-  documents?: StringList | undefined;
-  /** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. */
-  newTransaction?: TransactionOptions | undefined;
   /** Reads documents in a transaction. */
   transaction?: string | undefined;
   /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
+  /** Optional. The request options for this request. */
+  requestOptions?: RequestOptions | undefined;
+  /** The fields to return. If not set, returns all fields. If a document has a field that is not present in this mask, that field will not be returned in the response. */
+  mask?: DocumentMask | undefined;
+  /** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. */
+  newTransaction?: TransactionOptions | undefined;
+  /** The names of the documents to retrieve. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. The request will fail if any of the document is not a child resource of the given `database`. Duplicate names will be elided. */
+  documents?: StringList | undefined;
 }
 export interface BatchGetProjectsDatabasesDocumentsRequest extends BatchGetDocumentsRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -141,10 +141,10 @@ export type ValueList = Array<Value>;
 export interface Stage {
   /** Required. The name of the stage to evaluate. **Requires:** * must be in snake case (lower case with underscore separator). */
   name?: string | undefined;
-  /** Optional. Optional named arguments that certain functions may support. */
-  options?: ValueMap | undefined;
   /** Optional. Ordered list of arguments the given stage expects. */
   args?: ValueList | undefined;
+  /** Optional. Optional named arguments that certain functions may support. */
+  options?: ValueMap | undefined;
 }
 export type StageList = Array<Stage>;
 /** A Firestore query represented as an ordered list of operations / stages. */
@@ -152,18 +152,22 @@ export interface Pipeline {
   /** Required. Ordered list of stages to evaluate. */
   stages?: StageList | undefined;
 }
-/** An array value. */
-export interface ArrayValue {
-  /** Values in the array. */
-  values?: ValueList | undefined;
+/** A map value. */
+export interface MapValue {
+  /** The map's fields. The map keys represent field names. Field names matching the regular expression `__.*__` are reserved. Reserved field names are forbidden except in certain documented contexts. The map keys, represented as UTF-8, must not exceed 1,500 bytes and cannot be empty. */
+  fields?: ValueMap | undefined;
 }
-export type ValueNullValueEnum = "NULL_VALUE";
 /** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
 export interface LatLng {
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   latitude?: number | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   longitude?: number | undefined;
+}
+/** An array value. */
+export interface ArrayValue {
+  /** Values in the array. */
+  values?: ValueList | undefined;
 }
 /** Represents an unevaluated scalar expression. For example, the expression `like(user_name, "%alice%")` is represented as: ``` name: "like" args { field_reference: "user_name" } args { string_value: "%alice%" } ``` */
 export interface Firestore_Function {
@@ -174,55 +178,51 @@ export interface Firestore_Function {
   /** Required. The name of the function to evaluate. **Requires:** * must be in snake case (lower case with underscore separator). */
   name?: string | undefined;
 }
-/** A map value. */
-export interface MapValue {
-  /** The map's fields. The map keys represent field names. Field names matching the regular expression `__.*__` are reserved. Reserved field names are forbidden except in certain documented contexts. The map keys, represented as UTF-8, must not exceed 1,500 bytes and cannot be empty. */
-  fields?: ValueMap | undefined;
-}
+export type ValueNullValueEnum = "NULL_VALUE";
 /** A message that can hold any of the supported value types. */
 export interface Value {
+  /** A double value. */
+  doubleValue?: number | undefined;
   /** A boolean value. */
   booleanValue?: boolean | undefined;
-  /** A value that represents an unevaluated pipeline. **Requires:** * Not allowed to be used when writing documents. */
-  pipelineValue?: Pipeline | undefined;
-  /** A reference to a document. For example: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
-  referenceValue?: string | undefined;
-  /** Pointer to a variable defined elsewhere in a pipeline. Unlike `field_reference_value` which references a field within a document, this refers to a variable, defined in a separate namespace than the fields of a document. */
-  variableReferenceValue?: string | undefined;
   /** A timestamp value. Precise only to microseconds. When stored, any additional precision is rounded down. */
   timestampValue?: string | undefined;
+  /** Pointer to a variable defined elsewhere in a pipeline. Unlike `field_reference_value` which references a field within a document, this refers to a variable, defined in a separate namespace than the fields of a document. */
+  variableReferenceValue?: string | undefined;
+  /** A value that represents an unevaluated pipeline. **Requires:** * Not allowed to be used when writing documents. */
+  pipelineValue?: Pipeline | undefined;
+  /** A map value. */
+  mapValue?: MapValue | undefined;
+  /** A string value. In Standard edition databases: * The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes of the UTF-8 representation are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. */
+  stringValue?: string | undefined;
+  /** A geo point value representing a point on the surface of Earth. */
+  geoPointValue?: LatLng | undefined;
+  /** An integer value. */
+  integerValue?: string | undefined;
+  /** Value which references a field. This is considered relative (vs absolute) since it only refers to a field and not a field within a particular document. **Requires:** * Must follow field reference limitations. * Not allowed to be used when writing documents. */
+  fieldReferenceValue?: string | undefined;
   /** A bytes value. In Standard edition databases: * The value must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. */
   bytesValue?: string | undefined;
   /** An array value. In Standard edition databases, an array value cannot directly contain another array value, though it can contain a map which contains another array. In Enterprise edition databases, an array value can contain another array value. */
   arrayValue?: ArrayValue | undefined;
-  /** A double value. */
-  doubleValue?: number | undefined;
-  /** A string value. In Standard edition databases: * The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes of the UTF-8 representation are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. */
-  stringValue?: string | undefined;
-  /** An integer value. */
-  integerValue?: string | undefined;
-  /** A null value. */
-  nullValue?: ValueNullValueEnum | (string & {}) | undefined;
-  /** A geo point value representing a point on the surface of Earth. */
-  geoPointValue?: LatLng | undefined;
   /** A value that represents an unevaluated expression. **Requires:** * Not allowed to be used when writing documents. */
   functionValue?: Firestore_Function | undefined;
-  /** Value which references a field. This is considered relative (vs absolute) since it only refers to a field and not a field within a particular document. **Requires:** * Must follow field reference limitations. * Not allowed to be used when writing documents. */
-  fieldReferenceValue?: string | undefined;
-  /** A map value. */
-  mapValue?: MapValue | undefined;
+  /** A null value. */
+  nullValue?: ValueNullValueEnum | (string & {}) | undefined;
+  /** A reference to a document. For example: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
+  referenceValue?: string | undefined;
 }
 export type ValueMap = { [key: string]: Value | undefined };
 /** A Firestore document. Must not exceed 1 MiB - 4 bytes. */
 export interface Document {
-  /** The resource name of the document, for example `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
-  name?: string | undefined;
-  /** Output only. The time at which the document was created. This value increases monotonically when a document is deleted then recreated. It can also be compared to values from other documents and the `read_time` of a query. */
-  createTime?: string | undefined;
   /** Output only. The time at which the document was last changed. This value is initially set to the `create_time` then increases monotonically with each change to the document. It can also be compared to values from other documents and the `read_time` of a query. */
   updateTime?: string | undefined;
+  /** Output only. The time at which the document was created. This value increases monotonically when a document is deleted then recreated. It can also be compared to values from other documents and the `read_time` of a query. */
+  createTime?: string | undefined;
   /** The document's fields. The map keys represent field names. Field names matching the regular expression `__.*__` are reserved. Reserved field names are forbidden except in certain documented contexts. The field names, represented as UTF-8, must not exceed 1,500 bytes and cannot be empty. Field paths may be used in other contexts to refer to structured fields defined here. For `map_value`, the field path is represented by a dot-delimited (`.`) string of segments. Each segment is either a simple field name (defined below) or a quoted field name. For example, the structured field `"foo" : { map_value: { "x&y" : { string_value: "hello" }}}` would be represented by the field path `` foo.`x&y` ``. A simple field name contains only characters `a` to `z`, `A` to `Z`, `0` to `9`, or `_`, and must not start with `0` to `9`. For example, `foo_bar_17`. A quoted field name starts and ends with `` ` `` and may contain any character. Some characters, including `` ` ``, must be escaped using a `\`. For example, `` `x&y` `` represents `x&y` and `` `bak\`tik` `` represents `` bak`tik ``. */
   fields?: ValueMap | undefined;
+  /** The resource name of the document, for example `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
+  name?: string | undefined;
 }
 /** The streamed response for Firestore.BatchGetDocuments. */
 export interface BatchGetDocumentsResponse {
@@ -230,29 +230,35 @@ export interface BatchGetDocumentsResponse {
   transaction?: string | undefined;
   /** The time at which the document was read. This may be monotically increasing, in this case the previous documents in the result stream are guaranteed not to have changed between their read_time and this one. */
   readTime?: string | undefined;
-  /** A document that was requested. */
-  found?: Document | undefined;
   /** A document name that was requested but does not exist. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
   missing?: string | undefined;
+  /** A document that was requested. */
+  found?: Document | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+/** A precondition on a document, used for conditional operations. */
+export interface Precondition {
+  /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
+  exists?: boolean | undefined;
+  /** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. */
+  updateTime?: string | undefined;
+}
 export type FieldTransformSetToServerValueEnum = "SERVER_VALUE_UNSPECIFIED" | "REQUEST_TIME";
 /** A transformation of a field of the document. */
 export interface FieldTransform {
   /** The path of the field. See Document.fields for the field path syntax reference. */
   fieldPath?: string | undefined;
-  /** Remove all of the given elements from the array in the field. If the field is not an array, or if the field does not yet exist, it is set to the empty array. Equivalent numbers of the different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and Null is equal to Null. This will remove all equivalent values if there are duplicates. The corresponding transform_result will be the null value. */
-  removeAllFromArray?: ArrayValue | undefined;
-  /** Adds the given value to the field's current value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If either of the given value or the current field value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follow IEEE 754 semantics. If there is positive/negative integer overflow, the field is resolved to the largest magnitude positive/negative integer. */
-  increment?: Value | undefined;
-  /** Sets the field to the given server value. */
-  setToServerValue?: FieldTransformSetToServerValueEnum | (string & {}) | undefined;
-  /** Append the given elements in order if they are not already present in the current field value. If the field is not an array, or if the field does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and Null is equal to Null. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform_result will be the null value. */
-  appendMissingElements?: ArrayValue | undefined;
   /** Sets the field to the maximum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If a maximum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the larger operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The maximum of a zero stored value and zero input value is always the stored value. The maximum of any numeric value x and NaN is NaN. */
   maximum?: Value | undefined;
+  /** Remove all of the given elements from the array in the field. If the field is not an array, or if the field does not yet exist, it is set to the empty array. Equivalent numbers of the different types (e.g. 3L and 3.0) are considered equal when deciding whether an element should be removed. NaN is equal to NaN, and Null is equal to Null. This will remove all equivalent values if there are duplicates. The corresponding transform_result will be the null value. */
+  removeAllFromArray?: ArrayValue | undefined;
   /** Sets the field to the minimum of its current value and the given value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the input value. If a minimum operation is applied where the field and the input value are of mixed types (that is - one is an integer and one is a double) the field takes on the type of the smaller operand. If the operands are equivalent (e.g. 3 and 3.0), the field does not change. 0, 0.0, and -0.0 are all zero. The minimum of a zero stored value and zero input value is always the stored value. The minimum of any numeric value x and NaN is NaN. */
   minimum?: Value | undefined;
+  /** Append the given elements in order if they are not already present in the current field value. If the field is not an array, or if the field does not yet exist, it is first set to the empty array. Equivalent numbers of different types (e.g. 3L and 3.0) are considered equal when checking if a value is missing. NaN is equal to NaN, and Null is equal to Null. If the input contains multiple equivalent values, only the first will be considered. The corresponding transform_result will be the null value. */
+  appendMissingElements?: ArrayValue | undefined;
+  /** Sets the field to the given server value. */
+  setToServerValue?: FieldTransformSetToServerValueEnum | (string & {}) | undefined;
+  /** Adds the given value to the field's current value. This must be an integer or a double value. If the field is not an integer or double, or if the field does not yet exist, the transformation will set the field to the given value. If either of the given value or the current field value are doubles, both values will be interpreted as doubles. Double arithmetic and representation of double values follow IEEE 754 semantics. If there is positive/negative integer overflow, the field is resolved to the largest magnitude positive/negative integer. */
+  increment?: Value | undefined;
 }
 export type FieldTransformList = Array<FieldTransform>;
 /** A transformation of a document. */
@@ -262,37 +268,31 @@ export interface DocumentTransform {
   /** The name of the document to transform. */
   document?: string | undefined;
 }
-/** A precondition on a document, used for conditional operations. */
-export interface Precondition {
-  /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
-  exists?: boolean | undefined;
-  /** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. */
-  updateTime?: string | undefined;
-}
 /** A write on a document. */
 export interface Write {
+  /** The fields to update in this write. This field can be set only when the operation is `update`. If the mask is not set for an `update` and the document exists, any existing data will be overwritten. If the mask is set and the document on the server has fields not covered by the mask, they are left unchanged. Fields referenced in the mask, but not present in the input document, are deleted from the document on the server. The field paths in this mask must not contain a reserved field name. */
+  updateMask?: DocumentMask | undefined;
+  /** An optional precondition on the document. The write will fail if this is set and not met by the target document. */
+  currentDocument?: Precondition | undefined;
   /** The transforms to perform after update. This field can be set only when the operation is `update`. If present, this write is equivalent to performing `update` and `transform` to the same document atomically and in order. */
   updateTransforms?: FieldTransformList | undefined;
   /** Applies a transformation to a document. */
   transform?: DocumentTransform | undefined;
-  /** The fields to update in this write. This field can be set only when the operation is `update`. If the mask is not set for an `update` and the document exists, any existing data will be overwritten. If the mask is set and the document on the server has fields not covered by the mask, they are left unchanged. Fields referenced in the mask, but not present in the input document, are deleted from the document on the server. The field paths in this mask must not contain a reserved field name. */
-  updateMask?: DocumentMask | undefined;
-  /** A document to write. */
-  update?: Document | undefined;
-  /** An optional precondition on the document. The write will fail if this is set and not met by the target document. */
-  currentDocument?: Precondition | undefined;
   /** A document name to delete. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
   delete?: string | undefined;
+  /** A document to write. */
+  update?: Document | undefined;
 }
 export type WriteList = Array<Write>;
+export type StringMap = { [key: string]: string | undefined };
 /** The request for Firestore.BatchWrite. */
 export interface BatchWriteRequest {
-  /** Optional. The request options for this request. */
-  requestOptions?: RequestOptions | undefined;
-  /** Labels associated with this batch write. */
-  labels?: StringMap | undefined;
   /** The writes to apply. Method does not apply writes atomically and does not guarantee ordering. Each write succeeds or fails independently. You cannot write to the same document more than once per request. */
   writes?: WriteList | undefined;
+  /** Labels associated with this batch write. */
+  labels?: StringMap | undefined;
+  /** Optional. The request options for this request. */
+  requestOptions?: RequestOptions | undefined;
 }
 export interface BatchWriteProjectsDatabasesDocumentsRequest extends BatchWriteRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -310,12 +310,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 export type StatusList = Array<Status>;
 /** The response from Firestore.BatchWrite. */
@@ -327,10 +327,10 @@ export interface BatchWriteResponse {
 }
 /** The request for Firestore.BeginTransaction. */
 export interface BeginTransactionRequest {
-  /** Optional. The request options for this request. */
-  requestOptions?: RequestOptions | undefined;
   /** The options for the transaction. Defaults to a read-write transaction. */
   options?: TransactionOptions | undefined;
+  /** Optional. The request options for this request. */
+  requestOptions?: RequestOptions | undefined;
 }
 export interface BeginTransactionProjectsDatabasesDocumentsRequest extends BeginTransactionRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -343,12 +343,12 @@ export interface BeginTransactionResponse {
 }
 /** The request for Firestore.Commit. */
 export interface CommitRequest {
-  /** If set, applies all writes in this transaction, and commits it. */
-  transaction?: string | undefined;
-  /** Optional. The request options for this request. */
-  requestOptions?: RequestOptions | undefined;
   /** The writes to apply. Always executed atomically and in order. */
   writes?: WriteList | undefined;
+  /** Optional. The request options for this request. */
+  requestOptions?: RequestOptions | undefined;
+  /** If set, applies all writes in this transaction, and commits it. */
+  transaction?: string | undefined;
 }
 export interface CommitProjectsDatabasesDocumentsRequest extends CommitRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -362,22 +362,17 @@ export interface CommitResponse {
   commitTime?: string | undefined;
 }
 export interface CreateDocumentProjectsDatabasesDocumentsRequest extends Document {
-  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
-  "mask.fieldPaths"?: StringList | undefined;
-  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
-  "requestOptions.requestTags"?: StringList | undefined;
   /** Required. The parent resource. For example: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/chatrooms/{chatroom_id}` */
   parent: string;
-  /** The client-assigned document ID to use for this document. Optional. If not specified, an ID will be assigned by the service. */
-  documentId?: string | undefined;
+  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
+  "mask.fieldPaths"?: StringList | undefined;
   /** Required. The collection ID, relative to `parent`, to list. For example: `chatrooms`. */
   collectionId: string;
+  /** The client-assigned document ID to use for this document. Optional. If not specified, an ID will be assigned by the service. */
+  documentId?: string | undefined;
+  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
+  "requestOptions.requestTags"?: StringList | undefined;
 }
-export type GoogleFirestoreAdminV1beta1IndexStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "ERROR";
 export type GoogleFirestoreAdminV1beta1IndexFieldModeEnum =
   | "MODE_UNSPECIFIED"
   | "ASCENDING"
@@ -392,16 +387,21 @@ export interface GoogleFirestoreAdminV1beta1IndexField {
 }
 export type GoogleFirestoreAdminV1beta1IndexFieldList =
   Array<GoogleFirestoreAdminV1beta1IndexField>;
+export type GoogleFirestoreAdminV1beta1IndexStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR";
 /** An index definition. */
 export interface GoogleFirestoreAdminV1beta1Index {
-  /** The resource name of the index. Output only. */
-  name?: string | undefined;
-  /** The state of the index. Output only. */
-  state?: GoogleFirestoreAdminV1beta1IndexStateEnum | (string & {}) | undefined;
-  /** The collection ID to which this index applies. Required. */
-  collectionId?: string | undefined;
   /** The fields to index. */
   fields?: GoogleFirestoreAdminV1beta1IndexFieldList | undefined;
+  /** The collection ID to which this index applies. Required. */
+  collectionId?: string | undefined;
+  /** The state of the index. Output only. */
+  state?: GoogleFirestoreAdminV1beta1IndexStateEnum | (string & {}) | undefined;
+  /** The resource name of the index. Output only. */
+  name?: string | undefined;
 }
 export interface CreateProjectsDatabasesIndexesRequest extends GoogleFirestoreAdminV1beta1Index {
   /** The name of the database this index will apply to. For example: `projects/{project_id}/databases/{database_id}` */
@@ -409,26 +409,26 @@ export interface CreateProjectsDatabasesIndexesRequest extends GoogleFirestoreAd
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsDatabasesDocumentsRequest {
-  /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
-  "currentDocument.exists"?: boolean | undefined;
+  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
+  "requestOptions.requestTags"?: StringList | undefined;
   /** Required. The resource name of the Document to delete. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
   name: string;
   /** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. */
   "currentDocument.updateTime"?: string | undefined;
-  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
-  "requestOptions.requestTags"?: StringList | undefined;
+  /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
+  "currentDocument.exists"?: boolean | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -445,10 +445,6 @@ export interface StructuredPipeline {
 }
 /** The request for Firestore.ExecutePipeline. */
 export interface ExecutePipelineRequest {
-  /** Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. */
-  transaction?: string | undefined;
-  /** A pipelined operation. */
-  structuredPipeline?: StructuredPipeline | undefined;
   /** Execute the pipeline in a snapshot transaction at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
   /** Execute the pipeline in a new transaction. The identifier of the newly created transaction will be returned in the first response on the stream. This defaults to a read-only transaction. */
@@ -457,27 +453,31 @@ export interface ExecutePipelineRequest {
   requestOptions?: RequestOptions | undefined;
   /** Optional. Automatically commits the transaction after the pipeline has been executed. Only permitted in combination with `transaction` or `new_transaction`. */
   autoCommitTransaction?: boolean | undefined;
+  /** Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. */
+  transaction?: string | undefined;
+  /** A pipelined operation. */
+  structuredPipeline?: StructuredPipeline | undefined;
 }
 export interface ExecutePipelineProjectsDatabasesDocumentsRequest extends ExecutePipelineRequest {
   /** Required. Database identifier, in the form `projects/{project}/databases/{database}`. */
   database: string;
 }
-export type DocumentList = Array<Document>;
 /** Pipeline explain stats. Depending on the explain options in the original request, this can contain the optimized plan and / or execution stats. */
 export interface ExplainStats {
   /** The format depends on the `output_format` options in the request. Currently there are two supported options: `TEXT` and `JSON`. Both supply a `google.protobuf.StringValue`. */
   data?: DocumentMap | undefined;
 }
+export type DocumentList = Array<Document>;
 /** The response for Firestore.ExecutePipeline. */
 export interface ExecutePipelineResponse {
-  /** Newly created transaction identifier. This field is only specified as part of the first response from the server, alongside the `results` field when the original request specified ExecuteRequest.new_transaction. */
-  transaction?: string | undefined;
+  /** Query explain stats. This is present on the **last** response if the request configured explain to run in 'analyze' or 'explain' mode in the pipeline options. If the query does not return any results, a response with `explain_stats` and no `results` will still be sent. */
+  explainStats?: ExplainStats | undefined;
   /** An ordered batch of results returned executing a pipeline. The batch size is variable, and can even be zero for when only a partial progress message is returned. The fields present in the returned documents are only those that were explicitly requested in the pipeline, this includes those like `__name__` and `__update_time__`. This is explicitly a divergence from `Firestore.RunQuery` / `Firestore.GetDocument` RPCs which always return such fields even when they are not specified in the `mask`. */
   results?: DocumentList | undefined;
   /** The time at which the results are valid. This is a (not strictly) monotonically increasing value across multiple responses in the same stream. The API guarantees that all previously returned results are still valid at the latest `execution_time`. This allows the API consumer to treat the query if it ran at the latest `execution_time` returned. If the query returns no results, a response with `execution_time` and no `results` will be sent, and this represents the time at which the operation was run. */
   executionTime?: string | undefined;
-  /** Query explain stats. This is present on the **last** response if the request configured explain to run in 'analyze' or 'explain' mode in the pipeline options. If the query does not return any results, a response with `explain_stats` and no `results` will still be sent. */
-  explainStats?: ExplainStats | undefined;
+  /** Newly created transaction identifier. This field is only specified as part of the first response from the server, alongside the `results` field when the original request specified ExecuteRequest.new_transaction. */
+  transaction?: string | undefined;
 }
 /** The request for FirestoreAdmin.ExportDocuments. */
 export interface GoogleFirestoreAdminV1beta1ExportDocumentsRequest {
@@ -493,14 +493,14 @@ export interface ExportDocumentsProjectsDatabasesRequest extends GoogleFirestore
 export interface GetProjectsDatabasesDocumentsRequest {
   /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
   "requestOptions.requestTags"?: StringList | undefined;
+  /** Required. The resource name of the Document to get. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
+  name: string;
   /** Reads the version of the document at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
   /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
   "mask.fieldPaths"?: StringList | undefined;
   /** Reads the document in a transaction. */
   transaction?: string | undefined;
-  /** Required. The resource name of the Document to get. In the format: `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
-  name: string;
 }
 export interface GetProjectsDatabasesIndexesRequest {
   /** The name of the index. For example: `projects/{project_id}/databases/{database_id}/indexes/{index_id}` */
@@ -521,10 +521,10 @@ export interface ImportDocumentsProjectsDatabasesRequest extends GoogleFirestore
 export interface ListCollectionIdsRequest {
   /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
-  /** A page token. Must be a value from ListCollectionIdsResponse. */
-  pageToken?: string | undefined;
   /** The maximum number of results to return. */
   pageSize?: number | undefined;
+  /** A page token. Must be a value from ListCollectionIdsResponse. */
+  pageToken?: string | undefined;
   /** Optional. The request options for this request. */
   requestOptions?: RequestOptions | undefined;
 }
@@ -540,83 +540,42 @@ export interface ListCollectionIdsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListDocumentsProjectsDatabasesDocumentsRequest {
-  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
-  "mask.fieldPaths"?: StringList | undefined;
-  /** Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value. */
-  pageSize?: number | undefined;
-  /** If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`. */
-  showMissing?: boolean | undefined;
-  /** Perform the read as part of an already active transaction. */
-  transaction?: string | undefined;
-  /** Perform the read at the provided time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
-  readTime?: string | undefined;
-  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
-  "requestOptions.requestTags"?: StringList | undefined;
-  /** Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`. */
-  recursive?: boolean | undefined;
-  /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
-  parent: string;
   /** Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size`) must match the values set in the request that generated the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
+  parent: string;
+  /** Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value. */
+  pageSize?: number | undefined;
+  /** Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`. */
+  recursive?: boolean | undefined;
+  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
+  "mask.fieldPaths"?: StringList | undefined;
+  /** Perform the read as part of an already active transaction. */
+  transaction?: string | undefined;
   /** Optional. The collection ID, relative to `parent`, to list. For example: `chatrooms` or `messages`. This is optional, and when not provided, Firestore will list documents from all collections under the provided `parent`. */
   collectionId: string;
   /** Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`. */
   orderBy?: string | undefined;
+  /** Perform the read at the provided time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
+  readTime?: string | undefined;
+  /** If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`. */
+  showMissing?: boolean | undefined;
+  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
+  "requestOptions.requestTags"?: StringList | undefined;
 }
 /** The response for Firestore.ListDocuments. */
 export interface ListDocumentsResponse {
-  /** A token to retrieve the next page of documents. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The Documents found. */
   documents?: DocumentList | undefined;
+  /** A token to retrieve the next page of documents. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
-/** A reference to a field in a document, ex: `stats.operations`. */
-export interface FieldReference {
-  /** A reference to a field in a document. Requires: * MUST be a dot-delimited (`.`) string of segments, where each segment conforms to document field name limitations. */
-  fieldPath?: string | undefined;
-}
-export type FieldReferenceList = Array<FieldReference>;
-/** The projection of document's fields to return. */
-export interface Projection {
-  /** The fields to return. If empty, all fields are returned. To only return the name of the document, use `['__name__']`. */
-  fields?: FieldReferenceList | undefined;
-}
-/** A selection of a collection, such as `messages as m1`. */
-export interface CollectionSelector {
-  /** The collection ID. When set, selects only collections with this ID. */
-  collectionId?: string | undefined;
-  /** When false, selects only collections that are immediate children of the `parent` specified in the containing `RunQueryRequest`. When true, selects all descendant collections. */
-  allDescendants?: boolean | undefined;
-}
-export type CollectionSelectorList = Array<CollectionSelector>;
 /** A position in a query result set. */
 export interface Cursor {
   /** The values that represent a position, in the order they appear in the order by clause of a query. Can contain fewer values than specified in the order by clause. */
   values?: ValueList | undefined;
   /** If the position is just before or just after the given values, relative to the sort order defined by the query. */
   before?: boolean | undefined;
-}
-export type UnaryFilterOpEnum =
-  | "OPERATOR_UNSPECIFIED"
-  | "IS_NAN"
-  | "IS_NULL"
-  | "IS_NOT_NAN"
-  | "IS_NOT_NULL";
-/** A filter with a single operand. */
-export interface UnaryFilter {
-  /** The field to which to apply the operator. */
-  field?: FieldReference | undefined;
-  /** The unary operator to apply. */
-  op?: UnaryFilterOpEnum | (string & {}) | undefined;
-}
-export type CompositeFilterOpEnum = "OPERATOR_UNSPECIFIED" | "AND" | "OR";
-export type FilterList = Array<Filter>;
-/** A filter that merges multiple other filters using the given operator. */
-export interface CompositeFilter {
-  /** The operator for combining multiple filters. */
-  op?: CompositeFilterOpEnum | (string & {}) | undefined;
-  /** The list of filters to combine. Requires: * At least one filter is present. */
-  filters?: FilterList | undefined;
 }
 export type FieldFilterOpEnum =
   | "OPERATOR_UNSPECIFIED"
@@ -630,23 +589,70 @@ export type FieldFilterOpEnum =
   | "IN"
   | "ARRAY_CONTAINS_ANY"
   | "NOT_IN";
+/** A reference to a field in a document, ex: `stats.operations`. */
+export interface FieldReference {
+  /** A reference to a field in a document. Requires: * MUST be a dot-delimited (`.`) string of segments, where each segment conforms to document field name limitations. */
+  fieldPath?: string | undefined;
+}
 /** A filter on a specific field. */
 export interface FieldFilter {
-  /** The value to compare to. */
-  value?: Value | undefined;
   /** The operator to filter by. */
   op?: FieldFilterOpEnum | (string & {}) | undefined;
   /** The field to filter by. */
   field?: FieldReference | undefined;
+  /** The value to compare to. */
+  value?: Value | undefined;
+}
+export type CompositeFilterOpEnum = "OPERATOR_UNSPECIFIED" | "AND" | "OR";
+export type FilterList = Array<Filter>;
+/** A filter that merges multiple other filters using the given operator. */
+export interface CompositeFilter {
+  /** The operator for combining multiple filters. */
+  op?: CompositeFilterOpEnum | (string & {}) | undefined;
+  /** The list of filters to combine. Requires: * At least one filter is present. */
+  filters?: FilterList | undefined;
+}
+export type UnaryFilterOpEnum =
+  | "OPERATOR_UNSPECIFIED"
+  | "IS_NAN"
+  | "IS_NULL"
+  | "IS_NOT_NAN"
+  | "IS_NOT_NULL";
+/** A filter with a single operand. */
+export interface UnaryFilter {
+  /** The unary operator to apply. */
+  op?: UnaryFilterOpEnum | (string & {}) | undefined;
+  /** The field to which to apply the operator. */
+  field?: FieldReference | undefined;
 }
 /** A filter. */
 export interface Filter {
-  /** A filter that takes exactly one argument. */
-  unaryFilter?: UnaryFilter | undefined;
-  /** A composite filter. */
-  compositeFilter?: CompositeFilter | undefined;
   /** A filter on a document field. */
   fieldFilter?: FieldFilter | undefined;
+  /** A composite filter. */
+  compositeFilter?: CompositeFilter | undefined;
+  /** A filter that takes exactly one argument. */
+  unaryFilter?: UnaryFilter | undefined;
+}
+export type FindNearestDistanceMeasureEnum =
+  | "DISTANCE_MEASURE_UNSPECIFIED"
+  | "EUCLIDEAN"
+  | "COSINE"
+  | "DOT_PRODUCT";
+/** Nearest Neighbors search config. The ordering provided by FindNearest supersedes the order_by stage. If multiple documents have the same vector distance, the returned document order is not guaranteed to be stable between queries. */
+export interface FindNearest {
+  /** Required. The number of nearest neighbors to return. Must be a positive integer of no more than 1000. */
+  limit?: number | undefined;
+  /** Optional. Optional name of the field to output the result of the vector distance calculation. Must conform to document field name limitations. */
+  distanceResultField?: string | undefined;
+  /** Optional. Option to specify a threshold for which no less similar documents will be returned. The behavior of the specified `distance_measure` will affect the meaning of the distance threshold. Since DOT_PRODUCT distances increase when the vectors are more similar, the comparison is inverted. * For EUCLIDEAN, COSINE: `WHERE distance <= distance_threshold` * For DOT_PRODUCT: `WHERE distance >= distance_threshold` */
+  distanceThreshold?: number | undefined;
+  /** Required. The query vector that we are searching on. Must be a vector of no more than 2048 dimensions. */
+  queryVector?: Value | undefined;
+  /** Required. The distance measure to use, required. */
+  distanceMeasure?: FindNearestDistanceMeasureEnum | (string & {}) | undefined;
+  /** Required. An indexed vector field to search upon. Only documents which contain vectors whose dimensionality match the query_vector can be returned. */
+  vectorField?: FieldReference | undefined;
 }
 export type OrderDirectionEnum = "DIRECTION_UNSPECIFIED" | "ASCENDING" | "DESCENDING";
 /** An order on a field. */
@@ -657,46 +663,40 @@ export interface Order {
   field?: FieldReference | undefined;
 }
 export type OrderList = Array<Order>;
-export type FindNearestDistanceMeasureEnum =
-  | "DISTANCE_MEASURE_UNSPECIFIED"
-  | "EUCLIDEAN"
-  | "COSINE"
-  | "DOT_PRODUCT";
-/** Nearest Neighbors search config. The ordering provided by FindNearest supersedes the order_by stage. If multiple documents have the same vector distance, the returned document order is not guaranteed to be stable between queries. */
-export interface FindNearest {
-  /** Required. The query vector that we are searching on. Must be a vector of no more than 2048 dimensions. */
-  queryVector?: Value | undefined;
-  /** Required. An indexed vector field to search upon. Only documents which contain vectors whose dimensionality match the query_vector can be returned. */
-  vectorField?: FieldReference | undefined;
-  /** Required. The distance measure to use, required. */
-  distanceMeasure?: FindNearestDistanceMeasureEnum | (string & {}) | undefined;
-  /** Optional. Option to specify a threshold for which no less similar documents will be returned. The behavior of the specified `distance_measure` will affect the meaning of the distance threshold. Since DOT_PRODUCT distances increase when the vectors are more similar, the comparison is inverted. * For EUCLIDEAN, COSINE: `WHERE distance <= distance_threshold` * For DOT_PRODUCT: `WHERE distance >= distance_threshold` */
-  distanceThreshold?: number | undefined;
-  /** Optional. Optional name of the field to output the result of the vector distance calculation. Must conform to document field name limitations. */
-  distanceResultField?: string | undefined;
-  /** Required. The number of nearest neighbors to return. Must be a positive integer of no more than 1000. */
-  limit?: number | undefined;
+export type FieldReferenceList = Array<FieldReference>;
+/** The projection of document's fields to return. */
+export interface Projection {
+  /** The fields to return. If empty, all fields are returned. To only return the name of the document, use `['__name__']`. */
+  fields?: FieldReferenceList | undefined;
 }
+/** A selection of a collection, such as `messages as m1`. */
+export interface CollectionSelector {
+  /** When false, selects only collections that are immediate children of the `parent` specified in the containing `RunQueryRequest`. When true, selects all descendant collections. */
+  allDescendants?: boolean | undefined;
+  /** The collection ID. When set, selects only collections with this ID. */
+  collectionId?: string | undefined;
+}
+export type CollectionSelectorList = Array<CollectionSelector>;
 /** A Firestore query. The query stages are executed in the following order: 1. from 2. where 3. select 4. order_by + start_at + end_at 5. offset 6. limit 7. find_nearest */
 export interface StructuredQuery {
-  /** Optional sub-set of the fields to return. This acts as a DocumentMask over the documents returned from a query. When not set, assumes that the caller wants all fields returned. */
-  select?: Projection | undefined;
-  /** The maximum number of results to return. Applies after all other constraints. Requires: * The value must be greater than or equal to zero if specified. */
-  limit?: number | undefined;
-  /** The collections to query. */
-  from?: CollectionSelectorList | undefined;
   /** A potential prefix of a position in the result set to start the query at. The ordering of the result set is based on the `ORDER BY` clause of the original query. ``` SELECT * FROM k WHERE a = 1 AND b > 2 ORDER BY b ASC, __name__ ASC; ``` This query's results are ordered by `(b ASC, __name__ ASC)`. Cursors can reference either the full ordering or a prefix of the location, though it cannot reference more fields than what are in the provided `ORDER BY`. Continuing off the example above, attaching the following start cursors will have varying impact: - `START BEFORE (2, /k/123)`: start the query right before `a = 1 AND b > 2 AND __name__ > /k/123`. - `START AFTER (10)`: start the query right after `a = 1 AND b > 10`. Unlike `OFFSET` which requires scanning over the first N results to skip, a start cursor allows the query to begin at a logical position. This position is not required to match an actual result, it will scan forward from this position to find the next document. Requires: * The number of values cannot be greater than the number of fields specified in the `ORDER BY` clause. */
   startAt?: Cursor | undefined;
   /** The filter to apply. */
   where?: Filter | undefined;
   /** The number of documents to skip before returning the first result. This applies after the constraints specified by the `WHERE`, `START AT`, & `END AT` but before the `LIMIT` clause. Requires: * The value must be greater than or equal to zero if specified. */
   offset?: number | undefined;
-  /** The order to apply to the query results. Callers can provide a full ordering, a partial ordering, or no ordering at all. While Firestore will always respect the provided order, the behavior for queries without a full ordering is different per database edition: In Standard edition, Firestore guarantees a stable ordering through the following rules: * The `order_by` is required to reference all fields used with an inequality filter. * All fields that are required to be in the `order_by` but are not already present are appended in lexicographical ordering of the field name. * If an order on `__name__` is not specified, it is appended by default. Fields are appended with the same sort direction as the last order specified, or 'ASCENDING' if no order was specified. For example: * `ORDER BY a` becomes `ORDER BY a ASC, __name__ ASC` * `ORDER BY a DESC` becomes `ORDER BY a DESC, __name__ DESC` * `WHERE a > 1` becomes `WHERE a > 1 ORDER BY a ASC, __name__ ASC` * `WHERE __name__ > ... AND a > 1` becomes `WHERE __name__ > ... AND a > 1 ORDER BY a ASC, __name__ ASC` In Enterprise edition, Firestore does not guarantee a stable ordering. Instead it will pick the most efficient ordering based on the indexes available at the time of query execution. This will result in a different ordering for queries that are otherwise identical. To ensure a stable ordering, always include a unique field in the `order_by` clause, such as `__name__`. */
-  orderBy?: OrderList | undefined;
   /** Optional. A potential nearest neighbors search. Applies after all other filters and ordering. Finds the closest vector embeddings to the given query vector. */
   findNearest?: FindNearest | undefined;
+  /** The order to apply to the query results. Callers can provide a full ordering, a partial ordering, or no ordering at all. While Firestore will always respect the provided order, the behavior for queries without a full ordering is different per database edition: In Standard edition, Firestore guarantees a stable ordering through the following rules: * The `order_by` is required to reference all fields used with an inequality filter. * All fields that are required to be in the `order_by` but are not already present are appended in lexicographical ordering of the field name. * If an order on `__name__` is not specified, it is appended by default. Fields are appended with the same sort direction as the last order specified, or 'ASCENDING' if no order was specified. For example: * `ORDER BY a` becomes `ORDER BY a ASC, __name__ ASC` * `ORDER BY a DESC` becomes `ORDER BY a DESC, __name__ DESC` * `WHERE a > 1` becomes `WHERE a > 1 ORDER BY a ASC, __name__ ASC` * `WHERE __name__ > ... AND a > 1` becomes `WHERE __name__ > ... AND a > 1 ORDER BY a ASC, __name__ ASC` In Enterprise edition, Firestore does not guarantee a stable ordering. Instead it will pick the most efficient ordering based on the indexes available at the time of query execution. This will result in a different ordering for queries that are otherwise identical. To ensure a stable ordering, always include a unique field in the `order_by` clause, such as `__name__`. */
+  orderBy?: OrderList | undefined;
   /** A potential prefix of a position in the result set to end the query at. This is similar to `START_AT` but with it controlling the end position rather than the start position. Requires: * The number of values cannot be greater than the number of fields specified in the `ORDER BY` clause. */
   endAt?: Cursor | undefined;
+  /** The maximum number of results to return. Applies after all other constraints. Requires: * The value must be greater than or equal to zero if specified. */
+  limit?: number | undefined;
+  /** Optional sub-set of the fields to return. This acts as a DocumentMask over the documents returned from a query. When not set, assumes that the caller wants all fields returned. */
+  select?: Projection | undefined;
+  /** The collections to query. */
+  from?: CollectionSelectorList | undefined;
 }
 /** A target specified by a query. */
 export interface QueryTarget {
@@ -712,31 +712,31 @@ export interface DocumentsTarget {
 }
 /** A specification of a set of documents to listen to. */
 export interface Target {
+  /** If the target should be removed once it is current and consistent. */
+  once?: boolean | undefined;
+  /** The number of documents that last matched the query at the resume token or read time. This value is only relevant when a `resume_type` is provided. This value being present and greater than zero signals that the client wants `ExistenceFilter.unchanged_names` to be included in the response. */
+  expectedCount?: number | undefined;
   /** A target specified by a query. */
   query?: QueryTarget | undefined;
   /** The target ID that identifies the target on the stream. Must be a positive number and non-zero. If `target_id` is 0 (or unspecified), the server will assign an ID for this target and return that in a `TargetChange::ADD` event. Once a target with `target_id=0` is added, all subsequent targets must also have `target_id=0`. If an `AddTarget` request with `target_id != 0` is sent to the server after a target with `target_id=0` is added, the server will immediately send a response with a `TargetChange::Remove` event. Note that if the client sends multiple `AddTarget` requests without an ID, the order of IDs returned in `TargetChange.target_ids` are undefined. Therefore, clients should provide a target ID instead of relying on the server to assign one. If `target_id` is non-zero, there must not be an existing active target on this stream with the same ID. */
   targetId?: number | undefined;
-  /** If the target should be removed once it is current and consistent. */
-  once?: boolean | undefined;
-  /** Start listening after a specific `read_time`. The client must know the state of matching documents at this time. */
-  readTime?: string | undefined;
-  /** A resume token from a prior TargetChange for an identical target. Using a resume token with a different target is unsupported and may fail. */
-  resumeToken?: string | undefined;
   /** A target specified by a set of document names. */
   documents?: DocumentsTarget | undefined;
-  /** The number of documents that last matched the query at the resume token or read time. This value is only relevant when a `resume_type` is provided. This value being present and greater than zero signals that the client wants `ExistenceFilter.unchanged_names` to be included in the response. */
-  expectedCount?: number | undefined;
+  /** A resume token from a prior TargetChange for an identical target. Using a resume token with a different target is unsupported and may fail. */
+  resumeToken?: string | undefined;
+  /** Start listening after a specific `read_time`. The client must know the state of matching documents at this time. */
+  readTime?: string | undefined;
 }
 /** A request for Firestore.Listen */
 export interface ListenRequest {
   /** The ID of a target to remove from this stream. */
   removeTarget?: number | undefined;
-  /** A target to add to this stream. */
-  addTarget?: Target | undefined;
-  /** Optional. The request options for the request. */
-  requestOptions?: RequestOptions | undefined;
   /** Labels associated with this target change. */
   labels?: StringMap | undefined;
+  /** Optional. The request options for the request. */
+  requestOptions?: RequestOptions | undefined;
+  /** A target to add to this stream. */
+  addTarget?: Target | undefined;
 }
 export interface ListenProjectsDatabasesDocumentsRequest extends ListenRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -744,45 +744,59 @@ export interface ListenProjectsDatabasesDocumentsRequest extends ListenRequest {
 }
 /** A sequence of bits, encoded in a byte array. Each byte in the `bitmap` byte array stores 8 bits of the sequence. The only exception is the last byte, which may store 8 _or fewer_ bits. The `padding` defines the number of bits of the last byte to be ignored as "padding". The values of these "padding" bits are unspecified and must be ignored. To retrieve the first bit, bit 0, calculate: `(bitmap[0] & 0x01) != 0`. To retrieve the second bit, bit 1, calculate: `(bitmap[0] & 0x02) != 0`. To retrieve the third bit, bit 2, calculate: `(bitmap[0] & 0x04) != 0`. To retrieve the fourth bit, bit 3, calculate: `(bitmap[0] & 0x08) != 0`. To retrieve bit n, calculate: `(bitmap[n / 8] & (0x01 << (n % 8))) != 0`. The "size" of a `BitSequence` (the number of bits it contains) is calculated by this formula: `(bitmap.length * 8) - padding`. */
 export interface BitSequence {
-  /** The bytes that encode the bit sequence. May have a length of zero. */
-  bitmap?: string | undefined;
   /** The number of bits of the last byte in `bitmap` to ignore as "padding". If the length of `bitmap` is zero, then this value must be `0`. Otherwise, this value must be between 0 and 7, inclusive. */
   padding?: number | undefined;
+  /** The bytes that encode the bit sequence. May have a length of zero. */
+  bitmap?: string | undefined;
 }
 /** A bloom filter (https://en.wikipedia.org/wiki/Bloom_filter). The bloom filter hashes the entries with MD5 and treats the resulting 128-bit hash as 2 distinct 64-bit hash values, interpreted as unsigned integers using 2's complement encoding. These two hash values, named `h1` and `h2`, are then used to compute the `hash_count` hash values using the formula, starting at `i=0`: h(i) = h1 + (i * h2) These resulting values are then taken modulo the number of bits in the bloom filter to get the bits of the bloom filter to test for the given entry. */
 export interface BloomFilter {
-  /** The number of hashes used by the algorithm. */
-  hashCount?: number | undefined;
   /** The bloom filter data. */
   bits?: BitSequence | undefined;
+  /** The number of hashes used by the algorithm. */
+  hashCount?: number | undefined;
 }
 /** A digest of all the documents that match a given target. */
 export interface ExistenceFilter {
-  /** The total count of documents that match target_id. If different from the count of documents in the client that match, the client must manually determine which documents no longer match the target. The client can use the `unchanged_names` bloom filter to assist with this determination by testing ALL the document names against the filter; if the document name is NOT in the filter, it means the document no longer matches the target. */
-  count?: number | undefined;
   /** The target ID to which this filter applies. */
   targetId?: number | undefined;
+  /** The total count of documents that match target_id. If different from the count of documents in the client that match, the client must manually determine which documents no longer match the target. The client can use the `unchanged_names` bloom filter to assist with this determination by testing ALL the document names against the filter; if the document name is NOT in the filter, it means the document no longer matches the target. */
+  count?: number | undefined;
   /** A bloom filter that, despite its name, contains the UTF-8 byte encodings of the resource names of ALL the documents that match target_id, in the form `projects/{project_id}/databases/{database_id}/documents/{document_path}`. This bloom filter may be omitted at the server's discretion, such as if it is deemed that the client will not make use of it or if it is too computationally expensive to calculate or transmit. Clients must gracefully handle this field being absent by falling back to the logic used before this field existed; that is, re-add the target without a resume token to figure out which documents in the client's cache are out of sync. */
   unchangedNames?: BloomFilter | undefined;
 }
 export type IntegerList = Array<number>;
+export type TargetChangeTargetChangeTypeEnum = "NO_CHANGE" | "ADD" | "REMOVE" | "CURRENT" | "RESET";
+/** Targets being watched have changed. */
+export interface TargetChange {
+  /** The consistent `read_time` for the given `target_ids` (omitted when the target_ids are not at a consistent snapshot). The stream is guaranteed to send a `read_time` with `target_ids` empty whenever the entire stream reaches a new consistent snapshot. ADD, CURRENT, and RESET messages are guaranteed to (eventually) result in a new consistent snapshot (while NO_CHANGE and REMOVE messages are not). For a given stream, `read_time` is guaranteed to be monotonically increasing. */
+  readTime?: string | undefined;
+  /** The error that resulted in this change, if applicable. */
+  cause?: Status | undefined;
+  /** The target IDs of targets that have changed. If empty, the change applies to all targets. The order of the target IDs is not defined. */
+  targetIds?: IntegerList | undefined;
+  /** The type of change that occurred. */
+  targetChangeType?: TargetChangeTargetChangeTypeEnum | undefined;
+  /** A token that can be used to resume the stream for the given `target_ids`, or all targets if `target_ids` is empty. Not set on every target change. */
+  resumeToken?: string | undefined;
+}
+/** A Document has changed. May be the result of multiple writes, including deletes, that ultimately resulted in a new value for the Document. Multiple DocumentChange messages may be returned for the same logical change, if multiple targets are affected. */
+export interface DocumentChange {
+  /** The new state of the Document. If `mask` is set, contains only fields that were updated or added. */
+  document?: Document | undefined;
+  /** A set of target IDs of targets that match this document. */
+  targetIds?: IntegerList | undefined;
+  /** A set of target IDs for targets that no longer match this document. */
+  removedTargetIds?: IntegerList | undefined;
+}
 /** A Document has been deleted. May be the result of multiple writes, including updates, the last of which deleted the Document. Multiple DocumentDelete messages may be returned for the same logical delete, if multiple targets are affected. */
 export interface DocumentDelete {
   /** The resource name of the Document that was deleted. */
   document?: string | undefined;
-  /** A set of target IDs for targets that previously matched this entity. */
-  removedTargetIds?: IntegerList | undefined;
   /** The read timestamp at which the delete was observed. Greater or equal to the `commit_time` of the delete. */
   readTime?: string | undefined;
-}
-/** A Document has changed. May be the result of multiple writes, including deletes, that ultimately resulted in a new value for the Document. Multiple DocumentChange messages may be returned for the same logical change, if multiple targets are affected. */
-export interface DocumentChange {
-  /** A set of target IDs for targets that no longer match this document. */
+  /** A set of target IDs for targets that previously matched this entity. */
   removedTargetIds?: IntegerList | undefined;
-  /** A set of target IDs of targets that match this document. */
-  targetIds?: IntegerList | undefined;
-  /** The new state of the Document. If `mask` is set, contains only fields that were updated or added. */
-  document?: Document | undefined;
 }
 /** A Document has been removed from the view of the targets. Sent if the document is no longer relevant to a target and is out of view. Can be sent instead of a DocumentDelete or a DocumentChange if the server can not send the new value of the document. Multiple DocumentRemove messages may be returned for the same logical write or delete, if multiple targets are affected. */
 export interface DocumentRemove {
@@ -793,65 +807,51 @@ export interface DocumentRemove {
   /** The read timestamp at which the remove was observed. Greater or equal to the `commit_time` of the change/delete/remove. */
   readTime?: string | undefined;
 }
-export type TargetChangeTargetChangeTypeEnum = "NO_CHANGE" | "ADD" | "REMOVE" | "CURRENT" | "RESET";
-/** Targets being watched have changed. */
-export interface TargetChange {
-  /** The consistent `read_time` for the given `target_ids` (omitted when the target_ids are not at a consistent snapshot). The stream is guaranteed to send a `read_time` with `target_ids` empty whenever the entire stream reaches a new consistent snapshot. ADD, CURRENT, and RESET messages are guaranteed to (eventually) result in a new consistent snapshot (while NO_CHANGE and REMOVE messages are not). For a given stream, `read_time` is guaranteed to be monotonically increasing. */
-  readTime?: string | undefined;
-  /** The error that resulted in this change, if applicable. */
-  cause?: Status | undefined;
-  /** The type of change that occurred. */
-  targetChangeType?: TargetChangeTargetChangeTypeEnum | undefined;
-  /** The target IDs of targets that have changed. If empty, the change applies to all targets. The order of the target IDs is not defined. */
-  targetIds?: IntegerList | undefined;
-  /** A token that can be used to resume the stream for the given `target_ids`, or all targets if `target_ids` is empty. Not set on every target change. */
-  resumeToken?: string | undefined;
-}
 /** The response for Firestore.Listen. */
 export interface ListenResponse {
   /** A filter to apply to the set of documents previously returned for the given target. Returned when documents may have been removed from the given target, but the exact documents are unknown. */
   filter?: ExistenceFilter | undefined;
-  /** A Document has been deleted. */
-  documentDelete?: DocumentDelete | undefined;
-  /** A Document has changed. */
-  documentChange?: DocumentChange | undefined;
-  /** A Document has been removed from a target (because it is no longer relevant to that target). */
-  documentRemove?: DocumentRemove | undefined;
   /** Targets have changed. */
   targetChange?: TargetChange | undefined;
+  /** A Document has changed. */
+  documentChange?: DocumentChange | undefined;
+  /** A Document has been deleted. */
+  documentDelete?: DocumentDelete | undefined;
+  /** A Document has been removed from a target (because it is no longer relevant to that target). */
+  documentRemove?: DocumentRemove | undefined;
 }
 export interface ListProjectsDatabasesDocumentsRequest {
-  /** Optional. The collection ID, relative to `parent`, to list. For example: `chatrooms` or `messages`. This is optional, and when not provided, Firestore will list documents from all collections under the provided `parent`. */
-  collectionId: string;
-  /** Perform the read as part of an already active transaction. */
-  transaction?: string | undefined;
-  /** Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`. */
-  recursive?: boolean | undefined;
-  /** If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`. */
-  showMissing?: boolean | undefined;
-  /** Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`. */
-  orderBy?: string | undefined;
-  /** Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size`) must match the values set in the request that generated the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
   parent: string;
   /** Perform the read at the provided time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
   /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
   "mask.fieldPaths"?: StringList | undefined;
-  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
-  "requestOptions.requestTags"?: StringList | undefined;
   /** Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value. */
   pageSize?: number | undefined;
+  /** Optional. The collection ID, relative to `parent`, to list. For example: `chatrooms` or `messages`. This is optional, and when not provided, Firestore will list documents from all collections under the provided `parent`. */
+  collectionId: string;
+  /** Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id`, then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing`. */
+  recursive?: boolean | undefined;
+  /** Perform the read as part of an already active transaction. */
+  transaction?: string | undefined;
+  /** Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc`. This mirrors the `ORDER BY` used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC`. */
+  orderBy?: string | undefined;
+  /** If the list should show missing documents. A document is missing if it does not exist, but there are sub-documents nested underneath it. When true, such missing documents will be returned with a key but will not have fields, `create_time`, or `update_time` set. Requests with `show_missing` may not specify `where` or `order_by`. */
+  showMissing?: boolean | undefined;
+  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
+  "requestOptions.requestTags"?: StringList | undefined;
+  /** Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size`) must match the values set in the request that generated the page token. */
+  pageToken?: string | undefined;
 }
 export interface ListProjectsDatabasesIndexesRequest {
-  filter?: string | undefined;
   /** The database name. For example: `projects/{project_id}/databases/{database_id}` */
   parent: string;
-  /** The standard List page token. */
-  pageToken?: string | undefined;
   /** The standard List page size. */
   pageSize?: number | undefined;
+  filter?: string | undefined;
+  /** The standard List page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleFirestoreAdminV1beta1IndexList = Array<GoogleFirestoreAdminV1beta1Index>;
 /** The response for FirestoreAdmin.ListIndexes. */
@@ -863,18 +863,18 @@ export interface GoogleFirestoreAdminV1beta1ListIndexesResponse {
 }
 /** The request for Firestore.PartitionQuery. */
 export interface PartitionQueryRequest {
-  /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
-  readTime?: string | undefined;
-  /** Optional. The request options for the request. */
-  requestOptions?: RequestOptions | undefined;
   /** A structured query. Query must specify collection with all descendants and be ordered by name ascending. Other filters, order bys, limits, offsets, and start/end cursors are not supported. */
   structuredQuery?: StructuredQuery | undefined;
+  /** Optional. The request options for the request. */
+  requestOptions?: RequestOptions | undefined;
   /** The `next_page_token` value returned from a previous call to PartitionQuery that may be used to get an additional set of results. There are no ordering guarantees between sets of results. Thus, using multiple sets of results will require merging the different result sets. For example, two subsequent calls using a page_token may return: * cursor B, cursor M, cursor Q * cursor A, cursor U, cursor W To obtain a complete result set ordered with respect to the results of the query supplied to PartitionQuery, the results sets should be merged: cursor A, cursor B, cursor M, cursor Q, cursor U, cursor W */
   pageToken?: string | undefined;
-  /** The desired maximum number of partition points. The partitions may be returned across multiple pages of results. The number must be positive. The actual number of partitions returned may be fewer. For example, this may be set to one fewer than the number of parallel queries to be run, or in running a data pipeline job, one fewer than the number of workers or compute instances available. */
-  partitionCount?: string | undefined;
+  /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
+  readTime?: string | undefined;
   /** The maximum number of partitions to return in this call, subject to `partition_count`. For example, if `partition_count` = 10 and `page_size` = 8, the first call to PartitionQuery will return up to 8 partitions and a `next_page_token` if more results exist. A second call to PartitionQuery will return up to 2 partitions, to complete the total of 10 specified in `partition_count`. */
   pageSize?: number | undefined;
+  /** The desired maximum number of partition points. The partitions may be returned across multiple pages of results. The number must be positive. The actual number of partitions returned may be fewer. For example, this may be set to one fewer than the number of parallel queries to be run, or in running a data pipeline job, one fewer than the number of workers or compute instances available. */
+  partitionCount?: string | undefined;
 }
 export interface PartitionQueryProjectsDatabasesDocumentsRequest extends PartitionQueryRequest {
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents`. Document resource names are not supported; only database resource names can be specified. */
@@ -883,31 +883,31 @@ export interface PartitionQueryProjectsDatabasesDocumentsRequest extends Partiti
 export type CursorList = Array<Cursor>;
 /** The response for Firestore.PartitionQuery. */
 export interface PartitionQueryResponse {
-  /** A page token that may be used to request an additional set of results, up to the number specified by `partition_count` in the PartitionQuery request. If blank, there are no more results. */
-  nextPageToken?: string | undefined;
   /** Partition results. Each partition is a split point that can be used by RunQuery as a starting or end point for the query results. The RunQuery requests must be made with the same query supplied to this PartitionQuery request. The partition cursors will be ordered according to same ordering as the results of the query supplied to PartitionQuery. For example, if a PartitionQuery request returns partition cursors A and B, running the following three queries will return the entire result set of the original query: * query, end_at A * query, start_at A, end_at B * query, start_at B An empty result may indicate that the query has too few results to be partitioned, or that the query is not yet supported for partitioning. */
   partitions?: CursorList | undefined;
+  /** A page token that may be used to request an additional set of results, up to the number specified by `partition_count` in the PartitionQuery request. If blank, there are no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsDatabasesDocumentsRequest extends Omit<Document, "name"> {
   /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
   "mask.fieldPaths"?: StringList | undefined;
-  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
-  "updateMask.fieldPaths"?: StringList | undefined;
   /** The resource name of the document, for example `projects/{project_id}/databases/{database_id}/documents/{document_path}`. */
   name: string;
-  /** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. */
-  "currentDocument.updateTime"?: string | undefined;
-  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
-  "requestOptions.requestTags"?: StringList | undefined;
   /** When set to `true`, the target document must exist. When set to `false`, the target document must not exist. */
   "currentDocument.exists"?: boolean | undefined;
+  /** Optional. The request tags for the request. Request tags are user-provided strings used for usage monitoring, cost management, and observability. Callers can associate custom application context (such as component, microservice, feature name, or operation type) with database requests. These tags are collected and aggregated in usage and monitoring reports, allowing billable operations and usage metrics to be sliced and analyzed by tag. These tags *only* show up in monitoring and are visible in administrative operations (such as usage reports). They do not affect data storage, query semantics, or request execution. Cardinality and Best Practices: - Request tags are most effective when using a bounded set of distinct values (e.g., fewer than 100 distinct tags across an entire database). Using a large number of distinct tags may result in tags being omitted from top usage dashboards. - Use structured identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and avoid high-cardinality values such as UUIDs, request IDs, timestamps, user IDs, or document keys. - Do not include sensitive data or personally identifiable information (PII) in request tags, as they show up in administrative monitoring. The tags are processed as follows: - Leading and trailing whitespace is trimmed. - Empty tags (after trimming) are filtered out. - Truncated to a maximum of 510 characters. - Deduplicated within the same request. - Limited to a maximum of 50 tags per request (excess tags are silently discarded). */
+  "requestOptions.requestTags"?: StringList | undefined;
+  /** The list of field paths in the mask. See Document.fields for a field path syntax reference. */
+  "updateMask.fieldPaths"?: StringList | undefined;
+  /** When set, the target document must exist and have been last updated at that time. Timestamp must be microsecond aligned. */
+  "currentDocument.updateTime"?: string | undefined;
 }
 /** The request for Firestore.Rollback. */
 export interface RollbackRequest {
-  /** Required. The transaction to roll back. */
-  transaction?: string | undefined;
   /** Optional. The request options for this request. */
   requestOptions?: RequestOptions | undefined;
+  /** Required. The transaction to roll back. */
+  transaction?: string | undefined;
 }
 export interface RollbackProjectsDatabasesDocumentsRequest extends RollbackRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. */
@@ -923,21 +923,21 @@ export interface Sum {
   /** The field to aggregate on. */
   field?: FieldReference | undefined;
 }
-/** Average of the values of the requested field. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns `NULL`. * Always returns the result as a double. */
-export type Avg = Sum;
 /** Count of documents that match the query. The `COUNT(*)` aggregation function operates on the entire document so it does not require a field reference. */
 export interface Count {
   /** Optional. Optional constraint on the maximum number of documents to count. This provides a way to set an upper bound on the number of documents to scan, limiting latency, and cost. Unspecified is interpreted as no bound. High-Level Example: ``` AGGREGATE COUNT_UP_TO(1000) OVER ( SELECT * FROM k ); ``` Requires: * Must be greater than zero when present. */
   upTo?: string | undefined;
 }
+/** Average of the values of the requested field. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns `NULL`. * Always returns the result as a double. */
+export type Avg = Sum;
 /** Defines an aggregation that produces a single result. */
 export interface Aggregation {
   /** Sum aggregator. */
   sum?: Sum | undefined;
-  /** Average aggregator. */
-  avg?: Sum | undefined;
   /** Count aggregator. */
   count?: Count | undefined;
+  /** Average aggregator. */
+  avg?: Sum | undefined;
   /** Optional. Optional name of the field to store the result of the aggregation into. If not provided, Firestore will pick a default name following the format `field_`. For example: ``` AGGREGATE COUNT_UP_TO(1) AS count_up_to_1, COUNT_UP_TO(2), COUNT_UP_TO(3) AS count_up_to_3, COUNT(*) OVER ( ... ); ``` becomes: ``` AGGREGATE COUNT_UP_TO(1) AS count_up_to_1, COUNT_UP_TO(2) AS field_1, COUNT_UP_TO(3) AS count_up_to_3, COUNT(*) AS field_2 OVER ( ... ); ``` Requires: * Must be unique across all aggregation aliases. * Conform to document field name limitations. */
   alias?: string | undefined;
 }
@@ -951,18 +951,18 @@ export interface StructuredAggregationQuery {
 }
 /** The request for Firestore.RunAggregationQuery. */
 export interface RunAggregationQueryRequest {
-  /** Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream. */
-  newTransaction?: TransactionOptions | undefined;
   /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
   explainOptions?: ExplainOptions | undefined;
-  /** Optional. The request options for the request. */
-  requestOptions?: RequestOptions | undefined;
   /** Run the aggregation within an already active transaction. The value here is the opaque transaction ID to execute the query in. */
   transaction?: string | undefined;
-  /** Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
-  readTime?: string | undefined;
   /** An aggregation query. */
   structuredAggregationQuery?: StructuredAggregationQuery | undefined;
+  /** Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
+  readTime?: string | undefined;
+  /** Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream. */
+  newTransaction?: TransactionOptions | undefined;
+  /** Optional. The request options for the request. */
+  requestOptions?: RequestOptions | undefined;
 }
 export interface RunAggregationQueryProjectsDatabasesDocumentsRequest extends RunAggregationQueryRequest {
   /** Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}`. For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom` */
@@ -970,14 +970,14 @@ export interface RunAggregationQueryProjectsDatabasesDocumentsRequest extends Ru
 }
 /** Execution statistics for the query. */
 export interface ExecutionStats {
-  /** Total time to execute the query in the backend. */
-  executionDuration?: string | undefined;
-  /** Total billable read operations. */
-  readOperations?: string | undefined;
   /** Total number of results returned, including documents, projections, aggregation results, keys. */
   resultsReturned?: string | undefined;
   /** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: { "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : { "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" } } */
   debugStats?: DocumentMap | undefined;
+  /** Total billable read operations. */
+  readOperations?: string | undefined;
+  /** Total time to execute the query in the backend. */
+  executionDuration?: string | undefined;
 }
 /** Planning phase information for the query. */
 export interface PlanSummary {
@@ -998,25 +998,25 @@ export interface AggregationResult {
 }
 /** The response for Firestore.RunAggregationQuery. */
 export interface RunAggregationQueryResponse {
-  /** The time at which the aggregate result was computed. This is always monotonically increasing; in this case, the previous AggregationResult in the result stream are guaranteed not to have changed between their `read_time` and this one. If the query returns no results, a response with `read_time` and no `result` will be sent, and this represents the time at which the query was run. */
-  readTime?: string | undefined;
   /** Query explain metrics. This is only present when the RunAggregationQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
   explainMetrics?: ExplainMetrics | undefined;
-  /** A single aggregation result. Not present when reporting partial progress. */
-  result?: AggregationResult | undefined;
+  /** The time at which the aggregate result was computed. This is always monotonically increasing; in this case, the previous AggregationResult in the result stream are guaranteed not to have changed between their `read_time` and this one. If the query returns no results, a response with `read_time` and no `result` will be sent, and this represents the time at which the query was run. */
+  readTime?: string | undefined;
   /** The transaction that was started as part of this request. Only present on the first response when the request requested to start a new transaction. */
   transaction?: string | undefined;
+  /** A single aggregation result. Not present when reporting partial progress. */
+  result?: AggregationResult | undefined;
 }
 /** The request for Firestore.RunQuery. */
 export interface RunQueryRequest {
+  /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
+  explainOptions?: ExplainOptions | undefined;
   /** Run the query within an already active transaction. The value here is the opaque transaction ID to execute the query in. */
   transaction?: string | undefined;
   /** A structured query. */
   structuredQuery?: StructuredQuery | undefined;
   /** Starts a new transaction and reads the documents. Defaults to a read-only transaction. The new transaction ID will be returned as the first response in the stream. */
   newTransaction?: TransactionOptions | undefined;
-  /** Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned. */
-  explainOptions?: ExplainOptions | undefined;
   /** Optional. The request options for this request. */
   requestOptions?: RequestOptions | undefined;
   /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
@@ -1028,31 +1028,31 @@ export interface RunQueryProjectsDatabasesDocumentsRequest extends RunQueryReque
 }
 /** The response for Firestore.RunQuery. */
 export interface RunQueryResponse {
-  /** A query result, not set when reporting partial progress. */
-  document?: Document | undefined;
-  /** The number of results that have been skipped due to an offset between the last response and the current response. */
-  skippedResults?: number | undefined;
   /** The time at which the document was read. This may be monotonically increasing; in this case, the previous documents in the result stream are guaranteed not to have changed between their `read_time` and this one. If the query returns no results, a response with `read_time` and no `document` will be sent, and this represents the time at which the query was run. */
   readTime?: string | undefined;
+  /** The number of results that have been skipped due to an offset between the last response and the current response. */
+  skippedResults?: number | undefined;
+  /** If present, Firestore has completely finished the request and no more documents will be returned. */
+  done?: boolean | undefined;
+  /** A query result, not set when reporting partial progress. */
+  document?: Document | undefined;
   /** The transaction that was started as part of this request. Can only be set in the first response, and only if RunQueryRequest.new_transaction was set in the request. If set, no other fields will be set in this response. */
   transaction?: string | undefined;
   /** Query explain metrics. This is only present when the RunQueryRequest.explain_options is provided, and it is sent only once with the last response in the stream. */
   explainMetrics?: ExplainMetrics | undefined;
-  /** If present, Firestore has completely finished the request and no more documents will be returned. */
-  done?: boolean | undefined;
 }
 /** The request for Firestore.Write. The first request creates a stream, or resumes an existing one from a token. When creating a new stream, the server replies with a response containing only an ID and a token, to use in the next request. When resuming a stream, the server first streams any responses later than the given token, then a response containing only an up-to-date token, to use in the next request. */
 export interface WriteRequest {
-  /** Optional. The request options for the request. */
-  requestOptions?: RequestOptions | undefined;
-  /** The writes to apply. Always executed atomically and in order. This must be empty on the first request. This may be empty on the last request. This must not be empty on all other requests. */
-  writes?: WriteList | undefined;
-  /** The ID of the write stream to resume. This may only be set in the first message. When left empty, a new write stream will be created. */
-  streamId?: string | undefined;
   /** A stream token that was previously sent by the server. The client should set this field to the token from the most recent WriteResponse it has received. This acknowledges that the client has received responses up to this token. After sending this token, earlier tokens may not be used anymore. The server may close the stream if there are too many unacknowledged responses. Leave this field unset when creating a new stream. To resume a stream at a specific point, set this field and the `stream_id` field. Leave this field unset when creating a new stream. */
   streamToken?: string | undefined;
   /** Labels associated with this write request. */
   labels?: StringMap | undefined;
+  /** The ID of the write stream to resume. This may only be set in the first message. When left empty, a new write stream will be created. */
+  streamId?: string | undefined;
+  /** The writes to apply. Always executed atomically and in order. This must be empty on the first request. This may be empty on the last request. This must not be empty on all other requests. */
+  writes?: WriteList | undefined;
+  /** Optional. The request options for the request. */
+  requestOptions?: RequestOptions | undefined;
 }
 export interface WriteProjectsDatabasesDocumentsRequest extends WriteRequest {
   /** Required. The database name. In the format: `projects/{project_id}/databases/{database_id}`. This is only required in the first message. */
@@ -1062,12 +1062,12 @@ export interface WriteProjectsDatabasesDocumentsRequest extends WriteRequest {
 export interface WriteResponse {
   /** The result of applying the writes. This i-th write result corresponds to the i-th write in the request. */
   writeResults?: WriteResultList | undefined;
-  /** The time at which the commit occurred. Any read with an equal or greater `read_time` is guaranteed to see the effects of the write. */
-  commitTime?: string | undefined;
-  /** The ID of the stream. Only set on the first message, when a new stream was created. */
-  streamId?: string | undefined;
   /** A token that represents the position of this response in the stream. This can be used by a client to resume the stream at this point. This field is always set. */
   streamToken?: string | undefined;
+  /** The ID of the stream. Only set on the first message, when a new stream was created. */
+  streamId?: string | undefined;
+  /** The time at which the commit occurred. Any read with an equal or greater `read_time` is guaranteed to see the effects of the write. */
+  commitTime?: string | undefined;
 }
 export type BatchGetProjectsDatabasesDocumentsError =
   | NotFound
@@ -1616,10 +1616,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "currentDocument.exists": S.optional(S.Boolean.pipe(T.Query())),
+          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "currentDocument.updateTime": S.optional(S.String.pipe(T.Query())),
-          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+          "currentDocument.exists": S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1664,12 +1664,12 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          transaction: S.optional(S.String),
-          structuredPipeline: S.optional(__S(48, __c3, 0)),
           readTime: S.optional(S.String),
           newTransaction: S.optional(__S(466, __c29, 2)),
           requestOptions: S.optional(__S(384, __c24, 0)),
           autoCommitTransaction: S.optional(S.Boolean),
+          transaction: S.optional(S.String),
+          structuredPipeline: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "ExecutePipelineRequest" });
     case 2:
@@ -1696,10 +1696,10 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          transaction: S.optional(S.String),
+          explainStats: S.optional(__S(51, __c3, 3)),
           results: S.optional(__S(64, __c4, 0)),
           executionTime: S.optional(S.String),
-          explainStats: S.optional(__S(51, __c3, 3)),
+          transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutePipelineResponse" });
   }
@@ -1742,10 +1742,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
           "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           transaction: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1804,8 +1804,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           readTime: S.optional(S.String),
-          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
+          pageToken: S.optional(S.String),
           requestOptions: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "ListCollectionIdsRequest" });
@@ -1838,17 +1838,17 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showMissing: S.optional(S.Boolean.pipe(T.Query())),
-          transaction: S.optional(S.String.pipe(T.Query())),
-          readTime: S.optional(S.String.pipe(T.Query())),
-          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
-          recursive: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          recursive: S.optional(S.Boolean.pipe(T.Query())),
+          "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+          transaction: S.optional(S.String.pipe(T.Query())),
           collectionId: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          readTime: S.optional(S.String.pipe(T.Query())),
+          showMissing: S.optional(S.Boolean.pipe(T.Query())),
+          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1864,8 +1864,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           documents: S.optional(__S(64, __c4, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDocumentsResponse" });
   }
@@ -1888,22 +1888,22 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          once: S.optional(S.Boolean),
+          expectedCount: S.optional(S.Number),
           query: S.optional(__S(192, __c12, 0)),
           targetId: S.optional(S.Number),
-          once: S.optional(S.Boolean),
-          readTime: S.optional(S.String),
-          resumeToken: S.optional(S.String),
           documents: S.optional(__S(193, __c12, 1)),
-          expectedCount: S.optional(S.Number),
+          resumeToken: S.optional(S.String),
+          readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Target" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           removeTarget: S.optional(S.Number),
-          addTarget: S.optional(__S(194, __c12, 2)),
-          requestOptions: S.optional(__S(384, __c24, 0)),
           labels: S.optional(__S(496, __c31, 0)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
+          addTarget: S.optional(__S(194, __c12, 2)),
         }),
       ).annotate({ identifier: "ListenRequest" });
     case 4:
@@ -1924,22 +1924,22 @@ function __c12(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          bitmap: S.optional(S.String),
           padding: S.optional(S.Number),
+          bitmap: S.optional(S.String),
         }),
       ).annotate({ identifier: "BitSequence" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          hashCount: S.optional(S.Number),
           bits: S.optional(__S(197, __c12, 5)),
+          hashCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BloomFilter" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.Number),
           targetId: S.optional(S.Number),
+          count: S.optional(S.Number),
           unchangedNames: S.optional(__S(198, __c12, 6)),
         }),
       ).annotate({ identifier: "ExistenceFilter" });
@@ -1948,20 +1948,30 @@ function __c12(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(S.String),
-          removedTargetIds: S.optional(__S(200, __c12, 8)),
           readTime: S.optional(S.String),
+          cause: S.optional(__S(544, __c34, 0)),
+          targetIds: S.optional(__S(200, __c12, 8)),
+          targetChangeType: S.optional(S.String),
+          resumeToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DocumentDelete" });
+      ).annotate({ identifier: "TargetChange" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          removedTargetIds: S.optional(__S(200, __c12, 8)),
-          targetIds: S.optional(__S(200, __c12, 8)),
           document: S.optional(__S(448, __c28, 0)),
+          targetIds: S.optional(__S(200, __c12, 8)),
+          removedTargetIds: S.optional(__S(200, __c12, 8)),
         }),
       ).annotate({ identifier: "DocumentChange" });
     case 11:
+      return S.suspend(() =>
+        S.Struct({
+          document: S.optional(S.String),
+          readTime: S.optional(S.String),
+          removedTargetIds: S.optional(__S(200, __c12, 8)),
+        }),
+      ).annotate({ identifier: "DocumentDelete" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           removedTargetIds: S.optional(__S(200, __c12, 8)),
@@ -1969,24 +1979,14 @@ function __c12(j: number): any {
           readTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DocumentRemove" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          readTime: S.optional(S.String),
-          cause: S.optional(__S(544, __c34, 0)),
-          targetChangeType: S.optional(S.String),
-          targetIds: S.optional(__S(200, __c12, 8)),
-          resumeToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TargetChange" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(__S(199, __c12, 7)),
-          documentDelete: S.optional(__S(201, __c12, 9)),
+          targetChange: S.optional(__S(201, __c12, 9)),
           documentChange: S.optional(__S(202, __c12, 10)),
-          documentRemove: S.optional(__S(203, __c12, 11)),
-          targetChange: S.optional(__S(204, __c12, 12)),
+          documentDelete: S.optional(__S(203, __c12, 11)),
+          documentRemove: S.optional(__S(204, __c12, 12)),
         }),
       ).annotate({ identifier: "ListenResponse" });
   }
@@ -1996,97 +1996,97 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fieldPath: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldReference" });
-    case 1:
-      return S.Array(__S(208, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(209, __c13, 1)),
-        }),
-      ).annotate({ identifier: "Projection" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          collectionId: S.optional(S.String),
-          allDescendants: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CollectionSelector" });
-    case 4:
-      return S.Array(__S(211, __c13, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           values: S.optional(__S(432, __c27, 0)),
           before: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Cursor" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fieldPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldReference" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          field: S.optional(__S(209, __c13, 1)),
+          value: S.optional(__S(440, __c27, 8)),
+        }),
+      ).annotate({ identifier: "FieldFilter" });
+    case 3:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(214, __c13, 6)));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          filters: S.optional(__S(211, __c13, 3)),
+        }),
+      ).annotate({ identifier: "CompositeFilter" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          field: S.optional(__S(209, __c13, 1)),
+        }),
+      ).annotate({ identifier: "UnaryFilter" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(208, __c13, 0)),
-          op: S.optional(S.String),
+          fieldFilter: S.optional(__S(210, __c13, 2)),
+          compositeFilter: S.optional(__S(212, __c13, 4)),
+          unaryFilter: S.optional(__S(213, __c13, 5)),
         }),
-      ).annotate({ identifier: "UnaryFilter" });
+      ).annotate({ identifier: "Filter" });
     case 7:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(218, __c13, 10)));
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number),
+          distanceResultField: S.optional(S.String),
+          distanceThreshold: S.optional(S.Number),
+          queryVector: S.optional(__S(440, __c27, 8)),
+          distanceMeasure: S.optional(S.String),
+          vectorField: S.optional(__S(209, __c13, 1)),
+        }),
+      ).annotate({ identifier: "FindNearest" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          op: S.optional(S.String),
-          filters: S.optional(__S(215, __c13, 7)),
+          direction: S.optional(S.String),
+          field: S.optional(__S(209, __c13, 1)),
         }),
-      ).annotate({ identifier: "CompositeFilter" });
+      ).annotate({ identifier: "Order" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(440, __c27, 8)),
-          op: S.optional(S.String),
-          field: S.optional(__S(208, __c13, 0)),
-        }),
-      ).annotate({ identifier: "FieldFilter" });
+      return S.Array(__S(216, __c13, 8));
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          unaryFilter: S.optional(__S(214, __c13, 6)),
-          compositeFilter: S.optional(__S(216, __c13, 8)),
-          fieldFilter: S.optional(__S(217, __c13, 9)),
-        }),
-      ).annotate({ identifier: "Filter" });
+      return S.Array(__S(209, __c13, 1));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.String),
-          field: S.optional(__S(208, __c13, 0)),
+          fields: S.optional(__S(218, __c13, 10)),
         }),
-      ).annotate({ identifier: "Order" });
+      ).annotate({ identifier: "Projection" });
     case 12:
-      return S.Array(__S(219, __c13, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
-          queryVector: S.optional(__S(440, __c27, 8)),
-          vectorField: S.optional(__S(208, __c13, 0)),
-          distanceMeasure: S.optional(S.String),
-          distanceThreshold: S.optional(S.Number),
-          distanceResultField: S.optional(S.String),
-          limit: S.optional(S.Number),
+          allDescendants: S.optional(S.Boolean),
+          collectionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FindNearest" });
+      ).annotate({ identifier: "CollectionSelector" });
+    case 13:
+      return S.Array(__S(220, __c13, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(210, __c13, 2)),
-          limit: S.optional(S.Number),
-          from: S.optional(__S(212, __c13, 4)),
-          startAt: S.optional(__S(213, __c13, 5)),
-          where: S.optional(__S(218, __c13, 10)),
+          startAt: S.optional(__S(208, __c13, 0)),
+          where: S.optional(__S(214, __c13, 6)),
           offset: S.optional(S.Number),
-          orderBy: S.optional(__S(220, __c13, 12)),
-          findNearest: S.optional(__S(221, __c13, 13)),
-          endAt: S.optional(__S(213, __c13, 5)),
+          findNearest: S.optional(__S(215, __c13, 7)),
+          orderBy: S.optional(__S(217, __c13, 9)),
+          endAt: S.optional(__S(208, __c13, 0)),
+          limit: S.optional(S.Number),
+          select: S.optional(__S(219, __c13, 11)),
+          from: S.optional(__S(221, __c13, 13)),
         }),
       ).annotate({ identifier: "StructuredQuery" });
   }
@@ -2096,17 +2096,17 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          collectionId: S.String.pipe(T.Label()),
-          transaction: S.optional(S.String.pipe(T.Query())),
-          recursive: S.optional(S.Boolean.pipe(T.Query())),
-          showMissing: S.optional(S.Boolean.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
           "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
-          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          collectionId: S.String.pipe(T.Label()),
+          recursive: S.optional(S.Boolean.pipe(T.Query())),
+          transaction: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          showMissing: S.optional(S.Boolean.pipe(T.Query())),
+          "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2122,10 +2122,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2150,12 +2150,12 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          readTime: S.optional(S.String),
-          requestOptions: S.optional(__S(384, __c24, 0)),
           structuredQuery: S.optional(__S(222, __c13, 14)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
           pageToken: S.optional(S.String),
-          partitionCount: S.optional(S.String),
+          readTime: S.optional(S.String),
           pageSize: S.optional(S.Number),
+          partitionCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartitionQueryRequest" });
     case 1:
@@ -2174,12 +2174,12 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "PartitionQueryProjectsDatabasesDocumentsRequest" });
     case 2:
-      return S.Array(__S(213, __c13, 5));
+      return S.Array(__S(208, __c13, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           partitions: S.optional(__S(258, __c16, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartitionQueryResponse" });
   }
@@ -2192,11 +2192,11 @@ function __c17(j: number): any {
           __S(448, __c28, 0),
           S.Struct({
             "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
-            "updateMask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            "currentDocument.updateTime": S.optional(S.String.pipe(T.Query())),
-            "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
             "currentDocument.exists": S.optional(S.Boolean.pipe(T.Query())),
+            "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+            "updateMask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
+            "currentDocument.updateTime": S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2213,8 +2213,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transaction: S.optional(S.String),
           requestOptions: S.optional(__S(384, __c24, 0)),
+          transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackRequest" });
     case 1:
@@ -2239,7 +2239,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(208, __c13, 0)),
+          field: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "Sum" });
     case 1:
@@ -2252,8 +2252,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sum: S.optional(__S(304, __c19, 0)),
-          avg: S.optional(__S(304, __c19, 0)),
           count: S.optional(__S(305, __c19, 1)),
+          avg: S.optional(__S(304, __c19, 0)),
           alias: S.optional(S.String),
         }),
       ).annotate({ identifier: "Aggregation" });
@@ -2269,12 +2269,12 @@ function __c19(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          newTransaction: S.optional(__S(466, __c29, 2)),
           explainOptions: S.optional(__S(320, __c20, 0)),
-          requestOptions: S.optional(__S(384, __c24, 0)),
           transaction: S.optional(S.String),
-          readTime: S.optional(S.String),
           structuredAggregationQuery: S.optional(__S(308, __c19, 4)),
+          readTime: S.optional(S.String),
+          newTransaction: S.optional(__S(466, __c29, 2)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "RunAggregationQueryRequest" });
     case 6:
@@ -2301,10 +2301,10 @@ function __c19(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          readTime: S.optional(S.String),
           explainMetrics: S.optional(__S(323, __c20, 3)),
-          result: S.optional(__S(311, __c19, 7)),
+          readTime: S.optional(S.String),
           transaction: S.optional(S.String),
+          result: S.optional(__S(311, __c19, 7)),
         }),
       ).annotate({ identifier: "RunAggregationQueryResponse" });
   }
@@ -2320,10 +2320,10 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionDuration: S.optional(S.String),
-          readOperations: S.optional(S.String),
           resultsReturned: S.optional(S.String),
           debugStats: S.optional(__S(528, __c33, 0)),
+          readOperations: S.optional(S.String),
+          executionDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutionStats" });
     case 2:
@@ -2346,10 +2346,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          explainOptions: S.optional(__S(320, __c20, 0)),
           transaction: S.optional(S.String),
           structuredQuery: S.optional(__S(222, __c13, 14)),
           newTransaction: S.optional(__S(466, __c29, 2)),
-          explainOptions: S.optional(__S(320, __c20, 0)),
           requestOptions: S.optional(__S(384, __c24, 0)),
           readTime: S.optional(S.String),
         }),
@@ -2372,12 +2372,12 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(448, __c28, 0)),
-          skippedResults: S.optional(S.Number),
           readTime: S.optional(S.String),
+          skippedResults: S.optional(S.Number),
+          done: S.optional(S.Boolean),
+          document: S.optional(__S(448, __c28, 0)),
           transaction: S.optional(S.String),
           explainMetrics: S.optional(__S(323, __c20, 3)),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RunQueryResponse" });
   }
@@ -2387,11 +2387,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestOptions: S.optional(__S(384, __c24, 0)),
-          writes: S.optional(__S(517, __c32, 5)),
-          streamId: S.optional(S.String),
           streamToken: S.optional(S.String),
           labels: S.optional(__S(496, __c31, 0)),
+          streamId: S.optional(S.String),
+          writes: S.optional(__S(517, __c32, 5)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "WriteRequest" });
     case 1:
@@ -2413,9 +2413,9 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           writeResults: S.optional(__S(519, __c32, 7)),
-          commitTime: S.optional(S.String),
-          streamId: S.optional(S.String),
           streamToken: S.optional(S.String),
+          streamId: S.optional(S.String),
+          commitTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "WriteResponse" });
   }
@@ -2425,12 +2425,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mask: S.optional(__S(416, __c26, 0)),
-          requestOptions: S.optional(__S(384, __c24, 0)),
-          documents: S.optional(__S(400, __c25, 0)),
-          newTransaction: S.optional(__S(466, __c29, 2)),
           transaction: S.optional(S.String),
           readTime: S.optional(S.String),
+          requestOptions: S.optional(__S(384, __c24, 0)),
+          mask: S.optional(__S(416, __c26, 0)),
+          newTransaction: S.optional(__S(466, __c29, 2)),
+          documents: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "BatchGetDocumentsRequest" });
     case 1:
@@ -2453,8 +2453,8 @@ function __c23(j: number): any {
         S.Struct({
           transaction: S.optional(S.String),
           readTime: S.optional(S.String),
-          found: S.optional(__S(448, __c28, 0)),
           missing: S.optional(S.String),
+          found: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "BatchGetDocumentsResponse" });
   }
@@ -2493,8 +2493,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          options: S.optional(S.suspend(() => __S(441, __c27, 9))),
           args: S.optional(__S(432, __c27, 0)),
+          options: S.optional(S.suspend(() => __S(441, __c27, 9))),
         }),
       ).annotate({ identifier: "Stage" });
     case 2:
@@ -2508,9 +2508,9 @@ function __c27(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(432, __c27, 0)),
+          fields: S.optional(S.suspend(() => __S(441, __c27, 9))),
         }),
-      ).annotate({ identifier: "ArrayValue" });
+      ).annotate({ identifier: "MapValue" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2521,35 +2521,35 @@ function __c27(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          values: S.optional(__S(432, __c27, 0)),
+        }),
+      ).annotate({ identifier: "ArrayValue" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           args: S.optional(__S(432, __c27, 0)),
           options: S.optional(S.suspend(() => __S(441, __c27, 9))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Firestore_Function" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.suspend(() => __S(441, __c27, 9))),
-        }),
-      ).annotate({ identifier: "MapValue" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          booleanValue: S.optional(S.Boolean),
-          pipelineValue: S.optional(__S(435, __c27, 3)),
-          referenceValue: S.optional(S.String),
-          variableReferenceValue: S.optional(S.String),
-          timestampValue: S.optional(S.String),
-          bytesValue: S.optional(S.String),
-          arrayValue: S.optional(__S(436, __c27, 4)),
           doubleValue: S.optional(S.Number),
+          booleanValue: S.optional(S.Boolean),
+          timestampValue: S.optional(S.String),
+          variableReferenceValue: S.optional(S.String),
+          pipelineValue: S.optional(__S(435, __c27, 3)),
+          mapValue: S.optional(__S(436, __c27, 4)),
           stringValue: S.optional(S.String),
-          integerValue: S.optional(S.String),
-          nullValue: S.optional(S.String),
           geoPointValue: S.optional(__S(437, __c27, 5)),
-          functionValue: S.optional(__S(438, __c27, 6)),
+          integerValue: S.optional(S.String),
           fieldReferenceValue: S.optional(S.String),
-          mapValue: S.optional(__S(439, __c27, 7)),
+          bytesValue: S.optional(S.String),
+          arrayValue: S.optional(__S(438, __c27, 6)),
+          functionValue: S.optional(__S(439, __c27, 7)),
+          nullValue: S.optional(S.String),
+          referenceValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "Value" });
     case 9:
@@ -2561,10 +2561,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           fields: S.optional(__S(441, __c27, 9)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Document" });
   }
@@ -2598,9 +2598,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestOptions: S.optional(__S(384, __c24, 0)),
-          labels: S.optional(__S(496, __c31, 0)),
           writes: S.optional(__S(517, __c32, 5)),
+          labels: S.optional(__S(496, __c31, 0)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "BatchWriteRequest" });
     case 1:
@@ -2640,40 +2640,40 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fieldPath: S.optional(S.String),
-          removeAllFromArray: S.optional(__S(436, __c27, 4)),
-          increment: S.optional(__S(440, __c27, 8)),
-          setToServerValue: S.optional(S.String),
-          appendMissingElements: S.optional(__S(436, __c27, 4)),
-          maximum: S.optional(__S(440, __c27, 8)),
-          minimum: S.optional(__S(440, __c27, 8)),
-        }),
-      ).annotate({ identifier: "FieldTransform" });
-    case 1:
-      return S.Array(__S(512, __c32, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fieldTransforms: S.optional(__S(513, __c32, 1)),
-          document: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DocumentTransform" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           exists: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Precondition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fieldPath: S.optional(S.String),
+          maximum: S.optional(__S(440, __c27, 8)),
+          removeAllFromArray: S.optional(__S(438, __c27, 6)),
+          minimum: S.optional(__S(440, __c27, 8)),
+          appendMissingElements: S.optional(__S(438, __c27, 6)),
+          setToServerValue: S.optional(S.String),
+          increment: S.optional(__S(440, __c27, 8)),
+        }),
+      ).annotate({ identifier: "FieldTransform" });
+    case 2:
+      return S.Array(__S(513, __c32, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fieldTransforms: S.optional(__S(514, __c32, 2)),
+          document: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DocumentTransform" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          updateTransforms: S.optional(__S(513, __c32, 1)),
-          transform: S.optional(__S(514, __c32, 2)),
           updateMask: S.optional(__S(416, __c26, 0)),
-          update: S.optional(__S(448, __c28, 0)),
-          currentDocument: S.optional(__S(515, __c32, 3)),
+          currentDocument: S.optional(__S(512, __c32, 0)),
+          updateTransforms: S.optional(__S(514, __c32, 2)),
+          transform: S.optional(__S(515, __c32, 3)),
           delete: S.optional(S.String),
+          update: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "Write" });
     case 5:
@@ -2700,9 +2700,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(560, __c35, 0)),
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(560, __c35, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -2718,8 +2718,8 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestOptions: S.optional(__S(384, __c24, 0)),
           options: S.optional(__S(466, __c29, 2)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "BeginTransactionRequest" });
     case 1:
@@ -2750,9 +2750,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transaction: S.optional(S.String),
-          requestOptions: S.optional(__S(384, __c24, 0)),
           writes: S.optional(__S(517, __c32, 5)),
+          requestOptions: S.optional(__S(384, __c24, 0)),
+          transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommitRequest" });
     case 1:
@@ -2786,11 +2786,11 @@ function __c38(j: number): any {
         S.Extend(
           __S(448, __c28, 0),
           S.Struct({
-            "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
-            "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            documentId: S.optional(S.String.pipe(T.Query())),
+            "mask.fieldPaths": S.optional(__S(400, __c25, 0).pipe(T.Query())),
             collectionId: S.String.pipe(T.Label()),
+            documentId: S.optional(S.String.pipe(T.Query())),
+            "requestOptions.requestTags": S.optional(__S(400, __c25, 0).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2826,11 +2826,11 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           metadata: S.optional(__S(528, __c33, 0)),
+          name: S.optional(S.String),
           error: S.optional(__S(544, __c34, 0)),
-          response: S.optional(__S(528, __c33, 0)),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(528, __c33, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -2849,10 +2849,10 @@ function __c41(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          collectionId: S.optional(S.String),
           fields: S.optional(__S(657, __c41, 1)),
+          collectionId: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta1Index" });
   }

@@ -93,16 +93,16 @@ export interface Travelimpactmodel_Date {
 }
 /** All details related to a single request item for a direct flight emission estimates. */
 export interface Flight {
-  /** Required. IATA airport code for flight destination, e.g. "JFK". */
-  destination?: string | undefined;
-  /** Required. Flight number, e.g. 324. */
-  flightNumber?: number | undefined;
   /** Required. IATA airport code for flight origin, e.g. "LHR". */
   origin?: string | undefined;
   /** Required. IATA carrier code, e.g. "AA". */
   operatingCarrierCode?: string | undefined;
   /** Required. Date of the flight in the time zone of the origin airport. Must be a date in the present or future. */
   departureDate?: Travelimpactmodel_Date | undefined;
+  /** Required. Flight number, e.g. 324. */
+  flightNumber?: number | undefined;
+  /** Required. IATA airport code for flight destination, e.g. "JFK". */
+  destination?: string | undefined;
 }
 export type FlightList = Array<Flight>;
 /** Input definition for the ComputeDetailedFlightEmissions request. */
@@ -117,39 +117,28 @@ export interface ModelVersion {
   major?: number | undefined;
   /** Patch versions: Implementation changes meant to address bugs or inaccuracies in the model implementation. */
   patch?: number | undefined;
-  /** Minor versions: Changes to the model that, while being consistent across schema versions, change the model parameters or implementation. */
-  minor?: number | undefined;
   /** Dated versions: Model datasets are recreated with refreshed input data but no change to the algorithms regularly. */
   dated?: string | undefined;
+  /** Minor versions: Changes to the model that, while being consistent across schema versions, change the model parameters or implementation. */
+  minor?: number | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs. */
-export interface Status {
-  /** A human-readable error message in English describing why emission estimates could not be returned for the requested item. */
-  message?: string | undefined;
-  /** The numeric status code corresponding to a `google.rpc.Code` enum value: * `3` (`INVALID_ARGUMENT`): Input error (for example, a missing or invalid airport or carrier code). * `5` (`NOT_FOUND`): No emission estimates matched the requested inputs. */
-  code?: number | undefined;
-  /** Additional structured error details, when available. */
-  details?: DocumentMapList | undefined;
-}
-export type StatusList = Array<Status>;
-/** Grouped emissions per seating class results. */
-export interface EmissionsGramsPerPax {
-  /** Emissions for one passenger in business class in grams. This field is always computed and populated, regardless of whether the aircraft has business class seats or not. */
-  business?: number | undefined;
-  /** Emissions for one passenger in economy class in grams. This field is always computed and populated, regardless of whether the aircraft has economy class seats or not. */
-  economy?: number | undefined;
-  /** Emissions for one passenger in first class in grams. This field is always computed and populated, regardless of whether the aircraft has first class seats or not. */
-  first?: number | undefined;
-  /** Emissions for one passenger in premium economy class in grams. This field is always computed and populated, regardless of whether the aircraft has premium economy class seats or not. */
-  premiumEconomy?: number | undefined;
-}
+export type FlightEmissionsDetailsSourceEnum = "SOURCE_UNSPECIFIED" | "TIM" | "EASA";
 export type FlightEmissionsDetailsContrailsImpactBucketEnum =
   | "CONTRAILS_IMPACT_UNSPECIFIED"
   | "CONTRAILS_IMPACT_NEGLIGIBLE"
   | "CONTRAILS_IMPACT_MODERATE"
   | "CONTRAILS_IMPACT_SEVERE";
+/** Grouped emissions per seating class results. */
+export interface EmissionsGramsPerPax {
+  /** Emissions for one passenger in premium economy class in grams. This field is always computed and populated, regardless of whether the aircraft has premium economy class seats or not. */
+  premiumEconomy?: number | undefined;
+  /** Emissions for one passenger in first class in grams. This field is always computed and populated, regardless of whether the aircraft has first class seats or not. */
+  first?: number | undefined;
+  /** Emissions for one passenger in business class in grams. This field is always computed and populated, regardless of whether the aircraft has business class seats or not. */
+  business?: number | undefined;
+  /** Emissions for one passenger in economy class in grams. This field is always computed and populated, regardless of whether the aircraft has economy class seats or not. */
+  economy?: number | undefined;
+}
 /** Details about the various emissions portions of the total emissions_grams_per_pax value. The value of the summed breakdowns should always equal emissions_grams_per_pax. */
 export interface EmissionsBreakdown {
   /** Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. */
@@ -157,17 +146,16 @@ export interface EmissionsBreakdown {
   /** Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. */
   ttwEmissionsGramsPerPax?: EmissionsGramsPerPax | undefined;
 }
-export type FlightEmissionsDetailsSourceEnum = "SOURCE_UNSPECIFIED" | "TIM" | "EASA";
 /** Details about the specific flight's emissions. */
 export interface FlightEmissionsDetails {
-  /** Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions */
-  emissionsGramsPerPax?: EmissionsGramsPerPax | undefined;
-  /** Output only. The significance of contrails warming impact compared to the total CO2e emissions impact. */
-  contrailsImpactBucket?: FlightEmissionsDetailsContrailsImpactBucketEnum | undefined;
-  /** Output only. Details about the various emissions portions of the total emissions_grams_per_pax value. The value of the summed breakdowns should always equal emissions_grams_per_pax. */
-  emissionsBreakdown?: EmissionsBreakdown | undefined;
   /** Output only. The source of the emissions data. */
   source?: FlightEmissionsDetailsSourceEnum | undefined;
+  /** Output only. The significance of contrails warming impact compared to the total CO2e emissions impact. */
+  contrailsImpactBucket?: FlightEmissionsDetailsContrailsImpactBucketEnum | undefined;
+  /** Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions */
+  emissionsGramsPerPax?: EmissionsGramsPerPax | undefined;
+  /** Output only. Details about the various emissions portions of the total emissions_grams_per_pax value. The value of the summed breakdowns should always equal emissions_grams_per_pax. */
+  emissionsBreakdown?: EmissionsBreakdown | undefined;
 }
 export type EmissionsProvenanceEntryFuelBurnEeaStrategyEnum =
   | "STRATEGY_UNSPECIFIED"
@@ -182,20 +170,12 @@ export type EmissionsProvenanceEntryProvenanceEntryTypeEnum =
   | "SEATING_CONFIG"
   | "SEAT_AREA_RATIOS"
   | "DISTANCE_ADJUSTMENT";
-export type EmissionsProvenanceEntrySeatAreaRatioIataStrategyEnum =
-  | "STRATEGY_UNSPECIFIED"
-  | "NARROW_AIRCRAFT_BODY"
-  | "WIDE_AIRCRAFT_BODY";
 export type EmissionsProvenanceEntryCargoMassFractionT100StrategyEnum =
   | "STRATEGY_UNSPECIFIED"
   | "CARRIER_ROUTE_AIRCRAFT_CLASS"
   | "ROUTE_AIRCRAFT_CLASS"
   | "DISTANCE_AIRCRAFT_CLASS"
   | "ACTUAL_CARRIER_ROUTE_YEAR_MONTH_AIRCRAFT_CLASS";
-export type EmissionsProvenanceEntryLoadFactorsChAviationStrategyEnum =
-  | "STRATEGY_UNSPECIFIED"
-  | "CARRIER_MONTH"
-  | "ACTUAL_CARRIER_YEAR_MONTH";
 export type EmissionsProvenanceEntryDistanceAdjustmentStrategyEnum =
   | "STRATEGY_UNSPECIFIED"
   | "ORIGIN_DESTINATION"
@@ -222,38 +202,46 @@ export type EmissionsProvenanceEntryLoadFactorsT100StrategyEnum =
   | "CARRIER_ROUTE_MONTH"
   | "CARRIER_MONTH"
   | "ACTUAL_CARRIER_ROUTE_YEAR_MONTH";
+export type EmissionsProvenanceEntrySeatAreaRatioIataStrategyEnum =
+  | "STRATEGY_UNSPECIFIED"
+  | "NARROW_AIRCRAFT_BODY"
+  | "WIDE_AIRCRAFT_BODY";
+export type EmissionsProvenanceEntryLoadFactorsChAviationStrategyEnum =
+  | "STRATEGY_UNSPECIFIED"
+  | "CARRIER_MONTH"
+  | "ACTUAL_CARRIER_YEAR_MONTH";
 /** Details about a single contributing factor in emissions calculations. Each entry represents a single factor where `provenance_entry_type` acts as the key identifying the factor, and the other fields describe it and may or may not be populated. */
 export interface EmissionsProvenanceEntry {
-  /** Output only. Strategy for EEA fuel burn. */
-  fuelBurnEeaStrategy?: EmissionsProvenanceEntryFuelBurnEeaStrategyEnum | undefined;
   /** Output only. The version of the source data. For example, "2025/04". */
   sourceVersion?: string | undefined;
-  /** Output only. The load factors data value. If not set, the load factors value is not available. */
-  loadFactorsData?: number | undefined;
+  /** Output only. Strategy for EEA fuel burn. */
+  fuelBurnEeaStrategy?: EmissionsProvenanceEntryFuelBurnEeaStrategyEnum | undefined;
   /** Output only. The type of the provenance entry. Acts as the "key" identifying the contributing factor; the remaining fields in this message describe it and may or may not be populated. */
   provenanceEntryType?: EmissionsProvenanceEntryProvenanceEntryTypeEnum | undefined;
-  /** Output only. The cargo mass fraction value. If not set, the cargo mass fraction value is not available. */
-  cargoMassFractionData?: number | undefined;
-  /** Output only. The estimated distance flown in CCD flight phase in kilometers value calculated using the distance adjustment factor (DAF). If not set, the estimated flight distance value is not available. */
-  estimatedFlightDistanceKm?: number | undefined;
-  /** Output only. Strategy for IATA seat area ratios. */
-  seatAreaRatioIataStrategy?: EmissionsProvenanceEntrySeatAreaRatioIataStrategyEnum | undefined;
   /** Output only. Strategy for T100 cargo mass fraction. */
   cargoMassFractionT100Strategy?:
     | EmissionsProvenanceEntryCargoMassFractionT100StrategyEnum
     | undefined;
-  /** Output only. Strategy for CH Aviation load factors. */
-  loadFactorsChAviationStrategy?:
-    | EmissionsProvenanceEntryLoadFactorsChAviationStrategyEnum
-    | undefined;
+  /** Output only. The cargo mass fraction value. If not set, the cargo mass fraction value is not available. */
+  cargoMassFractionData?: number | undefined;
   /** Output only. Strategy for distance adjustment. */
   distanceAdjustmentStrategy?: EmissionsProvenanceEntryDistanceAdjustmentStrategyEnum | undefined;
   /** Output only. The source of the data. */
   source?: EmissionsProvenanceEntrySourceEnum | undefined;
   /** Output only. Data category of the data source. */
   dataCategory?: EmissionsProvenanceEntryDataCategoryEnum | undefined;
+  /** Output only. The load factors data value. If not set, the load factors value is not available. */
+  loadFactorsData?: number | undefined;
   /** Output only. Strategy for T100 load factors. */
   loadFactorsT100Strategy?: EmissionsProvenanceEntryLoadFactorsT100StrategyEnum | undefined;
+  /** Output only. Strategy for IATA seat area ratios. */
+  seatAreaRatioIataStrategy?: EmissionsProvenanceEntrySeatAreaRatioIataStrategyEnum | undefined;
+  /** Output only. The estimated distance flown in CCD flight phase in kilometers value calculated using the distance adjustment factor (DAF). If not set, the estimated flight distance value is not available. */
+  estimatedFlightDistanceKm?: number | undefined;
+  /** Output only. Strategy for CH Aviation load factors. */
+  loadFactorsChAviationStrategy?:
+    | EmissionsProvenanceEntryLoadFactorsChAviationStrategyEnum
+    | undefined;
 }
 export type EmissionsProvenanceEntryList = Array<EmissionsProvenanceEntry>;
 /** Information about the provenance of the data used to calculate emissions estimates, including contributing factors and their data sources. In `provenance_entries`, `provenance_entry_type` acts as the "key" identifying the contributing factor, and there is always only one entry per entry type. The remaining fields in each entry describe that specific entry type and may or may not be populated depending on the contributing factor and available data. */
@@ -263,14 +251,14 @@ export interface EmissionsProvenance {
 }
 /** Metadata about the EASA Flight Emissions Label. */
 export interface EasaLabelMetadata {
-  /** Sustainable Aviation Fuel (SAF) emissions discount percentage applied to the label. It is a percentage as a decimal. The values are in the interval [0,1]. For example, 0.0021 means 0.21%. This discount and reduction in emissions are reported by the EASA label but they are not included in the CO2e estimates distributed by this API. */
-  safDiscountPercentage?: number | undefined;
-  /** Version of the label. */
-  labelVersion?: string | undefined;
   /** The date when the label expires. The label can be displayed until the end of this date. */
   labelExpiryDate?: Travelimpactmodel_Date | undefined;
+  /** Version of the label. */
+  labelVersion?: string | undefined;
   /** The date when the label was issued. */
   labelIssueDate?: Travelimpactmodel_Date | undefined;
+  /** Sustainable Aviation Fuel (SAF) emissions discount percentage applied to the label. It is a percentage as a decimal. The values are in the interval [0,1]. For example, 0.0021 means 0.21%. This discount and reduction in emissions are reported by the EASA label but they are not included in the CO2e estimates distributed by this API. */
+  safDiscountPercentage?: number | undefined;
 }
 /** All additional metadata. */
 export interface EmissionsMetadata {
@@ -281,16 +269,28 @@ export interface EmissionsMetadata {
   /** Output only. Metadata about the EASA Flight Emissions Label. Only set when the emissions data source is EASA. */
   easaLabelMetadata?: EasaLabelMetadata | undefined;
 }
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs. */
+export interface Status {
+  /** A human-readable error message in English describing why emission estimates could not be returned for the requested item. */
+  message?: string | undefined;
+  /** The numeric status code corresponding to a `google.rpc.Code` enum value: * `3` (`INVALID_ARGUMENT`): Input error (for example, a missing or invalid airport or carrier code). * `5` (`NOT_FOUND`): No emission estimates matched the requested inputs. */
+  code?: number | undefined;
+  /** Additional structured error details, when available. */
+  details?: DocumentMapList | undefined;
+}
+export type StatusList = Array<Status>;
 /** Direct flight with emission estimates details. */
 export interface FlightWithDetailedEmissions {
-  /** Output only. Matches the flight identifiers in the request. Note: all IATA codes are capitalized. */
-  flight?: Flight | undefined;
-  /** Output only. Errors detailing why detailed emission estimates could not be returned for the flight. Empty when emission estimates are present. */
-  errors?: StatusList | undefined;
   /** Output only. All the flight emissions data. */
   flightEmissionsDetails?: FlightEmissionsDetails | undefined;
   /** Output only. Additional metadata about the flight emissions calculation. */
   emissionsMetadata?: EmissionsMetadata | undefined;
+  /** Output only. Errors detailing why detailed emission estimates could not be returned for the flight. Empty when emission estimates are present. */
+  errors?: StatusList | undefined;
+  /** Output only. Matches the flight identifiers in the request. Note: all IATA codes are capitalized. */
+  flight?: Flight | undefined;
 }
 export type FlightWithDetailedEmissionsList = Array<FlightWithDetailedEmissions>;
 /** Output definition for the ComputeDetailedFlightEmissions response. */
@@ -317,20 +317,20 @@ export interface FlightWithEmissions {
   source?: FlightWithEmissionsSourceEnum | undefined;
   /** Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. */
   emissionsGramsPerPax?: EmissionsGramsPerPax | undefined;
+  /** Output only. Errors detailing why emission estimates could not be returned for the flight. Empty when emission estimates are present. */
+  errors?: StatusList | undefined;
   /** Optional. Metadata about the EASA Flight Emissions Label. Only set when the emissions data source is EASA. */
   easaLabelMetadata?: EasaLabelMetadata | undefined;
   /** Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized. */
   flight?: Flight | undefined;
-  /** Output only. Errors detailing why emission estimates could not be returned for the flight. Empty when emission estimates are present. */
-  errors?: StatusList | undefined;
 }
 export type FlightWithEmissionsList = Array<FlightWithEmissions>;
 /** Output definition for the ComputeFlightEmissions response. */
 export interface ComputeFlightEmissionsResponse {
-  /** List of flight legs with emission estimates. */
-  flightEmissions?: FlightWithEmissionsList | undefined;
   /** The model version under which emission estimates for all flights in this response were computed. */
   modelVersion?: ModelVersion | undefined;
+  /** List of flight legs with emission estimates. */
+  flightEmissions?: FlightWithEmissionsList | undefined;
 }
 export type Scope3FlightSegmentCabinClassEnum =
   | "CABIN_CLASS_UNSPECIFIED"
@@ -340,37 +340,30 @@ export type Scope3FlightSegmentCabinClassEnum =
   | "FIRST";
 /** Flight parameters with which the Scope 3 emissions are fetched. */
 export interface Scope3FlightSegment {
-  /** Optional. 2-character [IATA carrier code](https://www.iata.org/en/publications/directories/code-search/), e.g. `KE`. This is required if specific flight matching is desired. Otherwise, this is unused for typical flight and distance-based emissions models. This could be both operating and marketing carrier code (i.e. codeshare is covered). */
-  carrierCode?: string | undefined;
-  /** Optional. 3-character [IATA airport code](https://www.iata.org/en/publications/directories/code-search/) for flight destination, e.g. `ICN`. This is used to match specific flight if provided alongside origin, carrier, and flight number. If there is no match, we will first try to match the flight to a typical flight between the provided origin and destination airports. Otherwise, we will use the distance-based emissions model if the flight distance is provided. */
-  destination?: string | undefined;
-  /** Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a flight to distance-based emissions when origin and destination are not provided or there are no matching typical flights. */
-  distanceKm?: string | undefined;
-  /** Required. Date of the flight in the time zone of the origin airport. Only year is required for typical flight and distance-based emissions models (month and day values are ignored and therefore, can be either omitted, set to 0, or set to a valid date for those cases). Correspondingly, if a specific date is not provided for TIM emissions, we will fallback to typical flight (or distance-based) emissions. */
-  departureDate?: Travelimpactmodel_Date | undefined;
   /** Optional. 3-character [IATA airport code](https://www.iata.org/en/publications/directories/code-search/) for flight origin, e.g. `YVR`. This is used to match specific flight if provided alongside destination, carrier, and flight number. If there is no match, we will first try to match the flight to a typical flight between the provided origin and destination airports. Otherwise, we will use the distance-based emissions model if the flight distance is provided. */
   origin?: string | undefined;
+  /** Optional. 3-character [IATA airport code](https://www.iata.org/en/publications/directories/code-search/) for flight destination, e.g. `ICN`. This is used to match specific flight if provided alongside origin, carrier, and flight number. If there is no match, we will first try to match the flight to a typical flight between the provided origin and destination airports. Otherwise, we will use the distance-based emissions model if the flight distance is provided. */
+  destination?: string | undefined;
   /** Optional. Up to 4-digit [flight number](https://en.wikipedia.org/wiki/Flight_number), e.g. `71`, from [1, 9999]. This is first used to match a specific flight if a flight number is specified alongside origin, destination, and carrier. If a flight number is not specified, we will first try to match the flight to a typical flight between the provided origin and destination airports. If that fails and/or origin & destination are not provided, we will use the distance-based emissions model based on the flight distance provided. */
   flightNumber?: number | undefined;
+  /** Required. Date of the flight in the time zone of the origin airport. Only year is required for typical flight and distance-based emissions models (month and day values are ignored and therefore, can be either omitted, set to 0, or set to a valid date for those cases). Correspondingly, if a specific date is not provided for TIM emissions, we will fallback to typical flight (or distance-based) emissions. */
+  departureDate?: Travelimpactmodel_Date | undefined;
+  /** Optional. 2-character [IATA carrier code](https://www.iata.org/en/publications/directories/code-search/), e.g. `KE`. This is required if specific flight matching is desired. Otherwise, this is unused for typical flight and distance-based emissions models. This could be both operating and marketing carrier code (i.e. codeshare is covered). */
+  carrierCode?: string | undefined;
   /** Required. The cabin class of the flight. */
   cabinClass?: Scope3FlightSegmentCabinClassEnum | (string & {}) | undefined;
+  /** Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a flight to distance-based emissions when origin and destination are not provided or there are no matching TIM-based or typical flight emissions. Note that distance is not computed from [origin and destination, so this field must be explicitly provided if you want to request or fall back to distance-based emissions. */
+  distanceKm?: string | undefined;
 }
 export type Scope3FlightSegmentList = Array<Scope3FlightSegment>;
 /** Input definition for the ComputeScope3DetailedFlightEmissions request. */
 export interface ComputeScope3DetailedFlightEmissionsRequest {
-  /** Optional. The model version under which emission estimates for all flights in this request were computed. */
-  modelVersion?: ModelVersion | undefined;
   /** Required. Flights to return detailed emission estimates for. */
   flights?: Scope3FlightSegmentList | undefined;
+  /** Optional. The model version under which emission estimates for all flights in this request were computed. If not specified, the latest supported Scope 3 model version is used. Only the major version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3 model versions. */
+  modelVersion?: ModelVersion | undefined;
 }
 export interface ComputeScope3DetailedFlightEmissionsFlightsRequest extends ComputeScope3DetailedFlightEmissionsRequest {}
-/** Additional metadata about the Scope 3 flight emissions calculation. */
-export interface Scope3EmissionsMetadata {
-  /** Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example: https://travelimpactmodel.org/lookup/scope3-flight?itinerary=ZRH-BOS-LX-52-20241225-1. */
-  timWebsiteEmissionsCalculatorUrl?: string | undefined;
-  /** Details about the provenance of data used to calculate the emissions data, including the contributing factors with their data sources. */
-  emissionsProvenance?: EmissionsProvenance | undefined;
-}
 export type Scope3FlightEmissionsSourceEnum =
   | "SCOPE3_DATA_TYPE_UNSPECIFIED"
   | "TIM_EMISSIONS"
@@ -378,56 +371,63 @@ export type Scope3FlightEmissionsSourceEnum =
   | "DISTANCE_BASED_EMISSIONS";
 /** Scope 3 flight with emission estimates. */
 export interface Scope3FlightEmissions {
-  /** Optional. Tank-to-wake flight emissions per passenger based on the requested info. */
-  ttwEmissionsGramsPerPax?: string | undefined;
-  /** Identifier. Matches the flight identifiers in the request. */
-  flight?: Scope3FlightSegment | undefined;
-  /** Optional. The source of the emissions data. */
-  source?: Scope3FlightEmissionsSourceEnum | undefined;
-  /** Optional. Well-to-tank flight emissions per passenger based on the requested info. */
-  wttEmissionsGramsPerPax?: string | undefined;
-  /** Optional. Total flight emissions (sum of well-to-tank and tank-to-wake) per passenger based on the requested info. This is the total emissions and unless you have specific reasons for using TTW or WTT emissions, you should use this number. */
-  wtwEmissionsGramsPerPax?: string | undefined;
   /** Optional. The model version under which the emissions were computed. */
   modelVersion?: ModelVersion | undefined;
+  /** Identifier. Matches the flight identifiers in the request. */
+  flight?: Scope3FlightSegment | undefined;
+  /** Optional. Total flight emissions (sum of well-to-tank and tank-to-wake) per passenger based on the requested info. This is the total emissions and unless you have specific reasons for using TTW or WTT emissions, you should use this number. */
+  wtwEmissionsGramsPerPax?: string | undefined;
+  /** Optional. Well-to-tank flight emissions per passenger based on the requested info. */
+  wttEmissionsGramsPerPax?: string | undefined;
+  /** Optional. Tank-to-wake flight emissions per passenger based on the requested info. */
+  ttwEmissionsGramsPerPax?: string | undefined;
+  /** Optional. The source of the emissions data. */
+  source?: Scope3FlightEmissionsSourceEnum | undefined;
+}
+/** Additional metadata about the Scope 3 flight emissions calculation. */
+export interface Scope3EmissionsMetadata {
+  /** Details about the provenance of data used to calculate the emissions data, including the contributing factors with their data sources. */
+  emissionsProvenance?: EmissionsProvenance | undefined;
+  /** Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example: https://travelimpactmodel.org/lookup/scope3-flight?itinerary=ZRH-BOS-LX-52-20241225-1. */
+  timWebsiteEmissionsCalculatorUrl?: string | undefined;
 }
 /** Scope 3 flight segment with detailed emission estimates. */
 export interface Scope3FlightWithDetailedEmissions {
-  /** Additional metadata about the flight emissions calculation, including data provenance and external references. */
-  emissionsMetadata?: Scope3EmissionsMetadata | undefined;
   /** All the flight emissions data. */
   flightEmissions?: Scope3FlightEmissions | undefined;
+  /** Additional metadata about the flight emissions calculation, including data provenance and external references. */
+  emissionsMetadata?: Scope3EmissionsMetadata | undefined;
 }
 export type Scope3FlightWithDetailedEmissionsList = Array<Scope3FlightWithDetailedEmissions>;
 /** Output definition for the ComputeScope3DetailedFlightEmissions response. */
 export interface ComputeScope3DetailedFlightEmissionsResponse {
-  /** List of flight segments with detailed emission estimates. */
-  flightsDetailedEmissions?: Scope3FlightWithDetailedEmissionsList | undefined;
   /** The model version under which emission estimates for all flights in this response were computed. */
   modelVersion?: ModelVersion | undefined;
+  /** List of flight segments with detailed emission estimates. */
+  flightsDetailedEmissions?: Scope3FlightWithDetailedEmissionsList | undefined;
 }
 /** A list of flight segments to request the Scope 3 emissions for. */
 export interface ComputeScope3FlightEmissionsRequest {
   /** Required. Flights to return emission estimates for. */
   flights?: Scope3FlightSegmentList | undefined;
-  /** Optional. The model version under which emission estimates for all flights in this request were computed. */
+  /** Optional. The model version under which emission estimates for all flights in this request were computed. If not specified, the latest supported Scope 3 model version is used. Only the major version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3 model versions. */
   modelVersion?: ModelVersion | undefined;
 }
 export interface ComputeScope3FlightEmissionsFlightsRequest extends ComputeScope3FlightEmissionsRequest {}
 export type Scope3FlightEmissionsList = Array<Scope3FlightEmissions>;
 /** A list of flights with Scope 3 emission estimates. */
 export interface ComputeScope3FlightEmissionsResponse {
-  /** List of flight segments with emission estimates. */
-  flightEmissions?: Scope3FlightEmissionsList | undefined;
   /** The model version under which emission estimates for all flights in this response were computed. */
   modelVersion?: ModelVersion | undefined;
+  /** List of flight segments with emission estimates. */
+  flightEmissions?: Scope3FlightEmissionsList | undefined;
 }
 /** A pair of airports. */
 export interface Market {
-  /** Required. IATA airport code for flight origin, e.g. "LHR". */
-  origin?: string | undefined;
   /** Required. IATA airport code for flight destination, e.g. "JFK". */
   destination?: string | undefined;
+  /** Required. IATA airport code for flight origin, e.g. "LHR". */
+  origin?: string | undefined;
 }
 export type MarketList = Array<Market>;
 /** A list of pair of airports (markets) to request the typical emissions for. */
@@ -438,20 +438,20 @@ export interface ComputeTypicalFlightEmissionsRequest {
 export interface ComputeTypicalFlightEmissionsFlightsRequest extends ComputeTypicalFlightEmissionsRequest {}
 /** Typical flight emission estimates for a certain market */
 export interface TypicalFlightEmissions {
-  /** Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized. */
-  market?: Market | undefined;
   /** Output only. Errors detailing why typical flight emission estimates could not be returned for the market. Empty when emission estimates are present. */
   errors?: StatusList | undefined;
+  /** Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized. */
+  market?: Market | undefined;
   /** Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset). */
   emissionsGramsPerPax?: EmissionsGramsPerPax | undefined;
 }
 export type TypicalFlightEmissionsList = Array<TypicalFlightEmissions>;
 /** The response includes the emissions but also the model version. */
 export interface ComputeTypicalFlightEmissionsResponse {
-  /** Market's Typical Flight Emissions requested. */
-  typicalFlightEmissions?: TypicalFlightEmissionsList | undefined;
   /** The model version under which typical flight emission estimates for all flights in this response were computed. */
   modelVersion?: ModelVersion | undefined;
+  /** Market's Typical Flight Emissions requested. */
+  typicalFlightEmissions?: TypicalFlightEmissionsList | undefined;
 }
 export type ComputeDetailedFlightEmissionsFlightsError =
   | NotFound
@@ -505,15 +505,15 @@ export type ComputeScope3DetailedFlightEmissionsFlightsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Retrieves detailed GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. For each flight segment, the estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass. Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, contrail impact, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how emission estimates are computed are in [GitHub](https://github.com/google/travel-impact-model). If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested pair). The request will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains more than 100 flight legs. * The input flight leg is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM-based or typical flight emissions, or missing distance for distance-based emissions. * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected. */
+/** Retrieves detailed GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. For each flight segment, the estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin and destination). Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how emission estimates are computed are available on [GitHub](https://github.com/google/travel-impact-model). If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty response. We recommend that for future flights, computeDetailedFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains more than 100 flight segments. * The input flight segment is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected. */
 export const computeScope3DetailedFlightEmissionsFlights: API.OperationMethod<
   ComputeScope3DetailedFlightEmissionsFlightsRequest,
   ComputeScope3DetailedFlightEmissionsResponse,
   ComputeScope3DetailedFlightEmissionsFlightsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c7, 1) as any as S.Schema<ComputeScope3DetailedFlightEmissionsFlightsRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<ComputeScope3DetailedFlightEmissionsResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ComputeScope3DetailedFlightEmissionsFlightsRequest>,
+  output: __S(60, __c7, 4) as any as S.Schema<ComputeScope3DetailedFlightEmissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -528,15 +528,15 @@ export type ComputeScope3FlightEmissionsFlightsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-/** Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. The estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass. If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this calendar year, we will return an empty response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested pair). The request will fail with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight legs. * The input flight leg is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. For example, if a request has the wrong flight number but specifies the origin and destination, the request will still succeed, but the returned emissions will be based solely on the typical flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid distance, the request could succeed based solely on the distance-based emissions. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected. */
+/** Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. The estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin and destination). If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this calendar year, we will return an empty response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight segments. * The input flight segment is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. For example, if a request has the wrong flight number but specifies the origin and destination, the request will still succeed, but the returned emissions will be based solely on the typical flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid distance, the request could succeed based solely on the distance-based emissions. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected. */
 export const computeScope3FlightEmissionsFlights: API.OperationMethod<
   ComputeScope3FlightEmissionsFlightsRequest,
   ComputeScope3FlightEmissionsResponse,
   ComputeScope3FlightEmissionsFlightsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<ComputeScope3FlightEmissionsFlightsRequest>,
-  output: __S(75, __c9, 3) as any as S.Schema<ComputeScope3FlightEmissionsResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ComputeScope3FlightEmissionsFlightsRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<ComputeScope3FlightEmissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -584,17 +584,17 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          wttEmissionsGramsPerPax: S.optional(__S(36, __c4, 4)),
-          ttwEmissionsGramsPerPax: S.optional(__S(36, __c4, 4)),
+          wttEmissionsGramsPerPax: S.optional(__S(32, __c4, 0)),
+          ttwEmissionsGramsPerPax: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "EmissionsBreakdown" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          emissionsGramsPerPax: S.optional(__S(36, __c4, 4)),
-          contrailsImpactBucket: S.optional(S.String),
-          emissionsBreakdown: S.optional(__S(1, __c0, 1)),
           source: S.optional(S.String),
+          contrailsImpactBucket: S.optional(S.String),
+          emissionsGramsPerPax: S.optional(__S(32, __c4, 0)),
+          emissionsBreakdown: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "FlightEmissionsDetails" });
     case 3:
@@ -608,10 +608,10 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          flight: S.optional(__S(8, __c1, 0)),
-          errors: S.optional(__S(35, __c4, 3)),
           flightEmissionsDetails: S.optional(__S(2, __c0, 2)),
           emissionsMetadata: S.optional(__S(3, __c0, 3)),
+          errors: S.optional(__S(36, __c4, 4)),
+          flight: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "FlightWithDetailedEmissions" });
     case 5:
@@ -630,11 +630,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(S.String),
-          flightNumber: S.optional(S.Number),
           origin: S.optional(S.String),
           operatingCarrierCode: S.optional(S.String),
           departureDate: S.optional(__S(16, __c2, 0)),
+          flightNumber: S.optional(S.Number),
+          destination: S.optional(S.String),
         }),
       ).annotate({ identifier: "Flight" });
     case 1:
@@ -648,10 +648,10 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          safDiscountPercentage: S.optional(S.Number),
-          labelVersion: S.optional(S.String),
           labelExpiryDate: S.optional(__S(16, __c2, 0)),
+          labelVersion: S.optional(S.String),
           labelIssueDate: S.optional(__S(16, __c2, 0)),
+          safDiscountPercentage: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EasaLabelMetadata" });
   }
@@ -675,8 +675,8 @@ function __c3(j: number): any {
         S.Struct({
           major: S.optional(S.Number),
           patch: S.optional(S.Number),
-          minor: S.optional(S.Number),
           dated: S.optional(S.String),
+          minor: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ModelVersion" });
   }
@@ -684,28 +684,28 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          premiumEconomy: S.optional(S.Number),
+          first: S.optional(S.Number),
+          business: S.optional(S.Number),
+          economy: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EmissionsGramsPerPax" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Record(S.String, S.Unknown);
     case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           code: S.optional(S.Number),
-          details: S.optional(__S(33, __c4, 1)),
+          details: S.optional(__S(34, __c4, 2)),
         }),
       ).annotate({ identifier: "Status" });
-    case 3:
-      return S.Array(__S(34, __c4, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          business: S.optional(S.Number),
-          economy: S.optional(S.Number),
-          first: S.optional(S.Number),
-          premiumEconomy: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EmissionsGramsPerPax" });
+      return S.Array(__S(35, __c4, 3));
   }
 }
 function __c5(j: number): any {
@@ -713,19 +713,19 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fuelBurnEeaStrategy: S.optional(S.String),
           sourceVersion: S.optional(S.String),
-          loadFactorsData: S.optional(S.Number),
+          fuelBurnEeaStrategy: S.optional(S.String),
           provenanceEntryType: S.optional(S.String),
-          cargoMassFractionData: S.optional(S.Number),
-          estimatedFlightDistanceKm: S.optional(S.Number),
-          seatAreaRatioIataStrategy: S.optional(S.String),
           cargoMassFractionT100Strategy: S.optional(S.String),
-          loadFactorsChAviationStrategy: S.optional(S.String),
+          cargoMassFractionData: S.optional(S.Number),
           distanceAdjustmentStrategy: S.optional(S.String),
           source: S.optional(S.String),
           dataCategory: S.optional(S.String),
+          loadFactorsData: S.optional(S.Number),
           loadFactorsT100Strategy: S.optional(S.String),
+          seatAreaRatioIataStrategy: S.optional(S.String),
+          estimatedFlightDistanceKm: S.optional(S.Number),
+          loadFactorsChAviationStrategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "EmissionsProvenanceEntry" });
     case 1:
@@ -755,10 +755,10 @@ function __c6(j: number): any {
         S.Struct({
           contrailsImpactBucket: S.optional(S.String),
           source: S.optional(S.String),
-          emissionsGramsPerPax: S.optional(__S(36, __c4, 4)),
+          emissionsGramsPerPax: S.optional(__S(32, __c4, 0)),
+          errors: S.optional(__S(36, __c4, 4)),
           easaLabelMetadata: S.optional(__S(11, __c1, 3)),
           flight: S.optional(__S(8, __c1, 0)),
-          errors: S.optional(__S(35, __c4, 3)),
         }),
       ).annotate({ identifier: "FlightWithEmissions" });
     case 2:
@@ -766,8 +766,8 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          flightEmissions: S.optional(__S(50, __c6, 2)),
           modelVersion: S.optional(__S(24, __c3, 0)),
+          flightEmissions: S.optional(__S(50, __c6, 2)),
         }),
       ).annotate({ identifier: "ComputeFlightEmissionsResponse" });
   }
@@ -776,14 +776,7 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          modelVersion: S.optional(__S(24, __c3, 0)),
-          flights: S.optional(__S(65, __c8, 1)),
-        }),
-      ).annotate({ identifier: "ComputeScope3DetailedFlightEmissionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(__S(56, __c7, 0), S.Struct({})).pipe(
+        S.Extend(__S(66, __c8, 2), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeScope3DetailedFlightEmissions",
@@ -791,27 +784,27 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ComputeScope3DetailedFlightEmissionsFlightsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          emissionsProvenance: S.optional(__S(42, __c5, 2)),
+          timWebsiteEmissionsCalculatorUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Scope3EmissionsMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timWebsiteEmissionsCalculatorUrl: S.optional(S.String),
-          emissionsProvenance: S.optional(__S(42, __c5, 2)),
-        }),
-      ).annotate({ identifier: "Scope3EmissionsMetadata" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          emissionsMetadata: S.optional(__S(58, __c7, 2)),
-          flightEmissions: S.optional(__S(66, __c8, 2)),
+          flightEmissions: S.optional(__S(67, __c8, 3)),
+          emissionsMetadata: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "Scope3FlightWithDetailedEmissions" });
+    case 3:
+      return S.Array(__S(58, __c7, 2));
     case 4:
-      return S.Array(__S(59, __c7, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          flightsDetailedEmissions: S.optional(__S(60, __c7, 4)),
           modelVersion: S.optional(__S(24, __c3, 0)),
+          flightsDetailedEmissions: S.optional(__S(59, __c7, 3)),
         }),
       ).annotate({ identifier: "ComputeScope3DetailedFlightEmissionsResponse" });
   }
@@ -821,13 +814,13 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          carrierCode: S.optional(S.String),
-          destination: S.optional(S.String),
-          distanceKm: S.optional(S.String),
-          departureDate: S.optional(__S(16, __c2, 0)),
           origin: S.optional(S.String),
+          destination: S.optional(S.String),
           flightNumber: S.optional(S.Number),
+          departureDate: S.optional(__S(16, __c2, 0)),
+          carrierCode: S.optional(S.String),
           cabinClass: S.optional(S.String),
+          distanceKm: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope3FlightSegment" });
     case 1:
@@ -835,12 +828,19 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ttwEmissionsGramsPerPax: S.optional(S.String),
-          flight: S.optional(__S(64, __c8, 0)),
-          source: S.optional(S.String),
-          wttEmissionsGramsPerPax: S.optional(S.String),
-          wtwEmissionsGramsPerPax: S.optional(S.String),
+          flights: S.optional(__S(65, __c8, 1)),
           modelVersion: S.optional(__S(24, __c3, 0)),
+        }),
+      ).annotate({ identifier: "ComputeScope3DetailedFlightEmissionsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          modelVersion: S.optional(__S(24, __c3, 0)),
+          flight: S.optional(__S(64, __c8, 0)),
+          wtwEmissionsGramsPerPax: S.optional(S.String),
+          wttEmissionsGramsPerPax: S.optional(S.String),
+          ttwEmissionsGramsPerPax: S.optional(S.String),
+          source: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope3FlightEmissions" });
   }
@@ -849,14 +849,7 @@ function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          flights: S.optional(__S(65, __c8, 1)),
-          modelVersion: S.optional(__S(24, __c3, 0)),
-        }),
-      ).annotate({ identifier: "ComputeScope3FlightEmissionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(__S(72, __c9, 0), S.Struct({})).pipe(
+        S.Extend(__S(66, __c8, 2), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/flights:computeScope3FlightEmissions",
@@ -864,13 +857,13 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ComputeScope3FlightEmissionsFlightsRequest" });
+    case 1:
+      return S.Array(__S(67, __c8, 3));
     case 2:
-      return S.Array(__S(66, __c8, 2));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          flightEmissions: S.optional(__S(74, __c9, 2)),
           modelVersion: S.optional(__S(24, __c3, 0)),
+          flightEmissions: S.optional(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "ComputeScope3FlightEmissionsResponse" });
   }
@@ -880,8 +873,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          origin: S.optional(S.String),
           destination: S.optional(S.String),
+          origin: S.optional(S.String),
         }),
       ).annotate({ identifier: "Market" });
     case 1:
@@ -905,9 +898,9 @@ function __c10(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          errors: S.optional(__S(36, __c4, 4)),
           market: S.optional(__S(80, __c10, 0)),
-          errors: S.optional(__S(35, __c4, 3)),
-          emissionsGramsPerPax: S.optional(__S(36, __c4, 4)),
+          emissionsGramsPerPax: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "TypicalFlightEmissions" });
     case 5:
@@ -915,8 +908,8 @@ function __c10(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          typicalFlightEmissions: S.optional(__S(85, __c10, 5)),
           modelVersion: S.optional(__S(24, __c3, 0)),
+          typicalFlightEmissions: S.optional(__S(85, __c10, 5)),
         }),
       ).annotate({ identifier: "ComputeTypicalFlightEmissionsResponse" });
   }

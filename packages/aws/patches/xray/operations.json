@@ -49,6 +49,13 @@
       "value": {
         "target": "com.amazonaws.xray#SamplingRuleNotFound"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.xray#UpdateTraceSegmentDestination/errors/-",
+      "value": {
+        "target": "com.amazonaws.xray#TraceSegmentDestinationPending"
+      }
     }
   ]
 }

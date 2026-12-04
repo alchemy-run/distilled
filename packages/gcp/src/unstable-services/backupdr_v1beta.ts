@@ -99,23 +99,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
@@ -127,24 +127,21 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type AutoProtectionPolicyStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING";
-/** BindingSummary contains count of different containers covered through this policy. */
-export interface BindingSummary {
-  /** Output only. Total count of Projects protected with this policy. */
-  projectCount?: string | undefined;
+/** BackupPlanDetail defines configuration of protection. */
+export interface BackupPlanDetail {
+  /** Required. The type of resource that this policy will automatically protect. For MVP, `compute.googleapis.com/Instance` and `compute.googleapis.com/Disk` are supported. */
+  resourceType?: string | undefined;
+  /** Required. The resource name of the BackupPlan to apply to resources that match the policy's criteria. This backup plan must be in the same location as AutoProtectionPolicy. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId} */
+  backupPlan?: string | undefined;
 }
+export type BackupPlanDetailList = Array<BackupPlanDetail>;
 export type StringList = Array<string>;
 /** KeyValuePair defines a key-value pair for matching resource labels. */
 export interface KeyValuePair {
-  /** Required. The values of the label to match. There will be explicit "OR" between values of array. Each value must be in the format `{label_value}`. The value must match the regex Format: `[\\p{Ll}\\p{Lo}\\p{N}_-]{1,63}`. */
-  values?: StringList | undefined;
   /** Required. The key of the label to match. This must be in the format `{label_key}`. The key must match the regex Format:`\p{Ll}\p{Lo}{0,62}`. */
   key?: string | undefined;
+  /** Required. The values of the label to match. There will be explicit "OR" between values of array. Each value must be in the format `{label_value}`. The value must match the regex Format: `[\\p{Ll}\\p{Lo}\\p{N}_-]{1,63}`. */
+  values?: StringList | undefined;
 }
 /** MatchingCondition specifies a set of conditions for matching resources. */
 export interface MatchingCondition {
@@ -159,95 +156,111 @@ export interface Criteria {
 }
 /** PolicyEvaluationSummary contains the summary of the last run of job that applies policy to matching resources. */
 export interface PolicyEvaluationSummary {
+  /** Output only. The number of matching resources whose protection failed during job run. */
+  failedResourceCount?: string | undefined;
   /** Output only. The number of resources that currently match the policy's criteria. */
   matchingResourceCount?: string | undefined;
   /** Output only. The number of matching resources that are successfully protected. */
   protectedResourceCount?: string | undefined;
-  /** Output only. The number of matching resources whose protection failed during job run. */
-  failedResourceCount?: string | undefined;
 }
-/** BackupPlanDetail defines configuration of protection. */
-export interface BackupPlanDetail {
-  /** Required. The type of resource that this policy will automatically protect. For MVP, `compute.googleapis.com/Instance` and `compute.googleapis.com/Disk` are supported. */
-  resourceType?: string | undefined;
-  /** Required. The resource name of the BackupPlan to apply to resources that match the policy's criteria. This backup plan must be in the same location as AutoProtectionPolicy. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId} */
-  backupPlan?: string | undefined;
+/** BindingSummary contains count of different containers covered through this policy. */
+export interface BindingSummary {
+  /** Output only. Total count of Projects protected with this policy. */
+  projectCount?: string | undefined;
 }
-export type BackupPlanDetailList = Array<BackupPlanDetail>;
+export type AutoProtectionPolicyStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING";
 /** An AutoprotectionPolicy is a policy resource designed to automate backup management, moving from manual per-resource protection to a bulk approach. The policy dynamically discovers and applies a specified backup plan to all eligible resources that match its defined scope and criteria. */
 export interface AutoProtectionPolicy {
-  /** Output only. The current state of the AutoprotectionPolicy. */
-  state?: AutoProtectionPolicyStateEnum | (string & {}) | undefined;
+  /** Required. The backup plan details for matching resources. */
+  backupPlanDetails?: BackupPlanDetailList | undefined;
+  /** Required. The criteria for matching resources. */
+  criteria?: Criteria | undefined;
+  /** Output only. Summary of last policy application when job was run per workload type. */
+  policyEvaluationSummary?: PolicyEvaluationSummary | undefined;
+  /** Optional. A description of the policy. The description must be at most 2048 characters. */
+  description?: string | undefined;
+  /** Output only. The timestamp when the policy was last updated. */
+  updateTime?: string | undefined;
   /** Output only. Summary of total count of different containers covered through this policy. */
   bindingSummary?: BindingSummary | undefined;
   /** Output only. The timestamp when the policy was created. */
   createTime?: string | undefined;
   /** Output only. The etag for the policy. If this is provided on update, it must match the server's etag, otherwise the request will be rejected with an ABORTED error. */
   etag?: string | undefined;
-  /** Required. The criteria for matching resources. */
-  criteria?: Criteria | undefined;
-  /** Output only. Summary of last policy application when job was run per workload type. */
-  policyEvaluationSummary?: PolicyEvaluationSummary | undefined;
-  /** Required. The backup plan details for matching resources. */
-  backupPlanDetails?: BackupPlanDetailList | undefined;
-  /** Output only. The timestamp when the policy was last updated. */
-  updateTime?: string | undefined;
+  /** Output only. The current state of the AutoprotectionPolicy. */
+  state?: AutoProtectionPolicyStateEnum | (string & {}) | undefined;
   /** Output only. Identifier. The resource name of the AutoprotectionPolicy. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}` */
   name?: string | undefined;
-  /** Optional. A description of the policy. The description must be at most 2048 characters. */
-  description?: string | undefined;
 }
 export interface CreateProjectsLocationsAutoProtectionPoliciesRequest extends AutoProtectionPolicy {
-  /** Required. The ID to use for the policy. This will become the final component of the policy's resource name. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
-  autoProtectionPolicyId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The parent resource where this policy will be created. Format: projects/{project}/locations/{location} */
   parent: string;
-}
-/** BindingEvaluationSummary contains the summary of the last run of job that applies policy to matching resources for a given binding. */
-export interface BindingEvaluationSummary {
-  /** Output only. The number of matching resources whose protection failed during job run. */
-  failedResourceCount?: string | undefined;
-  /** Output only. The number of matching resources that are successfully protected. */
-  protectedResourceCount?: string | undefined;
-  /** Output only. The number of resources that currently match the policy's criteria. */
-  matchingResourceCount?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The ID to use for the policy. This will become the final component of the policy's resource name. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
+  autoProtectionPolicyId?: string | undefined;
 }
 export type AutoProtectionPolicyBindingStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
   | "ACTIVE"
   | "DELETION_INITIATED";
+/** BindingEvaluationSummary contains the summary of the last run of job that applies policy to matching resources for a given binding. */
+export interface BindingEvaluationSummary {
+  /** Output only. The number of matching resources that are successfully protected. */
+  protectedResourceCount?: string | undefined;
+  /** Output only. The number of resources that currently match the policy's criteria. */
+  matchingResourceCount?: string | undefined;
+  /** Output only. The number of matching resources whose protection failed during job run. */
+  failedResourceCount?: string | undefined;
+}
 /** An AutoprotectionPolicyBinding (APPA) acts as the bridge between an AutoprotectionPolicy and the scope (Project, Folder, or Organization) where the policy should be applied. */
 export interface AutoProtectionPolicyBinding {
-  /** Output only. Identifier. The resource name of the AutoProtectionPolicyBinding. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}` */
-  name?: string | undefined;
-  /** Output only. The timestamp when the binding was created. */
-  createTime?: string | undefined;
-  /** Optional. A description of the binding. The description must be at most 2048 characters. */
-  description?: string | undefined;
-  /** Output only. The etag for the binding. If this is provided on update, it must match the server's etag. */
-  etag?: string | undefined;
-  /** Output only. Summaries of the last policy application when the job has run, with one entry per resource type specified in the AutoProtectionPolicy. */
-  bindingEvaluationSummary?: BindingEvaluationSummary | undefined;
+  /** Output only. The current state of the AutoProtectionPolicyBinding. */
+  state?: AutoProtectionPolicyBindingStateEnum | (string & {}) | undefined;
   /** Output only. The timestamp when the binding was last updated. */
   updateTime?: string | undefined;
   /** Required. Immutable. Resource Id of target container on which policy will be applied. Format: projects/{project_id} */
   scope?: string | undefined;
-  /** Output only. The current state of the AutoProtectionPolicyBinding. */
-  state?: AutoProtectionPolicyBindingStateEnum | (string & {}) | undefined;
+  /** Output only. The etag for the binding. If this is provided on update, it must match the server's etag. */
+  etag?: string | undefined;
+  /** Output only. The timestamp when the binding was created. */
+  createTime?: string | undefined;
+  /** Output only. Summaries of the last policy application when the job has run, with one entry per resource type specified in the AutoProtectionPolicy. */
+  bindingEvaluationSummary?: BindingEvaluationSummary | undefined;
+  /** Output only. Identifier. The resource name of the AutoProtectionPolicyBinding. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}` */
+  name?: string | undefined;
+  /** Optional. A description of the binding. The description must be at most 2048 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsAutoProtectionPoliciesBindingsRequest extends AutoProtectionPolicyBinding {
+  /** Required. The parent resource where this binding will be created. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
+  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID to use for the binding. This will become the final component of the binding's resource name. This value must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
   autoProtectionPolicyBindingId?: string | undefined;
-  /** Required. The parent resource where this binding will be created. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
-  parent: string;
 }
-/** Filestore instance's BPA properties. */
-export interface FilestoreInstanceBackupPlanAssociationProperties {
+export type BackupPlanAssociationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "INACTIVE"
+  | "UPDATING"
+  | "PAUSED";
+/** Properties for an AlloyDB cluster backup plan association. */
+export interface AlloyDBClusterBackupPlanAssociationProperties {
+  /** Output only. The cluster UID of the AlloyDB cluster. */
+  clusterUid?: string | undefined;
+}
+/** Cloud SQL instance's BPA properties. */
+export interface CloudSqlInstanceBackupPlanAssociationProperties {
   /** Output only. The time when the instance was created. */
   instanceCreateTime?: string | undefined;
 }
@@ -259,116 +272,75 @@ export type RuleConfigInfoLastBackupStateEnum =
   | "FAILED";
 /** Message for rules config info. */
 export interface RuleConfigInfo {
-  /** Output only. Backup Rule id fetched from backup plan. */
-  ruleId?: string | undefined;
   /** Output only. google.rpc.Status object to store the last backup error. */
   lastBackupError?: Status | undefined;
-  /** Output only. The last backup state for rule. */
-  lastBackupState?: RuleConfigInfoLastBackupStateEnum | (string & {}) | undefined;
   /** Output only. The point in time when the last successful backup was captured from the source. */
   lastSuccessfulBackupConsistencyTime?: string | undefined;
+  /** Output only. Backup Rule id fetched from backup plan. */
+  ruleId?: string | undefined;
+  /** Output only. The last backup state for rule. */
+  lastBackupState?: RuleConfigInfoLastBackupStateEnum | (string & {}) | undefined;
 }
 export type RuleConfigInfoList = Array<RuleConfigInfo>;
-export type BackupPlanAssociationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "INACTIVE"
-  | "UPDATING"
-  | "PAUSED";
 /** NetAppVolumeBackupPlanAssociationProperties represents NetApp Volume backup plan association properties in BackupPlanAssociation. . */
 export interface NetAppVolumeBackupPlanAssociationProperties {
   /** Output only. The creation timestamp of the source resource. */
   sourceResourceCreateTime?: string | undefined;
 }
-/** Properties for an AlloyDB cluster backup plan association. */
-export interface AlloyDBClusterBackupPlanAssociationProperties {
-  /** Output only. The cluster UID of the AlloyDB cluster. */
-  clusterUid?: string | undefined;
-}
-/** Cloud SQL instance's BPA properties. */
-export type CloudSqlInstanceBackupPlanAssociationProperties =
-  FilestoreInstanceBackupPlanAssociationProperties;
+/** Filestore instance's BPA properties. */
+export type FilestoreInstanceBackupPlanAssociationProperties =
+  CloudSqlInstanceBackupPlanAssociationProperties;
 /** A BackupPlanAssociation represents a single BackupPlanAssociation which contains details like workload, backup plan etc */
 export interface BackupPlanAssociation {
-  /** Output only. Identifier. The resource name of BackupPlanAssociation in below format Format : projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId} */
-  name?: string | undefined;
-  /** Output only. The resource name of the `AutoProtectionPolicyBinding` that manages this association, if any. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
-  autoProtectionPolicyBinding?: string | undefined;
-  /** Output only. The user friendly revision ID of the `BackupPlanRevision`. Example: v0, v1, v2, etc. */
-  backupPlanRevisionId?: string | undefined;
-  /** Output only. Filestore instance's backup plan association properties. */
-  filestoreInstanceBackupPlanAssociationProperties?:
-    | FilestoreInstanceBackupPlanAssociationProperties
-    | undefined;
-  /** Output only. The config info related to backup rules. */
-  rulesConfigInfo?: RuleConfigInfoList | undefined;
   /** Output only. The BackupPlanAssociation resource state. */
   state?: BackupPlanAssociationStateEnum | (string & {}) | undefined;
-  /** Output only. NetApp volume backup plan association properties. */
-  netappVolumeBackupPlanAssociationProperties?:
-    | NetAppVolumeBackupPlanAssociationProperties
-    | undefined;
-  /** Required. Immutable. Resource name of workload on which the backup plan is applied. The format can either be the resource name (e.g., "projects/my-project/zones/us-central1-a/instances/my-instance") or the full resource URI (e.g., "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/my-instance"). */
-  resource?: string | undefined;
+  /** Output only. The user friendly revision ID of the `BackupPlanRevision`. Example: v0, v1, v2, etc. */
+  backupPlanRevisionId?: string | undefined;
   /** Output only. AlloyDB cluster's backup plan association properties. */
   alloydbClusterBackupPlanAssociationProperties?:
     | AlloyDBClusterBackupPlanAssociationProperties
     | undefined;
-  /** Output only. The resource id of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision_id}` */
-  backupPlanRevisionName?: string | undefined;
   /** Output only. The time when the instance was updated. */
   updateTime?: string | undefined;
-  /** Required. Resource name of backup plan which needs to be applied on workload. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId} */
-  backupPlan?: string | undefined;
-  /** Output only. Resource name of data source which will be used as storage location for backups taken. Format : projects/{project}/locations/{location}/backupVaults/{backupvault}/dataSources/{datasource} */
-  dataSource?: string | undefined;
-  /** Output only. The time when the instance was created. */
-  createTime?: string | undefined;
-  /** Required. Immutable. Resource type of workload on which backupplan is applied */
-  resourceType?: string | undefined;
+  /** Required. Immutable. Resource name of workload on which the backup plan is applied. The format can either be the resource name (e.g., "projects/my-project/zones/us-central1-a/instances/my-instance") or the full resource URI (e.g., "https://www.googleapis.com/compute/v1/projects/my-project/zones/us-central1-a/instances/my-instance"). */
+  resource?: string | undefined;
   /** Output only. Cloud SQL instance's backup plan association properties. */
   cloudSqlInstanceBackupPlanAssociationProperties?:
-    | FilestoreInstanceBackupPlanAssociationProperties
+    | CloudSqlInstanceBackupPlanAssociationProperties
     | undefined;
+  /** Output only. Resource name of data source which will be used as storage location for backups taken. Format : projects/{project}/locations/{location}/backupVaults/{backupvault}/dataSources/{datasource} */
+  dataSource?: string | undefined;
+  /** Required. Immutable. Resource type of workload on which backupplan is applied */
+  resourceType?: string | undefined;
+  /** Required. Resource name of backup plan which needs to be applied on workload. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId} */
+  backupPlan?: string | undefined;
+  /** Output only. The config info related to backup rules. */
+  rulesConfigInfo?: RuleConfigInfoList | undefined;
+  /** Output only. Identifier. The resource name of BackupPlanAssociation in below format Format : projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId} */
+  name?: string | undefined;
+  /** Output only. NetApp volume backup plan association properties. */
+  netappVolumeBackupPlanAssociationProperties?:
+    | NetAppVolumeBackupPlanAssociationProperties
+    | undefined;
+  /** Output only. Filestore instance's backup plan association properties. */
+  filestoreInstanceBackupPlanAssociationProperties?:
+    | CloudSqlInstanceBackupPlanAssociationProperties
+    | undefined;
+  /** Output only. The resource id of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision_id}` */
+  backupPlanRevisionName?: string | undefined;
+  /** Output only. The resource name of the `AutoProtectionPolicyBinding` that manages this association, if any. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
+  autoProtectionPolicyBinding?: string | undefined;
+  /** Output only. The time when the instance was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlanAssociationsRequest extends BackupPlanAssociation {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The backup plan association project and location in the format `projects/{project_id}/locations/{location}`. In Backup and DR locations map to Google Cloud regions, for example **us-central1**. */
   parent: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The name of the backup plan association to create. The name must be unique for the specified project and location. */
   backupPlanAssociationId?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-export type BackupPlanStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "INACTIVE"
-  | "UPDATING";
-/** Properties for a disk backup plan. */
-export interface DiskBackupPlanProperties {
-  /** Optional. Indicates whether to perform a guest flush operation before taking a disk backup. When set to false, the system will create crash-consistent backups. Default value is false. */
-  guestFlush?: boolean | undefined;
-}
-export type IntegerList = Array<number>;
-/** `BackupWindow` defines a window of the day during which backup jobs will run. */
-export interface BackupWindow {
-  /** Required. The hour of day (0-23) when the window starts for e.g. if value of start hour of day is 6 that mean backup window start at 6:00. */
-  startHourOfDay?: number | undefined;
-  /** Required. The hour of day (1-24) when the window end for e.g. if value of end hour of day is 10 that mean backup window end time is 10:00. End hour of day should be greater than start hour of day. 0 <= start_hour_of_day < end_hour_of_day <= 24 End hour of day is not include in backup window that mean if end_hour_of_day= 10 jobs should start before 10:00. */
-  endHourOfDay?: number | undefined;
-}
-export type StandardScheduleRecurrenceTypeEnum =
-  | "RECURRENCE_TYPE_UNSPECIFIED"
-  | "HOURLY"
-  | "DAILY"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "YEARLY";
 export type StandardScheduleDaysOfWeekItemEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -381,6 +353,13 @@ export type StandardScheduleDaysOfWeekItemEnum =
 export type StandardScheduleDaysOfWeekItemEnumList = Array<
   StandardScheduleDaysOfWeekItemEnum | (string & {})
 >;
+export type StandardScheduleRecurrenceTypeEnum =
+  | "RECURRENCE_TYPE_UNSPECIFIED"
+  | "HOURLY"
+  | "DAILY"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "YEARLY";
 export type StandardScheduleMonthsItemEnum =
   | "MONTH_UNSPECIFIED"
   | "JANUARY"
@@ -421,39 +400,60 @@ export interface WeekDayOfMonth {
   /** Required. Specifies the week of the month. */
   weekOfMonth?: WeekDayOfMonthWeekOfMonthEnum | (string & {}) | undefined;
 }
+export type IntegerList = Array<number>;
+/** `BackupWindow` defines a window of the day during which backup jobs will run. */
+export interface BackupWindow {
+  /** Required. The hour of day (1-24) when the window end for e.g. if value of end hour of day is 10 that mean backup window end time is 10:00. End hour of day should be greater than start hour of day. 0 <= start_hour_of_day < end_hour_of_day <= 24 End hour of day is not include in backup window that mean if end_hour_of_day= 10 jobs should start before 10:00. */
+  endHourOfDay?: number | undefined;
+  /** Required. The hour of day (0-23) when the window starts for e.g. if value of start hour of day is 6 that mean backup window start at 6:00. */
+  startHourOfDay?: number | undefined;
+}
 /** `StandardSchedule` defines a schedule that run within the confines of a defined window of days. We can define recurrence type for schedule as HOURLY, DAILY, WEEKLY, MONTHLY or YEARLY. */
 export interface StandardSchedule {
+  /** Optional. Specifies days of week like, MONDAY or TUESDAY, on which jobs will run. This is required for `recurrence_type`, `WEEKLY` and is not applicable otherwise. A validation error will occur if a value is supplied and `recurrence_type` is not `WEEKLY`. */
+  daysOfWeek?: StandardScheduleDaysOfWeekItemEnumList | undefined;
+  /** Required. Specifies the `RecurrenceType` for the schedule. */
+  recurrenceType?: StandardScheduleRecurrenceTypeEnum | (string & {}) | undefined;
+  /** Optional. Specifies frequency for hourly backups. A hourly frequency of 2 means jobs will run every 2 hours from start time till end time defined. This is required for `recurrence_type`, `HOURLY` and is not applicable otherwise. A validation error will occur if a value is supplied and `recurrence_type` is not `HOURLY`. The supported values for each resource type are as follows: * `compute.googleapis.com/Instance`: 1-23 * `compute.googleapis.com/Disk`: 1-23 * `sqladmin.googleapis.com/Instance`: 6-23 * `alloydb.googleapis.com/Cluster`: 1-23 * `file.googleapis.com/Instance`: 1-23 Refer to link https://cloud.google.com/backup-disaster-recovery/docs/concepts/cloud_best_practices for more details. */
+  hourlyFrequency?: number | undefined;
+  /** Optional. Specifies the months of year, like `FEBRUARY` and/or `MAY`, on which jobs will run. This field is only applicable when `recurrence_type` is `YEARLY`. A validation error will occur if other values are supplied. */
+  months?: StandardScheduleMonthsItemEnumList | undefined;
+  /** Required. The time zone to be used when interpreting the schedule. The value of this field must be a time zone name from the IANA tz database. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones for the list of valid timezone names. For e.g., Europe/Paris. */
+  timeZone?: string | undefined;
+  /** Optional. Specifies a week day of the month like, FIRST SUNDAY or LAST MONDAY, on which jobs will run. This will be specified by two fields in `WeekDayOfMonth`, one for the day, e.g. `MONDAY`, and one for the week, e.g. `LAST`. This field is only applicable for `recurrence_type`, `MONTHLY` and `YEARLY`. A validation error will occur if other values are supplied. */
+  weekDayOfMonth?: WeekDayOfMonth | undefined;
   /** Optional. Specifies days of months like 1, 5, or 14 on which jobs will run. Values for `days_of_month` are only applicable for `recurrence_type`, `MONTHLY` and `YEARLY`. A validation error will occur if other values are supplied. */
   daysOfMonth?: IntegerList | undefined;
   /** Required. A BackupWindow defines the window of day during which backup jobs will run. Jobs are queued at the beginning of the window and will be marked as `NOT_RUN` if they do not start by the end of the window. Note: running jobs will not be cancelled at the end of the window. */
   backupWindow?: BackupWindow | undefined;
-  /** Required. The time zone to be used when interpreting the schedule. The value of this field must be a time zone name from the IANA tz database. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones for the list of valid timezone names. For e.g., Europe/Paris. */
-  timeZone?: string | undefined;
-  /** Optional. Specifies frequency for hourly backups. A hourly frequency of 2 means jobs will run every 2 hours from start time till end time defined. This is required for `recurrence_type`, `HOURLY` and is not applicable otherwise. A validation error will occur if a value is supplied and `recurrence_type` is not `HOURLY`. The supported values for each resource type are as follows: * `compute.googleapis.com/Instance`: 1-23 * `compute.googleapis.com/Disk`: 1-23 * `sqladmin.googleapis.com/Instance`: 6-23 * `alloydb.googleapis.com/Cluster`: 1-23 * `file.googleapis.com/Instance`: 1-23 Refer to link https://cloud.google.com/backup-disaster-recovery/docs/concepts/cloud_best_practices for more details. */
-  hourlyFrequency?: number | undefined;
-  /** Required. Specifies the `RecurrenceType` for the schedule. */
-  recurrenceType?: StandardScheduleRecurrenceTypeEnum | (string & {}) | undefined;
-  /** Optional. Specifies days of week like, MONDAY or TUESDAY, on which jobs will run. This is required for `recurrence_type`, `WEEKLY` and is not applicable otherwise. A validation error will occur if a value is supplied and `recurrence_type` is not `WEEKLY`. */
-  daysOfWeek?: StandardScheduleDaysOfWeekItemEnumList | undefined;
-  /** Optional. Specifies the months of year, like `FEBRUARY` and/or `MAY`, on which jobs will run. This field is only applicable when `recurrence_type` is `YEARLY`. A validation error will occur if other values are supplied. */
-  months?: StandardScheduleMonthsItemEnumList | undefined;
-  /** Optional. Specifies a week day of the month like, FIRST SUNDAY or LAST MONDAY, on which jobs will run. This will be specified by two fields in `WeekDayOfMonth`, one for the day, e.g. `MONDAY`, and one for the week, e.g. `LAST`. This field is only applicable for `recurrence_type`, `MONTHLY` and `YEARLY`. A validation error will occur if other values are supplied. */
-  weekDayOfMonth?: WeekDayOfMonth | undefined;
 }
 /** `BackupRule` binds the backup schedule to a retention policy. */
 export interface BackupRule {
   /** Required. Configures the duration for which backup data will be kept. It is defined in "days". The value should be greater than or equal to minimum enforced retention of the backup vault. Minimum value is 1 and maximum value is 36159 for custom retention on-demand backup. Minimum and maximum values are workload specific for all other rules. Note: Longer retention can lead to higher storage costs post introductory trial. We recommend starting with a short duration of 3 days or less. */
   backupRetentionDays?: number | undefined;
-  /** Optional. Resource name of backup vault which will be used as storage location for backups generated by this rule. Format: projects/{project}/locations/{location}/backupVaults/{backup_vault} */
-  backupVault?: string | undefined;
-  /** Optional. Defines a schedule that runs within the confines of a defined window of time. */
-  standardSchedule?: StandardSchedule | undefined;
-  /** Output only. The service account used by the BackupVault to take backups. */
-  backupVaultServiceAccount?: string | undefined;
   /** Required. Immutable. The unique id of this `BackupRule`. The `rule_id` is unique per `BackupPlan`.The `rule_id` must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern, /a-z{,62}/. */
   ruleId?: string | undefined;
+  /** Optional. Resource name of backup vault which will be used as storage location for backups generated by this rule. Format: projects/{project}/locations/{location}/backupVaults/{backup_vault} */
+  backupVault?: string | undefined;
+  /** Output only. The service account used by the BackupVault to take backups. */
+  backupVaultServiceAccount?: string | undefined;
+  /** Optional. Defines a schedule that runs within the confines of a defined window of time. */
+  standardSchedule?: StandardSchedule | undefined;
 }
 export type BackupRuleList = Array<BackupRule>;
+export type StringMap = { [key: string]: string | undefined };
+export type BackupPlanStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "INACTIVE"
+  | "UPDATING";
+/** Properties for a disk backup plan. */
+export interface DiskBackupPlanProperties {
+  /** Optional. Indicates whether to perform a guest flush operation before taking a disk backup. When set to false, the system will create crash-consistent backups. Default value is false. */
+  guestFlush?: boolean | undefined;
+}
 /** Properties for a compute instance backup plan. */
 export interface ComputeInstanceBackupPlanProperties {
   /** Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. */
@@ -461,50 +461,55 @@ export interface ComputeInstanceBackupPlanProperties {
 }
 /** A `BackupPlan` specifies some common fields, such as `description` as well as one or more `BackupRule` messages. Each `BackupRule` has a retention policy and defines a schedule by which the system is to perform backup workloads. */
 export interface BackupPlan {
-  /** Optional. This collection of key/value pairs allows for custom labels to be supplied by the user. Example, {"tag": "Weekly"}. */
-  labels?: StringMap | undefined;
-  /** Output only. The `State` for the `BackupPlan`. */
-  state?: BackupPlanStateEnum | (string & {}) | undefined;
   /** Output only. The Google Cloud service account to be used by the BackupVault for taking backups. Specify the email address of the Backup Vault Service Account. */
   backupVaultServiceAccount?: string | undefined;
+  /** Optional. The backup rules for this `BackupPlan`. */
+  backupRules?: BackupRuleList | undefined;
+  /** Optional. This collection of key/value pairs allows for custom labels to be supplied by the user. Example, {"tag": "Weekly"}. */
+  labels?: StringMap | undefined;
+  /** Output only. The resource id of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision_id}` */
+  revisionName?: string | undefined;
+  /** Output only. All resource types to which backupPlan can be applied. */
+  supportedResourceTypes?: StringList | undefined;
+  /** Optional. Applicable only for Cloud SQL resource_type. Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced log retention duration of the backup vault. */
+  logRetentionDays?: string | undefined;
+  /** Required. Resource name of backup vault which will be used as storage location for backups. Format: projects/{project}/locations/{location}/backupVaults/{backupvault} */
+  backupVault?: string | undefined;
+  /** Output only. The `State` for the `BackupPlan`. */
+  state?: BackupPlanStateEnum | (string & {}) | undefined;
+  /** Output only. When the `BackupPlan` was created. */
+  createTime?: string | undefined;
+  /** Output only. When the `BackupPlan` was last updated. */
+  updateTime?: string | undefined;
   /** Required. The resource type to which the `BackupPlan` will be applied. Examples include, "compute.googleapis.com/Instance", "sqladmin.googleapis.com/Instance", "alloydb.googleapis.com/Cluster", "compute.googleapis.com/Disk". */
   resourceType?: string | undefined;
   /** Optional. Optional field to configure the maximum number of days for which a backup can be retained. This field is only applicable for on-demand backups taken with custom retention value. */
   maxCustomOnDemandRetentionDays?: number | undefined;
-  /** Optional. The description of the `BackupPlan` resource. The description allows for additional details about `BackupPlan` and its use cases to be provided. An example description is the following: "This is a backup plan that performs a daily backup at 6pm and retains data for 3 months". The description must be at most 2048 characters. */
-  description?: string | undefined;
-  /** Output only. The user friendly revision ID of the `BackupPlanRevision`. Example: v0, v1, v2, etc. */
-  revisionId?: string | undefined;
   /** Optional. Defines optional properties specific to backups of disk-based resources, such as Compute Engine Persistent Disks. This includes settings like whether to perform a guest flush. */
   diskBackupPlanProperties?: DiskBackupPlanProperties | undefined;
-  /** Required. Resource name of backup vault which will be used as storage location for backups. Format: projects/{project}/locations/{location}/backupVaults/{backupvault} */
-  backupVault?: string | undefined;
-  /** Optional. Applicable only for Cloud SQL resource_type. Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced log retention duration of the backup vault. */
-  logRetentionDays?: string | undefined;
-  /** Output only. Identifier. The resource name of the `BackupPlan`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
-  name?: string | undefined;
-  /** Output only. When the `BackupPlan` was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. All resource types to which backupPlan can be applied. */
-  supportedResourceTypes?: StringList | undefined;
-  /** Optional. The backup rules for this `BackupPlan`. */
-  backupRules?: BackupRuleList | undefined;
   /** Optional. `etag` is returned from the service in the response. As a user of the service, you may provide an etag value in this field to prevent stale resources. */
   etag?: string | undefined;
+  /** Optional. The description of the `BackupPlan` resource. The description allows for additional details about `BackupPlan` and its use cases to be provided. An example description is the following: "This is a backup plan that performs a daily backup at 6pm and retains data for 3 months". The description must be at most 2048 characters. */
+  description?: string | undefined;
   /** Optional. Defines optional properties specific to backups of compute instance based resources, such as Compute Engine Instances. This includes settings like whether to perform a guest flush. */
   computeInstanceBackupPlanProperties?: ComputeInstanceBackupPlanProperties | undefined;
-  /** Output only. The resource id of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision_id}` */
-  revisionName?: string | undefined;
-  /** Output only. When the `BackupPlan` was created. */
-  createTime?: string | undefined;
+  /** Output only. Identifier. The resource name of the `BackupPlan`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
+  name?: string | undefined;
+  /** Output only. The user friendly revision ID of the `BackupPlanRevision`. Example: v0, v1, v2, etc. */
+  revisionId?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupPlansRequest extends BackupPlan {
-  /** Required. The name of the `BackupPlan` to create. The name must be unique for the specified project and location.The name must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern, /a-z{,62}/. */
-  backupPlanId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the `BackupPlan` to create. The name must be unique for the specified project and location.The name must start with a lowercase letter followed by up to 62 lowercase letters, numbers, or hyphens. Pattern, /a-z{,62}/. */
+  backupPlanId?: string | undefined;
   /** Required. The `BackupPlan` project and location in the format `projects/{project}/locations/{location}`. In Google Cloud Backup and DR locations map to Google Cloud regions, for example **us-central1**. */
   parent: string;
+}
+/** Message describing the EncryptionConfig of backup vault. This determines how data within the vault is encrypted at rest. */
+export interface EncryptionConfig {
+  /** Optional. The Cloud KMS key name to encrypt backups in this backup vault. Must be in the same region as the vault. Some workload backups like compute disk backups may use their inherited source key instead. Format: projects/{project}/locations/{location}/keyRings/{ring}/cryptoKeys/{key} */
+  kmsKeyName?: string | undefined;
 }
 export type BackupVaultStateEnum =
   | "STATE_UNSPECIFIED"
@@ -513,29 +518,48 @@ export type BackupVaultStateEnum =
   | "DELETING"
   | "ERROR"
   | "UPDATING";
-export type BackupVaultBackupRetentionInheritanceEnum =
-  | "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"
-  | "INHERIT_VAULT_RETENTION"
-  | "MATCH_BACKUP_EXPIRE_TIME";
-/** Message describing the EncryptionConfig of backup vault. This determines how data within the vault is encrypted at rest. */
-export interface EncryptionConfig {
-  /** Optional. The Cloud KMS key name to encrypt backups in this backup vault. Must be in the same region as the vault. Some workload backups like compute disk backups may use their inherited source key instead. Format: projects/{project}/locations/{location}/keyRings/{ring}/cryptoKeys/{key} */
-  kmsKeyName?: string | undefined;
-}
 export type BackupVaultAccessRestrictionEnum =
   | "ACCESS_RESTRICTION_UNSPECIFIED"
   | "WITHIN_PROJECT"
   | "WITHIN_ORGANIZATION"
   | "UNRESTRICTED"
   | "WITHIN_ORG_BUT_UNRESTRICTED_FOR_BA";
+export type BackupVaultBackupRetentionInheritanceEnum =
+  | "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"
+  | "INHERIT_VAULT_RETENTION"
+  | "MATCH_BACKUP_EXPIRE_TIME";
 /** Message describing a BackupVault object. */
 export interface BackupVault {
+  /** Optional. The description of the BackupVault instance (2048 characters or less). */
+  description?: string | undefined;
+  /** Optional. The encryption config of the backup vault. */
+  encryptionConfig?: EncryptionConfig | undefined;
   /** Output only. The BackupVault resource instance state. */
   state?: BackupVaultStateEnum | (string & {}) | undefined;
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
-  /** Output only. Total size of the storage used by all backup resources. */
-  totalStoredBytes?: string | undefined;
+  /** Optional. Restricts access to certain sources and destinations for data being sent into, or restored from, the backup vault. Defaults to WITHIN_ORGANIZATION if not provided during creation. */
+  accessRestriction?: BackupVaultAccessRestrictionEnum | (string & {}) | undefined;
+  /** Optional. User annotations. See https://google.aip.dev/128#annotations Stores small amounts of arbitrary data. */
+  annotations?: StringMap | undefined;
+  /** Output only. Set to true when there are no backups nested under this resource. */
+  deletable?: boolean | undefined;
+  /** Optional. Time after which the BackupVault resource is locked. */
+  effectiveTime?: string | undefined;
+  /** Optional. Server specified ETag for the backup vault resource to prevent simultaneous updates from overwiting each other. */
+  etag?: string | undefined;
+  /** Output only. The number of backups in this backup vault. */
+  backupCount?: string | undefined;
+  /** Optional. Resource labels to represent user provided metadata. No labels currently defined: */
+  labels?: StringMap | undefined;
+  /** Output only. Identifier. Name of the backup vault to create. It must have the format`"projects/{project}/locations/{location}/backupVaults/{backupvault}"`. `{backupvault}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the project and location. */
+  name?: string | undefined;
+  /** Output only. The time when the instance was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Immutable after resource creation until resource deletion. */
+  uid?: string | undefined;
+  /** Required. The default and minimum enforced retention for each backup within the backup vault. The enforced retention for each backup can be extended. Note: Longer minimum enforced retention period impacts potential storage costs post introductory trial. We recommend starting with a short duration of 3 days or less. */
+  backupMinimumEnforcedRetentionDuration?: string | undefined;
   /** Optional. Setting for how a backup's enforced retention end time is inherited. */
   backupRetentionInheritance?:
     | BackupVaultBackupRetentionInheritanceEnum
@@ -543,72 +567,48 @@ export interface BackupVault {
     | undefined;
   /** Output only. Service account used by the BackupVault Service for this BackupVault. The user should grant this account permissions in their workload project to enable the service to run backups and restores there. */
   serviceAccount?: string | undefined;
-  /** Output only. Identifier. Name of the backup vault to create. It must have the format`"projects/{project}/locations/{location}/backupVaults/{backupvault}"`. `{backupvault}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the project and location. */
-  name?: string | undefined;
-  /** Required. The default and minimum enforced retention for each backup within the backup vault. The enforced retention for each backup can be extended. Note: Longer minimum enforced retention period impacts potential storage costs post introductory trial. We recommend starting with a short duration of 3 days or less. */
-  backupMinimumEnforcedRetentionDuration?: string | undefined;
-  /** Optional. User annotations. See https://google.aip.dev/128#annotations Stores small amounts of arbitrary data. */
-  annotations?: StringMap | undefined;
-  /** Output only. The time when the instance was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Server specified ETag for the backup vault resource to prevent simultaneous updates from overwiting each other. */
-  etag?: string | undefined;
-  /** Output only. Set to true when there are no backups nested under this resource. */
-  deletable?: boolean | undefined;
-  /** Optional. Resource labels to represent user provided metadata. No labels currently defined: */
-  labels?: StringMap | undefined;
-  /** Optional. The encryption config of the backup vault. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Output only. Immutable after resource creation until resource deletion. */
-  uid?: string | undefined;
-  /** Optional. Restricts access to certain sources and destinations for data being sent into, or restored from, the backup vault. Defaults to WITHIN_ORGANIZATION if not provided during creation. */
-  accessRestriction?: BackupVaultAccessRestrictionEnum | (string & {}) | undefined;
-  /** Optional. The description of the BackupVault instance (2048 characters or less). */
-  description?: string | undefined;
-  /** Optional. Time after which the BackupVault resource is locked. */
-  effectiveTime?: string | undefined;
-  /** Output only. The number of backups in this backup vault. */
-  backupCount?: string | undefined;
+  /** Output only. Total size of the storage used by all backup resources. */
+  totalStoredBytes?: string | undefined;
 }
 export interface CreateProjectsLocationsBackupVaultsRequest extends BackupVault {
+  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
+  validateOnly?: boolean | undefined;
   /** Required. ID of the requesting object If auto-generating ID server-side, remove this field and backup_vault_id from the method_signature of Create RPC */
   backupVaultId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
-  validateOnly?: boolean | undefined;
 }
 /** ManagementURI depending on the Workforce Identity i.e. either 1p or 3p. */
 export interface WorkforceIdentityBasedManagementURI {
-  /** Output only. First party Management URI for Google Identities. */
-  firstPartyManagementUri?: string | undefined;
   /** Output only. Third party Management URI for External Identity Providers. */
   thirdPartyManagementUri?: string | undefined;
-}
-/** ManagementURI for the Management Server resource. */
-export interface ManagementURI {
-  /** Output only. The ManagementServer AGM/RD API URL. */
-  api?: string | undefined;
-  /** Output only. The ManagementServer AGM/RD WebUI URL. */
-  webUi?: string | undefined;
+  /** Output only. First party Management URI for Google Identities. */
+  firstPartyManagementUri?: string | undefined;
 }
 export type NetworkConfigPeeringModeEnum = "PEERING_MODE_UNSPECIFIED" | "PRIVATE_SERVICE_ACCESS";
 /** Network configuration for ManagementServer instance. */
 export interface NetworkConfig {
-  /** Optional. The network connect mode of the ManagementServer instance. For this version, only PRIVATE_SERVICE_ACCESS is supported. */
-  peeringMode?: NetworkConfigPeeringModeEnum | (string & {}) | undefined;
   /** Optional. The resource name of the Google Compute Engine VPC network to which the ManagementServer instance is connected. */
   network?: string | undefined;
+  /** Optional. The network connect mode of the ManagementServer instance. For this version, only PRIVATE_SERVICE_ACCESS is supported. */
+  peeringMode?: NetworkConfigPeeringModeEnum | (string & {}) | undefined;
 }
 export type NetworkConfigList = Array<NetworkConfig>;
+/** ManagementURI for the Management Server resource. */
+export interface ManagementURI {
+  /** Output only. The ManagementServer AGM/RD WebUI URL. */
+  webUi?: string | undefined;
+  /** Output only. The ManagementServer AGM/RD API URL. */
+  api?: string | undefined;
+}
 /** OAuth Client ID depending on the Workforce Identity i.e. either 1p or 3p, */
 export interface WorkforceIdentityBasedOAuth2ClientID {
-  /** Output only. Third party OAuth Client ID for External Identity Providers. */
-  thirdPartyOauth2ClientId?: string | undefined;
   /** Output only. First party OAuth Client ID for Google Identities. */
   firstPartyOauth2ClientId?: string | undefined;
+  /** Output only. Third party OAuth Client ID for External Identity Providers. */
+  thirdPartyOauth2ClientId?: string | undefined;
 }
 export type ManagementServerStateEnum =
   | "INSTANCE_STATE_UNSPECIFIED"
@@ -622,38 +622,38 @@ export type ManagementServerStateEnum =
 export type ManagementServerTypeEnum = "INSTANCE_TYPE_UNSPECIFIED" | "BACKUP_RESTORE";
 /** ManagementServer describes a single BackupDR ManagementServer instance. */
 export interface ManagementServer {
-  /** Output only. Identifier. The resource name. */
-  name?: string | undefined;
-  /** Output only. The hostnames of the exposed AGM endpoints for both types of user i.e. 1p and 3p, used to connect AGM/RM UI. */
-  workforceIdentityBasedManagementUri?: WorkforceIdentityBasedManagementURI | undefined;
-  /** Output only. The OAuth 2.0 client id is required to make API calls to the Backup and DR instance API of this ManagementServer. This is the value that should be provided in the 'aud' field of the OIDC ID Token (see openid specification https://openid.net/specs/openid-connect-core-1_0.html#IDToken). */
-  oauth2ClientId?: string | undefined;
-  /** Output only. The hostname or ip address of the exposed AGM endpoints, used by clients to connect to AGM/RD graphical user interface and APIs. */
-  managementUri?: ManagementURI | undefined;
-  /** Optional. The description of the ManagementServer instance (2048 characters or less). */
-  description?: string | undefined;
-  /** Optional. VPC networks to which the ManagementServer instance is connected. For this version, only a single network is supported. This field is optional if MS is created without PSA */
-  networks?: NetworkConfigList | undefined;
   /** Optional. Server specified ETag for the ManagementServer resource to prevent simultaneous updates from overwiting each other. */
   etag?: string | undefined;
+  /** Output only. The hostnames of the exposed AGM endpoints for both types of user i.e. 1p and 3p, used to connect AGM/RM UI. */
+  workforceIdentityBasedManagementUri?: WorkforceIdentityBasedManagementURI | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
+  /** Output only. Identifier. The resource name. */
+  name?: string | undefined;
+  /** Optional. VPC networks to which the ManagementServer instance is connected. For this version, only a single network is supported. This field is optional if MS is created without PSA */
+  networks?: NetworkConfigList | undefined;
+  /** Output only. The hostname or ip address of the exposed AGM endpoints, used by BAs to connect to BA proxy. */
+  baProxyUri?: StringList | undefined;
+  /** Output only. The hostname or ip address of the exposed AGM endpoints, used by clients to connect to AGM/RD graphical user interface and APIs. */
+  managementUri?: ManagementURI | undefined;
   /** Output only. The OAuth client IDs for both types of user i.e. 1p and 3p. */
   workforceIdentityBasedOauth2ClientId?: WorkforceIdentityBasedOAuth2ClientID | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
   /** Output only. The ManagementServer state. */
   state?: ManagementServerStateEnum | (string & {}) | undefined;
+  /** Output only. The time when the instance was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The OAuth 2.0 client id is required to make API calls to the Backup and DR instance API of this ManagementServer. This is the value that should be provided in the 'aud' field of the OIDC ID Token (see openid specification https://openid.net/specs/openid-connect-core-1_0.html#IDToken). */
+  oauth2ClientId?: string | undefined;
+  /** Output only. The time when the instance was created. */
+  createTime?: string | undefined;
+  /** Optional. The description of the ManagementServer instance (2048 characters or less). */
+  description?: string | undefined;
   /** Optional. The type of the ManagementServer resource. */
   type?: ManagementServerTypeEnum | (string & {}) | undefined;
   /** Optional. Resource labels to represent user provided metadata. Labels currently defined: 1. migrate_from_go= If set to true, the MS is created in migration ready mode. */
   labels?: StringMap | undefined;
-  /** Output only. The time when the instance was created. */
-  createTime?: string | undefined;
-  /** Output only. The hostname or ip address of the exposed AGM endpoints, used by BAs to connect to BA proxy. */
-  baProxyUri?: StringList | undefined;
-  /** Output only. The time when the instance was updated. */
-  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsManagementServersRequest extends ManagementServer {
   /** Required. The management server project and location in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR locations map to Google Cloud regions, for example **us-central1**. */
@@ -663,12 +663,18 @@ export interface CreateProjectsLocationsManagementServersRequest extends Managem
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
-export type RestoreTemplateStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING";
+/** Configuration for selecting a backup. */
+export interface BackupSelectionConfig {
+  /** Required. Immutable. The fully qualified URI of the backupdr data source. */
+  dataSource?: string | undefined;
+}
+/** Configuration for Post-Restore. */
+export interface PostRestoreConfig {
+  /** Cloud Run job action to execute. Format: `projects/{project}/locations/{location}/jobs/{job}` */
+  cloudRunJob?: string | undefined;
+  /** Optional. The timeout for this phase. If set, the timeout must be positive and less than or equal to 24 hours (86400s). */
+  timeout?: string | undefined;
+}
 export type ExecutionSummaryLastExecutionStateEnum =
   | "EXECUTION_STATE_UNSPECIFIED"
   | "RUNNING"
@@ -677,77 +683,64 @@ export type ExecutionSummaryLastExecutionStateEnum =
   | "DELETING";
 /** Summary of the last execution. */
 export interface ExecutionSummary {
-  /** Output only. The resource name of the last execution. Format: `projects/{project}/locations/{location}/restoreTemplates/{restore_template}/executions/{execution}` */
-  lastExecution?: string | undefined;
   /** Output only. The state of the last execution. */
   lastExecutionState?: ExecutionSummaryLastExecutionStateEnum | (string & {}) | undefined;
+  /** Output only. The resource name of the last execution. Format: `projects/{project}/locations/{location}/restoreTemplates/{restore_template}/executions/{execution}` */
+  lastExecution?: string | undefined;
 }
-/** Configuration for selecting a backup. */
-export interface BackupSelectionConfig {
-  /** Required. Immutable. The fully qualified URI of the backupdr data source. */
-  dataSource?: string | undefined;
-}
-/** Configuration for Post-Restore. */
-export interface PostRestoreConfig {
-  /** Optional. The timeout for this phase. If set, the timeout must be positive and less than or equal to 24 hours (86400s). */
-  timeout?: string | undefined;
-  /** Cloud Run job action to execute. Format: `projects/{project}/locations/{location}/jobs/{job}` */
-  cloudRunJob?: string | undefined;
-}
-/** Configuration for Pre-Restore. */
-export type PreRestoreConfig = PostRestoreConfig;
 /** Configuration for Verification. */
-export interface VerificationConfig {
-  /** Cloud Run job action to execute. Format: `projects/{project}/locations/{location}/jobs/{job}` */
-  cloudRunJob?: string | undefined;
+export type VerificationConfig = PostRestoreConfig;
+/** Configuration for Pre-Restore. */
+export interface PreRestoreConfig {
   /** Optional. The timeout for this phase. If set, the timeout must be positive and less than or equal to 24 hours (86400s). */
   timeout?: string | undefined;
+  /** Cloud Run job action to execute. Format: `projects/{project}/locations/{location}/jobs/{job}` */
+  cloudRunJob?: string | undefined;
 }
+export type RestoreTemplateStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING";
 /** A `RestoreTemplate` encapsulates DR readiness configurations for validating backups. */
 export interface RestoreTemplate {
+  /** Required. Backup selection configuration. */
+  backupSelectionConfig?: BackupSelectionConfig | undefined;
+  /** Output only. The time when the restore template was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Post-restore configuration. */
+  postRestoreConfig?: PostRestoreConfig | undefined;
+  /** Output only. Summary of the last execution. */
+  executionSummary?: ExecutionSummary | undefined;
+  /** Optional. User-defined labels. */
+  labels?: StringMap | undefined;
+  /** Optional. Verification configuration. */
+  verificationConfig?: PostRestoreConfig | undefined;
   /** Optional. User-provided description of the restore template. */
   description?: string | undefined;
   /** Required. Defines target environments where the resource will be restored. The target resource name in `restore_properties` supports the `{EXECUTION_ID}` token to dynamically generate unique resource names for each execution. During restore execution, every occurrence of `{EXECUTION_ID}` in the target resource name is replaced with the 8-character `RestoreTemplateExecution` ID (for example, `"restored-resource-{EXECUTION_ID}"` or `"restored-{EXECUTION_ID}-resource"` resolves to `"restored-resource-5d437b06"` or `"restored-5d437b06-resource"`). */
   restoreProperties?: DocumentMap | undefined;
-  /** Output only. The state of the restore template. */
-  state?: RestoreTemplateStateEnum | (string & {}) | undefined;
-  /** Output only. Summary of the last execution. */
-  executionSummary?: ExecutionSummary | undefined;
-  /** Required. Immutable. The specific type of the workload being restored. The format is "{service_name}/{resource_kind}", for example, "compute.googleapis.com/Instance". */
-  resourceType?: string | undefined;
-  /** Optional. User-defined labels. */
-  labels?: StringMap | undefined;
-  /** Optional. Etag for concurrency control. */
-  etag?: string | undefined;
-  /** Required. Backup selection configuration. */
-  backupSelectionConfig?: BackupSelectionConfig | undefined;
-  /** Optional. Post-restore configuration. */
-  postRestoreConfig?: PostRestoreConfig | undefined;
-  /** Output only. The time when the restore template was created. */
-  createTime?: string | undefined;
-  /** Optional. Pre-restore configuration. */
-  preRestoreConfig?: PostRestoreConfig | undefined;
-  /** Output only. The time when the restore template was last updated. */
-  updateTime?: string | undefined;
   /** Identifier. The resource name of the RestoreTemplate. */
   name?: string | undefined;
-  /** Optional. Verification configuration. */
-  verificationConfig?: VerificationConfig | undefined;
+  /** Optional. Etag for concurrency control. */
+  etag?: string | undefined;
+  /** Required. Immutable. The specific type of the workload being restored. The format is "{service_name}/{resource_kind}", for example, "compute.googleapis.com/Instance". */
+  resourceType?: string | undefined;
+  /** Optional. Pre-restore configuration. */
+  preRestoreConfig?: PreRestoreConfig | undefined;
+  /** Output only. The time when the restore template was created. */
+  createTime?: string | undefined;
+  /** Output only. The state of the restore template. */
+  state?: RestoreTemplateStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsRestoreTemplatesRequest extends RestoreTemplate {
   /** Required. The ID of the restore template to create. The ID must be unique for the specified project and location. */
   restoreTemplateId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The restore template project and location in the format 'projects/{project_id}/locations/{location}'. */
   parent: string;
-}
-/** Defines the specific cleanup action. */
-export interface RestoreVerificationCleanupRule {
-  /** Optional. If set to true, the restored resource will not be cleaned up. */
-  skipCleanup?: boolean | undefined;
-  /** Optional. Duration after restore finishes when cleanup triggers. Delay must be non-negative and at most 30 days (2592000 seconds). */
-  cleanupDelay?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type RestoreVerificationPlanStateEnum =
   | "STATE_UNSPECIFIED"
@@ -757,26 +750,33 @@ export type RestoreVerificationPlanStateEnum =
   | "INACTIVE"
   | "UPDATING"
   | "ERROR";
+/** Defines the specific cleanup action. */
+export interface RestoreVerificationCleanupRule {
+  /** Optional. Duration after restore finishes when cleanup triggers. Delay must be non-negative and at most 30 days (2592000 seconds). */
+  cleanupDelay?: string | undefined;
+  /** Optional. If set to true, the restored resource will not be cleaned up. */
+  skipCleanup?: boolean | undefined;
+}
 /** A `RestoreVerificationPlan` specifies the scheduling and clean-up template for automated restore verification. It contains a `schedule` to dictate when the verifications should run, and a `RestoreVerificationCleanupRule` for post-verification resource deletion. */
 export interface RestoreVerificationPlan {
-  /** Optional. The cleanup rule to apply if the restore verification fails. */
-  failureCleanupRule?: RestoreVerificationCleanupRule | undefined;
-  /** Required. Describes the schedule on which the restore verification will be executed. The schedule is specified as a [Crontab](https://en.wikipedia.org/wiki/Cron#Overview) string. */
-  schedule?: string | undefined;
-  /** Output only. Identifier. The resource name of the `RestoreVerificationPlan`. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}` */
-  name?: string | undefined;
-  /** Output only. When the `RestoreVerificationPlan` was created. */
-  createTime?: string | undefined;
-  /** Optional. Specifies the time zone to be used in interpreting schedule. The value of this field must be a time zone name from the [tz database](https://en.wikipedia.org/wiki/Tz_database), like "America/New_York" or "UTC". Defaults to `UTC` if not specified. */
-  timeZone?: string | undefined;
-  /** Optional. The cleanup rule to apply if the restore verification succeeds. */
-  successCleanupRule?: RestoreVerificationCleanupRule | undefined;
   /** Optional. User-defined labels. */
   labels?: StringMap | undefined;
+  /** Output only. When the `RestoreVerificationPlan` was created. */
+  createTime?: string | undefined;
   /** Optional. The description of the `RestoreVerificationPlan` resource. The description allows for additional details about `RestoreVerificationPlan` and its use cases to be provided. An example description is the following: "This is a restore verification plan that performs a daily verification and cleans up the resources immediately after." The description must be at most 2048 characters. */
   description?: string | undefined;
   /** Output only. The `State` for the `RestoreVerificationPlan`. */
   state?: RestoreVerificationPlanStateEnum | (string & {}) | undefined;
+  /** Optional. The cleanup rule to apply if the restore verification succeeds. */
+  successCleanupRule?: RestoreVerificationCleanupRule | undefined;
+  /** Output only. Identifier. The resource name of the `RestoreVerificationPlan`. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}` */
+  name?: string | undefined;
+  /** Optional. Specifies the time zone to be used in interpreting schedule. The value of this field must be a time zone name from the [tz database](https://en.wikipedia.org/wiki/Tz_database), like "America/New_York" or "UTC". Defaults to `UTC` if not specified. */
+  timeZone?: string | undefined;
+  /** Optional. The cleanup rule to apply if the restore verification fails. */
+  failureCleanupRule?: RestoreVerificationCleanupRule | undefined;
+  /** Required. Describes the schedule on which the restore verification will be executed. The schedule is specified as a [Crontab](https://en.wikipedia.org/wiki/Cron#Overview) string. */
+  schedule?: string | undefined;
   /** Output only. When the `RestoreVerificationPlan` was last updated. */
   updateTime?: string | undefined;
 }
@@ -790,10 +790,10 @@ export interface CreateProjectsLocationsRestoreVerificationPlansRequest extends 
 }
 /** `TriggerSummary` contains the results of the most recent automated restore initiation and the next scheduled execution time. */
 export interface TriggerSummary {
-  /** Output only. The error status of the most recent failed trigger. */
-  lastTriggerError?: Status | undefined;
   /** Output only. The scheduled time of the next trigger initiation. */
   nextTriggerTime?: string | undefined;
+  /** Output only. The error status of the most recent failed trigger. */
+  lastTriggerError?: Status | undefined;
   /** Output only. The resource name of the most recent initiated RestoreTemplateExecution. Format: `projects/{project}/locations/{location}/restoreTemplates/{restore_template}/executions/{execution}` */
   lastVerificationExecution?: string | undefined;
   /** Output only. The time of the most recent trigger initiation. */
@@ -809,76 +809,76 @@ export type RestoreVerificationPlanAssociationStateEnum =
   | "ERROR";
 /** A `RestoreVerificationPlanAssociation` binds a specific workload to a `RestoreVerificationPlan`. */
 export interface RestoreVerificationPlanAssociation {
-  /** Optional. User-defined labels. */
-  labels?: StringMap | undefined;
-  /** Output only. Results of the most recent automated restore initiation and the next scheduled execution time. */
-  triggerSummary?: TriggerSummary | undefined;
-  /** Output only. The time when the association was created. */
-  createTime?: string | undefined;
-  /** Optional. The description of the `RestoreVerificationPlanAssociation` resource. */
-  description?: string | undefined;
-  /** Output only. The `State` for the `RestoreVerificationPlanAssociation`. */
-  state?: RestoreVerificationPlanAssociationStateEnum | (string & {}) | undefined;
-  /** Output only. Identifier. The resource name of the `RestoreVerificationPlanAssociation`. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` */
-  name?: string | undefined;
-  /** Required. Immutable. The canonical name of the RestoreTemplate to trigger. */
-  restoreTemplate?: string | undefined;
-  /** Output only. The time when the association was updated. */
-  updateTime?: string | undefined;
   /** Required. Immutable. The type of the Google Cloud resource (e.g., `compute.googleapis.com/Instance`, `sqladmin.googleapis.com/Instance`). */
   resourceType?: string | undefined;
+  /** Output only. Identifier. The resource name of the `RestoreVerificationPlanAssociation`. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}/associations/{association}` */
+  name?: string | undefined;
+  /** Output only. The time when the association was created. */
+  createTime?: string | undefined;
+  /** Required. Immutable. The canonical name of the RestoreTemplate to trigger. */
+  restoreTemplate?: string | undefined;
+  /** Output only. Results of the most recent automated restore initiation and the next scheduled execution time. */
+  triggerSummary?: TriggerSummary | undefined;
+  /** Output only. The `State` for the `RestoreVerificationPlanAssociation`. */
+  state?: RestoreVerificationPlanAssociationStateEnum | (string & {}) | undefined;
+  /** Optional. User-defined labels. */
+  labels?: StringMap | undefined;
+  /** Optional. The description of the `RestoreVerificationPlanAssociation` resource. */
+  description?: string | undefined;
+  /** Output only. The time when the association was updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsRestoreVerificationPlansAssociationsRequest extends RestoreVerificationPlanAssociation {
-  /** Required. The ID to use for the association, which will become the final component of the association's resource name. This value should be 1-63 characters, and valid characters are /[a-z0-9_-]/. */
-  restoreVerificationPlanAssociationId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know that the server has already received the duplicate request and can avoid responding with an error. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The ID to use for the association, which will become the final component of the association's resource name. This value should be 1-63 characters, and valid characters are /[a-z0-9_-]/. */
+  restoreVerificationPlanAssociationId?: string | undefined;
   /** Required. The parent resource where this association will be created. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsAutoProtectionPoliciesRequest {
-  /** Required. The name of the policy to delete. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the policy to delete. Format: projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy} */
+  name: string;
   /** Optional. The current etag of the AutoProtectionPolicy. If an etag is provided and does not match the current etag of the connection, the request will be rejected with an ABORTED error. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupPlanAssociationsRequest {
-  /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
-  name: string;
   /** Optional. This field is exclusively used by Backup and DR's auto-protection feature. The resource name of the `AutoProtectionPolicyBinding` that triggered the deletion of this association. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
   autoProtectionPolicyBinding?: string | undefined;
+  /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
+  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupPlansRequest {
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The resource name of the `BackupPlan` to delete. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsBackupVaultsRequest {
-  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
-  validateOnly?: boolean | undefined;
-  /** Optional. If set to true, backupvault deletion will proceed even if there are backup plans referencing the backupvault. The default is 'false'. */
-  ignoreBackupPlanReferences?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Optional. If set to true, any data source from this backup vault will also be deleted. */
+  force?: boolean | undefined;
   /** Optional. If true and the BackupVault is not found, the request will succeed but no action will be taken. */
   allowMissing?: boolean | undefined;
   /** Required. Name of the resource. */
   name: string;
-  /** Optional. If set to true, any data source from this backup vault will also be deleted. */
-  force?: boolean | undefined;
-  /** The current etag of the backup vault. If an etag is provided and does not match the current etag of the connection, deletion will be blocked. */
-  etag?: string | undefined;
-}
-export interface DeleteProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
+  /** Optional. If set to true, backupvault deletion will proceed even if there are backup plans referencing the backupvault. The default is 'false'. */
+  ignoreBackupPlanReferences?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** The current etag of the backup vault. If an etag is provided and does not match the current etag of the connection, deletion will be blocked. */
+  etag?: string | undefined;
+  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
+  validateOnly?: boolean | undefined;
+}
+export interface DeleteProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
   /** Required. Name of the resource. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsManagementServersRequest {
   /** Required. Name of the resource */
@@ -893,16 +893,16 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsRestoreTemplatesRequest {
   /** Required. The name of the restore template to delete. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}' */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, any child RestoreTemplateExecutions will also be deleted. If false and the RestoreTemplate has any child executions, the request will fail. */
   force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsRestoreVerificationPlansRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, any RestoreVerificationPlanAssociations linked to this RestoreVerificationPlan will also be deleted. */
   force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The resource name of the `RestoreVerificationPlan` to delete. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}` */
   name: string;
 }
@@ -925,6 +925,7 @@ export interface EndProjectsLocationsTrialRequest extends EndTrialRequest {
   /** Required. The parent resource where the trial has been created. Format: projects/{project}/locations/{location} */
   parent: string;
 }
+export type TrialEndReasonEnum = "END_REASON_UNSPECIFIED" | "MOVE_TO_PAID" | "DISCONTINUED";
 export type TrialStateEnum =
   | "STATE_UNSPECIFIED"
   | "SUBSCRIBED"
@@ -932,19 +933,18 @@ export type TrialStateEnum =
   | "EXPIRED"
   | "ELIGIBLE"
   | "NOT_ELIGIBLE";
-export type TrialEndReasonEnum = "END_REASON_UNSPECIFIED" | "MOVE_TO_PAID" | "DISCONTINUED";
 /** Represents a Trial for a project. */
 export interface Trial {
-  /** Output only. The state of the trial. */
-  state?: TrialStateEnum | undefined;
-  /** Output only. The time when the trial was subscribed. */
-  startTime?: string | undefined;
-  /** Identifier. The resource name of the trial. Format: projects/{project}/locations/{location}/trial */
-  name?: string | undefined;
   /** Output only. The reason for ending the trial. */
   endReason?: TrialEndReasonEnum | undefined;
+  /** Output only. The time when the trial was subscribed. */
+  startTime?: string | undefined;
+  /** Output only. The state of the trial. */
+  state?: TrialStateEnum | undefined;
   /** Output only. The time when the trial will expire. */
   endTime?: string | undefined;
+  /** Identifier. The resource name of the trial. Format: projects/{project}/locations/{location}/trial */
+  name?: string | undefined;
 }
 /** Request message for FetchAccessToken. */
 export interface FetchAccessTokenRequest {
@@ -957,26 +957,26 @@ export interface FetchAccessTokenProjectsLocationsBackupVaultsDataSourcesRequest
 }
 /** Response message for FetchAccessToken. */
 export interface FetchAccessTokenResponse {
-  /** The location in bucket that can be used for writing. */
-  writeLocation?: string | undefined;
   /** The location in bucket that can be used for reading. */
   readLocation?: string | undefined;
-  /** Input only. The downscoped token that was created. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  /** The location in bucket that can be used for writing. */
+  writeLocation?: string | undefined;
   /** The token is valid until this time. */
   expireTime?: string | undefined;
+  /** Input only. The downscoped token that was created. */
+  token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface FetchFoldersLocationsResourceBackupConfigsRequest {
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Required. The project, folder or organization and location for which to retrieve resource backup configs. Format: 'projects/{project_id}/locations/{location}', 'folders/{folder_id}/locations/{location}', or 'organizations/{organization_id}/locations/{location}'. */
   parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
 }
 export type ResourceBackupConfigTargetResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
@@ -985,32 +985,23 @@ export type ResourceBackupConfigTargetResourceTypeEnum =
   | "COMPUTE_ENGINE_DISK"
   | "COMPUTE_ENGINE_REGIONAL_DISK"
   | "FILESTORE_INSTANCE";
-export type BackupLocationTypeEnum = "TYPE_UNSPECIFIED" | "ZONAL" | "REGIONAL" | "MULTI_REGIONAL";
-/** BackupLocation represents a cloud location where a backup can be stored. */
-export interface BackupLocation {
-  /** Output only. The id of the cloud location. Example: "us-central1" */
-  locationId?: string | undefined;
-  /** Output only. The type of the location. */
-  type?: BackupLocationTypeEnum | undefined;
+/** Point in time recovery settings of the backup configuration resource. */
+export interface PitrSettings {
+  /** Output only. Number of days to retain the backup. */
+  retentionDays?: number | undefined;
 }
-export type BackupLocationList = Array<BackupLocation>;
 /** BackupDrPlanRule has rule specific information of the backup plan resource. */
 export interface BackupDrPlanRule {
-  /** Output only. Unique Id of the backup rule. */
-  ruleId?: string | undefined;
   /** Output only. Timestamp of the latest successful backup created via this backup rule. */
   lastSuccessfulBackupTime?: string | undefined;
+  /** Output only. Unique Id of the backup rule. */
+  ruleId?: string | undefined;
 }
 export type BackupDrPlanRuleList = Array<BackupDrPlanRule>;
 /** BackupDrPlanConfig has additional information about Google Cloud Backup and DR's Plan backup configuration. */
 export interface BackupDrPlanConfig {
   /** Backup rules of the backup plan resource. */
   backupDrPlanRules?: BackupDrPlanRuleList | undefined;
-}
-/** Point in time recovery settings of the backup configuration resource. */
-export interface PitrSettings {
-  /** Output only. Number of days to retain the backup. */
-  retentionDays?: number | undefined;
 }
 export type BackupConfigDetailsStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE" | "ERROR";
 /** Provides additional information about Google Cloud Backup and DR's Template backup configuration. */
@@ -1020,6 +1011,15 @@ export interface BackupDrTemplateConfig {
   /** Output only. The URI of the BackupDr template resource for the third party identity users. */
   thirdPartyManagementUri?: string | undefined;
 }
+export type BackupLocationTypeEnum = "TYPE_UNSPECIFIED" | "ZONAL" | "REGIONAL" | "MULTI_REGIONAL";
+/** BackupLocation represents a cloud location where a backup can be stored. */
+export interface BackupLocation {
+  /** Output only. The id of the cloud location. Example: "us-central1" */
+  locationId?: string | undefined;
+  /** Output only. The type of the location. */
+  type?: BackupLocationTypeEnum | undefined;
+}
+export type BackupLocationList = Array<BackupLocation>;
 export type BackupConfigDetailsTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "CLOUD_SQL_INSTANCE_BACKUP_CONFIG"
@@ -1028,94 +1028,86 @@ export type BackupConfigDetailsTypeEnum =
   | "BACKUPDR_TEMPLATE";
 /** BackupConfigDetails has information about how the resource is configured for backups and about the most recent backup taken for this configuration. */
 export interface BackupConfigDetails {
-  /** Output only. The [full resource name](https://cloud.google.com/asset-inventory/docs/resource-name-format) of the resource that is applicable for the backup configuration. Example: "//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}" */
-  applicableResource?: string | undefined;
-  /** The locations where the backups are to be stored. */
-  backupLocations?: BackupLocationList | undefined;
-  /** Google Cloud Backup and DR's Backup Plan specific data. */
-  backupDrPlanConfig?: BackupDrPlanConfig | undefined;
-  /** Output only. The display name of the backup config source resource. */
-  backupConfigSourceDisplayName?: string | undefined;
-  /** Output only. Point in time recovery settings of the backup configuration resource. */
-  pitrSettings?: PitrSettings | undefined;
-  /** Output only. The state of the backup config resource. */
-  state?: BackupConfigDetailsStateEnum | undefined;
-  /** Output only. The full resource name of the backup config source resource. For example, "//backupdr.googleapis.com/v1/projects/{project}/locations/{region}/backupPlans/{backupplanId}" or "//compute.googleapis.com/projects/{project}/locations/{region}/resourcePolicies/{resourcePolicyId}". */
-  backupConfigSource?: string | undefined;
-  /** Google Cloud Backup and DR's Template specific data. */
-  backupDrTemplateConfig?: BackupDrTemplateConfig | undefined;
   /** Output only. Timestamp of the latest successful backup created via this backup configuration. */
   latestSuccessfulBackupTime?: string | undefined;
-  /** Output only. The type of the backup config resource. */
-  type?: BackupConfigDetailsTypeEnum | undefined;
+  /** Output only. The [full resource name](https://cloud.google.com/asset-inventory/docs/resource-name-format) of the resource that is applicable for the backup configuration. Example: "//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}" */
+  applicableResource?: string | undefined;
+  /** Output only. Point in time recovery settings of the backup configuration resource. */
+  pitrSettings?: PitrSettings | undefined;
+  /** Google Cloud Backup and DR's Backup Plan specific data. */
+  backupDrPlanConfig?: BackupDrPlanConfig | undefined;
+  /** Output only. The state of the backup config resource. */
+  state?: BackupConfigDetailsStateEnum | undefined;
+  /** Google Cloud Backup and DR's Template specific data. */
+  backupDrTemplateConfig?: BackupDrTemplateConfig | undefined;
+  /** The locations where the backups are to be stored. */
+  backupLocations?: BackupLocationList | undefined;
+  /** Output only. The full resource name of the backup config source resource. For example, "//backupdr.googleapis.com/v1/projects/{project}/locations/{region}/backupPlans/{backupplanId}" or "//compute.googleapis.com/projects/{project}/locations/{region}/resourcePolicies/{resourcePolicyId}". */
+  backupConfigSource?: string | undefined;
   /** Output only. The [full resource name](https://cloud.google.com/asset-inventory/docs/resource-name-format) of the backup vault that will store the backups generated through this backup configuration. Example: "//backupdr.googleapis.com/v1/projects/{project}/locations/{region}/backupVaults/{backupvaultId}" */
   backupVault?: string | undefined;
+  /** Output only. The type of the backup config resource. */
+  type?: BackupConfigDetailsTypeEnum | undefined;
+  /** Output only. The display name of the backup config source resource. */
+  backupConfigSourceDisplayName?: string | undefined;
 }
 export type BackupConfigDetailsList = Array<BackupConfigDetails>;
 /** ResourceBackupConfig represents a resource along with its backup configurations. */
 export interface ResourceBackupConfig {
-  /** Output only. Whether the target resource is configured for backup. This is true if the backup_configs_details is not empty. */
-  backupConfigured?: boolean | undefined;
   /** Identifier. The resource name of the ResourceBackupConfig. Format: projects/{project}/locations/{location}/resourceBackupConfigs/{uid} */
   name?: string | undefined;
   /** Labels associated with the target resource. */
   targetResourceLabels?: StringMap | undefined;
-  /** Output only. Whether the target resource is protected by a backup vault. This is true if the backup_configs_details is not empty and any of the ResourceBackupConfig.backup_configs_details has a backup configuration with BackupConfigDetails.backup_vault set. */
-  vaulted?: boolean | undefined;
-  /** Output only. The type of the target resource. */
-  targetResourceType?: ResourceBackupConfigTargetResourceTypeEnum | undefined;
-  /** Backup configurations applying to the target resource, including those targeting its related/child resources. For example, backup configuration applicable to Compute Engine disks will be populated in this field for a Compute Engine VM which has the disk associated. */
-  backupConfigsDetails?: BackupConfigDetailsList | undefined;
   /** Output only. The human friendly name of the target resource. */
   targetResourceDisplayName?: string | undefined;
+  /** Output only. Whether the target resource is protected by a backup vault. This is true if the backup_configs_details is not empty and any of the ResourceBackupConfig.backup_configs_details has a backup configuration with BackupConfigDetails.backup_vault set. */
+  vaulted?: boolean | undefined;
   /** Output only. The [full resource name](https://cloud.google.com/asset-inventory/docs/resource-name-format) of the cloud resource that this configuration applies to. Supported resource types are ResourceBackupConfig.ResourceType. */
   targetResource?: string | undefined;
+  /** Output only. The type of the target resource. */
+  targetResourceType?: ResourceBackupConfigTargetResourceTypeEnum | undefined;
   /** Output only. The unique identifier of the resource backup config. */
   uid?: string | undefined;
+  /** Backup configurations applying to the target resource, including those targeting its related/child resources. For example, backup configuration applicable to Compute Engine disks will be populated in this field for a Compute Engine VM which has the disk associated. */
+  backupConfigsDetails?: BackupConfigDetailsList | undefined;
+  /** Output only. Whether the target resource is configured for backup. This is true if the backup_configs_details is not empty. */
+  backupConfigured?: boolean | undefined;
 }
 export type ResourceBackupConfigList = Array<ResourceBackupConfig>;
 /** Response for FetchResourceBackupConfigs. */
 export interface FetchResourceBackupConfigsResponse {
-  /** The list of ResourceBackupConfigs for the specified scope. */
-  resourceBackupConfigs?: ResourceBackupConfigList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of ResourceBackupConfigs for the specified scope. */
+  resourceBackupConfigs?: ResourceBackupConfigList | undefined;
 }
 export interface FetchForResourceTypeProjectsLocationsBackupPlanAssociationsRequest {
-  /** Optional. A filter expression that filters the results fetched in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. Supported fields: * resource * backup_plan * state * data_source * cloud_sql_instance_backup_plan_association_properties.instance_create_time */
-  filter?: string | undefined;
-  /** Required. The type of the Google Cloud resource. Ex: sql.googleapis.com/Instance */
-  resourceType?: string | undefined;
-  /** Required. The parent resource name. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. A page token, received from a previous call of `FetchBackupPlanAssociationsForResourceType`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchBackupPlanAssociationsForResourceType` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The type of the Google Cloud resource. Ex: sql.googleapis.com/Instance */
+  resourceType?: string | undefined;
   /** Optional. The maximum number of BackupPlanAssociations to return. The service may return fewer than this value. If unspecified, at most 50 BackupPlanAssociations will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
   orderBy?: string | undefined;
+  /** Required. The parent resource name. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Optional. A filter expression that filters the results fetched in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. Supported fields: * resource * backup_plan * state * data_source * cloud_sql_instance_backup_plan_association_properties.instance_create_time */
+  filter?: string | undefined;
 }
 export type BackupPlanAssociationList = Array<BackupPlanAssociation>;
 /** Response for the FetchBackupPlanAssociationsForResourceType method. */
 export interface FetchBackupPlanAssociationsForResourceTypeResponse {
-  /** Output only. The BackupPlanAssociations from the specified parent. */
-  backupPlanAssociations?: BackupPlanAssociationList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. The BackupPlanAssociations from the specified parent. */
+  backupPlanAssociations?: BackupPlanAssociationList | undefined;
 }
 export type FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum =
   | "BACKUP_VIEW_UNSPECIFIED"
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_FULL";
 export interface FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
-  /** Optional. The maximum number of Backups to return. The service may return fewer than this value. If unspecified, at most 50 Backups will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous call of `FetchBackupsForResourceType`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchBackupsForResourceType` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The type of the GCP resource. Ex: sqladmin.googleapis.com/Instance */
-  resourceType?: string | undefined;
-  /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
-  orderBy?: string | undefined;
   /** Optional. This parameter is used to specify the view of the backup. If not specified, the default view is BASIC. */
   view?:
     | FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum
@@ -1125,106 +1117,81 @@ export interface FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBac
   parent: string;
   /** Optional. A filter expression that filters the results fetched in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. Supported fields: * name * state * backup_type * create_time * expire_time * enforced_retention_end_time * gcp_backup_plan_info.backup_plan * cloud_sql_instance_backup_properties.instance_tier * cloud_sql_instance_backup_properties.database_installed_version */
   filter?: string | undefined;
+  /** Required. The type of the GCP resource. Ex: sqladmin.googleapis.com/Instance */
+  resourceType?: string | undefined;
+  /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
+  orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous call of `FetchBackupsForResourceType`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchBackupsForResourceType` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of Backups to return. The service may return fewer than this value. If unspecified, at most 50 Backups will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
 }
-export type BackupStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "ERROR"
-  | "UPLOADING";
-export type VerificationSummaryLastVerificationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "FAILED";
-/** VerificationSummary contains the status and timestamp of the latest Automated Verification test. */
-export interface VerificationSummary {
-  /** Output only. The time when the backup was last verified. */
-  lastVerificationTime?: string | undefined;
-  /** Output only. The state of the last verification. */
-  lastVerificationState?: VerificationSummaryLastVerificationStateEnum | (string & {}) | undefined;
-  /** Output only. The last verification execution. */
-  lastVerificationExecution?: string | undefined;
+/** FilestoreInstanceBackupProperties represents the properties of a Filestore instance that are backed up by the datasource. . */
+export interface FilestoreInstanceBackupProperties {
+  /** Output only. The source instance of the backup. */
+  sourceInstance?: string | undefined;
 }
-export type ComputeInstanceBackupPropertiesKeyRevocationActionTypeEnum =
-  | "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"
-  | "NONE"
-  | "STOP";
-export type SchedulingOnHostMaintenanceEnum =
-  | "ON_HOST_MAINTENANCE_UNSPECIFIED"
-  | "TERMINATE"
-  | "MIGRATE";
-export type NodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
-/** Node Affinity: the configuration of desired nodes onto which this Instance could be scheduled. */
-export interface NodeAffinity {
-  /** Optional. Corresponds to the label key of Node resource. */
-  key?: string | undefined;
-  /** Optional. Defines the operation of node selection. */
-  operator?: NodeAffinityOperatorEnum | (string & {}) | undefined;
-  /** Optional. Corresponds to the label values of Node resource. */
-  values?: StringList | undefined;
+/** CloudSqlInstanceBackupProperties represents Cloud SQL Instance Backup properties. */
+export interface CloudSqlInstanceBackupProperties {
+  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
+  instanceTier?: string | undefined;
+  /** Output only. The installed database version of the Cloud SQL instance when the backup was taken. */
+  databaseInstalledVersion?: string | undefined;
+  /** Output only. The instance creation timestamp. */
+  instanceCreateTime?: string | undefined;
+  /** Output only. The instance delete timestamp. */
+  instanceDeleteTime?: string | undefined;
+  /** Output only. Whether the backup is a final backup. */
+  finalBackup?: boolean | undefined;
+  /** Output only. The source instance of the backup. Format: projects/{project}/instances/{instance} */
+  sourceInstance?: string | undefined;
 }
-export type NodeAffinityList = Array<NodeAffinity>;
-export type SchedulingProvisioningModelEnum =
-  | "PROVISIONING_MODEL_UNSPECIFIED"
-  | "STANDARD"
-  | "SPOT";
-/** A SchedulingDuration represents a fixed-length span of time represented as a count of seconds and fractions of seconds at nanosecond resolution. It is independent of any calendar and concepts like "day" or "month". Range is approximately 10,000 years. */
-export interface SchedulingDuration {
-  /** Optional. Span of time that's a fraction of a second at nanosecond resolution. */
-  nanos?: number | undefined;
-  /** Optional. Span of time at a resolution of a second. */
-  seconds?: string | undefined;
+export type BackupBackupTypeEnum =
+  | "BACKUP_TYPE_UNSPECIFIED"
+  | "SCHEDULED"
+  | "ON_DEMAND"
+  | "ON_DEMAND_OPERATIONAL";
+/** AlloyDbClusterBackupProperties represents AlloyDB cluster backup properties. . */
+export interface AlloyDbClusterBackupProperties {
+  /** An optional text description for the backup. */
+  description?: string | undefined;
+  /** Output only. The chain id of this backup. Backups belonging to the same chain are sharing the same chain id. This property is calculated and maintained by BackupDR. */
+  chainId?: string | undefined;
+  /** Output only. Storage usage of this particular backup */
+  storedBytes?: string | undefined;
+  /** Output only. The PostgreSQL major version of the AlloyDB cluster when the backup was taken. */
+  databaseVersion?: string | undefined;
 }
-export type SchedulingInstanceTerminationActionEnum =
-  | "INSTANCE_TERMINATION_ACTION_UNSPECIFIED"
-  | "DELETE"
-  | "STOP";
-/** Sets the scheduling options for an Instance. */
-export interface Scheduling {
-  /** Optional. Defines whether the instance is preemptible. */
-  preemptible?: boolean | undefined;
-  /** Optional. The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. */
-  minNodeCpus?: number | undefined;
-  /** Optional. Defines the maintenance behavior for this instance. */
-  onHostMaintenance?: SchedulingOnHostMaintenanceEnum | (string & {}) | undefined;
-  /** Optional. A set of node affinity and anti-affinity configurations. Overrides reservationAffinity. */
-  nodeAffinities?: NodeAffinityList | undefined;
-  /** Optional. Specifies the provisioning model of the instance. */
-  provisioningModel?: SchedulingProvisioningModelEnum | (string & {}) | undefined;
-  /** Optional. Specifies the maximum amount of time a Local Ssd Vm should wait while recovery of the Local Ssd state is attempted. Its value should be in between 0 and 168 hours with hour granularity and the default value being 1 hour. */
-  localSsdRecoveryTimeout?: SchedulingDuration | undefined;
-  /** Optional. Specifies the termination action for the instance. */
-  instanceTerminationAction?: SchedulingInstanceTerminationActionEnum | (string & {}) | undefined;
-  /** Optional. Specifies whether the instance should be automatically restarted if it is terminated by Compute Engine (not terminated by a user). */
-  automaticRestart?: boolean | undefined;
+/** BackupApplianceLockInfo contains metadata about the backupappliance that created the lock. */
+export interface BackupApplianceLockInfo {
+  /** The job name on the backup/recovery appliance that created this lock. */
+  jobName?: string | undefined;
+  /** Required. The name of the backup/recovery appliance that created this lock. */
+  backupApplianceName?: string | undefined;
+  /** The image name that depends on this Backup. */
+  backupImage?: string | undefined;
+  /** The SLA on the backup/recovery appliance that owns the lock. */
+  slaId?: string | undefined;
+  /** Required. The reason for the lock: e.g. MOUNT/RESTORE/BACKUP/etc. The value of this string is only meaningful to the client and it is not interpreted by the BackupVault service. */
+  lockReason?: string | undefined;
+  /** Required. The ID of the backup/recovery appliance that created this lock. */
+  backupApplianceId?: string | undefined;
 }
-/** A service account. */
-export interface ServiceAccount {
-  /** Optional. The list of scopes to be made available for this service account. */
-  scopes?: StringList | undefined;
-  /** Optional. Email address of the service account. */
-  email?: string | undefined;
+/** ServiceLockInfo represents the details of a lock taken by the service on a Backup resource. */
+export interface ServiceLockInfo {
+  /** Output only. The name of the operation that created this lock. The lock will automatically be released when the operation completes. */
+  operation?: string | undefined;
 }
-export type ServiceAccountList = Array<ServiceAccount>;
-/** A key/value pair to be used for storing metadata. */
-export interface Entry {
-  /** Optional. Value for the metadata entry. These are free-form strings, and only have meaning as interpreted by the image running in the instance. The only restriction placed on values is that their size must be less than or equal to 262144 bytes (256 KiB). */
-  value?: string | undefined;
-  /** Optional. Key for the metadata entry. */
-  key?: string | undefined;
+/** BackupLock represents a single lock on a Backup resource. An unexpired lock on a Backup prevents the Backup from being deleted. */
+export interface BackupLock {
+  /** Required. The time after which this lock is not considered valid and will no longer protect the Backup from deletion. */
+  lockUntilTime?: string | undefined;
+  /** If the client is a backup and recovery appliance, this contains metadata about why the lock exists. */
+  backupApplianceLockInfo?: BackupApplianceLockInfo | undefined;
+  /** Output only. Contains metadata about the lock exist for Google Cloud native backups. */
+  serviceLockInfo?: ServiceLockInfo | undefined;
 }
-export type EntryList = Array<Entry>;
-/** A metadata key/value entry. */
-export interface Metadata {
-  /** Optional. Array of key/value pairs. The total size of all keys and values must be less than 512 KB. */
-  items?: EntryList | undefined;
-}
-/** A set of instance tags. */
-export interface Tags {
-  /** Optional. An array of tags. Each tag must be 1-63 characters long, and comply with RFC1035. */
-  items?: StringList | undefined;
-}
+export type BackupLockList = Array<BackupLock>;
 /** A specification of the type and number of accelerator cards attached to the instance. */
 export interface AcceleratorConfig {
   /** Optional. The number of the guest accelerator cards exposed to this instance. */
@@ -1233,33 +1200,85 @@ export interface AcceleratorConfig {
   acceleratorType?: string | undefined;
 }
 export type AcceleratorConfigList = Array<AcceleratorConfig>;
+export type SchedulingOnHostMaintenanceEnum =
+  | "ON_HOST_MAINTENANCE_UNSPECIFIED"
+  | "TERMINATE"
+  | "MIGRATE";
+export type SchedulingInstanceTerminationActionEnum =
+  | "INSTANCE_TERMINATION_ACTION_UNSPECIFIED"
+  | "DELETE"
+  | "STOP";
+/** A SchedulingDuration represents a fixed-length span of time represented as a count of seconds and fractions of seconds at nanosecond resolution. It is independent of any calendar and concepts like "day" or "month". Range is approximately 10,000 years. */
+export interface SchedulingDuration {
+  /** Optional. Span of time that's a fraction of a second at nanosecond resolution. */
+  nanos?: number | undefined;
+  /** Optional. Span of time at a resolution of a second. */
+  seconds?: string | undefined;
+}
+export type NodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+/** Node Affinity: the configuration of desired nodes onto which this Instance could be scheduled. */
+export interface NodeAffinity {
+  /** Optional. Corresponds to the label values of Node resource. */
+  values?: StringList | undefined;
+  /** Optional. Corresponds to the label key of Node resource. */
+  key?: string | undefined;
+  /** Optional. Defines the operation of node selection. */
+  operator?: NodeAffinityOperatorEnum | (string & {}) | undefined;
+}
+export type NodeAffinityList = Array<NodeAffinity>;
+export type SchedulingProvisioningModelEnum =
+  | "PROVISIONING_MODEL_UNSPECIFIED"
+  | "STANDARD"
+  | "SPOT";
+/** Sets the scheduling options for an Instance. */
+export interface Scheduling {
+  /** Optional. Specifies whether the instance should be automatically restarted if it is terminated by Compute Engine (not terminated by a user). */
+  automaticRestart?: boolean | undefined;
+  /** Optional. Defines the maintenance behavior for this instance. */
+  onHostMaintenance?: SchedulingOnHostMaintenanceEnum | (string & {}) | undefined;
+  /** Optional. The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. */
+  minNodeCpus?: number | undefined;
+  /** Optional. Specifies the termination action for the instance. */
+  instanceTerminationAction?: SchedulingInstanceTerminationActionEnum | (string & {}) | undefined;
+  /** Optional. Specifies the maximum amount of time a Local Ssd Vm should wait while recovery of the Local Ssd state is attempted. Its value should be in between 0 and 168 hours with hour granularity and the default value being 1 hour. */
+  localSsdRecoveryTimeout?: SchedulingDuration | undefined;
+  /** Optional. Defines whether the instance is preemptible. */
+  preemptible?: boolean | undefined;
+  /** Optional. A set of node affinity and anti-affinity configurations. Overrides reservationAffinity. */
+  nodeAffinities?: NodeAffinityList | undefined;
+  /** Optional. Specifies the provisioning model of the instance. */
+  provisioningModel?: SchedulingProvisioningModelEnum | (string & {}) | undefined;
+}
+/** A set of instance tags. */
+export interface Tags {
+  /** Optional. An array of tags. Each tag must be 1-63 characters long, and comply with RFC1035. */
+  items?: StringList | undefined;
+}
+export type ComputeInstanceBackupPropertiesKeyRevocationActionTypeEnum =
+  | "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"
+  | "NONE"
+  | "STOP";
 export type AttachedDiskSavedStateEnum = "DISK_SAVED_STATE_UNSPECIFIED" | "PRESERVED";
-export type AttachedDiskDiskInterfaceEnum =
-  | "DISK_INTERFACE_UNSPECIFIED"
-  | "SCSI"
-  | "NVME"
-  | "NVDIMM"
-  | "ISCSI";
 /** Specifies the parameters to initialize this disk. */
 export interface InitializeParams {
-  /** Optional. Specifies the disk name. If not specified, the default is to use the name of the instance. */
-  diskName?: string | undefined;
   /** Optional. URL of the zone where the disk should be created. Required for each regional disk associated with the instance. */
   replicaZones?: StringList | undefined;
+  /** Optional. Specifies the disk name. If not specified, the default is to use the name of the instance. */
+  diskName?: string | undefined;
 }
 export type AttachedDiskDiskTypeDeprecatedEnum = "DISK_TYPE_UNSPECIFIED" | "SCRATCH" | "PERSISTENT";
-export type AttachedDiskTypeEnum = "DISK_TYPE_UNSPECIFIED" | "SCRATCH" | "PERSISTENT";
 /** A customer-supplied encryption key. */
 export interface CustomerEncryptionKey {
-  /** Optional. Specifies a 256-bit customer-supplied encryption key. */
-  rawKey?: string | undefined;
-  /** Optional. The name of the encryption key that is stored in Google Cloud KMS. */
-  kmsKeyName?: string | undefined;
   /** Optional. The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used. */
   kmsKeyServiceAccount?: string | undefined;
+  /** Optional. The name of the encryption key that is stored in Google Cloud KMS. */
+  kmsKeyName?: string | undefined;
   /** Optional. RSA-wrapped 2048-bit customer-supplied encryption key to either encrypt or decrypt this resource. */
   rsaEncryptedKey?: string | undefined;
+  /** Optional. Specifies a 256-bit customer-supplied encryption key. */
+  rawKey?: string | undefined;
 }
+export type AttachedDiskTypeEnum = "DISK_TYPE_UNSPECIFIED" | "SCRATCH" | "PERSISTENT";
 export type GuestOsFeatureTypeEnum =
   | "FEATURE_TYPE_UNSPECIFIED"
   | "VIRTIO_SCSI_MULTIQUEUE"
@@ -1283,352 +1302,333 @@ export interface GuestOsFeature {
 }
 export type GuestOsFeatureList = Array<GuestOsFeature>;
 export type AttachedDiskModeEnum = "DISK_MODE_UNSPECIFIED" | "READ_WRITE" | "READ_ONLY" | "LOCKED";
+export type AttachedDiskDiskInterfaceEnum =
+  | "DISK_INTERFACE_UNSPECIFIED"
+  | "SCSI"
+  | "NVME"
+  | "NVDIMM"
+  | "ISCSI";
 /** An instance-attached disk resource. */
 export interface AttachedDisk {
-  /** Optional. Specifies a valid partial or full URL to an existing Persistent Disk resource. */
-  source?: string | undefined;
   /** Optional. Output only. The state of the disk. */
   savedState?: AttachedDiskSavedStateEnum | (string & {}) | undefined;
-  /** Optional. This is used as an identifier for the disks. This is the unique name has to provided to modify disk parameters like disk_name and replica_zones (in case of RePDs) */
-  deviceName?: string | undefined;
-  /** Optional. Specifies the disk interface to use for attaching this disk. */
-  diskInterface?: AttachedDiskDiskInterfaceEnum | (string & {}) | undefined;
-  /** Optional. The size of the disk in GB. */
-  diskSizeGb?: string | undefined;
-  /** Optional. Specifies whether the disk will be auto-deleted when the instance is deleted (but not when the disk is detached from the instance). */
-  autoDelete?: boolean | undefined;
-  /** Optional. Indicates that this is a boot disk. The virtual machine will use the first partition of the disk for its root filesystem. */
-  boot?: boolean | undefined;
   /** Optional. Specifies the parameters to initialize this disk. */
   initializeParams?: InitializeParams | undefined;
-  /** Optional. A zero-based index to this disk, where 0 is reserved for the boot disk. */
-  index?: string | undefined;
   /** Specifies the type of the disk. */
   diskTypeDeprecated?: AttachedDiskDiskTypeDeprecatedEnum | (string & {}) | undefined;
-  /** Optional. Output only. The URI of the disk type resource. For example: projects/project/zones/zone/diskTypes/pd-standard or pd-ssd */
-  diskType?: string | undefined;
+  /** Optional. Encrypts or decrypts a disk using a customer-supplied encryption key. */
+  diskEncryptionKey?: CustomerEncryptionKey | undefined;
+  /** Optional. Specifies a valid partial or full URL to an existing Persistent Disk resource. */
+  source?: string | undefined;
   /** Optional. Any valid publicly visible licenses. */
   license?: StringList | undefined;
   /** Optional. Specifies the type of the disk. */
   type?: AttachedDiskTypeEnum | (string & {}) | undefined;
-  /** Optional. Type of the resource. */
-  kind?: string | undefined;
-  /** Optional. Encrypts or decrypts a disk using a customer-supplied encryption key. */
-  diskEncryptionKey?: CustomerEncryptionKey | undefined;
   /** Optional. A list of features to enable on the guest operating system. Applicable only for bootable images. */
   guestOsFeature?: GuestOsFeatureList | undefined;
+  /** Optional. Output only. The URI of the disk type resource. For example: projects/project/zones/zone/diskTypes/pd-standard or pd-ssd */
+  diskType?: string | undefined;
   /** Optional. The mode in which to attach this disk. */
   mode?: AttachedDiskModeEnum | (string & {}) | undefined;
+  /** Optional. Specifies the disk interface to use for attaching this disk. */
+  diskInterface?: AttachedDiskDiskInterfaceEnum | (string & {}) | undefined;
+  /** Optional. Specifies whether the disk will be auto-deleted when the instance is deleted (but not when the disk is detached from the instance). */
+  autoDelete?: boolean | undefined;
+  /** Optional. The size of the disk in GB. */
+  diskSizeGb?: string | undefined;
+  /** Optional. Type of the resource. */
+  kind?: string | undefined;
+  /** Optional. Indicates that this is a boot disk. The virtual machine will use the first partition of the disk for its root filesystem. */
+  boot?: boolean | undefined;
+  /** Optional. This is used as an identifier for the disks. This is the unique name has to provided to modify disk parameters like disk_name and replica_zones (in case of RePDs) */
+  deviceName?: string | undefined;
+  /** Optional. A zero-based index to this disk, where 0 is reserved for the boot disk. */
+  index?: string | undefined;
 }
 export type AttachedDiskList = Array<AttachedDisk>;
-/** An alias IP range attached to an instance's network interface. */
-export interface AliasIpRange {
-  /** Optional. The IP alias ranges to allocate for this interface. */
-  ipCidrRange?: string | undefined;
-  /** Optional. The name of a subnetwork secondary IP range from which to allocate an IP alias range. If not specified, the primary range of the subnetwork is used. */
-  subnetworkRangeName?: string | undefined;
+/** A key/value pair to be used for storing metadata. */
+export interface Entry {
+  /** Optional. Key for the metadata entry. */
+  key?: string | undefined;
+  /** Optional. Value for the metadata entry. These are free-form strings, and only have meaning as interpreted by the image running in the instance. The only restriction placed on values is that their size must be less than or equal to 262144 bytes (256 KiB). */
+  value?: string | undefined;
 }
-export type AliasIpRangeList = Array<AliasIpRange>;
+export type EntryList = Array<Entry>;
+/** A metadata key/value entry. */
+export interface Metadata {
+  /** Optional. Array of key/value pairs. The total size of all keys and values must be less than 512 KB. */
+  items?: EntryList | undefined;
+}
+/** A service account. */
+export interface ServiceAccount {
+  /** Optional. The list of scopes to be made available for this service account. */
+  scopes?: StringList | undefined;
+  /** Optional. Email address of the service account. */
+  email?: string | undefined;
+}
+export type ServiceAccountList = Array<ServiceAccount>;
 export type NetworkInterfaceIpv6AccessTypeEnum =
   | "UNSPECIFIED_IPV6_ACCESS_TYPE"
   | "INTERNAL"
   | "EXTERNAL";
+export type NetworkInterfaceNicTypeEnum = "NIC_TYPE_UNSPECIFIED" | "VIRTIO_NET" | "GVNIC";
+/** An alias IP range attached to an instance's network interface. */
+export interface AliasIpRange {
+  /** Optional. The name of a subnetwork secondary IP range from which to allocate an IP alias range. If not specified, the primary range of the subnetwork is used. */
+  subnetworkRangeName?: string | undefined;
+  /** Optional. The IP alias ranges to allocate for this interface. */
+  ipCidrRange?: string | undefined;
+}
+export type AliasIpRangeList = Array<AliasIpRange>;
+export type NetworkInterfaceStackTypeEnum = "STACK_TYPE_UNSPECIFIED" | "IPV4_ONLY" | "IPV4_IPV6";
 export type AccessConfigTypeEnum = "ACCESS_TYPE_UNSPECIFIED" | "ONE_TO_ONE_NAT" | "DIRECT_IPV6";
 export type AccessConfigNetworkTierEnum = "NETWORK_TIER_UNSPECIFIED" | "PREMIUM" | "STANDARD";
 /** An access configuration attached to an instance's network interface. Only one access config per instance is supported. */
 export interface AccessConfig {
-  /** Optional. The external IPv6 address of this access configuration. */
-  externalIpv6?: string | undefined;
-  /** Optional. Specifies whether a public DNS 'PTR' record should be created to map the external IP address of the instance to a DNS domain name. */
-  setPublicPtr?: boolean | undefined;
   /** Optional. The name of this access configuration. */
   name?: string | undefined;
-  /** Optional. The DNS domain name for the public PTR record. */
-  publicPtrDomainName?: string | undefined;
-  /** Optional. The external IP address of this access configuration. */
-  natIP?: string | undefined;
   /** Optional. The prefix length of the external IPv6 range. */
   externalIpv6PrefixLength?: number | undefined;
+  /** Optional. The external IP address of this access configuration. */
+  natIP?: string | undefined;
+  /** Optional. Specifies whether a public DNS 'PTR' record should be created to map the external IP address of the instance to a DNS domain name. */
+  setPublicPtr?: boolean | undefined;
   /** Optional. In accessConfigs (IPv4), the default and only option is ONE_TO_ONE_NAT. In ipv6AccessConfigs, the default and only option is DIRECT_IPV6. */
   type?: AccessConfigTypeEnum | (string & {}) | undefined;
+  /** Optional. The external IPv6 address of this access configuration. */
+  externalIpv6?: string | undefined;
+  /** Optional. The DNS domain name for the public PTR record. */
+  publicPtrDomainName?: string | undefined;
   /** Optional. This signifies the networking tier used for configuring this access */
   networkTier?: AccessConfigNetworkTierEnum | (string & {}) | undefined;
 }
 export type AccessConfigList = Array<AccessConfig>;
-export type NetworkInterfaceNicTypeEnum = "NIC_TYPE_UNSPECIFIED" | "VIRTIO_NET" | "GVNIC";
-export type NetworkInterfaceStackTypeEnum = "STACK_TYPE_UNSPECIFIED" | "IPV4_ONLY" | "IPV4_IPV6";
 /** A network interface resource attached to an instance. s */
 export interface NetworkInterface {
-  /** Optional. An array of alias IP ranges for this network interface. You can only specify this field for network interfaces in VPC networks. */
-  aliasIpRanges?: AliasIpRangeList | undefined;
-  /** Optional. The prefix length of the primary internal IPv6 range. */
-  internalIpv6PrefixLength?: number | undefined;
   /** Optional. [Output Only] One of EXTERNAL, INTERNAL to indicate whether the IP can be accessed from the Internet. This field is always inherited from its subnetwork. */
   ipv6AccessType?: NetworkInterfaceIpv6AccessTypeEnum | (string & {}) | undefined;
   /** Optional. An IPv6 internal network address for this network interface. To use a static internal IP address, it must be unused and in the same region as the instance's zone. If not specified, Google Cloud will automatically assign an internal IPv6 address from the instance's subnetwork. */
   ipv6Address?: string | undefined;
-  /** Optional. An IPv4 internal IP address to assign to the instance for this network interface. If not specified by the user, an unused internal IP is assigned by the system. */
-  networkIP?: string | undefined;
-  /** Optional. The networking queue count that's specified by users for the network interface. Both Rx and Tx queues will be set to this number. It'll be empty if not specified by the users. */
-  queueCount?: number | undefined;
-  /** Optional. An array of IPv6 access configurations for this interface. Currently, only one IPv6 access config, DIRECT_IPV6, is supported. If there is no ipv6AccessConfig specified, then this instance will have no external IPv6 Internet access. */
-  ipv6AccessConfigs?: AccessConfigList | undefined;
-  /** Optional. The URL of the network attachment that this interface should connect to in the following format: projects/{project_number}/regions/{region_name}/networkAttachments/{network_attachment_name}. */
-  networkAttachment?: string | undefined;
-  /** Output only. [Output Only] The name of the network interface, which is generated by the server. */
-  name?: string | undefined;
-  /** Optional. URL of the VPC network resource for this instance. */
-  network?: string | undefined;
-  /** Optional. An array of configurations for this interface. Currently, only one access config,ONE_TO_ONE_NAT is supported. If there are no accessConfigs specified, then this instance will have no external internet access. */
-  accessConfigs?: AccessConfigList | undefined;
-  /** Optional. The URL of the Subnetwork resource for this instance. */
-  subnetwork?: string | undefined;
   /** Optional. The type of vNIC to be used on this interface. This may be gVNIC or VirtioNet. */
   nicType?: NetworkInterfaceNicTypeEnum | (string & {}) | undefined;
+  /** Optional. An array of alias IP ranges for this network interface. You can only specify this field for network interfaces in VPC networks. */
+  aliasIpRanges?: AliasIpRangeList | undefined;
   /** The stack type for this network interface. */
   stackType?: NetworkInterfaceStackTypeEnum | (string & {}) | undefined;
+  /** Optional. An array of IPv6 access configurations for this interface. Currently, only one IPv6 access config, DIRECT_IPV6, is supported. If there is no ipv6AccessConfig specified, then this instance will have no external IPv6 Internet access. */
+  ipv6AccessConfigs?: AccessConfigList | undefined;
+  /** Output only. [Output Only] The name of the network interface, which is generated by the server. */
+  name?: string | undefined;
+  /** Optional. The networking queue count that's specified by users for the network interface. Both Rx and Tx queues will be set to this number. It'll be empty if not specified by the users. */
+  queueCount?: number | undefined;
+  /** Optional. The URL of the network attachment that this interface should connect to in the following format: projects/{project_number}/regions/{region_name}/networkAttachments/{network_attachment_name}. */
+  networkAttachment?: string | undefined;
+  /** Optional. URL of the VPC network resource for this instance. */
+  network?: string | undefined;
+  /** Optional. The prefix length of the primary internal IPv6 range. */
+  internalIpv6PrefixLength?: number | undefined;
+  /** Optional. The URL of the Subnetwork resource for this instance. */
+  subnetwork?: string | undefined;
+  /** Optional. An array of configurations for this interface. Currently, only one access config,ONE_TO_ONE_NAT is supported. If there are no accessConfigs specified, then this instance will have no external internet access. */
+  accessConfigs?: AccessConfigList | undefined;
+  /** Optional. An IPv4 internal IP address to assign to the instance for this network interface. If not specified by the user, an unused internal IP is assigned by the system. */
+  networkIP?: string | undefined;
 }
 export type NetworkInterfaceList = Array<NetworkInterface>;
 /** ComputeInstanceBackupProperties represents Compute Engine instance backup properties. */
 export interface ComputeInstanceBackupProperties {
+  /** The machine type to use for instances that are created from these properties. */
+  machineType?: string | undefined;
+  /** A list of guest accelerator cards' type and count to use for instances created from these properties. */
+  guestAccelerator?: AcceleratorConfigList | undefined;
+  /** Enables instances created based on these properties to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify `true`. If unsure, leave this set to `false`. See the https://cloud.google.com/vpc/docs/using-routes#canipforward documentation for more information. */
+  canIpForward?: boolean | undefined;
+  /** An optional text description for the instances that are created from these properties. */
+  description?: string | undefined;
+  /** Specifies the scheduling options for the instances that are created from these properties. */
+  scheduling?: Scheduling | undefined;
+  /** A list of tags to apply to the instances that are created from these properties. The tags identify valid sources or targets for network firewalls. The setTags method can modify this list of tags. Each tag within the list must comply with RFC1035 (https://www.ietf.org/rfc/rfc1035.txt). */
+  tags?: Tags | undefined;
   /** KeyRevocationActionType of the instance. Supported options are "STOP" and "NONE". The default value is "NONE" if it is not specified. */
   keyRevocationActionType?:
     | ComputeInstanceBackupPropertiesKeyRevocationActionTypeEnum
     | (string & {})
     | undefined;
-  /** Enables instances created based on these properties to send packets with source IP addresses other than their own and receive packets with destination IP addresses other than their own. If these instances will be used as an IP gateway or it will be set as the next-hop in a Route resource, specify `true`. If unsure, leave this set to `false`. See the https://cloud.google.com/vpc/docs/using-routes#canipforward documentation for more information. */
-  canIpForward?: boolean | undefined;
-  /** Specifies the scheduling options for the instances that are created from these properties. */
-  scheduling?: Scheduling | undefined;
-  /** The source instance used to create this backup. This can be a partial or full URL to the resource. For example, the following are valid values: -https://www.googleapis.com/compute/v1/projects/project/zones/zone/instances/instance -projects/project/zones/zone/instances/instance */
-  sourceInstance?: string | undefined;
-  /** A list of service accounts with specified scopes. Access tokens for these service accounts are available to the instances that are created from these properties. Use metadata queries to obtain the access tokens for these instances. */
-  serviceAccount?: ServiceAccountList | undefined;
-  /** The metadata key/value pairs to assign to instances that are created from these properties. These pairs can consist of custom metadata or predefined keys. See https://cloud.google.com/compute/docs/metadata/overview for more information. */
-  metadata?: Metadata | undefined;
-  /** An optional text description for the instances that are created from these properties. */
-  description?: string | undefined;
-  /** Labels to apply to instances that are created from these properties. */
-  labels?: StringMap | undefined;
-  /** Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. */
-  guestFlush?: boolean | undefined;
-  /** A list of tags to apply to the instances that are created from these properties. The tags identify valid sources or targets for network firewalls. The setTags method can modify this list of tags. Each tag within the list must comply with RFC1035 (https://www.ietf.org/rfc/rfc1035.txt). */
-  tags?: Tags | undefined;
-  /** A list of guest accelerator cards' type and count to use for instances created from these properties. */
-  guestAccelerator?: AcceleratorConfigList | undefined;
   /** An array of disks that are associated with the instances that are created from these properties. */
   disk?: AttachedDiskList | undefined;
-  /** An array of network access configurations for this interface. */
-  networkInterface?: NetworkInterfaceList | undefined;
-  /** The machine type to use for instances that are created from these properties. */
-  machineType?: string | undefined;
+  /** The source instance used to create this backup. This can be a partial or full URL to the resource. For example, the following are valid values: -https://www.googleapis.com/compute/v1/projects/project/zones/zone/instances/instance -projects/project/zones/zone/instances/instance */
+  sourceInstance?: string | undefined;
+  /** Labels to apply to instances that are created from these properties. */
+  labels?: StringMap | undefined;
+  /** The metadata key/value pairs to assign to instances that are created from these properties. These pairs can consist of custom metadata or predefined keys. See https://cloud.google.com/compute/docs/metadata/overview for more information. */
+  metadata?: Metadata | undefined;
   /** Minimum cpu/platform to be used by instances. The instance may be scheduled on the specified or newer cpu/platform. Applicable values are the friendly names of CPU platforms, such as `minCpuPlatform: Intel Haswell` or `minCpuPlatform: Intel Sandy Bridge`. For more information, read https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform. */
   minCpuPlatform?: string | undefined;
-}
-export type DiskBackupPropertiesArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86_64" | "ARM64";
-/** DiskBackupProperties represents the properties of a Disk backup. */
-export interface DiskBackupProperties {
-  /** The storage pool of the source disk. */
-  storagePool?: string | undefined;
-  /** Size(in GB) of the source disk. */
-  sizeGb?: string | undefined;
-  /** The architecture of the source disk. Valid values are ARM64 or X86_64. */
-  architecture?: DiskBackupPropertiesArchitectureEnum | (string & {}) | undefined;
-  /** The URL of the Zones where the source disk should be replicated. */
-  replicaZones?: StringList | undefined;
-  /** Indicates whether the source disk is using confidential compute mode. */
-  enableConfidentialCompute?: boolean | undefined;
-  /** Optional. Defines if the guest flush is enabled for the source disk. Default value is false. */
+  /** A list of service accounts with specified scopes. Access tokens for these service accounts are available to the instances that are created from these properties. Use metadata queries to obtain the access tokens for these instances. */
+  serviceAccount?: ServiceAccountList | undefined;
+  /** Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false. */
   guestFlush?: boolean | undefined;
-  /** A description of the source disk. */
-  description?: string | undefined;
-  /** A list of publicly available licenses that are applicable to this backup. This is applicable if the original image had licenses attached, e.g. Windows image. */
-  licenses?: StringList | undefined;
-  /** The URL of the type of the disk. */
-  type?: string | undefined;
-  /** The URL of the Zone where the source disk. */
-  zone?: string | undefined;
-  /** The physical block size of the source disk. */
-  physicalBlockSizeBytes?: string | undefined;
-  /** The number of throughput provisioned for the source disk. */
-  provisionedThroughput?: string | undefined;
-  /** Region and zone are mutually exclusive fields. The URL of the region of the source disk. */
-  region?: string | undefined;
-  /** The source disk used to create this backup. */
-  sourceDisk?: string | undefined;
-  /** The access mode of the source disk. */
-  accessMode?: string | undefined;
-  /** The number of IOPS provisioned for the source disk. */
-  provisionedIops?: string | undefined;
-  /** The labels of the source disk. */
-  labels?: StringMap | undefined;
-  /** A list of guest OS features that are applicable to this backup. */
-  guestOsFeature?: GuestOsFeatureList | undefined;
+  /** An array of network access configurations for this interface. */
+  networkInterface?: NetworkInterfaceList | undefined;
 }
-/** BackupApplianceLockInfo contains metadata about the backupappliance that created the lock. */
-export interface BackupApplianceLockInfo {
-  /** Required. The reason for the lock: e.g. MOUNT/RESTORE/BACKUP/etc. The value of this string is only meaningful to the client and it is not interpreted by the BackupVault service. */
-  lockReason?: string | undefined;
-  /** Required. The name of the backup/recovery appliance that created this lock. */
-  backupApplianceName?: string | undefined;
-  /** Required. The ID of the backup/recovery appliance that created this lock. */
-  backupApplianceId?: string | undefined;
-  /** The SLA on the backup/recovery appliance that owns the lock. */
-  slaId?: string | undefined;
-  /** The image name that depends on this Backup. */
-  backupImage?: string | undefined;
-  /** The job name on the backup/recovery appliance that created this lock. */
-  jobName?: string | undefined;
-}
-/** ServiceLockInfo represents the details of a lock taken by the service on a Backup resource. */
-export interface ServiceLockInfo {
-  /** Output only. The name of the operation that created this lock. The lock will automatically be released when the operation completes. */
-  operation?: string | undefined;
-}
-/** BackupLock represents a single lock on a Backup resource. An unexpired lock on a Backup prevents the Backup from being deleted. */
-export interface BackupLock {
-  /** Required. The time after which this lock is not considered valid and will no longer protect the Backup from deletion. */
-  lockUntilTime?: string | undefined;
-  /** If the client is a backup and recovery appliance, this contains metadata about why the lock exists. */
-  backupApplianceLockInfo?: BackupApplianceLockInfo | undefined;
-  /** Output only. Contains metadata about the lock exist for Google Cloud native backups. */
-  serviceLockInfo?: ServiceLockInfo | undefined;
-}
-export type BackupLockList = Array<BackupLock>;
 /** GCPBackupPlanInfo captures the plan configuration details of Google Cloud resources at the time of backup. */
 export interface GCPBackupPlanInfo {
   /** Resource name of the backup plan revision which triggered this backup in case of scheduled backup or used for on demand backup. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId}/revisions/{revisionId} */
   backupPlanRevisionName?: string | undefined;
-  /** The user friendly id of the backup plan revision which triggered this backup in case of scheduled backup or used for on demand backup. */
-  backupPlanRevisionId?: string | undefined;
-  /** The rule id of the backup plan which triggered this backup in case of scheduled backup or used for */
-  backupPlanRuleId?: string | undefined;
   /** Resource name of backup plan by which workload is protected at the time of the backup. Format: projects/{project}/locations/{location}/backupPlans/{backupPlanId} */
   backupPlan?: string | undefined;
+  /** The rule id of the backup plan which triggered this backup in case of scheduled backup or used for */
+  backupPlanRuleId?: string | undefined;
+  /** The user friendly id of the backup plan revision which triggered this backup in case of scheduled backup or used for on demand backup. */
+  backupPlanRevisionId?: string | undefined;
 }
+export type BackupStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "ERROR"
+  | "UPLOADING";
 /** BackupApplianceBackupProperties represents BackupDR backup appliance's properties. */
 export interface BackupApplianceBackupProperties {
+  /** Output only. The numeric generation ID of the backup (monotonically increasing). */
+  generationId?: number | undefined;
   /** Output only. The time when this backup object was finalized (if none, backup is not finalized). */
   finalizeTime?: string | undefined;
   /** Optional. The latest timestamp of data available in this Backup. */
   recoveryRangeEndTime?: string | undefined;
-  /** Output only. The numeric generation ID of the backup (monotonically increasing). */
-  generationId?: number | undefined;
   /** Optional. The earliest timestamp of data available in this Backup. */
   recoveryRangeStartTime?: string | undefined;
 }
-/** CloudSqlInstanceBackupProperties represents Cloud SQL Instance Backup properties. */
-export interface CloudSqlInstanceBackupProperties {
-  /** Output only. The instance delete timestamp. */
-  instanceDeleteTime?: string | undefined;
-  /** Output only. The instance creation timestamp. */
-  instanceCreateTime?: string | undefined;
-  /** Output only. The installed database version of the Cloud SQL instance when the backup was taken. */
-  databaseInstalledVersion?: string | undefined;
-  /** Output only. Whether the backup is a final backup. */
-  finalBackup?: boolean | undefined;
-  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
-  instanceTier?: string | undefined;
-  /** Output only. The source instance of the backup. Format: projects/{project}/instances/{instance} */
-  sourceInstance?: string | undefined;
+export type BackupBackupRetentionInheritanceEnum =
+  | "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"
+  | "INHERIT_VAULT_RETENTION"
+  | "MATCH_BACKUP_EXPIRE_TIME";
+/** Minimum details to identify a Google Cloud resource for a backup. */
+export interface BackupGcpResource {
+  /** Name of the Google Cloud resource. */
+  gcpResourcename?: string | undefined;
+  /** Type of the resource. Use the Unified Resource Type, eg. compute.googleapis.com/Instance. */
+  type?: string | undefined;
+  /** Location of the resource: //"global"/"unspecified". */
+  location?: string | undefined;
+}
+export type VerificationSummaryLastVerificationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "FAILED";
+/** VerificationSummary contains the status and timestamp of the latest Automated Verification test. */
+export interface VerificationSummary {
+  /** Output only. The state of the last verification. */
+  lastVerificationState?: VerificationSummaryLastVerificationStateEnum | (string & {}) | undefined;
+  /** Output only. The last verification execution. */
+  lastVerificationExecution?: string | undefined;
+  /** Output only. The time when the backup was last verified. */
+  lastVerificationTime?: string | undefined;
 }
 /** NetAppVolumeBackupProperties represents NetApp Volume backup properties in Backup. . */
 export interface NetAppVolumeBackupProperties {
   /** Output only. The source volume of the Backup. */
   sourceResource?: string | undefined;
 }
-export type BackupBackupRetentionInheritanceEnum =
-  | "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED"
-  | "INHERIT_VAULT_RETENTION"
-  | "MATCH_BACKUP_EXPIRE_TIME";
-/** AlloyDbClusterBackupProperties represents AlloyDB cluster backup properties. . */
-export interface AlloyDbClusterBackupProperties {
-  /** Output only. The PostgreSQL major version of the AlloyDB cluster when the backup was taken. */
-  databaseVersion?: string | undefined;
-  /** An optional text description for the backup. */
-  description?: string | undefined;
-  /** Output only. Storage usage of this particular backup */
-  storedBytes?: string | undefined;
-  /** Output only. The chain id of this backup. Backups belonging to the same chain are sharing the same chain id. This property is calculated and maintained by BackupDR. */
-  chainId?: string | undefined;
-}
-/** FilestoreInstanceBackupProperties represents the properties of a Filestore instance that are backed up by the datasource. . */
-export interface FilestoreInstanceBackupProperties {
-  /** Output only. The source instance of the backup. */
-  sourceInstance?: string | undefined;
-}
-export type BackupBackupTypeEnum =
-  | "BACKUP_TYPE_UNSPECIFIED"
-  | "SCHEDULED"
-  | "ON_DEMAND"
-  | "ON_DEMAND_OPERATIONAL";
-/** Minimum details to identify a Google Cloud resource for a backup. */
-export interface BackupGcpResource {
-  /** Location of the resource: //"global"/"unspecified". */
-  location?: string | undefined;
-  /** Type of the resource. Use the Unified Resource Type, eg. compute.googleapis.com/Instance. */
+export type DiskBackupPropertiesArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86_64" | "ARM64";
+/** DiskBackupProperties represents the properties of a Disk backup. */
+export interface DiskBackupProperties {
+  /** The source disk used to create this backup. */
+  sourceDisk?: string | undefined;
+  /** Size(in GB) of the source disk. */
+  sizeGb?: string | undefined;
+  /** Optional. Defines if the guest flush is enabled for the source disk. Default value is false. */
+  guestFlush?: boolean | undefined;
+  /** The URL of the Zone where the source disk. */
+  zone?: string | undefined;
+  /** A list of guest OS features that are applicable to this backup. */
+  guestOsFeature?: GuestOsFeatureList | undefined;
+  /** The storage pool of the source disk. */
+  storagePool?: string | undefined;
+  /** The URL of the type of the disk. */
   type?: string | undefined;
-  /** Name of the Google Cloud resource. */
-  gcpResourcename?: string | undefined;
+  /** The access mode of the source disk. */
+  accessMode?: string | undefined;
+  /** The labels of the source disk. */
+  labels?: StringMap | undefined;
+  /** The URL of the Zones where the source disk should be replicated. */
+  replicaZones?: StringList | undefined;
+  /** Indicates whether the source disk is using confidential compute mode. */
+  enableConfidentialCompute?: boolean | undefined;
+  /** A list of publicly available licenses that are applicable to this backup. This is applicable if the original image had licenses attached, e.g. Windows image. */
+  licenses?: StringList | undefined;
+  /** The number of IOPS provisioned for the source disk. */
+  provisionedIops?: string | undefined;
+  /** The physical block size of the source disk. */
+  physicalBlockSizeBytes?: string | undefined;
+  /** Region and zone are mutually exclusive fields. The URL of the region of the source disk. */
+  region?: string | undefined;
+  /** The number of throughput provisioned for the source disk. */
+  provisionedThroughput?: string | undefined;
+  /** The architecture of the source disk. Valid values are ARM64 or X86_64. */
+  architecture?: DiskBackupPropertiesArchitectureEnum | (string & {}) | undefined;
+  /** A description of the source disk. */
+  description?: string | undefined;
 }
 /** Message describing a Backup object. */
 export interface Backup {
-  /** Output only. The Backup resource instance state. */
-  state?: BackupStateEnum | (string & {}) | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. The restore verification status of the backup. */
-  verificationSummary?: VerificationSummary | undefined;
-  /** Output only. Compute Engine specific backup properties. */
-  computeInstanceBackupProperties?: ComputeInstanceBackupProperties | undefined;
-  /** Output only. source resource size in bytes at the time of the backup. */
-  resourceSizeBytes?: string | undefined;
-  /** Output only. Disk specific backup properties. */
-  diskBackupProperties?: DiskBackupProperties | undefined;
-  /** Optional. The list of BackupLocks taken by the accessor Backup Appliance. */
-  backupApplianceLocks?: BackupLockList | undefined;
-  /** Output only. The time when the instance was updated. */
-  updateTime?: string | undefined;
-  /** Optional. When this backup is automatically expired. */
-  expireTime?: string | undefined;
+  /** Output only. Filestore specific backup properties. */
+  filestoreInstanceBackupProperties?: FilestoreInstanceBackupProperties | undefined;
   /** Output only. The point in time when this backup was captured from the source. */
   consistencyTime?: string | undefined;
-  /** Output only. Configuration for a Google Cloud resource. */
-  gcpBackupPlanInfo?: GCPBackupPlanInfo | undefined;
-  /** Optional. Output only. The list of KMS key versions used to encrypt the backup. */
-  kmsKeyVersions?: StringList | undefined;
-  /** Output only. Backup Appliance specific backup properties. */
-  backupApplianceBackupProperties?: BackupApplianceBackupProperties | undefined;
-  /** Optional. Resource labels to represent user provided metadata. No labels currently defined. */
-  labels?: StringMap | undefined;
   /** Output only. Cloud SQL specific backup properties. */
   cloudSqlInstanceBackupProperties?: CloudSqlInstanceBackupProperties | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Type of the backup, unspecified, scheduled or ondemand. */
+  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
+  /** Optional. Output only. The list of KMS key versions used to encrypt the backup. */
+  kmsKeyVersions?: StringList | undefined;
+  /** Output only. AlloyDB specific backup properties. */
+  alloyDbBackupProperties?: AlloyDbClusterBackupProperties | undefined;
+  /** Output only. The list of BackupLocks taken by the service to prevent the deletion of the backup. */
+  serviceLocks?: BackupLockList | undefined;
+  /** Output only. Compute Engine specific backup properties. */
+  computeInstanceBackupProperties?: ComputeInstanceBackupProperties | undefined;
+  /** Optional. The list of BackupLocks taken by the accessor Backup Appliance. */
+  backupApplianceLocks?: BackupLockList | undefined;
+  /** Optional. When this backup is automatically expired. */
+  expireTime?: string | undefined;
+  /** Output only. Configuration for a Google Cloud resource. */
+  gcpBackupPlanInfo?: GCPBackupPlanInfo | undefined;
+  /** Output only. The time when the instance was updated. */
+  updateTime?: string | undefined;
+  /** Output only. The Backup resource instance state. */
+  state?: BackupStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier. Name of the backup to create. It must have the format`"projects//locations//backupVaults//dataSources/{datasource}/backups/{backup}"`. `{backup}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the datasource. */
+  name?: string | undefined;
+  /** Optional. Resource labels to represent user provided metadata. No labels currently defined. */
+  labels?: StringMap | undefined;
+  /** Output only. Backup Appliance specific backup properties. */
+  backupApplianceBackupProperties?: BackupApplianceBackupProperties | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. Setting for how the enforced retention end time is inherited. This value is copied from this backup's BackupVault. */
+  backupRetentionInheritance?: BackupBackupRetentionInheritanceEnum | (string & {}) | undefined;
+  /** Output only. The description of the Backup instance (2048 characters or less). */
+  description?: string | undefined;
+  /** Output only. Unique identifier of the GCP resource that is being backed up. */
+  gcpResource?: BackupGcpResource | undefined;
   /** Optional. The backup can not be deleted before this time. */
   enforcedRetentionEndTime?: string | undefined;
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
+  /** Output only. source resource size in bytes at the time of the backup. */
+  resourceSizeBytes?: string | undefined;
+  /** Output only. The restore verification status of the backup. */
+  verificationSummary?: VerificationSummary | undefined;
   /** Output only. NetApp Volume specific backup properties. */
   netappVolumeBackupProperties?: NetAppVolumeBackupProperties | undefined;
-  /** Output only. Setting for how the enforced retention end time is inherited. This value is copied from this backup's BackupVault. */
-  backupRetentionInheritance?: BackupBackupRetentionInheritanceEnum | (string & {}) | undefined;
-  /** Output only. AlloyDB specific backup properties. */
-  alloyDbBackupProperties?: AlloyDbClusterBackupProperties | undefined;
+  /** Output only. Disk specific backup properties. */
+  diskBackupProperties?: DiskBackupProperties | undefined;
   /** Optional. Server specified ETag to prevent updates from overwriting each other. */
   etag?: string | undefined;
-  /** Output only. Filestore specific backup properties. */
-  filestoreInstanceBackupProperties?: FilestoreInstanceBackupProperties | undefined;
-  /** Output only. Type of the backup, unspecified, scheduled or ondemand. */
-  backupType?: BackupBackupTypeEnum | (string & {}) | undefined;
-  /** Output only. Unique identifier of the GCP resource that is being backed up. */
-  gcpResource?: BackupGcpResource | undefined;
-  /** Output only. Identifier. Name of the backup to create. It must have the format`"projects//locations//backupVaults//dataSources/{datasource}/backups/{backup}"`. `{backup}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the datasource. */
-  name?: string | undefined;
-  /** Output only. The description of the Backup instance (2048 characters or less). */
-  description?: string | undefined;
-  /** Output only. The list of BackupLocks taken by the service to prevent the deletion of the backup. */
-  serviceLocks?: BackupLockList | undefined;
 }
 export type BackupList = Array<Backup>;
 /** Response for the FetchBackupsForResourceType method. */
@@ -1639,43 +1639,18 @@ export interface FetchBackupsForResourceTypeResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchForResourceTypeProjectsLocationsDataSourceReferencesRequest {
-  /** Optional. A page token, received from a previous call of `FetchDataSourceReferencesForResourceType`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchDataSourceReferencesForResourceType` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The type of the Google Cloud resource. Ex: sql.googleapis.com/Instance */
-  resourceType?: string | undefined;
-  /** Optional. A filter expression that filters the results fetched in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. Supported fields: * data_source * data_source_gcp_resource_info.gcp_resourcename * data_source_backup_config_state * data_source_backup_count * data_source_backup_config_info.last_backup_state * data_source_gcp_resource_info.gcp_resourcename * data_source_gcp_resource_info.type * data_source_gcp_resource_info.location * data_source_gcp_resource_info.cloud_sql_instance_properties.instance_create_time */
-  filter?: string | undefined;
-  /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
-  orderBy?: string | undefined;
   /** Optional. The maximum number of DataSourceReferences to return. The service may return fewer than this value. If unspecified, at most 50 DataSourceReferences will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous call of `FetchDataSourceReferencesForResourceType`. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchDataSourceReferencesForResourceType` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * name */
+  orderBy?: string | undefined;
   /** Required. The parent resource name. Format: projects/{project}/locations/{location} */
   parent: string;
-}
-export type DataSourceBackupConfigInfoLastBackupStateEnum =
-  | "LAST_BACKUP_STATE_UNSPECIFIED"
-  | "FIRST_BACKUP_PENDING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "PERMISSION_DENIED";
-/** Information of backup configuration on the DataSource. */
-export interface DataSourceBackupConfigInfo {
-  /** Output only. The status of the last backup in this DataSource */
-  lastBackupState?: DataSourceBackupConfigInfoLastBackupStateEnum | undefined;
-  /** Output only. Timestamp of the last successful backup to this DataSource. */
-  lastSuccessfulBackupConsistencyTime?: string | undefined;
-}
-/** AlloyDBClusterDataSourceReferenceProperties represents the properties of an AlloyDB cluster that are stored in the DataSourceReference. */
-export interface AlloyDBClusterDataSourceReferenceProperties {
-  /** Output only. Name of the AlloyDB cluster backed up by the datasource. Format: projects/{project}/locations/{location}/clusters/{cluster} */
-  name?: string | undefined;
-}
-/** NetAppVolumeDataSourceReferenceProperties represents NetApp Volume properties stored in DataSourceReference. . */
-export interface NetAppVolumeDataSourceReferenceProperties {
-  /** Output only. The source volume represented by this DataSourceReference. */
-  sourceResource?: string | undefined;
-  /** Output only. The volume creation timestamp. */
-  sourceResourceCreateTime?: string | undefined;
+  /** Optional. A filter expression that filters the results fetched in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. Supported fields: * data_source * data_source_gcp_resource_info.gcp_resourcename * data_source_backup_config_state * data_source_backup_count * data_source_backup_config_info.last_backup_state * data_source_gcp_resource_info.gcp_resourcename * data_source_gcp_resource_info.type * data_source_gcp_resource_info.location * data_source_gcp_resource_info.cloud_sql_instance_properties.instance_create_time */
+  filter?: string | undefined;
+  /** Required. The type of the Google Cloud resource. Ex: sql.googleapis.com/Instance */
+  resourceType?: string | undefined;
 }
 /** FilestoreInstanceDataSourceReferenceProperties represents the properties of a Filestore resource that are stored in the DataSourceReference. . */
 export interface FilestoreInstanceDataSourceReferenceProperties {
@@ -1686,154 +1661,179 @@ export interface FilestoreInstanceDataSourceReferenceProperties {
 }
 /** CloudSqlInstanceDataSourceReferenceProperties represents the properties of a Cloud SQL resource that are stored in the DataSourceReference. */
 export interface CloudSqlInstanceDataSourceReferenceProperties {
-  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
-  instanceTier?: string | undefined;
   /** Output only. The installed database version of the Cloud SQL instance. */
   databaseInstalledVersion?: string | undefined;
+  /** Output only. Name of the Cloud SQL instance backed up by the datasource. Format: projects/{project}/instances/{instance} */
+  name?: string | undefined;
   /** Output only. The instance creation timestamp. */
   instanceCreateTime?: string | undefined;
-  /** Output only. Name of the Cloud SQL instance backed up by the datasource. Format: projects/{project}/instances/{instance} */
+  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
+  instanceTier?: string | undefined;
+}
+/** NetAppVolumeDataSourceReferenceProperties represents NetApp Volume properties stored in DataSourceReference. . */
+export interface NetAppVolumeDataSourceReferenceProperties {
+  /** Output only. The volume creation timestamp. */
+  sourceResourceCreateTime?: string | undefined;
+  /** Output only. The source volume represented by this DataSourceReference. */
+  sourceResource?: string | undefined;
+}
+/** AlloyDBClusterDataSourceReferenceProperties represents the properties of an AlloyDB cluster that are stored in the DataSourceReference. */
+export interface AlloyDBClusterDataSourceReferenceProperties {
+  /** Output only. Name of the AlloyDB cluster backed up by the datasource. Format: projects/{project}/locations/{location}/clusters/{cluster} */
   name?: string | undefined;
 }
 /** The Google Cloud resource that the DataSource is associated with. */
 export interface DataSourceGcpResourceInfo {
+  /** Output only. The type of the Google Cloud resource. Ex: compute.googleapis.com/Instance */
+  type?: string | undefined;
+  /** Output only. The properties of the Filestore instance. */
+  filestoreInstanceProperties?: FilestoreInstanceDataSourceReferenceProperties | undefined;
   /** Output only. The location of the Google Cloud resource. Ex: //"global"/"unspecified" */
   location?: string | undefined;
+  /** Output only. The properties of the Cloud SQL instance. */
+  cloudSqlInstanceProperties?: CloudSqlInstanceDataSourceReferenceProperties | undefined;
+  /** Output only. The properties of the NetApp volume. */
+  netappVolumeProperties?: NetAppVolumeDataSourceReferenceProperties | undefined;
   /** Output only. The properties of the AlloyDB cluster. */
   alloyDbClusterProperties?: AlloyDBClusterDataSourceReferenceProperties | undefined;
   /** Output only. The resource name of the Google Cloud resource. Ex: projects/{project}/zones/{zone}/instances/{instance} */
   gcpResourcename?: string | undefined;
-  /** Output only. The properties of the NetApp volume. */
-  netappVolumeProperties?: NetAppVolumeDataSourceReferenceProperties | undefined;
-  /** Output only. The properties of the Filestore instance. */
-  filestoreInstanceProperties?: FilestoreInstanceDataSourceReferenceProperties | undefined;
-  /** Output only. The properties of the Cloud SQL instance. */
-  cloudSqlInstanceProperties?: CloudSqlInstanceDataSourceReferenceProperties | undefined;
-  /** Output only. The type of the Google Cloud resource. Ex: compute.googleapis.com/Instance */
-  type?: string | undefined;
 }
 export type DataSourceReferenceDataSourceBackupConfigStateEnum =
   | "BACKUP_CONFIG_STATE_UNSPECIFIED"
   | "ACTIVE"
   | "PASSIVE"
   | "PAUSED";
+export type DataSourceBackupConfigInfoLastBackupStateEnum =
+  | "LAST_BACKUP_STATE_UNSPECIFIED"
+  | "FIRST_BACKUP_PENDING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "PERMISSION_DENIED";
+/** Information of backup configuration on the DataSource. */
+export interface DataSourceBackupConfigInfo {
+  /** Output only. Timestamp of the last successful backup to this DataSource. */
+  lastSuccessfulBackupConsistencyTime?: string | undefined;
+  /** Output only. The status of the last backup in this DataSource */
+  lastBackupState?: DataSourceBackupConfigInfoLastBackupStateEnum | undefined;
+}
 /** DataSourceReference is a reference to a DataSource resource. */
 export interface DataSourceReference {
-  /** Output only. The time when the DataSourceReference was created. */
-  createTime?: string | undefined;
-  /** Output only. Information of backup configuration on the DataSource. */
-  dataSourceBackupConfigInfo?: DataSourceBackupConfigInfo | undefined;
+  /** Output only. The resource name of the DataSource. Format: projects/{project}/locations/{location}/backupVaults/{backupVault}/dataSources/{dataSource} */
+  dataSource?: string | undefined;
   /** Output only. Total size of the storage used by all backup resources for the referenced datasource. */
   totalStoredBytes?: string | undefined;
   /** Output only. Number of backups in the DataSource. */
   dataSourceBackupCount?: string | undefined;
   /** Output only. The Google Cloud resource that the DataSource is associated with. */
   dataSourceGcpResourceInfo?: DataSourceGcpResourceInfo | undefined;
-  /** Identifier. The resource name of the DataSourceReference. Format: projects/{project}/locations/{location}/dataSourceReferences/{data_source_reference} */
-  name?: string | undefined;
-  /** Output only. The resource name of the DataSource. Format: projects/{project}/locations/{location}/backupVaults/{backupVault}/dataSources/{dataSource} */
-  dataSource?: string | undefined;
   /** Output only. The backup configuration state of the DataSource. */
   dataSourceBackupConfigState?: DataSourceReferenceDataSourceBackupConfigStateEnum | undefined;
+  /** Output only. Information of backup configuration on the DataSource. */
+  dataSourceBackupConfigInfo?: DataSourceBackupConfigInfo | undefined;
+  /** Output only. The time when the DataSourceReference was created. */
+  createTime?: string | undefined;
+  /** Identifier. The resource name of the DataSourceReference. Format: projects/{project}/locations/{location}/dataSourceReferences/{data_source_reference} */
+  name?: string | undefined;
 }
 export type DataSourceReferenceList = Array<DataSourceReference>;
 /** Response for the FetchDataSourceReferencesForResourceType method. */
 export interface FetchDataSourceReferencesForResourceTypeResponse {
-  /** The DataSourceReferences from the specified parent. */
-  dataSourceReferences?: DataSourceReferenceList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The DataSourceReferences from the specified parent. */
+  dataSourceReferences?: DataSourceReferenceList | undefined;
 }
 export interface FetchOrganizationsLocationsResourceBackupConfigsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
-  pageSize?: number | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Required. The project, folder or organization and location for which to retrieve resource backup configs. Format: 'projects/{project_id}/locations/{location}', 'folders/{folder_id}/locations/{location}', or 'organizations/{organization_id}/locations/{location}'. */
   parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
+  pageSize?: number | undefined;
 }
 export interface FetchProjectsLocationsResourceBackupConfigsRequest {
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Required. The project, folder or organization and location for which to retrieve resource backup configs. Format: 'projects/{project_id}/locations/{location}', 'folders/{folder_id}/locations/{location}', or 'organizations/{organization_id}/locations/{location}'. */
   parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-}
-export interface FetchUsableProjectsLocationsBackupVaultsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. The project and location for which to retrieve backupvault stores information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backupvault stores for all locations, use "-" for the '{location}' value. */
-  parent: string;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+}
+export interface FetchUsableProjectsLocationsBackupVaultsRequest {
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Required. The project and location for which to retrieve backupvault stores information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backupvault stores for all locations, use "-" for the '{location}' value. */
+  parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type BackupVaultList = Array<BackupVault>;
 /** Response message for fetching usable BackupVaults. */
 export interface FetchUsableBackupVaultsResponse {
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of BackupVault instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return backup vaults in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
   backupVaults?: BackupVaultList | undefined;
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
 }
 /** Message for finalizing a Backup. */
 export interface FinalizeBackupRequest {
-  /** Required. Resource ID of the Backup resource to be finalized. This must be the same backup_id that was used in the InitiateBackupRequest. */
-  backupId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** The point in time when this backup was captured from the source. This will be assigned to the consistency_time field of the newly created Backup. */
   consistencyTime?: string | undefined;
   /** The latest timestamp of data available in this Backup. This will be set on the newly created Backup. */
   recoveryRangeEndTime?: string | undefined;
   /** The earliest timestamp of data available in this Backup. This will set on the newly created Backup. */
   recoveryRangeStartTime?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** This will be assigned to the description field of the newly created Backup. */
   description?: string | undefined;
   /** The ExpireTime on the backup will be set to FinalizeTime plus this duration. If the resulting ExpireTime is less than EnforcedRetentionEndTime, then ExpireTime is set to EnforcedRetentionEndTime. */
   retentionDuration?: string | undefined;
+  /** Required. Resource ID of the Backup resource to be finalized. This must be the same backup_id that was used in the InitiateBackupRequest. */
+  backupId?: string | undefined;
 }
 export interface FinalizeBackupProjectsLocationsBackupVaultsDataSourcesRequest extends FinalizeBackupRequest {
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
   dataSource: string;
 }
 export interface GetIamPolicyProjectsLocationsManagementServersRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
 }
@@ -1845,10 +1845,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -1907,10 +1907,10 @@ export type AutoProtectionDetailsStateEnum =
   | "UNPROTECTION_FAILED";
 /** AutoProtectionDetails contains the protection details of a resource from the current binding's perspective. */
 export interface AutoProtectionDetails {
-  /** Output only. Resource name of backup plan association linked to the resource, if any. Format: projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId} */
-  backupPlanAssociation?: string | undefined;
   /** Output only. Resource name of the datasource linked to the resource, if any. Format: projects/{project}/locations/{location}/backupVaults/{backupVaultId}/dataSources/{dataSourceId} */
   dataSource?: string | undefined;
+  /** Output only. Resource name of backup plan association linked to the resource, if any. Format: projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId} */
+  backupPlanAssociation?: string | undefined;
   /** Output only. Protection state of the resource from the current binding's perspective. Output only. */
   state?: AutoProtectionDetailsStateEnum | undefined;
   /** Output only. Error during last sync for protection/unprotection, if any. */
@@ -1920,12 +1920,12 @@ export interface AutoProtectionDetails {
 export interface BindingMatchingResource {
   /** Output only. Identifier. The resource name of the `BindingMatchingResource`. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}/matchingResources/{matching_resource}` */
   name?: string | undefined;
+  /** Output only. The timestamp when the resource was last evaluated for protection. */
+  lastEvaluationTime?: string | undefined;
   /** Output only. The auto protection details of the resource from the current binding's perspective. */
   autoProtectionDetails?: AutoProtectionDetails | undefined;
   /** Output only. Resource name of the workload that matches the criteria of the binding. The format can be either a relative resource name (e.g., `projects/my-project/zones/us-central1-a/instances/my-instance`) or a schemeless full resource name (e.g., `//compute.googleapis.com/projects/my-project/zones/us-central1-a/instances/my-instance`). */
   resource?: string | undefined;
-  /** Output only. The timestamp when the resource was last evaluated for protection. */
-  lastEvaluationTime?: string | undefined;
 }
 export interface GetProjectsLocationsBackupPlanAssociationsRequest {
   /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
@@ -1947,10 +1947,10 @@ export type BackupPlanRevisionStateEnum =
   | "INACTIVE";
 /** `BackupPlanRevision` represents a snapshot of a `BackupPlan` at a point in time. */
 export interface BackupPlanRevision {
-  /** Output only. Identifier. The resource name of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision}` */
-  name?: string | undefined;
   /** The Backup Plan being encompassed by this revision. */
   backupPlanSnapshot?: BackupPlan | undefined;
+  /** Output only. Identifier. The resource name of the `BackupPlanRevision`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revision}` */
+  name?: string | undefined;
   /** Output only. Resource State */
   state?: BackupPlanRevisionStateEnum | undefined;
   /** Output only. The user friendly revision ID of the `BackupPlanRevision`. Example: v0, v1, v2, etc. */
@@ -1972,58 +1972,43 @@ export interface GetProjectsLocationsBackupVaultsDataSourcesRequest {
   /** Required. Name of the data source resource name, in the format 'projects/{project_id}/locations/{location}/backupVaults/{resource_name}/dataSource/{resource_name}' */
   name: string;
 }
-/** BackupApplianceApplication describes a Source Resource when it is an application backed up by a BackupAppliance. */
-export interface DataSourceBackupApplianceApplication {
-  /** The appid field of the application within the Backup Appliance. */
-  applicationId?: string | undefined;
-  /** The name of the Application as known to the Backup Appliance. */
-  applicationName?: string | undefined;
-  /** Appliance Id of the Backup Appliance. */
-  applianceId?: string | undefined;
-  /** Hostname of the host where the application is running. */
-  hostname?: string | undefined;
-  /** The type of the application. e.g. VMBackup */
-  type?: string | undefined;
-  /** Hostid of the application host. */
-  hostId?: string | undefined;
-  /** Appliance name. */
-  backupAppliance?: string | undefined;
-}
-/** CloudSqlInstanceDataSourceProperties represents the properties of a Cloud SQL resource that are stored in the DataSource. */
-export interface CloudSqlInstanceDataSourceProperties {
-  /** Output only. Name of the Cloud SQL instance backed up by the datasource. Format: projects/{project}/instances/{instance} */
+/** ComputeInstanceDataSourceProperties represents the properties of a ComputeEngine resource that are stored in the DataSource. */
+export interface ComputeInstanceDataSourceProperties {
+  /** The machine type of the instance. */
+  machineType?: string | undefined;
+  /** Name of the compute instance backed up by the datasource. */
   name?: string | undefined;
-  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
-  instanceTier?: string | undefined;
-  /** Output only. The instance creation timestamp. */
-  instanceCreateTime?: string | undefined;
-  /** Output only. The installed database version of the Cloud SQL instance. */
-  databaseInstalledVersion?: string | undefined;
+  /** The sum of all the disk sizes. */
+  totalDiskSizeGb?: string | undefined;
+  /** The description of the Compute Engine instance. */
+  description?: string | undefined;
+  /** The total number of disks attached to the Instance. */
+  totalDiskCount?: string | undefined;
 }
-/** FilestoreInstanceDataSourceProperties represents the properties of a Filestore resource that are stored in the DataSource. . */
-export interface FilestoreInstanceDataSourceProperties {
-  /** Output only. Name of the Filestore instance backed up by the datasource. */
-  name?: string | undefined;
-  /** Output only. The instance creation timestamp. */
-  instanceCreateTime?: string | undefined;
+/** NetAppVolumeDataSourceProperties represents NetApp Volume properties stored in DataSource. . */
+export interface NetAppVolumeDataSourceProperties {
+  /** Output only. The volume creation timestamp. */
+  sourceResourceCreateTime?: string | undefined;
+  /** Output only. The source volume represented by this DataSource. */
+  sourceResource?: string | undefined;
 }
 /** DiskDataSourceProperties represents the properties of a Disk resource that are stored in the DataSource. . */
 export interface DiskDataSourceProperties {
-  /** The type of the disk. */
-  type?: string | undefined;
-  /** The size of the disk in GB. */
-  sizeGb?: string | undefined;
-  /** The description of the disk. */
-  description?: string | undefined;
   /** Name of the disk backed up by the datasource. */
   name?: string | undefined;
+  /** The type of the disk. */
+  type?: string | undefined;
+  /** The description of the disk. */
+  description?: string | undefined;
+  /** The size of the disk in GB. */
+  sizeGb?: string | undefined;
 }
 /** Point in time recovery window for an AlloyDB cluster. */
 export interface AlloyDbPitrWindow {
-  /** Output only. The start time of the PITR window. */
-  startTime?: string | undefined;
   /** Output only. Log retention days for the PITR window. */
   logRetentionDays?: string | undefined;
+  /** Output only. The start time of the PITR window. */
+  startTime?: string | undefined;
   /** Output only. The end time of the PITR window. It is not set if the corresponding Backup Plan Association is active. */
   endTime?: string | undefined;
 }
@@ -2037,68 +2022,106 @@ export interface AlloyDBClusterDataSourceProperties {
   /** Output only. The cluster UID of the AlloyDB cluster backed up by the datasource. */
   clusterUid?: string | undefined;
 }
-/** NetAppVolumeDataSourceProperties represents NetApp Volume properties stored in DataSource. . */
-export interface NetAppVolumeDataSourceProperties {
-  /** Output only. The volume creation timestamp. */
-  sourceResourceCreateTime?: string | undefined;
-  /** Output only. The source volume represented by this DataSource. */
-  sourceResource?: string | undefined;
-}
-/** ComputeInstanceDataSourceProperties represents the properties of a ComputeEngine resource that are stored in the DataSource. */
-export interface ComputeInstanceDataSourceProperties {
-  /** The description of the Compute Engine instance. */
-  description?: string | undefined;
-  /** The sum of all the disk sizes. */
-  totalDiskSizeGb?: string | undefined;
-  /** The machine type of the instance. */
-  machineType?: string | undefined;
-  /** Name of the compute instance backed up by the datasource. */
+/** FilestoreInstanceDataSourceProperties represents the properties of a Filestore resource that are stored in the DataSource. . */
+export interface FilestoreInstanceDataSourceProperties {
+  /** Output only. The instance creation timestamp. */
+  instanceCreateTime?: string | undefined;
+  /** Output only. Name of the Filestore instance backed up by the datasource. */
   name?: string | undefined;
-  /** The total number of disks attached to the Instance. */
-  totalDiskCount?: string | undefined;
+}
+/** CloudSqlInstanceDataSourceProperties represents the properties of a Cloud SQL resource that are stored in the DataSource. */
+export interface CloudSqlInstanceDataSourceProperties {
+  /** Output only. The instance creation timestamp. */
+  instanceCreateTime?: string | undefined;
+  /** Output only. The tier (or machine type) for this instance. Example: `db-custom-1-3840` */
+  instanceTier?: string | undefined;
+  /** Output only. Name of the Cloud SQL instance backed up by the datasource. Format: projects/{project}/instances/{instance} */
+  name?: string | undefined;
+  /** Output only. The installed database version of the Cloud SQL instance. */
+  databaseInstalledVersion?: string | undefined;
 }
 /** DataSourceGcpResource is used for protected resources that are Google Cloud Resources. This name is easeier to understand than GcpResourceDataSource or GcpDataSourceResource */
 export interface DataSourceGcpResource {
-  /** Output only. CloudSqlInstanceDataSourceProperties has a subset of Cloud SQL Instance properties that are useful at the Datasource level. */
-  cloudSqlInstanceDatasourceProperties?: CloudSqlInstanceDataSourceProperties | undefined;
-  /** Output only. Full resource pathname URL of the source Google Cloud resource. */
-  gcpResourcename?: string | undefined;
-  /** The type of the Google Cloud resource. Use the Unified Resource Type, eg. compute.googleapis.com/Instance. */
-  type?: string | undefined;
-  /** Output only. FilestoreInstanceDataSourceProperties has a subset of FileStore instance properties that are useful at the Datasource level. */
-  filestoreInstanceDatasourceProperties?: FilestoreInstanceDataSourceProperties | undefined;
   /** Location of the resource: //"global"/"unspecified". */
   location?: string | undefined;
+  /** ComputeInstanceDataSourceProperties has a subset of Compute Instance properties that are useful at the Datasource level. */
+  computeInstanceDatasourceProperties?: ComputeInstanceDataSourceProperties | undefined;
+  /** Output only. NetAppVolumeDataSourceProperties has a subset of NetApp Volume properties that are useful at the Datasource level. */
+  netappVolumeDatasourceProperties?: NetAppVolumeDataSourceProperties | undefined;
   /** DiskDataSourceProperties has a subset of Disk properties that are useful at the Datasource level. */
   diskDatasourceProperties?: DiskDataSourceProperties | undefined;
   /** Output only. AlloyDBClusterDataSourceProperties has a subset of AlloyDB cluster properties that are useful at the Datasource level. Currently none of its child properties are auditable. If new auditable properties are added, the AUDIT annotation should be added. */
   alloyDbClusterDatasourceProperties?: AlloyDBClusterDataSourceProperties | undefined;
-  /** Output only. NetAppVolumeDataSourceProperties has a subset of NetApp Volume properties that are useful at the Datasource level. */
-  netappVolumeDatasourceProperties?: NetAppVolumeDataSourceProperties | undefined;
-  /** ComputeInstanceDataSourceProperties has a subset of Compute Instance properties that are useful at the Datasource level. */
-  computeInstanceDatasourceProperties?: ComputeInstanceDataSourceProperties | undefined;
+  /** Output only. FilestoreInstanceDataSourceProperties has a subset of FileStore instance properties that are useful at the Datasource level. */
+  filestoreInstanceDatasourceProperties?: FilestoreInstanceDataSourceProperties | undefined;
+  /** The type of the Google Cloud resource. Use the Unified Resource Type, eg. compute.googleapis.com/Instance. */
+  type?: string | undefined;
+  /** Output only. Full resource pathname URL of the source Google Cloud resource. */
+  gcpResourcename?: string | undefined;
+  /** Output only. CloudSqlInstanceDataSourceProperties has a subset of Cloud SQL Instance properties that are useful at the Datasource level. */
+  cloudSqlInstanceDatasourceProperties?: CloudSqlInstanceDataSourceProperties | undefined;
 }
 export type DataSourceConfigStateEnum =
   | "BACKUP_CONFIG_STATE_UNSPECIFIED"
   | "ACTIVE"
   | "PASSIVE"
   | "PAUSED";
+export type DataSourceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "ERROR";
+/** BackupApplianceApplication describes a Source Resource when it is an application backed up by a BackupAppliance. */
+export interface DataSourceBackupApplianceApplication {
+  /** Hostid of the application host. */
+  hostId?: string | undefined;
+  /** The type of the application. e.g. VMBackup */
+  type?: string | undefined;
+  /** Appliance name. */
+  backupAppliance?: string | undefined;
+  /** Hostname of the host where the application is running. */
+  hostname?: string | undefined;
+  /** Appliance Id of the Backup Appliance. */
+  applianceId?: string | undefined;
+  /** The name of the Application as known to the Backup Appliance. */
+  applicationName?: string | undefined;
+  /** The appid field of the application within the Backup Appliance. */
+  applicationId?: string | undefined;
+}
 /** BackupApplianceBackupConfig captures the backup configuration for applications that are protected by Backup Appliances. */
 export interface BackupApplianceBackupConfig {
-  /** The ID of the SLA of this application. */
-  slaId?: string | undefined;
-  /** The ID of the backup appliance. */
-  backupApplianceId?: string | undefined;
-  /** The name of the application. */
-  applicationName?: string | undefined;
-  /** The name of the backup appliance. */
-  backupApplianceName?: string | undefined;
-  /** The name of the SLT associated with the application. */
-  sltName?: string | undefined;
   /** The name of the SLP associated with the application. */
   slpName?: string | undefined;
+  /** The name of the backup appliance. */
+  backupApplianceName?: string | undefined;
+  /** The ID of the SLA of this application. */
+  slaId?: string | undefined;
+  /** The name of the application. */
+  applicationName?: string | undefined;
   /** The name of the host where the application is running. */
   hostName?: string | undefined;
+  /** The ID of the backup appliance. */
+  backupApplianceId?: string | undefined;
+  /** The name of the SLT associated with the application. */
+  sltName?: string | undefined;
+}
+/** GcpBackupConfig captures the Backup configuration details for Google Cloud resources. All Google Cloud resources regardless of type are protected with backup plan associations. */
+export interface GcpBackupConfig {
+  /** The name of the backup plan association. */
+  backupPlanAssociation?: string | undefined;
+  /** The name of the backup plan. */
+  backupPlan?: string | undefined;
+  /** The description of the backup plan. */
+  backupPlanDescription?: string | undefined;
+  /** The name of the backup plan revision. */
+  backupPlanRevisionName?: string | undefined;
+  /** Output only. The resource name of the `AutoProtectionPolicyBinding` that manages this datasource, if any. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
+  autoProtectionPolicyBinding?: string | undefined;
+  /** The names of the backup plan rules which point to this backupvault */
+  backupPlanRules?: StringList | undefined;
+  /** The user friendly id of the backup plan revision. E.g. v0, v1 etc. */
+  backupPlanRevisionId?: string | undefined;
 }
 export type BackupConfigInfoLastBackupStateEnum =
   | "LAST_BACKUP_STATE_UNSPECIFIED"
@@ -2106,70 +2129,47 @@ export type BackupConfigInfoLastBackupStateEnum =
   | "SUCCEEDED"
   | "FAILED"
   | "PERMISSION_DENIED";
-/** GcpBackupConfig captures the Backup configuration details for Google Cloud resources. All Google Cloud resources regardless of type are protected with backup plan associations. */
-export interface GcpBackupConfig {
-  /** The names of the backup plan rules which point to this backupvault */
-  backupPlanRules?: StringList | undefined;
-  /** The description of the backup plan. */
-  backupPlanDescription?: string | undefined;
-  /** The name of the backup plan association. */
-  backupPlanAssociation?: string | undefined;
-  /** The name of the backup plan revision. */
-  backupPlanRevisionName?: string | undefined;
-  /** Output only. The resource name of the `AutoProtectionPolicyBinding` that manages this datasource, if any. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{policy}/bindings/{binding}`. */
-  autoProtectionPolicyBinding?: string | undefined;
-  /** The user friendly id of the backup plan revision. E.g. v0, v1 etc. */
-  backupPlanRevisionId?: string | undefined;
-  /** The name of the backup plan. */
-  backupPlan?: string | undefined;
-}
 /** BackupConfigInfo has information about how the resource is configured for Backup and about the most recent backup to this vault. */
 export interface BackupConfigInfo {
-  /** Configuration for an application backed up by a Backup Appliance. */
-  backupApplianceBackupConfig?: BackupApplianceBackupConfig | undefined;
   /** Output only. If the last backup failed, this field has the error message. */
   lastBackupError?: Status | undefined;
+  /** Configuration for an application backed up by a Backup Appliance. */
+  backupApplianceBackupConfig?: BackupApplianceBackupConfig | undefined;
   /** Output only. If the last backup were successful, this field has the consistency date. */
   lastSuccessfulBackupConsistencyTime?: string | undefined;
-  /** Output only. The status of the last backup to this BackupVault */
-  lastBackupState?: BackupConfigInfoLastBackupStateEnum | (string & {}) | undefined;
   /** Configuration for a Google Cloud resource. */
   gcpBackupConfig?: GcpBackupConfig | undefined;
+  /** Output only. The status of the last backup to this BackupVault */
+  lastBackupState?: BackupConfigInfoLastBackupStateEnum | (string & {}) | undefined;
 }
-export type DataSourceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "ERROR";
 /** Message describing a DataSource object. Datasource object used to represent Datasource details for both admin and basic view. */
 export interface DataSource {
-  /** Output only. The time when the instance was updated. */
-  updateTime?: string | undefined;
-  /** Server specified ETag for the ManagementServer resource to prevent simultaneous updates from overwiting each other. */
-  etag?: string | undefined;
-  /** Output only. This field is set to true if the backup is blocked by vault access restriction. */
-  backupBlockedByVaultAccessRestriction?: boolean | undefined;
-  /** The backed up resource is a backup appliance application. */
-  dataSourceBackupApplianceApplication?: DataSourceBackupApplianceApplication | undefined;
-  /** The backed up resource is a Google Cloud resource. The word 'DataSource' was included in the names to indicate that this is the representation of the Google Cloud resource used within the DataSource object. */
-  dataSourceGcpResource?: DataSourceGcpResource | undefined;
-  /** Output only. The backup configuration state. */
-  configState?: DataSourceConfigStateEnum | (string & {}) | undefined;
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
+  /** Server specified ETag for the ManagementServer resource to prevent simultaneous updates from overwiting each other. */
+  etag?: string | undefined;
+  /** The backed up resource is a Google Cloud resource. The word 'DataSource' was included in the names to indicate that this is the representation of the Google Cloud resource used within the DataSource object. */
+  dataSourceGcpResource?: DataSourceGcpResource | undefined;
   /** Output only. Identifier. Name of the datasource to create. It must have the format`"projects/{project}/locations/{location}/backupVaults/{backupvault}/dataSources/{datasource}"`. `{datasource}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the backup vault. */
   name?: string | undefined;
-  /** Optional. Resource labels to represent user provided metadata. No labels currently defined: */
-  labels?: StringMap | undefined;
-  /** Number of backups in the data source. */
-  backupCount?: string | undefined;
-  /** Output only. Details of how the resource is configured for backup. */
-  backupConfigInfo?: BackupConfigInfo | undefined;
-  /** Output only. The DataSource resource instance state. */
-  state?: DataSourceStateEnum | (string & {}) | undefined;
   /** The number of bytes (metadata and data) stored in this datasource. */
   totalStoredBytes?: string | undefined;
+  /** Output only. The backup configuration state. */
+  configState?: DataSourceConfigStateEnum | (string & {}) | undefined;
+  /** Output only. The DataSource resource instance state. */
+  state?: DataSourceStateEnum | (string & {}) | undefined;
+  /** Optional. Resource labels to represent user provided metadata. No labels currently defined: */
+  labels?: StringMap | undefined;
+  /** Output only. This field is set to true if the backup is blocked by vault access restriction. */
+  backupBlockedByVaultAccessRestriction?: boolean | undefined;
+  /** Output only. The time when the instance was updated. */
+  updateTime?: string | undefined;
+  /** The backed up resource is a backup appliance application. */
+  dataSourceBackupApplianceApplication?: DataSourceBackupApplianceApplication | undefined;
+  /** Output only. Details of how the resource is configured for backup. */
+  backupConfigInfo?: BackupConfigInfo | undefined;
+  /** Number of backups in the data source. */
+  backupCount?: string | undefined;
 }
 export type GetProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum =
   | "BACKUP_VIEW_UNSPECIFIED"
@@ -2201,6 +2201,10 @@ export interface GetProjectsLocationsRestoreTemplatesExecutionsRequest {
   /** Required. The name of the restore template execution to retrieve. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}/executions/{execution_id}' */
   name: string;
 }
+export type RestoreTemplateExecutionTypeEnum =
+  | "EXECUTION_TYPE_UNSPECIFIED"
+  | "SCHEDULED"
+  | "ON_DEMAND";
 export type RestoreTemplateExecutionPhaseEnum =
   | "EXECUTION_PHASE_UNSPECIFIED"
   | "PREPARING"
@@ -2210,7 +2214,7 @@ export type RestoreTemplateExecutionPhaseEnum =
   | "VERIFYING"
   | "CLEANING_UP"
   | "COMPLETED";
-export type VerificationPhaseInfoPhaseStateEnum =
+export type RestorePhaseInfoPhaseStateEnum =
   | "PHASE_STATE_UNSPECIFIED"
   | "PENDING"
   | "RUNNING"
@@ -2219,48 +2223,22 @@ export type VerificationPhaseInfoPhaseStateEnum =
   | "TIMED_OUT"
   | "SKIPPED"
   | "WAITING";
-/** Info for Verification phase execution. */
-export interface VerificationPhaseInfo {
-  /** Output only. Snapshot of config that will be executed after successful post restore validation. */
-  verificationConfig?: VerificationConfig | undefined;
+/** Info for Restore phase execution. */
+export interface RestorePhaseInfo {
   /** Output only. Error details if the phase failed. */
   error?: Status | undefined;
+  /** Output only. The resource created or restored by this execution. */
+  restoreResource?: string | undefined;
+  /** Output only. Snapshot of environment config used during restore of this RestoreTemplateExecution. */
+  restoreProperties?: DocumentMap | undefined;
+  /** Output only. Time taken to restore the resource. */
+  restoreDuration?: string | undefined;
   /** Output only. Start time of the phase. */
   startTime?: string | undefined;
   /** Output only. End time of the phase. */
   endTime?: string | undefined;
-  /** Output only. The fully qualified URI of the Cloud Run Execution triggered for verification. */
-  cloudRunExecution?: string | undefined;
   /** Output only. The state of this phase. */
-  phaseState?: VerificationPhaseInfoPhaseStateEnum | undefined;
-}
-export type PreparePhaseInfoPhaseStateEnum =
-  | "PHASE_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "TIMED_OUT"
-  | "SKIPPED"
-  | "WAITING";
-/** Info for Prepare phase execution. */
-export interface PreparePhaseInfo {
-  /** Output only. The restore verification plan association associated with the execution. */
-  restoreVerificationPlanAssociation?: string | undefined;
-  /** Output only. Indicates whether the backup was explicitly passed in the request. */
-  isBackupExplicitlyPassed?: boolean | undefined;
-  /** Output only. Snapshot of config used in this execution. */
-  backupSelectionConfig?: BackupSelectionConfig | undefined;
-  /** Output only. Start time of the phase. */
-  startTime?: string | undefined;
-  /** Output only. Error details if the phase failed. */
-  error?: Status | undefined;
-  /** Output only. End time of the phase. */
-  endTime?: string | undefined;
-  /** Output only. The state of this phase. */
-  phaseState?: PreparePhaseInfoPhaseStateEnum | undefined;
-  /** Output only. The source backup used for the restore. The fully qualified URI of the backupdr backup. */
-  backup?: string | undefined;
+  phaseState?: RestorePhaseInfoPhaseStateEnum | undefined;
 }
 export type CleanupPhaseInfoPhaseStateEnum =
   | "PHASE_STATE_UNSPECIFIED"
@@ -2273,20 +2251,20 @@ export type CleanupPhaseInfoPhaseStateEnum =
   | "WAITING";
 /** Info for Cleanup phase execution. */
 export interface CleanupPhaseInfo {
-  /** Output only. End time of the phase. */
-  endTime?: string | undefined;
-  /** Output only. The time when the resources will be cleaned up. */
-  cleanupTime?: string | undefined;
-  /** Output only. Snapshot of cleanup rule provided for this execution when execution is failed. */
-  failureCleanupRule?: RestoreVerificationCleanupRule | undefined;
   /** Output only. Time taken to perform the cleanup of restored resource. */
   cleanupDuration?: string | undefined;
-  /** Output only. Snapshot of cleanup rule provided for this execution when execution is successful. */
-  successCleanupRule?: RestoreVerificationCleanupRule | undefined;
-  /** Output only. Start time of the phase. */
-  startTime?: string | undefined;
+  /** Output only. The time when the resources will be cleaned up. */
+  cleanupTime?: string | undefined;
   /** Output only. The state of this phase. */
   phaseState?: CleanupPhaseInfoPhaseStateEnum | undefined;
+  /** Output only. Snapshot of cleanup rule provided for this execution when execution is failed. */
+  failureCleanupRule?: RestoreVerificationCleanupRule | undefined;
+  /** Output only. Start time of the phase. */
+  startTime?: string | undefined;
+  /** Output only. End time of the phase. */
+  endTime?: string | undefined;
+  /** Output only. Snapshot of cleanup rule provided for this execution when execution is successful. */
+  successCleanupRule?: RestoreVerificationCleanupRule | undefined;
   /** Output only. Error details if the phase failed. */
   error?: Status | undefined;
 }
@@ -2303,17 +2281,75 @@ export type PreRestorePhaseInfoPhaseStateEnum =
 export interface PreRestorePhaseInfo {
   /** Output only. End time of the phase. */
   endTime?: string | undefined;
+  /** Output only. Error details if the phase failed. */
+  error?: Status | undefined;
+  /** Output only. The fully qualified URI of the Cloud Run Execution triggered for pre-restore actions. */
+  cloudRunExecution?: string | undefined;
+  /** Output only. Snapshot of config that will be executed before restore operation. */
+  preRestoreConfig?: PreRestoreConfig | undefined;
   /** Output only. Start time of the phase. */
   startTime?: string | undefined;
   /** Output only. The state of this phase. */
   phaseState?: PreRestorePhaseInfoPhaseStateEnum | undefined;
-  /** Output only. The fully qualified URI of the Cloud Run Execution triggered for pre-restore actions. */
-  cloudRunExecution?: string | undefined;
-  /** Output only. Snapshot of config that will be executed before restore operation. */
-  preRestoreConfig?: PostRestoreConfig | undefined;
+}
+export type PreparePhaseInfoPhaseStateEnum =
+  | "PHASE_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "TIMED_OUT"
+  | "SKIPPED"
+  | "WAITING";
+/** Info for Prepare phase execution. */
+export interface PreparePhaseInfo {
+  /** Output only. End time of the phase. */
+  endTime?: string | undefined;
+  /** Output only. The restore verification plan association associated with the execution. */
+  restoreVerificationPlanAssociation?: string | undefined;
+  /** Output only. Indicates whether the backup was explicitly passed in the request. */
+  isBackupExplicitlyPassed?: boolean | undefined;
   /** Output only. Error details if the phase failed. */
   error?: Status | undefined;
+  /** Output only. The source backup used for the restore. The fully qualified URI of the backupdr backup. */
+  backup?: string | undefined;
+  /** Output only. The state of this phase. */
+  phaseState?: PreparePhaseInfoPhaseStateEnum | undefined;
+  /** Output only. Snapshot of config used in this execution. */
+  backupSelectionConfig?: BackupSelectionConfig | undefined;
+  /** Output only. Start time of the phase. */
+  startTime?: string | undefined;
 }
+export type VerificationPhaseInfoPhaseStateEnum =
+  | "PHASE_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "TIMED_OUT"
+  | "SKIPPED"
+  | "WAITING";
+/** Info for Verification phase execution. */
+export interface VerificationPhaseInfo {
+  /** Output only. Snapshot of config that will be executed after successful post restore validation. */
+  verificationConfig?: PostRestoreConfig | undefined;
+  /** Output only. The fully qualified URI of the Cloud Run Execution triggered for verification. */
+  cloudRunExecution?: string | undefined;
+  /** Output only. The state of this phase. */
+  phaseState?: VerificationPhaseInfoPhaseStateEnum | undefined;
+  /** Output only. Error details if the phase failed. */
+  error?: Status | undefined;
+  /** Output only. Start time of the phase. */
+  startTime?: string | undefined;
+  /** Output only. End time of the phase. */
+  endTime?: string | undefined;
+}
+export type RestoreTemplateExecutionStateEnum =
+  | "EXECUTION_STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "DELETING";
 export type PostRestorePhaseInfoPhaseStateEnum =
   | "PHASE_STATE_UNSPECIFIED"
   | "PENDING"
@@ -2325,83 +2361,47 @@ export type PostRestorePhaseInfoPhaseStateEnum =
   | "WAITING";
 /** Info for Post-Restore phase execution. */
 export interface PostRestorePhaseInfo {
+  /** Output only. Start time of the phase. */
+  startTime?: string | undefined;
   /** Output only. The fully qualified URI of the Cloud Run Execution triggered for post-restore actions. */
   cloudRunExecution?: string | undefined;
-  /** Output only. Error details if the phase failed. */
-  error?: Status | undefined;
+  /** Output only. The state of this phase. */
+  phaseState?: PostRestorePhaseInfoPhaseStateEnum | undefined;
   /** Output only. End time of the phase. */
   endTime?: string | undefined;
   /** Output only. Snapshot of config that will be executed after successful restore operation. */
   postRestoreConfig?: PostRestoreConfig | undefined;
-  /** Output only. Start time of the phase. */
-  startTime?: string | undefined;
-  /** Output only. The state of this phase. */
-  phaseState?: PostRestorePhaseInfoPhaseStateEnum | undefined;
-}
-export type RestoreTemplateExecutionStateEnum =
-  | "EXECUTION_STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "DELETING";
-export type RestorePhaseInfoPhaseStateEnum =
-  | "PHASE_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "TIMED_OUT"
-  | "SKIPPED"
-  | "WAITING";
-/** Info for Restore phase execution. */
-export interface RestorePhaseInfo {
-  /** Output only. Time taken to restore the resource. */
-  restoreDuration?: string | undefined;
-  /** Output only. The resource created or restored by this execution. */
-  restoreResource?: string | undefined;
-  /** Output only. The state of this phase. */
-  phaseState?: RestorePhaseInfoPhaseStateEnum | undefined;
   /** Output only. Error details if the phase failed. */
   error?: Status | undefined;
-  /** Output only. Start time of the phase. */
-  startTime?: string | undefined;
-  /** Output only. End time of the phase. */
-  endTime?: string | undefined;
-  /** Output only. Snapshot of environment config used during restore of this RestoreTemplateExecution. */
-  restoreProperties?: DocumentMap | undefined;
 }
-export type RestoreTemplateExecutionTypeEnum =
-  | "EXECUTION_TYPE_UNSPECIFIED"
-  | "SCHEDULED"
-  | "ON_DEMAND";
 /** A `RestoreTemplateExecution` represents a single historical or active execution run. */
 export interface RestoreTemplateExecution {
-  /** Output only. The current active phase. */
-  phase?: RestoreTemplateExecutionPhaseEnum | undefined;
-  /** Output only. Create time of the execution. */
-  createTime?: string | undefined;
-  /** Output only. Info for the verification phase. */
-  verificationPhaseInfo?: VerificationPhaseInfo | undefined;
+  /** Output only. The type of the execution. */
+  type?: RestoreTemplateExecutionTypeEnum | undefined;
   /** Output only. The workload resource type being restored. The format is "{service_name}/{resource_kind}", for example, "compute.googleapis.com/Instance". */
   resourceType?: string | undefined;
+  /** Output only. The current active phase. */
+  phase?: RestoreTemplateExecutionPhaseEnum | undefined;
   /** Output only. Update time of the execution. */
   updateTime?: string | undefined;
-  /** Output only. Info for the prepare phase. */
-  preparePhaseInfo?: PreparePhaseInfo | undefined;
+  /** Output only. Info for the restore phase. */
+  restorePhaseInfo?: RestorePhaseInfo | undefined;
   /** Output only. Info for the cleanup phase. */
   cleanupPhaseInfo?: CleanupPhaseInfo | undefined;
   /** Output only. Info for the pre-restore phase. */
   preRestorePhaseInfo?: PreRestorePhaseInfo | undefined;
-  /** Output only. Info for the post-restore phase. */
-  postRestorePhaseInfo?: PostRestorePhaseInfo | undefined;
+  /** Output only. Info for the prepare phase. */
+  preparePhaseInfo?: PreparePhaseInfo | undefined;
+  /** Output only. Info for the verification phase. */
+  verificationPhaseInfo?: VerificationPhaseInfo | undefined;
   /** Identifier. Resource name of the execution. */
   name?: string | undefined;
   /** Output only. State of the execution. */
   state?: RestoreTemplateExecutionStateEnum | undefined;
-  /** Output only. Info for the restore phase. */
-  restorePhaseInfo?: RestorePhaseInfo | undefined;
-  /** Output only. The type of the execution. */
-  type?: RestoreTemplateExecutionTypeEnum | undefined;
+  /** Output only. Create time of the execution. */
+  createTime?: string | undefined;
+  /** Output only. Info for the post-restore phase. */
+  postRestorePhaseInfo?: PostRestorePhaseInfo | undefined;
 }
 export interface GetProjectsLocationsRestoreVerificationPlansRequest {
   /** Required. The resource name of the `RestoreVerificationPlan` to retrieve. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restoreVerificationPlan}` */
@@ -2426,18 +2426,18 @@ export interface CloudSqlInstanceInitializationConfig {
 }
 /** Request message for initializing the service. */
 export interface InitializeServiceRequest {
-  /** Optional. The location where the BackupPlan will be created. This field is required for multi-region BackupVaults and is optional for regional BackupVaults. It is useful when creating a Backup Vault in a multi-region, allowing the BackupPlan to reside in a specific region within that multi-region. If this field is not provided, the BackupPlan will be created in the same location as specified in the `name` field. */
-  backupPlanLocation?: string | undefined;
-  /** Required. The resource type to which the default service config will be applied. Examples include, "compute.googleapis.com/Instance" and "storage.googleapis.com/Bucket". */
-  resourceType?: string | undefined;
-  /** Optional. The configuration for initializing a Cloud SQL instance. */
-  cloudSqlInstanceInitializationConfig?: CloudSqlInstanceInitializationConfig | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to `true`, only provisions the Backup and DR service agent for the project and skips creating the default BackupVault and BackupPlan resources. When set to `true`, `validate_only` must also be set to `true`. */
   serviceAgentOnly?: boolean | undefined;
+  /** Required. The resource type to which the default service config will be applied. Examples include, "compute.googleapis.com/Instance" and "storage.googleapis.com/Bucket". */
+  resourceType?: string | undefined;
+  /** Optional. The location where the BackupPlan will be created. This field is required for multi-region BackupVaults and is optional for regional BackupVaults. It is useful when creating a Backup Vault in a multi-region, allowing the BackupPlan to reside in a specific region within that multi-region. If this field is not provided, the BackupPlan will be created in the same location as specified in the `name` field. */
+  backupPlanLocation?: string | undefined;
+  /** Optional. The configuration for initializing a Cloud SQL instance. */
+  cloudSqlInstanceInitializationConfig?: CloudSqlInstanceInitializationConfig | undefined;
   /** Optional. If set, validates the request and returns the result, but does not actually run it. */
   validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface InitializeProjectsLocationsServiceConfigRequest extends InitializeServiceRequest {
   /** Required. The resource name of the serviceConfig used to initialize the service. The location must be the location of the BackupVault. Format: `projects/{project_id}/locations/{location}/serviceConfig`. */
@@ -2458,10 +2458,10 @@ export interface InitiateBackupProjectsLocationsBackupVaultsDataSourcesRequest e
 export interface InitiateBackupResponse {
   /** The generation id of the base backup. It is needed for the incremental backups. */
   baseBackupGenerationId?: number | undefined;
-  /** The name of the backup that was created. */
-  backup?: string | undefined;
   /** The generation id of the new backup. */
   newBackupGenerationId?: number | undefined;
+  /** The name of the backup that was created. */
+  backup?: string | undefined;
 }
 /** Request message for initiating delete of an AutoProtectionPolicyBinding. */
 export interface InitiateDeleteAutoProtectionPolicyBindingRequest {
@@ -2475,16 +2475,16 @@ export interface InitiateDeleteProjectsLocationsAutoProtectionPoliciesBindingsRe
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -2495,16 +2495,16 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAppliedAutoProtectionPoliciesRequest {
-  /** Required. The project and location for which to retrieve the list of applied policies. Format: projects/{project}/locations/{location} */
-  parent: string;
-  /** Optional. The maximum number of applied policies to return in a single page. */
-  pageSize?: number | undefined;
-  /** Optional. An expression that sorts the results in the response. */
-  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListAppliedAutoProtectionPolicies` call. */
   pageToken?: string | undefined;
+  /** Optional. An expression that sorts the results in the response. */
+  orderBy?: string | undefined;
+  /** Required. The project and location for which to retrieve the list of applied policies. Format: projects/{project}/locations/{location} */
+  parent: string;
   /** Optional. A filter expression that filters resources listed in the response. */
   filter?: string | undefined;
+  /** Optional. The maximum number of applied policies to return in a single page. */
+  pageSize?: number | undefined;
 }
 export type AppliedAutoProtectionPolicyStatusEnum =
   | "STATE_UNSPECIFIED"
@@ -2513,143 +2513,143 @@ export type AppliedAutoProtectionPolicyStatusEnum =
   | "DELETION_INITIATED";
 /** AppliedAutoProtectionPolicy is a read-only view of AutoProtectionPolicy and AutoProtectionPolicyBinding resources that apply to a given workload project. */
 export interface AppliedAutoProtectionPolicy {
-  /** Identifier. Canonical resource name. Format: projects/{workload-project-number}/locations/{location}/appliedAutoProtectionPolicies/{id}. */
-  name?: string | undefined;
   /** Output only. The summary of the last policy application when the job has run. */
   bindingEvaluationSummary?: BindingEvaluationSummary | undefined;
-  /** Output only. The full resource name of the AutoProtectionPolicyBinding that applies the source policy to a scope including this workload project. e.g., projects/{admin-project}/locations/{location}/autoProtectionPolicies/{policy_id}/autoProtectionPolicyBindings/{binding_id}. */
-  sourceBinding?: string | undefined;
-  /** Output only. The criteria resources must meet for this rule to apply. From AutoProtectionPolicy.criteria. */
-  criteria?: Criteria | undefined;
-  /** Output only. Timestamp indicating when the binding was last modified. */
-  updateTime?: string | undefined;
-  /** Output only. The status of the applied auto protection policy. */
-  status?: AppliedAutoProtectionPolicyStatusEnum | undefined;
   /** Output only. Timestamp indicating when the binding was last created. */
   createTime?: string | undefined;
+  /** Output only. The criteria resources must meet for this rule to apply. From AutoProtectionPolicy.criteria. */
+  criteria?: Criteria | undefined;
+  /** Output only. The status of the applied auto protection policy. */
+  status?: AppliedAutoProtectionPolicyStatusEnum | undefined;
+  /** Output only. Timestamp indicating when the binding was last modified. */
+  updateTime?: string | undefined;
   /** Output only. The set of backup plan configurations, mirroring the backup_plan_details from the source AutoProtectionPolicy. Each element specifies a backup plan for a given resource type. */
   backupPlanDetails?: BackupPlanDetailList | undefined;
+  /** Identifier. Canonical resource name. Format: projects/{workload-project-number}/locations/{location}/appliedAutoProtectionPolicies/{id}. */
+  name?: string | undefined;
+  /** Output only. The full resource name of the AutoProtectionPolicyBinding that applies the source policy to a scope including this workload project. e.g., projects/{admin-project}/locations/{location}/autoProtectionPolicies/{policy_id}/autoProtectionPolicyBindings/{binding_id}. */
+  sourceBinding?: string | undefined;
 }
 export type AppliedAutoProtectionPolicyList = Array<AppliedAutoProtectionPolicy>;
 /** Response message for ListAppliedAutoProtectionPolicies. */
 export interface ListAppliedAutoProtectionPoliciesResponse {
-  /** A list of the AppliedAutoProtectionPolicy resources found. */
-  appliedAutoProtectionPolicies?: AppliedAutoProtectionPolicyList | undefined;
-  /** A token that can be sent as `page_token` to retrieve the next page. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. */
+  nextPageToken?: string | undefined;
+  /** A list of the AppliedAutoProtectionPolicy resources found. */
+  appliedAutoProtectionPolicies?: AppliedAutoProtectionPolicyList | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesRequest {
-  /** Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. A filter expression that filters resources listed in the response. Filtering follows AIP-160 (https://google.aip.dev/160). The following fields are filterable: * `name` * `description` * `state` * `create_time` * `update_time` * `backup_plan_details.resource_type` * `backup_plan_details.backup_plan` * `criteria.matching_conditions.label_condition.key` * `criteria.matching_conditions.label_condition.values` * `binding_summary.project_count` * `policy_evaluation_summary.matching_resource_count` * `policy_evaluation_summary.protected_resource_count` * `policy_evaluation_summary.failed_resource_count` Note: `backup_plan_details` and `criteria.matching_conditions` are repeated fields, so filters on their subfields must use the `:` (has) operator rather than `=` (for example, `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` or `criteria.matching_conditions.label_condition.key:"env"`). Examples: * `state:ACTIVE` * `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` * `criteria.matching_conditions.label_condition.key:"env"` * `policy_evaluation_summary.protected_resource_count>0` */
-  filter?: string | undefined;
-  /** Required. The project and location for which to retrieve the list of policies. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Optional. The maximum number of policies to return in a single page. If unspecified, a server-default value will be used. */
   pageSize?: number | undefined;
   /** Optional. An expression that sorts the results in the response. The following fields are sortable: */
   orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The project and location for which to retrieve the list of policies. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Optional. A filter expression that filters resources listed in the response. Filtering follows AIP-160 (https://google.aip.dev/160). The following fields are filterable: * `name` * `description` * `state` * `create_time` * `update_time` * `backup_plan_details.resource_type` * `backup_plan_details.backup_plan` * `criteria.matching_conditions.label_condition.key` * `criteria.matching_conditions.label_condition.values` * `binding_summary.project_count` * `policy_evaluation_summary.matching_resource_count` * `policy_evaluation_summary.protected_resource_count` * `policy_evaluation_summary.failed_resource_count` Note: `backup_plan_details` and `criteria.matching_conditions` are repeated fields, so filters on their subfields must use the `:` (has) operator rather than `=` (for example, `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` or `criteria.matching_conditions.label_condition.key:"env"`). Examples: * `state:ACTIVE` * `backup_plan_details.resource_type:"compute.googleapis.com/Disk"` * `criteria.matching_conditions.label_condition.key:"env"` * `policy_evaluation_summary.protected_resource_count>0` */
+  filter?: string | undefined;
 }
 export type AutoProtectionPolicyList = Array<AutoProtectionPolicy>;
 /** Response message for ListAutoProtectionPolicies. */
 export interface ListAutoProtectionPoliciesResponse {
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A list of the AutoProtectionPolicy resources found. */
-  autoProtectionPolicies?: AutoProtectionPolicyList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of the AutoProtectionPolicy resources found. */
+  autoProtectionPolicies?: AutoProtectionPolicyList | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesBindingsRequest {
   /** Required. The project and location for which to retrieve the list of policies. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A filter expression that filters resources listed in the response. The following fields are filterable: */
   filter?: string | undefined;
+  /** Optional. An expression that sorts the results in the response. The following fields are sortable: */
+  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListAutoProtectionPolicies` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of policies to return in a single page. If unspecified, a server-default value will be used. */
   pageSize?: number | undefined;
-  /** Optional. An expression that sorts the results in the response. The following fields are sortable: */
-  orderBy?: string | undefined;
 }
 export type AutoProtectionPolicyBindingList = Array<AutoProtectionPolicyBinding>;
 /** Response message for ListAutoProtectionPolicyBindings. */
 export interface ListAutoProtectionPolicyBindingsResponse {
+  /** A list of the AutoProtectionPolicyBindings resources found. */
+  autoProtectionPolicyBindings?: AutoProtectionPolicyBindingList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** A list of the AutoProtectionPolicyBindings resources found. */
-  autoProtectionPolicyBindings?: AutoProtectionPolicyBindingList | undefined;
 }
 export interface ListProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest {
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
-  /** Optional. The value of next_page_token received from a previous `ListBindingMatchingResources` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBindingMatchingResources` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The project, location, auto protection policy and binding for which to retrieve `BindingMatchingResources` information. Format: `projects/{project}/locations/{location}/autoProtectionPolicies/{auto_protection_policy}/bindings/{binding}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. */
   parent: string;
-  /** Optional. The maximum number of `BindingMatchingResources` to return in a single response. The default page size is 100 and maximum page size is 200. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
+  /** Optional. The maximum number of `BindingMatchingResources` to return in a single response. The default page size is 100 and maximum page size is 200. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
+  /** Optional. The value of next_page_token received from a previous `ListBindingMatchingResources` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBindingMatchingResources` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type BindingMatchingResourceList = Array<BindingMatchingResource>;
 /** The response message for getting a list of `BindingMatchingResources`. */
 export interface ListBindingMatchingResourcesResponse {
-  /** The list of `BindingMatchingResources` in the project,location for the specified binding. */
-  matchingResources?: BindingMatchingResourceList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListBindingMatchingResources` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
+  /** The list of `BindingMatchingResources` in the project,location for the specified binding. */
+  matchingResources?: BindingMatchingResourceList | undefined;
 }
 export interface ListProjectsLocationsBackupPlanAssociationsRequest {
-  /** Required. The project and location for which to retrieve backup Plan Associations information, in the format `projects/{project_id}/locations/{location}`. In Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backup plan associations for all locations, use "-" for the `{location}` value. */
-  parent: string;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Required. The project and location for which to retrieve backup Plan Associations information, in the format `projects/{project_id}/locations/{location}`. In Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backup plan associations for all locations, use "-" for the `{location}` value. */
+  parent: string;
   /** Optional. Filtering results */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Response message for List BackupPlanAssociation */
 export interface ListBackupPlanAssociationsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of Backup Plan Associations in the project for the specified location. If the `{location}` value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return backup plan associations in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
   backupPlanAssociations?: BackupPlanAssociationList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsBackupPlansRequest {
-  /** Optional. Field by which to sort the results. */
-  orderBy?: string | undefined;
-  /** Optional. The maximum number of `BackupPlans` to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
+  /** Required. The project and location for which to retrieve `BackupPlans` information. Format: `projects/{project}/locations/{location}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for e.g. **us-central1**. To retrieve backup plans for all locations, use "-" for the `{location}` value. */
+  parent: string;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
   /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The project and location for which to retrieve `BackupPlans` information. Format: `projects/{project}/locations/{location}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for e.g. **us-central1**. To retrieve backup plans for all locations, use "-" for the `{location}` value. */
-  parent: string;
+  /** Optional. Field by which to sort the results. */
+  orderBy?: string | undefined;
+  /** Optional. The maximum number of `BackupPlans` to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
 }
 export type BackupPlanList = Array<BackupPlan>;
 /** The response message for getting a list of `BackupPlan`. */
 export interface ListBackupPlansResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of `BackupPlans` in the project for the specified location. If the `{location}` value in the request is "-", the response contains a list of resources from all locations. In case any location is unreachable, the response will only return backup plans in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. BackupPlan */
   backupPlans?: BackupPlanList | undefined;
   /** A token which may be sent as page_token in a subsequent `ListBackupPlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupPlansRevisionsRequest {
-  /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The project and location for which to retrieve `BackupPlanRevisions` information. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}`. In Google Cloud Backup and DR, locations map to Google Cloud regions, for e.g. **us-central1**. */
   parent: string;
+  /** Optional. The value of next_page_token received from a previous `ListBackupPlans` call. Provide this to retrieve the subsequent page in a multi-page list of results. When paginating, all other parameters provided to `ListBackupPlans` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of `BackupPlans` to return in a single response. If not specified, a default value will be chosen by the service. Note that the response may include a partial list and a caller should only rely on the response's next_page_token to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
 }
@@ -2670,168 +2670,168 @@ export type ListProjectsLocationsBackupVaultsViewEnum =
 export interface ListProjectsLocationsBackupVaultsRequest {
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup Vault. */
+  view?: ListProjectsLocationsBackupVaultsViewEnum | (string & {}) | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
   /** Required. The project and location for which to retrieve backupvault stores information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve backupvault stores for all locations, use "-" for the '{location}' value. */
   parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup Vault. */
-  view?: ListProjectsLocationsBackupVaultsViewEnum | (string & {}) | undefined;
 }
 /** Response message for listing BackupVaults. */
 export interface ListBackupVaultsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of BackupVault instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return backup vaults in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
   backupVaults?: BackupVaultList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupVaultsDataSourcesRequest {
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
   /** Required. The project and location for which to retrieve data sources information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve data sources for all locations, use "-" for the '{location}' value. */
   parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type DataSourceList = Array<DataSource>;
 /** Response message for listing DataSources. */
 export interface ListDataSourcesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** The list of DataSource instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return data sources in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
-  dataSources?: DataSourceList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of DataSource instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return data sources in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
+  dataSources?: DataSourceList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export type ListProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum =
   | "BACKUP_VIEW_UNSPECIFIED"
   | "BACKUP_VIEW_BASIC"
   | "BACKUP_VIEW_FULL";
 export interface ListProjectsLocationsBackupVaultsDataSourcesBackupsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Required. The project and location for which to retrieve backup information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve data sources for all locations, use "-" for the '{location}' value. */
-  parent: string;
-  /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup resource. */
-  view?: ListProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum | (string & {}) | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Reserved for future use to provide a BASIC & FULL view of Backup resource. */
+  view?: ListProjectsLocationsBackupVaultsDataSourcesBackupsViewEnum | (string & {}) | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Required. The project and location for which to retrieve backup information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve data sources for all locations, use "-" for the '{location}' value. */
+  parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 /** Response message for listing Backups. */
 export interface ListBackupsResponse {
+  /** The list of Backup instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return data sources in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
+  backups?: BackupList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** The list of Backup instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return data sources in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
-  backups?: BackupList | undefined;
 }
 export interface ListProjectsLocationsDataSourceReferencesRequest {
   /** Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: * data_source * data_source_gcp_resource_info.gcp_resourcename */
   orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `ListDataSourceReferences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDataSourceReferences` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent resource name. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A filter expression that filters the results listed in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The following field and operator combinations are supported: * data_source_gcp_resource_info.gcp_resourcename with `=`, `!=` * data_source_gcp_resource_info.type with `=`, `!=` */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListDataSourceReferences` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDataSourceReferences` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of DataSourceReferences to return. The service may return fewer than this value. If unspecified, at most 50 DataSourceReferences will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
 }
 /** Response for the ListDataSourceReferences method. */
 export interface ListDataSourceReferencesResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The DataSourceReferences from the specified parent. */
   dataSourceReferences?: DataSourceReferenceList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsManagementServersRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. The project and location for which to retrieve management servers information, in the format 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. To retrieve management servers for all locations, use "-" for the '{location}' value. */
   parent: string;
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
 }
 export type ManagementServerList = Array<ManagementServer>;
 /** Response message for listing management servers. */
 export interface ListManagementServersResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of ManagementServer instances in the project for the specified location. If the '{location}' value in the request is "-", the response contains a list of instances from all locations. In case any location is unreachable, the response will only return management servers in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
   managementServers?: ManagementServerList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsResourceBackupConfigsRequest {
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Required. The project and location for which to retrieve resource backup configs. Format: 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. */
-  parent: string;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will use 100 as default. Maximum value is 500 and values above 500 will be coerced to 500. */
   pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Required. The project and location for which to retrieve resource backup configs. Format: 'projects/{project_id}/locations/{location}'. In Google Cloud Backup and DR, locations map to Google Cloud regions, for example **us-central1**. */
+  parent: string;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
 }
 /** Response for ListResourceBackupConfigs. */
 export interface ListResourceBackupConfigsResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** The list of ResourceBackupConfigs for the specified scope. */
   resourceBackupConfigs?: ResourceBackupConfigList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRestoreTemplatesRequest {
+  /** Optional. The maximum number of items to return. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListRestoreTemplates` call. */
   pageToken?: string | undefined;
   /** Required. The project and location from which to list the restore templates. Format: `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. Field match expression used to filter the results. */
   filter?: string | undefined;
-  /** Optional. The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** Optional. Field by which to sort the results. */
   orderBy?: string | undefined;
 }
@@ -2846,26 +2846,26 @@ export interface ListRestoreTemplatesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRestoreTemplatesExecutionsRequest {
-  /** Optional. Requested page size. */
-  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results. */
+  pageToken?: string | undefined;
   /** Required. The project, location, and restore template for which to retrieve executions information. Format: `projects/{project}/locations/{location}/restoreTemplates/{restore_template}`. */
   parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** Optional. A token identifying a page of results. */
-  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Optional. Requested page size. */
+  pageSize?: number | undefined;
 }
 export type RestoreTemplateExecutionList = Array<RestoreTemplateExecution>;
 /** Response message for listing RestoreTemplateExecutions. */
 export interface ListRestoreTemplateExecutionsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token identifying a page of results. */
   nextPageToken?: string | undefined;
   /** The list of RestoreTemplateExecution instances. */
   restoreTemplateExecutions?: RestoreTemplateExecutionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreVerificationPlansRequest {
   /** Optional. Field by which to sort the results. */
@@ -2884,32 +2884,32 @@ export type RestoreVerificationPlanList = Array<RestoreVerificationPlan>;
 export interface ListRestoreVerificationPlansResponse {
   /** A token which may be sent as page_token in a subsequent `ListRestoreVerificationPlans` call to retrieve the next page of results. If this field is omitted or empty, then there are no more results to return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of `RestoreVerificationPlans` in the project for the specified location. If the `{location}` value in the request is "-", the response contains a list of resources from all locations. In case any location is unreachable, the response will only return restore verification plans in reachable locations and the 'unreachable' field will be populated with a list of unreachable locations. */
   restoreVerificationPlans?: RestoreVerificationPlanList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRestoreVerificationPlansAssociationsRequest {
   /** Optional. A page token, received from a previous `ListRestoreVerificationPlanAssociations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRestoreVerificationPlanAssociations` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of associations to return. The service may return fewer than this value. If unspecified, at most 500 associations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
   /** Required. The parent RestoreVerificationPlan name. Format: `projects/{project}/locations/{location}/restoreVerificationPlans/{restore_verification_plan}` */
   parent: string;
-  /** Optional. The maximum number of associations to return. The service may return fewer than this value. If unspecified, at most 500 associations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
 }
 export type RestoreVerificationPlanAssociationList = Array<RestoreVerificationPlanAssociation>;
 /** Response message for ListRestoreVerificationPlanAssociations. */
 export interface ListRestoreVerificationPlanAssociationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of RestoreVerificationPlanAssociations. */
   restoreVerificationPlanAssociations?: RestoreVerificationPlanAssociationList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 /** Request message for GetMsComplianceMetadata */
 export interface FetchMsComplianceMetadataRequest {
@@ -2940,47 +2940,47 @@ export interface PatchProjectsLocationsBackupPlanAssociationsRequest extends Omi
   BackupPlanAssociation,
   "name"
 > {
+  /** Required. The list of fields to update. Field mask is used to specify the fields to be overwritten in the BackupPlanAssociation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. Currently backup_plan_association.backup_plan is the only supported field. */
+  updateMask?: string | undefined;
   /** Output only. Identifier. The resource name of BackupPlanAssociation in below format Format : projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId} */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The list of fields to update. Field mask is used to specify the fields to be overwritten in the BackupPlanAssociation resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. Currently backup_plan_association.backup_plan is the only supported field. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupPlansRequest extends Omit<BackupPlan, "name"> {
-  /** Required. The list of fields to update. Field mask is used to specify the fields to be overwritten in the BackupPlan resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. Currently, these fields are supported in update: description, schedules, retention period, adding and removing Backup Rules. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The resource name of the `BackupPlan`. Format: `projects/{project}/locations/{location}/backupPlans/{backup_plan}` */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and t he request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The list of fields to update. Field mask is used to specify the fields to be overwritten in the BackupPlan resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. Currently, these fields are supported in update: description, schedules, retention period, adding and removing Backup Rules. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupVaultsRequest extends Omit<BackupVault, "name"> {
-  /** Optional. If set to true, we will force update access restriction even if some non compliant data sources are present. The default is 'false'. */
-  forceUpdateAccessRestriction?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, will not check plan duration against backup vault enforcement duration. */
   force?: boolean | undefined;
-  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
-  validateOnly?: boolean | undefined;
+  /** Optional. If set to true, we will force update access restriction even if some non compliant data sources are present. The default is 'false'. */
+  forceUpdateAccessRestriction?: boolean | undefined;
   /** Output only. Identifier. Name of the backup vault to create. It must have the format`"projects/{project}/locations/{location}/backupVaults/{backupvault}"`. `{backupvault}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the project and location. */
   name: string;
+  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
+  validateOnly?: boolean | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the BackupVault resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. */
   updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsBackupVaultsDataSourcesRequest extends Omit<
   DataSource,
   "name"
 > {
+  /** Optional. Enable upsert. */
+  allowMissing?: boolean | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the DataSource resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the request will fail. */
   updateMask?: string | undefined;
   /** Output only. Identifier. Name of the datasource to create. It must have the format`"projects/{project}/locations/{location}/backupVaults/{backupvault}/dataSources/{datasource}"`. `{datasource}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the backup vault. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Enable upsert. */
-  allowMissing?: boolean | undefined;
 }
 export interface PatchProjectsLocationsBackupVaultsDataSourcesBackupsRequest extends Omit<
   Backup,
@@ -2997,14 +2997,14 @@ export interface PatchProjectsLocationsRestoreTemplatesRequest extends Omit<
   RestoreTemplate,
   "name"
 > {
-  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
-  validateOnly?: boolean | undefined;
   /** Optional. The list of fields to update. Field mask is used to specify the fields to be overwritten in the RestoreTemplate resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. */
   updateMask?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Identifier. The resource name of the RestoreTemplate. */
   name: string;
+  /** Optional. Only validate the request, but do not perform mutations. The default is 'false'. */
+  validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 /** Message for deleting a DataSource. */
 export interface RemoveDataSourceRequest {
@@ -3015,30 +3015,68 @@ export interface RemoveProjectsLocationsBackupVaultsDataSourcesRequest extends R
   /** Required. Name of the resource. */
   name: string;
 }
-/** DiskTargetEnvironment represents the target environment for the disk. */
-export interface DiskTargetEnvironment {
-  /** Optional. Whether to use the project service account for the disk restore. */
-  useProjectServiceAccount?: boolean | undefined;
-  /** Required. Target project for the disk. */
-  project?: string | undefined;
-  /** Required. Target zone for the disk. */
-  zone?: string | undefined;
+export type DiskRestorePropertiesAccessModeEnum =
+  | "READ_WRITE_SINGLE"
+  | "READ_WRITE_MANY"
+  | "READ_ONLY_MANY";
+/** Options for creating a disk from a source Compute Instance backup. */
+export interface RestoreDiskFromInstanceOptions {
+  /** Set to true to restore the boot disk from the instance backup. This field should only be set to true if selected. */
+  bootDisk?: boolean | undefined;
+  /** The device name of the disk to restore from the VM backup. */
+  sourceDeviceName?: string | undefined;
+}
+export type DiskRestorePropertiesArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86_64" | "ARM64";
+/** DiskRestoreProperties represents the properties of a Disk restore. */
+export interface DiskRestoreProperties {
+  /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. */
+  provisionedThroughput?: string | undefined;
+  /** Optional. Resource manager tags to be bound to the disk. */
+  resourceManagerTags?: StringMap | undefined;
+  /** Optional. Resource policies applied to this disk. */
+  resourcePolicy?: StringList | undefined;
+  /** Optional. The access mode of the disk. */
+  accessMode?: DiskRestorePropertiesAccessModeEnum | (string & {}) | undefined;
+  /** Options for creating a disk from a source Compute Instance backup. */
+  instanceBackupSource?: RestoreDiskFromInstanceOptions | undefined;
+  /** Required. URL of the disk type resource describing which disk type to use to create the disk. */
+  type?: string | undefined;
+  /** Optional. The storage pool in which the new disk is created. You can provide this as a partial or full URL to the resource. */
+  storagePool?: string | undefined;
+  /** Optional. Encrypts the disk using a customer-supplied encryption key or a customer-managed encryption key. */
+  diskEncryptionKey?: CustomerEncryptionKey | undefined;
+  /** Optional. A list of publicly available licenses that are applicable to this backup. This is applicable if the original image had licenses attached, e.g. Windows image */
+  licenses?: StringList | undefined;
+  /** Optional. The architecture of the source disk. Valid values are ARM64 or X86_64. */
+  architecture?: DiskRestorePropertiesArchitectureEnum | (string & {}) | undefined;
+  /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. */
+  provisionedIops?: string | undefined;
+  /** Required. The size of the disk in GB. */
+  sizeGb?: string | undefined;
+  /** Required. Name of the disk. */
+  name?: string | undefined;
+  /** Optional. An optional description of this resource. Provide this property when you create the resource. */
+  description?: string | undefined;
+  /** Optional. Physical block size of the persistent disk, in bytes. If not present in a request, a default value is used. Currently, the supported size is 4096. */
+  physicalBlockSizeBytes?: string | undefined;
+  /** Optional. Indicates whether this disk is using confidential compute mode. Encryption with a Cloud KMS key is required to enable this option. */
+  enableConfidentialCompute?: boolean | undefined;
+  /** Optional. A list of features to enable in the guest operating system. This is applicable only for bootable images. */
+  guestOsFeature?: GuestOsFeatureList | undefined;
+  /** Optional. Labels to apply to this disk. These can be modified later using setLabels method. Label values can be empty. */
+  labels?: StringMap | undefined;
 }
 /** RegionDiskTargetEnvironment represents the target environment for the disk. */
 export interface RegionDiskTargetEnvironment {
-  /** Required. Target region for the disk. */
-  region?: string | undefined;
   /** Required. Target URLs of the replica zones for the disk. */
   replicaZones?: StringList | undefined;
   /** Required. Target project for the disk. */
   project?: string | undefined;
+  /** Required. Target region for the disk. */
+  region?: string | undefined;
   /** Optional. Whether to use the project service account for the disk restore. */
   useProjectServiceAccount?: boolean | undefined;
 }
-export type ComputeInstanceRestorePropertiesKeyRevocationActionTypeEnum =
-  | "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"
-  | "NONE"
-  | "STOP";
 export type AllocationAffinityConsumeReservationTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "NO_RESERVATION"
@@ -3048,30 +3086,10 @@ export type AllocationAffinityConsumeReservationTypeEnum =
 export interface AllocationAffinity {
   /** Optional. Specifies the type of reservation from which this instance can consume */
   consumeReservationType?: AllocationAffinityConsumeReservationTypeEnum | (string & {}) | undefined;
-  /** Optional. Corresponds to the label values of a reservation resource. */
-  values?: StringList | undefined;
   /** Optional. Corresponds to the label key of a reservation resource. */
   key?: string | undefined;
-}
-/** Additional instance params. */
-export interface InstanceParams {
-  /** Optional. Resource manager tags to be bound to the instance. */
-  resourceManagerTags?: StringMap | undefined;
-}
-/** A set of Display Device options */
-export interface DisplayDevice {
-  /** Optional. Enables display for the Compute Engine VM */
-  enableDisplay?: boolean | undefined;
-}
-export type ComputeInstanceRestorePropertiesPrivateIpv6GoogleAccessEnum =
-  | "INSTANCE_PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
-  | "INHERIT_FROM_SUBNETWORK"
-  | "ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE"
-  | "ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE";
-/** A set of Confidential Instance options. */
-export interface ConfidentialInstanceConfig {
-  /** Optional. Defines whether the instance should have confidential compute enabled. */
-  enableConfidentialCompute?: boolean | undefined;
+  /** Optional. Corresponds to the label values of a reservation resource. */
+  values?: StringList | undefined;
 }
 export type NetworkPerformanceConfigTotalEgressBandwidthTierEnum =
   | "TIER_UNSPECIFIED"
@@ -3085,126 +3103,99 @@ export interface NetworkPerformanceConfig {
     | (string & {})
     | undefined;
 }
+/** A set of Display Device options */
+export interface DisplayDevice {
+  /** Optional. Enables display for the Compute Engine VM */
+  enableDisplay?: boolean | undefined;
+}
+/** A set of Confidential Instance options. */
+export interface ConfidentialInstanceConfig {
+  /** Optional. Defines whether the instance should have confidential compute enabled. */
+  enableConfidentialCompute?: boolean | undefined;
+}
+export type ComputeInstanceRestorePropertiesKeyRevocationActionTypeEnum =
+  | "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"
+  | "NONE"
+  | "STOP";
+export type ComputeInstanceRestorePropertiesPrivateIpv6GoogleAccessEnum =
+  | "INSTANCE_PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
+  | "INHERIT_FROM_SUBNETWORK"
+  | "ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE"
+  | "ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE";
+/** Additional instance params. */
+export interface InstanceParams {
+  /** Optional. Resource manager tags to be bound to the instance. */
+  resourceManagerTags?: StringMap | undefined;
+}
 /** Specifies options for controlling advanced machine features. */
 export interface AdvancedMachineFeatures {
+  /** Optional. The number of threads per physical core. To disable simultaneous multithreading (SMT) set this to 1. If unset, the maximum number of threads supported per core by the underlying processor is assumed. */
+  threadsPerCore?: number | undefined;
   /** Optional. Whether to enable UEFI networking for instance creation. */
   enableUefiNetworking?: boolean | undefined;
   /** Optional. Whether to enable nested virtualization or not (default is false). */
   enableNestedVirtualization?: boolean | undefined;
   /** Optional. The number of physical cores to expose to an instance. Multiply by the number of threads per core to compute the total number of virtual CPUs to expose to the instance. If unset, the number of cores is inferred from the instance's nominal CPU count and the underlying platform's SMT width. */
   visibleCoreCount?: number | undefined;
-  /** Optional. The number of threads per physical core. To disable simultaneous multithreading (SMT) set this to 1. If unset, the maximum number of threads supported per core by the underlying processor is assumed. */
-  threadsPerCore?: number | undefined;
 }
 /** ComputeInstanceRestoreProperties represents Compute Engine instance properties to be overridden during restore. */
 export interface ComputeInstanceRestoreProperties {
+  /** Optional. Specifies the reservations that this instance can consume from. */
+  reservationAffinity?: AllocationAffinity | undefined;
+  /** Optional. Configure network performance such as egress bandwidth tier. */
+  networkPerformanceConfig?: NetworkPerformanceConfig | undefined;
+  /** Optional. Specifies the hostname of the instance. The specified hostname must be RFC1035 compliant. If hostname is not specified, the default hostname is [INSTANCE_NAME].c.[PROJECT_ID].internal when using the global DNS, and [INSTANCE_NAME].[ZONE].c.[PROJECT_ID].internal when using zonal DNS. */
+  hostname?: string | undefined;
+  /** Optional. Tags to apply to this instance. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during instance creation. */
+  tags?: Tags | undefined;
+  /** Optional. Whether the resource should be protected against deletion. */
+  deletionProtection?: boolean | undefined;
+  /** Optional. Array of disks associated with this instance. Persistent disks must be created before you can assign them. Source regional persistent disks will be restored with default replica zones if not specified. */
+  disks?: AttachedDiskList | undefined;
+  /** Optional. An optional description of this resource. Provide this property when you create the resource. */
+  description?: string | undefined;
   /** Optional. Encrypts suspended data for an instance with a customer-managed encryption key. */
   instanceEncryptionKey?: CustomerEncryptionKey | undefined;
-  /** Optional. A list of service accounts, with their specified scopes, authorized for this instance. Only one service account per VM instance is supported. */
-  serviceAccounts?: ServiceAccountList | undefined;
+  /** Optional. This includes custom metadata and predefined keys. */
+  metadata?: Metadata | undefined;
+  /** Optional. Labels to apply to this instance. */
+  labels?: StringMap | undefined;
+  /** Optional. Enables display device for the instance. */
+  displayDevice?: DisplayDevice | undefined;
+  /** Optional. A list of the type and count of accelerator cards attached to the instance. */
+  guestAccelerators?: AcceleratorConfigList | undefined;
+  /** Optional. Minimum CPU platform to use for this instance. */
+  minCpuPlatform?: string | undefined;
+  /** Required. Name of the compute instance. */
+  name?: string | undefined;
+  /** Optional. Controls Confidential compute options on the instance */
+  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
+  /** Optional. An array of network configurations for this instance. These specify how interfaces are configured to interact with other network services, such as connecting to the internet. Multiple interfaces are supported per instance. Required to restore in different project or region. */
+  networkInterfaces?: NetworkInterfaceList | undefined;
+  /** Optional. Full or partial URL of the machine type resource to use for this instance. */
+  machineType?: string | undefined;
   /** Optional. KeyRevocationActionType of the instance. */
   keyRevocationActionType?:
     | ComputeInstanceRestorePropertiesKeyRevocationActionTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Specifies the reservations that this instance can consume from. */
-  reservationAffinity?: AllocationAffinity | undefined;
-  /** Input only. Additional params passed with the request, but not persisted as part of resource payload. */
-  params?: InstanceParams | undefined;
-  /** Optional. An array of network configurations for this instance. These specify how interfaces are configured to interact with other network services, such as connecting to the internet. Multiple interfaces are supported per instance. Required to restore in different project or region. */
-  networkInterfaces?: NetworkInterfaceList | undefined;
-  /** Optional. Tags to apply to this instance. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during instance creation. */
-  tags?: Tags | undefined;
-  /** Optional. Whether the resource should be protected against deletion. */
-  deletionProtection?: boolean | undefined;
-  /** Optional. Resource policies applied to this instance. By default, no resource policies will be applied. */
-  resourcePolicies?: StringList | undefined;
-  /** Optional. Array of disks associated with this instance. Persistent disks must be created before you can assign them. Source regional persistent disks will be restored with default replica zones if not specified. */
-  disks?: AttachedDiskList | undefined;
-  /** Optional. Enables display device for the instance. */
-  displayDevice?: DisplayDevice | undefined;
-  /** Optional. Labels to apply to this instance. */
-  labels?: StringMap | undefined;
   /** Optional. The private IPv6 google access type for the VM. If not specified, use INHERIT_FROM_SUBNETWORK as default. */
   privateIpv6GoogleAccess?:
     | ComputeInstanceRestorePropertiesPrivateIpv6GoogleAccessEnum
     | (string & {})
     | undefined;
-  /** Optional. A list of the type and count of accelerator cards attached to the instance. */
-  guestAccelerators?: AcceleratorConfigList | undefined;
-  /** Optional. Specifies the hostname of the instance. The specified hostname must be RFC1035 compliant. If hostname is not specified, the default hostname is [INSTANCE_NAME].c.[PROJECT_ID].internal when using the global DNS, and [INSTANCE_NAME].[ZONE].c.[PROJECT_ID].internal when using zonal DNS. */
-  hostname?: string | undefined;
-  /** Optional. Allows this instance to send and receive packets with non-matching destination or source IPs. */
-  canIpForward?: boolean | undefined;
-  /** Optional. An optional description of this resource. Provide this property when you create the resource. */
-  description?: string | undefined;
-  /** Required. Name of the compute instance. */
-  name?: string | undefined;
-  /** Optional. Controls Confidential compute options on the instance */
-  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
-  /** Optional. Configure network performance such as egress bandwidth tier. */
-  networkPerformanceConfig?: NetworkPerformanceConfig | undefined;
-  /** Optional. This includes custom metadata and predefined keys. */
-  metadata?: Metadata | undefined;
-  /** Optional. Minimum CPU platform to use for this instance. */
-  minCpuPlatform?: string | undefined;
+  /** Optional. A list of service accounts, with their specified scopes, authorized for this instance. Only one service account per VM instance is supported. */
+  serviceAccounts?: ServiceAccountList | undefined;
+  /** Optional. Resource policies applied to this instance. By default, no resource policies will be applied. */
+  resourcePolicies?: StringList | undefined;
   /** Optional. Sets the scheduling options for this instance. */
   scheduling?: Scheduling | undefined;
+  /** Input only. Additional params passed with the request, but not persisted as part of resource payload. */
+  params?: InstanceParams | undefined;
+  /** Optional. Allows this instance to send and receive packets with non-matching destination or source IPs. */
+  canIpForward?: boolean | undefined;
   /** Optional. Controls for advanced machine-related behavior features. */
   advancedMachineFeatures?: AdvancedMachineFeatures | undefined;
-  /** Optional. Full or partial URL of the machine type resource to use for this instance. */
-  machineType?: string | undefined;
-}
-/** Options for creating a disk from a source Compute Instance backup. */
-export interface RestoreDiskFromInstanceOptions {
-  /** The device name of the disk to restore from the VM backup. */
-  sourceDeviceName?: string | undefined;
-  /** Set to true to restore the boot disk from the instance backup. This field should only be set to true if selected. */
-  bootDisk?: boolean | undefined;
-}
-export type DiskRestorePropertiesAccessModeEnum =
-  | "READ_WRITE_SINGLE"
-  | "READ_WRITE_MANY"
-  | "READ_ONLY_MANY";
-export type DiskRestorePropertiesArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86_64" | "ARM64";
-/** DiskRestoreProperties represents the properties of a Disk restore. */
-export interface DiskRestoreProperties {
-  /** Options for creating a disk from a source Compute Instance backup. */
-  instanceBackupSource?: RestoreDiskFromInstanceOptions | undefined;
-  /** Optional. Resource manager tags to be bound to the disk. */
-  resourceManagerTags?: StringMap | undefined;
-  /** Optional. A list of features to enable in the guest operating system. This is applicable only for bootable images. */
-  guestOsFeature?: GuestOsFeatureList | undefined;
-  /** Optional. Physical block size of the persistent disk, in bytes. If not present in a request, a default value is used. Currently, the supported size is 4096. */
-  physicalBlockSizeBytes?: string | undefined;
-  /** Optional. Resource policies applied to this disk. */
-  resourcePolicy?: StringList | undefined;
-  /** Required. URL of the disk type resource describing which disk type to use to create the disk. */
-  type?: string | undefined;
-  /** Optional. The access mode of the disk. */
-  accessMode?: DiskRestorePropertiesAccessModeEnum | (string & {}) | undefined;
-  /** Optional. Encrypts the disk using a customer-supplied encryption key or a customer-managed encryption key. */
-  diskEncryptionKey?: CustomerEncryptionKey | undefined;
-  /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. */
-  provisionedIops?: string | undefined;
-  /** Optional. Labels to apply to this disk. These can be modified later using setLabels method. Label values can be empty. */
-  labels?: StringMap | undefined;
-  /** Optional. The architecture of the source disk. Valid values are ARM64 or X86_64. */
-  architecture?: DiskRestorePropertiesArchitectureEnum | (string & {}) | undefined;
-  /** Optional. Indicates whether this disk is using confidential compute mode. Encryption with a Cloud KMS key is required to enable this option. */
-  enableConfidentialCompute?: boolean | undefined;
-  /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. */
-  provisionedThroughput?: string | undefined;
-  /** Optional. An optional description of this resource. Provide this property when you create the resource. */
-  description?: string | undefined;
-  /** Optional. A list of publicly available licenses that are applicable to this backup. This is applicable if the original image had licenses attached, e.g. Windows image */
-  licenses?: StringList | undefined;
-  /** Required. The size of the disk in GB. */
-  sizeGb?: string | undefined;
-  /** Required. Name of the disk. */
-  name?: string | undefined;
-  /** Optional. The storage pool in which the new disk is created. You can provide this as a partial or full URL to the resource. */
-  storagePool?: string | undefined;
 }
 /** ComputeInstanceTargetEnvironment represents Compute Engine target environment to be used during restore. */
 export interface ComputeInstanceTargetEnvironment {
@@ -3215,22 +3206,31 @@ export interface ComputeInstanceTargetEnvironment {
   /** Required. The zone of the Compute Engine instance. */
   zone?: string | undefined;
 }
+/** DiskTargetEnvironment represents the target environment for the disk. */
+export interface DiskTargetEnvironment {
+  /** Required. Target project for the disk. */
+  project?: string | undefined;
+  /** Optional. Whether to use the project service account for the disk restore. */
+  useProjectServiceAccount?: boolean | undefined;
+  /** Required. Target zone for the disk. */
+  zone?: string | undefined;
+}
 /** Request message for restoring from a Backup. */
 export interface RestoreBackupRequest {
+  /** Disk properties to be overridden during restore. */
+  diskRestoreProperties?: DiskRestoreProperties | undefined;
+  /** Region disk target environment to be used during restore. */
+  regionDiskTargetEnvironment?: RegionDiskTargetEnvironment | undefined;
+  /** Optional. A field mask used to clear server-side default values for fields within the `instance_properties` oneof. When a field in this mask is cleared, the server will not apply its default logic (like inheriting a value from the source) for that field. The most common current use case is clearing default encryption keys. Examples of field mask paths: - Compute Instance Disks: `compute_instance_restore_properties.disks.*.disk_encryption_key` - Single Disk: `disk_restore_properties.disk_encryption_key` */
+  clearOverridesFieldMask?: string | undefined;
+  /** Compute Engine instance properties to be overridden during restore. */
+  computeInstanceRestoreProperties?: ComputeInstanceRestoreProperties | undefined;
+  /** Compute Engine target environment to be used during restore. */
+  computeInstanceTargetEnvironment?: ComputeInstanceTargetEnvironment | undefined;
   /** Disk target environment to be used during restore. */
   diskTargetEnvironment?: DiskTargetEnvironment | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Region disk target environment to be used during restore. */
-  regionDiskTargetEnvironment?: RegionDiskTargetEnvironment | undefined;
-  /** Compute Engine instance properties to be overridden during restore. */
-  computeInstanceRestoreProperties?: ComputeInstanceRestoreProperties | undefined;
-  /** Disk properties to be overridden during restore. */
-  diskRestoreProperties?: DiskRestoreProperties | undefined;
-  /** Compute Engine target environment to be used during restore. */
-  computeInstanceTargetEnvironment?: ComputeInstanceTargetEnvironment | undefined;
-  /** Optional. A field mask used to clear server-side default values for fields within the `instance_properties` oneof. When a field in this mask is cleared, the server will not apply its default logic (like inheriting a value from the source) for that field. The most common current use case is clearing default encryption keys. Examples of field mask paths: - Compute Instance Disks: `compute_instance_restore_properties.disks.*.disk_encryption_key` - Single Disk: `disk_restore_properties.disk_encryption_key` */
-  clearOverridesFieldMask?: string | undefined;
 }
 export interface RestoreProjectsLocationsBackupVaultsDataSourcesBackupsRequest extends RestoreBackupRequest {
   /** Required. The resource name of the Backup instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/*\/backups/'. */
@@ -3238,10 +3238,10 @@ export interface RestoreProjectsLocationsBackupVaultsDataSourcesBackupsRequest e
 }
 /** Request message for running a RestoreTemplate. */
 export interface RunRestoreTemplateRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. The resource name of the Backup to restore from. If not specified, the latest backup matching the backup selection configuration in the RestoreTemplate will be used. Format: 'projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}/backups/{backup}' */
   backup?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface RunProjectsLocationsRestoreTemplatesRequest extends RunRestoreTemplateRequest {
   /** Required. The name of the restore template to run. Format: 'projects/{project_id}/locations/{location}/restoreTemplates/{restore_template_id}' */
@@ -3265,12 +3265,12 @@ export type SetInternalStatusRequestBackupConfigStateEnum =
   | "PAUSED";
 /** Request message for SetStatusInternal method. */
 export interface SetInternalStatusRequest {
-  /** Required. Output only. The new BackupConfigState to set for the DataSource. */
-  backupConfigState?: SetInternalStatusRequestBackupConfigStateEnum | (string & {}) | undefined;
   /** Required. The value required for this method to work. This field must be the 32-byte SHA256 hash of the DataSourceID. The DataSourceID used here is only the final piece of the fully qualified resource path for this DataSource (i.e. the part after '.../dataSources/'). This field exists to make this method difficult to call since it is intended for use only by Backup Appliances. */
   value?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Output only. The new BackupConfigState to set for the DataSource. */
+  backupConfigState?: SetInternalStatusRequestBackupConfigStateEnum | (string & {}) | undefined;
 }
 export interface SetInternalStatusProjectsLocationsBackupVaultsDataSourcesRequest extends SetInternalStatusRequest {
   /** Required. The resource name of the instance, in the format 'projects/*\/locations/*\/backupVaults/*\/dataSources/'. */
@@ -3308,10 +3308,10 @@ export interface TriggerBackupRequest {
   customRetentionDays?: number | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Labels to be applied on the backup. */
-  labels?: StringMap | undefined;
   /** Optional. backup rule_id for which a backup needs to be triggered. If not specified, on-demand backup with custom retention will be triggered. */
   ruleId?: string | undefined;
+  /** Optional. Labels to be applied on the backup. */
+  labels?: StringMap | undefined;
 }
 export interface TriggerBackupProjectsLocationsBackupPlanAssociationsRequest extends TriggerBackupRequest {
   /** Required. Name of the backup plan association resource, in the format `projects/{project}/locations/{location}/backupPlanAssociations/{backupPlanAssociationId}` */
@@ -3349,11 +3349,11 @@ export const abandonBackupProjectsLocationsBackupVaultsDataSources: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<AbandonBackupProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3375,8 +3375,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<Empty>,
+  input: __S(2176, __c68, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3399,11 +3399,11 @@ export const createProjectsLocationsAutoProtectionPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2624,
-    __c82,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAutoProtectionPoliciesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3427,11 +3427,11 @@ export const createProjectsLocationsAutoProtectionPoliciesBindings: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3072,
-    __c96,
+    3040,
+    __c95,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAutoProtectionPoliciesBindingsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3455,11 +3455,11 @@ export const createProjectsLocationsBackupPlanAssociations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3488,
-    __c109,
+    3456,
+    __c108,
     0,
   ) as any as S.Schema<CreateProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3481,8 +3481,8 @@ export const createProjectsLocationsBackupPlans: API.OperationMethod<
   CreateProjectsLocationsBackupPlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CreateProjectsLocationsBackupPlansRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectsLocationsBackupPlansRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3505,7 +3505,7 @@ export const createProjectsLocationsBackupVaults: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsLocationsBackupVaultsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3528,7 +3528,7 @@ export const createProjectsLocationsManagementServers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateProjectsLocationsManagementServersRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3551,8 +3551,8 @@ export const createProjectsLocationsRestoreTemplates: API.OperationMethod<
   CreateProjectsLocationsRestoreTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3576,11 +3576,11 @@ export const createProjectsLocationsRestoreVerificationPlans: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    256,
-    __c8,
+    224,
+    __c7,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRestoreVerificationPlansRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3604,11 +3604,11 @@ export const createProjectsLocationsRestoreVerificationPlansAssociations: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c11,
+    320,
+    __c10,
     0,
   ) as any as S.Schema<CreateProjectsLocationsRestoreVerificationPlansAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3632,11 +3632,11 @@ export const deleteProjectsLocationsAutoProtectionPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    416,
-    __c13,
+    384,
+    __c12,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAutoProtectionPoliciesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3660,11 +3660,11 @@ export const deleteProjectsLocationsBackupPlanAssociations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    448,
-    __c14,
+    416,
+    __c13,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3686,8 +3686,8 @@ export const deleteProjectsLocationsBackupPlans: API.OperationMethod<
   DeleteProjectsLocationsBackupPlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteProjectsLocationsBackupPlansRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteProjectsLocationsBackupPlansRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3709,8 +3709,8 @@ export const deleteProjectsLocationsBackupVaults: API.OperationMethod<
   DeleteProjectsLocationsBackupVaultsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteProjectsLocationsBackupVaultsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteProjectsLocationsBackupVaultsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3733,11 +3733,11 @@ export const deleteProjectsLocationsBackupVaultsDataSourcesBackups: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    544,
-    __c17,
+    512,
+    __c16,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3759,8 +3759,8 @@ export const deleteProjectsLocationsManagementServers: API.OperationMethod<
   DeleteProjectsLocationsManagementServersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteProjectsLocationsManagementServersRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteProjectsLocationsManagementServersRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3783,8 +3783,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<Empty>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3806,8 +3806,8 @@ export const deleteProjectsLocationsRestoreTemplates: API.OperationMethod<
   DeleteProjectsLocationsRestoreTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3831,11 +3831,11 @@ export const deleteProjectsLocationsRestoreVerificationPlans: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c21,
+    640,
+    __c20,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRestoreVerificationPlansRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3859,11 +3859,11 @@ export const deleteProjectsLocationsRestoreVerificationPlansAssociations: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c22,
+    672,
+    __c21,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsRestoreVerificationPlansAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3886,8 +3886,8 @@ export const endProjectsLocationsTrial: API.OperationMethod<
   EndProjectsLocationsTrialError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(737, __c23, 1) as any as S.Schema<EndProjectsLocationsTrialRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<Trial>,
+  input: __S(705, __c22, 1) as any as S.Schema<EndProjectsLocationsTrialRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Trial>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3910,11 +3910,11 @@ export const fetchAccessTokenProjectsLocationsBackupVaultsDataSources: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    801,
-    __c25,
+    769,
+    __c24,
     1,
   ) as any as S.Schema<FetchAccessTokenProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<FetchAccessTokenResponse>,
+  output: __S(770, __c24, 2) as any as S.Schema<FetchAccessTokenResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3932,8 +3932,8 @@ export const fetchFoldersLocationsResourceBackupConfigs: API.PaginatedOperationM
   GcpOpContext,
   FetchResourceBackupConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<FetchFoldersLocationsResourceBackupConfigsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<FetchFoldersLocationsResourceBackupConfigsRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3956,11 +3956,11 @@ export const fetchForResourceTypeProjectsLocationsBackupPlanAssociations: API.Pa
   FetchBackupPlanAssociationsForResourceTypeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    928,
-    __c29,
+    896,
+    __c28,
     0,
   ) as any as S.Schema<FetchForResourceTypeProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<FetchBackupPlanAssociationsForResourceTypeResponse>,
+  output: __S(897, __c28, 1) as any as S.Schema<FetchBackupPlanAssociationsForResourceTypeResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3983,11 +3983,11 @@ export const fetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackups
   FetchBackupsForResourceTypeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    992,
-    __c31,
+    960,
+    __c30,
     0,
   ) as any as S.Schema<FetchForResourceTypeProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<FetchBackupsForResourceTypeResponse>,
+  output: __S(961, __c30, 1) as any as S.Schema<FetchBackupsForResourceTypeResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4010,11 +4010,11 @@ export const fetchForResourceTypeProjectsLocationsDataSourceReferences: API.Pagi
   FetchDataSourceReferencesForResourceTypeResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1120,
-    __c35,
+    1088,
+    __c34,
     0,
   ) as any as S.Schema<FetchForResourceTypeProjectsLocationsDataSourceReferencesRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<FetchDataSourceReferencesForResourceTypeResponse>,
+  output: __S(1089, __c34, 1) as any as S.Schema<FetchDataSourceReferencesForResourceTypeResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4037,11 +4037,11 @@ export const fetchOrganizationsLocationsResourceBackupConfigs: API.PaginatedOper
   FetchResourceBackupConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1248,
-    __c39,
+    1216,
+    __c38,
     0,
   ) as any as S.Schema<FetchOrganizationsLocationsResourceBackupConfigsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
+  output: __S(832, __c26, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4060,8 +4060,8 @@ export const fetchProjectsLocationsResourceBackupConfigs: API.PaginatedOperation
   GcpOpContext,
   FetchResourceBackupConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<FetchProjectsLocationsResourceBackupConfigsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<FetchProjectsLocationsResourceBackupConfigsRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<FetchResourceBackupConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4080,8 +4080,8 @@ export const fetchUsableProjectsLocationsBackupVaults: API.PaginatedOperationMet
   GcpOpContext,
   FetchUsableBackupVaultsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<FetchUsableProjectsLocationsBackupVaultsRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<FetchUsableBackupVaultsResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<FetchUsableProjectsLocationsBackupVaultsRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<FetchUsableBackupVaultsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4105,11 +4105,11 @@ export const finalizeBackupProjectsLocationsBackupVaultsDataSources: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1377,
-    __c43,
+    1345,
+    __c42,
     1,
   ) as any as S.Schema<FinalizeBackupProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4127,11 +4127,11 @@ export const getIamPolicyProjectsLocationsManagementServers: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1408,
-    __c44,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsManagementServersRequest>,
-  output: __S(1447, __c45, 7) as any as S.Schema<Policy>,
+  output: __S(1415, __c44, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4148,8 +4148,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<Location>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4166,8 +4166,8 @@ export const getProjectsLocationsAutoProtectionPolicies: API.OperationMethod<
   GetProjectsLocationsAutoProtectionPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetProjectsLocationsAutoProtectionPoliciesRequest>,
-  output: __S(2690, __c84, 2) as any as S.Schema<AutoProtectionPolicy>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetProjectsLocationsAutoProtectionPoliciesRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<AutoProtectionPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4188,11 +4188,11 @@ export const getProjectsLocationsAutoProtectionPoliciesBindings: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1536,
+    __c48,
     0,
   ) as any as S.Schema<GetProjectsLocationsAutoProtectionPoliciesBindingsRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<AutoProtectionPolicyBinding>,
+  output: __S(3104, __c97, 0) as any as S.Schema<AutoProtectionPolicyBinding>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4213,11 +4213,11 @@ export const getProjectsLocationsAutoProtectionPoliciesBindingsMatchingResources
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<GetProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<BindingMatchingResource>,
+  output: __S(1601, __c50, 1) as any as S.Schema<BindingMatchingResource>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4234,8 +4234,8 @@ export const getProjectsLocationsBackupPlanAssociations: API.OperationMethod<
   GetProjectsLocationsBackupPlanAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(3525, __c110, 5) as any as S.Schema<BackupPlanAssociation>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetProjectsLocationsBackupPlanAssociationsRequest>,
+  output: __S(3493, __c109, 5) as any as S.Schema<BackupPlanAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4252,8 +4252,8 @@ export const getProjectsLocationsBackupPlans: API.OperationMethod<
   GetProjectsLocationsBackupPlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetProjectsLocationsBackupPlansRequest>,
-  output: __S(3944, __c123, 8) as any as S.Schema<BackupPlan>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetProjectsLocationsBackupPlansRequest>,
+  output: __S(3912, __c122, 8) as any as S.Schema<BackupPlan>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4270,8 +4270,8 @@ export const getProjectsLocationsBackupPlansRevisions: API.OperationMethod<
   GetProjectsLocationsBackupPlansRevisionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetProjectsLocationsBackupPlansRevisionsRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<BackupPlanRevision>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetProjectsLocationsBackupPlansRevisionsRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<BackupPlanRevision>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4288,7 +4288,7 @@ export const getProjectsLocationsBackupVaults: API.OperationMethod<
   GetProjectsLocationsBackupVaultsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetProjectsLocationsBackupVaultsRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetProjectsLocationsBackupVaultsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<BackupVault>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4306,8 +4306,8 @@ export const getProjectsLocationsBackupVaultsDataSources: API.OperationMethod<
   GetProjectsLocationsBackupVaultsDataSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(2028, __c63, 12) as any as S.Schema<DataSource>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetProjectsLocationsBackupVaultsDataSourcesRequest>,
+  output: __S(1996, __c62, 12) as any as S.Schema<DataSource>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4328,11 +4328,11 @@ export const getProjectsLocationsBackupVaultsDataSourcesBackups: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2048,
-    __c64,
+    2016,
+    __c63,
     0,
   ) as any as S.Schema<GetProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(1038, __c32, 14) as any as S.Schema<Backup>,
+  output: __S(1006, __c31, 14) as any as S.Schema<Backup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4349,8 +4349,8 @@ export const getProjectsLocationsDataSourceReferences: API.OperationMethod<
   GetProjectsLocationsDataSourceReferencesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetProjectsLocationsDataSourceReferencesRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<DataSourceReference>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetProjectsLocationsDataSourceReferencesRequest>,
+  output: __S(1157, __c36, 5) as any as S.Schema<DataSourceReference>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4367,8 +4367,8 @@ export const getProjectsLocationsManagementServers: API.OperationMethod<
   GetProjectsLocationsManagementServersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetProjectsLocationsManagementServersRequest>,
-  output: __S(132, __c4, 4) as any as S.Schema<ManagementServer>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetProjectsLocationsManagementServersRequest>,
+  output: __S(101, __c3, 5) as any as S.Schema<ManagementServer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4385,8 +4385,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4403,8 +4403,8 @@ export const getProjectsLocationsRestoreTemplates: API.OperationMethod<
   GetProjectsLocationsRestoreTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<RestoreTemplate>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<RestoreTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4422,11 +4422,11 @@ export const getProjectsLocationsRestoreTemplatesExecutions: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2272,
-    __c71,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GetProjectsLocationsRestoreTemplatesExecutionsRequest>,
-  output: __S(2310, __c72, 6) as any as S.Schema<RestoreTemplateExecution>,
+  output: __S(2278, __c71, 6) as any as S.Schema<RestoreTemplateExecution>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4444,11 +4444,11 @@ export const getProjectsLocationsRestoreVerificationPlans: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2336,
-    __c73,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<GetProjectsLocationsRestoreVerificationPlansRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<RestoreVerificationPlan>,
+  output: __S(288, __c9, 0) as any as S.Schema<RestoreVerificationPlan>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4469,11 +4469,11 @@ export const getProjectsLocationsRestoreVerificationPlansAssociations: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2368,
-    __c74,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<GetProjectsLocationsRestoreVerificationPlansAssociationsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<RestoreVerificationPlanAssociation>,
+  output: __S(353, __c11, 1) as any as S.Schema<RestoreVerificationPlanAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4490,8 +4490,8 @@ export const getTrialProjectsLocations: API.OperationMethod<
   GetTrialProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetTrialProjectsLocationsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<Trial>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetTrialProjectsLocationsRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Trial>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4513,8 +4513,8 @@ export const initializeProjectsLocationsServiceConfig: API.OperationMethod<
   InitializeProjectsLocationsServiceConfigError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2434, __c76, 2) as any as S.Schema<InitializeProjectsLocationsServiceConfigRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(2402, __c75, 2) as any as S.Schema<InitializeProjectsLocationsServiceConfigRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4537,11 +4537,11 @@ export const initiateBackupProjectsLocationsBackupVaultsDataSources: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2465,
-    __c77,
+    2433,
+    __c76,
     1,
   ) as any as S.Schema<InitiateBackupProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(2466, __c77, 2) as any as S.Schema<InitiateBackupResponse>,
+  output: __S(2434, __c76, 2) as any as S.Schema<InitiateBackupResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4564,11 +4564,11 @@ export const initiateDeleteProjectsLocationsAutoProtectionPoliciesBindings: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2497,
-    __c78,
+    2465,
+    __c77,
     1,
   ) as any as S.Schema<InitiateDeleteProjectsLocationsAutoProtectionPoliciesBindingsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4587,8 +4587,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(2498, __c78, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4611,11 +4611,11 @@ export const listProjectsLocationsAppliedAutoProtectionPolicies: API.PaginatedOp
   ListAppliedAutoProtectionPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2560,
-    __c80,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<ListProjectsLocationsAppliedAutoProtectionPoliciesRequest>,
-  output: __S(2563, __c80, 3) as any as S.Schema<ListAppliedAutoProtectionPoliciesResponse>,
+  output: __S(2531, __c79, 3) as any as S.Schema<ListAppliedAutoProtectionPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4634,8 +4634,8 @@ export const listProjectsLocationsAutoProtectionPolicies: API.PaginatedOperation
   GcpOpContext,
   ListAutoProtectionPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListProjectsLocationsAutoProtectionPoliciesRequest>,
-  output: __S(2594, __c81, 2) as any as S.Schema<ListAutoProtectionPoliciesResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListProjectsLocationsAutoProtectionPoliciesRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<ListAutoProtectionPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4658,11 +4658,11 @@ export const listProjectsLocationsAutoProtectionPoliciesBindings: API.PaginatedO
   ListAutoProtectionPolicyBindingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2752,
-    __c86,
+    2720,
+    __c85,
     0,
   ) as any as S.Schema<ListProjectsLocationsAutoProtectionPoliciesBindingsRequest>,
-  output: __S(2754, __c86, 2) as any as S.Schema<ListAutoProtectionPolicyBindingsResponse>,
+  output: __S(2722, __c85, 2) as any as S.Schema<ListAutoProtectionPolicyBindingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4685,11 +4685,11 @@ export const listProjectsLocationsAutoProtectionPoliciesBindingsMatchingResource
   ListBindingMatchingResourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2784,
-    __c87,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<ListProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<ListBindingMatchingResourcesResponse>,
+  output: __S(2754, __c86, 2) as any as S.Schema<ListBindingMatchingResourcesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4708,8 +4708,8 @@ export const listProjectsLocationsBackupPlanAssociations: API.PaginatedOperation
   GcpOpContext,
   ListBackupPlanAssociationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<ListBackupPlanAssociationsResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListProjectsLocationsBackupPlanAssociationsRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<ListBackupPlanAssociationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4728,8 +4728,8 @@ export const listProjectsLocationsBackupPlans: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBackupPlansResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListProjectsLocationsBackupPlansRequest>,
-  output: __S(2850, __c89, 2) as any as S.Schema<ListBackupPlansResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ListProjectsLocationsBackupPlansRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<ListBackupPlansResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4748,8 +4748,8 @@ export const listProjectsLocationsBackupPlansRevisions: API.PaginatedOperationMe
   GcpOpContext,
   ListBackupPlanRevisionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ListProjectsLocationsBackupPlansRevisionsRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<ListBackupPlanRevisionsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListProjectsLocationsBackupPlansRevisionsRequest>,
+  output: __S(2850, __c89, 2) as any as S.Schema<ListBackupPlanRevisionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4768,8 +4768,8 @@ export const listProjectsLocationsBackupVaults: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBackupVaultsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ListProjectsLocationsBackupVaultsRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<ListBackupVaultsResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListProjectsLocationsBackupVaultsRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<ListBackupVaultsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4789,11 +4789,11 @@ export const listProjectsLocationsBackupVaultsDataSources: API.PaginatedOperatio
   ListDataSourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2944,
-    __c92,
+    2912,
+    __c91,
     0,
   ) as any as S.Schema<ListProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(2946, __c92, 2) as any as S.Schema<ListDataSourcesResponse>,
+  output: __S(2914, __c91, 2) as any as S.Schema<ListDataSourcesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4816,11 +4816,11 @@ export const listProjectsLocationsBackupVaultsDataSourcesBackups: API.PaginatedO
   ListBackupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    2976,
-    __c93,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<ListProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<ListBackupsResponse>,
+  output: __S(2945, __c92, 1) as any as S.Schema<ListBackupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4839,8 +4839,8 @@ export const listProjectsLocationsDataSourceReferences: API.PaginatedOperationMe
   GcpOpContext,
   ListDataSourceReferencesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ListProjectsLocationsDataSourceReferencesRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<ListDataSourceReferencesResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListProjectsLocationsDataSourceReferencesRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<ListDataSourceReferencesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4859,8 +4859,8 @@ export const listProjectsLocationsManagementServers: API.PaginatedOperationMetho
   GcpOpContext,
   ListManagementServersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListProjectsLocationsManagementServersRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<ListManagementServersResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListProjectsLocationsManagementServersRequest>,
+  output: __S(3010, __c94, 2) as any as S.Schema<ListManagementServersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4879,8 +4879,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4899,8 +4899,8 @@ export const listProjectsLocationsResourceBackupConfigs: API.PaginatedOperationM
   GcpOpContext,
   ListResourceBackupConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<ListProjectsLocationsResourceBackupConfigsRequest>,
-  output: __S(3201, __c100, 1) as any as S.Schema<ListResourceBackupConfigsResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ListProjectsLocationsResourceBackupConfigsRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<ListResourceBackupConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4919,8 +4919,8 @@ export const listProjectsLocationsRestoreTemplates: API.PaginatedOperationMethod
   GcpOpContext,
   ListRestoreTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ListProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(3234, __c101, 2) as any as S.Schema<ListRestoreTemplatesResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(3202, __c100, 2) as any as S.Schema<ListRestoreTemplatesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4943,11 +4943,11 @@ export const listProjectsLocationsRestoreTemplatesExecutions: API.PaginatedOpera
   ListRestoreTemplateExecutionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    3264,
-    __c102,
+    3232,
+    __c101,
     0,
   ) as any as S.Schema<ListProjectsLocationsRestoreTemplatesExecutionsRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<ListRestoreTemplateExecutionsResponse>,
+  output: __S(3234, __c101, 2) as any as S.Schema<ListRestoreTemplateExecutionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4967,11 +4967,11 @@ export const listProjectsLocationsRestoreVerificationPlans: API.PaginatedOperati
   ListRestoreVerificationPlansResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    3296,
-    __c103,
+    3264,
+    __c102,
     0,
   ) as any as S.Schema<ListProjectsLocationsRestoreVerificationPlansRequest>,
-  output: __S(3298, __c103, 2) as any as S.Schema<ListRestoreVerificationPlansResponse>,
+  output: __S(3266, __c102, 2) as any as S.Schema<ListRestoreVerificationPlansResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4994,11 +4994,11 @@ export const listProjectsLocationsRestoreVerificationPlansAssociations: API.Pagi
   ListRestoreVerificationPlanAssociationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    3328,
-    __c104,
+    3296,
+    __c103,
     0,
   ) as any as S.Schema<ListProjectsLocationsRestoreVerificationPlansAssociationsRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<ListRestoreVerificationPlanAssociationsResponse>,
+  output: __S(3298, __c103, 2) as any as S.Schema<ListRestoreVerificationPlanAssociationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5022,11 +5022,11 @@ export const msComplianceMetadataProjectsLocationsManagementServers: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3361,
-    __c105,
+    3329,
+    __c104,
     1,
   ) as any as S.Schema<MsComplianceMetadataProjectsLocationsManagementServersRequest>,
-  output: __S(3362, __c105, 2) as any as S.Schema<FetchMsComplianceMetadataResponse>,
+  output: __S(3330, __c104, 2) as any as S.Schema<FetchMsComplianceMetadataResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5049,11 +5049,11 @@ export const patchProjectsLocationsAutoProtectionPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3392,
-    __c106,
+    3360,
+    __c105,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAutoProtectionPoliciesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5077,11 +5077,11 @@ export const patchProjectsLocationsBackupPlanAssociations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3424,
-    __c107,
+    3392,
+    __c106,
     0,
   ) as any as S.Schema<PatchProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5103,8 +5103,8 @@ export const patchProjectsLocationsBackupPlans: API.OperationMethod<
   PatchProjectsLocationsBackupPlansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<PatchProjectsLocationsBackupPlansRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(3424, __c107, 0) as any as S.Schema<PatchProjectsLocationsBackupPlansRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5126,8 +5126,8 @@ export const patchProjectsLocationsBackupVaults: API.OperationMethod<
   PatchProjectsLocationsBackupVaultsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<PatchProjectsLocationsBackupVaultsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(3520, __c110, 0) as any as S.Schema<PatchProjectsLocationsBackupVaultsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5151,11 +5151,11 @@ export const patchProjectsLocationsBackupVaultsDataSources: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3584,
-    __c112,
+    3552,
+    __c111,
     0,
   ) as any as S.Schema<PatchProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5179,11 +5179,11 @@ export const patchProjectsLocationsBackupVaultsDataSourcesBackups: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3616,
-    __c113,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<PatchProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5206,8 +5206,8 @@ export const patchProjectsLocationsRestoreTemplates: API.OperationMethod<
   PatchProjectsLocationsRestoreTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<PatchProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(3616, __c113, 0) as any as S.Schema<PatchProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5231,11 +5231,11 @@ export const removeProjectsLocationsBackupVaultsDataSources: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    3648,
+    __c114,
     0,
   ) as any as S.Schema<RemoveProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5258,11 +5258,11 @@ export const restoreProjectsLocationsBackupVaultsDataSourcesBackups: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3725,
-    __c116,
-    13,
+    3692,
+    __c115,
+    12,
   ) as any as S.Schema<RestoreProjectsLocationsBackupVaultsDataSourcesBackupsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5285,8 +5285,8 @@ export const runProjectsLocationsRestoreTemplates: API.OperationMethod<
   RunProjectsLocationsRestoreTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3745, __c117, 1) as any as S.Schema<RunProjectsLocationsRestoreTemplatesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  input: __S(3713, __c116, 1) as any as S.Schema<RunProjectsLocationsRestoreTemplatesRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5310,11 +5310,11 @@ export const setIamPolicyProjectsLocationsManagementServers: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3777,
-    __c118,
+    3745,
+    __c117,
     1,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsManagementServersRequest>,
-  output: __S(1447, __c45, 7) as any as S.Schema<Policy>,
+  output: __S(1415, __c44, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5337,11 +5337,11 @@ export const setInternalStatusProjectsLocationsBackupVaultsDataSources: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3809,
-    __c119,
+    3777,
+    __c118,
     1,
   ) as any as S.Schema<SetInternalStatusProjectsLocationsBackupVaultsDataSourcesRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5363,8 +5363,8 @@ export const subscribeProjectsLocationsTrial: API.OperationMethod<
   SubscribeProjectsLocationsTrialError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<SubscribeProjectsLocationsTrialRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<Trial>,
+  input: __S(3808, __c119, 0) as any as S.Schema<SubscribeProjectsLocationsTrialRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<Trial>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5387,11 +5387,11 @@ export const testIamPermissionsProjectsLocationsBackupVaults: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsBackupVaultsRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(3968, __c124, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5414,11 +5414,11 @@ export const testIamPermissionsProjectsLocationsManagementServers: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4032,
-    __c126,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsManagementServersRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(3968, __c124, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5441,11 +5441,11 @@ export const triggerBackupProjectsLocationsBackupPlanAssociations: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4065,
-    __c127,
+    4033,
+    __c126,
     1,
   ) as any as S.Schema<TriggerBackupProjectsLocationsBackupPlanAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5468,11 +5468,11 @@ export const triggerRestoreCleanupProjectsLocationsRestoreTemplatesExecutions: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4096,
-    __c128,
+    4064,
+    __c127,
     0,
   ) as any as S.Schema<TriggerRestoreCleanupProjectsLocationsRestoreTemplatesExecutionsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5496,11 +5496,11 @@ export const triggerRestoreVerificationProjectsLocationsRestoreVerificationPlans
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4128,
-    __c129,
+    4096,
+    __c128,
     0,
   ) as any as S.Schema<TriggerRestoreVerificationProjectsLocationsRestoreVerificationPlansAssociationsRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<Operation>,
+  output: __S(1728, __c54, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5518,10 +5518,10 @@ function __c0(j: number): any {
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             backupVaultId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5544,24 +5544,24 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
+          encryptionConfig: S.optional(__S(32, __c1, 0)),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
-          totalStoredBytes: S.optional(S.String),
+          accessRestriction: S.optional(S.String),
+          annotations: S.optional(__S(3872, __c121, 0)),
+          deletable: S.optional(S.Boolean),
+          effectiveTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          backupCount: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          backupMinimumEnforcedRetentionDuration: S.optional(S.String),
           backupRetentionInheritance: S.optional(S.String),
           serviceAccount: S.optional(S.String),
-          name: S.optional(S.String),
-          backupMinimumEnforcedRetentionDuration: S.optional(S.String),
-          annotations: S.optional(__S(3904, __c122, 0)),
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          deletable: S.optional(S.Boolean),
-          labels: S.optional(__S(3904, __c122, 0)),
-          encryptionConfig: S.optional(__S(32, __c1, 0)),
-          uid: S.optional(S.String),
-          accessRestriction: S.optional(S.String),
-          description: S.optional(S.String),
-          effectiveTime: S.optional(S.String),
-          backupCount: S.optional(S.String),
+          totalStoredBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupVault" });
   }
@@ -5571,7 +5571,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(132, __c4, 4),
+          __S(101, __c3, 5),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             managementServerId: S.optional(S.String.pipe(T.Query())),
@@ -5592,70 +5592,66 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          firstPartyManagementUri: S.optional(S.String),
           thirdPartyManagementUri: S.optional(S.String),
+          firstPartyManagementUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkforceIdentityBasedManagementURI" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          network: S.optional(S.String),
+          peeringMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkConfig" });
+    case 2:
+      return S.Array(__S(97, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          webUi: S.optional(S.String),
+          api: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagementURI" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          firstPartyOauth2ClientId: S.optional(S.String),
+          thirdPartyOauth2ClientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforceIdentityBasedOAuth2ClientID" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.String),
+          workforceIdentityBasedManagementUri: S.optional(__S(96, __c3, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          networks: S.optional(__S(98, __c3, 2)),
+          baProxyUri: S.optional(__S(2688, __c84, 0)),
+          managementUri: S.optional(__S(99, __c3, 3)),
+          workforceIdentityBasedOauth2ClientId: S.optional(__S(100, __c3, 4)),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          oauth2ClientId: S.optional(S.String),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          type: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+        }),
+      ).annotate({ identifier: "ManagementServer" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          api: S.optional(S.String),
-          webUi: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagementURI" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          peeringMode: S.optional(S.String),
-          network: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkConfig" });
-    case 2:
-      return S.Array(__S(129, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          thirdPartyOauth2ClientId: S.optional(S.String),
-          firstPartyOauth2ClientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkforceIdentityBasedOAuth2ClientID" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          workforceIdentityBasedManagementUri: S.optional(__S(96, __c3, 0)),
-          oauth2ClientId: S.optional(S.String),
-          managementUri: S.optional(__S(128, __c4, 0)),
-          description: S.optional(S.String),
-          networks: S.optional(__S(130, __c4, 2)),
-          etag: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          workforceIdentityBasedOauth2ClientId: S.optional(__S(131, __c4, 3)),
-          satisfiesPzi: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          type: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          createTime: S.optional(S.String),
-          baProxyUri: S.optional(__S(2720, __c85, 0)),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagementServer" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(225, __c7, 1),
+          __S(193, __c6, 1),
           S.Struct({
             restoreTemplateId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5667,7 +5663,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsRestoreTemplatesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5678,55 +5674,55 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.String),
           cloudRunJob: S.optional(S.String),
+          timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostRestoreConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cloudRunJob: S.optional(S.String),
           timeout: S.optional(S.String),
+          cloudRunJob: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VerificationConfig" });
+      ).annotate({ identifier: "PreRestoreConfig" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lastExecutionState: S.optional(S.String),
+          lastExecution: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExecutionSummary" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          backupSelectionConfig: S.optional(__S(160, __c5, 0)),
+          updateTime: S.optional(S.String),
+          postRestoreConfig: S.optional(__S(161, __c5, 1)),
+          executionSummary: S.optional(__S(192, __c6, 0)),
+          labels: S.optional(__S(3872, __c121, 0)),
+          verificationConfig: S.optional(__S(161, __c5, 1)),
+          description: S.optional(S.String),
+          restoreProperties: S.optional(__S(1664, __c52, 0)),
+          name: S.optional(S.String),
+          etag: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          preRestoreConfig: S.optional(__S(162, __c5, 2)),
+          createTime: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestoreTemplate" });
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          lastExecution: S.optional(S.String),
-          lastExecutionState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExecutionSummary" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          restoreProperties: S.optional(__S(1696, __c53, 0)),
-          state: S.optional(S.String),
-          executionSummary: S.optional(__S(224, __c7, 0)),
-          resourceType: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          etag: S.optional(S.String),
-          backupSelectionConfig: S.optional(__S(192, __c6, 0)),
-          postRestoreConfig: S.optional(__S(193, __c6, 1)),
-          createTime: S.optional(S.String),
-          preRestoreConfig: S.optional(__S(193, __c6, 1)),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          verificationConfig: S.optional(__S(194, __c6, 2)),
-        }),
-      ).annotate({ identifier: "RestoreTemplate" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(320, __c10, 0),
+          __S(288, __c9, 0),
           S.Struct({
             restoreVerificationPlanId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -5742,45 +5738,45 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsRestoreVerificationPlansRequest" });
   }
 }
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cleanupDelay: S.optional(S.String),
+          skipCleanup: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RestoreVerificationCleanupRule" });
+  }
+}
 function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          skipCleanup: S.optional(S.Boolean),
-          cleanupDelay: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          successCleanupRule: S.optional(__S(256, __c8, 0)),
+          name: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          failureCleanupRule: S.optional(__S(256, __c8, 0)),
+          schedule: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RestoreVerificationCleanupRule" });
+      ).annotate({ identifier: "RestoreVerificationPlan" });
   }
 }
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          failureCleanupRule: S.optional(__S(288, __c9, 0)),
-          schedule: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          successCleanupRule: S.optional(__S(288, __c9, 0)),
-          labels: S.optional(__S(3904, __c122, 0)),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RestoreVerificationPlan" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(385, __c12, 1),
+          __S(353, __c11, 1),
           S.Struct({
-            restoreVerificationPlanAssociationId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            restoreVerificationPlanAssociationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5795,13 +5791,13 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastTriggerError: S.optional(__S(1729, __c54, 1)),
           nextTriggerTime: S.optional(S.String),
+          lastTriggerError: S.optional(__S(1697, __c53, 1)),
           lastVerificationExecution: S.optional(S.String),
           lastTriggerTime: S.optional(S.String),
         }),
@@ -5809,26 +5805,26 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3904, __c122, 0)),
-          triggerSummary: S.optional(__S(384, __c12, 0)),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-          restoreTemplate: S.optional(S.String),
-          updateTime: S.optional(S.String),
           resourceType: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          restoreTemplate: S.optional(S.String),
+          triggerSummary: S.optional(__S(352, __c11, 0)),
+          state: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestoreVerificationPlanAssociation" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5840,13 +5836,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAutoProtectionPoliciesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           autoProtectionPolicyBinding: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5858,13 +5854,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsBackupPlanAssociationsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5875,18 +5871,18 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsBackupPlansRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          ignoreBackupPlanReferences: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
+          ignoreBackupPlanReferences: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5897,13 +5893,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsBackupVaultsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5914,7 +5910,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsBackupVaultsDataSourcesBackupsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5931,7 +5927,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsManagementServersRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5947,14 +5943,14 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5965,13 +5961,13 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsRestoreTemplatesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5983,7 +5979,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsRestoreVerificationPlansRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6002,7 +5998,7 @@ function __c22(j: number): any {
       });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6013,7 +6009,7 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(736, __c23, 0),
+          __S(704, __c22, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -6027,21 +6023,21 @@ function __c23(j: number): any {
       ).annotate({ identifier: "EndProjectsLocationsTrialRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          startTime: S.optional(S.String),
-          name: S.optional(S.String),
           endReason: S.optional(S.String),
+          startTime: S.optional(S.String),
+          state: S.optional(S.String),
           endTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Trial" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6052,7 +6048,7 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(800, __c25, 0),
+          __S(768, __c24, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6067,24 +6063,24 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          writeLocation: S.optional(S.String),
           readLocation: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          writeLocation: S.optional(S.String),
           expireTime: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "FetchAccessTokenResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6095,15 +6091,90 @@ function __c26(j: number): any {
       ).annotate({ identifier: "FetchFoldersLocationsResourceBackupConfigsRequest" });
   }
 }
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          resourceBackupConfigs: S.optional(__S(874, __c27, 10)),
+        }),
+      ).annotate({ identifier: "FetchResourceBackupConfigsResponse" });
+  }
+}
 function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceBackupConfigs: S.optional(__S(905, __c28, 9)),
-          nextPageToken: S.optional(S.String),
+          retentionDays: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "FetchResourceBackupConfigsResponse" });
+      ).annotate({ identifier: "PitrSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          lastSuccessfulBackupTime: S.optional(S.String),
+          ruleId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupDrPlanRule" });
+    case 2:
+      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          backupDrPlanRules: S.optional(__S(866, __c27, 2)),
+        }),
+      ).annotate({ identifier: "BackupDrPlanConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          firstPartyManagementUri: S.optional(S.String),
+          thirdPartyManagementUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupDrTemplateConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          locationId: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupLocation" });
+    case 6:
+      return S.Array(__S(869, __c27, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          latestSuccessfulBackupTime: S.optional(S.String),
+          applicableResource: S.optional(S.String),
+          pitrSettings: S.optional(__S(864, __c27, 0)),
+          backupDrPlanConfig: S.optional(__S(867, __c27, 3)),
+          state: S.optional(S.String),
+          backupDrTemplateConfig: S.optional(__S(868, __c27, 4)),
+          backupLocations: S.optional(__S(870, __c27, 6)),
+          backupConfigSource: S.optional(S.String),
+          backupVault: S.optional(S.String),
+          type: S.optional(S.String),
+          backupConfigSourceDisplayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupConfigDetails" });
+    case 8:
+      return S.Array(__S(871, __c27, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          targetResourceLabels: S.optional(__S(3872, __c121, 0)),
+          targetResourceDisplayName: S.optional(S.String),
+          vaulted: S.optional(S.Boolean),
+          targetResource: S.optional(S.String),
+          targetResourceType: S.optional(S.String),
+          uid: S.optional(S.String),
+          backupConfigsDetails: S.optional(__S(872, __c27, 8)),
+          backupConfigured: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ResourceBackupConfig" });
+    case 10:
+      return S.Array(__S(873, __c27, 9));
   }
 }
 function __c28(j: number): any {
@@ -6111,80 +6182,12 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupLocation" });
-    case 1:
-      return S.Array(__S(896, __c28, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ruleId: S.optional(S.String),
-          lastSuccessfulBackupTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupDrPlanRule" });
-    case 3:
-      return S.Array(__S(898, __c28, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          backupDrPlanRules: S.optional(__S(899, __c28, 3)),
-        }),
-      ).annotate({ identifier: "BackupDrPlanConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          retentionDays: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PitrSettings" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          applicableResource: S.optional(S.String),
-          backupLocations: S.optional(__S(897, __c28, 1)),
-          backupDrPlanConfig: S.optional(__S(900, __c28, 4)),
-          backupConfigSourceDisplayName: S.optional(S.String),
-          pitrSettings: S.optional(__S(901, __c28, 5)),
-          state: S.optional(S.String),
-          backupConfigSource: S.optional(S.String),
-          backupDrTemplateConfig: S.optional(__S(96, __c3, 0)),
-          latestSuccessfulBackupTime: S.optional(S.String),
-          type: S.optional(S.String),
-          backupVault: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupConfigDetails" });
-    case 7:
-      return S.Array(__S(902, __c28, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          backupConfigured: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          targetResourceLabels: S.optional(__S(3904, __c122, 0)),
-          vaulted: S.optional(S.Boolean),
-          targetResourceType: S.optional(S.String),
-          backupConfigsDetails: S.optional(__S(903, __c28, 7)),
-          targetResourceDisplayName: S.optional(S.String),
-          targetResource: S.optional(S.String),
-          uid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceBackupConfig" });
-    case 9:
-      return S.Array(__S(904, __c28, 8));
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          resourceType: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          resourceType: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6198,30 +6201,30 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupPlanAssociations: S.optional(__S(960, __c30, 0)),
           nextPageToken: S.optional(S.String),
+          backupPlanAssociations: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "FetchBackupPlanAssociationsForResourceTypeResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3493, __c109, 5));
   }
 }
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3525, __c110, 5));
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          resourceType: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          resourceType: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6235,74 +6238,49 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backups: S.optional(__S(1088, __c34, 0)),
+          backups: S.optional(__S(1056, __c33, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchBackupsForResourceTypeResponse" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastVerificationTime: S.optional(S.String),
-          lastVerificationState: S.optional(S.String),
-          lastVerificationExecution: S.optional(S.String),
+          sourceInstance: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VerificationSummary" });
+      ).annotate({ identifier: "FilestoreInstanceBackupProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyRevocationActionType: S.optional(S.String),
-          canIpForward: S.optional(S.Boolean),
-          scheduling: S.optional(__S(1059, __c33, 3)),
+          instanceTier: S.optional(S.String),
+          databaseInstalledVersion: S.optional(S.String),
+          instanceCreateTime: S.optional(S.String),
+          instanceDeleteTime: S.optional(S.String),
+          finalBackup: S.optional(S.Boolean),
           sourceInstance: S.optional(S.String),
-          serviceAccount: S.optional(__S(1061, __c33, 5)),
-          metadata: S.optional(__S(1064, __c33, 8)),
-          description: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          guestFlush: S.optional(S.Boolean),
-          tags: S.optional(__S(1065, __c33, 9)),
-          guestAccelerator: S.optional(__S(1067, __c33, 11)),
-          disk: S.optional(__S(1073, __c33, 17)),
-          networkInterface: S.optional(__S(1079, __c33, 23)),
-          machineType: S.optional(S.String),
-          minCpuPlatform: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ComputeInstanceBackupProperties" });
+      ).annotate({ identifier: "CloudSqlInstanceBackupProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          storagePool: S.optional(S.String),
-          sizeGb: S.optional(S.String),
-          architecture: S.optional(S.String),
-          replicaZones: S.optional(__S(2720, __c85, 0)),
-          enableConfidentialCompute: S.optional(S.Boolean),
-          guestFlush: S.optional(S.Boolean),
           description: S.optional(S.String),
-          licenses: S.optional(__S(2720, __c85, 0)),
-          type: S.optional(S.String),
-          zone: S.optional(S.String),
-          physicalBlockSizeBytes: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
-          region: S.optional(S.String),
-          sourceDisk: S.optional(S.String),
-          accessMode: S.optional(S.String),
-          provisionedIops: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          guestOsFeature: S.optional(__S(1071, __c33, 15)),
+          chainId: S.optional(S.String),
+          storedBytes: S.optional(S.String),
+          databaseVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DiskBackupProperties" });
+      ).annotate({ identifier: "AlloyDbClusterBackupProperties" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          lockReason: S.optional(S.String),
-          backupApplianceName: S.optional(S.String),
-          backupApplianceId: S.optional(S.String),
-          slaId: S.optional(S.String),
-          backupImage: S.optional(S.String),
           jobName: S.optional(S.String),
+          backupApplianceName: S.optional(S.String),
+          backupImage: S.optional(S.String),
+          slaId: S.optional(S.String),
+          lockReason: S.optional(S.String),
+          backupApplianceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupApplianceLockInfo" });
     case 4:
@@ -6315,117 +6293,141 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lockUntilTime: S.optional(S.String),
-          backupApplianceLockInfo: S.optional(__S(1027, __c32, 3)),
-          serviceLockInfo: S.optional(__S(1028, __c32, 4)),
+          backupApplianceLockInfo: S.optional(__S(995, __c31, 3)),
+          serviceLockInfo: S.optional(__S(996, __c31, 4)),
         }),
       ).annotate({ identifier: "BackupLock" });
     case 6:
-      return S.Array(__S(1029, __c32, 5));
+      return S.Array(__S(997, __c31, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          backupPlanRevisionName: S.optional(S.String),
-          backupPlanRevisionId: S.optional(S.String),
-          backupPlanRuleId: S.optional(S.String),
-          backupPlan: S.optional(S.String),
+          machineType: S.optional(S.String),
+          guestAccelerator: S.optional(__S(1025, __c32, 1)),
+          canIpForward: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          scheduling: S.optional(__S(1029, __c32, 5)),
+          tags: S.optional(__S(1030, __c32, 6)),
+          keyRevocationActionType: S.optional(S.String),
+          disk: S.optional(__S(1036, __c32, 12)),
+          sourceInstance: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          metadata: S.optional(__S(1039, __c32, 15)),
+          minCpuPlatform: S.optional(S.String),
+          serviceAccount: S.optional(__S(1041, __c32, 17)),
+          guestFlush: S.optional(S.Boolean),
+          networkInterface: S.optional(__S(1047, __c32, 23)),
         }),
-      ).annotate({ identifier: "GCPBackupPlanInfo" });
+      ).annotate({ identifier: "ComputeInstanceBackupProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          finalizeTime: S.optional(S.String),
-          recoveryRangeEndTime: S.optional(S.String),
-          generationId: S.optional(S.Number),
-          recoveryRangeStartTime: S.optional(S.String),
+          backupPlanRevisionName: S.optional(S.String),
+          backupPlan: S.optional(S.String),
+          backupPlanRuleId: S.optional(S.String),
+          backupPlanRevisionId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BackupApplianceBackupProperties" });
+      ).annotate({ identifier: "GCPBackupPlanInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          instanceDeleteTime: S.optional(S.String),
-          instanceCreateTime: S.optional(S.String),
-          databaseInstalledVersion: S.optional(S.String),
-          finalBackup: S.optional(S.Boolean),
-          instanceTier: S.optional(S.String),
-          sourceInstance: S.optional(S.String),
+          generationId: S.optional(S.Number),
+          finalizeTime: S.optional(S.String),
+          recoveryRangeEndTime: S.optional(S.String),
+          recoveryRangeStartTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudSqlInstanceBackupProperties" });
+      ).annotate({ identifier: "BackupApplianceBackupProperties" });
     case 10:
+      return S.suspend(() =>
+        S.Struct({
+          gcpResourcename: S.optional(S.String),
+          type: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupGcpResource" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          lastVerificationState: S.optional(S.String),
+          lastVerificationExecution: S.optional(S.String),
+          lastVerificationTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerificationSummary" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           sourceResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetAppVolumeBackupProperties" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          databaseVersion: S.optional(S.String),
-          description: S.optional(S.String),
-          storedBytes: S.optional(S.String),
-          chainId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AlloyDbClusterBackupProperties" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          sourceInstance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FilestoreInstanceBackupProperties" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
+          sourceDisk: S.optional(S.String),
+          sizeGb: S.optional(S.String),
+          guestFlush: S.optional(S.Boolean),
+          zone: S.optional(S.String),
+          guestOsFeature: S.optional(__S(1034, __c32, 10)),
+          storagePool: S.optional(S.String),
           type: S.optional(S.String),
-          gcpResourcename: S.optional(S.String),
+          accessMode: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          replicaZones: S.optional(__S(2688, __c84, 0)),
+          enableConfidentialCompute: S.optional(S.Boolean),
+          licenses: S.optional(__S(2688, __c84, 0)),
+          provisionedIops: S.optional(S.String),
+          physicalBlockSizeBytes: S.optional(S.String),
+          region: S.optional(S.String),
+          provisionedThroughput: S.optional(S.String),
+          architecture: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BackupGcpResource" });
+      ).annotate({ identifier: "DiskBackupProperties" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          satisfiesPzi: S.optional(S.Boolean),
-          verificationSummary: S.optional(__S(1024, __c32, 0)),
-          computeInstanceBackupProperties: S.optional(__S(1025, __c32, 1)),
-          resourceSizeBytes: S.optional(S.String),
-          diskBackupProperties: S.optional(__S(1026, __c32, 2)),
-          backupApplianceLocks: S.optional(__S(1030, __c32, 6)),
-          updateTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
+          filestoreInstanceBackupProperties: S.optional(__S(992, __c31, 0)),
           consistencyTime: S.optional(S.String),
-          gcpBackupPlanInfo: S.optional(__S(1031, __c32, 7)),
-          kmsKeyVersions: S.optional(__S(2720, __c85, 0)),
-          backupApplianceBackupProperties: S.optional(__S(1032, __c32, 8)),
-          labels: S.optional(__S(3904, __c122, 0)),
-          cloudSqlInstanceBackupProperties: S.optional(__S(1033, __c32, 9)),
+          cloudSqlInstanceBackupProperties: S.optional(__S(993, __c31, 1)),
+          satisfiesPzs: S.optional(S.Boolean),
+          backupType: S.optional(S.String),
+          kmsKeyVersions: S.optional(__S(2688, __c84, 0)),
+          alloyDbBackupProperties: S.optional(__S(994, __c31, 2)),
+          serviceLocks: S.optional(__S(998, __c31, 6)),
+          computeInstanceBackupProperties: S.optional(__S(999, __c31, 7)),
+          backupApplianceLocks: S.optional(__S(998, __c31, 6)),
+          expireTime: S.optional(S.String),
+          gcpBackupPlanInfo: S.optional(__S(1000, __c31, 8)),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          backupApplianceBackupProperties: S.optional(__S(1001, __c31, 9)),
+          satisfiesPzi: S.optional(S.Boolean),
+          backupRetentionInheritance: S.optional(S.String),
+          description: S.optional(S.String),
+          gcpResource: S.optional(__S(1002, __c31, 10)),
           enforcedRetentionEndTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          netappVolumeBackupProperties: S.optional(__S(1034, __c32, 10)),
-          backupRetentionInheritance: S.optional(S.String),
-          alloyDbBackupProperties: S.optional(__S(1035, __c32, 11)),
+          resourceSizeBytes: S.optional(S.String),
+          verificationSummary: S.optional(__S(1003, __c31, 11)),
+          netappVolumeBackupProperties: S.optional(__S(1004, __c31, 12)),
+          diskBackupProperties: S.optional(__S(1005, __c31, 13)),
           etag: S.optional(S.String),
-          filestoreInstanceBackupProperties: S.optional(__S(1036, __c32, 12)),
-          backupType: S.optional(S.String),
-          gcpResource: S.optional(__S(1037, __c32, 13)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          serviceLocks: S.optional(__S(1030, __c32, 6)),
         }),
       ).annotate({ identifier: "Backup" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          operator: S.optional(S.String),
-          values: S.optional(__S(2720, __c85, 0)),
+          acceleratorCount: S.optional(S.Number),
+          acceleratorType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NodeAffinity" });
+      ).annotate({ identifier: "AcceleratorConfig" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6436,167 +6438,168 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          preemptible: S.optional(S.Boolean),
-          minNodeCpus: S.optional(S.Number),
-          onHostMaintenance: S.optional(S.String),
-          nodeAffinities: S.optional(__S(1057, __c33, 1)),
-          provisioningModel: S.optional(S.String),
-          localSsdRecoveryTimeout: S.optional(__S(1058, __c33, 2)),
-          instanceTerminationAction: S.optional(S.String),
-          automaticRestart: S.optional(S.Boolean),
+          values: S.optional(__S(2688, __c84, 0)),
+          key: S.optional(S.String),
+          operator: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Scheduling" });
+      ).annotate({ identifier: "NodeAffinity" });
     case 4:
+      return S.Array(__S(1027, __c32, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          scopes: S.optional(__S(2720, __c85, 0)),
-          email: S.optional(S.String),
+          automaticRestart: S.optional(S.Boolean),
+          onHostMaintenance: S.optional(S.String),
+          minNodeCpus: S.optional(S.Number),
+          instanceTerminationAction: S.optional(S.String),
+          localSsdRecoveryTimeout: S.optional(__S(1026, __c32, 2)),
+          preemptible: S.optional(S.Boolean),
+          nodeAffinities: S.optional(__S(1028, __c32, 4)),
+          provisioningModel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ServiceAccount" });
-    case 5:
-      return S.Array(__S(1060, __c33, 4));
+      ).annotate({ identifier: "Scheduling" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          items: S.optional(__S(2688, __c84, 0)),
         }),
-      ).annotate({ identifier: "Entry" });
+      ).annotate({ identifier: "Tags" });
     case 7:
-      return S.Array(__S(1062, __c33, 6));
+      return S.suspend(() =>
+        S.Struct({
+          replicaZones: S.optional(__S(2688, __c84, 0)),
+          diskName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InitializeParams" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1063, __c33, 7)),
-        }),
-      ).annotate({ identifier: "Metadata" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          items: S.optional(__S(2720, __c85, 0)),
-        }),
-      ).annotate({ identifier: "Tags" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          acceleratorCount: S.optional(S.Number),
-          acceleratorType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AcceleratorConfig" });
-    case 11:
-      return S.Array(__S(1066, __c33, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          diskName: S.optional(S.String),
-          replicaZones: S.optional(__S(2720, __c85, 0)),
-        }),
-      ).annotate({ identifier: "InitializeParams" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          rawKey: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
           kmsKeyServiceAccount: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
           rsaEncryptedKey: S.optional(S.String),
+          rawKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomerEncryptionKey" });
-    case 14:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuestOsFeature" });
+    case 10:
+      return S.Array(__S(1033, __c32, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          savedState: S.optional(S.String),
+          initializeParams: S.optional(__S(1031, __c32, 7)),
+          diskTypeDeprecated: S.optional(S.String),
+          diskEncryptionKey: S.optional(__S(1032, __c32, 8)),
+          source: S.optional(S.String),
+          license: S.optional(__S(2688, __c84, 0)),
+          type: S.optional(S.String),
+          guestOsFeature: S.optional(__S(1034, __c32, 10)),
+          diskType: S.optional(S.String),
+          mode: S.optional(S.String),
+          diskInterface: S.optional(S.String),
+          autoDelete: S.optional(S.Boolean),
+          diskSizeGb: S.optional(S.String),
+          kind: S.optional(S.String),
+          boot: S.optional(S.Boolean),
+          deviceName: S.optional(S.String),
+          index: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AttachedDisk" });
+    case 12:
+      return S.Array(__S(1035, __c32, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Entry" });
+    case 14:
+      return S.Array(__S(1037, __c32, 13));
     case 15:
-      return S.Array(__S(1070, __c33, 14));
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(1038, __c32, 14)),
+        }),
+      ).annotate({ identifier: "Metadata" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(S.String),
-          savedState: S.optional(S.String),
-          deviceName: S.optional(S.String),
-          diskInterface: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
-          autoDelete: S.optional(S.Boolean),
-          boot: S.optional(S.Boolean),
-          initializeParams: S.optional(__S(1068, __c33, 12)),
-          index: S.optional(S.String),
-          diskTypeDeprecated: S.optional(S.String),
-          diskType: S.optional(S.String),
-          license: S.optional(__S(2720, __c85, 0)),
-          type: S.optional(S.String),
-          kind: S.optional(S.String),
-          diskEncryptionKey: S.optional(__S(1069, __c33, 13)),
-          guestOsFeature: S.optional(__S(1071, __c33, 15)),
-          mode: S.optional(S.String),
+          scopes: S.optional(__S(2688, __c84, 0)),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AttachedDisk" });
+      ).annotate({ identifier: "ServiceAccount" });
     case 17:
-      return S.Array(__S(1072, __c33, 16));
+      return S.Array(__S(1040, __c32, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          ipCidrRange: S.optional(S.String),
           subnetworkRangeName: S.optional(S.String),
+          ipCidrRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "AliasIpRange" });
     case 19:
-      return S.Array(__S(1074, __c33, 18));
+      return S.Array(__S(1042, __c32, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          externalIpv6: S.optional(S.String),
-          setPublicPtr: S.optional(S.Boolean),
           name: S.optional(S.String),
-          publicPtrDomainName: S.optional(S.String),
-          natIP: S.optional(S.String),
           externalIpv6PrefixLength: S.optional(S.Number),
+          natIP: S.optional(S.String),
+          setPublicPtr: S.optional(S.Boolean),
           type: S.optional(S.String),
+          externalIpv6: S.optional(S.String),
+          publicPtrDomainName: S.optional(S.String),
           networkTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessConfig" });
     case 21:
-      return S.Array(__S(1076, __c33, 20));
+      return S.Array(__S(1044, __c32, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          aliasIpRanges: S.optional(__S(1075, __c33, 19)),
-          internalIpv6PrefixLength: S.optional(S.Number),
           ipv6AccessType: S.optional(S.String),
           ipv6Address: S.optional(S.String),
-          networkIP: S.optional(S.String),
-          queueCount: S.optional(S.Number),
-          ipv6AccessConfigs: S.optional(__S(1077, __c33, 21)),
-          networkAttachment: S.optional(S.String),
-          name: S.optional(S.String),
-          network: S.optional(S.String),
-          accessConfigs: S.optional(__S(1077, __c33, 21)),
-          subnetwork: S.optional(S.String),
           nicType: S.optional(S.String),
+          aliasIpRanges: S.optional(__S(1043, __c32, 19)),
           stackType: S.optional(S.String),
+          ipv6AccessConfigs: S.optional(__S(1045, __c32, 21)),
+          name: S.optional(S.String),
+          queueCount: S.optional(S.Number),
+          networkAttachment: S.optional(S.String),
+          network: S.optional(S.String),
+          internalIpv6PrefixLength: S.optional(S.Number),
+          subnetwork: S.optional(S.String),
+          accessConfigs: S.optional(__S(1045, __c32, 21)),
+          networkIP: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 23:
-      return S.Array(__S(1078, __c33, 22));
+      return S.Array(__S(1046, __c32, 22));
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1006, __c31, 14));
   }
 }
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1038, __c32, 14));
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          resourceType: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          resourceType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6610,10 +6613,21 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataSourceReferences: S.optional(__S(1216, __c38, 0)),
           nextPageToken: S.optional(S.String),
+          dataSourceReferences: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "FetchDataSourceReferencesForResourceTypeResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sourceResourceCreateTime: S.optional(S.String),
+          sourceResource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetAppVolumeDataSourceReferenceProperties" });
   }
 }
 function __c36(j: number): any {
@@ -6625,82 +6639,71 @@ function __c36(j: number): any {
           instanceCreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilestoreInstanceDataSourceReferenceProperties" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          lastBackupState: S.optional(S.String),
-          lastSuccessfulBackupConsistencyTime: S.optional(S.String),
+          databaseInstalledVersion: S.optional(S.String),
+          name: S.optional(S.String),
+          instanceCreateTime: S.optional(S.String),
+          instanceTier: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataSourceBackupConfigInfo" });
-    case 1:
+      ).annotate({ identifier: "CloudSqlInstanceDataSourceReferenceProperties" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlloyDBClusterDataSourceReferenceProperties" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sourceResource: S.optional(S.String),
-          sourceResourceCreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetAppVolumeDataSourceReferenceProperties" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          instanceTier: S.optional(S.String),
-          databaseInstalledVersion: S.optional(S.String),
-          instanceCreateTime: S.optional(S.String),
-          name: S.optional(S.String),
+          type: S.optional(S.String),
+          filestoreInstanceProperties: S.optional(__S(1152, __c36, 0)),
+          location: S.optional(S.String),
+          cloudSqlInstanceProperties: S.optional(__S(1153, __c36, 1)),
+          netappVolumeProperties: S.optional(__S(1120, __c35, 0)),
+          alloyDbClusterProperties: S.optional(__S(1154, __c36, 2)),
+          gcpResourcename: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudSqlInstanceDataSourceReferenceProperties" });
+      ).annotate({ identifier: "DataSourceGcpResourceInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          alloyDbClusterProperties: S.optional(__S(1185, __c37, 1)),
-          gcpResourcename: S.optional(S.String),
-          netappVolumeProperties: S.optional(__S(1186, __c37, 2)),
-          filestoreInstanceProperties: S.optional(__S(1152, __c36, 0)),
-          cloudSqlInstanceProperties: S.optional(__S(1187, __c37, 3)),
-          type: S.optional(S.String),
+          lastSuccessfulBackupConsistencyTime: S.optional(S.String),
+          lastBackupState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataSourceGcpResourceInfo" });
+      ).annotate({ identifier: "DataSourceBackupConfigInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          dataSourceBackupConfigInfo: S.optional(__S(1184, __c37, 0)),
+          dataSource: S.optional(S.String),
           totalStoredBytes: S.optional(S.String),
           dataSourceBackupCount: S.optional(S.String),
-          dataSourceGcpResourceInfo: S.optional(__S(1188, __c37, 4)),
-          name: S.optional(S.String),
-          dataSource: S.optional(S.String),
+          dataSourceGcpResourceInfo: S.optional(__S(1155, __c36, 3)),
           dataSourceBackupConfigState: S.optional(S.String),
+          dataSourceBackupConfigInfo: S.optional(__S(1156, __c36, 4)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSourceReference" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1157, __c36, 5));
   }
 }
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1189, __c37, 5));
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6711,16 +6714,16 @@ function __c39(j: number): any {
       ).annotate({ identifier: "FetchOrganizationsLocationsResourceBackupConfigsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6731,16 +6734,16 @@ function __c40(j: number): any {
       ).annotate({ identifier: "FetchProjectsLocationsResourceBackupConfigsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6752,37 +6755,37 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          backupVaults: S.optional(__S(1344, __c42, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          backupVaults: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "FetchUsableBackupVaultsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(33, __c1, 1));
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupId: S.optional(S.String),
-          requestId: S.optional(S.String),
           consistencyTime: S.optional(S.String),
           recoveryRangeEndTime: S.optional(S.String),
           recoveryRangeStartTime: S.optional(S.String),
+          requestId: S.optional(S.String),
           description: S.optional(S.String),
           retentionDuration: S.optional(S.String),
+          backupId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FinalizeBackupRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1376, __c43, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             dataSource: S.String.pipe(T.Label()),
           }),
@@ -6796,13 +6799,13 @@ function __c43(j: number): any {
       ).annotate({ identifier: "FinalizeBackupProjectsLocationsBackupVaultsDataSourcesRequest" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6813,57 +6816,57 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsManagementServersRequest" });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           location: S.optional(S.String),
           expression: S.optional(S.String),
+          title: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(2720, __c85, 0)),
           role: S.optional(S.String),
-          condition: S.optional(__S(1440, __c45, 0)),
+          members: S.optional(__S(2688, __c84, 0)),
+          condition: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
-      return S.Array(__S(1441, __c45, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          exemptedMembers: S.optional(__S(2688, __c84, 0)),
           logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
-      return S.Array(__S(1443, __c45, 3));
+      return S.Array(__S(1411, __c44, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(1444, __c45, 4)),
+          auditLogConfigs: S.optional(__S(1412, __c44, 4)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 6:
-      return S.Array(__S(1445, __c45, 5));
+      return S.Array(__S(1413, __c44, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(1442, __c45, 2)),
-          auditConfigs: S.optional(__S(1446, __c45, 6)),
+          bindings: S.optional(__S(1410, __c44, 2)),
+          auditConfigs: S.optional(__S(1414, __c44, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6879,21 +6882,21 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           locationId: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
+          labels: S.optional(__S(3872, __c121, 0)),
           name: S.optional(S.String),
-          metadata: S.optional(__S(1696, __c53, 0)),
+          metadata: S.optional(__S(1664, __c52, 0)),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6909,7 +6912,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAutoProtectionPoliciesRequest" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6925,7 +6928,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAutoProtectionPoliciesBindingsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6943,34 +6946,34 @@ function __c50(j: number): any {
       });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupPlanAssociation: S.optional(S.String),
           dataSource: S.optional(S.String),
+          backupPlanAssociation: S.optional(S.String),
           state: S.optional(S.String),
-          error: S.optional(__S(1729, __c54, 1)),
+          error: S.optional(__S(1697, __c53, 1)),
         }),
       ).annotate({ identifier: "AutoProtectionDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          autoProtectionDetails: S.optional(__S(1632, __c51, 0)),
-          resource: S.optional(S.String),
           lastEvaluationTime: S.optional(S.String),
+          autoProtectionDetails: S.optional(__S(1600, __c50, 0)),
+          resource: S.optional(S.String),
         }),
       ).annotate({ identifier: "BindingMatchingResource" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1760, __c55, 0),
           S.Struct({
             dataSource: S.String.pipe(T.Label()),
           }),
@@ -6984,41 +6987,41 @@ function __c52(j: number): any {
       ).annotate({ identifier: "AbandonBackupProjectsLocationsBackupVaultsDataSourcesRequest" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1664, __c52, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
+          details: S.optional(__S(1696, __c53, 0)),
           message: S.optional(S.String),
-          details: S.optional(__S(1728, __c54, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(1729, __c54, 1)),
-          metadata: S.optional(__S(1696, __c53, 0)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(1696, __c53, 0)),
+          error: S.optional(__S(1697, __c53, 1)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(1664, __c52, 0)),
+          response: S.optional(__S(1664, __c52, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7028,7 +7031,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "AbandonBackupRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7044,7 +7047,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupPlanAssociationsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7060,7 +7063,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupPlansRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7076,13 +7079,13 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupPlansRevisionsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          backupPlanSnapshot: S.optional(__S(3912, __c122, 8)),
           name: S.optional(S.String),
-          backupPlanSnapshot: S.optional(__S(3944, __c123, 8)),
           state: S.optional(S.String),
           revisionId: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -7090,7 +7093,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "BackupPlanRevision" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7107,7 +7110,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupVaultsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7123,142 +7126,142 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupVaultsDataSourcesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          applicationId: S.optional(S.String),
-          applicationName: S.optional(S.String),
-          applianceId: S.optional(S.String),
-          hostname: S.optional(S.String),
-          type: S.optional(S.String),
-          hostId: S.optional(S.String),
-          backupAppliance: S.optional(S.String),
+          machineType: S.optional(S.String),
+          name: S.optional(S.String),
+          totalDiskSizeGb: S.optional(S.String),
+          description: S.optional(S.String),
+          totalDiskCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataSourceBackupApplianceApplication" });
+      ).annotate({ identifier: "ComputeInstanceDataSourceProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          instanceTier: S.optional(S.String),
-          instanceCreateTime: S.optional(S.String),
-          databaseInstalledVersion: S.optional(S.String),
+          type: S.optional(S.String),
+          description: S.optional(S.String),
+          sizeGb: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudSqlInstanceDataSourceProperties" });
+      ).annotate({ identifier: "DiskDataSourceProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          sizeGb: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskDataSourceProperties" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
           logRetentionDays: S.optional(S.String),
+          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlloyDbPitrWindow" });
+    case 3:
+      return S.Array(__S(1986, __c62, 2));
     case 4:
-      return S.Array(__S(2019, __c63, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          pitrWindows: S.optional(__S(2020, __c63, 4)),
+          pitrWindows: S.optional(__S(1987, __c62, 3)),
           clusterUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlloyDBClusterDataSourceProperties" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          instanceCreateTime: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FilestoreInstanceDataSourceProperties" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          sourceResourceCreateTime: S.optional(S.String),
-          sourceResource: S.optional(S.String),
+          instanceCreateTime: S.optional(S.String),
+          instanceTier: S.optional(S.String),
+          name: S.optional(S.String),
+          databaseInstalledVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetAppVolumeDataSourceProperties" });
+      ).annotate({ identifier: "CloudSqlInstanceDataSourceProperties" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          totalDiskSizeGb: S.optional(S.String),
-          machineType: S.optional(S.String),
-          name: S.optional(S.String),
-          totalDiskCount: S.optional(S.String),
+          location: S.optional(S.String),
+          computeInstanceDatasourceProperties: S.optional(__S(1984, __c62, 0)),
+          netappVolumeDatasourceProperties: S.optional(__S(1120, __c35, 0)),
+          diskDatasourceProperties: S.optional(__S(1985, __c62, 1)),
+          alloyDbClusterDatasourceProperties: S.optional(__S(1988, __c62, 4)),
+          filestoreInstanceDatasourceProperties: S.optional(__S(1989, __c62, 5)),
+          type: S.optional(S.String),
+          gcpResourcename: S.optional(S.String),
+          cloudSqlInstanceDatasourceProperties: S.optional(__S(1990, __c62, 6)),
         }),
-      ).annotate({ identifier: "ComputeInstanceDataSourceProperties" });
+      ).annotate({ identifier: "DataSourceGcpResource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cloudSqlInstanceDatasourceProperties: S.optional(__S(2017, __c63, 1)),
-          gcpResourcename: S.optional(S.String),
+          hostId: S.optional(S.String),
           type: S.optional(S.String),
-          filestoreInstanceDatasourceProperties: S.optional(__S(1152, __c36, 0)),
-          location: S.optional(S.String),
-          diskDatasourceProperties: S.optional(__S(2018, __c63, 2)),
-          alloyDbClusterDatasourceProperties: S.optional(__S(2021, __c63, 5)),
-          netappVolumeDatasourceProperties: S.optional(__S(2022, __c63, 6)),
-          computeInstanceDatasourceProperties: S.optional(__S(2023, __c63, 7)),
+          backupAppliance: S.optional(S.String),
+          hostname: S.optional(S.String),
+          applianceId: S.optional(S.String),
+          applicationName: S.optional(S.String),
+          applicationId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataSourceGcpResource" });
+      ).annotate({ identifier: "DataSourceBackupApplianceApplication" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          slaId: S.optional(S.String),
-          backupApplianceId: S.optional(S.String),
-          applicationName: S.optional(S.String),
-          backupApplianceName: S.optional(S.String),
-          sltName: S.optional(S.String),
           slpName: S.optional(S.String),
+          backupApplianceName: S.optional(S.String),
+          slaId: S.optional(S.String),
+          applicationName: S.optional(S.String),
           hostName: S.optional(S.String),
+          backupApplianceId: S.optional(S.String),
+          sltName: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupApplianceBackupConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          backupPlanRules: S.optional(__S(2720, __c85, 0)),
-          backupPlanDescription: S.optional(S.String),
           backupPlanAssociation: S.optional(S.String),
+          backupPlan: S.optional(S.String),
+          backupPlanDescription: S.optional(S.String),
           backupPlanRevisionName: S.optional(S.String),
           autoProtectionPolicyBinding: S.optional(S.String),
+          backupPlanRules: S.optional(__S(2688, __c84, 0)),
           backupPlanRevisionId: S.optional(S.String),
-          backupPlan: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcpBackupConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          backupApplianceBackupConfig: S.optional(__S(2025, __c63, 9)),
-          lastBackupError: S.optional(__S(1729, __c54, 1)),
+          lastBackupError: S.optional(__S(1697, __c53, 1)),
+          backupApplianceBackupConfig: S.optional(__S(1993, __c62, 9)),
           lastSuccessfulBackupConsistencyTime: S.optional(S.String),
+          gcpBackupConfig: S.optional(__S(1994, __c62, 10)),
           lastBackupState: S.optional(S.String),
-          gcpBackupConfig: S.optional(__S(2026, __c63, 10)),
         }),
       ).annotate({ identifier: "BackupConfigInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          backupBlockedByVaultAccessRestriction: S.optional(S.Boolean),
-          dataSourceBackupApplianceApplication: S.optional(__S(2016, __c63, 0)),
-          dataSourceGcpResource: S.optional(__S(2024, __c63, 8)),
-          configState: S.optional(S.String),
           createTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          dataSourceGcpResource: S.optional(__S(1991, __c62, 7)),
           name: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          backupCount: S.optional(S.String),
-          backupConfigInfo: S.optional(__S(2027, __c63, 11)),
-          state: S.optional(S.String),
           totalStoredBytes: S.optional(S.String),
+          configState: S.optional(S.String),
+          state: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
+          backupBlockedByVaultAccessRestriction: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          dataSourceBackupApplianceApplication: S.optional(__S(1992, __c62, 8)),
+          backupConfigInfo: S.optional(__S(1995, __c62, 11)),
+          backupCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSource" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7275,7 +7278,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBackupVaultsDataSourcesBackupsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7291,7 +7294,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsDataSourceReferencesRequest" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7307,7 +7310,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsManagementServersRequest" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7323,7 +7326,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7339,13 +7342,13 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRestoreTemplatesRequest" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7356,13 +7359,13 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7378,100 +7381,100 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRestoreTemplatesExecutionsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          verificationConfig: S.optional(__S(194, __c6, 2)),
-          error: S.optional(__S(1729, __c54, 1)),
+          error: S.optional(__S(1697, __c53, 1)),
+          restoreResource: S.optional(S.String),
+          restoreProperties: S.optional(__S(1664, __c52, 0)),
+          restoreDuration: S.optional(S.String),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          cloudRunExecution: S.optional(S.String),
           phaseState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VerificationPhaseInfo" });
+      ).annotate({ identifier: "RestorePhaseInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restoreVerificationPlanAssociation: S.optional(S.String),
-          isBackupExplicitlyPassed: S.optional(S.Boolean),
-          backupSelectionConfig: S.optional(__S(192, __c6, 0)),
-          startTime: S.optional(S.String),
-          error: S.optional(__S(1729, __c54, 1)),
-          endTime: S.optional(S.String),
+          cleanupDuration: S.optional(S.String),
+          cleanupTime: S.optional(S.String),
           phaseState: S.optional(S.String),
-          backup: S.optional(S.String),
+          failureCleanupRule: S.optional(__S(256, __c8, 0)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          successCleanupRule: S.optional(__S(256, __c8, 0)),
+          error: S.optional(__S(1697, __c53, 1)),
         }),
-      ).annotate({ identifier: "PreparePhaseInfo" });
+      ).annotate({ identifier: "CleanupPhaseInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
-          cleanupTime: S.optional(S.String),
-          failureCleanupRule: S.optional(__S(288, __c9, 0)),
-          cleanupDuration: S.optional(S.String),
-          successCleanupRule: S.optional(__S(288, __c9, 0)),
+          error: S.optional(__S(1697, __c53, 1)),
+          cloudRunExecution: S.optional(S.String),
+          preRestoreConfig: S.optional(__S(162, __c5, 2)),
           startTime: S.optional(S.String),
           phaseState: S.optional(S.String),
-          error: S.optional(__S(1729, __c54, 1)),
         }),
-      ).annotate({ identifier: "CleanupPhaseInfo" });
+      ).annotate({ identifier: "PreRestorePhaseInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
+          restoreVerificationPlanAssociation: S.optional(S.String),
+          isBackupExplicitlyPassed: S.optional(S.Boolean),
+          error: S.optional(__S(1697, __c53, 1)),
+          backup: S.optional(S.String),
           phaseState: S.optional(S.String),
-          cloudRunExecution: S.optional(S.String),
-          preRestoreConfig: S.optional(__S(193, __c6, 1)),
-          error: S.optional(__S(1729, __c54, 1)),
+          backupSelectionConfig: S.optional(__S(160, __c5, 0)),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PreRestorePhaseInfo" });
+      ).annotate({ identifier: "PreparePhaseInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          verificationConfig: S.optional(__S(161, __c5, 1)),
           cloudRunExecution: S.optional(S.String),
-          error: S.optional(__S(1729, __c54, 1)),
-          endTime: S.optional(S.String),
-          postRestoreConfig: S.optional(__S(193, __c6, 1)),
-          startTime: S.optional(S.String),
           phaseState: S.optional(S.String),
+          error: S.optional(__S(1697, __c53, 1)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PostRestorePhaseInfo" });
+      ).annotate({ identifier: "VerificationPhaseInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          restoreDuration: S.optional(S.String),
-          restoreResource: S.optional(S.String),
-          phaseState: S.optional(S.String),
-          error: S.optional(__S(1729, __c54, 1)),
           startTime: S.optional(S.String),
+          cloudRunExecution: S.optional(S.String),
+          phaseState: S.optional(S.String),
           endTime: S.optional(S.String),
-          restoreProperties: S.optional(__S(1696, __c53, 0)),
+          postRestoreConfig: S.optional(__S(161, __c5, 1)),
+          error: S.optional(__S(1697, __c53, 1)),
         }),
-      ).annotate({ identifier: "RestorePhaseInfo" });
+      ).annotate({ identifier: "PostRestorePhaseInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          phase: S.optional(S.String),
-          createTime: S.optional(S.String),
-          verificationPhaseInfo: S.optional(__S(2304, __c72, 0)),
+          type: S.optional(S.String),
           resourceType: S.optional(S.String),
+          phase: S.optional(S.String),
           updateTime: S.optional(S.String),
-          preparePhaseInfo: S.optional(__S(2305, __c72, 1)),
-          cleanupPhaseInfo: S.optional(__S(2306, __c72, 2)),
-          preRestorePhaseInfo: S.optional(__S(2307, __c72, 3)),
-          postRestorePhaseInfo: S.optional(__S(2308, __c72, 4)),
+          restorePhaseInfo: S.optional(__S(2272, __c71, 0)),
+          cleanupPhaseInfo: S.optional(__S(2273, __c71, 1)),
+          preRestorePhaseInfo: S.optional(__S(2274, __c71, 2)),
+          preparePhaseInfo: S.optional(__S(2275, __c71, 3)),
+          verificationPhaseInfo: S.optional(__S(2276, __c71, 4)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          restorePhaseInfo: S.optional(__S(2309, __c72, 5)),
-          type: S.optional(S.String),
+          createTime: S.optional(S.String),
+          postRestorePhaseInfo: S.optional(__S(2277, __c71, 5)),
         }),
       ).annotate({ identifier: "RestoreTemplateExecution" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7487,7 +7490,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRestoreVerificationPlansRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7503,7 +7506,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRestoreVerificationPlansAssociationsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7519,7 +7522,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetTrialProjectsLocationsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7530,18 +7533,18 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupPlanLocation: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          cloudSqlInstanceInitializationConfig: S.optional(__S(2432, __c76, 0)),
-          requestId: S.optional(S.String),
           serviceAgentOnly: S.optional(S.Boolean),
+          resourceType: S.optional(S.String),
+          backupPlanLocation: S.optional(S.String),
+          cloudSqlInstanceInitializationConfig: S.optional(__S(2400, __c75, 0)),
           validateOnly: S.optional(S.Boolean),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InitializeServiceRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(2433, __c76, 1),
+          __S(2401, __c75, 1),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -7555,7 +7558,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "InitializeProjectsLocationsServiceConfigRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7567,7 +7570,7 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2464, __c77, 0),
+          __S(2432, __c76, 0),
           S.Struct({
             dataSource: S.String.pipe(T.Label()),
           }),
@@ -7583,13 +7586,13 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           baseBackupGenerationId: S.optional(S.Number),
-          backup: S.optional(S.String),
           newBackupGenerationId: S.optional(S.Number),
+          backup: S.optional(S.String),
         }),
       ).annotate({ identifier: "InitiateBackupResponse" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7601,7 +7604,7 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2496, __c78, 0),
+          __S(2464, __c77, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -7617,16 +7620,16 @@ function __c78(j: number): any {
       });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(2720, __c85, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(2688, __c84, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7636,26 +7639,26 @@ function __c79(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          locations: S.optional(__S(2529, __c79, 1)),
+          locations: S.optional(__S(2497, __c78, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7667,38 +7670,38 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          bindingEvaluationSummary: S.optional(__S(3104, __c97, 0)),
-          sourceBinding: S.optional(S.String),
-          criteria: S.optional(__S(2659, __c83, 3)),
-          updateTime: S.optional(S.String),
-          status: S.optional(S.String),
+          bindingEvaluationSummary: S.optional(__S(3072, __c96, 0)),
           createTime: S.optional(S.String),
-          backupPlanDetails: S.optional(__S(2661, __c83, 5)),
+          criteria: S.optional(__S(2629, __c82, 5)),
+          status: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          backupPlanDetails: S.optional(__S(2625, __c82, 1)),
+          name: S.optional(S.String),
+          sourceBinding: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppliedAutoProtectionPolicy" });
     case 2:
-      return S.Array(__S(2561, __c80, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          appliedAutoProtectionPolicies: S.optional(__S(2562, __c80, 2)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
+          appliedAutoProtectionPolicies: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "ListAppliedAutoProtectionPoliciesResponse" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7708,27 +7711,27 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAutoProtectionPoliciesRequest" });
     case 1:
-      return S.Array(__S(2690, __c84, 2));
+      return S.Array(__S(2658, __c83, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          autoProtectionPolicies: S.optional(__S(2593, __c81, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
           nextPageToken: S.optional(S.String),
+          autoProtectionPolicies: S.optional(__S(2561, __c80, 1)),
         }),
       ).annotate({ identifier: "ListAutoProtectionPoliciesResponse" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2690, __c84, 2),
+          __S(2658, __c83, 2),
           S.Struct({
-            autoProtectionPolicyId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            autoProtectionPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7740,89 +7743,89 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAutoProtectionPoliciesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(2720, __c85, 0)),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KeyValuePair" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          labelCondition: S.optional(__S(2656, __c83, 0)),
-        }),
-      ).annotate({ identifier: "MatchingCondition" });
-    case 2:
-      return S.Array(__S(2657, __c83, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          matchingConditions: S.optional(__S(2658, __c83, 2)),
-        }),
-      ).annotate({ identifier: "Criteria" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
           backupPlan: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupPlanDetail" });
+    case 1:
+      return S.Array(__S(2624, __c82, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          values: S.optional(__S(2688, __c84, 0)),
+        }),
+      ).annotate({ identifier: "KeyValuePair" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          labelCondition: S.optional(__S(2626, __c82, 2)),
+        }),
+      ).annotate({ identifier: "MatchingCondition" });
+    case 4:
+      return S.Array(__S(2627, __c82, 3));
     case 5:
-      return S.Array(__S(2660, __c83, 4));
+      return S.suspend(() =>
+        S.Struct({
+          matchingConditions: S.optional(__S(2628, __c82, 4)),
+        }),
+      ).annotate({ identifier: "Criteria" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          failedResourceCount: S.optional(S.String),
+          matchingResourceCount: S.optional(S.String),
+          protectedResourceCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyEvaluationSummary" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           projectCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "BindingSummary" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          matchingResourceCount: S.optional(S.String),
-          protectedResourceCount: S.optional(S.String),
-          failedResourceCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PolicyEvaluationSummary" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          bindingSummary: S.optional(__S(2688, __c84, 0)),
+          backupPlanDetails: S.optional(__S(2625, __c82, 1)),
+          criteria: S.optional(__S(2629, __c82, 5)),
+          policyEvaluationSummary: S.optional(__S(2656, __c83, 0)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          bindingSummary: S.optional(__S(2657, __c83, 1)),
           createTime: S.optional(S.String),
           etag: S.optional(S.String),
-          criteria: S.optional(__S(2659, __c83, 3)),
-          policyEvaluationSummary: S.optional(__S(2689, __c84, 1)),
-          backupPlanDetails: S.optional(__S(2661, __c83, 5)),
-          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
           name: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutoProtectionPolicy" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7832,27 +7835,27 @@ function __c86(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAutoProtectionPoliciesBindingsRequest" });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          autoProtectionPolicyBindings: S.optional(__S(2721, __c85, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          autoProtectionPolicyBindings: S.optional(__S(2753, __c86, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "ListAutoProtectionPolicyBindingsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7864,25 +7867,25 @@ function __c87(j: number): any {
         identifier: "ListProjectsLocationsAutoProtectionPoliciesBindingsMatchingResourcesRequest",
       });
     case 1:
-      return S.Array(__S(1633, __c51, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          matchingResources: S.optional(__S(2785, __c87, 1)),
           nextPageToken: S.optional(S.String),
+          matchingResources: S.optional(__S(2753, __c86, 1)),
         }),
       ).annotate({ identifier: "ListBindingMatchingResourcesResponse" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7894,23 +7897,23 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          backupPlanAssociations: S.optional(__S(928, __c29, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          backupPlanAssociations: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "ListBackupPlanAssociationsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7920,24 +7923,24 @@ function __c89(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBackupPlansRequest" });
     case 1:
-      return S.Array(__S(3944, __c123, 8));
+      return S.Array(__S(3912, __c122, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupPlans: S.optional(__S(2849, __c89, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          backupPlans: S.optional(__S(2817, __c88, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "ListBackupPlansResponse" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7948,28 +7951,28 @@ function __c90(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBackupPlansRevisionsRequest" });
     case 1:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(1888, __c59, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backupPlanRevisions: S.optional(__S(2881, __c90, 1)),
+          backupPlanRevisions: S.optional(__S(2849, __c89, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "ListBackupPlanRevisionsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7981,23 +7984,23 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupVaults: S.optional(__S(1344, __c42, 0)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          backupVaults: S.optional(__S(1312, __c41, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "ListBackupVaultsResponse" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8007,28 +8010,28 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBackupVaultsDataSourcesRequest" });
     case 1:
-      return S.Array(__S(2028, __c63, 12));
+      return S.Array(__S(1996, __c62, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          dataSources: S.optional(__S(2945, __c92, 1)),
           nextPageToken: S.optional(S.String),
+          dataSources: S.optional(__S(2913, __c91, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "ListDataSourcesResponse" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8040,22 +8043,22 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
+          backups: S.optional(__S(1056, __c33, 0)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
           nextPageToken: S.optional(S.String),
-          backups: S.optional(__S(1088, __c34, 0)),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c94(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8068,23 +8071,23 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
+          dataSourceReferences: S.optional(__S(1184, __c37, 0)),
           nextPageToken: S.optional(S.String),
-          dataSourceReferences: S.optional(__S(1216, __c38, 0)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "ListDataSourceReferencesResponse" });
   }
 }
-function __c95(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8094,27 +8097,27 @@ function __c95(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsManagementServersRequest" });
     case 1:
-      return S.Array(__S(132, __c4, 4));
+      return S.Array(__S(101, __c3, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
           nextPageToken: S.optional(S.String),
-          managementServers: S.optional(__S(3041, __c95, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          managementServers: S.optional(__S(3009, __c94, 1)),
         }),
       ).annotate({ identifier: "ListManagementServersResponse" });
   }
 }
-function __c96(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(3104, __c97, 0),
           S.Struct({
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             autoProtectionPolicyBindingId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8126,16 +8129,33 @@ function __c96(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAutoProtectionPoliciesBindingsRequest" });
   }
 }
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          protectedResourceCount: S.optional(S.String),
+          matchingResourceCount: S.optional(S.String),
+          failedResourceCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BindingEvaluationSummary" });
+  }
+}
 function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          failedResourceCount: S.optional(S.String),
-          protectedResourceCount: S.optional(S.String),
-          matchingResourceCount: S.optional(S.String),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          scope: S.optional(S.String),
+          etag: S.optional(S.String),
+          createTime: S.optional(S.String),
+          bindingEvaluationSummary: S.optional(__S(3072, __c96, 0)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BindingEvaluationSummary" });
+      ).annotate({ identifier: "AutoProtectionPolicyBinding" });
   }
 }
 function __c98(j: number): any {
@@ -8143,28 +8163,11 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          etag: S.optional(S.String),
-          bindingEvaluationSummary: S.optional(__S(3104, __c97, 0)),
-          updateTime: S.optional(S.String),
-          scope: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AutoProtectionPolicyBinding" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8174,26 +8177,26 @@ function __c99(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(1760, __c55, 0));
+      return S.Array(__S(1728, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          operations: S.optional(__S(3137, __c98, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          operations: S.optional(__S(3169, __c99, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c100(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8206,21 +8209,21 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          resourceBackupConfigs: S.optional(__S(874, __c27, 10)),
           nextPageToken: S.optional(S.String),
-          resourceBackupConfigs: S.optional(__S(905, __c28, 9)),
         }),
       ).annotate({ identifier: "ListResourceBackupConfigsResponse" });
   }
 }
-function __c101(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8231,27 +8234,27 @@ function __c101(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRestoreTemplatesRequest" });
     case 1:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(193, __c6, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          restoreTemplates: S.optional(__S(3233, __c101, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          restoreTemplates: S.optional(__S(3201, __c100, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRestoreTemplatesResponse" });
   }
 }
-function __c102(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8261,18 +8264,18 @@ function __c102(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRestoreTemplatesExecutionsRequest" });
     case 1:
-      return S.Array(__S(2310, __c72, 6));
+      return S.Array(__S(2278, __c71, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2688, __c84, 0)),
           nextPageToken: S.optional(S.String),
-          restoreTemplateExecutions: S.optional(__S(3265, __c102, 1)),
-          unreachable: S.optional(__S(2720, __c85, 0)),
+          restoreTemplateExecutions: S.optional(__S(3233, __c101, 1)),
         }),
       ).annotate({ identifier: "ListRestoreTemplateExecutionsResponse" });
   }
 }
-function __c103(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8291,26 +8294,26 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRestoreVerificationPlansRequest" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          restoreVerificationPlans: S.optional(__S(3297, __c103, 1)),
+          restoreVerificationPlans: S.optional(__S(3265, __c102, 1)),
+          unreachable: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "ListRestoreVerificationPlansResponse" });
   }
 }
-function __c104(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8323,18 +8326,18 @@ function __c104(j: number): any {
         identifier: "ListProjectsLocationsRestoreVerificationPlansAssociationsRequest",
       });
     case 1:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(353, __c11, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2688, __c84, 0)),
+          restoreVerificationPlanAssociations: S.optional(__S(3297, __c103, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2720, __c85, 0)),
-          restoreVerificationPlanAssociations: S.optional(__S(3329, __c104, 1)),
         }),
       ).annotate({ identifier: "ListRestoreVerificationPlanAssociationsResponse" });
   }
 }
-function __c105(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8345,7 +8348,7 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3360, __c105, 0),
+          __S(3328, __c104, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -8365,12 +8368,12 @@ function __c105(j: number): any {
       ).annotate({ identifier: "FetchMsComplianceMetadataResponse" });
   }
 }
-function __c106(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2690, __c84, 2),
+          __S(2658, __c83, 2),
           S.Struct({
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -8386,16 +8389,16 @@ function __c106(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAutoProtectionPoliciesRequest" });
   }
 }
-function __c107(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3525, __c110, 5),
+          __S(3493, __c109, 5),
           S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8407,16 +8410,16 @@ function __c107(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupPlanAssociationsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3944, __c123, 8),
+          __S(3912, __c122, 8),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8428,15 +8431,15 @@ function __c108(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupPlansRequest" });
   }
 }
-function __c109(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3525, __c110, 5),
+          __S(3493, __c109, 5),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             backupPlanAssociationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -8449,73 +8452,73 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsBackupPlanAssociationsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceCreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FilestoreInstanceBackupPlanAssociationProperties" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ruleId: S.optional(S.String),
-          lastBackupError: S.optional(__S(1729, __c54, 1)),
-          lastBackupState: S.optional(S.String),
-          lastSuccessfulBackupConsistencyTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RuleConfigInfo" });
-    case 2:
-      return S.Array(__S(3521, __c110, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sourceResourceCreateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetAppVolumeBackupPlanAssociationProperties" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           clusterUid: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlloyDBClusterBackupPlanAssociationProperties" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          instanceCreateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudSqlInstanceBackupPlanAssociationProperties" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lastBackupError: S.optional(__S(1697, __c53, 1)),
+          lastSuccessfulBackupConsistencyTime: S.optional(S.String),
+          ruleId: S.optional(S.String),
+          lastBackupState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RuleConfigInfo" });
+    case 3:
+      return S.Array(__S(3490, __c109, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sourceResourceCreateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetAppVolumeBackupPlanAssociationProperties" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          autoProtectionPolicyBinding: S.optional(S.String),
-          backupPlanRevisionId: S.optional(S.String),
-          filestoreInstanceBackupPlanAssociationProperties: S.optional(__S(3520, __c110, 0)),
-          rulesConfigInfo: S.optional(__S(3522, __c110, 2)),
           state: S.optional(S.String),
-          netappVolumeBackupPlanAssociationProperties: S.optional(__S(3523, __c110, 3)),
-          resource: S.optional(S.String),
-          alloydbClusterBackupPlanAssociationProperties: S.optional(__S(3524, __c110, 4)),
-          backupPlanRevisionName: S.optional(S.String),
+          backupPlanRevisionId: S.optional(S.String),
+          alloydbClusterBackupPlanAssociationProperties: S.optional(__S(3488, __c109, 0)),
           updateTime: S.optional(S.String),
-          backupPlan: S.optional(S.String),
+          resource: S.optional(S.String),
+          cloudSqlInstanceBackupPlanAssociationProperties: S.optional(__S(3489, __c109, 1)),
           dataSource: S.optional(S.String),
-          createTime: S.optional(S.String),
           resourceType: S.optional(S.String),
-          cloudSqlInstanceBackupPlanAssociationProperties: S.optional(__S(3520, __c110, 0)),
+          backupPlan: S.optional(S.String),
+          rulesConfigInfo: S.optional(__S(3491, __c109, 3)),
+          name: S.optional(S.String),
+          netappVolumeBackupPlanAssociationProperties: S.optional(__S(3492, __c109, 4)),
+          filestoreInstanceBackupPlanAssociationProperties: S.optional(__S(3489, __c109, 1)),
+          backupPlanRevisionName: S.optional(S.String),
+          autoProtectionPolicyBinding: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupPlanAssociation" });
   }
 }
-function __c111(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(33, __c1, 1),
           S.Struct({
-            forceUpdateAccessRestriction: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            forceUpdateAccessRestriction: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8527,17 +8530,17 @@ function __c111(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupVaultsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2028, __c63, 12),
+          __S(1996, __c62, 12),
           S.Struct({
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8549,12 +8552,12 @@ function __c112(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupVaultsDataSourcesRequest" });
   }
 }
-function __c113(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1038, __c32, 14),
+          __S(1006, __c31, 14),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8570,17 +8573,17 @@ function __c113(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsBackupVaultsDataSourcesBackupsRequest" });
   }
 }
-function __c114(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(225, __c7, 1),
+          __S(193, __c6, 1),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -8592,12 +8595,12 @@ function __c114(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsRestoreTemplatesRequest" });
   }
 }
-function __c115(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1760, __c55, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -8611,127 +8614,119 @@ function __c115(j: number): any {
       ).annotate({ identifier: "RemoveProjectsLocationsBackupVaultsDataSourcesRequest" });
   }
 }
-function __c116(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useProjectServiceAccount: S.optional(S.Boolean),
-          project: S.optional(S.String),
-          zone: S.optional(S.String),
+          bootDisk: S.optional(S.Boolean),
+          sourceDeviceName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DiskTargetEnvironment" });
+      ).annotate({ identifier: "RestoreDiskFromInstanceOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          region: S.optional(S.String),
-          replicaZones: S.optional(__S(2720, __c85, 0)),
-          project: S.optional(S.String),
-          useProjectServiceAccount: S.optional(S.Boolean),
+          provisionedThroughput: S.optional(S.String),
+          resourceManagerTags: S.optional(__S(3872, __c121, 0)),
+          resourcePolicy: S.optional(__S(2688, __c84, 0)),
+          accessMode: S.optional(S.String),
+          instanceBackupSource: S.optional(__S(3680, __c115, 0)),
+          type: S.optional(S.String),
+          storagePool: S.optional(S.String),
+          diskEncryptionKey: S.optional(__S(1032, __c32, 8)),
+          licenses: S.optional(__S(2688, __c84, 0)),
+          architecture: S.optional(S.String),
+          provisionedIops: S.optional(S.String),
+          sizeGb: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          physicalBlockSizeBytes: S.optional(S.String),
+          enableConfidentialCompute: S.optional(S.Boolean),
+          guestOsFeature: S.optional(__S(1034, __c32, 10)),
+          labels: S.optional(__S(3872, __c121, 0)),
         }),
-      ).annotate({ identifier: "RegionDiskTargetEnvironment" });
+      ).annotate({ identifier: "DiskRestoreProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          consumeReservationType: S.optional(S.String),
-          values: S.optional(__S(2720, __c85, 0)),
-          key: S.optional(S.String),
+          replicaZones: S.optional(__S(2688, __c84, 0)),
+          project: S.optional(S.String),
+          region: S.optional(S.String),
+          useProjectServiceAccount: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AllocationAffinity" });
+      ).annotate({ identifier: "RegionDiskTargetEnvironment" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          resourceManagerTags: S.optional(__S(3904, __c122, 0)),
+          consumeReservationType: S.optional(S.String),
+          key: S.optional(S.String),
+          values: S.optional(__S(2688, __c84, 0)),
         }),
-      ).annotate({ identifier: "InstanceParams" });
+      ).annotate({ identifier: "AllocationAffinity" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enableDisplay: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DisplayDevice" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          enableConfidentialCompute: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ConfidentialInstanceConfig" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           totalEgressBandwidthTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkPerformanceConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enableDisplay: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DisplayDevice" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          enableConfidentialCompute: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConfidentialInstanceConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          enableUefiNetworking: S.optional(S.Boolean),
-          enableNestedVirtualization: S.optional(S.Boolean),
-          visibleCoreCount: S.optional(S.Number),
-          threadsPerCore: S.optional(S.Number),
+          resourceManagerTags: S.optional(__S(3872, __c121, 0)),
         }),
-      ).annotate({ identifier: "AdvancedMachineFeatures" });
+      ).annotate({ identifier: "InstanceParams" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          instanceEncryptionKey: S.optional(__S(1069, __c33, 13)),
-          serviceAccounts: S.optional(__S(1061, __c33, 5)),
-          keyRevocationActionType: S.optional(S.String),
-          reservationAffinity: S.optional(__S(3714, __c116, 2)),
-          params: S.optional(__S(3715, __c116, 3)),
-          networkInterfaces: S.optional(__S(1079, __c33, 23)),
-          tags: S.optional(__S(1065, __c33, 9)),
-          deletionProtection: S.optional(S.Boolean),
-          resourcePolicies: S.optional(__S(2720, __c85, 0)),
-          disks: S.optional(__S(1073, __c33, 17)),
-          displayDevice: S.optional(__S(3716, __c116, 4)),
-          labels: S.optional(__S(3904, __c122, 0)),
-          privateIpv6GoogleAccess: S.optional(S.String),
-          guestAccelerators: S.optional(__S(1067, __c33, 11)),
-          hostname: S.optional(S.String),
-          canIpForward: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          confidentialInstanceConfig: S.optional(__S(3717, __c116, 5)),
-          networkPerformanceConfig: S.optional(__S(3718, __c116, 6)),
-          metadata: S.optional(__S(1064, __c33, 8)),
-          minCpuPlatform: S.optional(S.String),
-          scheduling: S.optional(__S(1059, __c33, 3)),
-          advancedMachineFeatures: S.optional(__S(3719, __c116, 7)),
-          machineType: S.optional(S.String),
+          threadsPerCore: S.optional(S.Number),
+          enableUefiNetworking: S.optional(S.Boolean),
+          enableNestedVirtualization: S.optional(S.Boolean),
+          visibleCoreCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ComputeInstanceRestoreProperties" });
+      ).annotate({ identifier: "AdvancedMachineFeatures" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          sourceDeviceName: S.optional(S.String),
-          bootDisk: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RestoreDiskFromInstanceOptions" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          instanceBackupSource: S.optional(__S(3721, __c116, 9)),
-          resourceManagerTags: S.optional(__S(3904, __c122, 0)),
-          guestOsFeature: S.optional(__S(1071, __c33, 15)),
-          physicalBlockSizeBytes: S.optional(S.String),
-          resourcePolicy: S.optional(__S(2720, __c85, 0)),
-          type: S.optional(S.String),
-          accessMode: S.optional(S.String),
-          diskEncryptionKey: S.optional(__S(1069, __c33, 13)),
-          provisionedIops: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
-          architecture: S.optional(S.String),
-          enableConfidentialCompute: S.optional(S.Boolean),
-          provisionedThroughput: S.optional(S.String),
+          reservationAffinity: S.optional(__S(3683, __c115, 3)),
+          networkPerformanceConfig: S.optional(__S(3684, __c115, 4)),
+          hostname: S.optional(S.String),
+          tags: S.optional(__S(1030, __c32, 6)),
+          deletionProtection: S.optional(S.Boolean),
+          disks: S.optional(__S(1036, __c32, 12)),
           description: S.optional(S.String),
-          licenses: S.optional(__S(2720, __c85, 0)),
-          sizeGb: S.optional(S.String),
+          instanceEncryptionKey: S.optional(__S(1032, __c32, 8)),
+          metadata: S.optional(__S(1039, __c32, 15)),
+          labels: S.optional(__S(3872, __c121, 0)),
+          displayDevice: S.optional(__S(3685, __c115, 5)),
+          guestAccelerators: S.optional(__S(1025, __c32, 1)),
+          minCpuPlatform: S.optional(S.String),
           name: S.optional(S.String),
-          storagePool: S.optional(S.String),
+          confidentialInstanceConfig: S.optional(__S(3686, __c115, 6)),
+          networkInterfaces: S.optional(__S(1047, __c32, 23)),
+          machineType: S.optional(S.String),
+          keyRevocationActionType: S.optional(S.String),
+          privateIpv6GoogleAccess: S.optional(S.String),
+          serviceAccounts: S.optional(__S(1041, __c32, 17)),
+          resourcePolicies: S.optional(__S(2688, __c84, 0)),
+          scheduling: S.optional(__S(1029, __c32, 5)),
+          params: S.optional(__S(3687, __c115, 7)),
+          canIpForward: S.optional(S.Boolean),
+          advancedMachineFeatures: S.optional(__S(3688, __c115, 8)),
         }),
-      ).annotate({ identifier: "DiskRestoreProperties" });
-    case 11:
+      ).annotate({ identifier: "ComputeInstanceRestoreProperties" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           project: S.optional(S.String),
@@ -8739,22 +8734,22 @@ function __c116(j: number): any {
           zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputeInstanceTargetEnvironment" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          diskTargetEnvironment: S.optional(__S(3712, __c116, 0)),
-          requestId: S.optional(S.String),
-          regionDiskTargetEnvironment: S.optional(__S(3713, __c116, 1)),
-          computeInstanceRestoreProperties: S.optional(__S(3720, __c116, 8)),
-          diskRestoreProperties: S.optional(__S(3722, __c116, 10)),
-          computeInstanceTargetEnvironment: S.optional(__S(3723, __c116, 11)),
+          diskRestoreProperties: S.optional(__S(3681, __c115, 1)),
+          regionDiskTargetEnvironment: S.optional(__S(3682, __c115, 2)),
           clearOverridesFieldMask: S.optional(S.String),
+          computeInstanceRestoreProperties: S.optional(__S(3689, __c115, 9)),
+          computeInstanceTargetEnvironment: S.optional(__S(3690, __c115, 10)),
+          diskTargetEnvironment: S.optional(__S(3690, __c115, 10)),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestoreBackupRequest" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Extend(
-          __S(3724, __c116, 12),
+          __S(3691, __c115, 11),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -8768,19 +8763,19 @@ function __c116(j: number): any {
       ).annotate({ identifier: "RestoreProjectsLocationsBackupVaultsDataSourcesBackupsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String),
           backup: S.optional(S.String),
+          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunRestoreTemplateRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3744, __c117, 0),
+          __S(3712, __c116, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -8794,19 +8789,19 @@ function __c117(j: number): any {
       ).annotate({ identifier: "RunProjectsLocationsRestoreTemplatesRequest" });
   }
 }
-function __c118(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(1447, __c45, 7)),
+          policy: S.optional(__S(1415, __c44, 7)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3776, __c118, 0),
+          __S(3744, __c117, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -8820,20 +8815,20 @@ function __c118(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsManagementServersRequest" });
   }
 }
-function __c119(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          backupConfigState: S.optional(S.String),
           value: S.optional(S.String),
           requestId: S.optional(S.String),
+          backupConfigState: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetInternalStatusRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3808, __c119, 0),
+          __S(3776, __c118, 0),
           S.Struct({
             dataSource: S.String.pipe(T.Label()),
           }),
@@ -8849,13 +8844,13 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          body: S.optional(__S(2240, __c70, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2208, __c69, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8866,15 +8861,15 @@ function __c120(j: number): any {
       ).annotate({ identifier: "SubscribeProjectsLocationsTrialRequest" });
   }
 }
-function __c121(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3944, __c123, 8),
+          __S(3912, __c122, 8),
           S.Struct({
-            backupPlanId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            backupPlanId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -8887,94 +8882,94 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsBackupPlansRequest" });
   }
 }
-function __c122(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c123(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          guestFlush: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DiskBackupPlanProperties" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          startHourOfDay: S.optional(S.Number),
-          endHourOfDay: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BackupWindow" });
-    case 3:
       return S.Array(S.String);
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           dayOfWeek: S.optional(S.String),
           weekOfMonth: S.optional(S.String),
         }),
       ).annotate({ identifier: "WeekDayOfMonth" });
+    case 2:
+      return S.Array(S.Number);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          endHourOfDay: S.optional(S.Number),
+          startHourOfDay: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BackupWindow" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          daysOfWeek: S.optional(__S(3904, __c122, 0)),
+          recurrenceType: S.optional(S.String),
+          hourlyFrequency: S.optional(S.Number),
+          months: S.optional(__S(3904, __c122, 0)),
+          timeZone: S.optional(S.String),
+          weekDayOfMonth: S.optional(__S(3905, __c122, 1)),
+          daysOfMonth: S.optional(__S(3906, __c122, 2)),
+          backupWindow: S.optional(__S(3907, __c122, 3)),
+        }),
+      ).annotate({ identifier: "StandardSchedule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daysOfMonth: S.optional(__S(3937, __c123, 1)),
-          backupWindow: S.optional(__S(3938, __c123, 2)),
-          timeZone: S.optional(S.String),
-          hourlyFrequency: S.optional(S.Number),
-          recurrenceType: S.optional(S.String),
-          daysOfWeek: S.optional(__S(3939, __c123, 3)),
-          months: S.optional(__S(3939, __c123, 3)),
-          weekDayOfMonth: S.optional(__S(3940, __c123, 4)),
-        }),
-      ).annotate({ identifier: "StandardSchedule" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           backupRetentionDays: S.optional(S.Number),
-          backupVault: S.optional(S.String),
-          standardSchedule: S.optional(__S(3941, __c123, 5)),
-          backupVaultServiceAccount: S.optional(S.String),
           ruleId: S.optional(S.String),
+          backupVault: S.optional(S.String),
+          backupVaultServiceAccount: S.optional(S.String),
+          standardSchedule: S.optional(__S(3908, __c122, 4)),
         }),
       ).annotate({ identifier: "BackupRule" });
+    case 6:
+      return S.Array(__S(3909, __c122, 5));
     case 7:
-      return S.Array(__S(3942, __c123, 6));
+      return S.suspend(() =>
+        S.Struct({
+          guestFlush: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DiskBackupPlanProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3904, __c122, 0)),
-          state: S.optional(S.String),
           backupVaultServiceAccount: S.optional(S.String),
+          backupRules: S.optional(__S(3910, __c122, 6)),
+          labels: S.optional(__S(3872, __c121, 0)),
+          revisionName: S.optional(S.String),
+          supportedResourceTypes: S.optional(__S(2688, __c84, 0)),
+          logRetentionDays: S.optional(S.String),
+          backupVault: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           resourceType: S.optional(S.String),
           maxCustomOnDemandRetentionDays: S.optional(S.Number),
-          description: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          diskBackupPlanProperties: S.optional(__S(3936, __c123, 0)),
-          backupVault: S.optional(S.String),
-          logRetentionDays: S.optional(S.String),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          supportedResourceTypes: S.optional(__S(2720, __c85, 0)),
-          backupRules: S.optional(__S(3943, __c123, 7)),
+          diskBackupPlanProperties: S.optional(__S(3911, __c122, 7)),
           etag: S.optional(S.String),
-          computeInstanceBackupPlanProperties: S.optional(__S(3936, __c123, 0)),
-          revisionName: S.optional(S.String),
-          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          computeInstanceBackupPlanProperties: S.optional(__S(3911, __c122, 7)),
+          name: S.optional(S.String),
+          revisionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupPlan" });
   }
 }
-function __c124(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4000, __c125, 0),
+          __S(3968, __c124, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -8988,22 +8983,22 @@ function __c124(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsBackupVaultsRequest" });
   }
 }
-function __c125(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(2720, __c85, 0)),
+          permissions: S.optional(__S(2688, __c84, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
   }
 }
-function __c126(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4000, __c125, 0),
+          __S(3968, __c124, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -9017,21 +9012,21 @@ function __c126(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsManagementServersRequest" });
   }
 }
-function __c127(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customRetentionDays: S.optional(S.Number),
           requestId: S.optional(S.String),
-          labels: S.optional(__S(3904, __c122, 0)),
           ruleId: S.optional(S.String),
+          labels: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "TriggerBackupRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4064, __c127, 0),
+          __S(4032, __c126, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -9045,12 +9040,12 @@ function __c127(j: number): any {
       ).annotate({ identifier: "TriggerBackupProjectsLocationsBackupPlanAssociationsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1760, __c55, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -9066,12 +9061,12 @@ function __c128(j: number): any {
       });
   }
 }
-function __c129(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1792, __c56, 0),
+          __S(1760, __c55, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),

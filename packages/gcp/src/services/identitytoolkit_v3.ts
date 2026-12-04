@@ -86,70 +86,70 @@ export class NotFound
 export type StringMap = { [key: string]: string | undefined };
 /** Request to get the IDP authentication URL. */
 export interface IdentitytoolkitRelyingpartyCreateAuthUriRequest {
-  /** Explicitly specify the auth flow type. Currently only support "CODE_FLOW" type. The field is only used for Google provider. */
-  authFlowType?: string | undefined;
-  /** The URI to which the IDP redirects the user after the federated login flow. */
-  continueUri?: string | undefined;
-  /** The session_id passed by client. */
-  sessionId?: string | undefined;
+  /** The relying party OAuth client ID. */
+  clientId?: string | undefined;
+  /** The opaque value used by the client to maintain context info between the authentication request and the IDP callback. */
+  context?: string | undefined;
+  /** The hosted domain to restrict sign-in to accounts at that domain for Google Apps hosted accounts. */
+  hostedDomain?: string | undefined;
+  /** Tenant project number to be used for idp discovery. */
+  tenantProjectNumber?: string | undefined;
+  /** Additional oauth scopes, beyond the basid user profile, that the user would be prompted to grant */
+  oauthScope?: string | undefined;
   /** The email or federated ID of the user. */
   identifier?: string | undefined;
   /** The native app package for OTA installation. */
   otaApp?: string | undefined;
-  /** The opaque value used by the client to maintain context info between the authentication request and the IDP callback. */
-  context?: string | undefined;
   /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
   tenantId?: string | undefined;
-  /** Tenant project number to be used for idp discovery. */
-  tenantProjectNumber?: string | undefined;
-  /** The query parameter that client can customize by themselves in auth url. The following parameters are reserved for server so that they cannot be customized by clients: client_id, response_type, scope, redirect_uri, state, oauth_token. */
-  customParameter?: StringMap | undefined;
-  /** Additional oauth scopes, beyond the basid user profile, that the user would be prompted to grant */
-  oauthScope?: string | undefined;
-  /** The developer's consumer key for OpenId OAuth Extension */
-  oauthConsumerKey?: string | undefined;
-  /** The IdP ID. For white listed IdPs it's a short domain name e.g. google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
-  providerId?: string | undefined;
   /** The app ID of the mobile app, base64(CERT_SHA1):PACKAGE_NAME for Android, BUNDLE_ID for iOS. */
   appId?: string | undefined;
-  /** The relying party OAuth client ID. */
-  clientId?: string | undefined;
+  /** The URI to which the IDP redirects the user after the federated login flow. */
+  continueUri?: string | undefined;
+  /** The IdP ID. For white listed IdPs it's a short domain name e.g. google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
+  providerId?: string | undefined;
+  /** The query parameter that client can customize by themselves in auth url. The following parameters are reserved for server so that they cannot be customized by clients: client_id, response_type, scope, redirect_uri, state, oauth_token. */
+  customParameter?: StringMap | undefined;
+  /** The session_id passed by client. */
+  sessionId?: string | undefined;
+  /** The developer's consumer key for OpenId OAuth Extension */
+  oauthConsumerKey?: string | undefined;
   /** Optional realm for OpenID protocol. The sub string "scheme://domain:port" of the param "continueUri" is used if this is not set. */
   openidRealm?: string | undefined;
-  /** The hosted domain to restrict sign-in to accounts at that domain for Google Apps hosted accounts. */
-  hostedDomain?: string | undefined;
+  /** Explicitly specify the auth flow type. Currently only support "CODE_FLOW" type. The field is only used for Google provider. */
+  authFlowType?: string | undefined;
 }
 export interface CreateAuthUriRelyingpartyRequest extends IdentitytoolkitRelyingpartyCreateAuthUriRequest {}
 export type StringList = Array<string>;
 /** Response of creating the IDP authentication URL. */
 export interface CreateAuthUriResponse {
-  /** The URI used by the IDP to authenticate the user. */
-  authUri?: string | undefined;
-  /** Whether the user is registered if the identifier is an email. */
-  registered?: boolean | undefined;
-  /** True if the authUri is for user's existing provider. */
-  forExistingProvider?: boolean | undefined;
   /** Session ID which should be passed in the following verifyAssertion request. */
   sessionId?: string | undefined;
-  /** The fixed string identitytoolkit#CreateAuthUriResponse". */
-  kind?: string | undefined;
-  /** True if captcha is required. */
-  captchaRequired?: boolean | undefined;
-  /** The provider ID of the auth URI. */
-  providerId?: string | undefined;
+  /** The URI used by the IDP to authenticate the user. */
+  authUri?: string | undefined;
   /** all providers the user has once used to do federated login */
   allProviders?: StringList | undefined;
+  /** True if captcha is required. */
+  captchaRequired?: boolean | undefined;
+  /** Whether the user is registered if the identifier is an email. */
+  registered?: boolean | undefined;
   /** All sign-in methods this user has used. */
   signinMethods?: StringList | undefined;
+  /** The fixed string identitytoolkit#CreateAuthUriResponse". */
+  kind?: string | undefined;
+  /** True if the authUri is for user's existing provider. */
+  forExistingProvider?: boolean | undefined;
+  /** The provider ID of the auth URI. */
+  providerId?: string | undefined;
 }
 /** Request to delete account. */
 export interface IdentitytoolkitRelyingpartyDeleteAccountRequest {
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
-  /** The local ID of the user. */
-  localId?: string | undefined;
   /** The GITKit token or STS id token of the authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
+  /** The local ID of the user. */
+  localId?: string | undefined;
 }
 export interface DeleteAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDeleteAccountRequest {}
 /** Respone of deleting account. */
@@ -159,83 +159,83 @@ export interface DeleteAccountResponse {
 }
 /** Request to download user account in batch. */
 export interface IdentitytoolkitRelyingpartyDownloadAccountRequest {
-  /** The token for the next page. This should be taken from the previous response. */
-  nextPageToken?: string | undefined;
-  /** The max number of results to return in the response. */
-  maxResults?: number | undefined;
-  /** Specify which project (field value is actually project id) to operate. Only used when provided credential. */
-  targetProjectId?: string | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
+  /** The max number of results to return in the response. */
+  maxResults?: number | undefined;
+  /** The token for the next page. This should be taken from the previous response. */
+  nextPageToken?: string | undefined;
+  /** Specify which project (field value is actually project id) to operate. Only used when provided credential. */
+  targetProjectId?: string | undefined;
 }
 export interface DownloadAccountRelyingpartyRequest extends IdentitytoolkitRelyingpartyDownloadAccountRequest {}
 export interface UserInfoProviderUserInfoItem {
-  /** User's phone number. */
-  phoneNumber?: string | undefined;
   /** User's screen name at Twitter or login name at Github. */
   screenName?: string | undefined;
-  /** User's raw identifier directly returned from IDP. */
-  rawId?: string | undefined;
   /** User's email at IDP. */
   email?: string | undefined;
   /** The user's photo url at the IDP. */
   photoUrl?: string | undefined;
-  /** The IdP ID. For white listed IdPs it's a short domain name, e.g., google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
-  providerId?: string | undefined;
+  /** User's raw identifier directly returned from IDP. */
+  rawId?: string | undefined;
   /** The user's display name at the IDP. */
   displayName?: string | undefined;
+  /** User's phone number. */
+  phoneNumber?: string | undefined;
   /** User's identifier at IDP. */
   federatedId?: string | undefined;
+  /** The IdP ID. For white listed IdPs it's a short domain name, e.g., google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
+  providerId?: string | undefined;
 }
 export type UserInfoProviderUserInfoItemList = Array<UserInfoProviderUserInfoItem>;
 /** Template for an individual account info. */
 export interface UserInfo {
-  /** User's phone number. */
-  phoneNumber?: string | undefined;
-  /** User's screen name at Twitter or login name at Github. */
-  screenName?: string | undefined;
-  /** The local ID of the user. */
-  localId?: string | undefined;
-  /** The timestamp when the password was last updated. */
-  passwordUpdatedAt?: number | undefined;
-  /** last login timestamp. */
-  lastLoginAt?: string | undefined;
   /** Whether the user is disabled. */
   disabled?: boolean | undefined;
-  /** The custom attributes to be set in the user's id token. */
-  customAttributes?: string | undefined;
+  /** Whether the user is authenticated by the developer. */
+  customAuth?: boolean | undefined;
+  /** User's phone number. */
+  phoneNumber?: string | undefined;
+  /** Whether the email has been verified. */
+  emailVerified?: boolean | undefined;
+  /** User's screen name at Twitter or login name at Github. */
+  screenName?: string | undefined;
   /** The user's password salt. */
   salt?: string | undefined;
-  /** The email of the user. */
-  email?: string | undefined;
+  /** The timestamp when the password was last updated. */
+  passwordUpdatedAt?: number | undefined;
+  /** The IDP of the user. */
+  providerUserInfo?: UserInfoProviderUserInfoItemList | undefined;
+  /** The user's hashed password. */
+  passwordHash?: string | Redacted.Redacted<string> | undefined;
+  /** The local ID of the user. */
+  localId?: string | undefined;
+  /** last login timestamp. */
+  lastLoginAt?: string | undefined;
+  /** The custom attributes to be set in the user's id token. */
+  customAttributes?: string | undefined;
   /** The name of the user. */
   displayName?: string | undefined;
+  /** The user's plain text password. */
+  rawPassword?: string | Redacted.Redacted<string> | undefined;
+  /** Timestamp in seconds for valid login token. */
+  validSince?: string | undefined;
   /** Version of the user's password. */
   version?: number | undefined;
   /** The URL of the user profile photo. */
   photoUrl?: string | undefined;
   /** User creation timestamp. */
   createdAt?: string | undefined;
-  /** Whether the user is authenticated by the developer. */
-  customAuth?: boolean | undefined;
-  /** The user's plain text password. */
-  rawPassword?: string | Redacted.Redacted<string> | undefined;
-  /** Timestamp in seconds for valid login token. */
-  validSince?: string | undefined;
-  /** The user's hashed password. */
-  passwordHash?: string | Redacted.Redacted<string> | undefined;
-  /** Whether the email has been verified. */
-  emailVerified?: boolean | undefined;
-  /** The IDP of the user. */
-  providerUserInfo?: UserInfoProviderUserInfoItemList | undefined;
+  /** The email of the user. */
+  email?: string | undefined;
 }
 export type UserInfoList = Array<UserInfo>;
 /** Response of downloading accounts in batch. */
 export interface DownloadAccountResponse {
-  /** The fixed string "identitytoolkit#DownloadAccountResponse". */
-  kind?: string | undefined;
   /** The user accounts data. */
   users?: UserInfoList | undefined;
+  /** The fixed string "identitytoolkit#DownloadAccountResponse". */
+  kind?: string | undefined;
   /** The next page token. To be used in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
 }
@@ -243,41 +243,41 @@ export interface DownloadAccountResponse {
 export interface IdentitytoolkitRelyingpartyEmailLinkSigninRequest {
   /** Token for linking flow. */
   idToken?: string | Redacted.Redacted<string> | undefined;
-  /** The email address of the user. */
-  email?: string | undefined;
   /** The confirmation code. */
   oobCode?: string | undefined;
+  /** The email address of the user. */
+  email?: string | undefined;
 }
 export interface EmailLinkSigninRelyingpartyRequest extends IdentitytoolkitRelyingpartyEmailLinkSigninRequest {}
 /** Response of email signIn. */
 export interface EmailLinkSigninResponse {
-  /** The STS id token to login the newly signed in user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** Expiration time of STS id token in seconds. */
-  expiresIn?: string | undefined;
-  /** The RP local ID of the user. */
-  localId?: string | undefined;
-  /** Whether the user is new. */
-  isNewUser?: boolean | undefined;
-  /** The user's email. */
-  email?: string | undefined;
   /** The refresh token for the signed in user. */
   refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** The RP local ID of the user. */
+  localId?: string | undefined;
+  /** The user's email. */
+  email?: string | undefined;
+  /** Whether the user is new. */
+  isNewUser?: boolean | undefined;
+  /** Expiration time of STS id token in seconds. */
+  expiresIn?: string | undefined;
+  /** The STS id token to login the newly signed in user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#EmailLinkSigninResponse". */
   kind?: string | undefined;
 }
 /** Request to get the account information. */
 export interface IdentitytoolkitRelyingpartyGetAccountInfoRequest {
-  /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** Privileged caller can query users by specified phone number. */
-  phoneNumber?: StringList | undefined;
-  /** The list of local ID's of the users to inquiry. */
-  localId?: StringList | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
   /** The list of emails of the users to inquiry. */
   email?: StringList | undefined;
+  /** The list of local ID's of the users to inquiry. */
+  localId?: StringList | undefined;
+  /** The GITKit token of the authenticated user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
+  /** Privileged caller can query users by specified phone number. */
+  phoneNumber?: StringList | undefined;
 }
 export interface GetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartyGetAccountInfoRequest {}
 /** Response of getting account information. */
@@ -289,36 +289,36 @@ export interface GetAccountInfoResponse {
 }
 /** Request of getting a code for user confirmation (reset password, change email etc.) */
 export interface Relyingparty {
-  /** The email of the user. */
-  email?: string | undefined;
+  /** iOS app store id to download the app if it's not already installed */
+  iOSAppStoreId?: string | undefined;
   /** The recaptcha response from the user. */
   captchaResp?: string | undefined;
   /** The recaptcha challenge presented to the user. */
   challenge?: string | undefined;
+  /** The url to continue to the Gitkit app */
+  continueUrl?: string | undefined;
+  /** The request type. */
+  requestType?: string | undefined;
+  /** whether or not the app can handle the oob code without first going to web */
+  canHandleCodeInApp?: boolean | undefined;
+  /** The new email if the code is for email change. */
+  newEmail?: string | undefined;
+  /** The user's Gitkit login token for email change. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  /** The email of the user. */
+  email?: string | undefined;
   /** The fixed string "identitytoolkit#relyingparty". */
   kind?: string | undefined;
+  /** android package name of the android app to handle the action code */
+  androidPackageName?: string | undefined;
+  /** the iOS bundle id of iOS app to handle the action code */
+  iOSBundleId?: string | undefined;
+  /** minimum version of the app. if the version on the device is lower than this version then the user is taken to the play store to upgrade the app */
+  androidMinimumVersion?: string | undefined;
   /** whether or not to install the android app on the device where the link is opened */
   androidInstallApp?: boolean | undefined;
   /** The IP address of the user. */
   userIp?: string | undefined;
-  /** minimum version of the app. if the version on the device is lower than this version then the user is taken to the play store to upgrade the app */
-  androidMinimumVersion?: string | undefined;
-  /** The url to continue to the Gitkit app */
-  continueUrl?: string | undefined;
-  /** iOS app store id to download the app if it's not already installed */
-  iOSAppStoreId?: string | undefined;
-  /** The user's Gitkit login token for email change. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** the iOS bundle id of iOS app to handle the action code */
-  iOSBundleId?: string | undefined;
-  /** whether or not the app can handle the oob code without first going to web */
-  canHandleCodeInApp?: boolean | undefined;
-  /** The request type. */
-  requestType?: string | undefined;
-  /** android package name of the android app to handle the action code */
-  androidPackageName?: string | undefined;
-  /** The new email if the code is for email change. */
-  newEmail?: string | undefined;
 }
 export interface GetOobConfirmationCodeRelyingpartyRequest extends Relyingparty {}
 /** Response of getting a code for user confirmation (reset password, change email etc.). */
@@ -336,62 +336,62 @@ export interface GetProjectConfigRelyingpartyRequest {
   /** GCP project number of the request. */
   projectNumber?: string | undefined;
 }
+/** Template for a single idp configuration. */
+export interface IdpConfig {
+  /** OAuth2 client secret. */
+  secret?: string | Redacted.Redacted<string> | undefined;
+  /** Whether this IDP is enabled. */
+  enabled?: boolean | undefined;
+  /** Percent of users who will be prompted/redirected federated login for this IDP. */
+  experimentPercent?: number | undefined;
+  /** OAuth2 client ID. */
+  clientId?: string | undefined;
+  /** OAuth2 provider. */
+  provider?: string | undefined;
+  /** Whitelisted client IDs for audience check. */
+  whitelistedAudiences?: StringList | undefined;
+}
+export type IdpConfigList = Array<IdpConfig>;
 /** Template for an email template. */
 export interface EmailTemplate {
-  /** Email body format. */
-  format?: string | undefined;
   /** Reply-to address. */
   replyTo?: string | undefined;
   /** Subject of the email. */
   subject?: string | undefined;
-  /** From display name. */
-  fromDisplayName?: string | undefined;
-  /** Email body. */
-  body?: string | undefined;
+  /** Email body format. */
+  format?: string | undefined;
   /** From address of the email. */
   from?: string | undefined;
+  /** Email body. */
+  body?: string | undefined;
+  /** From display name. */
+  fromDisplayName?: string | undefined;
 }
-/** Template for a single idp configuration. */
-export interface IdpConfig {
-  /** OAuth2 client ID. */
-  clientId?: string | undefined;
-  /** OAuth2 client secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
-  /** Whitelisted client IDs for audience check. */
-  whitelistedAudiences?: StringList | undefined;
-  /** Whether this IDP is enabled. */
-  enabled?: boolean | undefined;
-  /** OAuth2 provider. */
-  provider?: string | undefined;
-  /** Percent of users who will be prompted/redirected federated login for this IDP. */
-  experimentPercent?: number | undefined;
-}
-export type IdpConfigList = Array<IdpConfig>;
 /** Response of getting the project configuration. */
 export interface IdentitytoolkitRelyingpartyGetProjectConfigResponse {
-  /** Authorized domains. */
-  authorizedDomains?: StringList | undefined;
-  /** Verify email template. */
-  verifyEmailTemplate?: EmailTemplate | undefined;
-  /** Reset password email template. */
-  resetPasswordTemplate?: EmailTemplate | undefined;
-  /** Whether anonymous user is enabled. */
-  enableAnonymousUser?: boolean | undefined;
-  dynamicLinksDomain?: string | undefined;
-  /** Change email template. */
-  changeEmailTemplate?: EmailTemplate | undefined;
   /** OAuth2 provider configuration. */
   idpConfig?: IdpConfigList | undefined;
-  /** Project ID of the relying party. */
-  projectId?: string | undefined;
-  /** Legacy reset password email template. */
-  legacyResetPasswordTemplate?: EmailTemplate | undefined;
-  /** Whether to allow password user sign in or sign up. */
-  allowPasswordUser?: boolean | undefined;
+  /** Authorized domains. */
+  authorizedDomains?: StringList | undefined;
+  /** Reset password email template. */
+  resetPasswordTemplate?: EmailTemplate | undefined;
   /** Whether to use email sending provided by Firebear. */
   useEmailSending?: boolean | undefined;
+  /** Project ID of the relying party. */
+  projectId?: string | undefined;
+  dynamicLinksDomain?: string | undefined;
+  /** Verify email template. */
+  verifyEmailTemplate?: EmailTemplate | undefined;
+  /** Whether to allow password user sign in or sign up. */
+  allowPasswordUser?: boolean | undefined;
+  /** Legacy reset password email template. */
+  legacyResetPasswordTemplate?: EmailTemplate | undefined;
   /** Browser API key, needed when making http request to Apiary. */
   apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Change email template. */
+  changeEmailTemplate?: EmailTemplate | undefined;
+  /** Whether anonymous user is enabled. */
+  enableAnonymousUser?: boolean | undefined;
 }
 export interface GetPublicKeysRelyingpartyRequest {}
 /** Respone of getting public keys. */
@@ -410,26 +410,26 @@ export interface GetRecaptchaParamResponse {
 }
 /** Request to reset the password. */
 export interface IdentitytoolkitRelyingpartyResetPasswordRequest {
-  /** The email address of the user. */
-  email?: string | undefined;
   /** The old password inputted by the user. */
   oldPassword?: string | Redacted.Redacted<string> | undefined;
-  /** The new password inputted by the user. */
-  newPassword?: string | Redacted.Redacted<string> | undefined;
   /** The confirmation code. */
   oobCode?: string | undefined;
+  /** The new password inputted by the user. */
+  newPassword?: string | Redacted.Redacted<string> | undefined;
+  /** The email address of the user. */
+  email?: string | undefined;
 }
 export interface ResetPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyResetPasswordRequest {}
 /** Response of resetting the password. */
 export interface ResetPasswordResponse {
-  /** The user's email. If the out-of-band code is for email recovery, the user's original email. */
-  email?: string | undefined;
   /** The request type. */
   requestType?: string | undefined;
-  /** If the out-of-band code is for email recovery, the user's new email. */
-  newEmail?: string | undefined;
   /** The fixed string "identitytoolkit#ResetPasswordResponse". */
   kind?: string | undefined;
+  /** The user's email. If the out-of-band code is for email recovery, the user's original email. */
+  email?: string | undefined;
+  /** If the out-of-band code is for email recovery, the user's new email. */
+  newEmail?: string | undefined;
 }
 /** Request for Identitytoolkit-SendVerificationCode */
 export interface IdentitytoolkitRelyingpartySendVerificationCodeRequest {
@@ -450,117 +450,117 @@ export interface IdentitytoolkitRelyingpartySendVerificationCodeResponse {
 }
 /** Request to set the account information. */
 export interface IdentitytoolkitRelyingpartySetAccountInfoRequest {
-  /** Timestamp in seconds for valid login token. */
-  validSince?: string | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
-  /** Whether to disable the user. */
-  disableUser?: boolean | undefined;
-  /** The out-of-band code of the change email request. */
-  oobCode?: string | undefined;
-  /** The photo url of the user. */
-  photoUrl?: string | undefined;
-  /** The associated IDPs of the user. */
-  provider?: StringList | undefined;
-  /** Whether return sts id token and refresh token instead of gitkit token. */
-  returnSecureToken?: boolean | undefined;
-  /** The captcha challenge. */
-  captchaChallenge?: string | undefined;
-  /** Response to the captcha. */
-  captchaResponse?: string | undefined;
-  /** The local ID of the user. */
-  localId?: string | undefined;
-  /** Mark the user to upgrade to federated login. */
-  upgradeToFederatedLogin?: boolean | undefined;
-  /** The IDPs the user request to delete. */
-  deleteProvider?: StringList | undefined;
-  /** The email of the user. */
-  email?: string | undefined;
-  /** Instance id token of the app. */
-  instanceId?: string | undefined;
-  /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** The name of the user. */
-  displayName?: string | undefined;
-  /** The attributes users request to delete. */
-  deleteAttribute?: StringList | undefined;
-  /** The new password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** The timestamp when the account is created. */
-  createdAt?: string | undefined;
-  /** Mark the email as verified or not. */
-  emailVerified?: boolean | undefined;
-  /** Last login timestamp. */
-  lastLoginAt?: string | undefined;
   /** Privileged caller can update user with specified phone number. */
   phoneNumber?: string | undefined;
+  /** The new password of the user. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Response to the captcha. */
+  captchaResponse?: string | undefined;
+  /** Whether return sts id token and refresh token instead of gitkit token. */
+  returnSecureToken?: boolean | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
+  /** The timestamp when the account is created. */
+  createdAt?: string | undefined;
+  /** Last login timestamp. */
+  lastLoginAt?: string | undefined;
+  /** The associated IDPs of the user. */
+  provider?: StringList | undefined;
+  /** The GITKit token of the authenticated user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  /** The attributes users request to delete. */
+  deleteAttribute?: StringList | undefined;
+  /** The out-of-band code of the change email request. */
+  oobCode?: string | undefined;
+  /** The email of the user. */
+  email?: string | undefined;
+  /** The name of the user. */
+  displayName?: string | undefined;
+  /** The photo url of the user. */
+  photoUrl?: string | undefined;
+  /** Mark the email as verified or not. */
+  emailVerified?: boolean | undefined;
+  /** Mark the user to upgrade to federated login. */
+  upgradeToFederatedLogin?: boolean | undefined;
+  /** Instance id token of the app. */
+  instanceId?: string | undefined;
+  /** The local ID of the user. */
+  localId?: string | undefined;
   /** The custom attributes to be set in the user's id token. */
   customAttributes?: string | undefined;
+  /** The IDPs the user request to delete. */
+  deleteProvider?: StringList | undefined;
+  /** The captcha challenge. */
+  captchaChallenge?: string | undefined;
+  /** Timestamp in seconds for valid login token. */
+  validSince?: string | undefined;
+  /** Whether to disable the user. */
+  disableUser?: boolean | undefined;
 }
 export interface SetAccountInfoRelyingpartyRequest extends IdentitytoolkitRelyingpartySetAccountInfoRequest {}
 export interface SetAccountInfoResponseProviderUserInfoItem {
-  /** The user's display name at the IDP. */
-  displayName?: string | undefined;
   /** User's identifier at IDP. */
   federatedId?: string | undefined;
-  /** The IdP ID. For whitelisted IdPs it's a short domain name, e.g., google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
-  providerId?: string | undefined;
   /** The user's photo url at the IDP. */
   photoUrl?: string | undefined;
+  /** The IdP ID. For whitelisted IdPs it's a short domain name, e.g., google.com, aol.com, live.net and yahoo.com. For other OpenID IdPs it's the OP identifier. */
+  providerId?: string | undefined;
+  /** The user's display name at the IDP. */
+  displayName?: string | undefined;
 }
 export type SetAccountInfoResponseProviderUserInfoItemList =
   Array<SetAccountInfoResponseProviderUserInfoItem>;
 /** Respone of setting the account information. */
 export interface SetAccountInfoResponse {
-  /** The Gitkit id token to login the newly sign up user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
-  expiresIn?: string | undefined;
-  /** If email has been verified. */
-  emailVerified?: boolean | undefined;
-  /** The user's profiles at the associated IdPs. */
-  providerUserInfo?: SetAccountInfoResponseProviderUserInfoItemList | undefined;
-  /** The name of the user. */
-  displayName?: string | undefined;
-  /** The photo url of the user. */
-  photoUrl?: string | undefined;
   /** The user's hashed password. */
   passwordHash?: string | Redacted.Redacted<string> | undefined;
+  /** The Gitkit id token to login the newly sign up user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
   refreshToken?: string | Redacted.Redacted<string> | undefined;
   /** The new email the user attempts to change to. */
   newEmail?: string | undefined;
+  /** If email has been verified. */
+  emailVerified?: boolean | undefined;
   /** The local ID of the user. */
   localId?: string | undefined;
-  /** The email of the user. */
-  email?: string | undefined;
   /** The fixed string "identitytoolkit#SetAccountInfoResponse". */
   kind?: string | undefined;
+  /** The user's profiles at the associated IdPs. */
+  providerUserInfo?: SetAccountInfoResponseProviderUserInfoItemList | undefined;
+  /** The email of the user. */
+  email?: string | undefined;
+  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
+  expiresIn?: string | undefined;
+  /** The name of the user. */
+  displayName?: string | undefined;
+  /** The photo url of the user. */
+  photoUrl?: string | undefined;
 }
 /** Request to set the project configuration. */
 export interface IdentitytoolkitRelyingpartySetProjectConfigRequest {
-  /** Reset password email template. */
-  resetPasswordTemplate?: EmailTemplate | undefined;
-  /** Whether to use email sending provided by Firebear. */
-  useEmailSending?: boolean | undefined;
-  /** Change email template. */
-  changeEmailTemplate?: EmailTemplate | undefined;
+  /** Authorized domains for widget redirect. */
+  authorizedDomains?: StringList | undefined;
   /** Whether to enable anonymous user. */
   enableAnonymousUser?: boolean | undefined;
-  /** Verify email template. */
-  verifyEmailTemplate?: EmailTemplate | undefined;
+  /** Browser API key, needed when making http request to Apiary. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Change email template. */
+  changeEmailTemplate?: EmailTemplate | undefined;
+  /** Reset password email template. */
+  resetPasswordTemplate?: EmailTemplate | undefined;
   /** Whether to allow password user sign in or sign up. */
   allowPasswordUser?: boolean | undefined;
+  /** Whether to use email sending provided by Firebear. */
+  useEmailSending?: boolean | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
+  /** Verify email template. */
+  verifyEmailTemplate?: EmailTemplate | undefined;
   /** Legacy reset password email template. */
   legacyResetPasswordTemplate?: EmailTemplate | undefined;
   /** Oauth2 provider configuration. */
   idpConfig?: IdpConfigList | undefined;
-  /** Browser API key, needed when making http request to Apiary. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
-  /** Authorized domains for widget redirect. */
-  authorizedDomains?: StringList | undefined;
 }
 export interface SetProjectConfigRelyingpartyRequest extends IdentitytoolkitRelyingpartySetProjectConfigRequest {}
 /** Response of setting the project configuration. */
@@ -583,78 +583,78 @@ export interface IdentitytoolkitRelyingpartySignOutUserResponse {
 }
 /** Request to signup new user, create anonymous user or anonymous user reauth. */
 export interface IdentitytoolkitRelyingpartySignupNewUserRequest {
+  /** Privileged caller can create user with specified user id. */
+  localId?: string | undefined;
+  /** Privileged caller can create user with specified phone number. */
+  phoneNumber?: string | undefined;
+  /** The photo url of the user. */
+  photoUrl?: string | undefined;
+  /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
+  tenantId?: string | undefined;
+  /** Response to the captcha. */
+  captchaResponse?: string | undefined;
+  /** Tenant project number to be used for idp discovery. */
+  tenantProjectNumber?: string | undefined;
+  /** Mark the email as verified or not. Only can be used by service account. */
+  emailVerified?: boolean | undefined;
+  /** The captcha challenge. */
+  captchaChallenge?: string | undefined;
+  /** The name of the user. */
+  displayName?: string | undefined;
+  /** The new password of the user. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** The email of the user. */
+  email?: string | undefined;
   /** Instance id token of the app. */
   instanceId?: string | undefined;
   /** The GITKit token of the authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
-  /** The captcha challenge. */
-  captchaChallenge?: string | undefined;
-  /** The photo url of the user. */
-  photoUrl?: string | undefined;
-  /** Mark the email as verified or not. Only can be used by service account. */
-  emailVerified?: boolean | undefined;
-  /** The email of the user. */
-  email?: string | undefined;
-  /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
-  tenantId?: string | undefined;
-  /** The name of the user. */
-  displayName?: string | undefined;
-  /** Tenant project number to be used for idp discovery. */
-  tenantProjectNumber?: string | undefined;
-  /** Response to the captcha. */
-  captchaResponse?: string | undefined;
-  /** Privileged caller can create user with specified phone number. */
-  phoneNumber?: string | undefined;
   /** Whether to disable the user. Only can be used by service account. */
   disabled?: boolean | undefined;
-  /** Privileged caller can create user with specified user id. */
-  localId?: string | undefined;
-  /** The new password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
 }
 export interface SignupNewUserRelyingpartyRequest extends IdentitytoolkitRelyingpartySignupNewUserRequest {}
 /** Response of signing up new user, creating anonymous user or anonymous user reauth. */
 export interface SignupNewUserResponse {
-  /** The fixed string "identitytoolkit#SignupNewUserResponse". */
-  kind?: string | undefined;
+  /** If idToken is STS id token, then this field will be refresh token. */
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** The Gitkit id token to login the newly sign up user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
   /** The name of the user. */
   displayName?: string | undefined;
   /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
   expiresIn?: string | undefined;
-  /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** The fixed string "identitytoolkit#SignupNewUserResponse". */
+  kind?: string | undefined;
   /** The email of the user. */
   email?: string | undefined;
   /** The RP local ID of the user. */
   localId?: string | undefined;
-  /** The Gitkit id token to login the newly sign up user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
 }
 /** Request to upload user account in batch. */
 export interface IdentitytoolkitRelyingpartyUploadAccountRequest {
-  /** The key for to hash the password. */
-  signerKey?: string | undefined;
-  /** The following 4 fields are for standard scrypt algorithm. */
-  cpuMemCost?: number | undefined;
-  /** Whether allow overwrite existing account when user local_id exists. */
-  allowOverwrite?: boolean | undefined;
-  /** Memory cost for hash calculation. Used by scrypt similar algorithms. */
-  memoryCost?: number | undefined;
   /** If true, backend will do sanity check(including duplicate email and federated id) when uploading account. */
   sanityCheck?: boolean | undefined;
+  blockSize?: number | undefined;
   /** The salt separator. */
   saltSeparator?: string | undefined;
-  /** Specify which project (field value is actually project id) to operate. Only used when provided credential. */
-  targetProjectId?: string | undefined;
-  dkLen?: number | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
-  blockSize?: number | undefined;
-  parallelization?: number | undefined;
+  /** Memory cost for hash calculation. Used by scrypt similar algorithms. */
+  memoryCost?: number | undefined;
+  /** Whether allow overwrite existing account when user local_id exists. */
+  allowOverwrite?: boolean | undefined;
   /** The account info to be stored. */
   users?: UserInfoList | undefined;
+  /** The following 4 fields are for standard scrypt algorithm. */
+  cpuMemCost?: number | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
   /** The password hash algorithm. */
   hashAlgorithm?: string | undefined;
+  parallelization?: number | undefined;
+  /** Specify which project (field value is actually project id) to operate. Only used when provided credential. */
+  targetProjectId?: string | undefined;
+  /** The key for to hash the password. */
+  signerKey?: string | undefined;
+  dkLen?: number | undefined;
   /** Rounds for hash calculation. Used by scrypt and similar algorithms. */
   rounds?: number | undefined;
 }
@@ -668,132 +668,132 @@ export interface UploadAccountResponseErrorItem {
 export type UploadAccountResponseErrorItemList = Array<UploadAccountResponseErrorItem>;
 /** Respone of uploading accounts in batch. */
 export interface UploadAccountResponse {
-  /** The error encountered while processing the account info. */
-  error?: UploadAccountResponseErrorItemList | undefined;
   /** The fixed string "identitytoolkit#UploadAccountResponse". */
   kind?: string | undefined;
+  /** The error encountered while processing the account info. */
+  error?: UploadAccountResponseErrorItemList | undefined;
 }
 /** Request to verify the IDP assertion. */
 export interface IdentitytoolkitRelyingpartyVerifyAssertionRequest {
-  /** The GITKit token of the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** When it's true, automatically creates a new account if the user doesn't exist. When it's false, allows existing user to sign in normally and throws exception if the user doesn't exist. */
-  autoCreate?: boolean | undefined;
-  /** The URI to which the IDP redirects the user back. It may contain federated login result params added by the IDP. */
-  requestUri?: string | undefined;
-  /** Tenant project number to be used for idp discovery. */
-  tenantProjectNumber?: string | undefined;
-  /** The GITKit token for the non-trusted IDP pending to be confirmed by the user. */
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
-  /** Instance id token of the app. */
-  instanceId?: string | undefined;
+  /** Whether return 200 and IDP credential rather than throw exception when federated id is already linked. */
+  returnIdpCredential?: boolean | undefined;
   /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
   tenantId?: string | undefined;
   /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
   delegatedProjectNumber?: string | undefined;
-  /** Session ID, which should match the one in previous createAuthUri request. */
-  sessionId?: string | undefined;
-  /** Whether return 200 and IDP credential rather than throw exception when federated id is already linked. */
-  returnIdpCredential?: boolean | undefined;
-  /** The post body if the request is a HTTP POST. */
-  postBody?: string | undefined;
-  /** Whether to return refresh tokens. */
-  returnRefreshToken?: boolean | undefined;
   /** Whether return sts id token and refresh token instead of gitkit token. */
   returnSecureToken?: boolean | undefined;
+  /** Instance id token of the app. */
+  instanceId?: string | undefined;
+  /** The URI to which the IDP redirects the user back. It may contain federated login result params added by the IDP. */
+  requestUri?: string | undefined;
+  /** Session ID, which should match the one in previous createAuthUri request. */
+  sessionId?: string | undefined;
+  /** The GITKit token for the non-trusted IDP pending to be confirmed by the user. */
+  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  /** When it's true, automatically creates a new account if the user doesn't exist. When it's false, allows existing user to sign in normally and throws exception if the user doesn't exist. */
+  autoCreate?: boolean | undefined;
+  /** The post body if the request is a HTTP POST. */
+  postBody?: string | undefined;
+  /** The GITKit token of the authenticated user. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  /** Tenant project number to be used for idp discovery. */
+  tenantProjectNumber?: string | undefined;
+  /** Whether to return refresh tokens. */
+  returnRefreshToken?: boolean | undefined;
 }
 export interface VerifyAssertionRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyAssertionRequest {}
 /** Response of verifying the IDP assertion. */
 export interface VerifyAssertionResponse {
-  /** The ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  /** The email returned by the IdP. NOTE: The federated login user may not own the email. */
-  email?: string | undefined;
-  /** The birth date of the IdP account. */
-  dateOfBirth?: string | undefined;
-  /** The opaque value used by the client to maintain context info between the authentication request and the IDP callback. */
-  context?: string | undefined;
-  /** The fixed string "identitytoolkit#VerifyAssertionResponse". */
-  kind?: string | undefined;
-  /** The first name of the user. */
-  firstName?: string | undefined;
-  /** It's true if the email is recycled. */
-  emailRecycled?: boolean | undefined;
-  /** The action code. */
-  action?: string | undefined;
-  /** True if it's a new user sign-in, false if it's a returning user. */
-  isNewUser?: boolean | undefined;
-  /** The screen_name of a Twitter user or the login name at Github. */
-  screenName?: string | undefined;
+  /** Client error code. */
+  errorMessage?: string | undefined;
   /** The OAuth2 authorization code. */
   oauthAuthorizationCode?: string | undefined;
-  /** The custom scheme used by mobile app. */
-  appScheme?: string | undefined;
-  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
-  expiresIn?: string | undefined;
-  /** The original email stored in the mapping storage. It's returned when the federated ID is associated to a different email. */
-  originalEmail?: string | undefined;
+  /** The screen_name of a Twitter user or the login name at Github. */
+  screenName?: string | undefined;
+  /** The opaque value used by the client to maintain context info between the authentication request and the IDP callback. */
+  context?: string | undefined;
   /** It's the identifier param in the createAuthUri request if the identifier is an email. It can be used to check whether the user input email is different from the asserted email. */
   inputEmail?: string | undefined;
-  /** When action is 'map', contains the idps which can be used for confirmation. */
-  verifiedProvider?: StringList | undefined;
-  /** The scope for the OpenID OAuth extension. */
-  oauthScope?: string | undefined;
-  /** The OAuth1 access token secret. */
-  oauthTokenSecret?: string | Redacted.Redacted<string> | undefined;
-  /** The display name of the user. */
-  displayName?: string | undefined;
-  /** The unique ID identifies the IdP account. */
-  federatedId?: string | undefined;
-  /** The user approved request token for the OpenID OAuth extension. */
-  oauthRequestToken?: string | undefined;
-  /** The full name of the user. */
-  fullName?: string | undefined;
-  /** The IdP ID. For white listed IdPs it's a short domain name e.g. google.com, aol.com, live.net and yahoo.com. If the "providerId" param is set to OpenID OP identifer other than the whilte listed IdPs the OP identifier is returned. If the "identifier" param is federated ID in the createAuthUri request. The domain part of the federated ID is returned. */
-  providerId?: string | undefined;
   /** The OIDC id token. */
   oauthIdToken?: string | Redacted.Redacted<string> | undefined;
-  /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
-  /** The value is true if the IDP is also the email provider. It means the user owns the email. */
-  emailVerified?: boolean | undefined;
-  /** The URI of the public accessible profiel picture. */
-  photoUrl?: string | undefined;
+  /** The first name of the user. */
+  firstName?: string | undefined;
+  /** The RP local ID if it's already been mapped to the IdP account identified by the federated ID. */
+  localId?: string | undefined;
+  /** The IdP ID. For white listed IdPs it's a short domain name e.g. google.com, aol.com, live.net and yahoo.com. If the "providerId" param is set to OpenID OP identifer other than the whilte listed IdPs the OP identifier is returned. If the "identifier" param is federated ID in the createAuthUri request. The domain part of the federated ID is returned. */
+  providerId?: string | undefined;
   /** Raw IDP-returned user info. */
   rawUserInfo?: string | undefined;
-  /** The language preference of the user. */
-  language?: string | undefined;
+  /** The full name of the user. */
+  fullName?: string | undefined;
+  /** The custom scheme used by mobile app. */
+  appScheme?: string | undefined;
+  /** The original email stored in the mapping storage. It's returned when the federated ID is associated to a different email. */
+  originalEmail?: string | undefined;
+  /** The unique ID identifies the IdP account. */
+  federatedId?: string | undefined;
+  /** The last name of the user. */
+  lastName?: string | undefined;
+  /** The action code. */
+  action?: string | undefined;
+  /** The lifetime in seconds of the OAuth2 access token. */
+  oauthExpireIn?: number | undefined;
+  /** It's true if the email is recycled. */
+  emailRecycled?: boolean | undefined;
+  /** The OAuth1 access token secret. */
+  oauthTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Whether need client to supply email to complete the federated login flow. */
+  needEmail?: boolean | undefined;
+  /** The value is true if the IDP is also the email provider. It means the user owns the email. */
+  emailVerified?: boolean | undefined;
+  /** True if it's a new user sign-in, false if it's a returning user. */
+  isNewUser?: boolean | undefined;
+  /** The fixed string "identitytoolkit#VerifyAssertionResponse". */
+  kind?: string | undefined;
+  /** The birth date of the IdP account. */
+  dateOfBirth?: string | undefined;
+  /** The display name of the user. */
+  displayName?: string | undefined;
+  /** If idToken is STS id token, then this field will be refresh token. */
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
+  expiresIn?: string | undefined;
+  /** The email returned by the IdP. NOTE: The federated login user may not own the email. */
+  email?: string | undefined;
+  /** The URI of the public accessible profiel picture. */
+  photoUrl?: string | undefined;
   /** URL for OTA app installation. */
   appInstallationUrl?: string | undefined;
   /** The OAuth2 access token. */
   oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
-  /** The RP local ID if it's already been mapped to the IdP account identified by the federated ID. */
-  localId?: string | undefined;
-  /** The lifetime in seconds of the OAuth2 access token. */
-  oauthExpireIn?: number | undefined;
-  /** The last name of the user. */
-  lastName?: string | undefined;
-  /** Whether the assertion is from a non-trusted IDP and need account linking confirmation. */
-  needConfirmation?: boolean | undefined;
   /** The nick name of the user. */
   nickName?: string | undefined;
-  /** Whether need client to supply email to complete the federated login flow. */
-  needEmail?: boolean | undefined;
-  /** Client error code. */
-  errorMessage?: string | undefined;
   /** The timezone of the user. */
   timeZone?: string | undefined;
+  /** The ID token. */
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  /** The language preference of the user. */
+  language?: string | undefined;
+  /** The user approved request token for the OpenID OAuth extension. */
+  oauthRequestToken?: string | undefined;
+  /** When action is 'map', contains the idps which can be used for confirmation. */
+  verifiedProvider?: StringList | undefined;
+  /** Whether the assertion is from a non-trusted IDP and need account linking confirmation. */
+  needConfirmation?: boolean | undefined;
+  /** The scope for the OpenID OAuth extension. */
+  oauthScope?: string | undefined;
 }
 /** Request to verify a custom token */
 export interface IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {
-  /** Whether return sts id token and refresh token instead of gitkit token. */
-  returnSecureToken?: boolean | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
-  /** The custom token to verify */
-  token?: string | Redacted.Redacted<string> | undefined;
   /** Instance id token of the app. */
   instanceId?: string | undefined;
+  /** The custom token to verify */
+  token?: string | Redacted.Redacted<string> | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
+  /** Whether return sts id token and refresh token instead of gitkit token. */
+  returnSecureToken?: boolean | undefined;
 }
 export interface VerifyCustomTokenRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyCustomTokenRequest {}
 /** Response from verifying a custom token */
@@ -802,90 +802,90 @@ export interface VerifyCustomTokenResponse {
   idToken?: string | Redacted.Redacted<string> | undefined;
   /** True if it's a new user sign-in, false if it's a returning user. */
   isNewUser?: boolean | undefined;
+  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
+  expiresIn?: string | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
   refreshToken?: string | Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#VerifyCustomTokenResponse". */
   kind?: string | undefined;
-  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
-  expiresIn?: string | undefined;
 }
 /** Request to verify the password. */
 export interface IdentitytoolkitRelyingpartyVerifyPasswordRequest {
-  /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
-  tenantId?: string | undefined;
-  /** Whether return sts id token and refresh token instead of gitkit token. */
-  returnSecureToken?: boolean | undefined;
-  /** The captcha challenge. */
-  captchaChallenge?: string | undefined;
-  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
-  delegatedProjectNumber?: string | undefined;
-  /** The GITKit token for the non-trusted IDP, which is to be confirmed by the user. */
-  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
   /** Instance id token of the app. */
   instanceId?: string | undefined;
-  /** Response to the captcha. */
-  captchaResponse?: string | undefined;
-  /** Tenant project number to be used for idp discovery. */
-  tenantProjectNumber?: string | undefined;
-  /** The password inputed by the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
   /** The GITKit token of the authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
+  /** The GITKit token for the non-trusted IDP, which is to be confirmed by the user. */
+  pendingIdToken?: string | Redacted.Redacted<string> | undefined;
+  /** Whether return sts id token and refresh token instead of gitkit token. */
+  returnSecureToken?: boolean | undefined;
+  /** Tenant project number to be used for idp discovery. */
+  tenantProjectNumber?: string | undefined;
+  /** Response to the captcha. */
+  captchaResponse?: string | undefined;
   /** The email of the user. */
   email?: string | undefined;
+  /** For multi-tenant use cases, in order to construct sign-in URL with the correct IDP parameters, Firebear needs to know which Tenant to retrieve IDP configs from. */
+  tenantId?: string | undefined;
+  /** GCP project number of the requesting delegated app. Currently only intended for Firebase V1 migration. */
+  delegatedProjectNumber?: string | undefined;
+  /** The password inputed by the user. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** The captcha challenge. */
+  captchaChallenge?: string | undefined;
 }
 export interface VerifyPasswordRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPasswordRequest {}
 /** Request of verifying the password. */
 export interface VerifyPasswordResponse {
-  /** The name of the user. */
-  displayName?: string | undefined;
-  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
-  expiresIn?: string | undefined;
-  /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
-  /** The OAuth2 access token. */
-  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
   /** The lifetime in seconds of the OAuth2 access token. */
   oauthExpireIn?: number | undefined;
+  /** The URI of the user's photo at IdP */
+  photoUrl?: string | undefined;
+  /** The OAuth2 access token. */
+  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
+  /** The RP local ID if it's already been mapped to the IdP account identified by the federated ID. */
+  localId?: string | undefined;
+  /** The name of the user. */
+  displayName?: string | undefined;
+  /** If idToken is STS id token, then this field will be refresh token. */
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  /** The OAuth2 authorization code. */
+  oauthAuthorizationCode?: string | undefined;
+  /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
+  expiresIn?: string | undefined;
+  /** The email returned by the IdP. NOTE: The federated login user may not own the email. */
+  email?: string | undefined;
   /** The fixed string "identitytoolkit#VerifyPasswordResponse". */
   kind?: string | undefined;
   /** Whether the email is registered. */
   registered?: boolean | undefined;
   /** The GITKit token for authenticated user. */
   idToken?: string | Redacted.Redacted<string> | undefined;
-  /** The email returned by the IdP. NOTE: The federated login user may not own the email. */
-  email?: string | undefined;
-  /** The RP local ID if it's already been mapped to the IdP account identified by the federated ID. */
-  localId?: string | undefined;
-  /** The URI of the user's photo at IdP */
-  photoUrl?: string | undefined;
-  /** The OAuth2 authorization code. */
-  oauthAuthorizationCode?: string | undefined;
 }
 /** Request for Identitytoolkit-VerifyPhoneNumber */
 export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  temporaryProof?: string | undefined;
   /** The session info previously returned by IdentityToolkit-SendVerificationCode. */
   sessionInfo?: string | undefined;
   phoneNumber?: string | undefined;
-  verificationProof?: string | undefined;
+  temporaryProof?: string | undefined;
   operation?: string | undefined;
   code?: string | undefined;
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  verificationProof?: string | undefined;
 }
 export interface VerifyPhoneNumberRelyingpartyRequest extends IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest {}
 /** Response for Identitytoolkit-VerifyPhoneNumber */
 export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberResponse {
-  isNewUser?: boolean | undefined;
-  phoneNumber?: string | undefined;
-  localId?: string | undefined;
+  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: string | Redacted.Redacted<string> | undefined;
+  temporaryProof?: string | undefined;
   verificationProofExpiresIn?: string | undefined;
   temporaryProofExpiresIn?: string | undefined;
-  expiresIn?: string | undefined;
-  idToken?: string | Redacted.Redacted<string> | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  isNewUser?: boolean | undefined;
+  phoneNumber?: string | undefined;
   verificationProof?: string | undefined;
-  temporaryProof?: string | undefined;
+  localId?: string | undefined;
+  expiresIn?: string | undefined;
 }
 export type CreateAuthUriRelyingpartyError =
   | NotFound
@@ -1359,18 +1359,18 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          idpConfig: S.optional(__S(9, __c1, 1)),
           authorizedDomains: S.optional(__S(136, __c17, 0)),
-          verifyEmailTemplate: S.optional(__S(8, __c1, 0)),
-          resetPasswordTemplate: S.optional(__S(8, __c1, 0)),
-          enableAnonymousUser: S.optional(S.Boolean),
-          dynamicLinksDomain: S.optional(S.String),
-          changeEmailTemplate: S.optional(__S(8, __c1, 0)),
-          idpConfig: S.optional(__S(10, __c1, 2)),
-          projectId: S.optional(S.String),
-          legacyResetPasswordTemplate: S.optional(__S(8, __c1, 0)),
-          allowPasswordUser: S.optional(S.Boolean),
+          resetPasswordTemplate: S.optional(__S(10, __c1, 2)),
           useEmailSending: S.optional(S.Boolean),
+          projectId: S.optional(S.String),
+          dynamicLinksDomain: S.optional(S.String),
+          verifyEmailTemplate: S.optional(__S(10, __c1, 2)),
+          allowPasswordUser: S.optional(S.Boolean),
+          legacyResetPasswordTemplate: S.optional(__S(10, __c1, 2)),
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          changeEmailTemplate: S.optional(__S(10, __c1, 2)),
+          enableAnonymousUser: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyGetProjectConfigResponse" });
   }
@@ -1380,27 +1380,27 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(S.String),
-          replyTo: S.optional(S.String),
-          subject: S.optional(S.String),
-          fromDisplayName: S.optional(S.String),
-          body: S.optional(S.String),
-          from: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EmailTemplate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          whitelistedAudiences: S.optional(__S(136, __c17, 0)),
           enabled: S.optional(S.Boolean),
-          provider: S.optional(S.String),
           experimentPercent: S.optional(S.Number),
+          clientId: S.optional(S.String),
+          provider: S.optional(S.String),
+          whitelistedAudiences: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "IdpConfig" });
+    case 1:
+      return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.suspend(() =>
+        S.Struct({
+          replyTo: S.optional(S.String),
+          subject: S.optional(S.String),
+          format: S.optional(S.String),
+          from: S.optional(S.String),
+          body: S.optional(S.String),
+          fromDisplayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmailTemplate" });
   }
 }
 function __c2(j: number): any {
@@ -1444,10 +1444,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
           oldPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          newPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           oobCode: S.optional(S.String),
+          newPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyResetPasswordRequest" });
     case 1:
@@ -1463,10 +1463,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
           requestType: S.optional(S.String),
-          newEmail: S.optional(S.String),
           kind: S.optional(S.String),
+          email: S.optional(S.String),
+          newEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResetPasswordResponse" });
   }
@@ -1505,29 +1505,29 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validSince: S.optional(S.String),
-          delegatedProjectNumber: S.optional(S.String),
-          disableUser: S.optional(S.Boolean),
-          oobCode: S.optional(S.String),
-          photoUrl: S.optional(S.String),
-          provider: S.optional(__S(136, __c17, 0)),
-          returnSecureToken: S.optional(S.Boolean),
-          captchaChallenge: S.optional(S.String),
-          captchaResponse: S.optional(S.String),
-          localId: S.optional(S.String),
-          upgradeToFederatedLogin: S.optional(S.Boolean),
-          deleteProvider: S.optional(__S(136, __c17, 0)),
-          email: S.optional(S.String),
-          instanceId: S.optional(S.String),
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          displayName: S.optional(S.String),
-          deleteAttribute: S.optional(__S(136, __c17, 0)),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          createdAt: S.optional(S.String),
-          emailVerified: S.optional(S.Boolean),
-          lastLoginAt: S.optional(S.String),
           phoneNumber: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          captchaResponse: S.optional(S.String),
+          returnSecureToken: S.optional(S.Boolean),
+          delegatedProjectNumber: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          lastLoginAt: S.optional(S.String),
+          provider: S.optional(__S(136, __c17, 0)),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          deleteAttribute: S.optional(__S(136, __c17, 0)),
+          oobCode: S.optional(S.String),
+          email: S.optional(S.String),
+          displayName: S.optional(S.String),
+          photoUrl: S.optional(S.String),
+          emailVerified: S.optional(S.Boolean),
+          upgradeToFederatedLogin: S.optional(S.Boolean),
+          instanceId: S.optional(S.String),
+          localId: S.optional(S.String),
           customAttributes: S.optional(S.String),
+          deleteProvider: S.optional(__S(136, __c17, 0)),
+          captchaChallenge: S.optional(S.String),
+          validSince: S.optional(S.String),
+          disableUser: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySetAccountInfoRequest" });
     case 1:
@@ -1543,10 +1543,10 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           federatedId: S.optional(S.String),
-          providerId: S.optional(S.String),
           photoUrl: S.optional(S.String),
+          providerId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetAccountInfoResponseProviderUserInfoItem" });
     case 3:
@@ -1554,18 +1554,18 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiresIn: S.optional(S.String),
-          emailVerified: S.optional(S.Boolean),
-          providerUserInfo: S.optional(__S(51, __c6, 3)),
-          displayName: S.optional(S.String),
-          photoUrl: S.optional(S.String),
           passwordHash: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           newEmail: S.optional(S.String),
+          emailVerified: S.optional(S.Boolean),
           localId: S.optional(S.String),
-          email: S.optional(S.String),
           kind: S.optional(S.String),
+          providerUserInfo: S.optional(__S(51, __c6, 3)),
+          email: S.optional(S.String),
+          expiresIn: S.optional(S.String),
+          displayName: S.optional(S.String),
+          photoUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetAccountInfoResponse" });
   }
@@ -1575,17 +1575,17 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resetPasswordTemplate: S.optional(__S(8, __c1, 0)),
-          useEmailSending: S.optional(S.Boolean),
-          changeEmailTemplate: S.optional(__S(8, __c1, 0)),
-          enableAnonymousUser: S.optional(S.Boolean),
-          verifyEmailTemplate: S.optional(__S(8, __c1, 0)),
-          allowPasswordUser: S.optional(S.Boolean),
-          legacyResetPasswordTemplate: S.optional(__S(8, __c1, 0)),
-          idpConfig: S.optional(__S(10, __c1, 2)),
-          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          delegatedProjectNumber: S.optional(S.String),
           authorizedDomains: S.optional(__S(136, __c17, 0)),
+          enableAnonymousUser: S.optional(S.Boolean),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          changeEmailTemplate: S.optional(__S(10, __c1, 2)),
+          resetPasswordTemplate: S.optional(__S(10, __c1, 2)),
+          allowPasswordUser: S.optional(S.Boolean),
+          useEmailSending: S.optional(S.Boolean),
+          delegatedProjectNumber: S.optional(S.String),
+          verifyEmailTemplate: S.optional(__S(10, __c1, 2)),
+          legacyResetPasswordTemplate: S.optional(__S(10, __c1, 2)),
+          idpConfig: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySetProjectConfigRequest" });
     case 1:
@@ -1638,20 +1638,20 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          localId: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
+          photoUrl: S.optional(S.String),
+          tenantId: S.optional(S.String),
+          captchaResponse: S.optional(S.String),
+          tenantProjectNumber: S.optional(S.String),
+          emailVerified: S.optional(S.Boolean),
+          captchaChallenge: S.optional(S.String),
+          displayName: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          email: S.optional(S.String),
           instanceId: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          captchaChallenge: S.optional(S.String),
-          photoUrl: S.optional(S.String),
-          emailVerified: S.optional(S.Boolean),
-          email: S.optional(S.String),
-          tenantId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          tenantProjectNumber: S.optional(S.String),
-          captchaResponse: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          localId: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartySignupNewUserRequest" });
     case 1:
@@ -1667,13 +1667,13 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           displayName: S.optional(S.String),
           expiresIn: S.optional(S.String),
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          kind: S.optional(S.String),
           email: S.optional(S.String),
           localId: S.optional(S.String),
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "SignupNewUserResponse" });
   }
@@ -1683,19 +1683,19 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          signerKey: S.optional(S.String),
-          cpuMemCost: S.optional(S.Number),
-          allowOverwrite: S.optional(S.Boolean),
-          memoryCost: S.optional(S.Number),
           sanityCheck: S.optional(S.Boolean),
-          saltSeparator: S.optional(S.String),
-          targetProjectId: S.optional(S.String),
-          dkLen: S.optional(S.Number),
-          delegatedProjectNumber: S.optional(S.String),
           blockSize: S.optional(S.Number),
-          parallelization: S.optional(S.Number),
+          saltSeparator: S.optional(S.String),
+          memoryCost: S.optional(S.Number),
+          allowOverwrite: S.optional(S.Boolean),
           users: S.optional(__S(163, __c20, 3)),
+          cpuMemCost: S.optional(S.Number),
+          delegatedProjectNumber: S.optional(S.String),
           hashAlgorithm: S.optional(S.String),
+          parallelization: S.optional(S.Number),
+          targetProjectId: S.optional(S.String),
+          signerKey: S.optional(S.String),
+          dkLen: S.optional(S.Number),
           rounds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyUploadAccountRequest" });
@@ -1721,8 +1721,8 @@ function __c10(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(83, __c10, 3)),
           kind: S.optional(S.String),
+          error: S.optional(__S(83, __c10, 3)),
         }),
       ).annotate({ identifier: "UploadAccountResponse" });
   }
@@ -1732,19 +1732,19 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoCreate: S.optional(S.Boolean),
-          requestUri: S.optional(S.String),
-          tenantProjectNumber: S.optional(S.String),
-          pendingIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          instanceId: S.optional(S.String),
+          returnIdpCredential: S.optional(S.Boolean),
           tenantId: S.optional(S.String),
           delegatedProjectNumber: S.optional(S.String),
-          sessionId: S.optional(S.String),
-          returnIdpCredential: S.optional(S.Boolean),
-          postBody: S.optional(S.String),
-          returnRefreshToken: S.optional(S.Boolean),
           returnSecureToken: S.optional(S.Boolean),
+          instanceId: S.optional(S.String),
+          requestUri: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          pendingIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          autoCreate: S.optional(S.Boolean),
+          postBody: S.optional(S.String),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tenantProjectNumber: S.optional(S.String),
+          returnRefreshToken: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyAssertionRequest" });
     case 1:
@@ -1760,45 +1760,45 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          email: S.optional(S.String),
-          dateOfBirth: S.optional(S.String),
-          context: S.optional(S.String),
-          kind: S.optional(S.String),
-          firstName: S.optional(S.String),
-          emailRecycled: S.optional(S.Boolean),
-          action: S.optional(S.String),
-          isNewUser: S.optional(S.Boolean),
-          screenName: S.optional(S.String),
+          errorMessage: S.optional(S.String),
           oauthAuthorizationCode: S.optional(S.String),
-          appScheme: S.optional(S.String),
-          expiresIn: S.optional(S.String),
-          originalEmail: S.optional(S.String),
+          screenName: S.optional(S.String),
+          context: S.optional(S.String),
           inputEmail: S.optional(S.String),
-          verifiedProvider: S.optional(__S(136, __c17, 0)),
-          oauthScope: S.optional(S.String),
-          oauthTokenSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          displayName: S.optional(S.String),
-          federatedId: S.optional(S.String),
-          oauthRequestToken: S.optional(S.String),
-          fullName: S.optional(S.String),
-          providerId: S.optional(S.String),
           oauthIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          emailVerified: S.optional(S.Boolean),
-          photoUrl: S.optional(S.String),
+          firstName: S.optional(S.String),
+          localId: S.optional(S.String),
+          providerId: S.optional(S.String),
           rawUserInfo: S.optional(S.String),
-          language: S.optional(S.String),
+          fullName: S.optional(S.String),
+          appScheme: S.optional(S.String),
+          originalEmail: S.optional(S.String),
+          federatedId: S.optional(S.String),
+          lastName: S.optional(S.String),
+          action: S.optional(S.String),
+          oauthExpireIn: S.optional(S.Number),
+          emailRecycled: S.optional(S.Boolean),
+          oauthTokenSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          needEmail: S.optional(S.Boolean),
+          emailVerified: S.optional(S.Boolean),
+          isNewUser: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          dateOfBirth: S.optional(S.String),
+          displayName: S.optional(S.String),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expiresIn: S.optional(S.String),
+          email: S.optional(S.String),
+          photoUrl: S.optional(S.String),
           appInstallationUrl: S.optional(S.String),
           oauthAccessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          localId: S.optional(S.String),
-          oauthExpireIn: S.optional(S.Number),
-          lastName: S.optional(S.String),
-          needConfirmation: S.optional(S.Boolean),
           nickName: S.optional(S.String),
-          needEmail: S.optional(S.Boolean),
-          errorMessage: S.optional(S.String),
           timeZone: S.optional(S.String),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          language: S.optional(S.String),
+          oauthRequestToken: S.optional(S.String),
+          verifiedProvider: S.optional(__S(136, __c17, 0)),
+          needConfirmation: S.optional(S.Boolean),
+          oauthScope: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyAssertionResponse" });
   }
@@ -1808,10 +1808,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnSecureToken: S.optional(S.Boolean),
-          delegatedProjectNumber: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           instanceId: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          delegatedProjectNumber: S.optional(S.String),
+          returnSecureToken: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyCustomTokenRequest" });
     case 1:
@@ -1829,9 +1829,9 @@ function __c12(j: number): any {
         S.Struct({
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isNewUser: S.optional(S.Boolean),
+          expiresIn: S.optional(S.String),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kind: S.optional(S.String),
-          expiresIn: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyCustomTokenResponse" });
   }
@@ -1841,17 +1841,17 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.optional(S.String),
-          returnSecureToken: S.optional(S.Boolean),
-          captchaChallenge: S.optional(S.String),
-          delegatedProjectNumber: S.optional(S.String),
-          pendingIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           instanceId: S.optional(S.String),
-          captchaResponse: S.optional(S.String),
-          tenantProjectNumber: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          pendingIdToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          returnSecureToken: S.optional(S.Boolean),
+          tenantProjectNumber: S.optional(S.String),
+          captchaResponse: S.optional(S.String),
           email: S.optional(S.String),
+          tenantId: S.optional(S.String),
+          delegatedProjectNumber: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          captchaChallenge: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyPasswordRequest" });
     case 1:
@@ -1867,18 +1867,18 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          expiresIn: S.optional(S.String),
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          oauthAccessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           oauthExpireIn: S.optional(S.Number),
+          photoUrl: S.optional(S.String),
+          oauthAccessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          localId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          oauthAuthorizationCode: S.optional(S.String),
+          expiresIn: S.optional(S.String),
+          email: S.optional(S.String),
           kind: S.optional(S.String),
           registered: S.optional(S.Boolean),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          email: S.optional(S.String),
-          localId: S.optional(S.String),
-          photoUrl: S.optional(S.String),
-          oauthAuthorizationCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyPasswordResponse" });
   }
@@ -1888,13 +1888,13 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          temporaryProof: S.optional(S.String),
           sessionInfo: S.optional(S.String),
           phoneNumber: S.optional(S.String),
-          verificationProof: S.optional(S.String),
+          temporaryProof: S.optional(S.String),
           operation: S.optional(S.String),
           code: S.optional(S.String),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          verificationProof: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyPhoneNumberRequest" });
     case 1:
@@ -1910,16 +1910,16 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isNewUser: S.optional(S.Boolean),
-          phoneNumber: S.optional(S.String),
-          localId: S.optional(S.String),
+          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          temporaryProof: S.optional(S.String),
           verificationProofExpiresIn: S.optional(S.String),
           temporaryProofExpiresIn: S.optional(S.String),
-          expiresIn: S.optional(S.String),
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          isNewUser: S.optional(S.Boolean),
+          phoneNumber: S.optional(S.String),
           verificationProof: S.optional(S.String),
-          temporaryProof: S.optional(S.String),
+          localId: S.optional(S.String),
+          expiresIn: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyVerifyPhoneNumberResponse" });
   }
@@ -1929,22 +1929,22 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authFlowType: S.optional(S.String),
-          continueUri: S.optional(S.String),
-          sessionId: S.optional(S.String),
+          clientId: S.optional(S.String),
+          context: S.optional(S.String),
+          hostedDomain: S.optional(S.String),
+          tenantProjectNumber: S.optional(S.String),
+          oauthScope: S.optional(S.String),
           identifier: S.optional(S.String),
           otaApp: S.optional(S.String),
-          context: S.optional(S.String),
           tenantId: S.optional(S.String),
-          tenantProjectNumber: S.optional(S.String),
-          customParameter: S.optional(__S(128, __c16, 0)),
-          oauthScope: S.optional(S.String),
-          oauthConsumerKey: S.optional(S.String),
-          providerId: S.optional(S.String),
           appId: S.optional(S.String),
-          clientId: S.optional(S.String),
+          continueUri: S.optional(S.String),
+          providerId: S.optional(S.String),
+          customParameter: S.optional(__S(128, __c16, 0)),
+          sessionId: S.optional(S.String),
+          oauthConsumerKey: S.optional(S.String),
           openidRealm: S.optional(S.String),
-          hostedDomain: S.optional(S.String),
+          authFlowType: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyCreateAuthUriRequest" });
     case 1:
@@ -1960,15 +1960,15 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authUri: S.optional(S.String),
-          registered: S.optional(S.Boolean),
-          forExistingProvider: S.optional(S.Boolean),
           sessionId: S.optional(S.String),
-          kind: S.optional(S.String),
-          captchaRequired: S.optional(S.Boolean),
-          providerId: S.optional(S.String),
+          authUri: S.optional(S.String),
           allProviders: S.optional(__S(136, __c17, 0)),
+          captchaRequired: S.optional(S.Boolean),
+          registered: S.optional(S.Boolean),
           signinMethods: S.optional(__S(136, __c17, 0)),
+          kind: S.optional(S.String),
+          forExistingProvider: S.optional(S.Boolean),
+          providerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAuthUriResponse" });
   }
@@ -1991,8 +1991,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           delegatedProjectNumber: S.optional(S.String),
-          localId: S.optional(S.String),
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          localId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyDeleteAccountRequest" });
     case 1:
@@ -2018,10 +2018,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          maxResults: S.optional(S.Number),
-          targetProjectId: S.optional(S.String),
           delegatedProjectNumber: S.optional(S.String),
+          maxResults: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
+          targetProjectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyDownloadAccountRequest" });
     case 1:
@@ -2037,8 +2037,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           users: S.optional(__S(163, __c20, 3)),
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "DownloadAccountResponse" });
@@ -2049,14 +2049,14 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          phoneNumber: S.optional(S.String),
           screenName: S.optional(S.String),
-          rawId: S.optional(S.String),
           email: S.optional(S.String),
           photoUrl: S.optional(S.String),
-          providerId: S.optional(S.String),
+          rawId: S.optional(S.String),
           displayName: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
           federatedId: S.optional(S.String),
+          providerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserInfoProviderUserInfoItem" });
     case 1:
@@ -2064,25 +2064,25 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          phoneNumber: S.optional(S.String),
-          screenName: S.optional(S.String),
-          localId: S.optional(S.String),
-          passwordUpdatedAt: S.optional(S.Number),
-          lastLoginAt: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          customAttributes: S.optional(S.String),
+          customAuth: S.optional(S.Boolean),
+          phoneNumber: S.optional(S.String),
+          emailVerified: S.optional(S.Boolean),
+          screenName: S.optional(S.String),
           salt: S.optional(S.String),
-          email: S.optional(S.String),
+          passwordUpdatedAt: S.optional(S.Number),
+          providerUserInfo: S.optional(__S(161, __c20, 1)),
+          passwordHash: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          localId: S.optional(S.String),
+          lastLoginAt: S.optional(S.String),
+          customAttributes: S.optional(S.String),
           displayName: S.optional(S.String),
+          rawPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          validSince: S.optional(S.String),
           version: S.optional(S.Number),
           photoUrl: S.optional(S.String),
           createdAt: S.optional(S.String),
-          customAuth: S.optional(S.Boolean),
-          rawPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          validSince: S.optional(S.String),
-          passwordHash: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          emailVerified: S.optional(S.Boolean),
-          providerUserInfo: S.optional(__S(161, __c20, 1)),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserInfo" });
     case 3:
@@ -2095,8 +2095,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          email: S.optional(S.String),
           oobCode: S.optional(S.String),
+          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyEmailLinkSigninRequest" });
     case 1:
@@ -2112,12 +2112,12 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiresIn: S.optional(S.String),
-          localId: S.optional(S.String),
-          isNewUser: S.optional(S.Boolean),
-          email: S.optional(S.String),
           refreshToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          localId: S.optional(S.String),
+          email: S.optional(S.String),
+          isNewUser: S.optional(S.Boolean),
+          expiresIn: S.optional(S.String),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "EmailLinkSigninResponse" });
@@ -2128,11 +2128,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          phoneNumber: S.optional(__S(136, __c17, 0)),
-          localId: S.optional(__S(136, __c17, 0)),
-          delegatedProjectNumber: S.optional(S.String),
           email: S.optional(__S(136, __c17, 0)),
+          localId: S.optional(__S(136, __c17, 0)),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          delegatedProjectNumber: S.optional(S.String),
+          phoneNumber: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "IdentitytoolkitRelyingpartyGetAccountInfoRequest" });
     case 1:
@@ -2159,21 +2159,21 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
+          iOSAppStoreId: S.optional(S.String),
           captchaResp: S.optional(S.String),
           challenge: S.optional(S.String),
+          continueUrl: S.optional(S.String),
+          requestType: S.optional(S.String),
+          canHandleCodeInApp: S.optional(S.Boolean),
+          newEmail: S.optional(S.String),
+          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          email: S.optional(S.String),
           kind: S.optional(S.String),
+          androidPackageName: S.optional(S.String),
+          iOSBundleId: S.optional(S.String),
+          androidMinimumVersion: S.optional(S.String),
           androidInstallApp: S.optional(S.Boolean),
           userIp: S.optional(S.String),
-          androidMinimumVersion: S.optional(S.String),
-          continueUrl: S.optional(S.String),
-          iOSAppStoreId: S.optional(S.String),
-          idToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          iOSBundleId: S.optional(S.String),
-          canHandleCodeInApp: S.optional(S.Boolean),
-          requestType: S.optional(S.String),
-          androidPackageName: S.optional(S.String),
-          newEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "Relyingparty" });
     case 1:

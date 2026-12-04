@@ -181,6 +181,15 @@ export class TooManyTagsException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
+export class TraceSegmentDestinationPending
+  extends /*@__PURE__*/ S.TaggedError<TraceSegmentDestinationPending>()(
+    "TraceSegmentDestinationPending",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.SyntheticError({
+      from: "InvalidRequestException",
+      message: { includes: "while the current status is PENDING" },
+    }),
+  ) {}
 export type TraceId = string;
 export type TraceIdList = string[];
 export interface BatchGetTracesRequest {
@@ -2082,6 +2091,7 @@ export const updateSamplingRule: API.OperationMethod<
 export type UpdateTraceSegmentDestinationError =
   | InvalidRequestException
   | ThrottledException
+  | TraceSegmentDestinationPending
   | CommonErrors;
 /**
  * Modifies the destination of data sent to `PutTraceSegments`. The Transaction Search feature requires the CloudWatchLogs destination. For more information, see Transaction Search.
@@ -2094,7 +2104,7 @@ export const updateTraceSegmentDestination: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1793, __c56, 1) as any as S.Schema<UpdateTraceSegmentDestinationRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<UpdateTraceSegmentDestinationResult>,
-  errors: [InvalidRequestException, ThrottledException],
+  errors: [InvalidRequestException, ThrottledException, TraceSegmentDestinationPending],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,

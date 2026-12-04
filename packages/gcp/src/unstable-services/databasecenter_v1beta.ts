@@ -84,33 +84,128 @@ export class NotFound
   ) {}
 
 export interface AggregateFleetV1betaRequest {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "baselineDate.day"?: number | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `scope`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
-  /** Optional. Valid values to order by are: * resource_groups_count * resources_count * and all fields supported by `group_by` The default order is ascending. Add "DESC" after the field name to indicate descending order. Add "ASC" after the field name to indicate ascending order. It supports ordering using multiple fields. For example: `order_by = "resource_groups_count"` sorts response in ascending order `order_by = "resource_groups_count DESC"` sorts response in descending order `order_by = "product.type, product.version DESC, location"` orders by type in ascending order, version in descending order and location in ascending order */
-  orderBy?: string | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "baselineDate.month"?: number | undefined;
-  /** Optional. A field that statistics are grouped by. Valid values are any combination of the following: * container * product.type * product.engine * product.version * location * sub_resource_type * management_type * tag.key * tag.value * tag.source * tag.inherited * label.key * label.value * label.source * has_maintenance_schedule * has_deny_maintenance_schedules Comma separated list. */
-  groupBy?: string | undefined;
-  /** Optional. If unspecified, at most 50 items will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "baselineDate.year"?: number | undefined;
   /** Optional. The expression to filter resources. Supported fields are: `full_resource_name`, `resource_type`, `container`, `product.type`, `product.engine`, `product.version`, `location`, `labels`, `issues`, fields of availability_info, data_protection_info, 'resource_name', etc. The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` */
   filter?: string | undefined;
+  /** Optional. Valid values to order by are: * resource_groups_count * resources_count * and all fields supported by `group_by` The default order is ascending. Add "DESC" after the field name to indicate descending order. Add "ASC" after the field name to indicate ascending order. It supports ordering using multiple fields. For example: `order_by = "resource_groups_count"` sorts response in ascending order `order_by = "resource_groups_count DESC"` sorts response in descending order `order_by = "product.type, product.version DESC, location"` orders by type in ascending order, version in descending order and location in ascending order */
+  orderBy?: string | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "baselineDate.year"?: number | undefined;
   /** Optional. A page token, received from a previous `AggregateFleet` call. Provide this to retrieve the subsequent page. All other parameters should match the parameters in the call that provided the page token except for page_size which can be different. */
   pageToken?: string | undefined;
+  /** Optional. A field that statistics are grouped by. Valid values are any combination of the following: * container * product.type * product.engine * product.version * location * sub_resource_type * management_type * tag.key * tag.value * tag.source * tag.inherited * label.key * label.value * label.source * has_maintenance_schedule * has_deny_maintenance_schedules Comma separated list. */
+  groupBy?: string | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "baselineDate.day"?: number | undefined;
+  /** Optional. If unspecified, at most 50 items will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "baselineDate.month"?: number | undefined;
 }
+export type StringList = Array<string>;
+export type DimensionManagementTypeEnum =
+  | "MANAGEMENT_TYPE_UNSPECIFIED"
+  | "MANAGEMENT_TYPE_GCP_MANAGED"
+  | "MANAGEMENT_TYPE_SELF_MANAGED";
+export type DimensionSubResourceTypeEnum =
+  | "SUB_RESOURCE_TYPE_UNSPECIFIED"
+  | "SUB_RESOURCE_TYPE_PRIMARY"
+  | "SUB_RESOURCE_TYPE_SECONDARY"
+  | "SUB_RESOURCE_TYPE_READ_REPLICA"
+  | "SUB_RESOURCE_TYPE_EXTERNAL_PRIMARY"
+  | "SUB_RESOURCE_TYPE_READ_POOL"
+  | "SUB_RESOURCE_TYPE_RESERVATION"
+  | "SUB_RESOURCE_TYPE_DATASET"
+  | "SUB_RESOURCE_TYPE_OTHER";
+export type DimensionEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "EDITION_ENTERPRISE"
+  | "EDITION_ENTERPRISE_PLUS"
+  | "EDITION_STANDARD";
+export type DimensionResourceCategoryEnum =
+  | "RESOURCE_CATEGORY_UNSPECIFIED"
+  | "INSTANCE"
+  | "CLUSTER"
+  | "DATABASE"
+  | "DATASET"
+  | "RESERVATION";
+export type DimensionProductTypeEnum =
+  | "PRODUCT_TYPE_UNSPECIFIED"
+  | "PRODUCT_TYPE_CLOUD_SQL"
+  | "PRODUCT_TYPE_ALLOYDB"
+  | "PRODUCT_TYPE_SPANNER"
+  | "PRODUCT_TYPE_BIGTABLE"
+  | "PRODUCT_TYPE_MEMORYSTORE"
+  | "PRODUCT_TYPE_FIRESTORE"
+  | "PRODUCT_TYPE_COMPUTE_ENGINE"
+  | "PRODUCT_TYPE_ORACLE_ON_GCP"
+  | "PRODUCT_TYPE_BIGQUERY"
+  | "PRODUCT_TYPE_OTHER";
+export type DimensionProductEngineEnum =
+  | "ENGINE_UNSPECIFIED"
+  | "ENGINE_MYSQL"
+  | "ENGINE_POSTGRES"
+  | "ENGINE_SQL_SERVER"
+  | "ENGINE_NATIVE"
+  | "ENGINE_MEMORYSTORE_FOR_REDIS"
+  | "ENGINE_MEMORYSTORE_FOR_REDIS_CLUSTER"
+  | "ENGINE_MEMORSTORE_FOR_VALKEY"
+  | "ENGINE_MEMORYSTORE_FOR_VALKEY"
+  | "ENGINE_FIRESTORE_WITH_NATIVE_MODE"
+  | "ENGINE_FIRESTORE_WITH_DATASTORE_MODE"
+  | "ENGINE_EXADATA_ORACLE"
+  | "ENGINE_ADB_SERVERLESS_ORACLE"
+  | "ENGINE_FIRESTORE_WITH_MONGODB_COMPATIBILITY_MODE"
+  | "ENGINE_OTHER";
+/** Dimension used to aggregate the fleet. */
+export interface Dimension {
+  /** Tag source of the resource. */
+  tagSource?: string | undefined;
+  /** The management type of the resource. */
+  managementType?: DimensionManagementTypeEnum | undefined;
+  /** Subtype of the resource specified at creation time. */
+  subResourceType?: DimensionSubResourceTypeEnum | undefined;
+  /** The edition of the resource. */
+  edition?: DimensionEditionEnum | undefined;
+  /** The location of the resources. It supports returning only regional locations in Google Cloud. */
+  location?: string | undefined;
+  /** Label value of the resource. */
+  labelValue?: string | undefined;
+  /** Label source of the resource. */
+  labelSource?: string | undefined;
+  /** The category of the resource. */
+  resourceCategory?: DimensionResourceCategoryEnum | undefined;
+  /** Whether the resource has a maintenance schedule. */
+  hasMaintenanceSchedule?: boolean | undefined;
+  /** Type to identify a product */
+  productType?: DimensionProductTypeEnum | undefined;
+  /** Tag value of the resource. */
+  tagValue?: string | undefined;
+  /** Tag inheritance value of the resource. */
+  tagInherited?: boolean | undefined;
+  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
+  container?: string | undefined;
+  /** Tag key of the resource. */
+  tagKey?: string | undefined;
+  /** Label key of the resource. */
+  labelKey?: string | undefined;
+  /** Version of the underlying database engine */
+  productVersion?: string | undefined;
+  /** Whether the resource has deny maintenance schedules. */
+  hasDenyMaintenanceSchedules?: boolean | undefined;
+  /** Engine refers to underlying database binary running in an instance. */
+  productEngine?: DimensionProductEngineEnum | undefined;
+  /** The type of resource defined according to the pattern: {Service Name}/{Type}. Ex: sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance spanner.googleapis.com/Instance */
+  resourceType?: string | undefined;
+}
+export type DimensionList = Array<Dimension>;
 export type ProductEngineEnum =
   | "ENGINE_UNSPECIFIED"
   | "ENGINE_MYSQL"
   | "ENGINE_POSTGRES"
   | "ENGINE_SQL_SERVER"
   | "ENGINE_NATIVE"
-  | "ENGINE_CLOUD_SPANNER_WITH_POSTGRES_DIALECT"
-  | "ENGINE_CLOUD_SPANNER_WITH_GOOGLESQL_DIALECT"
   | "ENGINE_MEMORYSTORE_FOR_REDIS"
   | "ENGINE_MEMORYSTORE_FOR_REDIS_CLUSTER"
   | "ENGINE_MEMORSTORE_FOR_VALKEY"
@@ -126,7 +221,6 @@ export type ProductTypeEnum =
   | "PRODUCT_TYPE_CLOUD_SQL"
   | "PRODUCT_TYPE_ALLOYDB"
   | "PRODUCT_TYPE_SPANNER"
-  | "PRODUCT_TYPE_ON_PREM"
   | "PRODUCT_TYPE_BIGTABLE"
   | "PRODUCT_TYPE_MEMORYSTORE"
   | "PRODUCT_TYPE_FIRESTORE"
@@ -136,25 +230,25 @@ export type ProductTypeEnum =
   | "PRODUCT_TYPE_OTHER";
 /** Product specification for databasecenter resources. */
 export interface Product {
+  /** Optional. The specific engine that the underlying database is running. */
+  engine?: ProductEngineEnum | (string & {}) | undefined;
   /** Optional. Version of the underlying database engine. Example values: For MySQL, it could be "8.0", "5.7" etc. For Postgres, it could be "14", "15" etc. */
   version?: string | undefined;
   /** Optional. Minor version of the underlying database engine. Example values: For MySQL, it could be "8.0.35", "5.7.25" etc. For PostgreSQL, it could be "14.4", "15.5" etc. */
   minorVersion?: string | undefined;
-  /** Optional. The specific engine that the underlying database is running. */
-  engine?: ProductEngineEnum | (string & {}) | undefined;
   /** Optional. Type of specific database product. It could be CloudSQL, AlloyDB etc.. */
   type?: ProductTypeEnum | (string & {}) | undefined;
 }
 /** Capture the resource details for resources that are included in the delta counts. */
 export interface ResourceDetails {
-  /** Product type of the resource. */
-  product?: Product | undefined;
   /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
   container?: string | undefined;
-  /** Full resource name of the resource. */
-  fullResourceName?: string | undefined;
   /** Location of the resource. */
   location?: string | undefined;
+  /** Full resource name of the resource. */
+  fullResourceName?: string | undefined;
+  /** Product type of the resource. */
+  product?: Product | undefined;
 }
 export type ResourceDetailsList = Array<ResourceDetails>;
 /** Captures the details of items that have increased or decreased in some bucket when compared to some point in history. It is currently used to capture the delta of resources that have been added or removed in the fleet as well as to capture the resources that have a change in Issue/Signal status. */
@@ -164,138 +258,46 @@ export interface DeltaDetails {
   /** Details of resources that have decreased. */
   decreasedResources?: ResourceDetailsList | undefined;
 }
-export type DimensionManagementTypeEnum =
-  | "MANAGEMENT_TYPE_UNSPECIFIED"
-  | "MANAGEMENT_TYPE_GCP_MANAGED"
-  | "MANAGEMENT_TYPE_SELF_MANAGED";
-export type DimensionResourceCategoryEnum =
-  | "RESOURCE_CATEGORY_UNSPECIFIED"
-  | "INSTANCE"
-  | "CLUSTER"
-  | "DATABASE"
-  | "DATASET"
-  | "RESERVATION";
-export type DimensionProductTypeEnum =
-  | "PRODUCT_TYPE_UNSPECIFIED"
-  | "PRODUCT_TYPE_CLOUD_SQL"
-  | "PRODUCT_TYPE_ALLOYDB"
-  | "PRODUCT_TYPE_SPANNER"
-  | "PRODUCT_TYPE_ON_PREM"
-  | "PRODUCT_TYPE_BIGTABLE"
-  | "PRODUCT_TYPE_MEMORYSTORE"
-  | "PRODUCT_TYPE_FIRESTORE"
-  | "PRODUCT_TYPE_COMPUTE_ENGINE"
-  | "PRODUCT_TYPE_ORACLE_ON_GCP"
-  | "PRODUCT_TYPE_BIGQUERY"
-  | "PRODUCT_TYPE_OTHER";
-export type DimensionProductEngineEnum =
-  | "ENGINE_UNSPECIFIED"
-  | "ENGINE_MYSQL"
-  | "ENGINE_POSTGRES"
-  | "ENGINE_SQL_SERVER"
-  | "ENGINE_NATIVE"
-  | "ENGINE_CLOUD_SPANNER_WITH_POSTGRES_DIALECT"
-  | "ENGINE_CLOUD_SPANNER_WITH_GOOGLESQL_DIALECT"
-  | "ENGINE_MEMORYSTORE_FOR_REDIS"
-  | "ENGINE_MEMORYSTORE_FOR_REDIS_CLUSTER"
-  | "ENGINE_MEMORSTORE_FOR_VALKEY"
-  | "ENGINE_MEMORYSTORE_FOR_VALKEY"
-  | "ENGINE_FIRESTORE_WITH_NATIVE_MODE"
-  | "ENGINE_FIRESTORE_WITH_DATASTORE_MODE"
-  | "ENGINE_EXADATA_ORACLE"
-  | "ENGINE_ADB_SERVERLESS_ORACLE"
-  | "ENGINE_FIRESTORE_WITH_MONGODB_COMPATIBILITY_MODE"
-  | "ENGINE_OTHER";
-export type DimensionEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "EDITION_ENTERPRISE"
-  | "EDITION_ENTERPRISE_PLUS"
-  | "EDITION_STANDARD";
-export type DimensionSubResourceTypeEnum =
-  | "SUB_RESOURCE_TYPE_UNSPECIFIED"
-  | "SUB_RESOURCE_TYPE_PRIMARY"
-  | "SUB_RESOURCE_TYPE_SECONDARY"
-  | "SUB_RESOURCE_TYPE_READ_REPLICA"
-  | "SUB_RESOURCE_TYPE_EXTERNAL_PRIMARY"
-  | "SUB_RESOURCE_TYPE_READ_POOL"
-  | "SUB_RESOURCE_TYPE_RESERVATION"
-  | "SUB_RESOURCE_TYPE_DATASET"
-  | "SUB_RESOURCE_TYPE_OTHER";
-/** Dimension used to aggregate the fleet. */
-export interface Dimension {
-  /** The management type of the resource. */
-  managementType?: DimensionManagementTypeEnum | undefined;
-  /** Tag key of the resource. */
-  tagKey?: string | undefined;
-  /** The category of the resource. */
-  resourceCategory?: DimensionResourceCategoryEnum | undefined;
-  /** Label source of the resource. */
-  labelSource?: string | undefined;
-  /** Label value of the resource. */
-  labelValue?: string | undefined;
-  /** Type to identify a product */
-  productType?: DimensionProductTypeEnum | undefined;
-  /** Version of the underlying database engine */
-  productVersion?: string | undefined;
-  /** The location of the resources. It supports returning only regional locations in Google Cloud. */
-  location?: string | undefined;
-  /** Engine refers to underlying database binary running in an instance. */
-  productEngine?: DimensionProductEngineEnum | undefined;
-  /** The type of resource defined according to the pattern: {Service Name}/{Type}. Ex: sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance spanner.googleapis.com/Instance */
-  resourceType?: string | undefined;
-  /** The edition of the resource. */
-  edition?: DimensionEditionEnum | undefined;
-  /** Label key of the resource. */
-  labelKey?: string | undefined;
-  /** Tag value of the resource. */
-  tagValue?: string | undefined;
-  /** Tag inheritance value of the resource. */
-  tagInherited?: boolean | undefined;
-  /** Whether the resource has a maintenance schedule. */
-  hasMaintenanceSchedule?: boolean | undefined;
-  /** Subtype of the resource specified at creation time. */
-  subResourceType?: DimensionSubResourceTypeEnum | undefined;
-  /** Whether the resource has deny maintenance schedules. */
-  hasDenyMaintenanceSchedules?: boolean | undefined;
-  /** Tag source of the resource. */
-  tagSource?: string | undefined;
-  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
-  container?: string | undefined;
-}
-export type DimensionList = Array<Dimension>;
 /** Individual row grouped by a particular dimension. */
 export interface AggregateFleetRow {
-  /** Optional. Delta counts and details of resources which were added to/deleted from fleet. */
-  deltaDetails?: DeltaDetails | undefined;
-  /** Group by dimension. */
-  dimension?: DimensionList | undefined;
   /** Number of resources that have a particular dimension. */
   resourcesCount?: number | undefined;
   /** Number of resource groups that have a particular dimension. */
   resourceGroupsCount?: number | undefined;
+  /** Group by dimension. */
+  dimension?: DimensionList | undefined;
+  /** Optional. Delta counts and details of resources which were added to/deleted from fleet. */
+  deltaDetails?: DeltaDetails | undefined;
 }
 export type AggregateFleetRowList = Array<AggregateFleetRow>;
-export type StringList = Array<string>;
 /** The response message to aggregate a fleet by some group by fields. */
 export interface AggregateFleetResponse {
+  /** Output only. The total number of rows in the entire list. */
+  totalSize?: string | undefined;
   /** Count of all resources in the fleet. This includes counts from all pages. */
   resourceTotalCount?: number | undefined;
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
-  /** Represents a row grouped by the fields in the input. */
-  rows?: AggregateFleetRowList | undefined;
   /** Count of all resource groups in the fleet. This includes counts from all pages. */
   resourceGroupsTotalCount?: number | undefined;
   /** Unordered list. List of unreachable regions from where data could not be retrieved. */
   unreachable?: StringList | undefined;
-  /** Output only. The total number of rows in the entire list. */
-  totalSize?: string | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Represents a row grouped by the fields in the input. */
+  rows?: AggregateFleetRowList | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Databasecenter_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
 }
 export type SignalTypeGroupSignalTypesItemEnum =
   | "SIGNAL_TYPE_UNSPECIFIED"
   | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
   | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
   | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
   | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
   | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
@@ -338,7 +340,6 @@ export type SignalTypeGroupSignalTypesItemEnum =
   | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
   | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
   | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
   | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
   | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
   | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
@@ -388,14 +389,11 @@ export type SignalTypeGroupSignalTypesItemEnum =
   | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
   | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
   | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
   | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
   | "SIGNAL_TYPE_OUTDATED_CLIENT"
   | "SIGNAL_TYPE_DATABOOST_DISABLED"
   | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
   | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
   | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
   | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
   | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
@@ -411,25 +409,16 @@ export interface SignalTypeGroup {
   signalTypes?: SignalTypeGroupSignalTypesItemEnumList | undefined;
 }
 export type SignalTypeGroupList = Array<SignalTypeGroup>;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Databasecenter_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-}
 /** AggregateIssueStatsRequest represents the input to the AggregateIssueStats method. */
 export interface AggregateIssueStatsRequest {
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `scope`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
   /** Optional. The expression to filter resources. Supported fields are: `full_resource_name`, `resource_type`, `container`, `product.type`, `product.engine`, `product.version`, `location`, `labels`, `issues`, fields of availability_info, data_protection_info,'resource_name', etc. The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` */
   filter?: string | undefined;
-  /** Optional. Lists of signal types that are issues. */
-  signalTypeGroups?: SignalTypeGroupList | undefined;
   /** Optional. The baseline date w.r.t. which the delta counts are calculated. If not set, delta counts are not included in the response and the response indicates the current state of the fleet. */
   baselineDate?: Databasecenter_Date | undefined;
+  /** Optional. Lists of signal types that are issues. */
+  signalTypeGroups?: SignalTypeGroupList | undefined;
 }
 export interface AggregateIssueStatsV1betaRequest extends AggregateIssueStatsRequest {}
 export type IssueStatsIssueSeverityEnum =
@@ -443,7 +432,6 @@ export type IssueStatsSignalTypeEnum =
   | "SIGNAL_TYPE_UNSPECIFIED"
   | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
   | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
   | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
   | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
   | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
@@ -486,7 +474,6 @@ export type IssueStatsSignalTypeEnum =
   | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
   | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
   | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
   | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
   | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
   | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
@@ -536,67 +523,64 @@ export type IssueStatsSignalTypeEnum =
   | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
   | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
   | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
   | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
   | "SIGNAL_TYPE_OUTDATED_CLIENT"
   | "SIGNAL_TYPE_DATABOOST_DISABLED"
   | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
   | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
   | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
   | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
   | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
   | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
 /** IssueStats holds stats for a particular signal category. */
 export interface IssueStats {
-  /** Severity of the issue. */
-  issueSeverity?: IssueStatsIssueSeverityEnum | undefined;
-  /** Type of signal which is an issue. */
-  signalType?: IssueStatsSignalTypeEnum | undefined;
   /** Number of resources having issues of a given type. */
   resourceCount?: number | undefined;
   /** Optional. Delta counts and details of resources for which issue was raised or fixed. */
   deltaDetails?: DeltaDetails | undefined;
+  /** Severity of the issue. */
+  issueSeverity?: IssueStatsIssueSeverityEnum | undefined;
+  /** Type of signal which is an issue. */
+  signalType?: IssueStatsSignalTypeEnum | undefined;
 }
 export type IssueStatsList = Array<IssueStats>;
 /** IssueGroupStats refers to stats for a particulare combination of relevant health issues of database resources. */
 export interface IssueGroupStats {
-  /** Database resource level health card name. This will corresponds to one of the requested input group names. */
-  displayName?: string | undefined;
-  /** List of issues stats containing count of resources having particular issue category. */
-  issueStats?: IssueStatsList | undefined;
-  /** Total count of resources returned by the filter for which any of the specified issues are applicable. */
-  resourcesCount?: number | undefined;
-  /** The number of resource groups from the total groups as defined above that are healthy with respect to all of the specified issues. */
-  healthyResourceGroupsCount?: number | undefined;
   /** Total count of the groups of resources returned by the filter that also have one or more resources for which any of the specified issues are applicable. */
   resourceGroupsCount?: number | undefined;
+  /** List of issues stats containing count of resources having particular issue category. */
+  issueStats?: IssueStatsList | undefined;
+  /** Database resource level health card name. This will corresponds to one of the requested input group names. */
+  displayName?: string | undefined;
+  /** The number of resource groups from the total groups as defined above that are healthy with respect to all of the specified issues. */
+  healthyResourceGroupsCount?: number | undefined;
   /** The number of resources from the total defined above in field total_resources_count that are healthy with respect to all of the specified issues. */
   healthyResourcesCount?: number | undefined;
+  /** Total count of resources returned by the filter for which any of the specified issues are applicable. */
+  resourcesCount?: number | undefined;
 }
 export type IssueGroupStatsList = Array<IssueGroupStats>;
 /** The response message containing one of more group of relevant health issues for database resources. */
 export interface AggregateIssueStatsResponse {
-  /** Total count of the resource filtered in based on the user given filter. */
-  totalResourceGroupsCount?: number | undefined;
-  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
-  unreachable?: StringList | undefined;
   /** List of issue group stats where each group contains stats for resources having a particular combination of relevant issues. */
   issueGroupStats?: IssueGroupStatsList | undefined;
   /** Total count of the resources filtered in based on the user given filter. */
   totalResourcesCount?: number | undefined;
+  /** Total count of the resource filtered in based on the user given filter. */
+  totalResourceGroupsCount?: number | undefined;
+  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
+  unreachable?: StringList | undefined;
 }
 /** AggregateQueryStatsRequest represents the input to the AggregateQueryStats method. */
 export interface AggregateQueryStatsRequest {
-  /** Optional. The expression to filter resources. Supported fields are: `full_resource_name`, `resource_type`, `container`, `product.type`, `product.engine`, `product.version`, `location`, `labels`, `issues`, fields of availability_info, data_protection_info,'resource_name', etc. The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` Additional specific fields for query stats are: `metric_window`, `query_hash`, `normalized_query`. Example: `metric_window="LAST_ONE_DAY"` (Possible values for `metric_window` are: `LAST_ONE_DAY`, `LAST_ONE_WEEK`, `LAST_TWO_WEEKS`) Example: `query_hash="12345678"` Example: `normalized_query="SELECT * FROM table"` */
-  filter?: string | undefined;
+  /** Optional. A page token, received from a previous `AggregateQueryStatsRequest` call. Provide this to retrieve the subsequent page. All parameters except page_token should match the parameters in the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. If unspecified, at most 100 query stats will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. The expression to order the results by. Example: `order_by="execution_count"` Example: `order_by="execution_count desc"` Supported order by fields are `execution_count`, `rows_processed`, `total_cpu_time`, `avg_cpu_time`. */
   orderBy?: string | undefined;
-  /** Optional. A page token, received from a previous `AggregateQueryStatsRequest` call. Provide this to retrieve the subsequent page. All parameters except page_token should match the parameters in the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Optional. The expression to filter resources. Supported fields are: `full_resource_name`, `resource_type`, `container`, `product.type`, `product.engine`, `product.version`, `location`, `labels`, `issues`, fields of availability_info, data_protection_info,'resource_name', etc. The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` Additional specific fields for query stats are: `metric_window`, `query_hash`, `normalized_query`. Example: `metric_window="LAST_ONE_DAY"` (Possible values for `metric_window` are: `LAST_ONE_DAY`, `LAST_ONE_WEEK`, `LAST_TWO_WEEKS`) Example: `query_hash="12345678"` Example: `normalized_query="SELECT * FROM table"` */
+  filter?: string | undefined;
 }
 export interface AggregateQueryStatsFoldersRequest extends AggregateQueryStatsRequest {
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
@@ -609,54 +593,54 @@ export type QueryMetricsMetricsWindowEnum =
   | "LAST_TWO_WEEKS";
 /** QueryMetrics contains the metrics related to the query execution. */
 export interface QueryMetrics {
+  /** The average execution period of the query across all runs. */
+  avgCpuTime?: string | undefined;
+  /** The average number of rows processed by the query across all runs. */
+  rowsProcessed?: string | undefined;
   /** The number of times the query was executed. */
   executionCount?: string | undefined;
   /** The total CPU time consumed by the query across all runs. */
   totalCpuTime?: string | undefined;
-  /** The average number of rows processed by the query across all runs. */
-  rowsProcessed?: string | undefined;
   /** The window over which the metrics are aggregated. */
   metricsWindow?: QueryMetricsMetricsWindowEnum | undefined;
-  /** The average execution period of the query across all runs. */
-  avgCpuTime?: string | undefined;
 }
 /** ResourceId contains the identifier for a database resource, including the full resource name, resource type, and product. */
 export interface ResourceId {
+  /** The full resource name of the resource. */
+  fullResourceName?: string | undefined;
   /** The type of the resource. sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance */
   resourceType?: string | undefined;
   /** The product of the resource, including the type, engine, and version. */
   product?: Product | undefined;
-  /** The full resource name of the resource. */
-  fullResourceName?: string | undefined;
 }
 export type ResourceIdList = Array<ResourceId>;
 /** Metadata about inefficient query signal info for a database resource. */
 export interface InefficientQueryInfo {
-  /** Name of the table where index is required */
-  table?: string | undefined;
-  /** Count of queries to be impacted if index is applied */
-  impactedQueriesCount?: string | undefined;
+  /** SQL statement of the index. Based on the ddl type, this will be either CREATE INDEX or DROP INDEX. */
+  sqlIndexStatement?: string | undefined;
   /** Name of the database where index is required. For example, "db1", which is the name of the database present in the instance. */
   database?: string | undefined;
   /** Cost of additional disk usage in bytes */
   storageCostBytes?: string | undefined;
-  /** SQL statement of the index. Based on the ddl type, this will be either CREATE INDEX or DROP INDEX. */
-  sqlIndexStatement?: string | undefined;
+  /** Name of the table where index is required */
+  table?: string | undefined;
+  /** Count of queries to be impacted if index is applied */
+  impactedQueriesCount?: string | undefined;
 }
 /** QueryStats contains the stats for a particular combination of query_hash, query_string and resource_type. */
 export interface QueryStats {
-  /** The query hash of the query. */
-  queryHash?: string | undefined;
+  /** The query string is normalized query without any PII data. */
+  normalizedQuery?: string | undefined;
+  /** The type of the resource. sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance */
+  resourceType?: string | undefined;
   /** Metrics related to the query performance. */
   queryMetrics?: QueryMetrics | undefined;
+  /** The query hash of the query. */
+  queryHash?: string | undefined;
   /** The resource ids for which the query stats are collected. */
   resourceIds?: ResourceIdList | undefined;
   /** Information about inefficient query. */
   inefficientQueryInfo?: InefficientQueryInfo | undefined;
-  /** The type of the resource. sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance */
-  resourceType?: string | undefined;
-  /** The query string is normalized query without any PII data. */
-  normalizedQuery?: string | undefined;
 }
 export type QueryStatsList = Array<QueryStats>;
 /** QueryStatsInfo contains the aggregated and detailed query stats for a particular combination of relevant query stats for queries having same normalized query. */
@@ -669,12 +653,12 @@ export interface QueryStatsInfo {
 export type QueryStatsInfoList = Array<QueryStatsInfo>;
 /** The response message containing relevant query stats for database resources. */
 export interface AggregateQueryStatsResponse {
+  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
+  unreachable?: StringList | undefined;
   /** List of query stats where each group contains stats for resources having a particular combination of relevant query stats. */
   queryStats?: QueryStatsInfoList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
-  unreachable?: StringList | undefined;
 }
 export interface AggregateQueryStatsOrganizationsRequest extends AggregateQueryStatsRequest {
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
@@ -684,12 +668,10 @@ export interface AggregateQueryStatsProjectsRequest extends AggregateQueryStatsR
   /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `parent`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent: string;
 }
-export type ProductList = Array<Product>;
 export type SignalProductsFiltersSignalTypeEnum =
   | "SIGNAL_TYPE_UNSPECIFIED"
   | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
   | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
   | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
   | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
   | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
@@ -732,7 +714,6 @@ export type SignalProductsFiltersSignalTypeEnum =
   | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
   | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
   | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
   | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
   | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
   | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
@@ -782,206 +763,162 @@ export type SignalProductsFiltersSignalTypeEnum =
   | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
   | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
   | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
   | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
   | "SIGNAL_TYPE_OUTDATED_CLIENT"
   | "SIGNAL_TYPE_DATABOOST_DISABLED"
   | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
   | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
   | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
   | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
   | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
   | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
+export type ProductList = Array<Product>;
 /** SignalProductsFilters represents a signal and list of supported products. */
 export interface SignalProductsFilters {
-  /** Optional. Product type of the resource. The version of the product will be ignored in filtering. */
-  products?: ProductList | undefined;
   /** Optional. The type of signal. */
   signalType?: SignalProductsFiltersSignalTypeEnum | (string & {}) | undefined;
+  /** Optional. Product type of the resource. The version of the product will be ignored in filtering. */
+  products?: ProductList | undefined;
 }
 export type SignalProductsFiltersList = Array<SignalProductsFilters>;
+export type SignalFilterSignalTypeEnum =
+  | "SIGNAL_TYPE_UNSPECIFIED"
+  | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
+  | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
+  | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
+  | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
+  | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
+  | "SIGNAL_TYPE_LAST_BACKUP_OLD"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_2_0"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_3"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_2"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_1"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_0"
+  | "SIGNAL_TYPE_VIOLATES_CIS_CONTROLS_V8_0"
+  | "SIGNAL_TYPE_VIOLATES_NIST_800_53"
+  | "SIGNAL_TYPE_VIOLATES_NIST_800_53_R5"
+  | "SIGNAL_TYPE_VIOLATES_NIST_CYBERSECURITY_FRAMEWORK_V1_0"
+  | "SIGNAL_TYPE_VIOLATES_ISO_27001"
+  | "SIGNAL_TYPE_VIOLATES_ISO_27001_V2022"
+  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V3_2_1"
+  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V4_0"
+  | "SIGNAL_TYPE_VIOLATES_CLOUD_CONTROLS_MATRIX_V4"
+  | "SIGNAL_TYPE_VIOLATES_HIPAA"
+  | "SIGNAL_TYPE_VIOLATES_SOC2_V2017"
+  | "SIGNAL_TYPE_LOGS_NOT_OPTIMIZED_FOR_TROUBLESHOOTING"
+  | "SIGNAL_TYPE_QUERY_DURATIONS_NOT_LOGGED"
+  | "SIGNAL_TYPE_VERBOSE_ERROR_LOGGING"
+  | "SIGNAL_TYPE_QUERY_LOCK_WAITS_NOT_LOGGED"
+  | "SIGNAL_TYPE_LOGGING_MOST_ERRORS"
+  | "SIGNAL_TYPE_LOGGING_ONLY_CRITICAL_ERRORS"
+  | "SIGNAL_TYPE_MINIMAL_ERROR_LOGGING"
+  | "SIGNAL_TYPE_QUERY_STATS_LOGGED"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_CLIENT_HOSTNAME"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PARSER_STATS"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PLANNER_STATS"
+  | "SIGNAL_TYPE_NOT_LOGGING_ONLY_DDL_STATEMENTS"
+  | "SIGNAL_TYPE_LOGGING_QUERY_STATS"
+  | "SIGNAL_TYPE_NOT_LOGGING_TEMPORARY_FILES"
+  | "SIGNAL_TYPE_CONNECTION_MAX_NOT_CONFIGURED"
+  | "SIGNAL_TYPE_USER_OPTIONS_CONFIGURED"
+  | "SIGNAL_TYPE_EXPOSED_TO_PUBLIC_ACCESS"
+  | "SIGNAL_TYPE_UNENCRYPTED_CONNECTIONS"
+  | "SIGNAL_TYPE_NO_ROOT_PASSWORD"
+  | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
+  | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
+  | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
+  | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
+  | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
+  | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
+  | "SIGNAL_TYPE_DISCONNECTIONS_NOT_LOGGED"
+  | "SIGNAL_TYPE_LOGGING_EXCESSIVE_STATEMENT_INFO"
+  | "SIGNAL_TYPE_EXPOSED_TO_REMOTE_ACCESS"
+  | "SIGNAL_TYPE_DATABASE_NAMES_EXPOSED"
+  | "SIGNAL_TYPE_SENSITIVE_TRACE_INFO_NOT_MASKED"
+  | "SIGNAL_TYPE_PUBLIC_IP_ENABLED"
+  | "SIGNAL_TYPE_IDLE"
+  | "SIGNAL_TYPE_OVERPROVISIONED"
+  | "SIGNAL_TYPE_HIGH_NUMBER_OF_OPEN_TABLES"
+  | "SIGNAL_TYPE_HIGH_NUMBER_OF_TABLES"
+  | "SIGNAL_TYPE_HIGH_TRANSACTION_ID_UTILIZATION"
+  | "SIGNAL_TYPE_UNDERPROVISIONED"
+  | "SIGNAL_TYPE_OUT_OF_DISK"
+  | "SIGNAL_TYPE_SERVER_CERTIFICATE_NEAR_EXPIRY"
+  | "SIGNAL_TYPE_DATABASE_AUDITING_DISABLED"
+  | "SIGNAL_TYPE_RESTRICT_AUTHORIZED_NETWORKS"
+  | "SIGNAL_TYPE_VIOLATE_POLICY_RESTRICT_PUBLIC_IP"
+  | "SIGNAL_TYPE_QUOTA_LIMIT"
+  | "SIGNAL_TYPE_NO_PASSWORD_POLICY"
+  | "SIGNAL_TYPE_CONNECTIONS_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_TMP_TABLES_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_TRANS_LOGS_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_HIGH_JOINS_WITHOUT_INDEXES"
+  | "SIGNAL_TYPE_SUPERUSER_WRITING_TO_USER_TABLES"
+  | "SIGNAL_TYPE_USER_GRANTED_ALL_PERMISSIONS"
+  | "SIGNAL_TYPE_DATA_EXPORT_TO_EXTERNAL_CLOUD_STORAGE_BUCKET"
+  | "SIGNAL_TYPE_DATA_EXPORT_TO_PUBLIC_CLOUD_STORAGE_BUCKET"
+  | "SIGNAL_TYPE_WEAK_PASSWORD_HASH_ALGORITHM"
+  | "SIGNAL_TYPE_NO_USER_PASSWORD_POLICY"
+  | "SIGNAL_TYPE_HOT_NODE"
+  | "SIGNAL_TYPE_NO_DELETION_PROTECTION"
+  | "SIGNAL_TYPE_NO_POINT_IN_TIME_RECOVERY"
+  | "SIGNAL_TYPE_RESOURCE_SUSPENDED"
+  | "SIGNAL_TYPE_EXPENSIVE_COMMANDS"
+  | "SIGNAL_TYPE_NO_MAINTENANCE_POLICY_CONFIGURED"
+  | "SIGNAL_TYPE_INEFFICIENT_QUERY"
+  | "SIGNAL_TYPE_READ_INTENSIVE_WORKLOAD"
+  | "SIGNAL_TYPE_MEMORY_LIMIT"
+  | "SIGNAL_TYPE_MAX_SERVER_MEMORY"
+  | "SIGNAL_TYPE_LARGE_ROWS"
+  | "SIGNAL_TYPE_HIGH_WRITE_PRESSURE"
+  | "SIGNAL_TYPE_HIGH_READ_PRESSURE"
+  | "SIGNAL_TYPE_ENCRYPTION_ORG_POLICY_NOT_SATISFIED"
+  | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
+  | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
+  | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
+  | "SIGNAL_TYPE_REPLICATION_LAG"
+  | "SIGNAL_TYPE_OUTDATED_CLIENT"
+  | "SIGNAL_TYPE_DATABOOST_DISABLED"
+  | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
+  | "SIGNAL_TYPE_EXTENDED_SUPPORT"
+  | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
+  | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
+  | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
+  | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
 export type SignalFilterSignalStatusEnum =
   | "SIGNAL_STATUS_UNSPECIFIED"
   | "SIGNAL_STATUS_NOT_APPLICABLE"
   | "SIGNAL_STATUS_OK"
   | "SIGNAL_STATUS_ISSUE"
   | "SIGNAL_STATUS_NOT_ENABLED";
-export type SignalFilterSignalTypeEnum =
-  | "SIGNAL_TYPE_UNSPECIFIED"
-  | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
-  | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
-  | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
-  | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
-  | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
-  | "SIGNAL_TYPE_LAST_BACKUP_OLD"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_2_0"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_3"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_2"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_1"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_0"
-  | "SIGNAL_TYPE_VIOLATES_CIS_CONTROLS_V8_0"
-  | "SIGNAL_TYPE_VIOLATES_NIST_800_53"
-  | "SIGNAL_TYPE_VIOLATES_NIST_800_53_R5"
-  | "SIGNAL_TYPE_VIOLATES_NIST_CYBERSECURITY_FRAMEWORK_V1_0"
-  | "SIGNAL_TYPE_VIOLATES_ISO_27001"
-  | "SIGNAL_TYPE_VIOLATES_ISO_27001_V2022"
-  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V3_2_1"
-  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V4_0"
-  | "SIGNAL_TYPE_VIOLATES_CLOUD_CONTROLS_MATRIX_V4"
-  | "SIGNAL_TYPE_VIOLATES_HIPAA"
-  | "SIGNAL_TYPE_VIOLATES_SOC2_V2017"
-  | "SIGNAL_TYPE_LOGS_NOT_OPTIMIZED_FOR_TROUBLESHOOTING"
-  | "SIGNAL_TYPE_QUERY_DURATIONS_NOT_LOGGED"
-  | "SIGNAL_TYPE_VERBOSE_ERROR_LOGGING"
-  | "SIGNAL_TYPE_QUERY_LOCK_WAITS_NOT_LOGGED"
-  | "SIGNAL_TYPE_LOGGING_MOST_ERRORS"
-  | "SIGNAL_TYPE_LOGGING_ONLY_CRITICAL_ERRORS"
-  | "SIGNAL_TYPE_MINIMAL_ERROR_LOGGING"
-  | "SIGNAL_TYPE_QUERY_STATS_LOGGED"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_CLIENT_HOSTNAME"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PARSER_STATS"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PLANNER_STATS"
-  | "SIGNAL_TYPE_NOT_LOGGING_ONLY_DDL_STATEMENTS"
-  | "SIGNAL_TYPE_LOGGING_QUERY_STATS"
-  | "SIGNAL_TYPE_NOT_LOGGING_TEMPORARY_FILES"
-  | "SIGNAL_TYPE_CONNECTION_MAX_NOT_CONFIGURED"
-  | "SIGNAL_TYPE_USER_OPTIONS_CONFIGURED"
-  | "SIGNAL_TYPE_EXPOSED_TO_PUBLIC_ACCESS"
-  | "SIGNAL_TYPE_UNENCRYPTED_CONNECTIONS"
-  | "SIGNAL_TYPE_NO_ROOT_PASSWORD"
-  | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
-  | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
-  | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
-  | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
-  | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
-  | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
-  | "SIGNAL_TYPE_DISCONNECTIONS_NOT_LOGGED"
-  | "SIGNAL_TYPE_LOGGING_EXCESSIVE_STATEMENT_INFO"
-  | "SIGNAL_TYPE_EXPOSED_TO_REMOTE_ACCESS"
-  | "SIGNAL_TYPE_DATABASE_NAMES_EXPOSED"
-  | "SIGNAL_TYPE_SENSITIVE_TRACE_INFO_NOT_MASKED"
-  | "SIGNAL_TYPE_PUBLIC_IP_ENABLED"
-  | "SIGNAL_TYPE_IDLE"
-  | "SIGNAL_TYPE_OVERPROVISIONED"
-  | "SIGNAL_TYPE_HIGH_NUMBER_OF_OPEN_TABLES"
-  | "SIGNAL_TYPE_HIGH_NUMBER_OF_TABLES"
-  | "SIGNAL_TYPE_HIGH_TRANSACTION_ID_UTILIZATION"
-  | "SIGNAL_TYPE_UNDERPROVISIONED"
-  | "SIGNAL_TYPE_OUT_OF_DISK"
-  | "SIGNAL_TYPE_SERVER_CERTIFICATE_NEAR_EXPIRY"
-  | "SIGNAL_TYPE_DATABASE_AUDITING_DISABLED"
-  | "SIGNAL_TYPE_RESTRICT_AUTHORIZED_NETWORKS"
-  | "SIGNAL_TYPE_VIOLATE_POLICY_RESTRICT_PUBLIC_IP"
-  | "SIGNAL_TYPE_QUOTA_LIMIT"
-  | "SIGNAL_TYPE_NO_PASSWORD_POLICY"
-  | "SIGNAL_TYPE_CONNECTIONS_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_TMP_TABLES_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_TRANS_LOGS_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_HIGH_JOINS_WITHOUT_INDEXES"
-  | "SIGNAL_TYPE_SUPERUSER_WRITING_TO_USER_TABLES"
-  | "SIGNAL_TYPE_USER_GRANTED_ALL_PERMISSIONS"
-  | "SIGNAL_TYPE_DATA_EXPORT_TO_EXTERNAL_CLOUD_STORAGE_BUCKET"
-  | "SIGNAL_TYPE_DATA_EXPORT_TO_PUBLIC_CLOUD_STORAGE_BUCKET"
-  | "SIGNAL_TYPE_WEAK_PASSWORD_HASH_ALGORITHM"
-  | "SIGNAL_TYPE_NO_USER_PASSWORD_POLICY"
-  | "SIGNAL_TYPE_HOT_NODE"
-  | "SIGNAL_TYPE_NO_DELETION_PROTECTION"
-  | "SIGNAL_TYPE_NO_POINT_IN_TIME_RECOVERY"
-  | "SIGNAL_TYPE_RESOURCE_SUSPENDED"
-  | "SIGNAL_TYPE_EXPENSIVE_COMMANDS"
-  | "SIGNAL_TYPE_NO_MAINTENANCE_POLICY_CONFIGURED"
-  | "SIGNAL_TYPE_INEFFICIENT_QUERY"
-  | "SIGNAL_TYPE_READ_INTENSIVE_WORKLOAD"
-  | "SIGNAL_TYPE_MEMORY_LIMIT"
-  | "SIGNAL_TYPE_MAX_SERVER_MEMORY"
-  | "SIGNAL_TYPE_LARGE_ROWS"
-  | "SIGNAL_TYPE_HIGH_WRITE_PRESSURE"
-  | "SIGNAL_TYPE_HIGH_READ_PRESSURE"
-  | "SIGNAL_TYPE_ENCRYPTION_ORG_POLICY_NOT_SATISFIED"
-  | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
-  | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
-  | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
-  | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
-  | "SIGNAL_TYPE_OUTDATED_CLIENT"
-  | "SIGNAL_TYPE_DATABOOST_DISABLED"
-  | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
-  | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
-  | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
-  | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
-  | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
-  | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
 /** A filter for Signals. If signal_type is left unset, all signals should be returned. For example, the following filter returns all issues. signal_filter: { signal_status: SIGNAL_STATUS_ISSUE; } Another example, the following filter returns issues of the given type: signal_filter: { type: SIGNAL_TYPE_NO_PROMOTABLE_REPLICA signal_status: ISSUE } If signal_status is left unset or set to SIGNAL_STATE_UNSPECIFIED, an error should be returned. */
 export interface SignalFilter {
-  /** Optional. Represents the status of the Signal for which the filter is for. */
-  signalStatus?: SignalFilterSignalStatusEnum | (string & {}) | undefined;
   /** Optional. Represents the type of the Signal for which the filter is for. */
   signalType?: SignalFilterSignalTypeEnum | (string & {}) | undefined;
+  /** Optional. Represents the status of the Signal for which the filter is for. */
+  signalStatus?: SignalFilterSignalStatusEnum | (string & {}) | undefined;
 }
 export type SignalFilterList = Array<SignalFilter>;
 /** QueryDatabaseResourceGroupsRequest is the request to get a list of database groups. */
 export interface QueryDatabaseResourceGroupsRequest {
-  /** Optional. The expression to filter resources. The following fields are filterable: * full_resource_name * resource_type * container * product.type * product.engine * product.version * location * labels * resource_category * machine_config.cpu_count * machine_config.memory_size_bytes * machine_config.shard_count * resource_name * tags * backupdr_config.backupdr_managed * edition * modes The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` Example: `full_resource_name=~"test"` Example: `full_resource_name=~"test.*master"` */
-  filter?: string | undefined;
-  /** Optional. A page token, received from a previous `QueryDatabaseResourceGroupsRequest` call. Provide this to retrieve the subsequent page. All parameters except page_token should match the parameters in the call that provided the page page token. */
-  pageToken?: string | undefined;
-  /** Optional. If unspecified, at most 50 resource groups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. Filters based on signal and product. The filter list will be ORed across pairs and ANDed within a signal and products pair. */
-  signalProductsFilters?: SignalProductsFiltersList | undefined;
-  /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `scope`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
-  parent?: string | undefined;
   /** Optional. Groups of signal types that are requested. */
   signalTypeGroups?: SignalTypeGroupList | undefined;
+  /** Optional. Filters based on signal and product. The filter list will be ORed across pairs and ANDed within a signal and products pair. */
+  signalProductsFilters?: SignalProductsFiltersList | undefined;
+  /** Optional. If unspecified, at most 50 resource groups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. A field that specifies the sort order of the results. The following fields are sortable: * full_resource_name * product.type * product.engine * product.version * container * issue_count * machine_config.vcpu_count * machine_config.memory_size_bytes * machine_config.shard_count * resource_name * issue_severity * signal_type * location * resource_type * instance_type * edition * modes * metrics.p99_cpu_utilization * metrics.p95_cpu_utilization * metrics.current_storage_used_bytes * metrics.node_count * metrics.processing_unit_count * metrics.current_memory_used_bytes * metrics.peak_storage_utilization * metrics.peak_number_connections * metrics.peak_memory_utilization The default order is ascending. Add "DESC" after the field name to indicate descending order. Add "ASC" after the field name to indicate ascending order. It only supports a single field at a time. For example: `order_by = "full_resource_name"` sorts response in ascending order `order_by = "full_resource_name DESC"` sorts response in descending order `order_by = "issue_count DESC"` sorts response in descending order of count of all issues associated with a resource. More explicitly, `order_by = "full_resource_name, product"` is not supported. */
   orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `QueryDatabaseResourceGroupsRequest` call. Provide this to retrieve the subsequent page. All parameters except page_token should match the parameters in the call that provided the page page token. */
+  pageToken?: string | undefined;
+  /** Required. Parent can be a project, a folder, or an organization. The search is limited to the resources within the `scope`. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
+  parent?: string | undefined;
+  /** Optional. The expression to filter resources. The following fields are filterable: * full_resource_name * resource_type * container * product.type * product.engine * product.version * location * labels * resource_category * machine_config.cpu_count * machine_config.memory_size_bytes * machine_config.shard_count * resource_name * tags * backupdr_config.backupdr_managed * edition * modes The expression is a list of zero or more restrictions combined via logical operators `AND` and `OR`. When `AND` and `OR` are both used in the expression, parentheses must be appropriately used to group the combinations. Example: `location="us-east1"` Example: `container="projects/123" OR container="projects/456"` Example: `(container="projects/123" OR container="projects/456") AND location="us-east1"` Example: `full_resource_name=~"test"` Example: `full_resource_name=~"test.*master"` */
+  filter?: string | undefined;
   /** Optional. Filters based on signals. The list will be ORed together and then ANDed with the `filters` field above. */
   signalFilters?: SignalFilterList | undefined;
 }
 export interface QueryDatabaseResourceGroupsV1betaRequest extends QueryDatabaseResourceGroupsRequest {}
-/** Count of issues for a group of signals. */
-export interface IssueCount {
-  /** The count of the number of issues associated with those resources that are explicitly filtered in by the filters present in the request. A signal is an issue when its SignalStatus field is set to SIGNAL_STATUS_ISSUE. */
-  issueCount?: number | undefined;
-  /** Title of a signal group corresponding to the request. */
-  displayName?: string | undefined;
-}
-export type IssueCountList = Array<IssueCount>;
-/** Tag is a key value pair attached to a resource. */
-export interface Tag {
-  /** The value part of the tag. */
-  value?: string | undefined;
-  key?: string | undefined;
-  /** Indicates the inheritance status of a tag value attached to the given resource. If the tag value is inherited from one of the resource's ancestors, inherited will be true. If false, then the tag value is directly attached to the resource. */
-  inherited?: boolean | undefined;
-  /** The source of the tag. According to https://cloud.google.com/resource-manager/docs/tags/tags-overview#tags_and_labels, tags can be created only at the project or organization level. Tags can be inherited from different project as well not just the current project where the database resource is present. Format: "projects/{PROJECT_ID}", "projects/{PROJECT_NUMBER}", "organizations/{ORGANIZATION_ID}" */
-  source?: string | undefined;
-}
-export type TagList = Array<Tag>;
-/** MachineConfig describes the configuration of a machine specific to a Database Resource. */
-export interface MachineConfig {
-  /** Optional. Max slots for BigQuery Reservations. Max slots are in increments of 50. */
-  maxReservationSlotCount?: string | undefined;
-  /** Optional. Baseline slots for BigQuery Reservations. Baseline slots are in increments of 50. */
-  baselineSlotCount?: string | undefined;
-  /** Optional. The number of vCPUs (if applicable). */
-  vcpuCount?: number | undefined;
-  /** Optional. The number of Shards (if applicable). */
-  shardCount?: number | undefined;
-  /** Memory size in bytes. */
-  memorySizeBytes?: string | undefined;
-}
-export type DatabaseResourceEditionEnum =
-  | "EDITION_UNSPECIFIED"
-  | "EDITION_ENTERPRISE"
-  | "EDITION_ENTERPRISE_PLUS"
-  | "EDITION_STANDARD";
 /** Label is a key value pair applied to a resource. */
 export interface Label {
   /** The value part of the label. */
@@ -992,85 +929,112 @@ export interface Label {
   source?: string | undefined;
 }
 export type LabelList = Array<Label>;
-export type LineageProcessTypeEnum =
-  | "PROCESS_TYPE_UNSPECIFIED"
-  | "COMPOSER"
-  | "DATASTREAM"
-  | "DATAFLOW"
-  | "BIGQUERY"
-  | "DATA_FUSION"
-  | "DATAPROC";
-/** lineage information of the affiliated resources This captures source, target and process which created the lineage. */
-export interface Lineage {
-  /** Optional. FQN of process which created the lineage i.e. dataplex, datastream etc. */
-  processFqn?: string | undefined;
-  /** Optional. FQN of target table / column */
-  targetFqn?: string | undefined;
-  /** Optional. Type of process which created the lineage. */
-  processType?: LineageProcessTypeEnum | undefined;
-  /** Optional. FQN of source table / column */
-  sourceFqn?: string | undefined;
+/** Tag is a key value pair attached to a resource. */
+export interface Tag {
+  /** Indicates the inheritance status of a tag value attached to the given resource. If the tag value is inherited from one of the resource's ancestors, inherited will be true. If false, then the tag value is directly attached to the resource. */
+  inherited?: boolean | undefined;
+  /** The source of the tag. According to https://cloud.google.com/resource-manager/docs/tags/tags-overview#tags_and_labels, tags can be created only at the project or organization level. Tags can be inherited from different project as well not just the current project where the database resource is present. Format: "projects/{PROJECT_ID}", "projects/{PROJECT_NUMBER}", "organizations/{ORGANIZATION_ID}" */
+  source?: string | undefined;
+  key?: string | undefined;
+  /** The value part of the tag. */
+  value?: string | undefined;
 }
-export type LineageList = Array<Lineage>;
-/** Affiliation information of a resource */
-export interface Affiliation {
-  /** Optional. resource id of affiliated resource */
-  resourceId?: string | undefined;
-  /** Optional. Full resource name */
-  fullResourceName?: string | undefined;
-  /** Optional. Multiple lineages can be created from a resource. For example, a resource can be replicated to multiple target resources. In this case, there will be multiple lineages for the resource, one for each target resource. */
-  lineages?: LineageList | undefined;
+export type TagList = Array<Tag>;
+/** Upcoming maintenance window for the database resource. */
+export interface UpcomingMaintenance {
+  /** Output only. End time of the upcoming maintenance. This is only populated for an engine, if end time is public for the engine. */
+  endTime?: string | undefined;
+  /** Output only. Start time of the upcoming maintenance. Start time is always populated when an upcoming maintenance is scheduled. */
+  startTime?: string | undefined;
 }
-export type AffiliationList = Array<Affiliation>;
-export type DatabaseResourceSubResourceTypeEnum =
-  | "SUB_RESOURCE_TYPE_UNSPECIFIED"
-  | "SUB_RESOURCE_TYPE_PRIMARY"
-  | "SUB_RESOURCE_TYPE_SECONDARY"
-  | "SUB_RESOURCE_TYPE_READ_REPLICA"
-  | "SUB_RESOURCE_TYPE_EXTERNAL_PRIMARY"
-  | "SUB_RESOURCE_TYPE_READ_POOL"
-  | "SUB_RESOURCE_TYPE_RESERVATION"
-  | "SUB_RESOURCE_TYPE_DATASET"
-  | "SUB_RESOURCE_TYPE_OTHER";
-/** TypedValue represents the value of the metric based on data type. */
-export interface TypedValue {
-  /** The value of the metric as double. */
-  doubleValue?: number | undefined;
-  /** The value of the metric as int. */
-  int64Value?: string | undefined;
+export type MaintenanceInfoPossibleFailureReasonsItemEnum =
+  | "POSSIBLE_FAILURE_REASON_UNSPECIFIED"
+  | "POSSIBLE_FAILURE_REASON_DENY_POLICY_CONFLICT"
+  | "POSSIBLE_FAILURE_REASON_INSTANCE_IN_STOPPED_STATE";
+export type MaintenanceInfoPossibleFailureReasonsItemEnumList =
+  Array<MaintenanceInfoPossibleFailureReasonsItemEnum>;
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
 }
-/** MetricData represents the metric data for a database resource. */
-export interface MetricData {
-  /** The value associated with the metric. */
-  value?: TypedValue | undefined;
-  /** The time the metric was observed in the metric source service. */
-  observationTime?: string | undefined;
+/** Deny maintenance period for the database resource. It specifies the time range during which the maintenance cannot start. This is configured by the customer. */
+export interface ResourceMaintenanceDenySchedule {
+  /** Optional. The start date of the deny maintenance period. */
+  startDate?: Databasecenter_Date | undefined;
+  /** Optional. Deny period end date. */
+  endDate?: Databasecenter_Date | undefined;
+  /** Optional. Time in UTC when the deny period starts on start_date and ends on end_date. */
+  time?: TimeOfDay | undefined;
 }
-/** Metrics represents the metrics for a database resource. */
-export interface Metrics {
-  /** Peak memory utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
-  peakMemoryUtilization?: MetricData | undefined;
-  /** P95 CPU utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
-  p95CpuUtilization?: MetricData | undefined;
-  /** Current memory used by the resource in bytes. */
-  currentMemoryUsedBytes?: MetricData | undefined;
-  /** Number of processing units in spanner. */
-  processingUnitCount?: MetricData | undefined;
-  /** P99 CPU utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
-  p99CpuUtilization?: MetricData | undefined;
-  /** Peak number of connections observed for the resource. The value is a positive integer. */
-  peakNumberConnections?: MetricData | undefined;
-  /** Number of nodes in instance for spanner or bigtable. */
-  nodeCount?: MetricData | undefined;
-  /** Current storage used by the resource in bytes. */
-  currentStorageUsedBytes?: MetricData | undefined;
-  /** Peak storage utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
-  peakStorageUtilization?: MetricData | undefined;
+export type ResourceMaintenanceDenyScheduleList = Array<ResourceMaintenanceDenySchedule>;
+export type ResourceMaintenanceSchedulePhaseEnum =
+  | "PHASE_UNSPECIFIED"
+  | "PHASE_WEEK1"
+  | "PHASE_WEEK2"
+  | "PHASE_WEEK5"
+  | "PHASE_ANY";
+export type ResourceMaintenanceScheduleDayEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Maintenance window for the database resource. It specifies preferred time and day of the week and phase in some cases, when the maintenance can start. */
+export interface ResourceMaintenanceSchedule {
+  /** Optional. Phase of the maintenance window. This is to capture order of maintenance. For example, for Cloud SQL resources, this can be used to capture if the maintenance window is in Week1, Week2, Week5, etc. Non production resources are usually part of early phase. For more details, refer to Cloud SQL resources - https://cloud.google.com/sql/docs/mysql/maintenance */
+  phase?: ResourceMaintenanceSchedulePhaseEnum | undefined;
+  /** Optional. Preferred time to start the maintenance operation on the specified day. */
+  startTime?: TimeOfDay | undefined;
+  /** Optional. Preferred day of the week for maintenance, e.g. MONDAY, TUESDAY, etc. */
+  day?: ResourceMaintenanceScheduleDayEnum | undefined;
 }
-/** BackupDRConfig to capture the backup and disaster recovery details of database resource. */
-export interface BackupDRConfig {
-  /** Indicates if the resource is managed by BackupDR. */
-  backupdrManaged?: boolean | undefined;
+export type MaintenanceInfoStateEnum =
+  | "MAINTENANCE_STATE_UNSPECIFIED"
+  | "MAINTENANCE_STATE_SCHEDULED"
+  | "MAINTENANCE_STATE_IN_PROGRESS"
+  | "MAINTENANCE_STATE_COMPLETED"
+  | "MAINTENANCE_STATE_FAILED";
+/** MaintenanceInfo to capture the maintenance details of database resource. */
+export interface MaintenanceInfo {
+  /** Output only. Upcoming maintenance window for the database resource. This is only populated for an engine, if upcoming maintenance is scheduled for the resource. This schedule is generated per engine and engine version, and there is only one upcoming maintenance window at any given time. In case of upcoming maintenance, the maintenance_state will be set to SCHEDULED first, and then IN_PROGRESS when the maintenance window starts. */
+  upcomingMaintenance?: UpcomingMaintenance | undefined;
+  /** Output only. The date when the maintenance version was released. */
+  currentVersionReleaseDate?: Databasecenter_Date | undefined;
+  /** Output only. List of possible reasons why the maintenance is not completed. This is an optional field and is only populated if there are any reasons for failures recorded for the maintenance by DB Center. FAILURE maintenance status may not always have a failure reason. */
+  possibleFailureReasons?: MaintenanceInfoPossibleFailureReasonsItemEnumList | undefined;
+  /** Output only. Previous maintenance version of the database resource. Example: "MYSQL_8_0_41.R20250531.01_15". This is available once a minor version maintenance is complete on a database resource. */
+  previousMaintenanceVersion?: string | undefined;
+  /** Optional. List of Deny maintenance period for the database resource. */
+  denyMaintenanceSchedules?: ResourceMaintenanceDenyScheduleList | undefined;
+  /** Optional. Maintenance window for the database resource. */
+  maintenanceSchedule?: ResourceMaintenanceSchedule | undefined;
+  /** Output only. Current Maintenance version of the database resource. Example: "MYSQL_8_0_41.R20250531.01_15" */
+  maintenanceVersion?: string | undefined;
+  /** Output only. Resource maintenance state. This is to capture the current state of the maintenance. */
+  state?: MaintenanceInfoStateEnum | undefined;
+}
+/** MachineConfig describes the configuration of a machine specific to a Database Resource. */
+export interface MachineConfig {
+  /** Optional. The number of Shards (if applicable). */
+  shardCount?: number | undefined;
+  /** Optional. Max slots for BigQuery Reservations. Max slots are in increments of 50. */
+  maxReservationSlotCount?: string | undefined;
+  /** Optional. The number of vCPUs (if applicable). */
+  vcpuCount?: number | undefined;
+  /** Memory size in bytes. */
+  memorySizeBytes?: string | undefined;
+  /** Optional. Baseline slots for BigQuery Reservations. Baseline slots are in increments of 50. */
+  baselineSlotCount?: string | undefined;
 }
 export type SignalIssueSeverityEnum =
   | "ISSUE_SEVERITY_UNSPECIFIED"
@@ -1079,17 +1043,10 @@ export type SignalIssueSeverityEnum =
   | "ISSUE_SEVERITY_HIGH"
   | "ISSUE_SEVERITY_CRITICAL"
   | "ISSUE_SEVERITY_IRRELEVANT";
-export type SignalSignalStatusEnum =
-  | "SIGNAL_STATUS_UNSPECIFIED"
-  | "SIGNAL_STATUS_NOT_APPLICABLE"
-  | "SIGNAL_STATUS_OK"
-  | "SIGNAL_STATUS_ISSUE"
-  | "SIGNAL_STATUS_NOT_ENABLED";
 export type SignalSignalTypeEnum =
   | "SIGNAL_TYPE_UNSPECIFIED"
   | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
   | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
   | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
   | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
   | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
@@ -1132,7 +1089,6 @@ export type SignalSignalTypeEnum =
   | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
   | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
   | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
   | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
   | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
   | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
@@ -1182,168 +1138,20 @@ export type SignalSignalTypeEnum =
   | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
   | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
   | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
   | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
   | "SIGNAL_TYPE_OUTDATED_CLIENT"
   | "SIGNAL_TYPE_DATABOOST_DISABLED"
   | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
   | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
   | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
   | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
   | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
   | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
-/** Sub resource details For Spanner/Bigtable instance certain data protection settings are at sub resource level like database/table. This message is used to capture such sub resource details. */
-export interface SubResource {
-  /** Optional. Resource name associated with the sub resource where backup settings are configured. E.g."//spanner.googleapis.com/projects/project1/instances/inst1/databases/db1" for Spanner where backup retention is configured on database within an instance OPTIONAL */
-  fullResourceName?: string | undefined;
-  /** Optional. Resource type associated with the sub resource where backup settings are configured. E.g. "spanner.googleapis.com/Database" for Spanner where backup retention is configured on database within an instance OPTIONAL */
-  resourceType?: string | undefined;
-  /** Optional. Product information associated with the sub resource where backup retention settings are configured. e.g. ``` product: { type : PRODUCT_TYPE_SPANNER engine : ENGINE_CLOUD_SPANNER_WITH_POSTGRES_DIALECT } ``` for Spanner where backup is configured on database within an instance OPTIONAL */
-  product?: Product | undefined;
-  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
-  container?: string | undefined;
-}
-/** Automated backup policy signal info */
-export interface AutomatedBackupPolicyInfo {
-  /** Is automated policy enabled. */
-  isEnabled?: boolean | undefined;
-  /** Optional. Sub resource details associated with the signal. */
-  subResource?: SubResource | undefined;
-}
-export type AdditionalDetailSignalTypeEnum =
-  | "SIGNAL_TYPE_UNSPECIFIED"
-  | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
-  | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
-  | "SIGNAL_TYPE_NO_PROMOTABLE_REPLICA"
-  | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
-  | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
-  | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
-  | "SIGNAL_TYPE_LAST_BACKUP_OLD"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_2_0"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_3"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_2"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_1"
-  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_0"
-  | "SIGNAL_TYPE_VIOLATES_CIS_CONTROLS_V8_0"
-  | "SIGNAL_TYPE_VIOLATES_NIST_800_53"
-  | "SIGNAL_TYPE_VIOLATES_NIST_800_53_R5"
-  | "SIGNAL_TYPE_VIOLATES_NIST_CYBERSECURITY_FRAMEWORK_V1_0"
-  | "SIGNAL_TYPE_VIOLATES_ISO_27001"
-  | "SIGNAL_TYPE_VIOLATES_ISO_27001_V2022"
-  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V3_2_1"
-  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V4_0"
-  | "SIGNAL_TYPE_VIOLATES_CLOUD_CONTROLS_MATRIX_V4"
-  | "SIGNAL_TYPE_VIOLATES_HIPAA"
-  | "SIGNAL_TYPE_VIOLATES_SOC2_V2017"
-  | "SIGNAL_TYPE_LOGS_NOT_OPTIMIZED_FOR_TROUBLESHOOTING"
-  | "SIGNAL_TYPE_QUERY_DURATIONS_NOT_LOGGED"
-  | "SIGNAL_TYPE_VERBOSE_ERROR_LOGGING"
-  | "SIGNAL_TYPE_QUERY_LOCK_WAITS_NOT_LOGGED"
-  | "SIGNAL_TYPE_LOGGING_MOST_ERRORS"
-  | "SIGNAL_TYPE_LOGGING_ONLY_CRITICAL_ERRORS"
-  | "SIGNAL_TYPE_MINIMAL_ERROR_LOGGING"
-  | "SIGNAL_TYPE_QUERY_STATS_LOGGED"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_CLIENT_HOSTNAME"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PARSER_STATS"
-  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PLANNER_STATS"
-  | "SIGNAL_TYPE_NOT_LOGGING_ONLY_DDL_STATEMENTS"
-  | "SIGNAL_TYPE_LOGGING_QUERY_STATS"
-  | "SIGNAL_TYPE_NOT_LOGGING_TEMPORARY_FILES"
-  | "SIGNAL_TYPE_CONNECTION_MAX_NOT_CONFIGURED"
-  | "SIGNAL_TYPE_USER_OPTIONS_CONFIGURED"
-  | "SIGNAL_TYPE_EXPOSED_TO_PUBLIC_ACCESS"
-  | "SIGNAL_TYPE_UNENCRYPTED_CONNECTIONS"
-  | "SIGNAL_TYPE_NO_ROOT_PASSWORD"
-  | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
-  | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
-  | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
-  | "SIGNAL_TYPE_EXPOSED_BY_OWNERSHIP_CHAINING"
-  | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
-  | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
-  | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
-  | "SIGNAL_TYPE_DISCONNECTIONS_NOT_LOGGED"
-  | "SIGNAL_TYPE_LOGGING_EXCESSIVE_STATEMENT_INFO"
-  | "SIGNAL_TYPE_EXPOSED_TO_REMOTE_ACCESS"
-  | "SIGNAL_TYPE_DATABASE_NAMES_EXPOSED"
-  | "SIGNAL_TYPE_SENSITIVE_TRACE_INFO_NOT_MASKED"
-  | "SIGNAL_TYPE_PUBLIC_IP_ENABLED"
-  | "SIGNAL_TYPE_IDLE"
-  | "SIGNAL_TYPE_OVERPROVISIONED"
-  | "SIGNAL_TYPE_HIGH_NUMBER_OF_OPEN_TABLES"
-  | "SIGNAL_TYPE_HIGH_NUMBER_OF_TABLES"
-  | "SIGNAL_TYPE_HIGH_TRANSACTION_ID_UTILIZATION"
-  | "SIGNAL_TYPE_UNDERPROVISIONED"
-  | "SIGNAL_TYPE_OUT_OF_DISK"
-  | "SIGNAL_TYPE_SERVER_CERTIFICATE_NEAR_EXPIRY"
-  | "SIGNAL_TYPE_DATABASE_AUDITING_DISABLED"
-  | "SIGNAL_TYPE_RESTRICT_AUTHORIZED_NETWORKS"
-  | "SIGNAL_TYPE_VIOLATE_POLICY_RESTRICT_PUBLIC_IP"
-  | "SIGNAL_TYPE_QUOTA_LIMIT"
-  | "SIGNAL_TYPE_NO_PASSWORD_POLICY"
-  | "SIGNAL_TYPE_CONNECTIONS_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_TMP_TABLES_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_TRANS_LOGS_PERFORMANCE_IMPACT"
-  | "SIGNAL_TYPE_HIGH_JOINS_WITHOUT_INDEXES"
-  | "SIGNAL_TYPE_SUPERUSER_WRITING_TO_USER_TABLES"
-  | "SIGNAL_TYPE_USER_GRANTED_ALL_PERMISSIONS"
-  | "SIGNAL_TYPE_DATA_EXPORT_TO_EXTERNAL_CLOUD_STORAGE_BUCKET"
-  | "SIGNAL_TYPE_DATA_EXPORT_TO_PUBLIC_CLOUD_STORAGE_BUCKET"
-  | "SIGNAL_TYPE_WEAK_PASSWORD_HASH_ALGORITHM"
-  | "SIGNAL_TYPE_NO_USER_PASSWORD_POLICY"
-  | "SIGNAL_TYPE_HOT_NODE"
-  | "SIGNAL_TYPE_NO_DELETION_PROTECTION"
-  | "SIGNAL_TYPE_NO_POINT_IN_TIME_RECOVERY"
-  | "SIGNAL_TYPE_RESOURCE_SUSPENDED"
-  | "SIGNAL_TYPE_EXPENSIVE_COMMANDS"
-  | "SIGNAL_TYPE_NO_MAINTENANCE_POLICY_CONFIGURED"
-  | "SIGNAL_TYPE_INEFFICIENT_QUERY"
-  | "SIGNAL_TYPE_READ_INTENSIVE_WORKLOAD"
-  | "SIGNAL_TYPE_MEMORY_LIMIT"
-  | "SIGNAL_TYPE_MAX_SERVER_MEMORY"
-  | "SIGNAL_TYPE_LARGE_ROWS"
-  | "SIGNAL_TYPE_HIGH_WRITE_PRESSURE"
-  | "SIGNAL_TYPE_HIGH_READ_PRESSURE"
-  | "SIGNAL_TYPE_ENCRYPTION_ORG_POLICY_NOT_SATISFIED"
-  | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
-  | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
-  | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
-  | "SIGNAL_TYPE_MANY_IDLE_CONNECTIONS"
-  | "SIGNAL_TYPE_REPLICATION_LAG"
-  | "SIGNAL_TYPE_OUTDATED_VERSION"
-  | "SIGNAL_TYPE_OUTDATED_CLIENT"
-  | "SIGNAL_TYPE_DATABOOST_DISABLED"
-  | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
-  | "SIGNAL_TYPE_EXTENDED_SUPPORT"
-  | "SIGNAL_TYPE_PERFORMANCE_KPI_CHANGE"
-  | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
-  | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
-  | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
-  | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
-export type BackupRunInfoStateEnum = "STATE_UNSPECIFIED" | "SUCCEEDED" | "FAILED";
-export type BackupRunInfoOperationErrorTypeEnum =
-  | "OPERATION_ERROR_TYPE_UNSPECIFIED"
-  | "KMS_KEY_ERROR"
-  | "DATABASE_ERROR"
-  | "STOCKOUT_ERROR"
-  | "CANCELLATION_ERROR"
-  | "SQLSERVER_ERROR"
-  | "INTERNAL_ERROR";
-/** Metadata about latest backup run state for a database resource. */
-export interface BackupRunInfo {
-  /** Output only. The state of this run. */
-  state?: BackupRunInfoStateEnum | undefined;
-  /** Optional. Sub resource details associated with the backup run. */
-  subResource?: SubResource | undefined;
-  /** The time the backup operation started. */
-  startTime?: string | undefined;
-  /** The time the backup operation completed. */
-  endTime?: string | undefined;
-  /** Additional information about the error encountered. */
-  errorMessage?: string | undefined;
-  /** Optional. OperationErrorType to expose specific error when backup operation of database resource failed, that is state is FAILED. */
-  operationErrorType?: BackupRunInfoOperationErrorTypeEnum | undefined;
+export type ResourceMaintenanceScheduleList = Array<ResourceMaintenanceSchedule>;
+/** Info associated with maintenance recommendation. */
+export interface MaintenanceRecommendationInfo {
+  /** Optional. List of recommended maintenance schedules for the database resource. */
+  resourceMaintenanceSchedules?: ResourceMaintenanceScheduleList | undefined;
 }
 export type ResourceSuspensionInfoSuspensionReasonEnum =
   | "SUSPENSION_REASON_UNSPECIFIED"
@@ -1360,75 +1168,30 @@ export interface ResourceSuspensionInfo {
   /** Suspension reason for the resource. */
   suspensionReason?: ResourceSuspensionInfoSuspensionReasonEnum | undefined;
 }
-/** Info associated with outdated minor version. */
-export interface OutdatedMinorVersionInfo {
-  /** Recommended minor version of the underlying database engine. Example values: For MySQL, it could be "8.0.35", "5.7.25" etc. For PostgreSQL, it could be "14.4", "15.5" etc. */
-  recommendedMinorVersion?: string | undefined;
+/** Sub resource details For Spanner/Bigtable instance certain data protection settings are at sub resource level like database/table. This message is used to capture such sub resource details. */
+export interface SubResource {
+  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
+  container?: string | undefined;
+  /** Optional. Product information associated with the sub resource where backup retention settings are configured. e.g. ``` product: { type : PRODUCT_TYPE_SPANNER engine : ENGINE_CLOUD_SPANNER_WITH_POSTGRES_DIALECT } ``` for Spanner where backup is configured on database within an instance OPTIONAL */
+  product?: Product | undefined;
+  /** Optional. Resource name associated with the sub resource where backup settings are configured. E.g."//spanner.googleapis.com/projects/project1/instances/inst1/databases/db1" for Spanner where backup retention is configured on database within an instance OPTIONAL */
+  fullResourceName?: string | undefined;
+  /** Optional. Resource type associated with the sub resource where backup settings are configured. E.g. "spanner.googleapis.com/Database" for Spanner where backup retention is configured on database within an instance OPTIONAL */
+  resourceType?: string | undefined;
 }
-export type AdditionalDetailSignalSourceEnum =
-  | "SIGNAL_SOURCE_UNSPECIFIED"
-  | "SIGNAL_SOURCE_RESOURCE_METADATA"
-  | "SIGNAL_SOURCE_SECURITY_FINDINGS"
-  | "SIGNAL_SOURCE_RECOMMENDER"
-  | "SIGNAL_SOURCE_MODERN_OBSERVABILITY";
 /** Deletion protection signal info for a database resource. */
 export interface DeletionProtectionInfo {
-  /** Is deletion protection enabled. */
-  deletionProtectionEnabled?: boolean | undefined;
   /** Optional. Sub resource details associated with the signal. */
   subResource?: SubResource | undefined;
+  /** Is deletion protection enabled. */
+  deletionProtectionEnabled?: boolean | undefined;
 }
-export type ResourceMaintenanceScheduleDayEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-}
-export type ResourceMaintenanceSchedulePhaseEnum =
-  | "PHASE_UNSPECIFIED"
-  | "PHASE_WEEK1"
-  | "PHASE_WEEK2"
-  | "PHASE_WEEK5"
-  | "PHASE_ANY";
-/** Maintenance window for the database resource. It specifies preferred time and day of the week and phase in some cases, when the maintenance can start. */
-export interface ResourceMaintenanceSchedule {
-  /** Optional. Preferred day of the week for maintenance, e.g. MONDAY, TUESDAY, etc. */
-  day?: ResourceMaintenanceScheduleDayEnum | undefined;
-  /** Optional. Preferred time to start the maintenance operation on the specified day. */
-  startTime?: TimeOfDay | undefined;
-  /** Optional. Phase of the maintenance window. This is to capture order of maintenance. For example, for Cloud SQL resources, this can be used to capture if the maintenance window is in Week1, Week2, Week5, etc. Non production resources are usually part of early phase. For more details, refer to Cloud SQL resources - https://cloud.google.com/sql/docs/mysql/maintenance */
-  phase?: ResourceMaintenanceSchedulePhaseEnum | undefined;
-}
-export type ResourceMaintenanceScheduleList = Array<ResourceMaintenanceSchedule>;
-/** Info associated with maintenance recommendation. */
-export interface MaintenanceRecommendationInfo {
-  /** Optional. List of recommended maintenance schedules for the database resource. */
-  resourceMaintenanceSchedules?: ResourceMaintenanceScheduleList | undefined;
-}
-/** Metadata about backup retention settings for a database resource. */
-export interface RetentionSettingsInfo {
-  /** Optional. Sub resource details associated with the backup configuration. */
+/** Automated backup policy signal info */
+export interface AutomatedBackupPolicyInfo {
+  /** Optional. Sub resource details associated with the signal. */
   subResource?: SubResource | undefined;
-  /** Timestamp based retention period i.e. till 2024-05-01T00:00:00Z */
-  timestampBasedRetentionTime?: string | undefined;
-  /** Number of backups that will be retained. */
-  quantityBasedRetention?: number | undefined;
-  /** Duration based retention period i.e. 172800 seconds (2 days) */
-  durationBasedRetention?: string | undefined;
+  /** Is automated policy enabled. */
+  isEnabled?: boolean | undefined;
 }
 /** Compliances associated with signals. */
 export interface RegulatoryStandard {
@@ -1440,125 +1203,248 @@ export interface RegulatoryStandard {
 export type RegulatoryStandardList = Array<RegulatoryStandard>;
 /** Info associated with SCC signals. */
 export interface SCCInfo {
+  /** External URI which points to a SCC page associated with the signal. */
+  externalUri?: string | undefined;
   /** Name by which SCC calls this signal. */
   category?: string | undefined;
   /** Compliances that are associated with the signal. */
   regulatoryStandards?: RegulatoryStandardList | undefined;
   /** Name of the signal. */
   signal?: string | undefined;
-  /** External URI which points to a SCC page associated with the signal. */
-  externalUri?: string | undefined;
 }
 /** Info associated with recommendation. */
 export interface RecommendationInfo {
-  /** Name of recommendation. Examples: organizations/1234/locations/us-central1/recommenders/google.cloudsql.instance.PerformanceRecommender/recommendations/9876 */
-  recommender?: string | undefined;
-  /** ID of recommender. Examples: "google.cloudsql.instance.PerformanceRecommender" */
-  recommenderId?: string | undefined;
   /** Contains an identifier for a subtype of recommendations produced for the same recommender. Subtype is a function of content and impact, meaning a new subtype might be added when significant changes to `content` or `primary_impact.category` are introduced. See the Recommenders section to see a list of subtypes for a given Recommender. Examples: For recommender = "google.cloudsql.instance.PerformanceRecommender", recommender_subtype can be "MYSQL_HIGH_NUMBER_OF_OPEN_TABLES_BEST_PRACTICE"/"POSTGRES_HIGH_TRANSACTION_ID_UTILIZATION_BEST_PRACTICE" */
   recommenderSubtype?: string | undefined;
+  /** ID of recommender. Examples: "google.cloudsql.instance.PerformanceRecommender" */
+  recommenderId?: string | undefined;
+  /** Name of recommendation. Examples: organizations/1234/locations/us-central1/recommenders/google.cloudsql.instance.PerformanceRecommender/recommendations/9876 */
+  recommender?: string | undefined;
+}
+/** Metadata about backup retention settings for a database resource. */
+export interface RetentionSettingsInfo {
+  /** Duration based retention period i.e. 172800 seconds (2 days) */
+  durationBasedRetention?: string | undefined;
+  /** Number of backups that will be retained. */
+  quantityBasedRetention?: number | undefined;
+  /** Timestamp based retention period i.e. till 2024-05-01T00:00:00Z */
+  timestampBasedRetentionTime?: string | undefined;
+  /** Optional. Sub resource details associated with the backup configuration. */
+  subResource?: SubResource | undefined;
+}
+export type AdditionalDetailSignalTypeEnum =
+  | "SIGNAL_TYPE_UNSPECIFIED"
+  | "SIGNAL_TYPE_RESOURCE_FAILOVER_PROTECTED"
+  | "SIGNAL_TYPE_GROUP_MULTIREGIONAL"
+  | "SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY"
+  | "SIGNAL_TYPE_SHORT_BACKUP_RETENTION"
+  | "SIGNAL_TYPE_LAST_BACKUP_FAILED"
+  | "SIGNAL_TYPE_LAST_BACKUP_OLD"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_2_0"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_3"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_2"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_1"
+  | "SIGNAL_TYPE_VIOLATES_CIS_GCP_FOUNDATION_1_0"
+  | "SIGNAL_TYPE_VIOLATES_CIS_CONTROLS_V8_0"
+  | "SIGNAL_TYPE_VIOLATES_NIST_800_53"
+  | "SIGNAL_TYPE_VIOLATES_NIST_800_53_R5"
+  | "SIGNAL_TYPE_VIOLATES_NIST_CYBERSECURITY_FRAMEWORK_V1_0"
+  | "SIGNAL_TYPE_VIOLATES_ISO_27001"
+  | "SIGNAL_TYPE_VIOLATES_ISO_27001_V2022"
+  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V3_2_1"
+  | "SIGNAL_TYPE_VIOLATES_PCI_DSS_V4_0"
+  | "SIGNAL_TYPE_VIOLATES_CLOUD_CONTROLS_MATRIX_V4"
+  | "SIGNAL_TYPE_VIOLATES_HIPAA"
+  | "SIGNAL_TYPE_VIOLATES_SOC2_V2017"
+  | "SIGNAL_TYPE_LOGS_NOT_OPTIMIZED_FOR_TROUBLESHOOTING"
+  | "SIGNAL_TYPE_QUERY_DURATIONS_NOT_LOGGED"
+  | "SIGNAL_TYPE_VERBOSE_ERROR_LOGGING"
+  | "SIGNAL_TYPE_QUERY_LOCK_WAITS_NOT_LOGGED"
+  | "SIGNAL_TYPE_LOGGING_MOST_ERRORS"
+  | "SIGNAL_TYPE_LOGGING_ONLY_CRITICAL_ERRORS"
+  | "SIGNAL_TYPE_MINIMAL_ERROR_LOGGING"
+  | "SIGNAL_TYPE_QUERY_STATS_LOGGED"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_CLIENT_HOSTNAME"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PARSER_STATS"
+  | "SIGNAL_TYPE_EXCESSIVE_LOGGING_OF_PLANNER_STATS"
+  | "SIGNAL_TYPE_NOT_LOGGING_ONLY_DDL_STATEMENTS"
+  | "SIGNAL_TYPE_LOGGING_QUERY_STATS"
+  | "SIGNAL_TYPE_NOT_LOGGING_TEMPORARY_FILES"
+  | "SIGNAL_TYPE_CONNECTION_MAX_NOT_CONFIGURED"
+  | "SIGNAL_TYPE_USER_OPTIONS_CONFIGURED"
+  | "SIGNAL_TYPE_EXPOSED_TO_PUBLIC_ACCESS"
+  | "SIGNAL_TYPE_UNENCRYPTED_CONNECTIONS"
+  | "SIGNAL_TYPE_NO_ROOT_PASSWORD"
+  | "SIGNAL_TYPE_WEAK_ROOT_PASSWORD"
+  | "SIGNAL_TYPE_ENCRYPTION_KEY_NOT_CUSTOMER_MANAGED"
+  | "SIGNAL_TYPE_SERVER_AUTHENTICATION_NOT_REQUIRED"
+  | "SIGNAL_TYPE_EXPOSED_TO_EXTERNAL_SCRIPTS"
+  | "SIGNAL_TYPE_EXPOSED_TO_LOCAL_DATA_LOADS"
+  | "SIGNAL_TYPE_CONNECTION_ATTEMPTS_NOT_LOGGED"
+  | "SIGNAL_TYPE_DISCONNECTIONS_NOT_LOGGED"
+  | "SIGNAL_TYPE_LOGGING_EXCESSIVE_STATEMENT_INFO"
+  | "SIGNAL_TYPE_EXPOSED_TO_REMOTE_ACCESS"
+  | "SIGNAL_TYPE_DATABASE_NAMES_EXPOSED"
+  | "SIGNAL_TYPE_SENSITIVE_TRACE_INFO_NOT_MASKED"
+  | "SIGNAL_TYPE_PUBLIC_IP_ENABLED"
+  | "SIGNAL_TYPE_IDLE"
+  | "SIGNAL_TYPE_OVERPROVISIONED"
+  | "SIGNAL_TYPE_HIGH_NUMBER_OF_OPEN_TABLES"
+  | "SIGNAL_TYPE_HIGH_NUMBER_OF_TABLES"
+  | "SIGNAL_TYPE_HIGH_TRANSACTION_ID_UTILIZATION"
+  | "SIGNAL_TYPE_UNDERPROVISIONED"
+  | "SIGNAL_TYPE_OUT_OF_DISK"
+  | "SIGNAL_TYPE_SERVER_CERTIFICATE_NEAR_EXPIRY"
+  | "SIGNAL_TYPE_DATABASE_AUDITING_DISABLED"
+  | "SIGNAL_TYPE_RESTRICT_AUTHORIZED_NETWORKS"
+  | "SIGNAL_TYPE_VIOLATE_POLICY_RESTRICT_PUBLIC_IP"
+  | "SIGNAL_TYPE_QUOTA_LIMIT"
+  | "SIGNAL_TYPE_NO_PASSWORD_POLICY"
+  | "SIGNAL_TYPE_CONNECTIONS_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_TMP_TABLES_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_TRANS_LOGS_PERFORMANCE_IMPACT"
+  | "SIGNAL_TYPE_HIGH_JOINS_WITHOUT_INDEXES"
+  | "SIGNAL_TYPE_SUPERUSER_WRITING_TO_USER_TABLES"
+  | "SIGNAL_TYPE_USER_GRANTED_ALL_PERMISSIONS"
+  | "SIGNAL_TYPE_DATA_EXPORT_TO_EXTERNAL_CLOUD_STORAGE_BUCKET"
+  | "SIGNAL_TYPE_DATA_EXPORT_TO_PUBLIC_CLOUD_STORAGE_BUCKET"
+  | "SIGNAL_TYPE_WEAK_PASSWORD_HASH_ALGORITHM"
+  | "SIGNAL_TYPE_NO_USER_PASSWORD_POLICY"
+  | "SIGNAL_TYPE_HOT_NODE"
+  | "SIGNAL_TYPE_NO_DELETION_PROTECTION"
+  | "SIGNAL_TYPE_NO_POINT_IN_TIME_RECOVERY"
+  | "SIGNAL_TYPE_RESOURCE_SUSPENDED"
+  | "SIGNAL_TYPE_EXPENSIVE_COMMANDS"
+  | "SIGNAL_TYPE_NO_MAINTENANCE_POLICY_CONFIGURED"
+  | "SIGNAL_TYPE_INEFFICIENT_QUERY"
+  | "SIGNAL_TYPE_READ_INTENSIVE_WORKLOAD"
+  | "SIGNAL_TYPE_MEMORY_LIMIT"
+  | "SIGNAL_TYPE_MAX_SERVER_MEMORY"
+  | "SIGNAL_TYPE_LARGE_ROWS"
+  | "SIGNAL_TYPE_HIGH_WRITE_PRESSURE"
+  | "SIGNAL_TYPE_HIGH_READ_PRESSURE"
+  | "SIGNAL_TYPE_ENCRYPTION_ORG_POLICY_NOT_SATISFIED"
+  | "SIGNAL_TYPE_LOCATION_ORG_POLICY_NOT_SATISFIED"
+  | "SIGNAL_TYPE_OUTDATED_MINOR_VERSION"
+  | "SIGNAL_TYPE_SCHEMA_NOT_OPTIMIZED"
+  | "SIGNAL_TYPE_REPLICATION_LAG"
+  | "SIGNAL_TYPE_OUTDATED_CLIENT"
+  | "SIGNAL_TYPE_DATABOOST_DISABLED"
+  | "SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES"
+  | "SIGNAL_TYPE_EXTENDED_SUPPORT"
+  | "SIGNAL_TYPE_VERSION_NEARING_END_OF_LIFE"
+  | "SIGNAL_TYPE_HIGH_MAINTENANCE_DOWNTIME_RISK"
+  | "SIGNAL_TYPE_LOW_CACHE_HIT_AND_MAINTENANCE_DOWNTIME"
+  | "SIGNAL_TYPE_MISSING_ENHANCED_PROTECTION";
+export type BackupRunInfoOperationErrorTypeEnum =
+  | "OPERATION_ERROR_TYPE_UNSPECIFIED"
+  | "KMS_KEY_ERROR"
+  | "DATABASE_ERROR"
+  | "STOCKOUT_ERROR"
+  | "CANCELLATION_ERROR"
+  | "SQLSERVER_ERROR"
+  | "INTERNAL_ERROR";
+export type BackupRunInfoStateEnum = "STATE_UNSPECIFIED" | "SUCCEEDED" | "FAILED";
+/** Metadata about latest backup run state for a database resource. */
+export interface BackupRunInfo {
+  /** Optional. Sub resource details associated with the backup run. */
+  subResource?: SubResource | undefined;
+  /** The time the backup operation completed. */
+  endTime?: string | undefined;
+  /** Additional information about the error encountered. */
+  errorMessage?: string | undefined;
+  /** Optional. OperationErrorType to expose specific error when backup operation of database resource failed, that is state is FAILED. */
+  operationErrorType?: BackupRunInfoOperationErrorTypeEnum | undefined;
+  /** Output only. The state of this run. */
+  state?: BackupRunInfoStateEnum | undefined;
+  /** The time the backup operation started. */
+  startTime?: string | undefined;
+}
+export type AdditionalDetailSignalSourceEnum =
+  | "SIGNAL_SOURCE_UNSPECIFIED"
+  | "SIGNAL_SOURCE_RESOURCE_METADATA"
+  | "SIGNAL_SOURCE_SECURITY_FINDINGS"
+  | "SIGNAL_SOURCE_RECOMMENDER"
+  | "SIGNAL_SOURCE_MODERN_OBSERVABILITY";
+/** Info associated with outdated minor version. */
+export interface OutdatedMinorVersionInfo {
+  /** Recommended minor version of the underlying database engine. Example values: For MySQL, it could be "8.0.35", "5.7.25" etc. For PostgreSQL, it could be "14.4", "15.5" etc. */
+  recommendedMinorVersion?: string | undefined;
 }
 /** Details related to signal. */
 export interface AdditionalDetail {
+  /** Maintenance recommendation information applies to signals with type SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES. */
+  maintenanceRecommendationInfo?: MaintenanceRecommendationInfo | undefined;
+  /** Inefficient query information applies to signals with type SIGNAL_TYPE_INEFFICIENT_QUERY. */
+  inefficientQueryInfo?: InefficientQueryInfo | undefined;
+  /** Resource suspension information applies to signals with type SIGNAL_TYPE_RESOURCE_SUSPENDED. */
+  resourceSuspensionInfo?: ResourceSuspensionInfo | undefined;
+  /** Deletion protection information applies to signals with type SIGNAL_TYPE_NO_DELETION_PROTECTION */
+  deletionProtectionInfo?: DeletionProtectionInfo | undefined;
   /** Automated backup policy information applies to signals with type SIGNAL_TYPE_NO_AUTOMATED_BACKUP_POLICY. */
   automatedBackupPolicyInfo?: AutomatedBackupPolicyInfo | undefined;
+  /** SCC information applies to SCC signals. */
+  sccInfo?: SCCInfo | undefined;
+  /** Recommendation information applies to recommendations. */
+  recommendationInfo?: RecommendationInfo | undefined;
+  /** Short backup retention information applies to signals with type SIGNAL_TYPE_SHORT_BACKUP_RETENTION. */
+  shortBackupRetentionInfo?: RetentionSettingsInfo | undefined;
   /** Event time when signal was recorded by source service. */
   signalEventTime?: string | undefined;
   /** Type of the signal. */
   signalType?: AdditionalDetailSignalTypeEnum | undefined;
   /** Backup run information applies to signals with types SIGNAL_TYPE_LAST_BACKUP_FAILED and SIGNAL_TYPE_LAST_BACKUP_OLD. */
   backupRunInfo?: BackupRunInfo | undefined;
-  /** Resource suspension information applies to signals with type SIGNAL_TYPE_RESOURCE_SUSPENDED. */
-  resourceSuspensionInfo?: ResourceSuspensionInfo | undefined;
-  /** Outdated minor version information applies to signals with type SIGNAL_TYPE_OUTDATED_MINOR_VERSION. */
-  outdatedMinorVersionInfo?: OutdatedMinorVersionInfo | undefined;
   /** Where the signal is coming from. */
   signalSource?: AdditionalDetailSignalSourceEnum | undefined;
-  /** Deletion protection information applies to signals with type SIGNAL_TYPE_NO_DELETION_PROTECTION */
-  deletionProtectionInfo?: DeletionProtectionInfo | undefined;
-  /** Maintenance recommendation information applies to signals with type SIGNAL_TYPE_RECOMMENDED_MAINTENANCE_POLICIES. */
-  maintenanceRecommendationInfo?: MaintenanceRecommendationInfo | undefined;
-  /** Inefficient query information applies to signals with type SIGNAL_TYPE_INEFFICIENT_QUERY. */
-  inefficientQueryInfo?: InefficientQueryInfo | undefined;
-  /** Short backup retention information applies to signals with type SIGNAL_TYPE_SHORT_BACKUP_RETENTION. */
-  shortBackupRetentionInfo?: RetentionSettingsInfo | undefined;
-  /** SCC information applies to SCC signals. */
-  sccInfo?: SCCInfo | undefined;
-  /** Recommendation information applies to recommendations. */
-  recommendationInfo?: RecommendationInfo | undefined;
+  /** Outdated minor version information applies to signals with type SIGNAL_TYPE_OUTDATED_MINOR_VERSION. */
+  outdatedMinorVersionInfo?: OutdatedMinorVersionInfo | undefined;
 }
 export type AdditionalDetailList = Array<AdditionalDetail>;
+export type SignalSignalStatusEnum =
+  | "SIGNAL_STATUS_UNSPECIFIED"
+  | "SIGNAL_STATUS_NOT_APPLICABLE"
+  | "SIGNAL_STATUS_OK"
+  | "SIGNAL_STATUS_ISSUE"
+  | "SIGNAL_STATUS_NOT_ENABLED";
 /** Represents a signal. */
 export interface Signal {
+  /** Timestamp when the issue was created (when signal status is ISSUE). */
+  issueCreateTime?: string | undefined;
   /** Severity of the issue. */
   issueSeverity?: SignalIssueSeverityEnum | undefined;
-  /** Status of the signal. */
-  signalStatus?: SignalSignalStatusEnum | undefined;
   /** Type of the signal. */
   signalType?: SignalSignalTypeEnum | undefined;
   /** Additional information related to the signal. In the case of composite signals, this field encapsulates details associated with granular signals, having a signal status of "ISSUE"; signals with a status of "OK" are not included. For granular signals, it encompasses information relevant to the signal, regardless of the signal status. */
   additionalDetails?: AdditionalDetailList | undefined;
-  /** Timestamp when the issue was created (when signal status is ISSUE). */
-  issueCreateTime?: string | undefined;
+  /** Status of the signal. */
+  signalStatus?: SignalSignalStatusEnum | undefined;
 }
 export type SignalList = Array<Signal>;
 /** A group of signals and their counts. */
 export interface SignalGroup {
-  /** List of signals present in the group and associated with the resource. Only applies to a DatabaseResource. */
-  signals?: SignalList | undefined;
   /** When applied to a DatabaseResource represents count of issues associated with the resource. A signal is an issue when its SignalStatus field is set to SIGNAL_STATUS_ISSUE. */
   issueCount?: number | undefined;
   /** Title of a signal group corresponding to the request. */
   displayName?: string | undefined;
+  /** List of signals present in the group and associated with the resource. Only applies to a DatabaseResource. */
+  signals?: SignalList | undefined;
 }
 export type SignalGroupList = Array<SignalGroup>;
-export type MaintenanceInfoPossibleFailureReasonsItemEnum =
-  | "POSSIBLE_FAILURE_REASON_UNSPECIFIED"
-  | "POSSIBLE_FAILURE_REASON_DENY_POLICY_CONFLICT"
-  | "POSSIBLE_FAILURE_REASON_INSTANCE_IN_STOPPED_STATE";
-export type MaintenanceInfoPossibleFailureReasonsItemEnumList =
-  Array<MaintenanceInfoPossibleFailureReasonsItemEnum>;
-/** Upcoming maintenance window for the database resource. */
-export interface UpcomingMaintenance {
-  /** Output only. End time of the upcoming maintenance. This is only populated for an engine, if end time is public for the engine. */
-  endTime?: string | undefined;
-  /** Output only. Start time of the upcoming maintenance. Start time is always populated when an upcoming maintenance is scheduled. */
-  startTime?: string | undefined;
-}
-/** Deny maintenance period for the database resource. It specifies the time range during which the maintenance cannot start. This is configured by the customer. */
-export interface ResourceMaintenanceDenySchedule {
-  /** Optional. The start date of the deny maintenance period. */
-  startDate?: Databasecenter_Date | undefined;
-  /** Optional. Time in UTC when the deny period starts on start_date and ends on end_date. */
-  time?: TimeOfDay | undefined;
-  /** Optional. Deny period end date. */
-  endDate?: Databasecenter_Date | undefined;
-}
-export type ResourceMaintenanceDenyScheduleList = Array<ResourceMaintenanceDenySchedule>;
-export type MaintenanceInfoStateEnum =
-  | "MAINTENANCE_STATE_UNSPECIFIED"
-  | "MAINTENANCE_STATE_SCHEDULED"
-  | "MAINTENANCE_STATE_IN_PROGRESS"
-  | "MAINTENANCE_STATE_COMPLETED"
-  | "MAINTENANCE_STATE_FAILED";
-/** MaintenanceInfo to capture the maintenance details of database resource. */
-export interface MaintenanceInfo {
-  /** Output only. List of possible reasons why the maintenance is not completed. This is an optional field and is only populated if there are any reasons for failures recorded for the maintenance by DB Center. FAILURE maintenance status may not always have a failure reason. */
-  possibleFailureReasons?: MaintenanceInfoPossibleFailureReasonsItemEnumList | undefined;
-  /** Output only. Upcoming maintenance window for the database resource. This is only populated for an engine, if upcoming maintenance is scheduled for the resource. This schedule is generated per engine and engine version, and there is only one upcoming maintenance window at any given time. In case of upcoming maintenance, the maintenance_state will be set to SCHEDULED first, and then IN_PROGRESS when the maintenance window starts. */
-  upcomingMaintenance?: UpcomingMaintenance | undefined;
-  /** Output only. Previous maintenance version of the database resource. Example: "MYSQL_8_0_41.R20250531.01_15". This is available once a minor version maintenance is complete on a database resource. */
-  previousMaintenanceVersion?: string | undefined;
-  /** Output only. The date when the maintenance version was released. */
-  currentVersionReleaseDate?: Databasecenter_Date | undefined;
-  /** Output only. Current Maintenance version of the database resource. Example: "MYSQL_8_0_41.R20250531.01_15" */
-  maintenanceVersion?: string | undefined;
-  /** Optional. List of Deny maintenance period for the database resource. */
-  denyMaintenanceSchedules?: ResourceMaintenanceDenyScheduleList | undefined;
-  /** Output only. Resource maintenance state. This is to capture the current state of the maintenance. */
-  state?: MaintenanceInfoStateEnum | undefined;
-  /** Optional. Maintenance window for the database resource. */
-  maintenanceSchedule?: ResourceMaintenanceSchedule | undefined;
+export type DatabaseResourceSubResourceTypeEnum =
+  | "SUB_RESOURCE_TYPE_UNSPECIFIED"
+  | "SUB_RESOURCE_TYPE_PRIMARY"
+  | "SUB_RESOURCE_TYPE_SECONDARY"
+  | "SUB_RESOURCE_TYPE_READ_REPLICA"
+  | "SUB_RESOURCE_TYPE_EXTERNAL_PRIMARY"
+  | "SUB_RESOURCE_TYPE_READ_POOL"
+  | "SUB_RESOURCE_TYPE_RESERVATION"
+  | "SUB_RESOURCE_TYPE_DATASET"
+  | "SUB_RESOURCE_TYPE_OTHER";
+/** BackupDRConfig to capture the backup and disaster recovery details of database resource. */
+export interface BackupDRConfig {
+  /** Indicates if the resource is managed by BackupDR. */
+  backupdrManaged?: boolean | undefined;
 }
 export type DatabaseResourceResourceCategoryEnum =
   | "RESOURCE_CATEGORY_UNSPECIFIED"
@@ -1567,79 +1453,157 @@ export type DatabaseResourceResourceCategoryEnum =
   | "DATABASE"
   | "DATASET"
   | "RESERVATION";
+export type DatabaseResourceEditionEnum =
+  | "EDITION_UNSPECIFIED"
+  | "EDITION_ENTERPRISE"
+  | "EDITION_ENTERPRISE_PLUS"
+  | "EDITION_STANDARD";
+/** TypedValue represents the value of the metric based on data type. */
+export interface TypedValue {
+  /** The value of the metric as double. */
+  doubleValue?: number | undefined;
+  /** The value of the metric as int. */
+  int64Value?: string | undefined;
+}
+/** MetricData represents the metric data for a database resource. */
+export interface MetricData {
+  /** The value associated with the metric. */
+  value?: TypedValue | undefined;
+  /** The time the metric was observed in the metric source service. */
+  observationTime?: string | undefined;
+}
+/** Metrics represents the metrics for a database resource. */
+export interface Metrics {
+  /** Peak storage utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
+  peakStorageUtilization?: MetricData | undefined;
+  /** Current memory used by the resource in bytes. */
+  currentMemoryUsedBytes?: MetricData | undefined;
+  /** Number of nodes in instance for spanner or bigtable. */
+  nodeCount?: MetricData | undefined;
+  /** Number of processing units in spanner. */
+  processingUnitCount?: MetricData | undefined;
+  /** P99 CPU utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
+  p99CpuUtilization?: MetricData | undefined;
+  /** Current storage used by the resource in bytes. */
+  currentStorageUsedBytes?: MetricData | undefined;
+  /** P95 CPU utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
+  p95CpuUtilization?: MetricData | undefined;
+  /** Peak memory utilization observed for the resource. The value is a fraction between 0.0 and 1.0 (may momentarily exceed 1.0 in some cases). */
+  peakMemoryUtilization?: MetricData | undefined;
+  /** Peak number of connections observed for the resource. The value is a positive integer. */
+  peakNumberConnections?: MetricData | undefined;
+}
+export type LineageProcessTypeEnum =
+  | "PROCESS_TYPE_UNSPECIFIED"
+  | "COMPOSER"
+  | "DATASTREAM"
+  | "DATAFLOW"
+  | "BIGQUERY"
+  | "DATA_FUSION"
+  | "DATAPROC";
+/** lineage information of the affiliated resources This captures source, target and process which created the lineage. */
+export interface Lineage {
+  /** Optional. FQN of process which created the lineage i.e. dataplex, datastream etc. */
+  processFqn?: string | undefined;
+  /** Optional. FQN of source table / column */
+  sourceFqn?: string | undefined;
+  /** Optional. FQN of target table / column */
+  targetFqn?: string | undefined;
+  /** Optional. Type of process which created the lineage. */
+  processType?: LineageProcessTypeEnum | undefined;
+}
+export type LineageList = Array<Lineage>;
+/** Affiliation information of a resource */
+export interface Affiliation {
+  /** Optional. resource id of affiliated resource */
+  resourceId?: string | undefined;
+  /** Optional. Full resource name */
+  fullResourceName?: string | undefined;
+  /** Optional. Multiple lineages can be created from a resource. For example, a resource can be replicated to multiple target resources. In this case, there will be multiple lineages for the resource, one for each target resource. */
+  lineages?: LineageList | undefined;
+}
+export type AffiliationList = Array<Affiliation>;
 /** DatabaseResource represents every individually configured database unit representing compute and/or storage. */
 export interface DatabaseResource {
-  /** Tags applied on the resource. The requirements for tags assigned to Google Cloud resources may be found at https://cloud.google.com/resource-manager/docs/tags/tags-overview */
-  tags?: TagList | undefined;
-  /** The location of the resources. It supports returning only regional locations in Google Cloud. These are of the form: "us-central1", "us-east1", etc. See https://cloud.google.com/about/locations for a list of such regions. */
-  location?: string | undefined;
-  /** The name of the resource(The last part of the full resource name). Example: For full resource name - `//cloudsql.googleapis.com/projects/project-number/instances/mysql-1`, resource name - `mysql-1` For full resource name - `//cloudsql.googleapis.com/projects/project-number/instances/postgres-1` , resource name - `postgres-1` Note: In some cases, there might be more than one resource with the same resource name. */
-  resourceName?: string | undefined;
   /** The type of resource defined according to the pattern: {Service Name}/{Type}. Ex: sqladmin.googleapis.com/Instance alloydb.googleapis.com/Cluster alloydb.googleapis.com/Instance spanner.googleapis.com/Instance */
   resourceType?: string | undefined;
-  /** The product this resource represents. */
-  product?: Product | undefined;
-  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
-  container?: string | undefined;
-  /** Machine configuration like CPU, memory, etc for the resource. */
-  machineConfig?: MachineConfig | undefined;
-  /** The edition of the resource. */
-  edition?: DatabaseResourceEditionEnum | undefined;
   /** Labels applied on the resource. The requirements for labels assigned to Google Cloud resources may be found at https://cloud.google.com/resource-manager/docs/labels-overview#requirements */
   labels?: LabelList | undefined;
-  /** Optional. Affiliation details of the resource. */
-  affiliations?: AffiliationList | undefined;
-  /** Subtype of the resource specified at creation time. */
-  subResourceType?: DatabaseResourceSubResourceTypeEnum | undefined;
-  /** Observable metrics for the resource e.g. CPU utilization, memory utilization, etc. */
-  metrics?: Metrics | undefined;
-  /** Optional. Backup and disaster recovery details for the resource. */
-  backupdrConfig?: BackupDRConfig | undefined;
-  /** The list of signal groups and count of issues related to the resource. Only those signals which have been requested would be included. */
-  signalGroups?: SignalGroupList | undefined;
+  /** Tags applied on the resource. The requirements for tags assigned to Google Cloud resources may be found at https://cloud.google.com/resource-manager/docs/tags/tags-overview */
+  tags?: TagList | undefined;
   /** Optional. The maintenance information of the resource. */
   maintenanceInfo?: MaintenanceInfo | undefined;
   /** List of children associated with a database group. */
   childResources?: DatabaseResourceList | undefined;
+  /** Machine configuration like CPU, memory, etc for the resource. */
+  machineConfig?: MachineConfig | undefined;
+  /** The list of signal groups and count of issues related to the resource. Only those signals which have been requested would be included. */
+  signalGroups?: SignalGroupList | undefined;
   /** The full resource name, based on CAIS resource name format https://cloud.google.com/asset-inventory/docs/resource-name-format Example: `//cloudsql.googleapis.com/projects/project-number/instances/mysql-1` `//cloudsql.googleapis.com/projects/project-number/instances/postgres-1` `//spanner.googleapis.com/projects/project-number/instances/spanner-instance-1` `//alloydb.googleapis.com/projects/project-number/locations/us-central1/clusters/c1` `//alloydb.googleapis.com/projects/project-number/locations/us-central1/clusters/c1/instances/i1` */
   fullResourceName?: string | undefined;
+  /** The location of the resources. It supports returning only regional locations in Google Cloud. These are of the form: "us-central1", "us-east1", etc. See https://cloud.google.com/about/locations for a list of such regions. */
+  location?: string | undefined;
+  /** Subtype of the resource specified at creation time. */
+  subResourceType?: DatabaseResourceSubResourceTypeEnum | undefined;
+  /** The product this resource represents. */
+  product?: Product | undefined;
+  /** Specifies where the resource is created. For Google Cloud resources, it is the full name of the project. */
+  container?: string | undefined;
+  /** Optional. Backup and disaster recovery details for the resource. */
+  backupdrConfig?: BackupDRConfig | undefined;
   /** The category of the resource. */
   resourceCategory?: DatabaseResourceResourceCategoryEnum | undefined;
+  /** The edition of the resource. */
+  edition?: DatabaseResourceEditionEnum | undefined;
+  /** The name of the resource(The last part of the full resource name). Example: For full resource name - `//cloudsql.googleapis.com/projects/project-number/instances/mysql-1`, resource name - `mysql-1` For full resource name - `//cloudsql.googleapis.com/projects/project-number/instances/postgres-1` , resource name - `postgres-1` Note: In some cases, there might be more than one resource with the same resource name. */
+  resourceName?: string | undefined;
+  /** Observable metrics for the resource e.g. CPU utilization, memory utilization, etc. */
+  metrics?: Metrics | undefined;
+  /** Optional. Affiliation details of the resource. */
+  affiliations?: AffiliationList | undefined;
 }
 export type DatabaseResourceList = Array<DatabaseResource>;
+/** Count of issues for a group of signals. */
+export interface IssueCount {
+  /** Title of a signal group corresponding to the request. */
+  displayName?: string | undefined;
+  /** The count of the number of issues associated with those resources that are explicitly filtered in by the filters present in the request. A signal is an issue when its SignalStatus field is set to SIGNAL_STATUS_ISSUE. */
+  issueCount?: number | undefined;
+}
+export type IssueCountList = Array<IssueCount>;
 /** DatabaseResourceGroup represents all resources that serve a common data set. It is considered notionally as a single entity, powered by any number of units of compute and storage. */
 export interface DatabaseResourceGroup {
-  /** The filtered signal groups and the count of issues associated with the resources that have been filtered in. */
-  signalGroups?: IssueCountList | undefined;
   /** A database resource that serves as a root of the group of database resources. It is repeated just in case we have the concept of multiple roots in the future, however, it will only be populated with a single value for now. */
   rootResources?: DatabaseResourceList | undefined;
+  /** The filtered signal groups and the count of issues associated with the resources that have been filtered in. */
+  signalGroups?: IssueCountList | undefined;
 }
 export type DatabaseResourceGroupList = Array<DatabaseResourceGroup>;
 /** QueryDatabaseResourceGroupsResponse represents the response message containing a list of resource groups. */
 export interface QueryDatabaseResourceGroupsResponse {
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** List of database resource groups that pass the filter. */
-  resourceGroups?: DatabaseResourceGroupList | undefined;
   /** Output only. The total number of resource groups in the entire list. */
   totalSize?: string | undefined;
+  /** List of database resource groups that pass the filter. */
+  resourceGroups?: DatabaseResourceGroupList | undefined;
   /** Unordered list. List of unreachable regions from where data could not be retrieved. */
   unreachable?: StringList | undefined;
 }
 /** QueryIssuesRequest is the request to get a list of issues. */
 export interface QueryIssuesRequest {
+  /** Optional. Following fields are sortable: SignalType Product Location IssueSeverity The default order is ascending. Add "DESC" after the field name to indicate descending order. Add "ASC" after the field name to indicate ascending order. It only supports a single field at a time. */
+  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `QueryIssues` call. Provide this to retrieve the subsequent page. All parameters except page size should match the parameters used in the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. If unspecified, at most 50 issues will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. Following fields are sortable: SignalType Product Location IssueSeverity The default order is ascending. Add "DESC" after the field name to indicate descending order. Add "ASC" after the field name to indicate ascending order. It only supports a single field at a time. */
-  orderBy?: string | undefined;
+  /** Optional. Filters based on signal and product. The filter list will be ORed across pairs and ANDed within a signal and products pair. */
+  signalProductsFilters?: SignalProductsFiltersList | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The list is limited to the one attached to resources within the `scope` that a user has access to. The allowed values are: * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
   /** Optional. Supported fields are: 'product', `location`, `issue_severity`, 'tags', 'labels', */
   filter?: string | undefined;
-  /** Optional. Filters based on signal and product. The filter list will be ORed across pairs and ANDed within a signal and products pair. */
-  signalProductsFilters?: SignalProductsFiltersList | undefined;
 }
 export interface QueryIssuesV1betaRequest extends QueryIssuesRequest {}
 /** DatabaseResource and Issue associated with it. */
@@ -1660,21 +1624,21 @@ export interface QueryIssuesResponse {
   resourceIssues?: DatabaseResourceIssueList | undefined;
 }
 export interface QueryProductsV1betaRequest {
-  /** Optional. A page token, received from a previous `ListLocations` call. Provide this to retrieve the subsequent page. All other parameters except page size should match the call that provided the page page token. */
-  pageToken?: string | undefined;
-  /** Optional. If unspecified, at most 50 products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. Parent can be a project, a folder, or an organization. The allowed values are: * projects/{PROJECT_ID}/locations/{LOCATION} (e.g.,"projects/foo-bar/locations/us-central1") * projects/{PROJECT_NUMBER}/locations/{LOCATION} (e.g.,"projects/12345678/locations/us-central1") * folders/{FOLDER_NUMBER}/locations/{LOCATION} (e.g.,"folders/1234567/locations/us-central1") * organizations/{ORGANIZATION_NUMBER}/locations/{LOCATION} (e.g.,"organizations/123456/locations/us-central1") * projects/{PROJECT_ID} (e.g., "projects/foo-bar") * projects/{PROJECT_NUMBER} (e.g., "projects/12345678") * folders/{FOLDER_NUMBER} (e.g., "folders/1234567") * organizations/{ORGANIZATION_NUMBER} (e.g., "organizations/123456") */
   parent?: string | undefined;
+  /** Optional. If unspecified, at most 50 products will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListLocations` call. Provide this to retrieve the subsequent page. All other parameters except page size should match the call that provided the page page token. */
+  pageToken?: string | undefined;
 }
 /** QueryProductsResponse represents the response containing a list of products. */
 export interface QueryProductsResponse {
-  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
-  unreachable?: StringList | undefined;
-  /** List of database products returned. */
-  products?: ProductList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages */
   nextPageToken?: string | undefined;
+  /** List of database products returned. */
+  products?: ProductList | undefined;
+  /** Unordered list. List of unreachable regions from where data could not be retrieved. */
+  unreachable?: StringList | undefined;
 }
 export type AggregateFleetV1betaError = NotFound | Forbidden | GcpOpError;
 /** AggregateFleet provides statistics about the fleet grouped by various fields. */
@@ -1855,12 +1819,12 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderBy: S.optional(S.String),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
-          orderBy: S.optional(S.String),
+          signalProductsFilters: S.optional(__S(449, __c14, 1)),
           parent: S.optional(S.String),
           filter: S.optional(S.String),
-          signalProductsFilters: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "QueryIssuesRequest" });
     case 1:
@@ -1877,7 +1841,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resource: S.optional(__S(488, __c15, 8)),
-          signal: S.optional(__S(480, __c15, 0)),
+          signal: S.optional(__S(476, __c14, 28)),
         }),
       ).annotate({ identifier: "DatabaseResourceIssue" });
     case 3:
@@ -1886,7 +1850,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(129, __c4, 1)),
+          unreachable: S.optional(__S(128, __c4, 0)),
           resourceIssues: S.optional(__S(3, __c0, 3)),
         }),
       ).annotate({ identifier: "QueryIssuesResponse" });
@@ -1897,9 +1861,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1911,9 +1875,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(129, __c4, 1)),
-          products: S.optional(__S(512, __c16, 0)),
           nextPageToken: S.optional(S.String),
+          products: S.optional(__S(512, __c16, 0)),
+          unreachable: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "QueryProductsResponse" });
   }
@@ -1923,15 +1887,15 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "baselineDate.day": S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          "baselineDate.month": S.optional(S.Number.pipe(T.Query())),
-          groupBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "baselineDate.year": S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          "baselineDate.year": S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          groupBy: S.optional(S.String.pipe(T.Query())),
+          "baselineDate.day": S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "baselineDate.month": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1943,25 +1907,25 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tagSource: S.optional(S.String),
           managementType: S.optional(S.String),
-          tagKey: S.optional(S.String),
-          resourceCategory: S.optional(S.String),
-          labelSource: S.optional(S.String),
-          labelValue: S.optional(S.String),
-          productType: S.optional(S.String),
-          productVersion: S.optional(S.String),
-          location: S.optional(S.String),
-          productEngine: S.optional(S.String),
-          resourceType: S.optional(S.String),
+          subResourceType: S.optional(S.String),
           edition: S.optional(S.String),
-          labelKey: S.optional(S.String),
+          location: S.optional(S.String),
+          labelValue: S.optional(S.String),
+          labelSource: S.optional(S.String),
+          resourceCategory: S.optional(S.String),
+          hasMaintenanceSchedule: S.optional(S.Boolean),
+          productType: S.optional(S.String),
           tagValue: S.optional(S.String),
           tagInherited: S.optional(S.Boolean),
-          hasMaintenanceSchedule: S.optional(S.Boolean),
-          subResourceType: S.optional(S.String),
-          hasDenyMaintenanceSchedules: S.optional(S.Boolean),
-          tagSource: S.optional(S.String),
           container: S.optional(S.String),
+          tagKey: S.optional(S.String),
+          labelKey: S.optional(S.String),
+          productVersion: S.optional(S.String),
+          hasDenyMaintenanceSchedules: S.optional(S.Boolean),
+          productEngine: S.optional(S.String),
+          resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dimension" });
     case 2:
@@ -1969,10 +1933,10 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deltaDetails: S.optional(__S(98, __c3, 2)),
-          dimension: S.optional(__S(66, __c2, 2)),
           resourcesCount: S.optional(S.Number),
           resourceGroupsCount: S.optional(S.Number),
+          dimension: S.optional(__S(66, __c2, 2)),
+          deltaDetails: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "AggregateFleetRow" });
     case 4:
@@ -1980,12 +1944,12 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          totalSize: S.optional(S.String),
           resourceTotalCount: S.optional(S.Number),
+          resourceGroupsTotalCount: S.optional(S.Number),
+          unreachable: S.optional(__S(128, __c4, 0)),
           nextPageToken: S.optional(S.String),
           rows: S.optional(__S(68, __c2, 4)),
-          resourceGroupsTotalCount: S.optional(S.Number),
-          unreachable: S.optional(__S(129, __c4, 1)),
-          totalSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregateFleetResponse" });
   }
@@ -1995,10 +1959,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(__S(128, __c4, 0)),
           container: S.optional(S.String),
-          fullResourceName: S.optional(S.String),
           location: S.optional(S.String),
+          fullResourceName: S.optional(S.String),
+          product: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ResourceDetails" });
     case 1:
@@ -2015,16 +1979,16 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
+          engine: S.optional(S.String),
           version: S.optional(S.String),
           minorVersion: S.optional(S.String),
-          engine: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Product" });
-    case 1:
-      return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
@@ -2034,8 +1998,8 @@ function __c5(j: number): any {
         S.Struct({
           parent: S.optional(S.String),
           filter: S.optional(S.String),
+          baselineDate: S.optional(__S(224, __c7, 0)),
           signalTypeGroups: S.optional(__S(193, __c6, 1)),
-          baselineDate: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "AggregateIssueStatsRequest" });
     case 1:
@@ -2051,10 +2015,10 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          issueSeverity: S.optional(S.String),
-          signalType: S.optional(S.String),
           resourceCount: S.optional(S.Number),
           deltaDetails: S.optional(__S(98, __c3, 2)),
+          issueSeverity: S.optional(S.String),
+          signalType: S.optional(S.String),
         }),
       ).annotate({ identifier: "IssueStats" });
     case 3:
@@ -2062,12 +2026,12 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          issueStats: S.optional(__S(163, __c5, 3)),
-          resourcesCount: S.optional(S.Number),
-          healthyResourceGroupsCount: S.optional(S.Number),
           resourceGroupsCount: S.optional(S.Number),
+          issueStats: S.optional(__S(163, __c5, 3)),
+          displayName: S.optional(S.String),
+          healthyResourceGroupsCount: S.optional(S.Number),
           healthyResourcesCount: S.optional(S.Number),
+          resourcesCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IssueGroupStats" });
     case 5:
@@ -2075,10 +2039,10 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalResourceGroupsCount: S.optional(S.Number),
-          unreachable: S.optional(__S(129, __c4, 1)),
           issueGroupStats: S.optional(__S(165, __c5, 5)),
           totalResourcesCount: S.optional(S.Number),
+          totalResourceGroupsCount: S.optional(S.Number),
+          unreachable: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "AggregateIssueStatsResponse" });
   }
@@ -2089,7 +2053,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          signalTypes: S.optional(__S(224, __c7, 0)),
+          signalTypes: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "SignalTypeGroup" });
     case 1:
@@ -2099,15 +2063,15 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
           year: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Databasecenter_Date" });
+    case 1:
+      return S.Array(S.String);
   }
 }
 function __c8(j: number): any {
@@ -2134,28 +2098,28 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
+          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           orderBy: S.optional(S.String),
-          pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregateQueryStatsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          avgCpuTime: S.optional(S.String),
+          rowsProcessed: S.optional(S.String),
           executionCount: S.optional(S.String),
           totalCpuTime: S.optional(S.String),
-          rowsProcessed: S.optional(S.String),
           metricsWindow: S.optional(S.String),
-          avgCpuTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryMetrics" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceType: S.optional(S.String),
-          product: S.optional(__S(128, __c4, 0)),
           fullResourceName: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          product: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ResourceId" });
     case 3:
@@ -2163,12 +2127,12 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          queryHash: S.optional(S.String),
+          normalizedQuery: S.optional(S.String),
+          resourceType: S.optional(S.String),
           queryMetrics: S.optional(__S(289, __c9, 1)),
+          queryHash: S.optional(S.String),
           resourceIds: S.optional(__S(291, __c9, 3)),
           inefficientQueryInfo: S.optional(__S(320, __c10, 0)),
-          resourceType: S.optional(S.String),
-          normalizedQuery: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryStats" });
     case 5:
@@ -2185,9 +2149,9 @@ function __c9(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(128, __c4, 0)),
           queryStats: S.optional(__S(295, __c9, 7)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "AggregateQueryStatsResponse" });
   }
@@ -2197,11 +2161,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(S.String),
-          impactedQueriesCount: S.optional(S.String),
+          sqlIndexStatement: S.optional(S.String),
           database: S.optional(S.String),
           storageCostBytes: S.optional(S.String),
-          sqlIndexStatement: S.optional(S.String),
+          table: S.optional(S.String),
+          impactedQueriesCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "InefficientQueryInfo" });
   }
@@ -2249,8 +2213,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          signalStatus: S.optional(S.String),
           signalType: S.optional(S.String),
+          signalStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignalFilter" });
     case 1:
@@ -2258,13 +2222,13 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
-          signalProductsFilters: S.optional(__S(449, __c14, 1)),
-          parent: S.optional(S.String),
           signalTypeGroups: S.optional(__S(193, __c6, 1)),
+          signalProductsFilters: S.optional(__S(449, __c14, 1)),
+          pageSize: S.optional(S.Number),
           orderBy: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          parent: S.optional(S.String),
+          filter: S.optional(S.String),
           signalFilters: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "QueryDatabaseResourceGroupsRequest" });
@@ -2281,8 +2245,8 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          issueCount: S.optional(S.Number),
           displayName: S.optional(S.String),
+          issueCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IssueCount" });
     case 5:
@@ -2290,8 +2254,8 @@ function __c13(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          signalGroups: S.optional(__S(421, __c13, 5)),
           rootResources: S.optional(__S(489, __c15, 9)),
+          signalGroups: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "DatabaseResourceGroup" });
     case 7:
@@ -2300,9 +2264,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          resourceGroups: S.optional(__S(423, __c13, 7)),
           totalSize: S.optional(S.String),
-          unreachable: S.optional(__S(129, __c4, 1)),
+          resourceGroups: S.optional(__S(423, __c13, 7)),
+          unreachable: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "QueryDatabaseResourceGroupsResponse" });
   }
@@ -2312,8 +2276,8 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(__S(512, __c16, 0)),
           signalType: S.optional(S.String),
+          products: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "SignalProductsFilters" });
     case 1:
@@ -2323,212 +2287,209 @@ function __c14(j: number): any {
         S.Struct({
           value: S.optional(S.String),
           key: S.optional(S.String),
-          inherited: S.optional(S.Boolean),
           source: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Tag" });
+      ).annotate({ identifier: "Label" });
     case 3:
       return S.Array(__S(450, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maxReservationSlotCount: S.optional(S.String),
-          baselineSlotCount: S.optional(S.String),
-          vcpuCount: S.optional(S.Number),
-          shardCount: S.optional(S.Number),
-          memorySizeBytes: S.optional(S.String),
+          inherited: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          key: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MachineConfig" });
+      ).annotate({ identifier: "Tag" });
     case 5:
+      return S.Array(__S(452, __c14, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          key: S.optional(S.String),
-          source: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Label" });
-    case 6:
-      return S.Array(__S(453, __c14, 5));
+      ).annotate({ identifier: "UpcomingMaintenance" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          processFqn: S.optional(S.String),
-          targetFqn: S.optional(S.String),
-          processType: S.optional(S.String),
-          sourceFqn: S.optional(S.String),
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Lineage" });
+      ).annotate({ identifier: "TimeOfDay" });
     case 8:
-      return S.Array(__S(455, __c14, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
-          resourceId: S.optional(S.String),
-          fullResourceName: S.optional(S.String),
-          lineages: S.optional(__S(456, __c14, 8)),
+          startDate: S.optional(__S(224, __c7, 0)),
+          endDate: S.optional(__S(224, __c7, 0)),
+          time: S.optional(__S(455, __c14, 7)),
         }),
-      ).annotate({ identifier: "Affiliation" });
+      ).annotate({ identifier: "ResourceMaintenanceDenySchedule" });
+    case 9:
+      return S.Array(__S(456, __c14, 8));
     case 10:
-      return S.Array(__S(457, __c14, 9));
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.String),
+          startTime: S.optional(__S(455, __c14, 7)),
+          day: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceMaintenanceSchedule" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          doubleValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
+          upcomingMaintenance: S.optional(__S(454, __c14, 6)),
+          currentVersionReleaseDate: S.optional(__S(224, __c7, 0)),
+          possibleFailureReasons: S.optional(__S(225, __c7, 1)),
+          previousMaintenanceVersion: S.optional(S.String),
+          denyMaintenanceSchedules: S.optional(__S(457, __c14, 9)),
+          maintenanceSchedule: S.optional(__S(458, __c14, 10)),
+          maintenanceVersion: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TypedValue" });
+      ).annotate({ identifier: "MaintenanceInfo" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(459, __c14, 11)),
-          observationTime: S.optional(S.String),
+          shardCount: S.optional(S.Number),
+          maxReservationSlotCount: S.optional(S.String),
+          vcpuCount: S.optional(S.Number),
+          memorySizeBytes: S.optional(S.String),
+          baselineSlotCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MetricData" });
+      ).annotate({ identifier: "MachineConfig" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          peakMemoryUtilization: S.optional(__S(460, __c14, 12)),
-          p95CpuUtilization: S.optional(__S(460, __c14, 12)),
-          currentMemoryUsedBytes: S.optional(__S(460, __c14, 12)),
-          processingUnitCount: S.optional(__S(460, __c14, 12)),
-          p99CpuUtilization: S.optional(__S(460, __c14, 12)),
-          peakNumberConnections: S.optional(__S(460, __c14, 12)),
-          nodeCount: S.optional(__S(460, __c14, 12)),
-          currentStorageUsedBytes: S.optional(__S(460, __c14, 12)),
-          peakStorageUtilization: S.optional(__S(460, __c14, 12)),
-        }),
-      ).annotate({ identifier: "Metrics" });
+      return S.Array(__S(458, __c14, 10));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          backupdrManaged: S.optional(S.Boolean),
+          resourceMaintenanceSchedules: S.optional(__S(461, __c14, 13)),
         }),
-      ).annotate({ identifier: "BackupDRConfig" });
+      ).annotate({ identifier: "MaintenanceRecommendationInfo" });
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          fullResourceName: S.optional(S.String),
-          resourceType: S.optional(S.String),
-          product: S.optional(__S(128, __c4, 0)),
-          container: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubResource" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          isEnabled: S.optional(S.Boolean),
-          subResource: S.optional(__S(463, __c14, 15)),
-        }),
-      ).annotate({ identifier: "AutomatedBackupPolicyInfo" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          subResource: S.optional(__S(463, __c14, 15)),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          operationErrorType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BackupRunInfo" });
-    case 18:
       return S.suspend(() =>
         S.Struct({
           resourceSuspended: S.optional(S.Boolean),
           suspensionReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceSuspensionInfo" });
-    case 19:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          recommendedMinorVersion: S.optional(S.String),
+          container: S.optional(S.String),
+          product: S.optional(__S(129, __c4, 1)),
+          fullResourceName: S.optional(S.String),
+          resourceType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OutdatedMinorVersionInfo" });
-    case 20:
+      ).annotate({ identifier: "SubResource" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
+          subResource: S.optional(__S(464, __c14, 16)),
           deletionProtectionEnabled: S.optional(S.Boolean),
-          subResource: S.optional(__S(463, __c14, 15)),
         }),
       ).annotate({ identifier: "DeletionProtectionInfo" });
-    case 21:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          subResource: S.optional(__S(464, __c14, 16)),
+          isEnabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "TimeOfDay" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.String),
-          startTime: S.optional(__S(469, __c14, 21)),
-          phase: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceMaintenanceSchedule" });
-    case 23:
-      return S.Array(__S(470, __c14, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          resourceMaintenanceSchedules: S.optional(__S(471, __c14, 23)),
-        }),
-      ).annotate({ identifier: "MaintenanceRecommendationInfo" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          subResource: S.optional(__S(463, __c14, 15)),
-          timestampBasedRetentionTime: S.optional(S.String),
-          quantityBasedRetention: S.optional(S.Number),
-          durationBasedRetention: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RetentionSettingsInfo" });
-    case 26:
+      ).annotate({ identifier: "AutomatedBackupPolicyInfo" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           standard: S.optional(S.String),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegulatoryStandard" });
+    case 20:
+      return S.Array(__S(467, __c14, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          externalUri: S.optional(S.String),
+          category: S.optional(S.String),
+          regulatoryStandards: S.optional(__S(468, __c14, 20)),
+          signal: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SCCInfo" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          recommenderSubtype: S.optional(S.String),
+          recommenderId: S.optional(S.String),
+          recommender: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecommendationInfo" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          durationBasedRetention: S.optional(S.String),
+          quantityBasedRetention: S.optional(S.Number),
+          timestampBasedRetentionTime: S.optional(S.String),
+          subResource: S.optional(__S(464, __c14, 16)),
+        }),
+      ).annotate({ identifier: "RetentionSettingsInfo" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          subResource: S.optional(__S(464, __c14, 16)),
+          endTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          operationErrorType: S.optional(S.String),
+          state: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BackupRunInfo" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          recommendedMinorVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OutdatedMinorVersionInfo" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          maintenanceRecommendationInfo: S.optional(__S(462, __c14, 14)),
+          inefficientQueryInfo: S.optional(__S(320, __c10, 0)),
+          resourceSuspensionInfo: S.optional(__S(463, __c14, 15)),
+          deletionProtectionInfo: S.optional(__S(465, __c14, 17)),
+          automatedBackupPolicyInfo: S.optional(__S(466, __c14, 18)),
+          sccInfo: S.optional(__S(469, __c14, 21)),
+          recommendationInfo: S.optional(__S(470, __c14, 22)),
+          shortBackupRetentionInfo: S.optional(__S(471, __c14, 23)),
+          signalEventTime: S.optional(S.String),
+          signalType: S.optional(S.String),
+          backupRunInfo: S.optional(__S(472, __c14, 24)),
+          signalSource: S.optional(S.String),
+          outdatedMinorVersionInfo: S.optional(__S(473, __c14, 25)),
+        }),
+      ).annotate({ identifier: "AdditionalDetail" });
     case 27:
       return S.Array(__S(474, __c14, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          regulatoryStandards: S.optional(__S(475, __c14, 27)),
-          signal: S.optional(S.String),
-          externalUri: S.optional(S.String),
+          issueCreateTime: S.optional(S.String),
+          issueSeverity: S.optional(S.String),
+          signalType: S.optional(S.String),
+          additionalDetails: S.optional(__S(475, __c14, 27)),
+          signalStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SCCInfo" });
+      ).annotate({ identifier: "Signal" });
     case 29:
-      return S.suspend(() =>
-        S.Struct({
-          recommender: S.optional(S.String),
-          recommenderId: S.optional(S.String),
-          recommenderSubtype: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RecommendationInfo" });
+      return S.Array(__S(476, __c14, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          automatedBackupPolicyInfo: S.optional(__S(464, __c14, 16)),
-          signalEventTime: S.optional(S.String),
-          signalType: S.optional(S.String),
-          backupRunInfo: S.optional(__S(465, __c14, 17)),
-          resourceSuspensionInfo: S.optional(__S(466, __c14, 18)),
-          outdatedMinorVersionInfo: S.optional(__S(467, __c14, 19)),
-          signalSource: S.optional(S.String),
-          deletionProtectionInfo: S.optional(__S(468, __c14, 20)),
-          maintenanceRecommendationInfo: S.optional(__S(472, __c14, 24)),
-          inefficientQueryInfo: S.optional(__S(320, __c10, 0)),
-          shortBackupRetentionInfo: S.optional(__S(473, __c14, 25)),
-          sccInfo: S.optional(__S(476, __c14, 28)),
-          recommendationInfo: S.optional(__S(477, __c14, 29)),
+          issueCount: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          signals: S.optional(__S(477, __c14, 29)),
         }),
-      ).annotate({ identifier: "AdditionalDetail" });
+      ).annotate({ identifier: "SignalGroup" });
     case 31:
       return S.Array(__S(478, __c14, 30));
   }
@@ -2538,76 +2499,79 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          issueSeverity: S.optional(S.String),
-          signalStatus: S.optional(S.String),
-          signalType: S.optional(S.String),
-          additionalDetails: S.optional(__S(479, __c14, 31)),
-          issueCreateTime: S.optional(S.String),
+          backupdrManaged: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Signal" });
+      ).annotate({ identifier: "BackupDRConfig" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.suspend(() =>
+        S.Struct({
+          doubleValue: S.optional(S.Number),
+          int64Value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TypedValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signals: S.optional(__S(481, __c15, 1)),
-          issueCount: S.optional(S.Number),
-          displayName: S.optional(S.String),
+          value: S.optional(__S(481, __c15, 1)),
+          observationTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SignalGroup" });
+      ).annotate({ identifier: "MetricData" });
     case 3:
-      return S.Array(__S(482, __c15, 2));
+      return S.suspend(() =>
+        S.Struct({
+          peakStorageUtilization: S.optional(__S(482, __c15, 2)),
+          currentMemoryUsedBytes: S.optional(__S(482, __c15, 2)),
+          nodeCount: S.optional(__S(482, __c15, 2)),
+          processingUnitCount: S.optional(__S(482, __c15, 2)),
+          p99CpuUtilization: S.optional(__S(482, __c15, 2)),
+          currentStorageUsedBytes: S.optional(__S(482, __c15, 2)),
+          p95CpuUtilization: S.optional(__S(482, __c15, 2)),
+          peakMemoryUtilization: S.optional(__S(482, __c15, 2)),
+          peakNumberConnections: S.optional(__S(482, __c15, 2)),
+        }),
+      ).annotate({ identifier: "Metrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
+          processFqn: S.optional(S.String),
+          sourceFqn: S.optional(S.String),
+          targetFqn: S.optional(S.String),
+          processType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpcomingMaintenance" });
+      ).annotate({ identifier: "Lineage" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          startDate: S.optional(__S(225, __c7, 1)),
-          time: S.optional(__S(469, __c14, 21)),
-          endDate: S.optional(__S(225, __c7, 1)),
-        }),
-      ).annotate({ identifier: "ResourceMaintenanceDenySchedule" });
+      return S.Array(__S(484, __c15, 4));
     case 6:
-      return S.Array(__S(485, __c15, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          possibleFailureReasons: S.optional(__S(224, __c7, 0)),
-          upcomingMaintenance: S.optional(__S(484, __c15, 4)),
-          previousMaintenanceVersion: S.optional(S.String),
-          currentVersionReleaseDate: S.optional(__S(225, __c7, 1)),
-          maintenanceVersion: S.optional(S.String),
-          denyMaintenanceSchedules: S.optional(__S(486, __c15, 6)),
-          state: S.optional(S.String),
-          maintenanceSchedule: S.optional(__S(470, __c14, 22)),
+          resourceId: S.optional(S.String),
+          fullResourceName: S.optional(S.String),
+          lineages: S.optional(__S(485, __c15, 5)),
         }),
-      ).annotate({ identifier: "MaintenanceInfo" });
+      ).annotate({ identifier: "Affiliation" });
+    case 7:
+      return S.Array(__S(486, __c15, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(451, __c14, 3)),
-          location: S.optional(S.String),
-          resourceName: S.optional(S.String),
           resourceType: S.optional(S.String),
-          product: S.optional(__S(128, __c4, 0)),
-          container: S.optional(S.String),
-          machineConfig: S.optional(__S(452, __c14, 4)),
-          edition: S.optional(S.String),
-          labels: S.optional(__S(454, __c14, 6)),
-          affiliations: S.optional(__S(458, __c14, 10)),
-          subResourceType: S.optional(S.String),
-          metrics: S.optional(__S(461, __c14, 13)),
-          backupdrConfig: S.optional(__S(462, __c14, 14)),
-          signalGroups: S.optional(__S(483, __c15, 3)),
-          maintenanceInfo: S.optional(__S(487, __c15, 7)),
+          labels: S.optional(__S(451, __c14, 3)),
+          tags: S.optional(__S(453, __c14, 5)),
+          maintenanceInfo: S.optional(__S(459, __c14, 11)),
           childResources: S.optional(S.suspend(() => __S(489, __c15, 9))),
+          machineConfig: S.optional(__S(460, __c14, 12)),
+          signalGroups: S.optional(__S(479, __c14, 31)),
           fullResourceName: S.optional(S.String),
+          location: S.optional(S.String),
+          subResourceType: S.optional(S.String),
+          product: S.optional(__S(129, __c4, 1)),
+          container: S.optional(S.String),
+          backupdrConfig: S.optional(__S(480, __c15, 0)),
           resourceCategory: S.optional(S.String),
+          edition: S.optional(S.String),
+          resourceName: S.optional(S.String),
+          metrics: S.optional(__S(483, __c15, 3)),
+          affiliations: S.optional(__S(487, __c15, 7)),
         }),
       ).annotate({ identifier: "DatabaseResource" });
     case 9:
@@ -2617,7 +2581,7 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(129, __c4, 1));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

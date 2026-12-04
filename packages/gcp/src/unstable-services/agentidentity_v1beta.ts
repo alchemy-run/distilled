@@ -84,155 +84,155 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type StringMap = { [key: string]: string | undefined };
-export type StringList = Array<string>;
-export type AuthProviderStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
-/** Configuration for Gemini Enterprise authentication. */
-export interface GeminiEnterpriseAuthProviderParams {}
-/** Configuration for 3-legged OAuth (3LO) authentication. */
-export interface ThreeLeggedOAuth {
-  /** Optional. Enables Proof Key for Code Exchange (PKCE) for the OAuth flow to prevent authorization code interception attacks. */
-  enablePkce?: boolean | undefined;
-  /** Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the RetrieveCredentials request. */
-  defaultContinueUri?: string | undefined;
-  /** Optional. The client ID of the OAuth client. */
-  clientId?: string | undefined;
-  /** Optional. The token endpoint for requesting tokens on behalf of an end user. For example, "https://auth.atlassian.com/oauth/token". */
-  tokenUrl?: string | undefined;
-  /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. The authorization endpoint to send users to for consenting to delegate to the agent. For example, "https://auth.atlassian.com/authorize". */
-  authorizationUrl?: string | undefined;
-  /** Output only. The redirect URL this auth provider uses for the OAuth exchange. This is deterministic based on the name of the auth provider. */
-  redirectUrl?: string | undefined;
-}
 /** Configuration for API key authentication. */
 export interface ApiKeyParams {
   /** Optional. Input only. The API key for this auth provider. */
   apiKey?: string | Redacted.Redacted<string> | undefined;
 }
-/** Configuration for client ID and client secret authentication. */
-export interface ClientSecretAuth {
-  /** Required. Input only. The client secret. */
+/** Configuration for Gemini Enterprise authentication. */
+export interface GeminiEnterpriseAuthProviderParams {}
+/** Configuration for 2-legged OAuth (2LO) authentication. */
+export interface TwoLeggedOAuth {
+  /** Optional. The token endpoint of the OAuth client. */
+  tokenUrl?: string | undefined;
+  /** Optional. Input only. The client secret of the OAuth client. */
   clientSecret?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The client identifier. */
+  /** Optional. The client ID of the OAuth client. */
   clientId?: string | undefined;
 }
-/** Marker message indicating the input is already an ID-JAG, so no fetching is required. */
-export type DirectIdJagInput = GeminiEnterpriseAuthProviderParams;
-/** Configuration for Workforce Identity Federation usage as the issuer. */
-export type WorkforceIdentityFederation = GeminiEnterpriseAuthProviderParams;
-/** Marker message to indicate the managed Agent Identity Pool is used. */
-export type AgentIdentityPool = GeminiEnterpriseAuthProviderParams;
 export type DocumentMap = { [key: string]: unknown | undefined };
-/** Defines how to process an input ID token to obtain an ID-JAG. */
-export interface IdTokenProcessingConfig {
-  /** The resource name of the ID-JAG auth provider. Format: "projects/{project}/locations/{location}/authProviders/{auth_provider}" */
-  idJagAuthProvider?: string | undefined;
-  /** Indicates the managed Agent Identity pool should be used to fetch the ID-JAG. */
-  agentIdentityPool?: GeminiEnterpriseAuthProviderParams | undefined;
-  /** Optional. Optional additional claims to include when fetching an ID-JAG. */
-  idJagAdditionalClaims?: DocumentMap | undefined;
+export type DocumentMapList = Array<DocumentMap>;
+/** Configuration parameters for the Connector Reference auth provider. */
+export interface ConnectorReferenceAuthProvider {
+  /** Optional. Rich Authorization Requests (RFC 9396) detailing targeted OAuth resources/scopes, formatted as a JSON array of JSON objects. */
+  authorizationDetails?: DocumentMapList | undefined;
+  /** Required. The name of the referenced connector. */
+  connector?: string | undefined;
 }
-/** Configuration for Google Account usage as the issuer. */
-export type GoogleAccount = GeminiEnterpriseAuthProviderParams;
+/** Configuration for 3-legged OAuth (3LO) authentication. */
+export interface ThreeLeggedOAuth {
+  /** Optional. The token endpoint for requesting tokens on behalf of an end user. For example, "https://auth.atlassian.com/oauth/token". */
+  tokenUrl?: string | undefined;
+  /** Optional. The authorization endpoint to send users to for consenting to delegate to the agent. For example, "https://auth.atlassian.com/authorize". */
+  authorizationUrl?: string | undefined;
+  /** Output only. The redirect URL this auth provider uses for the OAuth exchange. This is deterministic based on the name of the auth provider. */
+  redirectUrl?: string | undefined;
+  /** Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the RetrieveCredentials request. */
+  defaultContinueUri?: string | undefined;
+  /** Optional. Enables Proof Key for Code Exchange (PKCE) for the OAuth flow to prevent authorization code interception attacks. */
+  enablePkce?: boolean | undefined;
+  /** Optional. The client ID of the OAuth client. */
+  clientId?: string | undefined;
+  /** Optional. Input only. The client secret of the OAuth client. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
 /** Configuration for client ID and client assertion JWT authentication. */
 export interface ClientAssertionJwtAuth {
   /** Required. The client identifier. */
   clientId?: string | undefined;
 }
+/** Configuration for Google Account usage as the issuer. */
+export type GoogleAccount = GeminiEnterpriseAuthProviderParams;
+/** Marker message to indicate the managed Agent Identity Pool is used. */
+export type AgentIdentityPool = GeminiEnterpriseAuthProviderParams;
+/** Defines how to process an input ID token to obtain an ID-JAG. */
+export interface IdTokenProcessingConfig {
+  /** The resource name of the ID-JAG auth provider. Format: "projects/{project}/locations/{location}/authProviders/{auth_provider}" */
+  idJagAuthProvider?: string | undefined;
+  /** Optional. Optional additional claims to include when fetching an ID-JAG. */
+  idJagAdditionalClaims?: DocumentMap | undefined;
+  /** Indicates the managed Agent Identity pool should be used to fetch the ID-JAG. */
+  agentIdentityPool?: GeminiEnterpriseAuthProviderParams | undefined;
+}
+/** Marker message indicating the input is already an ID-JAG, so no fetching is required. */
+export type DirectIdJagInput = GeminiEnterpriseAuthProviderParams;
+/** Configuration for Workforce Identity Federation usage as the issuer. */
+export type WorkforceIdentityFederation = GeminiEnterpriseAuthProviderParams;
+/** Configuration for client ID and client secret authentication. */
+export interface ClientSecretAuth {
+  /** Required. The client identifier. */
+  clientId?: string | undefined;
+  /** Required. Input only. The client secret. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+}
 /** Configuration for a custom or third-party authorization server issuer. */
 export interface CustomIssuer {
-  /** Required. The token endpoint of the target OAuth authorization server to retrieve resource tokens. */
-  tokenUrl?: string | undefined;
   /** Optional. The issuer identifier of the target Authorization Server. */
   issuer?: string | undefined;
+  /** Required. The token endpoint of the target OAuth authorization server to retrieve resource tokens. */
+  tokenUrl?: string | undefined;
 }
 /** Configuration parameters for the Cross-App Access auth provider. */
 export interface CrossAppAccessAuthProvider {
-  /** Option 1: Authenticate using a standard `client_id` and `client_secret`. */
-  clientSecretAuth?: ClientSecretAuth | undefined;
-  /** Configuration for when the input is already an ID-JAG. */
-  idJagInput?: GeminiEnterpriseAuthProviderParams | undefined;
-  /** Configuration when using Workforce Identity Federation as the issuer. */
-  workforceIdentityFederation?: GeminiEnterpriseAuthProviderParams | undefined;
-  /** Configuration for when the input is an ID token. */
-  idTokenInput?: IdTokenProcessingConfig | undefined;
-  /** Configuration when using Google Accounts as the issuer. */
-  googleAccount?: GeminiEnterpriseAuthProviderParams | undefined;
   /** Optional. Additional parameters to be passed to the token endpoint. */
   additionalParameters?: StringMap | undefined;
   /** Option 2: Authenticate using a standard `client_id` and a Client Assertion JWT. */
   clientAssertionJwtAuth?: ClientAssertionJwtAuth | undefined;
+  /** Configuration when using Google Accounts as the issuer. */
+  googleAccount?: GeminiEnterpriseAuthProviderParams | undefined;
+  /** Configuration for when the input is an ID token. */
+  idTokenInput?: IdTokenProcessingConfig | undefined;
+  /** Configuration for when the input is already an ID-JAG. */
+  idJagInput?: GeminiEnterpriseAuthProviderParams | undefined;
+  /** Configuration when using Workforce Identity Federation as the issuer. */
+  workforceIdentityFederation?: GeminiEnterpriseAuthProviderParams | undefined;
+  /** Option 1: Authenticate using a standard `client_id` and `client_secret`. */
+  clientSecretAuth?: ClientSecretAuth | undefined;
   /** Configuration when using a custom or third-party authorization server as the issuer. */
   customIssuer?: CustomIssuer | undefined;
 }
-/** Configuration for 2-legged OAuth (2LO) authentication. */
-export interface TwoLeggedOAuth {
-  /** Optional. The client ID of the OAuth client. */
-  clientId?: string | undefined;
-  /** Optional. The token endpoint of the OAuth client. */
-  tokenUrl?: string | undefined;
-  /** Optional. Input only. The client secret of the OAuth client. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type DocumentMapList = Array<DocumentMap>;
-/** Configuration parameters for the Connector Reference auth provider. */
-export interface ConnectorReferenceAuthProvider {
-  /** Required. The name of the referenced connector. */
-  connector?: string | undefined;
-  /** Optional. Rich Authorization Requests (RFC 9396) detailing targeted OAuth resources/scopes, formatted as a JSON array of JSON objects. */
-  authorizationDetails?: DocumentMapList | undefined;
-}
 /** Required. Parameters specific to the auth provider type. */
 export interface AuthProviderTypeParams {
-  /** Parameters for Gemini Enterprise authentication. */
-  geAuthProvider?: GeminiEnterpriseAuthProviderParams | undefined;
-  /** Parameters for 3-legged OAuth (3LO) authentication. */
-  threeLeggedOauth?: ThreeLeggedOAuth | undefined;
   /** Parameters for API key authentication. */
   apiKey?: ApiKeyParams | undefined;
-  /** Parameters for Cross-App Access authentication. */
-  xaaAuthProvider?: CrossAppAccessAuthProvider | undefined;
+  /** Parameters for Gemini Enterprise authentication. */
+  geAuthProvider?: GeminiEnterpriseAuthProviderParams | undefined;
   /** Parameters for 2-legged OAuth (2LO) authentication. */
   twoLeggedOauth?: TwoLeggedOAuth | undefined;
   /** Parameters for Connector Reference authentication. */
   connectorReferenceAuthProvider?: ConnectorReferenceAuthProvider | undefined;
+  /** Parameters for 3-legged OAuth (3LO) authentication. */
+  threeLeggedOauth?: ThreeLeggedOAuth | undefined;
+  /** Parameters for Cross-App Access authentication. */
+  xaaAuthProvider?: CrossAppAccessAuthProvider | undefined;
 }
+export type StringList = Array<string>;
+export type AuthProviderStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
 /** Represents an auth provider. */
 export interface AuthProvider {
-  /** Optional. Labels as key-value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. List of scopes that are blocked from being requested for this auth provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200. */
-  blockedScopes?: StringList | undefined;
-  /** Output only. The update timestamp. */
-  updateTime?: string | undefined;
-  /** Optional. List of scopes that are allowed to be requested for this auth provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200. */
-  allowedScopes?: StringList | undefined;
-  /** Output only. The time when the auth provider will expire. */
-  expireTime?: string | undefined;
-  /** Output only. The state of the auth provider. */
-  state?: AuthProviderStateEnum | (string & {}) | undefined;
-  /** Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} */
-  name?: string | undefined;
-  /** Optional. Input only. Identifiers for the agents that will use this auth provider, starting with `principal://`. For example: `principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}` */
-  workloadIds?: StringList | undefined;
-  /** Output only. The creation timestamp. */
-  createTime?: string | undefined;
-  /** Output only. Set to `true` if the auth provider is deleted. */
-  deleted?: boolean | undefined;
-  /** Optional. Description of the resource. Must be less than 256 characters. */
-  description?: string | undefined;
   /** Required. Parameters specific to the auth provider type. */
   authProviderTypeParams?: AuthProviderTypeParams | undefined;
+  /** Optional. List of scopes that are blocked from being requested for this auth provider. If a scope appears in this list, it will not be requested, even if it also appears in `allowed_scopes`. `blocked_scopes` takes precedence over `allowed_scopes`. The number of blocked scopes is limited to 200. */
+  blockedScopes?: StringList | undefined;
+  /** Optional. Input only. Identifiers for the agents that will use this auth provider, starting with `principal://`. For example: `principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}` */
+  workloadIds?: StringList | undefined;
+  /** Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} */
+  name?: string | undefined;
+  /** Output only. The update timestamp. */
+  updateTime?: string | undefined;
+  /** Output only. The time when the auth provider will expire. */
+  expireTime?: string | undefined;
+  /** Optional. Description of the resource. Must be less than 256 characters. */
+  description?: string | undefined;
+  /** Optional. List of scopes that are allowed to be requested for this auth provider. If this list is non-empty, only scopes within this list may be requested. If this list is empty, all scopes may be requested. Scopes appearing in `blocked_scopes` are disallowed even if they appear in `allowed_scopes`. The number of allowed scopes is limited to 200. */
+  allowedScopes?: StringList | undefined;
+  /** Output only. The state of the auth provider. */
+  state?: AuthProviderStateEnum | (string & {}) | undefined;
+  /** Output only. The creation timestamp. */
+  createTime?: string | undefined;
+  /** Optional. Labels as key-value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. Set to `true` if the auth provider is deleted. */
+  deleted?: boolean | undefined;
 }
 export interface CreateProjectsLocationsAuthProvidersRequest extends AuthProvider {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The parent resource where the auth provider is created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Required. The ID to use for the auth provider, which will become the final segment of the auth provider's resource name. This value should be 1-63 characters, and valid characters are /a-z-/. The first character must be a lowercase letter, and the last character must be a lowercase letter or a number. */
   authProviderId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAuthProvidersRequest {
   /** Required. The resource name of the auth provider. */
@@ -243,10 +243,10 @@ export interface DeleteProjectsLocationsAuthProvidersRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsAuthProvidersAuthorizationsRequest {
-  /** Required. The resource name of the authorization to delete. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}/authorizations/{authorization} */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The resource name of the authorization to delete. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}/authorizations/{authorization} */
+  name: string;
 }
 /** Request message for `DisableAuthProvider`. */
 export interface DisableAuthProviderRequest {
@@ -264,21 +264,21 @@ export interface EnableProjectsLocationsAuthProvidersRequest extends DisableAuth
   name: string;
 }
 export interface GetIamPolicyProjectsLocationsAuthProvidersRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -297,10 +297,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -313,14 +313,14 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsAuthProvidersAuthorizationsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -336,14 +336,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsAccessSummariesRequest {
   /** Required. The resource name of the access summary. */
@@ -359,28 +359,28 @@ export type AccessSummaryAuthProviderTypeEnum =
   | "AUTH_PROVIDER_TYPE_CONNECTOR_REFERENCE";
 /** Represents an access summary. */
 export interface AccessSummary {
-  /** Output only. The first time this user interacted with this workload, rounded to the previous hour. */
-  firstAccessTime?: string | undefined;
-  /** Output only. The user ID provided by the workload application for this user. Not verified by Google. */
-  userId?: string | undefined;
-  /** Output only. The auth provider that this access summary is associated with. */
-  authProvider?: string | undefined;
-  /** Output only. The most recent time this user interacted with this workload, rounded to the previous hour. */
-  lastAccessTime?: string | undefined;
-  /** Output only. All scopes that have been used by this user with this workload. The number of scopes is limited to 200. */
-  scopes?: StringList | undefined;
-  /** Output only. The identity bound to the workload that this user interacted with to produce this access summary. Typically an agentic SPIFFE ID. */
-  workloadId?: string | undefined;
-  /** Output only. The URL of the authentication server that was accessed. */
-  tokenUrl?: string | undefined;
-  /** Optional. Labels as key-value pairs. */
-  labels?: StringMap | undefined;
   /** Output only. The time when this access summary is permanently deleted. */
   purgeTime?: string | undefined;
+  /** Output only. The user ID provided by the workload application for this user. Not verified by Google. */
+  userId?: string | undefined;
+  /** Output only. The most recent time this user interacted with this workload, rounded to the previous hour. */
+  lastAccessTime?: string | undefined;
   /** Output only. Identifier. The resource name of the access summary. */
   name?: string | undefined;
+  /** Output only. The first time this user interacted with this workload, rounded to the previous hour. */
+  firstAccessTime?: string | undefined;
+  /** Optional. Labels as key-value pairs. */
+  labels?: StringMap | undefined;
+  /** Output only. The URL of the authentication server that was accessed. */
+  tokenUrl?: string | undefined;
   /** Output only. The auth provider type used to create this access summary. */
   authProviderType?: AccessSummaryAuthProviderTypeEnum | undefined;
+  /** Output only. The auth provider that this access summary is associated with. */
+  authProvider?: string | undefined;
+  /** Output only. The identity bound to the workload that this user interacted with to produce this access summary. Typically an agentic SPIFFE ID. */
+  workloadId?: string | undefined;
+  /** Output only. All scopes that have been used by this user with this workload. The number of scopes is limited to 200. */
+  scopes?: StringList | undefined;
 }
 export interface GetProjectsLocationsAuthProvidersRequest {
   /** Required. The resource name of the auth provider. */
@@ -393,30 +393,30 @@ export interface GetProjectsLocationsAuthProvidersAuthorizationsRequest {
 export type AuthorizationStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "SUSPENDED";
 /** Represents an authorization. */
 export interface Authorization {
-  /** Output only. The client user ID provided by the client application for their end user. Not verified by Google. */
-  clientUserId?: string | undefined;
-  /** Output only. The scopes actually granted by the end user during the consent flow. */
-  scopes?: StringList | undefined;
-  /** Output only. The state of the authorization. */
-  state?: AuthorizationStateEnum | undefined;
   /** Output only. The update timestamp. */
   updateTime?: string | undefined;
   /** Identifier. The resource name of the authorization. */
   name?: string | undefined;
   /** Output only. The creation timestamp. */
   createTime?: string | undefined;
+  /** Output only. The state of the authorization. */
+  state?: AuthorizationStateEnum | undefined;
+  /** Output only. The scopes actually granted by the end user during the consent flow. */
+  scopes?: StringList | undefined;
+  /** Output only. The client user ID provided by the client application for their end user. Not verified by Google. */
+  clientUserId?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -429,110 +429,110 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsAccessSummariesRequest {
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Filter string to restrict the results. Currently supports filtering by `workload_id` or `auth_provider_name`. If no filter is provided, returns all access summaries for the requested project and location. Format: `workload_id=""` or `auth_provider_name=""` */
+  filter?: string | undefined;
+  /** Optional. This field is currently ignored. Defaults to ordering by (auth_provider_id, user_id) in ascending order. */
+  orderBy?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
   pageSize?: number | undefined;
   /** Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} */
   parent: string;
-  /** Optional. This field is currently ignored. Defaults to ordering by (auth_provider_id, user_id) in ascending order. */
-  orderBy?: string | undefined;
-  /** Optional. Filter string to restrict the results. Currently supports filtering by `workload_id` or `auth_provider_name`. If no filter is provided, returns all access summaries for the requested project and location. Format: `workload_id=""` or `auth_provider_name=""` */
-  filter?: string | undefined;
 }
 export type AccessSummaryList = Array<AccessSummary>;
 /** Response message for `ListAccessSummaries`. */
 export interface ListAccessSummariesResponse {
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of access summaries. */
   accessSummaries?: AccessSummaryList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAuthProvidersRequest {
+  /** Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} */
+  parent: string;
   /** Optional. Currently ignored. Defaults to ordering by auth_provider_id in ascending order. */
   orderBy?: string | undefined;
+  /** Optional. Deleted auth providers will be kept with a soft-delete for 30 days before being purged. If this field is set to `true`, deleted auth providers will also be returned. */
+  showDeleted?: boolean | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
   pageSize?: number | undefined;
   /** Optional. Filter results. This field is currently ignored. */
   filter?: string | undefined;
-  /** Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} */
-  parent: string;
-  /** Optional. Deleted auth providers will be kept with a soft-delete for 30 days before being purged. If this field is set to `true`, deleted auth providers will also be returned. */
-  showDeleted?: boolean | undefined;
   /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. */
   pageToken?: string | undefined;
 }
 export type AuthProviderList = Array<AuthProvider>;
 /** Response message for `ListAuthProviders`. */
 export interface ListAuthProvidersResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
-  /** The list of auth providers. */
-  authProviders?: AuthProviderList | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of auth providers. */
+  authProviders?: AuthProviderList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAuthProvidersAuthorizationsRequest {
-  /** Optional. This field is currently ignored. Defaults to ordering by authorization_id in ascending order. */
-  orderBy?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} */
   parent: string;
+  /** Optional. This field is currently ignored. Defaults to ordering by authorization_id in ascending order. */
+  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListAuthorizations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAuthorizations` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Filter string to restrict the results. Currently supports filtering by `client_user_id` only. Format: `client_user_id=""` */
   filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
-  pageSize?: number | undefined;
 }
 export type AuthorizationList = Array<Authorization>;
 /** Response message for `ListAuthorizations`. */
 export interface ListAuthorizationsResponse {
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** The list of authorizations. */
-  authorizations?: AuthorizationList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** The list of authorizations. */
+  authorizations?: AuthorizationList | undefined;
 }
 export interface PatchProjectsLocationsAuthProvidersRequest extends Omit<AuthProvider, "name"> {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the auth provider resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields present in the request will be overwritten. */
-  updateMask?: string | undefined;
   /** Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} */
   name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the auth provider resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields present in the request will be overwritten. */
+  updateMask?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface QueryProjectsLocationsAuthProvidersRequest {
   /** Required. The workload identifier to filter by. */
   workloadId?: string | undefined;
-  /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. A page token, received from a previous QueryAuthProviders call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to QueryAuthProviders must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
   pageSize?: number | undefined;
+  /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, the first page is returned. A page token, received from a previous QueryAuthProviders call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to QueryAuthProviders must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent resource where the search is performed. Format: projects/{project}/locations/{location} */
   parent: string;
 }
 /** Response message for `QueryAuthProviders`. */
 export interface QueryAuthProvidersResponse {
-  /** The unique list of auth provider resource names used by the workload. */
-  authProviderNames?: StringList | undefined;
   /** A token identifying a page of results the server should return. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The unique list of auth provider resource names used by the workload. */
+  authProviderNames?: StringList | undefined;
 }
 export interface QueryWorkloadsProjectsLocationsAuthProvidersRequest {
   /** Optional. A token, which can be sent as `page_token` to retrieve the next page. When paginating, all other parameters provided to `QueryWorkloads` must match the call that provided the page token. If this field is omitted, the first page is returned. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
-  pageSize?: number | undefined;
   /** Required. The name of the auth provider to query. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} */
   name: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. The maximum page size is 1000. */
+  pageSize?: number | undefined;
 }
 /** Response message for `QueryWorkloads`. */
 export interface QueryWorkloadsResponse {
-  /** The unique list of identifiers for the agents that used this auth provider, starting with `principal://`. */
-  workloadIds?: StringList | undefined;
   /** A token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The unique list of identifiers for the agents that used this auth provider, starting with `principal://`. */
+  workloadIds?: StringList | undefined;
 }
 /** Request message for `ResolveAuthorization`. */
 export interface ResolveAuthorizationRequest {
@@ -1210,10 +1210,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          metadata: S.optional(__S(432, __c27, 0)),
           labels: S.optional(__S(416, __c26, 0)),
+          metadata: S.optional(__S(432, __c27, 0)),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1239,17 +1239,17 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          firstAccessTime: S.optional(S.String),
-          userId: S.optional(S.String),
-          authProvider: S.optional(S.String),
-          lastAccessTime: S.optional(S.String),
-          scopes: S.optional(__S(464, __c29, 0)),
-          workloadId: S.optional(S.String),
-          tokenUrl: S.optional(S.String),
-          labels: S.optional(__S(416, __c26, 0)),
           purgeTime: S.optional(S.String),
+          userId: S.optional(S.String),
+          lastAccessTime: S.optional(S.String),
           name: S.optional(S.String),
+          firstAccessTime: S.optional(S.String),
+          labels: S.optional(__S(416, __c26, 0)),
+          tokenUrl: S.optional(S.String),
           authProviderType: S.optional(S.String),
+          authProvider: S.optional(S.String),
+          workloadId: S.optional(S.String),
+          scopes: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "AccessSummary" });
   }
@@ -1291,12 +1291,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientUserId: S.optional(S.String),
-          scopes: S.optional(__S(464, __c29, 0)),
-          state: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
+          state: S.optional(S.String),
+          scopes: S.optional(__S(464, __c29, 0)),
+          clientUserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Authorization" });
   }
@@ -1306,11 +1306,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(464, __c29, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1336,10 +1336,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1353,9 +1353,9 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(464, __c29, 0)),
           accessSummaries: S.optional(__S(145, __c9, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "ListAccessSummariesResponse" });
   }
@@ -1365,11 +1365,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1384,9 +1384,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          authProviders: S.optional(__S(161, __c10, 1)),
           unreachable: S.optional(__S(464, __c29, 0)),
+          authProviders: S.optional(__S(161, __c10, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAuthProvidersResponse" });
   }
@@ -1396,11 +1396,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1415,8 +1415,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(464, __c29, 0)),
-          authorizations: S.optional(__S(177, __c11, 1)),
           nextPageToken: S.optional(S.String),
+          authorizations: S.optional(__S(177, __c11, 1)),
         }),
       ).annotate({ identifier: "ListAuthorizationsResponse" });
   }
@@ -1428,9 +1428,9 @@ function __c12(j: number): any {
         S.Extend(
           __S(459, __c28, 11),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1448,8 +1448,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workloadId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1462,8 +1462,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          authProviderNames: S.optional(__S(464, __c29, 0)),
           nextPageToken: S.optional(S.String),
+          authProviderNames: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "QueryAuthProvidersResponse" });
   }
@@ -1474,8 +1474,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1487,8 +1487,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workloadIds: S.optional(__S(464, __c29, 0)),
           nextPageToken: S.optional(S.String),
+          workloadIds: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "QueryWorkloadsResponse" });
   }
@@ -1674,9 +1674,9 @@ function __c24(j: number): any {
         S.Extend(
           __S(459, __c28, 11),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             authProviderId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1713,105 +1713,105 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enablePkce: S.optional(S.Boolean),
-          defaultContinueUri: S.optional(S.String),
-          clientId: S.optional(S.String),
-          tokenUrl: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authorizationUrl: S.optional(S.String),
-          redirectUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ThreeLeggedOAuth" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ApiKeyParams" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
+          tokenUrl: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ClientSecretAuth" });
+      ).annotate({ identifier: "TwoLeggedOAuth" });
+    case 2:
+      return S.Array(__S(432, __c27, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          idJagAuthProvider: S.optional(S.String),
-          agentIdentityPool: S.optional(__S(400, __c25, 0)),
-          idJagAdditionalClaims: S.optional(__S(432, __c27, 0)),
+          authorizationDetails: S.optional(__S(450, __c28, 2)),
+          connector: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IdTokenProcessingConfig" });
+      ).annotate({ identifier: "ConnectorReferenceAuthProvider" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          tokenUrl: S.optional(S.String),
+          authorizationUrl: S.optional(S.String),
+          redirectUrl: S.optional(S.String),
+          defaultContinueUri: S.optional(S.String),
+          enablePkce: S.optional(S.Boolean),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ThreeLeggedOAuth" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientAssertionJwtAuth" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          tokenUrl: S.optional(S.String),
-          issuer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomIssuer" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clientSecretAuth: S.optional(__S(450, __c28, 2)),
-          idJagInput: S.optional(__S(400, __c25, 0)),
-          workforceIdentityFederation: S.optional(__S(400, __c25, 0)),
-          idTokenInput: S.optional(__S(451, __c28, 3)),
-          googleAccount: S.optional(__S(400, __c25, 0)),
-          additionalParameters: S.optional(__S(416, __c26, 0)),
-          clientAssertionJwtAuth: S.optional(__S(452, __c28, 4)),
-          customIssuer: S.optional(__S(453, __c28, 5)),
+          idJagAuthProvider: S.optional(S.String),
+          idJagAdditionalClaims: S.optional(__S(432, __c27, 0)),
+          agentIdentityPool: S.optional(__S(400, __c25, 0)),
         }),
-      ).annotate({ identifier: "CrossAppAccessAuthProvider" });
+      ).annotate({ identifier: "IdTokenProcessingConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
-          tokenUrl: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "TwoLeggedOAuth" });
+      ).annotate({ identifier: "ClientSecretAuth" });
     case 8:
-      return S.Array(__S(432, __c27, 0));
+      return S.suspend(() =>
+        S.Struct({
+          issuer: S.optional(S.String),
+          tokenUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomIssuer" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          connector: S.optional(S.String),
-          authorizationDetails: S.optional(__S(456, __c28, 8)),
+          additionalParameters: S.optional(__S(416, __c26, 0)),
+          clientAssertionJwtAuth: S.optional(__S(453, __c28, 5)),
+          googleAccount: S.optional(__S(400, __c25, 0)),
+          idTokenInput: S.optional(__S(454, __c28, 6)),
+          idJagInput: S.optional(__S(400, __c25, 0)),
+          workforceIdentityFederation: S.optional(__S(400, __c25, 0)),
+          clientSecretAuth: S.optional(__S(455, __c28, 7)),
+          customIssuer: S.optional(__S(456, __c28, 8)),
         }),
-      ).annotate({ identifier: "ConnectorReferenceAuthProvider" });
+      ).annotate({ identifier: "CrossAppAccessAuthProvider" });
     case 10:
       return S.suspend(() =>
         S.Struct({
+          apiKey: S.optional(__S(448, __c28, 0)),
           geAuthProvider: S.optional(__S(400, __c25, 0)),
-          threeLeggedOauth: S.optional(__S(448, __c28, 0)),
-          apiKey: S.optional(__S(449, __c28, 1)),
-          xaaAuthProvider: S.optional(__S(454, __c28, 6)),
-          twoLeggedOauth: S.optional(__S(455, __c28, 7)),
-          connectorReferenceAuthProvider: S.optional(__S(457, __c28, 9)),
+          twoLeggedOauth: S.optional(__S(449, __c28, 1)),
+          connectorReferenceAuthProvider: S.optional(__S(451, __c28, 3)),
+          threeLeggedOauth: S.optional(__S(452, __c28, 4)),
+          xaaAuthProvider: S.optional(__S(457, __c28, 9)),
         }),
       ).annotate({ identifier: "AuthProviderTypeParams" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(416, __c26, 0)),
-          blockedScopes: S.optional(__S(464, __c29, 0)),
-          updateTime: S.optional(S.String),
-          allowedScopes: S.optional(__S(464, __c29, 0)),
-          expireTime: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
-          workloadIds: S.optional(__S(464, __c29, 0)),
-          createTime: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-          description: S.optional(S.String),
           authProviderTypeParams: S.optional(__S(458, __c28, 10)),
+          blockedScopes: S.optional(__S(464, __c29, 0)),
+          workloadIds: S.optional(__S(464, __c29, 0)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          description: S.optional(S.String),
+          allowedScopes: S.optional(__S(464, __c29, 0)),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(416, __c26, 0)),
+          deleted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AuthProvider" });
   }
@@ -1844,8 +1844,8 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1909,8 +1909,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1926,10 +1926,10 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           location: S.optional(S.String),
-          description: S.optional(S.String),
           expression: S.optional(S.String),
+          description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -1945,8 +1945,8 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(464, __c29, 0)),
+          logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -1963,10 +1963,10 @@ function __c36(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           bindings: S.optional(__S(578, __c36, 2)),
-          version: S.optional(S.Number),
           auditConfigs: S.optional(__S(582, __c36, 6)),
+          version: S.optional(S.Number),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }

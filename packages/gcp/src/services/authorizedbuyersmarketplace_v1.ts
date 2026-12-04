@@ -109,34 +109,16 @@ export interface AcceptBuyersProposalsRequest extends AcceptProposalRequest {
   /** Name of the proposal. Format: `buyers/{accountId}/proposals/{proposalId}` */
   name: string;
 }
-export type ProposalDealTypeEnum =
-  | "DEAL_TYPE_UNSPECIFIED"
-  | "PREFERRED_DEAL"
-  | "PRIVATE_AUCTION"
-  | "PROGRAMMATIC_GUARANTEED";
 export type ProposalOriginatorRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
-/** Contains information on how a buyer or seller can be reached. */
-export interface Contact {
-  /** The display_name of the contact. */
-  displayName?: string | undefined;
-  /** Email address for the contact. */
-  email?: string | undefined;
-}
-export type ContactList = Array<Contact>;
-/** Buyers are allowed to store certain types of private data in a proposal. */
-export interface PrivateData {
-  /** A buyer specified reference ID. This can be queried in the list operations (max-length: 1024 unicode code units). */
-  referenceId?: string | undefined;
-}
 export type NoteCreatorRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
 /** A text note attached to the proposal to facilitate the communication between buyers and sellers. */
 export interface Note {
-  /** Output only. The role who created the note. */
-  creatorRole?: NoteCreatorRoleEnum | (string & {}) | undefined;
   /** The text of the note. Maximum length is 1024 characters. */
   note?: string | undefined;
   /** Output only. When this note was created. */
   createTime?: string | undefined;
+  /** Output only. The role who created the note. */
+  creatorRole?: NoteCreatorRoleEnum | (string & {}) | undefined;
 }
 export type NoteList = Array<Note>;
 export type ProposalStateEnum =
@@ -146,50 +128,68 @@ export type ProposalStateEnum =
   | "BUYER_ACCEPTANCE_REQUESTED"
   | "FINALIZED"
   | "TERMINATED";
+/** Buyers are allowed to store certain types of private data in a proposal. */
+export interface PrivateData {
+  /** A buyer specified reference ID. This can be queried in the list operations (max-length: 1024 unicode code units). */
+  referenceId?: string | undefined;
+}
+/** Contains information on how a buyer or seller can be reached. */
+export interface Contact {
+  /** The display_name of the contact. */
+  displayName?: string | undefined;
+  /** Email address for the contact. */
+  email?: string | undefined;
+}
+export type ContactList = Array<Contact>;
 export type ProposalLastUpdaterOrCommentorRoleEnum =
   | "BUYER_SELLER_ROLE_UNSPECIFIED"
   | "BUYER"
   | "SELLER";
+export type ProposalDealTypeEnum =
+  | "DEAL_TYPE_UNSPECIFIED"
+  | "PREFERRED_DEAL"
+  | "PRIVATE_AUCTION"
+  | "PROGRAMMATIC_GUARANTEED";
 /** Represents a proposal in the Marketplace. A proposal is the unit of negotiation between a seller and a buyer. */
 export interface Proposal {
-  /** Output only. Refers to a Client. Format: `buyers/{buyerAccountId}/clients/{clientAccountid}` */
-  client?: string | undefined;
-  /** Output only. True if the proposal was previously finalized and is now being renegotiated. */
-  isRenegotiating?: boolean | undefined;
-  /** Output only. Type of deal the proposal contains. */
-  dealType?: ProposalDealTypeEnum | (string & {}) | undefined;
-  /** Immutable. The name of the proposal serving as a unique identifier. Format: buyers/{accountId}/proposals/{proposalId} */
-  name?: string | undefined;
-  /** Output only. Indicates whether the buyer/seller created the proposal. */
-  originatorRole?: ProposalOriginatorRoleEnum | (string & {}) | undefined;
-  /** Output only. Contact information for the seller. */
-  sellerContacts?: ContactList | undefined;
   /** Output only. When the client field is populated, this field refers to the buyer who creates and manages the client buyer and gets billed on behalf of the client buyer; when the buyer field is populated, this field is the same value as buyer. Format : `buyers/{buyerAccountId}` */
   billedBuyer?: string | undefined;
-  /** Buyer private data (hidden from seller). */
-  buyerPrivateData?: PrivateData | undefined;
-  /** Output only. The time when the proposal was last revised. */
-  updateTime?: string | undefined;
-  /** Output only. The descriptive name for the proposal. Maximum length of 255 unicode characters is allowed. Control characters are not allowed. Buyers cannot update this field. Note: Not to be confused with name, which is a unique identifier of the proposal. */
-  displayName?: string | undefined;
-  /** Output only. Refers to a buyer in The Realtime-bidding API. Format: `buyers/{buyerAccountId}` */
-  buyer?: string | undefined;
+  /** Output only. Indicates whether the buyer/seller created the proposal. */
+  originatorRole?: ProposalOriginatorRoleEnum | (string & {}) | undefined;
   /** A list of notes from the buyer and the seller attached to this proposal. */
   notes?: NoteList | undefined;
   /** Output only. Indicates the state of the proposal. */
   state?: ProposalStateEnum | (string & {}) | undefined;
-  /** Output only. The role of the last user that either updated the proposal or left a comment. */
-  lastUpdaterOrCommentorRole?: ProposalLastUpdaterOrCommentorRoleEnum | (string & {}) | undefined;
-  /** Output only. The revision number for the proposal. Each update to the proposal or deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
-  /** Output only. The terms and conditions associated with this proposal. Accepting a proposal implies acceptance of this field. This is created by the seller, the buyer can only view it. */
-  termsAndConditions?: string | undefined;
-  /** Immutable. Reference to the seller on the proposal. Format: `buyers/{buyerAccountId}/publisherProfiles/{publisherProfileId}` Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
-  publisherProfile?: string | undefined;
+  /** Output only. Refers to a buyer in The Realtime-bidding API. Format: `buyers/{buyerAccountId}` */
+  buyer?: string | undefined;
   /** Whether pausing is allowed for the proposal. This is a negotiable term between buyers and publishers. */
   pausingConsented?: boolean | undefined;
+  /** Immutable. Reference to the seller on the proposal. Format: `buyers/{buyerAccountId}/publisherProfiles/{publisherProfileId}` Note: This field may be set only when creating the resource. Modifying this field while updating the resource will result in an error. */
+  publisherProfile?: string | undefined;
+  /** Buyer private data (hidden from seller). */
+  buyerPrivateData?: PrivateData | undefined;
+  /** Output only. Contact information for the seller. */
+  sellerContacts?: ContactList | undefined;
   /** Contact information for the buyer. */
   buyerContacts?: ContactList | undefined;
+  /** Output only. The time when the proposal was last revised. */
+  updateTime?: string | undefined;
+  /** Output only. Refers to a Client. Format: `buyers/{buyerAccountId}/clients/{clientAccountid}` */
+  client?: string | undefined;
+  /** Output only. The role of the last user that either updated the proposal or left a comment. */
+  lastUpdaterOrCommentorRole?: ProposalLastUpdaterOrCommentorRoleEnum | (string & {}) | undefined;
+  /** Output only. Type of deal the proposal contains. */
+  dealType?: ProposalDealTypeEnum | (string & {}) | undefined;
+  /** Output only. The terms and conditions associated with this proposal. Accepting a proposal implies acceptance of this field. This is created by the seller, the buyer can only view it. */
+  termsAndConditions?: string | undefined;
+  /** Output only. True if the proposal was previously finalized and is now being renegotiated. */
+  isRenegotiating?: boolean | undefined;
+  /** Immutable. The name of the proposal serving as a unique identifier. Format: buyers/{accountId}/proposals/{proposalId} */
+  name?: string | undefined;
+  /** Output only. The revision number for the proposal. Each update to the proposal or deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
+  proposalRevision?: string | undefined;
+  /** Output only. The descriptive name for the proposal. Maximum length of 255 unicode characters is allowed. Control characters are not allowed. Buyers cannot update this field. Note: Not to be confused with name, which is a unique identifier of the proposal. */
+  displayName?: string | undefined;
 }
 /** Request message for activating a client. */
 export interface ActivateClientRequest {}
@@ -207,18 +207,18 @@ export type ClientRoleEnum =
   | "CLIENT_DEAL_APPROVER";
 /** A client represents an agency, a brand, or an advertiser customer of the buyer. Based on the client's role, its client users will have varying levels of restricted access to the Marketplace and certain other sections of the Authorized Buyers UI. */
 export interface Client {
+  /** Output only. The resource name of the client. Format: `buyers/{accountId}/clients/{clientAccountId}` */
+  name?: string | undefined;
+  /** Output only. The state of the client. */
+  state?: ClientStateEnum | (string & {}) | undefined;
+  /** Required. The role assigned to the client. Each role implies a set of permissions granted to the client. */
+  role?: ClientRoleEnum | (string & {}) | undefined;
   /** Arbitrary unique identifier provided by the buyer. This field can be used to associate a client with an identifier in the namespace of the buyer, lookup clients by that identifier and verify whether an Authorized Buyers account of the client already exists. If present, must be unique across all the clients. */
   partnerClientId?: string | undefined;
   /** Whether the client will be visible to sellers. */
   sellerVisible?: boolean | undefined;
-  /** Output only. The state of the client. */
-  state?: ClientStateEnum | (string & {}) | undefined;
   /** Required. Display name shown to publishers. Must be unique for clients without partnerClientId specified. Maximum length of 255 characters is allowed. */
   displayName?: string | undefined;
-  /** Output only. The resource name of the client. Format: `buyers/{accountId}/clients/{clientAccountId}` */
-  name?: string | undefined;
-  /** Required. The role assigned to the client. Each role implies a set of permissions granted to the client. */
-  role?: ClientRoleEnum | (string & {}) | undefined;
 }
 /** Request message for activating a client user. */
 export type ActivateClientUserRequest = ActivateClientRequest;
@@ -231,12 +231,12 @@ export interface ActivateBuyersClientsUsersRequest {
 export type ClientUserStateEnum = "STATE_UNSPECIFIED" | "INVITED" | "ACTIVE" | "INACTIVE";
 /** A user of a client who has restricted access to the Marketplace and certain other sections of the Authorized Buyers UI based on the role granted to the associated client. */
 export interface ClientUser {
+  /** Required. The client user's email address that has to be unique across all users for the same client. */
+  email?: string | undefined;
   /** Output only. The resource name of the client user. Format: `buyers/{accountId}/clients/{clientAccountId}/users/{userId}` */
   name?: string | undefined;
   /** Output only. The state of the client user. */
   state?: ClientUserStateEnum | (string & {}) | undefined;
-  /** Required. The client user's email address that has to be unique across all users for the same client. */
-  email?: string | undefined;
 }
 /** Request message for adding creative to be used in the bidding process for the finalized deal. */
 export interface AddCreativeRequest {
@@ -247,23 +247,38 @@ export interface AddCreativeBuyersFinalizedDealsRequest extends AddCreativeReque
   /** Required. Name of the finalized deal in the format of: `buyers/{accountId}/finalizedDeals/{dealId}` */
   deal: string;
 }
-export type DealPausingInfoPauseRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
-/** Information related to deal pausing. */
-export interface DealPausingInfo {
-  /** The reason for the pausing of the deal; empty for active deals. */
-  pauseReason?: string | undefined;
-  /** Whether pausing is consented between buyer and seller for the deal. */
-  pausingConsented?: boolean | undefined;
-  /** The party that first paused the deal; unspecified for active deals. */
-  pauseRole?: DealPausingInfoPauseRoleEnum | undefined;
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
 }
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface TimeZone {
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
+export type PriceTypeEnum = "TYPE_UNSPECIFIED" | "CPM" | "CPD";
+/** Represents a price and a pricing type for a deal. */
+export interface Price {
+  /** The actual price with currency specified. */
+  amount?: Money | undefined;
+  /** The pricing type for the deal. */
+  type?: PriceTypeEnum | (string & {}) | undefined;
 }
+/** Pricing terms for Preferred Deals. */
+export interface PreferredDealTerms {
+  /** Fixed price for the deal. */
+  fixedPrice?: Price | undefined;
+}
+export type DealDealTypeEnum =
+  | "DEAL_TYPE_UNSPECIFIED"
+  | "PREFERRED_DEAL"
+  | "PRIVATE_AUCTION"
+  | "PROGRAMMATIC_GUARANTEED";
+export type StringList = Array<string>;
+export type CreativeRequirementsCreativePreApprovalPolicyEnum =
+  | "CREATIVE_PRE_APPROVAL_POLICY_UNSPECIFIED"
+  | "SELLER_PRE_APPROVAL_REQUIRED"
+  | "SELLER_PRE_APPROVAL_NOT_REQUIRED";
 export type CreativeRequirementsProgrammaticCreativeSourceEnum =
   | "PROGRAMMATIC_CREATIVE_SOURCE_UNSPECIFIED"
   | "ADVERTISER"
@@ -274,221 +289,79 @@ export type CreativeRequirementsSkippableAdTypeEnum =
   | "INSTREAM_SELECT"
   | "NOT_SKIPPABLE"
   | "ANY";
-export type CreativeRequirementsCreativeSafeFrameCompatibilityEnum =
-  | "CREATIVE_SAFE_FRAME_COMPATIBILITY_UNSPECIFIED"
-  | "COMPATIBLE"
-  | "INCOMPATIBLE";
-export type CreativeRequirementsCreativePreApprovalPolicyEnum =
-  | "CREATIVE_PRE_APPROVAL_POLICY_UNSPECIFIED"
-  | "SELLER_PRE_APPROVAL_REQUIRED"
-  | "SELLER_PRE_APPROVAL_NOT_REQUIRED";
 export type CreativeRequirementsCreativeFormatEnum =
   | "CREATIVE_FORMAT_UNSPECIFIED"
   | "DISPLAY"
   | "VIDEO"
   | "AUDIO";
+export type CreativeRequirementsCreativeSafeFrameCompatibilityEnum =
+  | "CREATIVE_SAFE_FRAME_COMPATIBILITY_UNSPECIFIED"
+  | "COMPATIBLE"
+  | "INCOMPATIBLE";
 /** Message captures data about the creatives in the deal. */
 export interface CreativeRequirements {
-  /** Output only. Specifies the creative source for programmatic deals. PUBLISHER means creative is provided by seller and ADVERTISER means creative is provided by the buyer. */
-  programmaticCreativeSource?:
-    | CreativeRequirementsProgrammaticCreativeSourceEnum
-    | (string & {})
-    | undefined;
-  /** Output only. The max duration of the video creative in milliseconds. only applicable for deals with video creatives. */
-  maxAdDurationMs?: string | undefined;
-  /** Output only. Skippable video ads allow viewers to skip ads after 5 seconds. Only applicable for deals with video creatives. */
-  skippableAdType?: CreativeRequirementsSkippableAdTypeEnum | (string & {}) | undefined;
-  /** Output only. Specifies whether the creative is safeFrame compatible. */
-  creativeSafeFrameCompatibility?:
-    | CreativeRequirementsCreativeSafeFrameCompatibilityEnum
-    | (string & {})
-    | undefined;
   /** Output only. Specifies the creative pre-approval policy. */
   creativePreApprovalPolicy?:
     | CreativeRequirementsCreativePreApprovalPolicyEnum
     | (string & {})
     | undefined;
+  /** Output only. Specifies the creative source for programmatic deals. PUBLISHER means creative is provided by seller and ADVERTISER means creative is provided by the buyer. */
+  programmaticCreativeSource?:
+    | CreativeRequirementsProgrammaticCreativeSourceEnum
+    | (string & {})
+    | undefined;
+  /** Output only. Skippable video ads allow viewers to skip ads after 5 seconds. Only applicable for deals with video creatives. */
+  skippableAdType?: CreativeRequirementsSkippableAdTypeEnum | (string & {}) | undefined;
   /** Output only. The format of the creative, only applicable for programmatic guaranteed and preferred deals. */
   creativeFormat?: CreativeRequirementsCreativeFormatEnum | (string & {}) | undefined;
-}
-export type DealBuyerPermissionTypeEnum =
-  | "BUYER_PERMISSION_TYPE_UNSPECIFIED"
-  | "NEGOTIATOR_ONLY"
-  | "BIDDER";
-export type PriceTypeEnum = "TYPE_UNSPECIFIED" | "CPM" | "CPD";
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-}
-/** Represents a price and a pricing type for a deal. */
-export interface Price {
-  /** The pricing type for the deal. */
-  type?: PriceTypeEnum | (string & {}) | undefined;
-  /** The actual price with currency specified. */
-  amount?: Money | undefined;
-}
-/** Pricing terms for Private Auctions. */
-export interface PrivateAuctionTerms {
-  /** The minimum price buyer has to bid to compete in the private auction. */
-  floorPrice?: Price | undefined;
-  /** Output only. True if open auction buyers are allowed to compete with invited buyers in this private auction. */
-  openAuctionAllowed?: boolean | undefined;
-}
-export type StringList = Array<string>;
-export type DealDealTypeEnum =
-  | "DEAL_TYPE_UNSPECIFIED"
-  | "PREFERRED_DEAL"
-  | "PRIVATE_AUCTION"
-  | "PROGRAMMATIC_GUARANTEED";
-export type DeliveryControlCompanionDeliveryTypeEnum =
-  | "COMPANION_DELIVERY_TYPE_UNSPECIFIED"
-  | "DELIVERY_OPTIONAL"
-  | "DELIVERY_AT_LEAST_ONE"
-  | "DELIVERY_ALL";
-export type DeliveryControlCreativeRotationTypeEnum =
-  | "CREATIVE_ROTATION_TYPE_UNSPECIFIED"
-  | "ROTATION_EVEN"
-  | "ROTATION_OPTIMIZED"
-  | "ROTATION_MANUAL"
-  | "ROTATION_SEQUENTIAL";
-export type FrequencyCapTimeUnitTypeEnum =
-  | "TIME_UNIT_TYPE_UNSPECIFIED"
-  | "MINUTE"
-  | "HOUR"
-  | "DAY"
-  | "WEEK"
-  | "MONTH"
-  | "LIFETIME"
-  | "POD"
-  | "STREAM";
-/** Message contains details about publisher-set frequency caps of the delivery. */
-export interface FrequencyCap {
-  /** The maximum number of impressions that can be served to a user within the specified time period. */
-  maxImpressions?: number | undefined;
-  /** The time unit. Along with num_time_units defines the amount of time over which impressions per user are counted and capped. */
-  timeUnitType?: FrequencyCapTimeUnitTypeEnum | (string & {}) | undefined;
-  /** The amount of time, in the units specified by time_unit_type. Defines the amount of time over which impressions per user are counted and capped. */
-  timeUnitsCount?: number | undefined;
-}
-export type FrequencyCapList = Array<FrequencyCap>;
-export type DeliveryControlDeliveryRateTypeEnum =
-  | "DELIVERY_RATE_TYPE_UNSPECIFIED"
-  | "EVENLY"
-  | "FRONT_LOADED"
-  | "AS_FAST_AS_POSSIBLE";
-export type DeliveryControlRoadblockingTypeEnum =
-  | "ROADBLOCKING_TYPE_UNSPECIFIED"
-  | "ONLY_ONE"
-  | "ONE_OR_MORE"
-  | "AS_MANY_AS_POSSIBLE"
-  | "ALL_ROADBLOCK"
-  | "CREATIVE_SET";
-/** Message contains details about how the deal will be paced. */
-export interface DeliveryControl {
-  /** Output only. Specifies roadblocking in a main companion lineitem. */
-  companionDeliveryType?: DeliveryControlCompanionDeliveryTypeEnum | (string & {}) | undefined;
-  /** Output only. Specifies strategy to use for selecting a creative when multiple creatives of the same size are available. */
-  creativeRotationType?: DeliveryControlCreativeRotationTypeEnum | (string & {}) | undefined;
-  /** Output only. Specifies any frequency caps. Cannot be filtered within ListDealsRequest. */
-  frequencyCap?: FrequencyCapList | undefined;
-  /** Output only. Specifies how the impression delivery will be paced. */
-  deliveryRateType?: DeliveryControlDeliveryRateTypeEnum | (string & {}) | undefined;
-  /** Output only. Specifies the roadblocking type in display creatives. */
-  roadblockingType?: DeliveryControlRoadblockingTypeEnum | (string & {}) | undefined;
-}
-/** Represents a list of targeted and excluded URLs (for example, google.com). For Private Auction Deals, URLs are either included or excluded. For Programmatic Guaranteed and Preferred Deals, this doesn't apply. */
-export interface UriTargeting {
-  /** A list of URLs to be excluded. */
-  excludedUris?: StringList | undefined;
-  /** A list of URLs to be included. */
-  targetedUris?: StringList | undefined;
-}
-/** Represents a list of targeted and excluded mobile application IDs that publishers own. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
-export interface FirstPartyMobileApplicationTargeting {
-  /** A list of application IDs to be included. */
-  targetedAppIds?: StringList | undefined;
-  /** A list of application IDs to be excluded. */
-  excludedAppIds?: StringList | undefined;
-}
-/** Mobile application targeting settings. */
-export interface MobileApplicationTargeting {
-  /** Publisher owned apps to be targeted or excluded by the publisher to display the ads in. */
-  firstPartyTargeting?: FirstPartyMobileApplicationTargeting | undefined;
-}
-/** Represents targeting about where the ads can appear, for example, certain sites or mobile applications. Different placement targeting types will be logically OR'ed. */
-export interface PlacementTargeting {
-  /** URLs to be included/excluded. */
-  uriTargeting?: UriTargeting | undefined;
-  /** Mobile application targeting information in a deal. This doesn't apply to Auction Packages. */
-  mobileApplicationTargeting?: MobileApplicationTargeting | undefined;
+  /** Output only. Specifies whether the creative is safeFrame compatible. */
+  creativeSafeFrameCompatibility?:
+    | CreativeRequirementsCreativeSafeFrameCompatibilityEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The max duration of the video creative in milliseconds. only applicable for deals with video creatives. */
+  maxAdDurationMs?: string | undefined;
 }
 /** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. This cannot be filtered using list filter syntax. */
 export interface CriteriaTargeting {
-  /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList | undefined;
   /** A list of numeric IDs to be excluded. */
   excludedCriteriaIds?: StringList | undefined;
+  /** A list of numeric IDs to be included. */
+  targetedCriteriaIds?: StringList | undefined;
+}
+/** Represents targeting information for operating systems. */
+export interface OperatingSystemTargeting {
+  /** IDs of operating system versions to be included/excluded. */
+  operatingSystemVersionCriteria?: CriteriaTargeting | undefined;
+  /** IDs of operating systems to be included/excluded. */
+  operatingSystemCriteria?: CriteriaTargeting | undefined;
+}
+/** Represents targeting about various types of technology. */
+export interface TechnologyTargeting {
+  /** IDs of device categories to be included/excluded. */
+  deviceCategoryTargeting?: CriteriaTargeting | undefined;
+  /** IDs of device capabilities to be included/excluded. */
+  deviceCapabilityTargeting?: CriteriaTargeting | undefined;
+  /** Operating system related targeting information. */
+  operatingSystemTargeting?: OperatingSystemTargeting | undefined;
 }
 export type AdSizeTypeEnum = "TYPE_UNSPECIFIED" | "PIXEL" | "INTERSTITIAL" | "NATIVE" | "FLUID";
 /** Represents size of a single ad slot, or a creative. */
 export interface AdSize {
+  /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
+  height?: string | undefined;
   /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
   width?: string | undefined;
   /** The type of the ad slot size. */
   type?: AdSizeTypeEnum | (string & {}) | undefined;
-  /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
 }
 export type AdSizeList = Array<AdSize>;
 /** Represents the size of an ad unit that can be targeted on a bid request. */
 export interface InventorySizeTargeting {
-  /** A list of inventory sizes to be excluded. */
-  excludedInventorySizes?: AdSizeList | undefined;
   /** A list of inventory sizes to be included. */
   targetedInventorySizes?: AdSizeList | undefined;
-}
-export type DayPartDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-}
-/** Defines targeting for a period of time on a specific week day. */
-export interface DayPart {
-  /** Day of week for the period. */
-  dayOfWeek?: DayPartDayOfWeekEnum | (string & {}) | undefined;
-  /** Hours in 24 hour time between 0 and 24, inclusive. Note: 24 is logically equivalent to 0, but is supported since in some cases there may need to be differentiation made between midnight on one day and midnight on the next day. Accepted values for minutes are [0, 15, 30, 45]. 0 is the only acceptable minute value for hour 24. Seconds and nanos are ignored. */
-  endTime?: TimeOfDay | undefined;
-  /** Hours in 24 hour time between 0 and 24, inclusive. Note: 24 is logically equivalent to 0, but is supported since in some cases there may need to be differentiation made between midnight on one day and midnight on the next day. Accepted values for minutes are [0, 15, 30, 45]. 0 is the only acceptable minute value for hour 24. Seconds and nanos are ignored. */
-  startTime?: TimeOfDay | undefined;
-}
-export type DayPartList = Array<DayPart>;
-export type DayPartTargetingTimeZoneTypeEnum = "TIME_ZONE_TYPE_UNSPECIFIED" | "SELLER" | "USER";
-/** Represents Daypart targeting. */
-export interface DayPartTargeting {
-  /** The targeted weekdays and times */
-  dayParts?: DayPartList | undefined;
-  /** The time zone type of the day parts */
-  timeZoneType?: DayPartTargetingTimeZoneTypeEnum | (string & {}) | undefined;
+  /** A list of inventory sizes to be excluded. */
+  excludedInventorySizes?: AdSizeList | undefined;
 }
 export type InventoryTypeTargetingInventoryTypesItemEnum =
   | "INVENTORY_TYPE_UNSPECIFIED"
@@ -526,44 +399,99 @@ export interface VideoTargeting {
   /** A list of video positions to be excluded. When this field is populated, the targeted_position_types field must be empty. */
   excludedPositionTypes?: VideoTargetingExcludedPositionTypesItemEnumList | undefined;
 }
-/** Represents targeting information for operating systems. */
-export interface OperatingSystemTargeting {
-  /** IDs of operating systems to be included/excluded. */
-  operatingSystemCriteria?: CriteriaTargeting | undefined;
-  /** IDs of operating system versions to be included/excluded. */
-  operatingSystemVersionCriteria?: CriteriaTargeting | undefined;
+/** Represents a list of targeted and excluded URLs (for example, google.com). For Private Auction Deals, URLs are either included or excluded. For Programmatic Guaranteed and Preferred Deals, this doesn't apply. */
+export interface UriTargeting {
+  /** A list of URLs to be excluded. */
+  excludedUris?: StringList | undefined;
+  /** A list of URLs to be included. */
+  targetedUris?: StringList | undefined;
 }
-/** Represents targeting about various types of technology. */
-export interface TechnologyTargeting {
-  /** IDs of device capabilities to be included/excluded. */
-  deviceCapabilityTargeting?: CriteriaTargeting | undefined;
-  /** IDs of device categories to be included/excluded. */
-  deviceCategoryTargeting?: CriteriaTargeting | undefined;
-  /** Operating system related targeting information. */
-  operatingSystemTargeting?: OperatingSystemTargeting | undefined;
+/** Represents a list of targeted and excluded mobile application IDs that publishers own. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
+export interface FirstPartyMobileApplicationTargeting {
+  /** A list of application IDs to be included. */
+  targetedAppIds?: StringList | undefined;
+  /** A list of application IDs to be excluded. */
+  excludedAppIds?: StringList | undefined;
+}
+/** Mobile application targeting settings. */
+export interface MobileApplicationTargeting {
+  /** Publisher owned apps to be targeted or excluded by the publisher to display the ads in. */
+  firstPartyTargeting?: FirstPartyMobileApplicationTargeting | undefined;
+}
+/** Represents targeting about where the ads can appear, for example, certain sites or mobile applications. Different placement targeting types will be logically OR'ed. */
+export interface PlacementTargeting {
+  /** URLs to be included/excluded. */
+  uriTargeting?: UriTargeting | undefined;
+  /** Mobile application targeting information in a deal. This doesn't apply to Auction Packages. */
+  mobileApplicationTargeting?: MobileApplicationTargeting | undefined;
+}
+export type DayPartDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+/** Defines targeting for a period of time on a specific week day. */
+export interface DayPart {
+  /** Day of week for the period. */
+  dayOfWeek?: DayPartDayOfWeekEnum | (string & {}) | undefined;
+  /** Hours in 24 hour time between 0 and 24, inclusive. Note: 24 is logically equivalent to 0, but is supported since in some cases there may need to be differentiation made between midnight on one day and midnight on the next day. Accepted values for minutes are [0, 15, 30, 45]. 0 is the only acceptable minute value for hour 24. Seconds and nanos are ignored. */
+  startTime?: TimeOfDay | undefined;
+  /** Hours in 24 hour time between 0 and 24, inclusive. Note: 24 is logically equivalent to 0, but is supported since in some cases there may need to be differentiation made between midnight on one day and midnight on the next day. Accepted values for minutes are [0, 15, 30, 45]. 0 is the only acceptable minute value for hour 24. Seconds and nanos are ignored. */
+  endTime?: TimeOfDay | undefined;
+}
+export type DayPartList = Array<DayPart>;
+export type DayPartTargetingTimeZoneTypeEnum = "TIME_ZONE_TYPE_UNSPECIFIED" | "SELLER" | "USER";
+/** Represents Daypart targeting. */
+export interface DayPartTargeting {
+  /** The targeted weekdays and times */
+  dayParts?: DayPartList | undefined;
+  /** The time zone type of the day parts */
+  timeZoneType?: DayPartTargetingTimeZoneTypeEnum | (string & {}) | undefined;
 }
 /** Targeting represents different criteria that can be used to target deals or auction packages. For example, they can choose to target inventory only if the user is in the US. Multiple types of targeting are always applied as a logical AND, unless noted otherwise. */
 export interface MarketplaceTargeting {
-  /** Output only. The sensitive content category label IDs excluded. Refer to this file https://storage.googleapis.com/adx-rtb-dictionaries/content-labels.txt for category IDs. */
-  excludedSensitiveCategoryIds?: StringList | undefined;
-  /** Output only. Placement targeting information, for example, URL, mobile applications. */
-  placementTargeting?: PlacementTargeting | undefined;
-  /** Output only. The verticals included or excluded as defined in https://developers.google.com/authorized-buyers/rtb/downloads/publisher-verticals */
-  verticalTargeting?: CriteriaTargeting | undefined;
+  /** Output only. Technology targeting information, for example, operating system, device category. */
+  technologyTargeting?: TechnologyTargeting | undefined;
   /** Buyer user list targeting information. User lists can be uploaded using https://developers.google.com/authorized-buyers/rtb/bulk-uploader. */
   userListTargeting?: CriteriaTargeting | undefined;
-  /** Output only. Geo criteria IDs to be included/excluded. */
-  geoTargeting?: CriteriaTargeting | undefined;
   /** Output only. Inventory sizes to be included/excluded. */
   inventorySizeTargeting?: InventorySizeTargeting | undefined;
-  /** Daypart targeting information. */
-  daypartTargeting?: DayPartTargeting | undefined;
   /** Output only. Inventory type targeting information. */
   inventoryTypeTargeting?: InventoryTypeTargeting | undefined;
   /** Output only. Video targeting information. */
   videoTargeting?: VideoTargeting | undefined;
-  /** Output only. Technology targeting information, for example, operating system, device category. */
-  technologyTargeting?: TechnologyTargeting | undefined;
+  /** Output only. The sensitive content category label IDs excluded. Refer to this file https://storage.googleapis.com/adx-rtb-dictionaries/content-labels.txt for category IDs. */
+  excludedSensitiveCategoryIds?: StringList | undefined;
+  /** Output only. Geo criteria IDs to be included/excluded. */
+  geoTargeting?: CriteriaTargeting | undefined;
+  /** Output only. Placement targeting information, for example, URL, mobile applications. */
+  placementTargeting?: PlacementTargeting | undefined;
+  /** Daypart targeting information. */
+  daypartTargeting?: DayPartTargeting | undefined;
+  /** Output only. The verticals included or excluded as defined in https://developers.google.com/authorized-buyers/rtb/downloads/publisher-verticals */
+  verticalTargeting?: CriteriaTargeting | undefined;
+}
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface TimeZone {
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
 }
 export type ProgrammaticGuaranteedTermsReservationTypeEnum =
   | "RESERVATION_TYPE_UNSPECIFIED"
@@ -571,85 +499,162 @@ export type ProgrammaticGuaranteedTermsReservationTypeEnum =
   | "SPONSORSHIP";
 /** Pricing terms for Programmatic Guaranteed Deals. */
 export interface ProgrammaticGuaranteedTerms {
-  /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
-  minimumDailyLooks?: string | undefined;
-  /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. Valid value is within range 0~100. */
-  percentShareOfVoice?: string | undefined;
   /** Count of guaranteed looks. For CPD deals, buyer changes to guaranteed_looks will be ignored. */
   guaranteedLooks?: string | undefined;
   /** The reservation type for a Programmatic Guaranteed deal. This indicates whether the number of impressions is fixed, or a percent of available impressions. If not specified, the default reservation type is STANDARD. */
   reservationType?: ProgrammaticGuaranteedTermsReservationTypeEnum | (string & {}) | undefined;
+  /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
+  minimumDailyLooks?: string | undefined;
   /** The lifetime impression cap for CPM Sponsorship deals. Deal will stop serving when cap is reached. */
   impressionCap?: string | undefined;
   /** Fixed price for the deal. */
   fixedPrice?: Price | undefined;
+  /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. Valid value is within range 0~100. */
+  percentShareOfVoice?: string | undefined;
 }
-/** Pricing terms for Preferred Deals. */
-export interface PreferredDealTerms {
-  /** Fixed price for the deal. */
-  fixedPrice?: Price | undefined;
+export type DealBuyerPermissionTypeEnum =
+  | "BUYER_PERMISSION_TYPE_UNSPECIFIED"
+  | "NEGOTIATOR_ONLY"
+  | "BIDDER";
+/** Pricing terms for Private Auctions. */
+export interface PrivateAuctionTerms {
+  /** The minimum price buyer has to bid to compete in the private auction. */
+  floorPrice?: Price | undefined;
+  /** Output only. True if open auction buyers are allowed to compete with invited buyers in this private auction. */
+  openAuctionAllowed?: boolean | undefined;
 }
 /** Represents a media planner account. */
 export interface MediaPlanner {
+  /** Identifier. The unique resource name of the media planner. Format: `mediaPlanners/{mediaPlannerAccountId}` Can be used to filter the response of the mediaPlanners.list method. */
+  name?: string | undefined;
+  /** Output only. The display name of the media planner. Can be used to filter the response of the mediaPlanners.list method. */
+  displayName?: string | undefined;
   /** Output only. The ancestor names of the media planner. Format: `mediaPlanners/{mediaPlannerAccountId}` Can be used to filter the response of the mediaPlanners.list method. */
   ancestorNames?: StringList | undefined;
   /** Output only. Account ID of the media planner. */
   accountId?: string | undefined;
-  /** Output only. The display name of the media planner. Can be used to filter the response of the mediaPlanners.list method. */
-  displayName?: string | undefined;
-  /** Identifier. The unique resource name of the media planner. Format: `mediaPlanners/{mediaPlannerAccountId}` Can be used to filter the response of the mediaPlanners.list method. */
-  name?: string | undefined;
+}
+export type DeliveryControlCompanionDeliveryTypeEnum =
+  | "COMPANION_DELIVERY_TYPE_UNSPECIFIED"
+  | "DELIVERY_OPTIONAL"
+  | "DELIVERY_AT_LEAST_ONE"
+  | "DELIVERY_ALL";
+export type DeliveryControlCreativeRotationTypeEnum =
+  | "CREATIVE_ROTATION_TYPE_UNSPECIFIED"
+  | "ROTATION_EVEN"
+  | "ROTATION_OPTIMIZED"
+  | "ROTATION_MANUAL"
+  | "ROTATION_SEQUENTIAL";
+export type DeliveryControlRoadblockingTypeEnum =
+  | "ROADBLOCKING_TYPE_UNSPECIFIED"
+  | "ONLY_ONE"
+  | "ONE_OR_MORE"
+  | "AS_MANY_AS_POSSIBLE"
+  | "ALL_ROADBLOCK"
+  | "CREATIVE_SET";
+export type FrequencyCapTimeUnitTypeEnum =
+  | "TIME_UNIT_TYPE_UNSPECIFIED"
+  | "MINUTE"
+  | "HOUR"
+  | "DAY"
+  | "WEEK"
+  | "MONTH"
+  | "LIFETIME"
+  | "POD"
+  | "STREAM";
+/** Message contains details about publisher-set frequency caps of the delivery. */
+export interface FrequencyCap {
+  /** The maximum number of impressions that can be served to a user within the specified time period. */
+  maxImpressions?: number | undefined;
+  /** The time unit. Along with num_time_units defines the amount of time over which impressions per user are counted and capped. */
+  timeUnitType?: FrequencyCapTimeUnitTypeEnum | (string & {}) | undefined;
+  /** The amount of time, in the units specified by time_unit_type. Defines the amount of time over which impressions per user are counted and capped. */
+  timeUnitsCount?: number | undefined;
+}
+export type FrequencyCapList = Array<FrequencyCap>;
+export type DeliveryControlDeliveryRateTypeEnum =
+  | "DELIVERY_RATE_TYPE_UNSPECIFIED"
+  | "EVENLY"
+  | "FRONT_LOADED"
+  | "AS_FAST_AS_POSSIBLE";
+/** Message contains details about how the deal will be paced. */
+export interface DeliveryControl {
+  /** Output only. Specifies roadblocking in a main companion lineitem. */
+  companionDeliveryType?: DeliveryControlCompanionDeliveryTypeEnum | (string & {}) | undefined;
+  /** Output only. Specifies strategy to use for selecting a creative when multiple creatives of the same size are available. */
+  creativeRotationType?: DeliveryControlCreativeRotationTypeEnum | (string & {}) | undefined;
+  /** Output only. Specifies the roadblocking type in display creatives. */
+  roadblockingType?: DeliveryControlRoadblockingTypeEnum | (string & {}) | undefined;
+  /** Output only. Specifies any frequency caps. Cannot be filtered within ListDealsRequest. */
+  frequencyCap?: FrequencyCapList | undefined;
+  /** Output only. Specifies how the impression delivery will be paced. */
+  deliveryRateType?: DeliveryControlDeliveryRateTypeEnum | (string & {}) | undefined;
 }
 /** A deal represents a segment of inventory for displaying ads that contains the terms and targeting information that is used for serving as well as the deal stats and status. Note: A proposal may contain multiple deals. */
 export interface Deal {
-  /** Output only. The revision number for the proposal and is the same value as proposal.proposal_revision. Each update to deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
-  /** Output only. Time zone of the seller used to mark the boundaries of a day for daypart targeting and CPD billing. */
-  sellerTimeZone?: TimeZone | undefined;
-  /** Output only. Metadata about the creatives of this deal. */
-  creativeRequirements?: CreativeRequirements | undefined;
-  /** Output only. The time of the deal creation. */
-  createTime?: string | undefined;
-  /** Output only. The buyer permission type of the deal. */
-  buyerPermissionType?: DealBuyerPermissionTypeEnum | (string & {}) | undefined;
-  /** The terms for private auction deals. */
-  privateAuctionTerms?: PrivateAuctionTerms | undefined;
-  /** Immutable. Reference to the seller on the deal. Format: `buyers/{buyerAccountId}/publisherProfiles/{publisherProfileId}` */
-  publisherProfile?: string | undefined;
-  /** Output only. If set, this field contains the list of DSP specific seat ids set by media planners that are eligible to transact on this deal. The seat ID is in the calling DSP's namespace. */
-  eligibleSeatIds?: StringList | undefined;
-  /** Output only. When the client field is populated, this field refers to the buyer who creates and manages the client buyer and gets billed on behalf of the client buyer; when the buyer field is populated, this field is the same value as buyer; when the deal belongs to a media planner account, this field will be empty. Format : `buyers/{buyerAccountId}` */
-  billedBuyer?: string | undefined;
-  /** Output only. Type of deal. */
-  dealType?: DealDealTypeEnum | (string & {}) | undefined;
-  /** Output only. Refers to a buyer in Real-time Bidding API's Buyer resource. Format: `buyers/{buyerAccountId}` */
-  buyer?: string | undefined;
-  /** Output only. Free text description for the deal terms. */
-  description?: string | undefined;
-  /** Output only. The time when the deal was last updated. */
-  updateTime?: string | undefined;
-  /** Proposed flight start time of the deal. This will generally be stored in the granularity of one second since deal serving starts at seconds boundary. Any time specified with more granularity (for example, in milliseconds) will be truncated towards the start of time in seconds. */
-  flightStartTime?: string | undefined;
-  /** Immutable. The unique identifier of the deal. Auto-generated by the server when a deal is created. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
-  name?: string | undefined;
-  /** Output only. Refers to a Client. Format: `buyers/{buyerAccountId}/clients/{clientAccountid}` */
-  client?: string | undefined;
-  /** Specified by buyers in request for proposal (RFP) to notify publisher the total estimated spend for the proposal. Publishers will receive this information and send back proposed deals accordingly. */
-  estimatedGrossSpend?: Money | undefined;
-  /** Output only. Specifies the pacing set by the publisher. */
-  deliveryControl?: DeliveryControl | undefined;
-  /** Specifies the subset of inventory targeted by the deal. Can be updated by the buyer before the deal is finalized. */
-  targeting?: MarketplaceTargeting | undefined;
-  /** The terms for programmatic guaranteed deals. */
-  programmaticGuaranteedTerms?: ProgrammaticGuaranteedTerms | undefined;
   /** Proposed flight end time of the deal. This will generally be stored in a granularity of a second. A value is not necessary for Private Auction deals. */
   flightEndTime?: string | undefined;
   /** Output only. The name of the deal. Maximum length of 255 unicode characters is allowed. Control characters are not allowed. Buyers cannot update this field. Note: Not to be confused with name, which is a unique identifier of the deal. */
   displayName?: string | undefined;
+  /** Output only. Refers to a buyer in Real-time Bidding API's Buyer resource. Format: `buyers/{buyerAccountId}` */
+  buyer?: string | undefined;
+  /** Specified by buyers in request for proposal (RFP) to notify publisher the total estimated spend for the proposal. Publishers will receive this information and send back proposed deals accordingly. */
+  estimatedGrossSpend?: Money | undefined;
   /** The terms for preferred deals. */
   preferredDealTerms?: PreferredDealTerms | undefined;
+  /** Immutable. The unique identifier of the deal. Auto-generated by the server when a deal is created. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
+  name?: string | undefined;
+  /** Immutable. Reference to the seller on the deal. Format: `buyers/{buyerAccountId}/publisherProfiles/{publisherProfileId}` */
+  publisherProfile?: string | undefined;
+  /** Proposed flight start time of the deal. This will generally be stored in the granularity of one second since deal serving starts at seconds boundary. Any time specified with more granularity (for example, in milliseconds) will be truncated towards the start of time in seconds. */
+  flightStartTime?: string | undefined;
+  /** Output only. Type of deal. */
+  dealType?: DealDealTypeEnum | (string & {}) | undefined;
+  /** Output only. The time when the deal was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. If set, this field contains the list of DSP specific seat ids set by media planners that are eligible to transact on this deal. The seat ID is in the calling DSP's namespace. */
+  eligibleSeatIds?: StringList | undefined;
+  /** Output only. The time of the deal creation. */
+  createTime?: string | undefined;
+  /** Output only. Metadata about the creatives of this deal. */
+  creativeRequirements?: CreativeRequirements | undefined;
+  /** Specifies the subset of inventory targeted by the deal. Can be updated by the buyer before the deal is finalized. */
+  targeting?: MarketplaceTargeting | undefined;
+  /** Output only. Time zone of the seller used to mark the boundaries of a day for daypart targeting and CPD billing. */
+  sellerTimeZone?: TimeZone | undefined;
+  /** The terms for programmatic guaranteed deals. */
+  programmaticGuaranteedTerms?: ProgrammaticGuaranteedTerms | undefined;
+  /** Output only. The revision number for the proposal and is the same value as proposal.proposal_revision. Each update to deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
+  proposalRevision?: string | undefined;
+  /** Output only. The buyer permission type of the deal. */
+  buyerPermissionType?: DealBuyerPermissionTypeEnum | (string & {}) | undefined;
+  /** The terms for private auction deals. */
+  privateAuctionTerms?: PrivateAuctionTerms | undefined;
   /** Output only. Refers to a buyer in Real-time Bidding API's Buyer resource. This field represents a media planner (For example, agency or big advertiser). */
   mediaPlanner?: MediaPlanner | undefined;
+  /** Output only. Free text description for the deal terms. */
+  description?: string | undefined;
+  /** Output only. Specifies the pacing set by the publisher. */
+  deliveryControl?: DeliveryControl | undefined;
+  /** Output only. When the client field is populated, this field refers to the buyer who creates and manages the client buyer and gets billed on behalf of the client buyer; when the buyer field is populated, this field is the same value as buyer; when the deal belongs to a media planner account, this field will be empty. Format : `buyers/{buyerAccountId}` */
+  billedBuyer?: string | undefined;
+  /** Output only. Refers to a Client. Format: `buyers/{buyerAccountId}/clients/{clientAccountid}` */
+  client?: string | undefined;
+}
+/** Real-time bidding metrics. For what each metric means refer to [Report metrics](https://support.google.com/adxbuyer/answer/6115195#report-metrics) */
+export interface RtbMetrics {
+  /** Ad impressions in last 7 days. */
+  adImpressions7Days?: string | undefined;
+  /** Must bid rate for current month. */
+  mustBidRateCurrentMonth?: number | undefined;
+  /** Bids in last 7 days. */
+  bids7Days?: string | undefined;
+  /** Bid requests in last 7 days. */
+  bidRequests7Days?: string | undefined;
+  /** Bid rate in last 7 days, calculated by (bids / bid requests). */
+  bidRate7Days?: number | undefined;
+  /** Filtered bid rate in last 7 days, calculated by (filtered bids / bids). */
+  filteredBidRate7Days?: number | undefined;
 }
 export type FinalizedDealDealServingStatusEnum =
   | "DEAL_SERVING_STATUS_UNSPECIFIED"
@@ -657,35 +662,30 @@ export type FinalizedDealDealServingStatusEnum =
   | "ENDED"
   | "PAUSED_BY_BUYER"
   | "PAUSED_BY_SELLER";
-/** Real-time bidding metrics. For what each metric means refer to [Report metrics](https://support.google.com/adxbuyer/answer/6115195#report-metrics) */
-export interface RtbMetrics {
-  /** Must bid rate for current month. */
-  mustBidRateCurrentMonth?: number | undefined;
-  /** Filtered bid rate in last 7 days, calculated by (filtered bids / bids). */
-  filteredBidRate7Days?: number | undefined;
-  /** Ad impressions in last 7 days. */
-  adImpressions7Days?: string | undefined;
-  /** Bid requests in last 7 days. */
-  bidRequests7Days?: string | undefined;
-  /** Bids in last 7 days. */
-  bids7Days?: string | undefined;
-  /** Bid rate in last 7 days, calculated by (bids / bid requests). */
-  bidRate7Days?: number | undefined;
+export type DealPausingInfoPauseRoleEnum = "BUYER_SELLER_ROLE_UNSPECIFIED" | "BUYER" | "SELLER";
+/** Information related to deal pausing. */
+export interface DealPausingInfo {
+  /** The reason for the pausing of the deal; empty for active deals. */
+  pauseReason?: string | undefined;
+  /** The party that first paused the deal; unspecified for active deals. */
+  pauseRole?: DealPausingInfoPauseRoleEnum | undefined;
+  /** Whether pausing is consented between buyer and seller for the deal. */
+  pausingConsented?: boolean | undefined;
 }
 /** A finalized deal is a snapshot of the deal when both buyer and seller accept the deal. The buyer or seller can update the deal after it's been finalized and renegotiate on the deal targeting, terms and other fields, while at the same time the finalized snapshot of the deal can still be retrieved using this API. The finalized deal contains a copy of the deal as it existed when most recently finalized, as well as fields related to deal serving such as pause/resume status, RTB metrics, and more. */
 export interface FinalizedDeal {
-  /** Information related to deal pausing for the deal. */
-  dealPausingInfo?: DealPausingInfo | undefined;
-  /** The resource name of the finalized deal. Format: `buyers/{accountId}/finalizedDeals/{finalizedDealId}` */
-  name?: string | undefined;
   /** A copy of the Deal made upon finalization. During renegotiation, this will reflect the last finalized deal before renegotiation was initiated. */
   deal?: Deal | undefined;
-  /** Serving status of the deal. */
-  dealServingStatus?: FinalizedDealDealServingStatusEnum | undefined;
   /** Real-time bidding metrics for this deal. */
   rtbMetrics?: RtbMetrics | undefined;
   /** Whether the Programmatic Guaranteed deal is ready for serving. */
   readyToServe?: boolean | undefined;
+  /** Serving status of the deal. */
+  dealServingStatus?: FinalizedDealDealServingStatusEnum | undefined;
+  /** The resource name of the finalized deal. Format: `buyers/{accountId}/finalizedDeals/{finalizedDealId}` */
+  name?: string | undefined;
+  /** Information related to deal pausing for the deal. */
+  dealPausingInfo?: DealPausingInfo | undefined;
 }
 /** Request to add a note. */
 export interface AddNoteRequest {
@@ -698,10 +698,10 @@ export interface AddNoteBuyersProposalsRequest extends AddNoteRequest {
 }
 /** Request message for updating the deal at the given revision number. */
 export interface UpdateDealRequest {
-  /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
-  updateMask?: string | undefined;
   /** Required. The deal to update. The deal's `name` field is used to identify the deal to be updated. Note: proposal_revision will have to be provided within the resource or else an error will be thrown. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
   deal?: Deal | undefined;
+  /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
+  updateMask?: string | undefined;
 }
 export type UpdateDealRequestList = Array<UpdateDealRequest>;
 /** Request message for batch updating deals. */
@@ -764,30 +764,30 @@ export interface GetBuyersAuctionPackagesRequest {
 export type MediaPlannerList = Array<MediaPlanner>;
 /** Defines a segment of inventory that buyer wants to buy. It's created by buyer and could be shared with multiple buyers. */
 export interface AuctionPackage {
-  /** Output only. Time the auction package was last updated. This value is only increased when this auction package is updated but never when a buyer subscribed. */
-  updateTime?: string | undefined;
-  /** Output only. The buyer that created this auction package. Format: `buyers/{buyerAccountId}` */
-  creator?: string | undefined;
-  /** The display_name assigned to the auction package. */
-  displayName?: string | undefined;
-  /** Output only. A description of the auction package. */
-  description?: string | undefined;
-  /** Output only. If set, this field identifies a seat that the media planner selected as the owner of this auction package. This is a seat ID in the DSP's namespace that was provided to the media planner. */
-  eligibleSeatIds?: StringList | undefined;
-  /** Immutable. The unique identifier for the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` The auction_package_id part of name is sent in the BidRequest to all RTB bidders and is returned as deal_id by the bidder in the BidResponse. */
-  name?: string | undefined;
-  /** Output only. The list of buyers that are subscribed to the AuctionPackage. This field is only populated when calling as a bidder. Format: `buyers/{buyerAccountId}` */
-  subscribedBuyers?: StringList | undefined;
-  /** Output only. When calling as a buyer, the list of clients of the current buyer that are subscribed to the AuctionPackage. When calling as a bidder, the list of clients that are subscribed to the AuctionPackage owned by the bidder or its buyers. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}` */
-  subscribedClients?: StringList | undefined;
   /** Output only. The list of media planners that are subscribed to the AuctionPackage. This field is only populated when calling as a bidder. */
   subscribedMediaPlanners?: MediaPlannerList | undefined;
+  /** Immutable. The unique identifier for the auction package. Format: `buyers/{accountId}/auctionPackages/{auctionPackageId}` The auction_package_id part of name is sent in the BidRequest to all RTB bidders and is returned as deal_id by the bidder in the BidResponse. */
+  name?: string | undefined;
+  /** The display_name assigned to the auction package. */
+  displayName?: string | undefined;
   /** Output only. The minimum price a buyer has to bid to compete in this auction package. If this is field is not populated, there is no floor price. */
   floorPriceCpm?: Money | undefined;
   /** Output only. If set, this field contains the DSP specific seat id set by the media planner account that is considered the owner of this deal. The seat ID is in the calling DSP's namespace. */
   dealOwnerSeatId?: string | undefined;
+  /** Output only. When calling as a buyer, the list of clients of the current buyer that are subscribed to the AuctionPackage. When calling as a bidder, the list of clients that are subscribed to the AuctionPackage owned by the bidder or its buyers. Format: `buyers/{buyerAccountId}/clients/{clientAccountId}` */
+  subscribedClients?: StringList | undefined;
+  /** Output only. Time the auction package was last updated. This value is only increased when this auction package is updated but never when a buyer subscribed. */
+  updateTime?: string | undefined;
+  /** Output only. A description of the auction package. */
+  description?: string | undefined;
   /** Output only. Time the auction package was created. */
   createTime?: string | undefined;
+  /** Output only. The buyer that created this auction package. Format: `buyers/{buyerAccountId}` */
+  creator?: string | undefined;
+  /** Output only. If set, this field identifies a seat that the media planner selected as the owner of this auction package. This is a seat ID in the DSP's namespace that was provided to the media planner. */
+  eligibleSeatIds?: StringList | undefined;
+  /** Output only. The list of buyers that are subscribed to the AuctionPackage. This field is only populated when calling as a bidder. Format: `buyers/{buyerAccountId}` */
+  subscribedBuyers?: StringList | undefined;
 }
 export interface GetBuyersClientsRequest {
   /** Required. Format: `buyers/{accountId}/clients/{clientAccountId}` */
@@ -830,56 +830,56 @@ export type PublisherProfileMobileApplicationAppStoreEnum =
   | "LG_TV";
 /** A mobile application that contains a external app ID, name, and app store. */
 export interface PublisherProfileMobileApplication {
-  /** The name of the app. */
-  name?: string | undefined;
   /** The app store the app belongs to. Can be used to filter the response of the publisherProfiles.list method. */
   appStore?: PublisherProfileMobileApplicationAppStoreEnum | undefined;
+  /** The name of the app. */
+  name?: string | undefined;
   /** The external ID for the app from its app store. Can be used to filter the response of the publisherProfiles.list method. */
   externalAppId?: string | undefined;
 }
 export type PublisherProfileMobileApplicationList = Array<PublisherProfileMobileApplication>;
 /** The values in the publisher profile are supplied by the publisher. All fields are not filterable unless stated otherwise. */
 export interface PublisherProfile {
-  /** Indicates if this profile is the parent profile of the seller. A parent profile represents all the inventory from the seller, as opposed to child profile that is created to brand a portion of inventory. One seller has only one parent publisher profile, and can have multiple child profiles. See https://support.google.com/admanager/answer/6035806 for details. Can be used to filter the response of the publisherProfiles.list method by setting the filter to "is_parent: true". */
-  isParent?: boolean | undefined;
-  /** Contact information for programmatic deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
-  programmaticDealsContact?: string | undefined;
-  /** Contact information for direct reservation deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
-  directDealsContact?: string | undefined;
-  /** Display name of the publisher profile. Can be used to filter the response of the publisherProfiles.list method. */
-  displayName?: string | undefined;
-  /** The list of apps represented in this publisher profile. Empty if this is a parent profile. */
-  mobileApps?: PublisherProfileMobileApplicationList | undefined;
-  /** URL to a sample content page. */
-  samplePageUrl?: string | undefined;
   /** Statement explaining what's unique about publisher's business, and why buyers should partner with the publisher. */
   pitchStatement?: string | undefined;
-  /** A unique identifying code for the seller. This value is the same for all of the seller's parent and child publisher profiles. Can be used to filter the response of the publisherProfiles.list method. */
-  publisherCode?: string | undefined;
   /** Up to three key metrics and rankings. For example, "#1 Mobile News Site for 20 Straight Months". */
   topHeadlines?: StringList | undefined;
-  /** A Google public URL to the logo for this publisher profile. The logo is stored as a PNG, JPG, or GIF image. */
-  logoUrl?: string | undefined;
-  /** URL to additional marketing and sales materials. */
-  mediaKitUrl?: string | undefined;
   /** Name of the publisher profile. Format: `buyers/{buyer}/publisherProfiles/{publisher_profile}` */
   name?: string | undefined;
-  /** The list of domains represented in this publisher profile. Empty if this is a parent profile. These are top private domains, meaning that these will not contain a string like "photos.google.co.uk/123", but will instead contain "google.co.uk". Can be used to filter the response of the publisherProfiles.list method. */
-  domains?: StringList | undefined;
+  /** The list of apps represented in this publisher profile. Empty if this is a parent profile. */
+  mobileApps?: PublisherProfileMobileApplicationList | undefined;
+  /** A unique identifying code for the seller. This value is the same for all of the seller's parent and child publisher profiles. Can be used to filter the response of the publisherProfiles.list method. */
+  publisherCode?: string | undefined;
+  /** Contact information for programmatic deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
+  programmaticDealsContact?: string | undefined;
   /** Overview of the publisher. */
   overview?: string | undefined;
+  /** Indicates if this profile is the parent profile of the seller. A parent profile represents all the inventory from the seller, as opposed to child profile that is created to brand a portion of inventory. One seller has only one parent publisher profile, and can have multiple child profiles. See https://support.google.com/admanager/answer/6035806 for details. Can be used to filter the response of the publisherProfiles.list method by setting the filter to "is_parent: true". */
+  isParent?: boolean | undefined;
+  /** A Google public URL to the logo for this publisher profile. The logo is stored as a PNG, JPG, or GIF image. */
+  logoUrl?: string | undefined;
+  /** Display name of the publisher profile. Can be used to filter the response of the publisherProfiles.list method. */
+  displayName?: string | undefined;
+  /** URL to a sample content page. */
+  samplePageUrl?: string | undefined;
+  /** URL to additional marketing and sales materials. */
+  mediaKitUrl?: string | undefined;
+  /** Contact information for direct reservation deals. This is free text entered by the publisher and may include information like names, phone numbers and email addresses. */
+  directDealsContact?: string | undefined;
+  /** The list of domains represented in this publisher profile. Empty if this is a parent profile. These are top private domains, meaning that these will not contain a string like "photos.google.co.uk/123", but will instead contain "google.co.uk". Can be used to filter the response of the publisherProfiles.list method. */
+  domains?: StringList | undefined;
   /** Description on the publisher's audience. */
   audienceDescription?: string | undefined;
 }
 export interface ListBiddersAuctionPackagesRequest {
-  /** Requested page size. The server may return fewer results than requested. Max allowed page size is 500. */
-  pageSize?: number | undefined;
   /** Optional. Optional query string using the [Cloud API list filtering syntax](/authorized-buyers/apis/guides/list-filters). Only supported when parent is bidder. Supported columns for filtering are: * displayName * createTime * updateTime * eligibleSeatIds */
   filter?: string | undefined;
-  /** Optional. An optional query string to sort auction packages using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Only supported when parent is bidder. Supported columns for sorting are: * displayName * createTime * updateTime */
-  orderBy?: string | undefined;
   /** The page token as returned. ListAuctionPackagesResponse.nextPageToken */
   pageToken?: string | undefined;
+  /** Requested page size. The server may return fewer results than requested. Max allowed page size is 500. */
+  pageSize?: number | undefined;
+  /** Optional. An optional query string to sort auction packages using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Only supported when parent is bidder. Supported columns for sorting are: * displayName * createTime * updateTime */
+  orderBy?: string | undefined;
   /** Required. Name of the parent buyer that can access the auction package. Format: `buyers/{accountId}`. When used with a bidder account, the auction packages that the bidder, its media planners, its buyers and clients are subscribed to will be listed, in the format `bidders/{accountId}`. */
   parent: string;
 }
@@ -892,16 +892,16 @@ export interface ListAuctionPackagesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBiddersFinalizedDealsRequest {
-  /** Optional query string using the [Cloud API list filtering syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported columns for filtering are: * deal.displayName * deal.dealType * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * deal.eligibleSeatIds * dealServingStatus * readyToServe */
-  filter?: string | undefined;
-  /** An optional query string to sort finalized deals using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Supported columns for sorting are: * deal.displayName * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * rtbMetrics.bidRequests7Days * rtbMetrics.bids7Days * rtbMetrics.adImpressions7Days * rtbMetrics.bidRate7Days * rtbMetrics.filteredBidRate7Days * rtbMetrics.mustBidRateCurrentMonth */
-  orderBy?: string | undefined;
-  /** The page token as returned from ListFinalizedDealsResponse. */
-  pageToken?: string | undefined;
-  /** Required. The buyer to list the finalized deals for, in the format: `buyers/{accountId}`. When used to list finalized deals for a bidder, its buyers and clients, in the format `bidders/{accountId}`. */
-  parent: string;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
   pageSize?: number | undefined;
+  /** Required. The buyer to list the finalized deals for, in the format: `buyers/{accountId}`. When used to list finalized deals for a bidder, its buyers and clients, in the format `bidders/{accountId}`. */
+  parent: string;
+  /** Optional query string using the [Cloud API list filtering syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported columns for filtering are: * deal.displayName * deal.dealType * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * deal.eligibleSeatIds * dealServingStatus * readyToServe */
+  filter?: string | undefined;
+  /** The page token as returned from ListFinalizedDealsResponse. */
+  pageToken?: string | undefined;
+  /** An optional query string to sort finalized deals using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Supported columns for sorting are: * deal.displayName * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * rtbMetrics.bidRequests7Days * rtbMetrics.bids7Days * rtbMetrics.adImpressions7Days * rtbMetrics.bidRate7Days * rtbMetrics.filteredBidRate7Days * rtbMetrics.mustBidRateCurrentMonth */
+  orderBy?: string | undefined;
 }
 export type FinalizedDealList = Array<FinalizedDeal>;
 /** Response message for listing finalized deals. */
@@ -912,24 +912,24 @@ export interface ListFinalizedDealsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBuyersAuctionPackagesRequest {
-  /** The page token as returned. ListAuctionPackagesResponse.nextPageToken */
-  pageToken?: string | undefined;
-  /** Required. Name of the parent buyer that can access the auction package. Format: `buyers/{accountId}`. When used with a bidder account, the auction packages that the bidder, its media planners, its buyers and clients are subscribed to will be listed, in the format `bidders/{accountId}`. */
-  parent: string;
   /** Optional. An optional query string to sort auction packages using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Only supported when parent is bidder. Supported columns for sorting are: * displayName * createTime * updateTime */
   orderBy?: string | undefined;
   /** Optional. Optional query string using the [Cloud API list filtering syntax](/authorized-buyers/apis/guides/list-filters). Only supported when parent is bidder. Supported columns for filtering are: * displayName * createTime * updateTime * eligibleSeatIds */
   filter?: string | undefined;
+  /** Required. Name of the parent buyer that can access the auction package. Format: `buyers/{accountId}`. When used with a bidder account, the auction packages that the bidder, its media planners, its buyers and clients are subscribed to will be listed, in the format `bidders/{accountId}`. */
+  parent: string;
+  /** The page token as returned. ListAuctionPackagesResponse.nextPageToken */
+  pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. Max allowed page size is 500. */
   pageSize?: number | undefined;
 }
 export interface ListBuyersClientsRequest {
-  /** Required. The name of the buyer. Format: `buyers/{accountId}` */
-  parent: string;
   /** Query string using the [Filtering Syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported fields for filtering are: * partnerClientId Use this field to filter the clients by the partnerClientId. For example, if the partnerClientId of the client is "1234", the value of this field should be `partnerClientId = "1234"`, in order to get only the client whose partnerClientId is "1234" in the response. */
   filter?: string | undefined;
   /** Requested page size. If left blank, a default page size of 500 will be applied. */
   pageSize?: number | undefined;
+  /** Required. The name of the buyer. Format: `buyers/{accountId}` */
+  parent: string;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListClientsResponse.nextPageToken returned from the previous call to the list method. */
   pageToken?: string | undefined;
 }
@@ -952,48 +952,48 @@ export interface ListBuyersClientsUsersRequest {
 export type ClientUserList = Array<ClientUser>;
 /** Response message for the list method. */
 export interface ListClientUsersResponse {
-  /** A token to retrieve the next page of results. Pass this value in the ListClientUsersRequest.pageToken field in the subsequent call to the list method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The returned list of client users. */
   clientUsers?: ClientUserList | undefined;
+  /** A token to retrieve the next page of results. Pass this value in the ListClientUsersRequest.pageToken field in the subsequent call to the list method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBuyersFinalizedDealsRequest {
-  /** Required. The buyer to list the finalized deals for, in the format: `buyers/{accountId}`. When used to list finalized deals for a bidder, its buyers and clients, in the format `bidders/{accountId}`. */
-  parent: string;
-  /** An optional query string to sort finalized deals using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Supported columns for sorting are: * deal.displayName * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * rtbMetrics.bidRequests7Days * rtbMetrics.bids7Days * rtbMetrics.adImpressions7Days * rtbMetrics.bidRate7Days * rtbMetrics.filteredBidRate7Days * rtbMetrics.mustBidRateCurrentMonth */
-  orderBy?: string | undefined;
   /** Optional query string using the [Cloud API list filtering syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported columns for filtering are: * deal.displayName * deal.dealType * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * deal.eligibleSeatIds * dealServingStatus * readyToServe */
   filter?: string | undefined;
-  /** The page token as returned from ListFinalizedDealsResponse. */
-  pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
   pageSize?: number | undefined;
+  /** An optional query string to sort finalized deals using the [Cloud API sorting syntax](https://cloud.google.com/apis/design/design_patterns#sorting_order). If no sort order is specified, results will be returned in an arbitrary order. Supported columns for sorting are: * deal.displayName * deal.createTime * deal.updateTime * deal.flightStartTime * deal.flightEndTime * rtbMetrics.bidRequests7Days * rtbMetrics.bids7Days * rtbMetrics.adImpressions7Days * rtbMetrics.bidRate7Days * rtbMetrics.filteredBidRate7Days * rtbMetrics.mustBidRateCurrentMonth */
+  orderBy?: string | undefined;
+  /** The page token as returned from ListFinalizedDealsResponse. */
+  pageToken?: string | undefined;
+  /** Required. The buyer to list the finalized deals for, in the format: `buyers/{accountId}`. When used to list finalized deals for a bidder, its buyers and clients, in the format `bidders/{accountId}`. */
+  parent: string;
 }
 export interface ListBuyersProposalsRequest {
-  /** The page token as returned from ListProposalsResponse. */
-  pageToken?: string | undefined;
-  /** Required. Parent that owns the collection of proposals Format: `buyers/{accountId}` */
-  parent: string;
   /** Optional query string using the [Cloud API list filtering syntax](https://developers.google.com/authorized-buyers/apis/guides/list-filters) Supported columns for filtering are: * displayName * dealType * updateTime * state */
   filter?: string | undefined;
+  /** The page token as returned from ListProposalsResponse. */
+  pageToken?: string | undefined;
   /** Requested page size. The server may return fewer results than requested. If unspecified, the server will put a size of 500. */
   pageSize?: number | undefined;
+  /** Required. Parent that owns the collection of proposals Format: `buyers/{accountId}` */
+  parent: string;
 }
 export type ProposalList = Array<Proposal>;
 /** Response message for listing proposals. */
 export interface ListProposalsResponse {
-  /** The list of proposals. */
-  proposals?: ProposalList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of proposals. */
+  proposals?: ProposalList | undefined;
 }
 export interface ListBuyersProposalsDealsRequest {
+  /** Required. The name of the proposal containing the deals to retrieve. Format: buyers/{accountId}/proposals/{proposalId} */
+  parent: string;
   /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
   pageSize?: number | undefined;
   /** The page token as returned from ListDealsResponse. */
   pageToken?: string | undefined;
-  /** Required. The name of the proposal containing the deals to retrieve. Format: buyers/{accountId}/proposals/{proposalId} */
-  parent: string;
 }
 /** Response message for listing deals in a proposal. */
 export interface ListDealsResponse {
@@ -1003,28 +1003,28 @@ export interface ListDealsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListBuyersPublisherProfilesRequest {
-  /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
-  pageSize?: number | undefined;
   /** Required. Parent that owns the collection of publisher profiles Format: `buyers/{buyerId}` */
   parent: string;
   /** Optional query string using the [Cloud API list filtering] (https://developers.google.com/authorized-buyers/apis/guides/list-filters) syntax. */
   filter?: string | undefined;
+  /** Requested page size. The server may return fewer results than requested. If requested more than 500, the server will return 500 results per page. If unspecified, the server will pick a default page size of 100. */
+  pageSize?: number | undefined;
   /** The page token as returned from a previous ListPublisherProfilesResponse. */
   pageToken?: string | undefined;
 }
 export type PublisherProfileList = Array<PublisherProfile>;
 /** Response message for profiles visible to the buyer. */
 export interface ListPublisherProfilesResponse {
-  /** The list of matching publisher profiles. */
-  publisherProfiles?: PublisherProfileList | undefined;
   /** Token to fetch the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of matching publisher profiles. */
+  publisherProfiles?: PublisherProfileList | undefined;
 }
 export interface PatchBuyersClientsRequest extends Omit<Client, "name"> {
-  /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
-  updateMask?: string | undefined;
   /** Output only. The resource name of the client. Format: `buyers/{accountId}/clients/{clientAccountId}` */
   name: string;
+  /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
+  updateMask?: string | undefined;
 }
 export interface PatchBuyersProposalsRequest extends Omit<Proposal, "name"> {
   /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
@@ -1033,10 +1033,10 @@ export interface PatchBuyersProposalsRequest extends Omit<Proposal, "name"> {
   name: string;
 }
 export interface PatchBuyersProposalsDealsRequest extends Omit<Deal, "name"> {
-  /** Immutable. The unique identifier of the deal. Auto-generated by the server when a deal is created. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
-  name: string;
   /** List of fields to be updated. If empty or unspecified, the service will update all fields populated in the update request excluding the output only fields and primitive fields with default value. Note that explicit field mask is required in order to reset a primitive field back to its default value, for example, false for boolean fields, 0 for integer fields. A special field mask consisting of a single path "*" can be used to indicate full replacement(the equivalent of PUT method), updatable fields unset or unspecified in the input will be cleared or set to default value. Output only fields will be ignored regardless of the value of updateMask. */
   updateMask?: string | undefined;
+  /** Immutable. The unique identifier of the deal. Auto-generated by the server when a deal is created. Format: buyers/{accountId}/proposals/{proposalId}/deals/{dealId} */
+  name: string;
 }
 /** Request message for pausing a finalized deal. */
 export interface PauseFinalizedDealRequest {
@@ -1057,30 +1057,30 @@ export interface ResumeBuyersFinalizedDealsRequest {
 }
 /** Request to send an RFP. All fields in this request are proposed to publisher and subject to changes by publisher during later negotiation. */
 export interface SendRfpRequest {
-  /** Inventory sizes to be targeted. Only PIXEL inventory size type is supported. */
-  inventorySizeTargeting?: InventorySizeTargeting | undefined;
-  /** Geo criteria IDs to be targeted. Refer to Geo tables. */
-  geoTargeting?: CriteriaTargeting | undefined;
+  /** If the current buyer is sending the RFP on behalf of its client, use this field to specify the name of the client in the format: `buyers/{accountId}/clients/{clientAccountid}`. */
+  client?: string | undefined;
   /** A message that is sent to the publisher. Maximum length is 1024 characters. */
   note?: string | undefined;
-  /** The terms for programmatic guaranteed deals. */
-  programmaticGuaranteedTerms?: ProgrammaticGuaranteedTerms | undefined;
+  /** Specified by buyers in request for proposal (RFP) to notify publisher the total estimated spend for the proposal. Publishers will receive this information and send back proposed deals accordingly. */
+  estimatedGrossSpend?: Money | undefined;
+  /** Geo criteria IDs to be targeted. Refer to Geo tables. */
+  geoTargeting?: CriteriaTargeting | undefined;
+  /** Inventory sizes to be targeted. Only PIXEL inventory size type is supported. */
+  inventorySizeTargeting?: InventorySizeTargeting | undefined;
+  /** Required. The display name of the proposal being created by this RFP. */
+  displayName?: string | undefined;
+  /** The terms for preferred deals. */
+  preferredDealTerms?: PreferredDealTerms | undefined;
+  /** Required. Proposed flight end time of the RFP. A timestamp in RFC3339 UTC "Zulu" format. Note that the specified value will be truncated to a granularity of one second. */
+  flightEndTime?: string | undefined;
   /** Required. Proposed flight start time of the RFP. A timestamp in RFC3339 UTC "Zulu" format. Note that the specified value will be truncated to a granularity of one second. */
   flightStartTime?: string | undefined;
+  /** The terms for programmatic guaranteed deals. */
+  programmaticGuaranteedTerms?: ProgrammaticGuaranteedTerms | undefined;
   /** Required. The profile of the publisher who will receive this RFP in the format: `buyers/{accountId}/publisherProfiles/{publisherProfileId}`. */
   publisherProfile?: string | undefined;
   /** Contact information for the buyer. */
   buyerContacts?: ContactList | undefined;
-  /** Required. Proposed flight end time of the RFP. A timestamp in RFC3339 UTC "Zulu" format. Note that the specified value will be truncated to a granularity of one second. */
-  flightEndTime?: string | undefined;
-  /** Specified by buyers in request for proposal (RFP) to notify publisher the total estimated spend for the proposal. Publishers will receive this information and send back proposed deals accordingly. */
-  estimatedGrossSpend?: Money | undefined;
-  /** Required. The display name of the proposal being created by this RFP. */
-  displayName?: string | undefined;
-  /** If the current buyer is sending the RFP on behalf of its client, use this field to specify the name of the client in the format: `buyers/{accountId}/clients/{clientAccountid}`. */
-  client?: string | undefined;
-  /** The terms for preferred deals. */
-  preferredDealTerms?: PreferredDealTerms | undefined;
 }
 export interface SendRfpBuyersProposalsRequest extends SendRfpRequest {
   /** Required. The current buyer who is sending the RFP in the format: `buyers/{accountId}`. */
@@ -2086,8 +2086,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           deal: S.optional(__S(1716, __c53, 20)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateDealRequest" });
     case 1:
@@ -2255,18 +2255,18 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          creator: S.optional(S.String),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-          eligibleSeatIds: S.optional(__S(1568, __c49, 0)),
-          name: S.optional(S.String),
-          subscribedBuyers: S.optional(__S(1568, __c49, 0)),
-          subscribedClients: S.optional(__S(1568, __c49, 0)),
           subscribedMediaPlanners: S.optional(__S(288, __c9, 0)),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           floorPriceCpm: S.optional(__S(1600, __c50, 0)),
           dealOwnerSeatId: S.optional(S.String),
+          subscribedClients: S.optional(__S(1568, __c49, 0)),
+          updateTime: S.optional(S.String),
+          description: S.optional(S.String),
           createTime: S.optional(S.String),
+          creator: S.optional(S.String),
+          eligibleSeatIds: S.optional(__S(1568, __c49, 0)),
+          subscribedBuyers: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "AuctionPackage" });
   }
@@ -2372,8 +2372,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           appStore: S.optional(S.String),
+          name: S.optional(S.String),
           externalAppId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublisherProfileMobileApplication" });
@@ -2382,20 +2382,20 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isParent: S.optional(S.Boolean),
-          programmaticDealsContact: S.optional(S.String),
-          directDealsContact: S.optional(S.String),
-          displayName: S.optional(S.String),
-          mobileApps: S.optional(__S(513, __c16, 1)),
-          samplePageUrl: S.optional(S.String),
           pitchStatement: S.optional(S.String),
-          publisherCode: S.optional(S.String),
           topHeadlines: S.optional(__S(1568, __c49, 0)),
-          logoUrl: S.optional(S.String),
-          mediaKitUrl: S.optional(S.String),
           name: S.optional(S.String),
-          domains: S.optional(__S(1568, __c49, 0)),
+          mobileApps: S.optional(__S(513, __c16, 1)),
+          publisherCode: S.optional(S.String),
+          programmaticDealsContact: S.optional(S.String),
           overview: S.optional(S.String),
+          isParent: S.optional(S.Boolean),
+          logoUrl: S.optional(S.String),
+          displayName: S.optional(S.String),
+          samplePageUrl: S.optional(S.String),
+          mediaKitUrl: S.optional(S.String),
+          directDealsContact: S.optional(S.String),
+          domains: S.optional(__S(1568, __c49, 0)),
           audienceDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublisherProfile" });
@@ -2406,10 +2406,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2439,11 +2439,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2472,10 +2472,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2492,9 +2492,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2536,8 +2536,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           clientUsers: S.optional(__S(737, __c23, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListClientUsersResponse" });
   }
@@ -2547,11 +2547,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2567,10 +2567,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2584,8 +2584,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          proposals: S.optional(__S(801, __c25, 1)),
           nextPageToken: S.optional(S.String),
+          proposals: S.optional(__S(801, __c25, 1)),
         }),
       ).annotate({ identifier: "ListProposalsResponse" });
   }
@@ -2595,9 +2595,9 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2620,9 +2620,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2637,8 +2637,8 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          publisherProfiles: S.optional(__S(865, __c27, 1)),
           nextPageToken: S.optional(S.String),
+          publisherProfiles: S.optional(__S(865, __c27, 1)),
         }),
       ).annotate({ identifier: "ListPublisherProfilesResponse" });
   }
@@ -2650,8 +2650,8 @@ function __c28(j: number): any {
         S.Extend(
           __S(1408, __c44, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2690,8 +2690,8 @@ function __c30(j: number): any {
         S.Extend(
           __S(1716, __c53, 20),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2750,18 +2750,18 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inventorySizeTargeting: S.optional(__S(1668, __c52, 4)),
-          geoTargeting: S.optional(__S(1665, __c52, 1)),
-          note: S.optional(S.String),
-          programmaticGuaranteedTerms: S.optional(__S(1669, __c52, 5)),
-          flightStartTime: S.optional(S.String),
-          publisherProfile: S.optional(S.String),
-          buyerContacts: S.optional(__S(1345, __c42, 1)),
-          flightEndTime: S.optional(S.String),
-          estimatedGrossSpend: S.optional(__S(1600, __c50, 0)),
-          displayName: S.optional(S.String),
           client: S.optional(S.String),
-          preferredDealTerms: S.optional(__S(1670, __c52, 6)),
+          note: S.optional(S.String),
+          estimatedGrossSpend: S.optional(__S(1600, __c50, 0)),
+          geoTargeting: S.optional(__S(1666, __c52, 2)),
+          inventorySizeTargeting: S.optional(__S(1669, __c52, 5)),
+          displayName: S.optional(S.String),
+          preferredDealTerms: S.optional(__S(1665, __c52, 1)),
+          flightEndTime: S.optional(S.String),
+          flightStartTime: S.optional(S.String),
+          programmaticGuaranteedTerms: S.optional(__S(1670, __c52, 6)),
+          publisherProfile: S.optional(S.String),
+          buyerContacts: S.optional(__S(1348, __c42, 4)),
         }),
       ).annotate({ identifier: "SendRfpRequest" });
     case 1:
@@ -2927,10 +2927,11 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          email: S.optional(S.String),
+          note: S.optional(S.String),
+          createTime: S.optional(S.String),
+          creatorRole: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Contact" });
+      ).annotate({ identifier: "Note" });
     case 1:
       return S.Array(__S(1344, __c42, 0));
     case 2:
@@ -2942,35 +2943,34 @@ function __c42(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          creatorRole: S.optional(S.String),
-          note: S.optional(S.String),
-          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Note" });
+      ).annotate({ identifier: "Contact" });
     case 4:
       return S.Array(__S(1347, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          client: S.optional(S.String),
-          isRenegotiating: S.optional(S.Boolean),
-          dealType: S.optional(S.String),
-          name: S.optional(S.String),
-          originatorRole: S.optional(S.String),
-          sellerContacts: S.optional(__S(1345, __c42, 1)),
           billedBuyer: S.optional(S.String),
-          buyerPrivateData: S.optional(__S(1346, __c42, 2)),
-          updateTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          buyer: S.optional(S.String),
-          notes: S.optional(__S(1348, __c42, 4)),
+          originatorRole: S.optional(S.String),
+          notes: S.optional(__S(1345, __c42, 1)),
           state: S.optional(S.String),
-          lastUpdaterOrCommentorRole: S.optional(S.String),
-          proposalRevision: S.optional(S.String),
-          termsAndConditions: S.optional(S.String),
-          publisherProfile: S.optional(S.String),
+          buyer: S.optional(S.String),
           pausingConsented: S.optional(S.Boolean),
-          buyerContacts: S.optional(__S(1345, __c42, 1)),
+          publisherProfile: S.optional(S.String),
+          buyerPrivateData: S.optional(__S(1346, __c42, 2)),
+          sellerContacts: S.optional(__S(1348, __c42, 4)),
+          buyerContacts: S.optional(__S(1348, __c42, 4)),
+          updateTime: S.optional(S.String),
+          client: S.optional(S.String),
+          lastUpdaterOrCommentorRole: S.optional(S.String),
+          dealType: S.optional(S.String),
+          termsAndConditions: S.optional(S.String),
+          isRenegotiating: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          proposalRevision: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Proposal" });
   }
@@ -2997,12 +2997,12 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          role: S.optional(S.String),
           partnerClientId: S.optional(S.String),
           sellerVisible: S.optional(S.Boolean),
-          state: S.optional(S.String),
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Client" });
   }
@@ -3035,9 +3035,9 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          email: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          email: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientUser" });
   }
@@ -3078,9 +3078,9 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
           nanos: S.optional(S.Number),
           currencyCode: S.optional(S.String),
+          units: S.optional(S.String),
         }),
       ).annotate({ identifier: "Money" });
   }
@@ -3090,10 +3090,10 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           ancestorNames: S.optional(__S(1568, __c49, 0)),
           accountId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaPlanner" });
   }
@@ -3103,51 +3103,51 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           amount: S.optional(__S(1600, __c50, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          targetedCriteriaIds: S.optional(__S(1568, __c49, 0)),
-          excludedCriteriaIds: S.optional(__S(1568, __c49, 0)),
-        }),
-      ).annotate({ identifier: "CriteriaTargeting" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          width: S.optional(S.String),
-          type: S.optional(S.String),
-          height: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdSize" });
-    case 3:
-      return S.Array(__S(1666, __c52, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          excludedInventorySizes: S.optional(__S(1667, __c52, 3)),
-          targetedInventorySizes: S.optional(__S(1667, __c52, 3)),
-        }),
-      ).annotate({ identifier: "InventorySizeTargeting" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          minimumDailyLooks: S.optional(S.String),
-          percentShareOfVoice: S.optional(S.String),
-          guaranteedLooks: S.optional(S.String),
-          reservationType: S.optional(S.String),
-          impressionCap: S.optional(S.String),
-          fixedPrice: S.optional(__S(1664, __c52, 0)),
-        }),
-      ).annotate({ identifier: "ProgrammaticGuaranteedTerms" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           fixedPrice: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "PreferredDealTerms" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          excludedCriteriaIds: S.optional(__S(1568, __c49, 0)),
+          targetedCriteriaIds: S.optional(__S(1568, __c49, 0)),
+        }),
+      ).annotate({ identifier: "CriteriaTargeting" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          height: S.optional(S.String),
+          width: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdSize" });
+    case 4:
+      return S.Array(__S(1667, __c52, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          targetedInventorySizes: S.optional(__S(1668, __c52, 4)),
+          excludedInventorySizes: S.optional(__S(1668, __c52, 4)),
+        }),
+      ).annotate({ identifier: "InventorySizeTargeting" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          guaranteedLooks: S.optional(S.String),
+          reservationType: S.optional(S.String),
+          minimumDailyLooks: S.optional(S.String),
+          impressionCap: S.optional(S.String),
+          fixedPrice: S.optional(__S(1664, __c52, 0)),
+          percentShareOfVoice: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProgrammaticGuaranteedTerms" });
   }
 }
 function __c53(j: number): any {
@@ -3155,48 +3155,44 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          id: S.optional(S.String),
+          creativePreApprovalPolicy: S.optional(S.String),
+          programmaticCreativeSource: S.optional(S.String),
+          skippableAdType: S.optional(S.String),
+          creativeFormat: S.optional(S.String),
+          creativeSafeFrameCompatibility: S.optional(S.String),
+          maxAdDurationMs: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeZone" });
+      ).annotate({ identifier: "CreativeRequirements" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          programmaticCreativeSource: S.optional(S.String),
-          maxAdDurationMs: S.optional(S.String),
-          skippableAdType: S.optional(S.String),
-          creativeSafeFrameCompatibility: S.optional(S.String),
-          creativePreApprovalPolicy: S.optional(S.String),
-          creativeFormat: S.optional(S.String),
+          operatingSystemVersionCriteria: S.optional(__S(1666, __c52, 2)),
+          operatingSystemCriteria: S.optional(__S(1666, __c52, 2)),
         }),
-      ).annotate({ identifier: "CreativeRequirements" });
+      ).annotate({ identifier: "OperatingSystemTargeting" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          floorPrice: S.optional(__S(1664, __c52, 0)),
-          openAuctionAllowed: S.optional(S.Boolean),
+          deviceCategoryTargeting: S.optional(__S(1666, __c52, 2)),
+          deviceCapabilityTargeting: S.optional(__S(1666, __c52, 2)),
+          operatingSystemTargeting: S.optional(__S(1697, __c53, 1)),
         }),
-      ).annotate({ identifier: "PrivateAuctionTerms" });
+      ).annotate({ identifier: "TechnologyTargeting" });
     case 3:
+      return S.Array(S.String);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          maxImpressions: S.optional(S.Number),
-          timeUnitType: S.optional(S.String),
-          timeUnitsCount: S.optional(S.Number),
+          inventoryTypes: S.optional(__S(1699, __c53, 3)),
         }),
-      ).annotate({ identifier: "FrequencyCap" });
-    case 4:
-      return S.Array(__S(1699, __c53, 3));
+      ).annotate({ identifier: "InventoryTypeTargeting" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          companionDeliveryType: S.optional(S.String),
-          creativeRotationType: S.optional(S.String),
-          frequencyCap: S.optional(__S(1700, __c53, 4)),
-          deliveryRateType: S.optional(S.String),
-          roadblockingType: S.optional(S.String),
+          targetedPositionTypes: S.optional(__S(1699, __c53, 3)),
+          excludedPositionTypes: S.optional(__S(1699, __c53, 3)),
         }),
-      ).annotate({ identifier: "DeliveryControl" });
+      ).annotate({ identifier: "VideoTargeting" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3227,18 +3223,18 @@ function __c53(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          nanos: S.optional(S.Number),
           hours: S.optional(S.Number),
           minutes: S.optional(S.Number),
           seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           dayOfWeek: S.optional(S.String),
-          endTime: S.optional(__S(1706, __c53, 10)),
           startTime: S.optional(__S(1706, __c53, 10)),
+          endTime: S.optional(__S(1706, __c53, 10)),
         }),
       ).annotate({ identifier: "DayPart" });
     case 12:
@@ -3251,77 +3247,81 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "DayPartTargeting" });
     case 14:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          technologyTargeting: S.optional(__S(1698, __c53, 2)),
+          userListTargeting: S.optional(__S(1666, __c52, 2)),
+          inventorySizeTargeting: S.optional(__S(1669, __c52, 5)),
+          inventoryTypeTargeting: S.optional(__S(1700, __c53, 4)),
+          videoTargeting: S.optional(__S(1701, __c53, 5)),
+          excludedSensitiveCategoryIds: S.optional(__S(1568, __c49, 0)),
+          geoTargeting: S.optional(__S(1666, __c52, 2)),
+          placementTargeting: S.optional(__S(1705, __c53, 9)),
+          daypartTargeting: S.optional(__S(1709, __c53, 13)),
+          verticalTargeting: S.optional(__S(1666, __c52, 2)),
+        }),
+      ).annotate({ identifier: "MarketplaceTargeting" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          inventoryTypes: S.optional(__S(1710, __c53, 14)),
+          id: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryTypeTargeting" });
+      ).annotate({ identifier: "TimeZone" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          targetedPositionTypes: S.optional(__S(1710, __c53, 14)),
-          excludedPositionTypes: S.optional(__S(1710, __c53, 14)),
+          floorPrice: S.optional(__S(1664, __c52, 0)),
+          openAuctionAllowed: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "VideoTargeting" });
+      ).annotate({ identifier: "PrivateAuctionTerms" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemCriteria: S.optional(__S(1665, __c52, 1)),
-          operatingSystemVersionCriteria: S.optional(__S(1665, __c52, 1)),
+          maxImpressions: S.optional(S.Number),
+          timeUnitType: S.optional(S.String),
+          timeUnitsCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OperatingSystemTargeting" });
+      ).annotate({ identifier: "FrequencyCap" });
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          deviceCapabilityTargeting: S.optional(__S(1665, __c52, 1)),
-          deviceCategoryTargeting: S.optional(__S(1665, __c52, 1)),
-          operatingSystemTargeting: S.optional(__S(1713, __c53, 17)),
-        }),
-      ).annotate({ identifier: "TechnologyTargeting" });
+      return S.Array(__S(1713, __c53, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          excludedSensitiveCategoryIds: S.optional(__S(1568, __c49, 0)),
-          placementTargeting: S.optional(__S(1705, __c53, 9)),
-          verticalTargeting: S.optional(__S(1665, __c52, 1)),
-          userListTargeting: S.optional(__S(1665, __c52, 1)),
-          geoTargeting: S.optional(__S(1665, __c52, 1)),
-          inventorySizeTargeting: S.optional(__S(1668, __c52, 4)),
-          daypartTargeting: S.optional(__S(1709, __c53, 13)),
-          inventoryTypeTargeting: S.optional(__S(1711, __c53, 15)),
-          videoTargeting: S.optional(__S(1712, __c53, 16)),
-          technologyTargeting: S.optional(__S(1714, __c53, 18)),
+          companionDeliveryType: S.optional(S.String),
+          creativeRotationType: S.optional(S.String),
+          roadblockingType: S.optional(S.String),
+          frequencyCap: S.optional(__S(1714, __c53, 18)),
+          deliveryRateType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MarketplaceTargeting" });
+      ).annotate({ identifier: "DeliveryControl" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          proposalRevision: S.optional(S.String),
-          sellerTimeZone: S.optional(__S(1696, __c53, 0)),
-          creativeRequirements: S.optional(__S(1697, __c53, 1)),
-          createTime: S.optional(S.String),
-          buyerPermissionType: S.optional(S.String),
-          privateAuctionTerms: S.optional(__S(1698, __c53, 2)),
-          publisherProfile: S.optional(S.String),
-          eligibleSeatIds: S.optional(__S(1568, __c49, 0)),
-          billedBuyer: S.optional(S.String),
-          dealType: S.optional(S.String),
-          buyer: S.optional(S.String),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          flightStartTime: S.optional(S.String),
-          name: S.optional(S.String),
-          client: S.optional(S.String),
-          estimatedGrossSpend: S.optional(__S(1600, __c50, 0)),
-          deliveryControl: S.optional(__S(1701, __c53, 5)),
-          targeting: S.optional(__S(1715, __c53, 19)),
-          programmaticGuaranteedTerms: S.optional(__S(1669, __c52, 5)),
           flightEndTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          preferredDealTerms: S.optional(__S(1670, __c52, 6)),
+          buyer: S.optional(S.String),
+          estimatedGrossSpend: S.optional(__S(1600, __c50, 0)),
+          preferredDealTerms: S.optional(__S(1665, __c52, 1)),
+          name: S.optional(S.String),
+          publisherProfile: S.optional(S.String),
+          flightStartTime: S.optional(S.String),
+          dealType: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          eligibleSeatIds: S.optional(__S(1568, __c49, 0)),
+          createTime: S.optional(S.String),
+          creativeRequirements: S.optional(__S(1696, __c53, 0)),
+          targeting: S.optional(__S(1710, __c53, 14)),
+          sellerTimeZone: S.optional(__S(1711, __c53, 15)),
+          programmaticGuaranteedTerms: S.optional(__S(1670, __c52, 6)),
+          proposalRevision: S.optional(S.String),
+          buyerPermissionType: S.optional(S.String),
+          privateAuctionTerms: S.optional(__S(1712, __c53, 16)),
           mediaPlanner: S.optional(__S(1632, __c51, 0)),
+          description: S.optional(S.String),
+          deliveryControl: S.optional(__S(1715, __c53, 19)),
+          billedBuyer: S.optional(S.String),
+          client: S.optional(S.String),
         }),
       ).annotate({ identifier: "Deal" });
   }
@@ -3331,31 +3331,31 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pauseReason: S.optional(S.String),
-          pausingConsented: S.optional(S.Boolean),
-          pauseRole: S.optional(S.String),
+          adImpressions7Days: S.optional(S.String),
+          mustBidRateCurrentMonth: S.optional(S.Number),
+          bids7Days: S.optional(S.String),
+          bidRequests7Days: S.optional(S.String),
+          bidRate7Days: S.optional(S.Number),
+          filteredBidRate7Days: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DealPausingInfo" });
+      ).annotate({ identifier: "RtbMetrics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          mustBidRateCurrentMonth: S.optional(S.Number),
-          filteredBidRate7Days: S.optional(S.Number),
-          adImpressions7Days: S.optional(S.String),
-          bidRequests7Days: S.optional(S.String),
-          bids7Days: S.optional(S.String),
-          bidRate7Days: S.optional(S.Number),
+          pauseReason: S.optional(S.String),
+          pauseRole: S.optional(S.String),
+          pausingConsented: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "RtbMetrics" });
+      ).annotate({ identifier: "DealPausingInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dealPausingInfo: S.optional(__S(1728, __c54, 0)),
-          name: S.optional(S.String),
           deal: S.optional(__S(1716, __c53, 20)),
-          dealServingStatus: S.optional(S.String),
-          rtbMetrics: S.optional(__S(1729, __c54, 1)),
+          rtbMetrics: S.optional(__S(1728, __c54, 0)),
           readyToServe: S.optional(S.Boolean),
+          dealServingStatus: S.optional(S.String),
+          name: S.optional(S.String),
+          dealPausingInfo: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "FinalizedDeal" });
   }
@@ -3365,7 +3365,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          note: S.optional(__S(1347, __c42, 3)),
+          note: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "AddNoteRequest" });
     case 1:
