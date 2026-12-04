@@ -55,7 +55,7 @@ const program = Effect.gen(function* () {
 
   // 3. Read the latest mentions, fetching more pages as the stream needs them.
   const mentions = yield* X.getUsersMentions
-    .items({ id: userId, max_results: 100, post_fields: ["conversation_id", "created_at"] })
+    .items({ id: userId, max_results: 100, tweet_fields: ["conversation_id", "created_at"] })
     .pipe(Stream.take(200), Stream.runCollect);
   yield* Effect.log(`${mentions.length} mention(s)`);
 

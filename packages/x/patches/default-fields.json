@@ -1,5 +1,5 @@
 {
-  "description": "A Post always carries `id` and `text`, and a User `id`, `name` and `username`: they are the default fields X returns whatever `post.fields` / `user.fields` asks for (https://docs.x.com/x-api/fundamentals/fields: \"By default, a post lookup returns only `id`, `text`, and `edit_history_tweet_ids`\"; its user example returns `id`, `name`, `username` beside the requested fields; the data dictionary lists them as the default fields). The spec marks no member of either schema required, so every caller had to check `post.id` for undefined.",
+  "description": "A Post always carries `id` and `text`, and a User `id`, `name` and `username`: they are the default fields X returns whatever `tweet.fields` / `user.fields` asks for (https://docs.x.com/x-api/fundamentals/fields: \"By default, a post lookup returns only `id`, `text`, and `edit_history_tweet_ids`\"; its user example returns `id`, `name`, `username` beside the requested fields; the data dictionary lists them as the default fields). The spec marks no member of either schema required, so every caller had to check `post.id` for undefined.",
   "patches": [
     {
       "op": "add",
