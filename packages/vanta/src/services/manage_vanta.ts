@@ -1334,6 +1334,16 @@ export type CIA = "Confidentiality" | "Integrity" | "Availability";
 /** A list of the following for the type of risk documented: - Confidentiality: Risk to data stores, customer/sensitive information, etc. - Integrity: Risk to accuracy or integrity of system settings and/or data - Availability: Risk to normal service operations and critical system functionality */
 export type RiskScenarioCiaCategoriesList = Array<CIA>;
 export type Treatment = "Mitigate" | "Transfer" | "Avoid" | "Accept";
+export type RiskScenarioOwnerType = "USER" | "TEAM";
+/** The user or team assigned as the owner of a risk scenario. */
+export interface RiskScenarioOwnerAssignment {
+  /** Whether the owner is a user (`"USER"`) or a team (`"TEAM"`). */
+  type: RiskScenarioOwnerType;
+  /** Unique identifier of the user or team. */
+  id: string;
+  /** Display name of the user or team, or `null` when unavailable. */
+  displayName: string | null;
+}
 export type CustomAttributeValueCase1List = Array<string>;
 export type CustomAttributeValue = string | CustomAttributeValueCase1List;
 export interface CustomAttribute {
@@ -1400,8 +1410,10 @@ export interface RiskScenario {
   ciaCategories: RiskScenarioCiaCategoriesList;
   /** Indicate how your leadership team wants to address an identified risk. Please note: not all risks need to be addressed immediately (or at all). Your Risk Treatment decision will depend on multiple factors, such as your organization's risk tolerance and the value of the asset that the risk is associated with. The options are: - Mitigate: Identify controls to put in place or tasks to be done that will reduce the risk score. - Transfer: Move risk outside of your organization's set of responsibilities e.g. get cyber liability insurance. - Avoid: Stop doing the activity which is causing the risk to your organization and its assets. - Accept: Decide to live with the risk and take no further actions. - Accept: decide to live with the risk; this may be because it is highly unlikely, has a low financial or operational impact, or the cost and effort to treat the risk far exceeds the value of the asset */
   treatment: Treatment | null;
-  /** The email of the person responsible for tracking and mitigating this risk scenario. */
+  /** The email of the person responsible for tracking and mitigating this risk scenario. Returns `null` when unassigned, owned by a team, or the owning user is inactive; use `ownerAssignment` to read both user and team owners. */
   owner: string | null;
+  /** The user or team responsible for tracking and mitigating this risk scenario, or `null` when unassigned. If the assigned user is inactive/deleted or the assigned team was deleted, the assignment is still returned with `displayName: null`. */
+  ownerAssignment: RiskScenarioOwnerAssignment | null;
   /** Additional context about the risk scenario and why it has specific impact and likelihood scores. */
   note: string | null;
   /** Name of the risk register associated with this scenario. */
@@ -2009,6 +2021,13 @@ export interface CreateQuestionnaireExportResponse {}
 export type CreateRiskScenarioRequestCategoriesList = Array<string>;
 /** Enter a list of the following for the type of risk documented: - Confidentiality: Risk to data stores, customer/sensitive information, etc. - Integrity: Risk to accuracy or integrity of system settings and/or data - Availability: Risk to normal service operations and critical system functionality */
 export type CreateRiskScenarioRequestCiaCategoriesList = Array<CIA | (string & {})>;
+/** Owner assignment input identifying a user or team by ID. */
+export interface RiskScenarioOwnerAssignmentInput {
+  /** Whether the owner to assign is a user (`"USER"`) or a team (`"TEAM"`). */
+  type: RiskScenarioOwnerType | (string & {});
+  /** Unique identifier of the user or team. */
+  id: string;
+}
 /** The list of custom attributes. You can reference existing custom attributes in the Risk Management settings and/or create new ones. The format is: - {label: "field-name", value: "string-representation"} for text, date, number and currency fields - {label: "field-name", value: ["option1", "option2"]} for picklist fields If the organization doesn't have custom fields, a non-empty list is rejected and an empty list is ignored. */
 export type CreateRiskScenarioRequestCustomFieldsList = Array<CustomAttribute>;
 export interface CreateRiskScenarioRequest {
@@ -2034,8 +2053,10 @@ export interface CreateRiskScenarioRequest {
   ciaCategories?: CreateRiskScenarioRequestCiaCategoriesList | undefined;
   /** Indicate how your leadership team wants to address an identified risk. Please note: not all risks need to be addressed immediately (or at all). Your Risk Treatment decision will depend on multiple factors, such as your organization's risk tolerance and the value of the asset that the risk is associated with. The options are: - Mitigate: Identify controls to put in place or tasks to be done that will reduce the risk score. - Transfer: Move risk outside of your organization's set of responsibilities e.g. get cyber liability insurance. - Avoid: Stop doing the activity which is causing the risk to your organization and its assets. - Accept: Decide to live with the risk and take no further actions. - Accept: decide to live with the risk; this may be because it is highly unlikely, has a low financial or operational impact, or the cost and effort to treat the risk far exceeds the value of the asset */
   treatment?: Treatment | (string & {}) | undefined;
-  /** The person responsible for tracking and mitigating this risk scenario. This should be the email address of a valid Vanta user. */
+  /** The person responsible for tracking and mitigating this risk scenario. This should be the email address of a valid Vanta user. Cannot be provided together with `ownerAssignment`. */
   owner?: string | undefined;
+  /** Assign a user or team as the owner of this risk scenario by ID. Cannot be provided together with `owner`. */
+  ownerAssignment?: RiskScenarioOwnerAssignmentInput | undefined;
   /** Additional context about the risk scenario and why it has specific impact and likelihood scores. */
   note?: string | undefined;
   /** Name of the risk register to associate with this scenario. This field must be set if the organization has multiple registers. */
@@ -2323,6 +2344,10 @@ export interface CreateTrustCenterSubprocessorResponse {
   purpose: string | null;
   /** URL of the subprocessor. */
   url: string | null;
+  /** The subprocessor's category on the Trust Center, or null when it has none. */
+  categoryId: string | null;
+  /** The name of the subprocessor's category, or null when it has none. */
+  categoryName: string | null;
 }
 export interface CreateTrustCenterSubscriberRequest {
   slugId: string;
@@ -3516,7 +3541,79 @@ export interface StandardPOAM {
   requiredResources: string | null;
   systemsDescription: string | null;
 }
-export type Issue = StandardIssue | StandardPOAM;
+export type FedrampVulnerabilityIssueOwnersList = Array<IssueOwner>;
+export type FedrampVulnerabilityIssueMappedControlIdsList = Array<string>;
+export type FedrampVulnerabilityIssueMappedRiskScenarioIdsList = Array<string>;
+export type FedrampVulnerabilityIssueMappedPolicyIdsList = Array<string>;
+export type FedrampVulnerabilityIssueCustomFieldsList = Array<IssueCustomField>;
+/** Extract from T those types that are assignable to U */
+export type ExtractIssueTemplateFEDRAMPVULNERABILITY = "FEDRAMP_VULNERABILITY";
+export type FedrampVulnerabilityType =
+  | "APPLICATION"
+  | "OS_INFRASTRUCTURE"
+  | "FIRST_PARTY_SOFTWARE"
+  | "THIRD_PARTY_SOFTWARE"
+  | "NETWORK"
+  | "CONFIGURATION_MISCONFIGURATION"
+  | "VENDOR_SUBPROCESSOR"
+  | "DOCUMENTATION";
+export type PainRating = "N0" | "N1" | "N2" | "N3" | "N4" | "N5";
+export type FinalDisposition =
+  | "FULLY_MITIGATED"
+  | "PARTIALLY_MITIGATED"
+  | "FALSE_POSITIVE"
+  | "REMEDIATED"
+  | "ACCEPTED";
+export type AssessmentRating = "HIGH" | "MEDIUM" | "LOW" | "NOT_APPLICABLE";
+export interface FedrampVulnerabilityIssue {
+  id: string;
+  readableIssueId: string;
+  createdDate: string;
+  createdBy: Actor;
+  lastModifiedBy: Actor;
+  lastModifiedDate: string;
+  title: string;
+  description: string;
+  owners: FedrampVulnerabilityIssueOwnersList;
+  severity: IssueSeverity;
+  status: IssueStatus;
+  rootCause: string | null;
+  correctiveAction: string | null;
+  dueDate: string | null;
+  source: Source | null;
+  controlDomain: string | null;
+  closedMetadata: ClosedMetadata | null;
+  detectedDate: string;
+  mappedControlIds: FedrampVulnerabilityIssueMappedControlIdsList;
+  mappedRiskScenarioIds: FedrampVulnerabilityIssueMappedRiskScenarioIdsList;
+  mappedPolicyIds: FedrampVulnerabilityIssueMappedPolicyIdsList;
+  customFields: FedrampVulnerabilityIssueCustomFieldsList;
+  template: ExtractIssueTemplateFEDRAMPVULNERABILITY;
+  vulnerabilityType: FedrampVulnerabilityType | null;
+  lastDetectedDate: string | null;
+  initialEvaluationDate: string | null;
+  initialPainRating: PainRating | null;
+  initialPainDueDate: string | null;
+  latestEvaluationDate: string | null;
+  latestPainRating: PainRating | null;
+  latestPainDueDate: string | null;
+  latestTargetPainRating: PainRating | null;
+  latestTargetPainDueDate: string | null;
+  painDueDateUpdatedDate: string | null;
+  impact: string | null;
+  additionalDetails: string | null;
+  isKnownExploitedVulnerability: boolean | null;
+  isInternetReachable: boolean | null;
+  isLikelyExploitable: boolean | null;
+  finalDisposition: FinalDisposition | null;
+  acceptanceRationale: string | null;
+  overdueReason: string | null;
+  detectability: AssessmentRating | null;
+  impactToOffering: AssessmentRating | null;
+  chainingRisk: AssessmentRating | null;
+  privilegeImpact: AssessmentRating | null;
+}
+export type Issue = StandardIssue | StandardPOAM | FedrampVulnerabilityIssue;
 export type GetIssueResponse = Issue;
 export interface GetKnowledgeBaseResourceRequest {
   id: string;
@@ -4680,6 +4777,10 @@ export interface TrustCenterSubprocessor {
   purpose: string | null;
   /** URL of the subprocessor. */
   url: string | null;
+  /** The subprocessor's category on the Trust Center, or null when it has none. */
+  categoryId: string | null;
+  /** The name of the subprocessor's category, or null when it has none. */
+  categoryName: string | null;
 }
 export interface GetTrustCenterSubscriberRequest {
   slugId: string;
@@ -5186,7 +5287,7 @@ export type ListRequestSeverityMatchesAnyList = Array<IssueSeverity | (string & 
 export type ListRequestSourceMatchesAnyList = Array<SourceType | (string & {})>;
 export type ListRequestTypeMatchesAnyList = Array<StandardIssueType | (string & {})>;
 export type ListRequestOwnerIdMatchesAnyList = Array<string>;
-export type IssueTemplate = "STANDARD_ISSUE" | "STANDARD_POAM";
+export type IssueTemplate = "STANDARD_ISSUE" | "STANDARD_POAM" | "FEDRAMP_VULNERABILITY";
 export type ListRequestTemplateMatchesAnyList = Array<IssueTemplate | (string & {})>;
 export type ListRequestCloseReasonMatchesAnyList = Array<ClosedReason | (string & {})>;
 export type ListRequestAuditIdMatchesAnyList = Array<string>;
@@ -5217,7 +5318,7 @@ export interface ListRequest {
   typeMatchesAny?: ListRequestTypeMatchesAnyList | undefined;
   /** Filter to issues owned by any of the provided owner IDs. */
   ownerIdMatchesAny?: ListRequestOwnerIdMatchesAnyList | undefined;
-  /** Filter to issues matching any of the provided templates. */
+  /** Filter to issues matching any of the provided templates. Defaults to every template enabled for the organization. FEDRAMP_VULNERABILITY matches nothing unless FedRAMP vulnerability issues are enabled for the organization. */
   templateMatchesAny?: ListRequestTemplateMatchesAnyList | undefined;
   /** Filter to issues closed for any of the provided reasons. Only applies to issues with a CLOSED status. */
   closeReasonMatchesAny?: ListRequestCloseReasonMatchesAnyList | undefined;
@@ -6375,7 +6476,7 @@ export interface ListRiskScenarioRequest {
   pageSize?: number | undefined;
   pageCursor?: string | undefined;
   includeIgnored?: boolean | undefined;
-  /** Use "No owner" to filter scenarios without owner assigned. */
+  /** Filter by user owner email address. Use "No owner" to filter scenarios without a valid owner assigned (scenarios with a valid team owner are excluded; unowned scenarios and scenarios whose assigned user or team is no longer valid are included). */
   ownerMatchesAny?: ListRiskScenarioRequestOwnerMatchesAnyList | undefined;
   searchString?: string | undefined;
   /** Use "Uncategorized" to filter scenarios without any category. */
@@ -7837,8 +7938,10 @@ export interface UpdateRiskScenarioRequest {
   ciaCategories?: UpdateRiskScenarioRequestCiaCategoriesList | undefined;
   /** Indicate how your leadership team wants to address an identified risk. Please note: not all risks need to be addressed immediately (or at all). Your Risk Treatment decision will depend on multiple factors, such as your organization's risk tolerance and the value of the asset that the risk is associated with. The options are: - Mitigate: Identify controls to put in place or tasks to be done that will reduce the risk score. - Transfer: Move risk outside of your organization's set of responsibilities e.g. get cyber liability insurance. - Avoid: Stop doing the activity which is causing the risk to your organization and its assets. - Accept: Decide to live with the risk and take no further actions. - Accept: decide to live with the risk; this may be because it is highly unlikely, has a low financial or operational impact, or the cost and effort to treat the risk far exceeds the value of the asset */
   treatment?: Treatment | (string & {}) | undefined;
-  /** The person responsible for tracking and mitigating this risk scenario. This should be the email address of a valid Vanta user. */
+  /** The person responsible for tracking and mitigating this risk scenario. This should be the email address of a valid Vanta user, or `null` to unassign a user owner. Passing `null` has no effect when the risk is owned by a team; use `ownerAssignment: null` to clear any owner. Cannot be provided together with `ownerAssignment`. */
   owner?: string | null | undefined;
+  /** Assign a user or team as the owner of this risk scenario by ID, or pass `null` to unassign. Omitting this field leaves the existing owner unchanged. Cannot be provided together with `owner`. */
+  ownerAssignment?: RiskScenarioOwnerAssignmentInput | null | undefined;
   /** Additional context about the risk scenario and why it has specific impact and likelihood scores. */
   note?: string | undefined;
   /** Name of the risk register to associate with this scenario. */
@@ -12134,7 +12237,7 @@ export const listTrustCenterResources: API.OperationMethod<
 }));
 
 export type ListTrustCenterSubprocessorsError = VantaOpError;
-/** List Trust Center subprocessors Gets the list of subprocessors on a Trust Center. */
+/** List Trust Center subprocessors Gets the list of subprocessors on a Trust Center, in category display order with uncategorized subprocessors last. */
 export const listTrustCenterSubprocessors: API.OperationMethod<
   ListTrustCenterSubprocessorsRequest,
   ArrayResponseTrustCenterSubprocessor,
@@ -14585,7 +14688,7 @@ function __c25(j: number): any {
           answerPartsValues: S.optional(__S(405, __c25, 5)),
           attachedEvidence: S.optional(__S(408, __c25, 8)),
           generatedAnswerLogId: S.optional(S.String),
-          ownerAssignment: S.NullOr(__S(2624, __c164, 0)),
+          ownerAssignment: S.NullOr(__S(2608, __c163, 0)),
         }),
       ).annotate({ identifier: "QuestionnaireResponseWithoutViewerPermissions" });
   }
@@ -17992,12 +18095,11 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          categoryId: S.String,
-          tagId: S.String,
+          type: S.String,
+          id: S.String,
+          displayName: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "TagInput" });
-    case 1:
-      return S.Array(__S(2608, __c163, 0));
+      ).annotate({ identifier: "ActorAssignment" });
   }
 }
 function __c164(j: number): any {
@@ -18005,11 +18107,12 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          displayName: S.NullOr(S.String),
+          categoryId: S.String,
+          tagId: S.String,
         }),
-      ).annotate({ identifier: "ActorAssignment" });
+      ).annotate({ identifier: "TagInput" });
+    case 1:
+      return S.Array(__S(2624, __c164, 0));
   }
 }
 function __c165(j: number): any {
@@ -18051,12 +18154,12 @@ function __c165(j: number): any {
           type: S.String,
           status: S.String,
           statusLog: __S(2642, __c165, 2),
-          ownerAssignment: S.optional(__S(2624, __c164, 0)),
-          approverAssignment: S.optional(__S(2624, __c164, 0)),
+          ownerAssignment: S.optional(__S(2608, __c163, 0)),
+          approverAssignment: S.optional(__S(2608, __c163, 0)),
           customerTrustAccountId: S.optional(S.String),
           dueDate: S.optional(S.String),
           metadata: S.optional(__S(2644, __c165, 4)),
-          tagAndCategoryIds: __S(2609, __c163, 1),
+          tagAndCategoryIds: __S(2625, __c164, 1),
           createdDate: S.String,
           updatedDate: S.String,
           completedDate: S.optional(S.String),
@@ -19209,6 +19312,7 @@ function __c216(j: number): any {
           ciaCategories: __S(3472, __c217, 0),
           treatment: S.NullOr(S.String),
           owner: S.NullOr(S.String),
+          ownerAssignment: S.NullOr(__S(2608, __c163, 0)),
           note: S.NullOr(S.String),
           riskRegister: S.NullOr(S.String),
           customFields: __S(3457, __c216, 1),
@@ -19549,7 +19653,7 @@ function __c237(j: number): any {
           answer: S.optional(S.String),
           ownerAssignment: S.optional(S.NullOr(__S(4016, __c251, 0))),
           expirationDate: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/knowledge-base/answer-library/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAnswerLibraryEntryRouteRequest" });
   }
@@ -19655,7 +19759,7 @@ function __c243(j: number): any {
           downloadPermission: S.optional(S.String),
           isUsedInQuestionnaires: S.optional(S.Boolean),
           expirationDate: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
           categoryId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/knowledge-base/resources/documents/{id}", code: 200 }),
@@ -19713,7 +19817,7 @@ function __c246(j: number): any {
           ownerAssignment: S.optional(S.NullOr(__S(4016, __c251, 0))),
           approverAssignment: S.optional(S.NullOr(__S(4016, __c251, 0))),
           metadata: S.optional(__S(5633, __c352, 1)),
-          tagAndCategoryIds: S.optional(__S(2609, __c163, 1)),
+          tagAndCategoryIds: S.optional(__S(2625, __c164, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -19792,7 +19896,7 @@ function __c250(j: number): any {
           answer: S.String,
           ownerAssignment: S.optional(__S(4016, __c251, 0)),
           expirationDate: S.optional(S.String),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/knowledge-base/answer-library", code: 200 })),
       ).annotate({ identifier: "CreateAnswerLibraryEntryRequest" });
   }
@@ -19817,12 +19921,12 @@ function __c252(j: number): any {
           question: S.String,
           answer: S.String,
           expirationStatus: S.String,
-          ownerAssignment: S.NullOr(__S(2624, __c164, 0)),
+          ownerAssignment: S.NullOr(__S(2608, __c163, 0)),
           expirationDate: S.NullOr(S.String),
           createdAt: S.String,
           lastUpdated: S.String,
           lastVerified: S.NullOr(S.String),
-          tags: __S(2609, __c163, 1),
+          tags: __S(2625, __c164, 1),
         }),
       ).annotate({ identifier: "KnowledgeBaseAnswerLibraryEntryOutput" });
   }
@@ -19873,6 +19977,7 @@ function __c254(j: number): any {
           ciaCategories: S.optional(__S(3472, __c217, 0)),
           treatment: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
+          ownerAssignment: S.optional(S.NullOr(__S(4016, __c251, 0))),
           note: S.optional(S.String),
           riskRegister: S.optional(S.String),
           customFields: S.optional(__S(3457, __c216, 1)),
@@ -20174,7 +20279,7 @@ function __c270(j: number): any {
           description: S.String,
           category: S.String,
           visibilityType: S.optional(S.String),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/trust-centers/{slugId}/updates/{updateId}", code: 200 }),
         ),
@@ -20401,7 +20506,7 @@ function __c281(j: number): any {
           includeSubPages: S.optional(S.Boolean),
           isUsedInQuestionnaires: S.optional(S.Boolean),
           expirationDate: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
           categoryId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/knowledge-base/resources/webpages/{id}", code: 200 }),
@@ -20883,12 +20988,12 @@ function __c307(j: number): any {
           customerVisibility: S.NullOr(S.String),
           downloadPermission: S.NullOr(S.String),
           isUsedInQuestionnaires: S.NullOr(S.Boolean),
-          ownerAssignment: S.NullOr(__S(2624, __c164, 0)),
+          ownerAssignment: S.NullOr(__S(2608, __c163, 0)),
           expirationStatus: S.String,
           expirationDate: S.NullOr(S.String),
           lastUpdated: S.String,
           lastVerified: S.NullOr(S.String),
-          tags: __S(2609, __c163, 1),
+          tags: __S(2625, __c164, 1),
           categoryId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "KnowledgeBaseDocumentResourceOutput" });
@@ -21063,6 +21168,7 @@ function __c318(j: number): any {
           ciaCategories: S.optional(__S(3472, __c217, 0)),
           treatment: S.optional(S.String),
           owner: S.optional(S.String),
+          ownerAssignment: S.optional(__S(4016, __c251, 0)),
           note: S.optional(S.String),
           riskRegister: S.optional(S.String),
           customFields: S.optional(__S(3457, __c216, 1)),
@@ -21265,6 +21371,8 @@ function __c329(j: number): any {
           location: S.NullOr(S.String),
           purpose: S.NullOr(S.String),
           url: S.NullOr(S.String),
+          categoryId: S.NullOr(S.String),
+          categoryName: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CreateTrustCenterSubprocessorResponse" });
   }
@@ -21343,7 +21451,7 @@ function __c335(j: number): any {
           notifiedEmails: S.optional(__S(5408, __c338, 0)),
           notificationTarget: S.optional(S.String),
           subscriberGroupIds: S.optional(__S(5408, __c338, 0)),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/trust-centers/{slugId}/updates", code: 200 })),
       ).annotate({ identifier: "CreateTrustCenterUpdateRequest" });
   }
@@ -21361,7 +21469,7 @@ function __c336(j: number): any {
           updatedDate: S.String,
           visibilityType: S.String,
           notifiedEmails: S.optional(__S(5408, __c338, 0)),
-          tags: __S(2609, __c163, 1),
+          tags: __S(2625, __c164, 1),
         }),
       ).annotate({ identifier: "TrustCenterUpdateAPIResponse" });
   }
@@ -21566,7 +21674,7 @@ function __c349(j: number): any {
           includeSubPages: S.optional(S.Boolean),
           isUsedInQuestionnaires: S.optional(S.Boolean),
           expirationDate: S.optional(S.String),
-          tags: S.optional(__S(2609, __c163, 1)),
+          tags: S.optional(__S(2625, __c164, 1)),
           categoryId: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/knowledge-base/resources/webpages", code: 200 })),
       ).annotate({ identifier: "CreateWebpageResourceRequest" });
@@ -21586,12 +21694,12 @@ function __c350(j: number): any {
           customerVisibility: S.NullOr(S.String),
           includeSubPages: S.NullOr(S.Boolean),
           isUsedInQuestionnaires: S.NullOr(S.Boolean),
-          ownerAssignment: S.NullOr(__S(2624, __c164, 0)),
+          ownerAssignment: S.NullOr(__S(2608, __c163, 0)),
           expirationStatus: S.String,
           expirationDate: S.NullOr(S.String),
           lastUpdated: S.String,
           lastVerified: S.NullOr(S.String),
-          tags: __S(2609, __c163, 1),
+          tags: __S(2625, __c164, 1),
           categoryId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "KnowledgeBaseWebpageResourceOutput" });
@@ -21612,7 +21720,7 @@ function __c351(j: number): any {
           dueDate: S.optional(S.String),
           metadata: S.optional(__S(5633, __c352, 1)),
           includeUntaggedEntitiesForCategoryIds: S.optional(__S(5408, __c338, 0)),
-          tagAndCategoryIds: S.optional(__S(2609, __c163, 1)),
+          tagAndCategoryIds: S.optional(__S(2625, __c164, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/customer-trust/questionnaires/website", code: 200 }),
         ),
