@@ -1257,6 +1257,15 @@ export class InvalidBlueGreenDeploymentStateFault
       /*@__PURE__*/ T.HttpError(400),
     ),
   ).pipe(C.withBadRequestError) {}
+export class InvalidBranchName
+  extends /*@__PURE__*/ S.TaggedError<InvalidBranchName>()(
+    "InvalidBranchName",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.SyntheticError({
+      from: "InvalidParameterValue",
+      message: { includes: "for BranchName isn't valid" },
+    }),
+  ).pipe(C.withBadRequestError) {}
 export class InvalidBranchSourceFault
   extends /*@__PURE__*/ S.TaggedError<InvalidBranchSourceFault>()(
     "InvalidBranchSourceFault",
@@ -8759,7 +8768,11 @@ export const describeBlueGreenDeployments: API.PaginatedOperationMethod<
   span: "DescribeBlueGreenDeployments",
 })) as any;
 
-export type DescribeBranchesError = BranchNotFoundFault | DBClusterNotFoundFault | CommonErrors;
+export type DescribeBranchesError =
+  | BranchNotFoundFault
+  | DBClusterNotFoundFault
+  | InvalidBranchName
+  | CommonErrors;
 /**
  * Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region.
  *
@@ -8774,7 +8787,7 @@ export const describeBranches: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<DescribeBranchesMessage>,
   output: __S(4066, __c127, 2) as any as S.Schema<DescribeBranchesResponse>,
-  errors: [BranchNotFoundFault, DBClusterNotFoundFault],
+  errors: [BranchNotFoundFault, DBClusterNotFoundFault, InvalidBranchName],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
