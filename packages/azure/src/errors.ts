@@ -1857,6 +1857,18 @@ export class WebCapacityUnavailable
   ).pipe(Category.withConflictError, Category.withThrottlingError) {}
 
 /**
+ * Microsoft.ApiManagement refuses to delete a service that is still
+ * activating: 400 "Invalid state transition from Activating to Terminating".
+ * A Consumption service usually activates in minutes; categorized as
+ * throttling so deploy retries wait for it.
+ */
+export class ApiManagementServiceTransitioning
+  extends /*@__PURE__*/ Schema.TaggedError<ApiManagementServiceTransitioning>()(
+    "ApiManagementServiceTransitioning",
+    AzureErrorFields,
+  ).pipe(Category.withConflictError, Category.withThrottlingError) {}
+
+/**
  * Returned by Microsoft.DataShare when creating an account: "Creation of new
  * Azure Data Share accounts is no longer supported. You can continue to
  * manage existing accounts." The service is retired for new accounts.
@@ -2862,6 +2874,10 @@ export const AZURE_ERROR_MESSAGE_MATCHERS: ReadonlyArray<{
     error: WebOperationInProgress,
   },
   {
+    includes: "Invalid state transition from Activating to",
+    error: ApiManagementServiceTransitioning,
+  },
+  {
     includes: "No available instances to satisfy this request",
     error: WebCapacityUnavailable,
   },
@@ -3496,6 +3512,7 @@ export type AzureApiError =
   | DataShareAccountCreationRetired
   | WebOperationInProgress
   | WebCapacityUnavailable
+  | ApiManagementServiceTransitioning
   | ContainerAppsOperationInProgress
   | CosmosDBOperationInProgress
   | IotOperationInProgress
