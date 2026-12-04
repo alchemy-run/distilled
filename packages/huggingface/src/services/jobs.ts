@@ -935,7 +935,11 @@ export interface GetJobResponse {
   labels?: GetJobResponseLabelsMap | undefined;
   hfToken?: GetJobResponseHfToken | undefined;
 }
-export interface GetJobHardwareRequest {}
+/** CPU architecture of the job, for `availability` */
+export type GetJobHardwareRequestArch = "amd64" | "arm64";
+export interface GetJobHardwareRequest {
+  arch?: GetJobHardwareRequestArch | (string & {}) | undefined;
+}
 export type GetJobHardwareResponseBodyItemAcceleratorType = "gpu" | "neuron";
 export type GetJobHardwareResponseBodyItemAcceleratorManufacturer = "Nvidia" | "AWS";
 export interface GetJobHardwareResponseBodyItemAccelerator {
@@ -945,6 +949,8 @@ export interface GetJobHardwareResponseBodyItemAccelerator {
   vram: string;
   manufacturer: GetJobHardwareResponseBodyItemAcceleratorManufacturer;
 }
+/** Whether a job submitted now would get this hardware soon. Absent when unknown. */
+export type GetJobHardwareResponseBodyItemAvailability = "available" | "low" | "not_available";
 export interface GetJobHardwareResponseBodyItem {
   name: string;
   prettyName: string;
@@ -955,6 +961,8 @@ export interface GetJobHardwareResponseBodyItem {
   unitCostMicroUSD: number;
   unitCostUSD: number;
   unitLabel: string;
+  /** Whether a job submitted now would get this hardware soon. Absent when unknown. */
+  availability?: GetJobHardwareResponseBodyItemAvailability | undefined;
 }
 export type GetJobHardwareResponseBodyList = Array<GetJobHardwareResponseBodyItem>;
 export type GetJobHardwareResponse = GetJobHardwareResponseBodyList;
@@ -3790,7 +3798,9 @@ function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/jobs/hardware", code: 200 })),
+        S.Struct({
+          arch: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/jobs/hardware", code: 200 })),
       ).annotate({ identifier: "GetJobHardwareRequest" });
     case 1:
       return S.suspend(() =>
@@ -3814,6 +3824,7 @@ function __c29(j: number): any {
           unitCostMicroUSD: S.Number,
           unitCostUSD: S.Number,
           unitLabel: S.String,
+          availability: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetJobHardwareResponseBodyItem" });
     case 3:

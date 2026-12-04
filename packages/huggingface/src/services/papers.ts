@@ -173,6 +173,7 @@ export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProvi
   | "coreweave"
   | "nebius"
   | "parasail"
+  | "perplexity"
   | "primeintellect"
   | "amazon-bedrock"
   | "deepseek"

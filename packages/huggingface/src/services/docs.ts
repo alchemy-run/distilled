@@ -91,6 +91,7 @@ export type SearchDocsRequestProduct =
   | "tokenizers"
   | "llm-course"
   | "context-course"
+  | "training-agents-course"
   | "robotics-course"
   | "mcp-course"
   | "smol-course"
