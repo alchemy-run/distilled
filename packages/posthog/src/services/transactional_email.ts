@@ -273,10 +273,14 @@ export interface MessagingSendEmailCreateRequestTrackingCase1 {
   /** Whether the email's engagement events (sent, delivered, opened, clicked, bounced) are captured as analytics events of the recipient. Defaults to true. */
   engagement?: boolean | undefined;
 }
-/** What PostHog tracks for the email your code rendered. `true` tracks opens and clicks and captures engagement events. `false` turns off all of it, now and for any kind of tracking added later. An object sets each kind on its own, and a kind it leaves out keeps its default. Without `clicks`, PostHog follows the matched template's `click_tracking_enabled` setting (unless the send marks `sensitive: true` on a non-sensitive template), and otherwise tracks clicks only when the email is not sensitive. Pass `tracking: true` or `tracking: { clicks: true }` to opt a sensitive email into click tracking, or `tracking: { clicks: false }` to keep links direct even if its matched template opted in. A link with `data-ph-no-track` keeps its own address, so an app link still opens the app. Click tracking needs open tracking. A project whose admin turned engagement capture off captures nothing, whatever the send says. The object form needs a JSON body. */
+/** What PostHog tracks for the email your code rendered. `true` tracks opens and clicks and captures engagement events. `false` turns off all of it, now and for any kind of tracking added later. An object sets each kind on its own, and a kind it leaves out keeps its default. Without `clicks`, PostHog follows the matched template's `click_tracking_enabled` setting (unless the send marks `sensitive: true` on a non-sensitive template), and otherwise tracks clicks only when the email is not sensitive. Pass `tracking: true` or `tracking: { clicks: true }` to opt a sensitive email into click tracking, or `tracking: { clicks: false }` to keep links direct even if its matched template opted in. Click tracking on a sensitive email, with the project's workflow link tagging on, can also put the workflow run tag on its links to the sender's domain without a query. A link with `data-ph-no-track` keeps its own address, so an app link still opens the app. Click tracking needs open tracking. A project whose admin turned engagement capture off captures nothing, whatever the send says. The object form needs a JSON body. */
 export type MessagingSendEmailCreateRequestTracking =
   | boolean
   | MessagingSendEmailCreateRequestTrackingCase1;
+/** Extra headers for the email your code rendered, as an object of name and value: up to 8 of `In-Reply-To`, `References`, `List-Unsubscribe`, `List-Unsubscribe-Post`, `List-Id` and your own `X-` headers. `X-PostHog-` and `X-SES-` are reserved. A header PostHog sets itself keeps PostHog's value. */
+export type MessagingSendEmailCreateRequestHeadersMap = { [key: string]: string | undefined };
+/** Tags for the email your code rendered, as an object of name and value, such as `{"plan": "pro"}`: up to 10, each a name of 1 to 64 and a value of 1 to 256 letters, numbers, `_` and `-`, with the name starting with a letter or digit. Needs a JSON body. PostHog adds them as `$email_tags` to the email's sent, delivered, opened, clicked and bounced events. Break down by one with `properties.$email_tags.plan`. */
+export type MessagingSendEmailCreateRequestTagsMap = { [key: string]: string | undefined };
 export interface MessagingSendEmailCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -306,14 +310,16 @@ export interface MessagingSendEmailCreateRequest {
   attachments?: MessagingSendEmailCreateRequestAttachmentsList | null | undefined;
   /** Deprecated: use `tracking.engagement`. Whether the engagement events (sent, delivered, opened, clicked, bounced) of the email your code rendered are captured as analytics events of the recipient. Defaults to true. A send with `tracking` can't also carry this field. A project whose admin turned engagement capture off captures nothing, whatever the send says. */
   capture_engagement?: boolean | undefined;
-  /** What PostHog tracks for the email your code rendered. `true` tracks opens and clicks and captures engagement events. `false` turns off all of it, now and for any kind of tracking added later. An object sets each kind on its own, and a kind it leaves out keeps its default. Without `clicks`, PostHog follows the matched template's `click_tracking_enabled` setting (unless the send marks `sensitive: true` on a non-sensitive template), and otherwise tracks clicks only when the email is not sensitive. Pass `tracking: true` or `tracking: { clicks: true }` to opt a sensitive email into click tracking, or `tracking: { clicks: false }` to keep links direct even if its matched template opted in. A link with `data-ph-no-track` keeps its own address, so an app link still opens the app. Click tracking needs open tracking. A project whose admin turned engagement capture off captures nothing, whatever the send says. The object form needs a JSON body. */
+  /** What PostHog tracks for the email your code rendered. `true` tracks opens and clicks and captures engagement events. `false` turns off all of it, now and for any kind of tracking added later. An object sets each kind on its own, and a kind it leaves out keeps its default. Without `clicks`, PostHog follows the matched template's `click_tracking_enabled` setting (unless the send marks `sensitive: true` on a non-sensitive template), and otherwise tracks clicks only when the email is not sensitive. Pass `tracking: true` or `tracking: { clicks: true }` to opt a sensitive email into click tracking, or `tracking: { clicks: false }` to keep links direct even if its matched template opted in. Click tracking on a sensitive email, with the project's workflow link tagging on, can also put the workflow run tag on its links to the sender's domain without a query. A link with `data-ph-no-track` keeps its own address, so an app link still opens the app. Click tracking needs open tracking. A project whose admin turned engagement capture off captures nothing, whatever the send says. The object form needs a JSON body. */
   tracking?: MessagingSendEmailCreateRequestTracking | undefined;
+  /** Extra headers for the email your code rendered, as an object of name and value: up to 8 of `In-Reply-To`, `References`, `List-Unsubscribe`, `List-Unsubscribe-Post`, `List-Id` and your own `X-` headers. `X-PostHog-` and `X-SES-` are reserved. A header PostHog sets itself keeps PostHog's value. */
+  headers?: MessagingSendEmailCreateRequestHeadersMap | null | undefined;
+  /** Tags for the email your code rendered, as an object of name and value, such as `{"plan": "pro"}`: up to 10, each a name of 1 to 64 and a value of 1 to 256 letters, numbers, `_` and `-`, with the name starting with a letter or digit. Needs a JSON body. PostHog adds them as `$email_tags` to the email's sent, delivered, opened, clicked and bounced events. Break down by one with `properties.$email_tags.plan`. */
+  tags?: MessagingSendEmailCreateRequestTagsMap | null | undefined;
   /** When to send the email, as `YYYY-MM-DDThh:mm:ss.sss` followed by a UTC offset, such as `2026-11-20T09:00:00Z` or `2026-11-20T10:00:00+01:00`. Seconds and their fraction are optional. PostHog holds the email until then, at most 7 days after the request, and rounds a finer time up to the next millisecond. A time that has passed sends the email now. Leave it out or send null to send now. Send it once: a JSON body that repeats it keeps the last value, and a form body that repeats it gets a 400. Scheduling is on only in some projects so far, and a project without it refuses a time with a 400. */
   scheduled_at?: string | null | undefined;
-  /** Mark the email as sensitive when it carries login links, reset tokens, or codes. Sensitive emails leave the subject off engagement events, turn click tracking off by default (unless the matched sensitive template opted in or `tracking` enables clicks), record only the site address of a clicked link when click tracking is on, and keep the content out of logs. Pass `tracking: { clicks: false }` to keep links direct even on a sensitive template that opted in. Defaults to the matched template's setting, or true when no template matches. It can't be false when the matched template is sensitive. */
+  /** Mark the email as sensitive when it carries login links, reset tokens, or codes. Sensitive emails leave the subject off engagement events, turn click tracking off by default (unless the matched sensitive template opted in or `tracking` enables clicks), record only the site address of a clicked link when click tracking is on, and keep the content out of logs. With click tracking and the project's workflow link tagging on, a link to the sender's domain without a query can also get the workflow run tag, so its clicks can count as sessions, and PostHog adds no run tag to a link with a query. Pass `tracking: { clicks: false }` to keep links direct even on a sensitive template that opted in. Defaults to the matched template's setting, or true when no template matches. It can't be false when the matched template is sensitive. */
   sensitive?: boolean | undefined;
-  /** Key of one of the project's message categories, such as `newsletter`, for the email your code rendered. A marketing category skips recipients who opted out of it or of all marketing email, fills `{{ unsubscribe_url }}` with the recipient's preferences link, and adds List-Unsubscribe headers. A marketing email can't have `cc` or `bcc`. A send with `template_id` ignores this field and uses the template's own category. Categories on emails your code rendered are on only in some projects so far, and a project without them refuses this field with a 400. */
-  category?: string | undefined;
   /** Sender of the email your code rendered, as `security@example.com` or `Example <security@example.com>`, on a verified domain of the project. Without it, the email goes out from the project's default sender, or from its only verified sender when it has no default. A project with no verified sending domain can send from the PostHog test sender only when PostHog offers that sender to its organization, and then only to members of the organization. That sender ignores this field and says so in the response's `warnings`. */
   from?: string | undefined;
 }
@@ -341,7 +347,7 @@ export const createMessagingAttachmentsUpload: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(34, __c4, 2) as any as S.Schema<CreateMessagingAttachmentsUploadRequest>,
-  output: __S(38, __c4, 6) as any as S.Schema<AttachmentUploadsResponse>,
+  output: __S(37, __c4, 5) as any as S.Schema<AttachmentUploadsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -358,8 +364,8 @@ export const createMessagingPreference: API.OperationMethod<
   CreateMessagingPreferenceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<CreateMessagingPreferenceRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<TopicPreferences>,
+  input: __S(49, __c6, 1) as any as S.Schema<CreateMessagingPreferenceRequest>,
+  output: __S(50, __c6, 2) as any as S.Schema<TopicPreferences>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -376,8 +382,8 @@ export const getMessagingEmail: API.OperationMethod<
   GetMessagingEmailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetMessagingEmailRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<EmailStatus>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetMessagingEmailRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<EmailStatus>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -387,15 +393,15 @@ export const getMessagingEmail: API.OperationMethod<
 }));
 
 export type GetMessagingEmailsStatusError = BadRequest | NotFound | PosthogOpError;
-/** Find a transactional email's status Get the status of one transactional email by its `message_id`, or by the `idempotency_key` it was sent with when the send's response was lost. Name exactly one of them. A key gives the latest send with it that PostHog has a status for. Compare the response's `created_at` with when you sent: an earlier time means an earlier send with the same key, not the one whose response was lost. It answers like the read by `message_id`, for 30 days after the send, and needs the same `transactional_email:read` scope. A 404 doesn't mean the email wasn't sent: its first status can take a few seconds to arrive. To make sure it goes out, send it again with the same key within 24 hours. */
+/** Find a transactional email's status Get the status of one transactional email by its `message_id`, or by the `idempotency_key` it was sent with when the send's response was lost. Name exactly one of them. A key gives the latest send with it that PostHog has a status for. Compare the response's `created_at` with when you sent: an earlier time means an earlier send with the same key, not the one whose response was lost. It answers like the read by `message_id`, for 30 days after the send, and needs the same `transactional_email:read` scope. A 404 doesn't mean the email wasn't sent: its first status can take a few seconds to arrive. To make sure it goes out, send it again with the same key within 7 days. */
 export const getMessagingEmailsStatus: API.OperationMethod<
   GetMessagingEmailsStatusRequest,
   EmailStatus,
   GetMessagingEmailsStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetMessagingEmailsStatusRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<EmailStatus>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetMessagingEmailsStatusRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<EmailStatus>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -412,8 +418,8 @@ export const getTransactionalCodeEmail: API.OperationMethod<
   GetTransactionalCodeEmailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetTransactionalCodeEmailRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CodeEmail>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetTransactionalCodeEmailRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<CodeEmail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -495,7 +501,7 @@ export const updateTransactionalCodeEmailsPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<UpdateTransactionalCodeEmailsPartialRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CodeEmail>,
+  output: __S(96, __c12, 0) as any as S.Schema<CodeEmail>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -556,7 +562,7 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListTransactionalCodeEmailsRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(96, __c12, 0));
     case 2:
       return S.suspend(() => __S(9, __c1, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTransactionalCodeEmailsResponse",
@@ -590,15 +596,16 @@ function __c2(j: number): any {
           subject: S.optional(S.String),
           html: S.optional(S.String),
           text: S.optional(S.String),
-          reply_to: S.optional(__S(80, __c10, 0)),
+          reply_to: S.optional(__S(88, __c11, 0)),
           cc: S.optional(S.NullOr(S.Unknown)),
           bcc: S.optional(S.NullOr(S.Unknown)),
           attachments: S.optional(S.NullOr(__S(18, __c2, 2))),
           capture_engagement: S.optional(S.Boolean),
           tracking: S.optional(S.Unknown),
+          headers: S.optional(S.NullOr(__S(40, __c5, 0))),
+          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
           scheduled_at: S.optional(S.NullOr(S.String)),
           sensitive: S.optional(S.Boolean),
-          category: S.optional(S.String),
           from: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -622,7 +629,7 @@ function __c3(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(88, __c11, 0)),
           source_url: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -659,8 +666,6 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "CreateMessagingAttachmentsUploadRequest" });
     case 3:
-      return S.Record(S.String, S.String);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           sha256: S.String,
@@ -668,21 +673,27 @@ function __c4(j: number): any {
           expires_at: S.optional(S.String),
           url: S.optional(S.String),
           method: S.optional(S.String),
-          headers: S.optional(__S(35, __c4, 3)),
+          headers: S.optional(__S(40, __c5, 0)),
           url_expires_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttachmentUploadSlot" });
+    case 4:
+      return S.Array(__S(35, __c4, 3));
     case 5:
-      return S.Array(__S(36, __c4, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          files: __S(37, __c4, 5),
+          files: __S(36, __c4, 4),
         }),
       ).annotate({ identifier: "AttachmentUploadsResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Boolean);
@@ -692,7 +703,7 @@ function __c5(j: number): any {
           project_id: S.String.pipe(T.Label()),
           identifier: S.String,
           all_marketing: S.optional(S.Boolean),
-          topics: S.optional(__S(40, __c5, 0)),
+          topics: S.optional(__S(48, __c6, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -706,12 +717,12 @@ function __c5(j: number): any {
         S.Struct({
           identifier: S.String,
           all_marketing: S.NullOr(S.Boolean),
-          topics: __S(40, __c5, 0),
+          topics: __S(48, __c6, 0),
         }),
       ).annotate({ identifier: "TopicPreferences" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -728,7 +739,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetMessagingEmailRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -742,7 +753,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "EmailStatus" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -760,7 +771,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetMessagingEmailsStatusRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -777,13 +788,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetTransactionalCodeEmailRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -792,7 +803,7 @@ function __c11(j: number): any {
           key: S.String,
           hog_flow_id: S.String,
           description: S.String,
-          tags: __S(80, __c10, 0),
+          tags: __S(88, __c11, 0),
           sensitive: S.Boolean,
           source_url: S.NullOr(S.String),
           source_origin: S.NullOr(S.String),

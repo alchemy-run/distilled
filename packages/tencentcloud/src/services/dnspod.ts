@@ -357,6 +357,7 @@ export interface CreateSubdomainValidateTXTValueResponse {
   Value?: string | undefined;
   ParentDomain?: string | undefined;
   SubDomain?: string | undefined;
+  ExpireTime?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateTXTRecordRequest {
@@ -3804,6 +3805,7 @@ function __c12(j: number): any {
           Value: S.optional(S.String),
           ParentDomain: S.optional(S.String),
           SubDomain: S.optional(S.String),
+          ExpireTime: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSubdomainValidateTXTValueResponse" });

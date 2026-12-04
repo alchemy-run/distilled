@@ -430,273 +430,6 @@ export interface AddFieldToDefaultScreenRequest {
   fieldId: string;
 }
 export type AddFieldToDefaultScreenResponse = unknown;
-/** The default value for a cascading select custom field. */
-export interface CustomFieldContextDefaultValueCascadingOption {
-  /** The ID of the default cascading option. */
-  cascadingOptionId?: string | undefined;
-  /** The ID of the context. */
-  contextId: string;
-  /** The ID of the default option. */
-  optionId: string;
-  type: string;
-}
-/** The list of IDs of the default options. */
-export type CustomFieldContextDefaultValueMultipleOptionOptionIdsList = Array<string>;
-/** The default value for a multi-select custom field. */
-export interface CustomFieldContextDefaultValueMultipleOption {
-  /** The ID of the context. */
-  contextId: string;
-  /** The list of IDs of the default options. */
-  optionIds: CustomFieldContextDefaultValueMultipleOptionOptionIdsList;
-  type: string;
-}
-/** The default value for a single select custom field. */
-export interface CustomFieldContextDefaultValueSingleOption {
-  /** The ID of the context. */
-  contextId: string;
-  /** The ID of the default option. */
-  optionId: string;
-  type: string;
-}
-/** User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided. */
-export type UserFilterGroupsList = Array<string>;
-/** Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided. */
-export type UserFilterRoleIdsList = Array<number>;
-/** Filter for a User Picker (single) custom field. */
-export interface UserFilter {
-  /** Whether the filter is enabled. */
-  enabled: boolean;
-  /** User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided. */
-  groups?: UserFilterGroupsList | undefined;
-  /** Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided. */
-  roleIds?: UserFilterRoleIdsList | undefined;
-}
-/** Defaults for a User Picker (single) custom field. */
-export interface CustomFieldContextSingleUserPickerDefaults {
-  /** The ID of the default user. */
-  accountId: string;
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-  userFilter: UserFilter;
-}
-/** The IDs of the default users. */
-export type CustomFieldContextDefaultValueMultiUserPickerAccountIdsList = Array<string>;
-/** The default value for a User Picker (multiple) custom field. */
-export interface CustomFieldContextDefaultValueMultiUserPicker {
-  /** The IDs of the default users. */
-  accountIds: CustomFieldContextDefaultValueMultiUserPickerAccountIdsList;
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-}
-/** The default value for a group picker custom field. */
-export interface CustomFieldContextDefaultValueSingleGroupPicker {
-  /** The ID of the context. */
-  contextId: string;
-  /** The ID of the the default group. */
-  groupId: string;
-  type: string;
-}
-/** The IDs of the default groups. */
-export type CustomFieldContextDefaultValueMultipleGroupPickerGroupIdsList = Array<string>;
-/** The default value for a multiple group picker custom field. */
-export interface CustomFieldContextDefaultValueMultipleGroupPicker {
-  /** The ID of the context. */
-  contextId: string;
-  /** The IDs of the default groups. */
-  groupIds: CustomFieldContextDefaultValueMultipleGroupPickerGroupIdsList;
-  type: string;
-}
-/** The default value for a Date custom field. */
-export interface CustomFieldContextDefaultValueDate {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default date in ISO format. Ignored if `useCurrent` is true. */
-  date?: string | undefined;
-  type: string;
-  /** Whether to use the current date. */
-  useCurrent?: boolean | undefined;
-}
-/** The default value for a date time custom field. */
-export interface CustomFieldContextDefaultValueDateTime {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default date-time in ISO format. Ignored if `useCurrent` is true. */
-  dateTime?: string | undefined;
-  type: string;
-  /** Whether to use the current date. */
-  useCurrent?: boolean | undefined;
-}
-/** The default value for a URL custom field. */
-export interface CustomFieldContextDefaultValueURL {
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-  /** The default URL. */
-  url: string;
-}
-/** The default value for a project custom field. */
-export interface CustomFieldContextDefaultValueProject {
-  /** The ID of the context. */
-  contextId: string;
-  /** The ID of the default project. */
-  projectId: string;
-  type: string;
-}
-/** Default value for a float (number) custom field. */
-export interface CustomFieldContextDefaultValueFloat {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default floating-point number. */
-  number: number;
-  type: string;
-}
-/** The default labels value. */
-export type CustomFieldContextDefaultValueLabelsLabelsList = Array<string>;
-/** Default value for a labels custom field. */
-export interface CustomFieldContextDefaultValueLabels {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default labels value. */
-  labels: CustomFieldContextDefaultValueLabelsLabelsList;
-  type: string;
-}
-/** The default text for a text custom field. */
-export interface CustomFieldContextDefaultValueTextField {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default text. The maximum length is 254 characters. */
-  text?: string | undefined;
-  type: string;
-}
-/** The default text for a text area custom field. */
-export interface CustomFieldContextDefaultValueTextArea {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default text. The maximum length is the instance's text field character limit. */
-  text?: string | undefined;
-  type: string;
-}
-/** The default text for a plain text paragraph custom field. */
-export interface CustomFieldContextDefaultValueLongText {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default text. Line breaks are preserved. The maximum length is the instance's text field character limit. */
-  text?: string | undefined;
-  type: string;
-}
-/** The default text for a read only custom field. */
-export interface CustomFieldContextDefaultValueReadOnly {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default text. The maximum length is 255 characters. */
-  text?: string | undefined;
-  type: string;
-}
-/** The default value for a version picker custom field. */
-export interface CustomFieldContextDefaultValueSingleVersionPicker {
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-  /** The ID of the default version. */
-  versionId: string;
-  /** The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
-  versionOrder?: string | undefined;
-}
-/** The IDs of the default versions. */
-export type CustomFieldContextDefaultValueMultipleVersionPickerVersionIdsList = Array<string>;
-/** The default value for a multiple version picker custom field. */
-export interface CustomFieldContextDefaultValueMultipleVersionPicker {
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-  /** The IDs of the default versions. */
-  versionIds: CustomFieldContextDefaultValueMultipleVersionPickerVersionIdsList;
-  /** The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
-  versionOrder?: string | undefined;
-}
-/** The default text for a Forge string custom field. */
-export type CustomFieldContextDefaultValueForgeStringField =
-  CustomFieldContextDefaultValueTextField;
-/** List of string values. The maximum length for a value is 254 characters. */
-export type CustomFieldContextDefaultValueForgeMultiStringFieldValuesList = Array<string>;
-/** The default text for a Forge collection of strings custom field. */
-export interface CustomFieldContextDefaultValueForgeMultiStringField {
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-  /** List of string values. The maximum length for a value is 254 characters. */
-  values?: CustomFieldContextDefaultValueForgeMultiStringFieldValuesList | undefined;
-}
-/** The default value for a Forge object custom field. */
-export interface CustomFieldContextDefaultValueForgeObjectField {
-  /** The ID of the context. */
-  contextId: string;
-  /** The default JSON object. */
-  object?: unknown | undefined;
-  type: string;
-}
-/** The default value for a Forge date time custom field. */
-export type CustomFieldContextDefaultValueForgeDateTimeField =
-  CustomFieldContextDefaultValueDateTime;
-/** The default value for a Forge group custom field. */
-export type CustomFieldContextDefaultValueForgeGroupField =
-  CustomFieldContextDefaultValueSingleGroupPicker;
-/** The IDs of the default groups. */
-export type CustomFieldContextDefaultValueForgeMultiGroupFieldGroupIdsList = Array<string>;
-/** The default value for a Forge collection of groups custom field. */
-export interface CustomFieldContextDefaultValueForgeMultiGroupField {
-  /** The ID of the context. */
-  contextId: string;
-  /** The IDs of the default groups. */
-  groupIds: CustomFieldContextDefaultValueForgeMultiGroupFieldGroupIdsList;
-  type: string;
-}
-/** Default value for a Forge number custom field. */
-export type CustomFieldContextDefaultValueForgeNumberField = CustomFieldContextDefaultValueFloat;
-/** Defaults for a Forge user custom field. */
-export type CustomFieldContextDefaultValueForgeUserField =
-  CustomFieldContextSingleUserPickerDefaults;
-/** The IDs of the default users. */
-export type CustomFieldContextDefaultValueForgeMultiUserFieldAccountIdsList = Array<string>;
-/** Defaults for a Forge collection of users custom field. */
-export interface CustomFieldContextDefaultValueForgeMultiUserField {
-  /** The IDs of the default users. */
-  accountIds: CustomFieldContextDefaultValueForgeMultiUserFieldAccountIdsList;
-  /** The ID of the context. */
-  contextId: string;
-  type: string;
-}
-export type CustomFieldContextDefaultValue =
-  | CustomFieldContextDefaultValueCascadingOption
-  | CustomFieldContextDefaultValueMultipleOption
-  | CustomFieldContextDefaultValueSingleOption
-  | CustomFieldContextSingleUserPickerDefaults
-  | CustomFieldContextDefaultValueMultiUserPicker
-  | CustomFieldContextDefaultValueSingleGroupPicker
-  | CustomFieldContextDefaultValueMultipleGroupPicker
-  | CustomFieldContextDefaultValueDate
-  | CustomFieldContextDefaultValueDateTime
-  | CustomFieldContextDefaultValueURL
-  | CustomFieldContextDefaultValueProject
-  | CustomFieldContextDefaultValueFloat
-  | CustomFieldContextDefaultValueLabels
-  | CustomFieldContextDefaultValueTextField
-  | CustomFieldContextDefaultValueTextArea
-  | CustomFieldContextDefaultValueLongText
-  | CustomFieldContextDefaultValueReadOnly
-  | CustomFieldContextDefaultValueSingleVersionPicker
-  | CustomFieldContextDefaultValueMultipleVersionPicker
-  | CustomFieldContextDefaultValueTextField
-  | CustomFieldContextDefaultValueForgeMultiStringField
-  | CustomFieldContextDefaultValueForgeObjectField
-  | CustomFieldContextDefaultValueDateTime
-  | CustomFieldContextDefaultValueSingleGroupPicker
-  | CustomFieldContextDefaultValueForgeMultiGroupField
-  | CustomFieldContextDefaultValueFloat
-  | CustomFieldContextSingleUserPickerDefaults
-  | CustomFieldContextDefaultValueForgeMultiUserField;
 /** The issue type IDs to add. Optional when isAnyIssueType is true. */
 export type AddIssueTypesToContextRequestIssueTypeIdsList = Array<string | null>;
 export interface AddIssueTypesToContextRequest {
@@ -704,7 +437,6 @@ export interface AddIssueTypesToContextRequest {
   fieldId: string;
   /** The ID of the context. */
   contextId: number;
-  defaultValue?: CustomFieldContextDefaultValue | undefined;
   /** Whether to replace applicability with all issue types. Mutually exclusive with specific issueTypeIds. Defaults to false. */
   isAnyIssueType?: boolean | undefined;
   /** The issue type IDs to add. Optional when isAnyIssueType is true. */
@@ -11042,6 +10774,8 @@ export interface SearchProjectsRequest {
   properties?: SearchProjectsRequestPropertiesList | undefined;
   /** EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`. */
   propertyQuery?: string | undefined;
+  /** EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by. */
+  nullsLast?: boolean | undefined;
 }
 /** The list of items. */
 export type PageBeanProjectOutputValuesList = Array<ProjectOutput>;
@@ -12928,7 +12662,7 @@ export type AddIssueTypesToContextError =
   | NotFound
   | Conflict
   | JiraOpError;
-/** Add issue types to context Adds issue types to a custom field context, appending the issue types to the issue types list. A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. For sites that support defaults per issue type, a supplied \{@code defaultValue\} sets overrides for added IDs or the base default for all issue types. Omitted or null defaults leave stored defaults unchanged. Specific IDs and \{@code isAnyIssueType=true\} are mutually exclusive. Applicability and defaults update atomically. If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \{@code isAnyIssueType=true\} when the context already applies to all issue types also returns HTTP 400, even when a default is supplied. This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019) **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+/** Add issue types to context Adds issue types to a custom field context, appending the issue types to the issue types list. A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. Specific IDs and \{@code isAnyIssueType=true\} are mutually exclusive. If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \{@code isAnyIssueType=true\} when the context already applies to all issue types also returns HTTP 400. This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019) **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const addIssueTypesToContext: API.OperationMethod<
   AddIssueTypesToContextRequest,
   AddIssueTypesToContextResponse,
@@ -31074,6 +30808,7 @@ function __c447(j: number): any {
           status: S.optional(__S(16320, __c510, 0).pipe(T.Query())),
           properties: S.optional(__S(9920, __c310, 0).pipe(T.Query())),
           propertyQuery: S.optional(S.String.pipe(T.Query())),
+          nullsLast: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/project/search", code: 200 })),
       ).annotate({ identifier: "SearchProjectsRequest" });
     case 1:
@@ -35218,7 +34953,6 @@ function __c619(j: number): any {
         S.Struct({
           fieldId: S.String.pipe(T.Label()),
           contextId: S.Number.pipe(T.Label()),
-          defaultValue: S.optional(S.Unknown),
           isAnyIssueType: S.optional(S.Boolean),
           issueTypeIds: S.optional(S.NullOr(__S(19840, __c620, 0))),
         }).pipe(

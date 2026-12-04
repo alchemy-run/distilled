@@ -137,6 +137,12 @@ export interface TeamMemberAuthorizedRole {
   /** Custom role name. */
   name: string;
 }
+export interface TeamReports {
+  /** How many team members report directly, with no manager in between. */
+  direct_count: number;
+  /** How many team members report at every level, directly or through a manager in between. */
+  total_count: number;
+}
 /** Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program. */
 export type UserBadgeType = "whop_team" | "verified_partner";
 export interface UserBadge {
@@ -164,6 +170,8 @@ export interface TeamMemberManager {
   id: string;
   /** The first and last name on the manager's approved identity verification, set only when the manager has no profile name. Returned to the account's own API key when listing a partner account's team. `null` when the manager has a profile name or no approved verification, and for other callers. */
   legal_name: string | null;
+  /** The name of the team this manager leads, up to 64 characters. `null` when the team has no name. */
+  team_name: string | null;
   /** The user behind the manager's team membership. */
   user: UserSummary;
 }
@@ -190,8 +198,6 @@ export interface TeamMember {
   authorized_role: TeamMemberAuthorizedRole | null;
   /** When the member joined the team or the invite was sent, as an ISO 8601 timestamp. A member who was a customer first keeps the date they were given their role. */
   created_at: string;
-  /** How many team members report directly to this member. `null` for invites. */
-  direct_reports_count: number | null;
   /** The member's email address. For an invite to an email with no Whop account yet, this is the invited address. Otherwise it is `null` unless the caller holds the `company:authorized_user:email:read` scope. */
   email: string | null;
   /** Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque: both member prefixes are accepted wherever a team member ID is. */
@@ -202,6 +208,8 @@ export interface TeamMember {
   is_partner: boolean;
   /** The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers. */
   legal_name: string | null;
+  /** How many team members report to this member, directly and at every level. `null` for invites. */
+  reports: TeamReports | null;
   reports_to_chain: TeamMemberReportsToChainList | null;
   /** The ID of the team member this member reports to, starting with `ausr_` or `mber_`; treat it as opaque. `null` when the member reports to the business directly, and for invites. */
   reports_to_id: string | null;
@@ -209,6 +217,8 @@ export interface TeamMember {
   role: TeamMemberRole;
   /** `joined` for accepted members, `pending` while the invite is pending. */
   status: TeamMemberStatus;
+  /** The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites. */
+  team_name: string | null;
   /** When the membership was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** The user behind this team membership. `null` for an invite sent to an email with no Whop account yet. */
@@ -329,7 +339,7 @@ export const createTeamMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CreateTeamMemberRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<TeamMember>,
+  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -365,7 +375,7 @@ export const getTeamMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetTeamMemberRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<TeamMember>,
+  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -413,7 +423,7 @@ export const updateTeamMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateTeamMemberRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<TeamMember>,
+  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
   errors: [BadRequest, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -488,55 +498,64 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          direct_count: S.Number,
+          total_count: S.Number,
+        }),
+      ).annotate({ identifier: "TeamReports" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
         }),
       ).annotate({ identifier: "UserBadge" });
-    case 5:
-      return S.Array(__S(36, __c2, 4));
     case 6:
+      return S.Array(__S(37, __c2, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
         }),
       ).annotate({ identifier: "UserProfilePicture" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(37, __c2, 5),
+          badges: __S(38, __c2, 6),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(38, __c2, 6),
+          profile_picture: __S(39, __c2, 7),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           legal_name: S.NullOr(S.String),
-          user: __S(39, __c2, 7),
+          team_name: S.NullOr(S.String),
+          user: __S(40, __c2, 8),
         }),
       ).annotate({ identifier: "TeamMemberManager" });
-    case 9:
-      return S.Array(__S(40, __c2, 8));
     case 10:
+      return S.Array(__S(41, __c2, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           account: __S(34, __c2, 2),
           authorized_role: S.NullOr(__S(35, __c2, 3)),
           created_at: S.String,
-          direct_reports_count: S.NullOr(S.Number),
           email: S.NullOr(S.String),
           id: S.String,
           is_agent: S.Boolean,
           is_partner: S.Boolean,
           legal_name: S.NullOr(S.String),
-          reports_to_chain: S.NullOr(__S(41, __c2, 9)),
+          reports: S.NullOr(__S(36, __c2, 4)),
+          reports_to_chain: S.NullOr(__S(42, __c2, 10)),
           reports_to_id: S.NullOr(S.String),
           role: S.String,
           status: S.String,
+          team_name: S.NullOr(S.String),
           updated_at: S.String,
-          user: S.NullOr(__S(39, __c2, 7)),
+          user: S.NullOr(__S(40, __c2, 8)),
         }),
       ).annotate({ identifier: "TeamMember" });
   }
@@ -597,7 +616,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/team_members", code: 200 })),
       ).annotate({ identifier: "ListTeamMembersRequest" });
     case 2:
-      return S.Array(__S(42, __c2, 10));
+      return S.Array(__S(43, __c2, 11));
     case 3:
       return S.suspend(() =>
         S.Struct({

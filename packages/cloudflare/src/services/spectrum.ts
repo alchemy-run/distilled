@@ -94,20 +94,7 @@ export interface AppsCreateRequestDns {
   /** The type of DNS record associated with the application. */
   type?: AppsCreateRequestDnsType | (string & {}) | undefined;
 }
-export type AppsCreateRequestTrafficTypeSpectrumConfigAppConfig =
-  | "direct"
-  | "http"
-  | "https"
-  | "worker";
-export type AppsCreateRequestTrafficTypeSpectrumConfigPaygoAppConfigCase0 = "direct" | "worker";
-export type AppsCreateRequestTrafficTypeSpectrumConfigPaygoAppConfig =
-  | string
-  | AppsCreateRequestTrafficTypeSpectrumConfigPaygoAppConfigCase0
-  | (string & {});
-export type AppsCreateRequestTrafficType =
-  | AppsCreateRequestTrafficTypeSpectrumConfigAppConfig
-  | (string & {})
-  | AppsCreateRequestTrafficTypeSpectrumConfigPaygoAppConfig;
+export type AppsCreateRequestTrafficType = "direct" | "http" | "https" | "worker";
 export type AppsCreateRequestEdgeAlpnProtocolsList = Array<string>;
 export type AppsCreateRequestEdgeIpsDynamicConnectivity = "all" | "ipv4" | "ipv6";
 export type AppsCreateRequestEdgeIpsDynamicType = "dynamic";
@@ -150,7 +137,7 @@ export interface CreateAppRequest {
   /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
   protocol: string;
   /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-  trafficType?: AppsCreateRequestTrafficType | undefined;
+  trafficType?: AppsCreateRequestTrafficType | (string & {}) | undefined;
   /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
   argoSmartRouting?: boolean | undefined;
   /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
@@ -288,10 +275,7 @@ export type AppsCreateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
   | "available"
   | "not_found"
   | "unknown";
-export type AppsCreateResultSpectrumConfigPaygoAppConfigTrafficTypeCase0 = "direct" | "worker";
-export type AppsCreateResultSpectrumConfigPaygoAppConfigTrafficType =
-  | string
-  | AppsCreateResultSpectrumConfigPaygoAppConfigTrafficTypeCase0;
+export type AppsCreateResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
 export interface AppsCreateResultSpectrumConfigPaygoAppConfig {
   /** App identifier. */
   id: string;
@@ -314,7 +298,7 @@ export interface AppsCreateResultSpectrumConfigPaygoAppConfig {
     | AppsCreateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
     | null
     | undefined;
-  /** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
   trafficType?: AppsCreateResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
 }
 export type AppsCreateResult =
@@ -678,10 +662,7 @@ export type AppsGetResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
   | "available"
   | "not_found"
   | "unknown";
-export type AppsGetResultSpectrumConfigPaygoAppConfigTrafficTypeCase0 = "direct" | "worker";
-export type AppsGetResultSpectrumConfigPaygoAppConfigTrafficType =
-  | string
-  | AppsGetResultSpectrumConfigPaygoAppConfigTrafficTypeCase0;
+export type AppsGetResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
 export interface AppsGetResultSpectrumConfigPaygoAppConfig {
   /** App identifier. */
   id: string;
@@ -704,7 +685,7 @@ export interface AppsGetResultSpectrumConfigPaygoAppConfig {
     | AppsGetResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
     | null
     | undefined;
-  /** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
   trafficType?: AppsGetResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
 }
 export type AppsGetResult =
@@ -817,8 +798,7 @@ export interface AppsListResultCase1ItemDns {
 }
 export type AppsListResultCase1ItemOriginDirectList = Array<string>;
 export type AppsListResultCase1ItemOriginWorkerStatus = "available" | "not_found" | "unknown";
-export type AppsListResultCase1ItemTrafficTypeCase0 = "direct" | "worker";
-export type AppsListResultCase1ItemTrafficType = string | AppsListResultCase1ItemTrafficTypeCase0;
+export type AppsListResultCase1ItemTrafficType = "direct" | "worker";
 export interface AppsListResultCase1Item {
   /** App identifier. */
   id: string;
@@ -838,7 +818,7 @@ export interface AppsListResultCase1Item {
   originWorkerName?: string | null | undefined;
   /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
   originWorkerStatus?: AppsListResultCase1ItemOriginWorkerStatus | null | undefined;
-  /** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
   trafficType?: AppsListResultCase1ItemTrafficType | null | undefined;
 }
 export type AppsListResultCase1List = Array<AppsListResultCase1Item>;
@@ -873,20 +853,7 @@ export interface AppsUpdateRequestDns {
   /** The type of DNS record associated with the application. */
   type?: AppsUpdateRequestDnsType | (string & {}) | undefined;
 }
-export type AppsUpdateRequestTrafficTypeSpectrumConfigAppConfig =
-  | "direct"
-  | "http"
-  | "https"
-  | "worker";
-export type AppsUpdateRequestTrafficTypeSpectrumConfigPaygoAppConfigCase0 = "direct" | "worker";
-export type AppsUpdateRequestTrafficTypeSpectrumConfigPaygoAppConfig =
-  | string
-  | AppsUpdateRequestTrafficTypeSpectrumConfigPaygoAppConfigCase0
-  | (string & {});
-export type AppsUpdateRequestTrafficType =
-  | AppsUpdateRequestTrafficTypeSpectrumConfigAppConfig
-  | (string & {})
-  | AppsUpdateRequestTrafficTypeSpectrumConfigPaygoAppConfig;
+export type AppsUpdateRequestTrafficType = "direct" | "http" | "https" | "worker";
 export type AppsUpdateRequestEdgeAlpnProtocolsList = Array<string>;
 export type AppsUpdateRequestEdgeIpsDynamicConnectivity = "all" | "ipv4" | "ipv6";
 export type AppsUpdateRequestEdgeIpsDynamicType = "dynamic";
@@ -931,7 +898,7 @@ export interface UpdateAppRequest {
   /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
   protocol: string;
   /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-  trafficType?: AppsUpdateRequestTrafficType | undefined;
+  trafficType?: AppsUpdateRequestTrafficType | (string & {}) | undefined;
   /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
   argoSmartRouting?: boolean | undefined;
   /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
@@ -1069,10 +1036,7 @@ export type AppsUpdateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
   | "available"
   | "not_found"
   | "unknown";
-export type AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficTypeCase0 = "direct" | "worker";
-export type AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficType =
-  | string
-  | AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficTypeCase0;
+export type AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
 export interface AppsUpdateResultSpectrumConfigPaygoAppConfig {
   /** App identifier. */
   id: string;
@@ -1095,7 +1059,7 @@ export interface AppsUpdateResultSpectrumConfigPaygoAppConfig {
     | AppsUpdateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
     | null
     | undefined;
-  /** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
   trafficType?: AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
 }
 export type AppsUpdateResult =
@@ -1110,8 +1074,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19, __c2, 3) as any as S.Schema<CreateAppRequest>,
-  output: __S(21, __c2, 5) as any as S.Schema<CreateAppResponse>,
+  input: __S(18, __c2, 2) as any as S.Schema<CreateAppRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<CreateAppResponse>,
   errors: [SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1268,8 +1232,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11, __c1, 3) as any as S.Schema<UpdateAppRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<UpdateAppResponse>,
+  input: __S(10, __c1, 2) as any as S.Schema<UpdateAppRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<UpdateAppResponse>,
   errors: [SpectrumAppNotFound, SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1311,8 +1275,6 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
           [
@@ -1322,23 +1284,23 @@ function __c1(j: number): any {
           { key: "type", values: ["dynamic", "static"] },
         ),
       );
-    case 2:
+    case 1:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           appId: S.String.pipe(T.Label("app_id")),
           dns: __S(24, __c3, 0),
           protocol: S.String,
-          trafficType: S.optional(__S(8, __c1, 0).pipe(T.Body("traffic_type"))),
+          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
           edgeAlpnProtocols: S.optional(__S(32, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(9, __c1, 1).pipe(T.Body("edge_ips"))),
+          edgeIps: S.optional(__S(8, __c1, 0).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
           originDirect: S.optional(__S(32, __c4, 0).pipe(T.Body("origin_direct"))),
           originDns: S.optional(__S(25, __c3, 1).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(10, __c1, 2).pipe(T.Body("origin_port"))),
+          originPort: S.optional(__S(9, __c1, 1).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
@@ -1351,7 +1313,7 @@ function __c1(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAppRequest" });
-    case 4:
+    case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           [
@@ -1389,17 +1351,15 @@ function __c1(j: number): any {
           ],
         ]),
       );
-    case 5:
+    case 4:
       return S.suspend(() =>
-        __S(12, __c1, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(11, __c1, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateAppResponse" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases(
           [
@@ -1409,22 +1369,22 @@ function __c2(j: number): any {
           { key: "type", values: ["dynamic", "static"] },
         ),
       );
-    case 2:
+    case 1:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           dns: __S(24, __c3, 0),
           protocol: S.String,
-          trafficType: S.optional(__S(16, __c2, 0).pipe(T.Body("traffic_type"))),
+          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
           edgeAlpnProtocols: S.optional(__S(32, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(17, __c2, 1).pipe(T.Body("edge_ips"))),
+          edgeIps: S.optional(__S(16, __c2, 0).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
           originDirect: S.optional(__S(32, __c4, 0).pipe(T.Body("origin_direct"))),
           originDns: S.optional(__S(25, __c3, 1).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(18, __c2, 2).pipe(T.Body("origin_port"))),
+          originPort: S.optional(__S(17, __c2, 1).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
@@ -1435,7 +1395,7 @@ function __c2(j: number): any {
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/spectrum/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppRequest" });
-    case 4:
+    case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           [
@@ -1473,9 +1433,9 @@ function __c2(j: number): any {
           ],
         ]),
       );
-    case 5:
+    case 4:
       return S.suspend(() =>
-        __S(20, __c2, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(19, __c2, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppResponse" });
   }
 }

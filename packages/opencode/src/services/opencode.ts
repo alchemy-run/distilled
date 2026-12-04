@@ -1337,6 +1337,7 @@ export interface ConfigInfoEncodedExperimental {
   mcp_skills?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
+  google_ai_plan?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;

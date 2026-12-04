@@ -1,3 +1,46 @@
+## v1.0.0-rc.23
+
+### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes
+
+- **apache-superset**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2071 [<samp>(10e12)</samp>](https://github.com/alchemy-run/distilled/commit/10e12154a)
+- **auth0**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2153 [<samp>(b6dff)</samp>](https://github.com/alchemy-run/distilled/commit/b6dffd7f9)
+- **clickhouse-cloud**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2110 [<samp>(12df3)</samp>](https://github.com/alchemy-run/distilled/commit/12df33d23)
+- **coinbase**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2120 [<samp>(5d872)</samp>](https://github.com/alchemy-run/distilled/commit/5d872fd5c)
+- **infisical**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2076 [<samp>(fe293)</samp>](https://github.com/alchemy-run/distilled/commit/fe2932bd5)
+- **mercury**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2116 [<samp>(dee38)</samp>](https://github.com/alchemy-run/distilled/commit/dee380a90)
+- **polar**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2123 [<samp>(5d7bb)</samp>](https://github.com/alchemy-run/distilled/commit/5d7bb37fe)
+- **posthog**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2077 [<samp>(a58f7)</samp>](https://github.com/alchemy-run/distilled/commit/a58f72ab6)
+- **remote**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2081 [<samp>(853d2)</samp>](https://github.com/alchemy-run/distilled/commit/853d24be0)
+- **revenuecat**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2117 [<samp>(2b239)</samp>](https://github.com/alchemy-run/distilled/commit/2b239bc7f)
+- **trigger-dev**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2115 [<samp>(8aa44)</samp>](https://github.com/alchemy-run/distilled/commit/8aa441dc2)
+- **vercel**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2074 [<samp>(e69fc)</samp>](https://github.com/alchemy-run/distilled/commit/e69fcce24)
+- **wechat**: Rename wechat-official-account to wechat &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2050 [<samp>(34622)</samp>](https://github.com/alchemy-run/distilled/commit/3462224a4)
+
+### &nbsp;&nbsp;&nbsp;🚀 Features
+
+- **digitalocean**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2113 [<samp>(13e9d)</samp>](https://github.com/alchemy-run/distilled/commit/13e9db627)
+- **exa**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2119 [<samp>(14695)</samp>](https://github.com/alchemy-run/distilled/commit/14695939d)
+- **fly-io**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2078 [<samp>(95d4f)</samp>](https://github.com/alchemy-run/distilled/commit/95d4fda2f)
+- **google-workspace**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2075 [<samp>(faefb)</samp>](https://github.com/alchemy-run/distilled/commit/faefb2ffd)
+- **growthbook**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2107 [<samp>(2fbe0)</samp>](https://github.com/alchemy-run/distilled/commit/2fbe03dff)
+- **modal**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2109 [<samp>(c513e)</samp>](https://github.com/alchemy-run/distilled/commit/c513e84b2)
+- **mollie**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2072 [<samp>(db2ac)</samp>](https://github.com/alchemy-run/distilled/commit/db2acf4f2)
+- **notion**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2106 [<samp>(2c21f)</samp>](https://github.com/alchemy-run/distilled/commit/2c21f74c5)
+- **prisma**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2121 [<samp>(02880)</samp>](https://github.com/alchemy-run/distilled/commit/02880a84d)
+- **render**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2080 [<samp>(76a8e)</samp>](https://github.com/alchemy-run/distilled/commit/76a8e4278)
+- **tencentcloud**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2083 [<samp>(2f86f)</samp>](https://github.com/alchemy-run/distilled/commit/2f86f202c)
+- **typesense**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2079 [<samp>(6d12a)</samp>](https://github.com/alchemy-run/distilled/commit/6d12a3bc3)
+- **vanta**: Update to the latest spec &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2082 [<samp>(e9b57)</samp>](https://github.com/alchemy-run/distilled/commit/e9b57272f)
+
+### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes
+
+- **release**: Resume a release at the current version &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2053 [<samp>(929c4)</samp>](https://github.com/alchemy-run/distilled/commit/929c49442)
+- **specs**: Authenticate the stackit spec fetch to the GitHub API &nbsp;-&nbsp; by **Michael K** in https://github.com/alchemy-run/distilled/issues/2105 [<samp>(bc17b)</samp>](https://github.com/alchemy-run/distilled/commit/bc17bfa92)
+
+##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/alchemy-run/distilled/compare/v1.0.0-rc.22...HEAD)
+
+---
+
 ## v1.0.0-rc.22
 
 ### &nbsp;&nbsp;&nbsp;🚨 Breaking Changes

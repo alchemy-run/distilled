@@ -409,6 +409,8 @@ export interface CheckRunStep {
 export type TrailCheckRunJSONStepsList = Array<CheckRunStep>;
 export interface TrailCheckRunJSON {
   app_name: string | null;
+  /** True for a GitHub commit status rather than a check run. The checks gate counts one only when required_checks names it. */
+  commit_status?: boolean | undefined;
   completed_at: string | null;
   conclusion: string | null;
   details_url: string | null;
@@ -425,8 +427,12 @@ export interface TrailMergeabilityResponseChecks {
   availability: TrailMergeabilityResponseChecksAvailability;
   runs: TrailMergeabilityResponseChecksRunsList | null;
 }
-/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
-export type TrailMergeabilityResponseConflictStatus = "clean" | "conflicting" | "unknown";
+/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
+export type TrailMergeabilityResponseConflictStatus =
+  | "clean"
+  | "conflicting"
+  | "unknown"
+  | "pending";
 export interface TrailMergeabilityResponseForgeMergeBlock {
   /** Open set: review_required means GitHub needs an approving review; changes_requested means a GitHub reviewer requested changes; checks_pending means a required check on headSha has not finished; blocked means GitHub reports the merge as blocked without naming a readable rule. Unknown future values must be tolerated. */
   reason: string;
@@ -483,7 +489,7 @@ export interface TrailMergeabilityResponse {
   bypass_policy: string;
   checks: TrailMergeabilityResponseChecks;
   comparison_status: string;
-  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
+  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
   conflict_status: TrailMergeabilityResponseConflictStatus;
   /** Default for the merge request's deleteBranch option, i.e. the repository's delete-branch-on-merge setting; false means the setting is off. Null for a GitHub-backed repository, where entire-api never deletes the branch, and when readiness is unavailable. */
   delete_branch_on_merge: boolean | null;
@@ -635,6 +641,8 @@ export interface TrailStackResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   stack: TrailStackResponseStack;
+  /** True when the stack lookup failed, so a null stack does not mean the trail is in no stack. */
+  unavailable?: boolean | undefined;
 }
 export interface GetChangeStatsRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
@@ -1018,7 +1026,7 @@ export const createTrailCIPrBySlug: API.OperationMethod<
 }));
 
 export type DeleteChangeBranchError = EntireOpError;
-/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: moved, protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A refusal answers 422 or 503 with `code` set to its reason. A branch state that could not be read, a move of a Trail based on it that failed, and any other storage failure carry `code` failed. */
+/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: branch_moved, branch_protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A storage refusal or outage carries the same `code` as the other branch routes (unauthenticated, permission_denied, rate_limited, service_unavailable or provider_error). A branch state that could not be read and a move of a Trail based on it that failed carry `code` failed. */
 export const deleteChangeBranch: API.OperationMethod<
   DeleteChangeBranchRequest,
   DeleteChangeBranchResponse,
@@ -1218,7 +1226,7 @@ export const updateChange: API.OperationMethod<
 }));
 
 export type UpdateChangeBranchError = EntireOpError;
-/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
+/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `head_unresolved`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
 export const updateChangeBranch: API.OperationMethod<
   UpdateChangeBranchRequest,
   TrailUpdateBranchResponse,
@@ -1939,6 +1947,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
           completed_at: S.NullOr(S.String),
           conclusion: S.NullOr(S.String),
           details_url: S.NullOr(S.String),
@@ -2175,6 +2184,7 @@ function __c23(j: number): any {
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           stack: __S(739, __c23, 3),
+          unavailable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TrailStackResponse" });
   }

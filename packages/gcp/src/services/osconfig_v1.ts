@@ -101,41 +101,82 @@ export interface CancelProjectsPatchJobsRequest {
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
-export type PatchRolloutModeEnum = "MODE_UNSPECIFIED" | "ZONE_BY_ZONE" | "CONCURRENT_ZONES";
-/** Message encapsulating a value that can be either absolute ("fixed") or relative ("percent") to a value. */
-export interface FixedOrPercent {
-  /** Specifies a fixed value. */
-  fixed?: number | undefined;
-  /** Specifies the relative value defined as a percentage, which will be multiplied by a reference value. */
-  percent?: number | undefined;
-}
-/** Patch rollout configuration specifications. Contains details on the concurrency control when applying patch(es) to all targeted VMs. */
-export interface PatchRollout {
-  /** Mode of the patch rollout. */
-  mode?: PatchRolloutModeEnum | (string & {}) | undefined;
-  /** The maximum number (or percentage) of VMs per zone to disrupt at any given moment. The number of VMs calculated from multiplying the percentage by the total number of VMs in a zone is rounded up. During patching, a VM is considered disrupted from the time the agent is notified to begin until patching has completed. This disruption time includes the time to complete reboot and any post-patch steps. A VM contributes to the disruption budget if its patching operation fails either when applying the patches, running pre or post patch steps, or if it fails to respond with a success notification before timing out. VMs that are not running or do not have an active agent do not count toward this disruption budget. For zone-by-zone rollouts, if the disruption budget in a zone is exceeded, the patch job stops, because continuing to the next zone requires completion of the patch process in the previous zone. For example, if the disruption budget has a fixed value of `10`, and 8 VMs fail to patch in the current zone, the patch job continues to patch 2 VMs at a time until the zone is completed. When that zone is completed successfully, patching begins with 10 VMs at a time in the next zone. If 10 VMs in the next zone fail to patch, the patch job stops. */
-  disruptionBudget?: FixedOrPercent | undefined;
-}
+export type PatchConfigRebootConfigEnum =
+  | "REBOOT_CONFIG_UNSPECIFIED"
+  | "DEFAULT"
+  | "ALWAYS"
+  | "NEVER";
 export type StringList = Array<string>;
-export type StringMap = { [key: string]: string | undefined };
-/** Targets a group of VM instances by using their [assigned labels](https://cloud.google.com/compute/docs/labeling-resources). Labels are key-value pairs. A `GroupLabel` is a combination of labels that is used to target VMs for a patch job. For example, a patch job can target VMs that have the following `GroupLabel`: `{"env":"test", "app":"web"}`. This means that the patch job is applied to VMs that have both the labels `env=test` and `app=web`. */
-export interface PatchInstanceFilterGroupLabel {
-  /** Compute Engine instance labels that must be present for a VM instance to be targeted by this filter. */
-  labels?: StringMap | undefined;
+/** Yum patching is performed by executing `yum update`. Additional options can be set to control how this is executed. Note that not all settings are supported on all platforms. */
+export interface YumSettings {
+  /** Adds the `--security` flag to `yum update`. Not supported on all platforms. */
+  security?: boolean | undefined;
+  /** Will cause patch to run `yum update-minimal` instead. */
+  minimal?: boolean | undefined;
+  /** List of packages to exclude from update. These packages are excluded by using the yum `--exclude` flag. */
+  excludes?: StringList | undefined;
+  /** An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field must not be specified with any other patch configuration fields. */
+  exclusivePackages?: StringList | undefined;
 }
-export type PatchInstanceFilterGroupLabelList = Array<PatchInstanceFilterGroupLabel>;
-/** A filter to target VM instances for patching. The targeted VMs must meet all criteria specified. So if both labels and zones are specified, the patch job targets only VMs with those labels and in those zones. */
-export interface PatchInstanceFilter {
-  /** Targets any of the VM instances specified. Instances are specified by their URI in the form `zones/[ZONE]/instances/[INSTANCE_NAME]`, `projects/[PROJECT_ID]/zones/[ZONE]/instances/[INSTANCE_NAME]`, or `https://www.googleapis.com/compute/v1/projects/[PROJECT_ID]/zones/[ZONE]/instances/[INSTANCE_NAME]` */
-  instances?: StringList | undefined;
-  /** Targets VMs whose name starts with one of these prefixes. Similar to labels, this is another way to group VMs when targeting configs, for example prefix="prod-". */
-  instanceNamePrefixes?: StringList | undefined;
-  /** Targets VM instances in ANY of these zones. Leave empty to target VM instances in any zone. */
-  zones?: StringList | undefined;
-  /** Targets VM instances matching ANY of these GroupLabels. This allows targeting of disparate groups of VM instances. */
-  groupLabels?: PatchInstanceFilterGroupLabelList | undefined;
-  /** Target all VM instances in the project. If true, no other criteria is permitted. */
-  all?: boolean | undefined;
+/** Zypper patching is performed by running `zypper patch`. See also https://en.opensuse.org/SDB:Zypper_manual. */
+export interface ZypperSettings {
+  /** List of patches to exclude from update. */
+  excludes?: StringList | undefined;
+  /** Adds the `--with-optional` flag to `zypper patch`. */
+  withOptional?: boolean | undefined;
+  /** Install only patches with these severities. Common severities include critical, important, moderate, and low. */
+  severities?: StringList | undefined;
+  /** Install only patches with these categories. Common categories include security, recommended, and feature. */
+  categories?: StringList | undefined;
+  /** An exclusive list of patches to be updated. These are the only patches that will be installed using 'zypper patch patch:' command. This field must not be used with any other patch configuration fields. */
+  exclusivePatches?: StringList | undefined;
+  /** Adds the `--with-update` flag, to `zypper patch`. */
+  withUpdate?: boolean | undefined;
+}
+export type ExecStepConfigInterpreterEnum =
+  | "INTERPRETER_UNSPECIFIED"
+  | "NONE"
+  | "SHELL"
+  | "POWERSHELL";
+export type IntegerList = Array<number>;
+/** Cloud Storage object representation. */
+export interface GcsObject {
+  /** Required. Bucket of the Cloud Storage object. */
+  bucket?: string | undefined;
+  /** Required. Generation number of the Cloud Storage object. This is used to ensure that the ExecStep specified by this PatchJob does not change. */
+  generationNumber?: string | undefined;
+  /** Required. Name of the Cloud Storage object. */
+  object?: string | undefined;
+}
+/** Common configurations for an ExecStep. */
+export interface ExecStepConfig {
+  /** The script interpreter to use to run the script. If no interpreter is specified the script will be executed directly, which will likely only succeed for scripts with [shebang lines] (https://en.wikipedia.org/wiki/Shebang_\(Unix\)). */
+  interpreter?: ExecStepConfigInterpreterEnum | (string & {}) | undefined;
+  /** Defaults to [0]. A list of possible return values that the execution can return to indicate a success. */
+  allowedSuccessCodes?: IntegerList | undefined;
+  /** An absolute path to the executable on the VM. */
+  localPath?: string | undefined;
+  /** A Cloud Storage object containing the executable. */
+  gcsObject?: GcsObject | undefined;
+}
+/** A step that runs an executable for a PatchJob. */
+export interface ExecStep {
+  /** The ExecStepConfig for all Windows VMs targeted by the PatchJob. */
+  windowsExecStepConfig?: ExecStepConfig | undefined;
+  /** The ExecStepConfig for all Linux VMs targeted by the PatchJob. */
+  linuxExecStepConfig?: ExecStepConfig | undefined;
+}
+/** Googet patching is performed by running `googet update`. */
+export type GooSettings = CancelOperationRequest;
+export type AptSettingsTypeEnum = "TYPE_UNSPECIFIED" | "DIST" | "UPGRADE";
+/** Apt patching is completed by executing `apt-get update && apt-get upgrade`. Additional options can be set to control how this is executed. */
+export interface AptSettings {
+  /** By changing the type to DIST, the patching is performed using `apt-get dist-upgrade` instead. */
+  type?: AptSettingsTypeEnum | (string & {}) | undefined;
+  /** List of packages to exclude from update. These packages will be excluded */
+  excludes?: StringList | undefined;
+  /** An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field cannot be specified with any other patch configuration fields. */
+  exclusivePackages?: StringList | undefined;
 }
 export type WindowsUpdateSettingsClassificationsItemEnum =
   | "CLASSIFICATION_UNSPECIFIED"
@@ -160,104 +201,63 @@ export interface WindowsUpdateSettings {
   /** Only apply updates of these windows update classifications. If empty, all updates are applied. */
   classifications?: WindowsUpdateSettingsClassificationsItemEnumList | undefined;
 }
-export type PatchConfigRebootConfigEnum =
-  | "REBOOT_CONFIG_UNSPECIFIED"
-  | "DEFAULT"
-  | "ALWAYS"
-  | "NEVER";
-export type AptSettingsTypeEnum = "TYPE_UNSPECIFIED" | "DIST" | "UPGRADE";
-/** Apt patching is completed by executing `apt-get update && apt-get upgrade`. Additional options can be set to control how this is executed. */
-export interface AptSettings {
-  /** List of packages to exclude from update. These packages will be excluded */
-  excludes?: StringList | undefined;
-  /** An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field cannot be specified with any other patch configuration fields. */
-  exclusivePackages?: StringList | undefined;
-  /** By changing the type to DIST, the patching is performed using `apt-get dist-upgrade` instead. */
-  type?: AptSettingsTypeEnum | (string & {}) | undefined;
-}
-/** Zypper patching is performed by running `zypper patch`. See also https://en.opensuse.org/SDB:Zypper_manual. */
-export interface ZypperSettings {
-  /** Adds the `--with-optional` flag to `zypper patch`. */
-  withOptional?: boolean | undefined;
-  /** An exclusive list of patches to be updated. These are the only patches that will be installed using 'zypper patch patch:' command. This field must not be used with any other patch configuration fields. */
-  exclusivePatches?: StringList | undefined;
-  /** List of patches to exclude from update. */
-  excludes?: StringList | undefined;
-  /** Install only patches with these categories. Common categories include security, recommended, and feature. */
-  categories?: StringList | undefined;
-  /** Install only patches with these severities. Common severities include critical, important, moderate, and low. */
-  severities?: StringList | undefined;
-  /** Adds the `--with-update` flag, to `zypper patch`. */
-  withUpdate?: boolean | undefined;
-}
-/** Googet patching is performed by running `googet update`. */
-export type GooSettings = CancelOperationRequest;
-export type ExecStepConfigInterpreterEnum =
-  | "INTERPRETER_UNSPECIFIED"
-  | "NONE"
-  | "SHELL"
-  | "POWERSHELL";
-/** Cloud Storage object representation. */
-export interface GcsObject {
-  /** Required. Bucket of the Cloud Storage object. */
-  bucket?: string | undefined;
-  /** Required. Generation number of the Cloud Storage object. This is used to ensure that the ExecStep specified by this PatchJob does not change. */
-  generationNumber?: string | undefined;
-  /** Required. Name of the Cloud Storage object. */
-  object?: string | undefined;
-}
-export type IntegerList = Array<number>;
-/** Common configurations for an ExecStep. */
-export interface ExecStepConfig {
-  /** The script interpreter to use to run the script. If no interpreter is specified the script will be executed directly, which will likely only succeed for scripts with [shebang lines] (https://en.wikipedia.org/wiki/Shebang_\(Unix\)). */
-  interpreter?: ExecStepConfigInterpreterEnum | (string & {}) | undefined;
-  /** A Cloud Storage object containing the executable. */
-  gcsObject?: GcsObject | undefined;
-  /** Defaults to [0]. A list of possible return values that the execution can return to indicate a success. */
-  allowedSuccessCodes?: IntegerList | undefined;
-  /** An absolute path to the executable on the VM. */
-  localPath?: string | undefined;
-}
-/** A step that runs an executable for a PatchJob. */
-export interface ExecStep {
-  /** The ExecStepConfig for all Linux VMs targeted by the PatchJob. */
-  linuxExecStepConfig?: ExecStepConfig | undefined;
-  /** The ExecStepConfig for all Windows VMs targeted by the PatchJob. */
-  windowsExecStepConfig?: ExecStepConfig | undefined;
-}
-/** Yum patching is performed by executing `yum update`. Additional options can be set to control how this is executed. Note that not all settings are supported on all platforms. */
-export interface YumSettings {
-  /** Will cause patch to run `yum update-minimal` instead. */
-  minimal?: boolean | undefined;
-  /** List of packages to exclude from update. These packages are excluded by using the yum `--exclude` flag. */
-  excludes?: StringList | undefined;
-  /** Adds the `--security` flag to `yum update`. Not supported on all platforms. */
-  security?: boolean | undefined;
-  /** An exclusive list of packages to be updated. These are the only packages that will be updated. If these packages are not installed, they will be ignored. This field must not be specified with any other patch configuration fields. */
-  exclusivePackages?: StringList | undefined;
-}
 /** Patch configuration specifications. Contains details on how to apply the patch(es) to a VM instance. */
 export interface PatchConfig {
-  /** Windows update settings. Use this override the default windows patch rules. */
-  windowsUpdate?: WindowsUpdateSettings | undefined;
   /** Post-patch reboot settings. */
   rebootConfig?: PatchConfigRebootConfigEnum | (string & {}) | undefined;
-  /** Apt update settings. Use this setting to override the default `apt` patch rules. */
-  apt?: AptSettings | undefined;
+  /** Yum update settings. Use this setting to override the default `yum` patch rules. */
+  yum?: YumSettings | undefined;
   /** Zypper update settings. Use this setting to override the default `zypper` patch rules. */
   zypper?: ZypperSettings | undefined;
-  /** Goo update settings. Use this setting to override the default `goo` patch rules. */
-  goo?: CancelOperationRequest | undefined;
-  /** Allows the patch job to run on Managed instance groups (MIGs). */
-  migInstancesAllowed?: boolean | undefined;
   /** The `ExecStep` to run after the patch update. */
   postStep?: ExecStep | undefined;
   /** Optional. Enables enhanced reporting for the patch job: 1. The patch job skips instances that cannot be patched and reports them as `SKIPPED`. An instance cannot be patched for two reasons: 1. The instance runs Container-Optimized OS (COS), which cannot be patched. 2. The instance is part of a managed instance group (MIG), and patching MIG instances is disabled in the patch job's configuration (PatchConfig.migInstancesAllowed is `false`). 2. The patch job is reported as `SUCCEEDED` if it completes without errors, even if some instances are `SKIPPED`. 3. The patch job is reported as `COMPLETED_WITH_INACTIVE_VMS` if it completes without errors, but does not patch instances that are `INACTIVE`. */
   skipUnpatchableVms?: boolean | undefined;
-  /** Yum update settings. Use this setting to override the default `yum` patch rules. */
-  yum?: YumSettings | undefined;
+  /** Goo update settings. Use this setting to override the default `goo` patch rules. */
+  goo?: CancelOperationRequest | undefined;
   /** The `ExecStep` to run before the patch update. */
   preStep?: ExecStep | undefined;
+  /** Apt update settings. Use this setting to override the default `apt` patch rules. */
+  apt?: AptSettings | undefined;
+  /** Windows update settings. Use this override the default windows patch rules. */
+  windowsUpdate?: WindowsUpdateSettings | undefined;
+  /** Allows the patch job to run on Managed instance groups (MIGs). */
+  migInstancesAllowed?: boolean | undefined;
+}
+export type PatchRolloutModeEnum = "MODE_UNSPECIFIED" | "ZONE_BY_ZONE" | "CONCURRENT_ZONES";
+/** Message encapsulating a value that can be either absolute ("fixed") or relative ("percent") to a value. */
+export interface FixedOrPercent {
+  /** Specifies a fixed value. */
+  fixed?: number | undefined;
+  /** Specifies the relative value defined as a percentage, which will be multiplied by a reference value. */
+  percent?: number | undefined;
+}
+/** Patch rollout configuration specifications. Contains details on the concurrency control when applying patch(es) to all targeted VMs. */
+export interface PatchRollout {
+  /** Mode of the patch rollout. */
+  mode?: PatchRolloutModeEnum | (string & {}) | undefined;
+  /** The maximum number (or percentage) of VMs per zone to disrupt at any given moment. The number of VMs calculated from multiplying the percentage by the total number of VMs in a zone is rounded up. During patching, a VM is considered disrupted from the time the agent is notified to begin until patching has completed. This disruption time includes the time to complete reboot and any post-patch steps. A VM contributes to the disruption budget if its patching operation fails either when applying the patches, running pre or post patch steps, or if it fails to respond with a success notification before timing out. VMs that are not running or do not have an active agent do not count toward this disruption budget. For zone-by-zone rollouts, if the disruption budget in a zone is exceeded, the patch job stops, because continuing to the next zone requires completion of the patch process in the previous zone. For example, if the disruption budget has a fixed value of `10`, and 8 VMs fail to patch in the current zone, the patch job continues to patch 2 VMs at a time until the zone is completed. When that zone is completed successfully, patching begins with 10 VMs at a time in the next zone. If 10 VMs in the next zone fail to patch, the patch job stops. */
+  disruptionBudget?: FixedOrPercent | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+/** Targets a group of VM instances by using their [assigned labels](https://cloud.google.com/compute/docs/labeling-resources). Labels are key-value pairs. A `GroupLabel` is a combination of labels that is used to target VMs for a patch job. For example, a patch job can target VMs that have the following `GroupLabel`: `{"env":"test", "app":"web"}`. This means that the patch job is applied to VMs that have both the labels `env=test` and `app=web`. */
+export interface PatchInstanceFilterGroupLabel {
+  /** Compute Engine instance labels that must be present for a VM instance to be targeted by this filter. */
+  labels?: StringMap | undefined;
+}
+export type PatchInstanceFilterGroupLabelList = Array<PatchInstanceFilterGroupLabel>;
+/** A filter to target VM instances for patching. The targeted VMs must meet all criteria specified. So if both labels and zones are specified, the patch job targets only VMs with those labels and in those zones. */
+export interface PatchInstanceFilter {
+  /** Targets any of the VM instances specified. Instances are specified by their URI in the form `zones/[ZONE]/instances/[INSTANCE_NAME]`, `projects/[PROJECT_ID]/zones/[ZONE]/instances/[INSTANCE_NAME]`, or `https://www.googleapis.com/compute/v1/projects/[PROJECT_ID]/zones/[ZONE]/instances/[INSTANCE_NAME]` */
+  instances?: StringList | undefined;
+  /** Target all VM instances in the project. If true, no other criteria is permitted. */
+  all?: boolean | undefined;
+  /** Targets VM instances matching ANY of these GroupLabels. This allows targeting of disparate groups of VM instances. */
+  groupLabels?: PatchInstanceFilterGroupLabelList | undefined;
+  /** Targets VM instances in ANY of these zones. Leave empty to target VM instances in any zone. */
+  zones?: StringList | undefined;
+  /** Targets VMs whose name starts with one of these prefixes. Similar to labels, this is another way to group VMs when targeting configs, for example prefix="prod-". */
+  instanceNamePrefixes?: StringList | undefined;
 }
 export type PatchJobStateEnum =
   | "STATE_UNSPECIFIED"
@@ -271,111 +271,100 @@ export type PatchJobStateEnum =
   | "TIMED_OUT";
 /** A summary of the current patch state across all instances that this patch job affects. Contains counts of instances in different states. These states map to `InstancePatchState`. List patch job instance details to see the specific states of each instance. */
 export interface PatchJobInstanceDetailsSummary {
-  /** Number of instances that exceeded the time out while applying the patch. */
-  timedOutInstanceCount?: string | undefined;
-  /** Number of instances notified about patch job. */
-  notifiedInstanceCount?: string | undefined;
-  /** Number of instances that are inactive. */
-  inactiveInstanceCount?: string | undefined;
-  /** Number of instances that do not appear to be running the agent. Check to ensure that the agent is installed, running, and able to communicate with the service. */
-  noAgentDetectedInstanceCount?: string | undefined;
   /** Number of instances that have acked and will start shortly. */
   ackedInstanceCount?: string | undefined;
-  /** Number of instances rebooting. */
-  rebootingInstanceCount?: string | undefined;
-  /** Number of instances that were skipped during patching. */
-  skippedInstanceCount?: string | undefined;
-  /** Number of instances that have completed successfully. */
-  succeededInstanceCount?: string | undefined;
-  /** Number of instances that require reboot. */
-  succeededRebootRequiredInstanceCount?: string | undefined;
   /** Number of instances pending patch job. */
   pendingInstanceCount?: string | undefined;
-  /** Number of instances that are applying patches. */
-  applyingPatchesInstanceCount?: string | undefined;
+  /** Number of instances notified about patch job. */
+  notifiedInstanceCount?: string | undefined;
+  /** Number of instances that have started. */
+  startedInstanceCount?: string | undefined;
+  /** Number of instances that require reboot. */
+  succeededRebootRequiredInstanceCount?: string | undefined;
+  /** Number of instances rebooting. */
+  rebootingInstanceCount?: string | undefined;
+  /** Number of instances that do not appear to be running the agent. Check to ensure that the agent is installed, running, and able to communicate with the service. */
+  noAgentDetectedInstanceCount?: string | undefined;
+  /** Number of instances that exceeded the time out while applying the patch. */
+  timedOutInstanceCount?: string | undefined;
+  /** Number of instances that were skipped during patching. */
+  skippedInstanceCount?: string | undefined;
+  /** Number of instances that failed. */
+  failedInstanceCount?: string | undefined;
+  /** Number of instances that are running the pre-patch step. */
+  prePatchStepInstanceCount?: string | undefined;
   /** Number of instances that are running the post-patch step. */
   postPatchStepInstanceCount?: string | undefined;
   /** Number of instances that are downloading patches. */
   downloadingPatchesInstanceCount?: string | undefined;
-  /** Number of instances that have started. */
-  startedInstanceCount?: string | undefined;
-  /** Number of instances that are running the pre-patch step. */
-  prePatchStepInstanceCount?: string | undefined;
-  /** Number of instances that failed. */
-  failedInstanceCount?: string | undefined;
+  /** Number of instances that have completed successfully. */
+  succeededInstanceCount?: string | undefined;
+  /** Number of instances that are applying patches. */
+  applyingPatchesInstanceCount?: string | undefined;
+  /** Number of instances that are inactive. */
+  inactiveInstanceCount?: string | undefined;
 }
 /** A high level representation of a patch job that is either in progress or has completed. Instance details are not included in the job. To paginate through instance details, use `ListPatchJobInstanceDetails`. For more information about patch jobs, see [Creating patch jobs](https://cloud.google.com/compute/docs/os-patch-management/create-patch-job). */
 export interface PatchJob {
-  /** If this patch job is a dry run, the agent reports that it has finished without running any updates on the VM instance. */
-  dryRun?: boolean | undefined;
-  /** Rollout strategy being applied. */
-  rollout?: PatchRollout | undefined;
-  /** Instances to patch. */
-  instanceFilter?: PatchInstanceFilter | undefined;
-  /** Patch configuration being applied. */
-  patchConfig?: PatchConfig | undefined;
-  /** Duration of the patch job. After the duration ends, the patch job times out. */
-  duration?: string | undefined;
-  /** Last time this patch job was updated. */
-  updateTime?: string | undefined;
-  /** Reflects the overall progress of the patch job in the range of 0.0 being no progress to 100.0 being complete. */
-  percentComplete?: number | undefined;
-  /** If this patch job failed, this message provides information about the failure. */
-  errorMessage?: string | undefined;
-  /** The current state of the PatchJob. */
-  state?: PatchJobStateEnum | undefined;
-  /** Unique identifier for this patch job in the form `projects/*\/patchJobs/*` */
-  name?: string | undefined;
   /** Output only. Name of the patch deployment that created this patch job. */
   patchDeployment?: string | undefined;
-  /** Summary of instance details. */
-  instanceDetailsSummary?: PatchJobInstanceDetailsSummary | undefined;
+  /** Patch configuration being applied. */
+  patchConfig?: PatchConfig | undefined;
+  /** Rollout strategy being applied. */
+  rollout?: PatchRollout | undefined;
+  /** Unique identifier for this patch job in the form `projects/*\/patchJobs/*` */
+  name?: string | undefined;
+  /** Last time this patch job was updated. */
+  updateTime?: string | undefined;
+  /** If this patch job failed, this message provides information about the failure. */
+  errorMessage?: string | undefined;
   /** Display name for this patch job. This is not a unique identifier. */
   displayName?: string | undefined;
-  /** Description of the patch job. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
+  /** If this patch job is a dry run, the agent reports that it has finished without running any updates on the VM instance. */
+  dryRun?: boolean | undefined;
+  /** Duration of the patch job. After the duration ends, the patch job times out. */
+  duration?: string | undefined;
   /** Time this patch job was created. */
   createTime?: string | undefined;
+  /** Reflects the overall progress of the patch job in the range of 0.0 being no progress to 100.0 being complete. */
+  percentComplete?: number | undefined;
+  /** Instances to patch. */
+  instanceFilter?: PatchInstanceFilter | undefined;
+  /** Description of the patch job. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
+  /** The current state of the PatchJob. */
+  state?: PatchJobStateEnum | undefined;
+  /** Summary of instance details. */
+  instanceDetailsSummary?: PatchJobInstanceDetailsSummary | undefined;
 }
 /** Message to configure the rollout at the zonal level for the OS policy assignment. */
 export interface OSPolicyAssignmentRollout {
-  /** Required. This determines the minimum duration of time to wait after the configuration changes are applied through the current rollout. A VM continues to count towards the `disruption_budget` at least until this duration of time has passed after configuration changes are applied. */
-  minWaitDuration?: string | undefined;
   /** Required. The maximum number (or percentage) of VMs per zone to disrupt at any given moment. */
   disruptionBudget?: FixedOrPercent | undefined;
+  /** Required. This determines the minimum duration of time to wait after the configuration changes are applied through the current rollout. A VM continues to count towards the `disruption_budget` at least until this duration of time has passed after configuration changes are applied. */
+  minWaitDuration?: string | undefined;
 }
-/** Message representing label set. * A label is a key value pair set for a VM. * A LabelSet is a set of labels. * Labels within a LabelSet are ANDed. In other words, a LabelSet is applicable for a VM only if it matches all the labels in the LabelSet. * Example: A LabelSet with 2 labels: `env=prod` and `type=webserver` will only be applicable for those VMs with both labels present. */
-export interface OSPolicyAssignmentLabelSet {
-  /** Labels are identified by key/value pairs in this map. A VM should contain all the key/value pairs specified in this map to be selected. */
-  labels?: StringMap | undefined;
-}
-export type OSPolicyAssignmentLabelSetList = Array<OSPolicyAssignmentLabelSet>;
-/** VM inventory details. */
-export interface OSPolicyAssignmentInstanceFilterInventory {
+export type OSPolicyModeEnum = "MODE_UNSPECIFIED" | "VALIDATION" | "ENFORCEMENT";
+/** Filtering criteria to select VMs based on inventory details. */
+export interface OSPolicyInventoryFilter {
   /** Required. The OS short name */
   osShortName?: string | undefined;
   /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
   osVersion?: string | undefined;
 }
-export type OSPolicyAssignmentInstanceFilterInventoryList =
-  Array<OSPolicyAssignmentInstanceFilterInventory>;
-/** Filters to select target VMs for an assignment. If more than one filter criteria is specified below, a VM will be selected if and only if it satisfies all of them. */
-export interface OSPolicyAssignmentInstanceFilter {
-  /** List of label sets used for VM inclusion. If the list has more than one `LabelSet`, the VM is included if any of the label sets are applicable for the VM. */
-  inclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
-  /** List of inventories to select VMs. A VM is selected if its inventory data matches at least one of the following inventories. */
-  inventories?: OSPolicyAssignmentInstanceFilterInventoryList | undefined;
-  /** List of label sets used for VM exclusion. If the list has more than one label set, the VM is excluded if any of the label sets are applicable for the VM. */
-  exclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
-  /** Target all VMs in the project. If true, no other criteria is permitted. */
-  all?: boolean | undefined;
+export type OSPolicyInventoryFilterList = Array<OSPolicyInventoryFilter>;
+export type OSPolicyResourceExecResourceExecInterpreterEnum =
+  | "INTERPRETER_UNSPECIFIED"
+  | "NONE"
+  | "SHELL"
+  | "POWERSHELL";
+/** Specifies a file available via some URI. */
+export interface OSPolicyResourceFileRemote {
+  /** Required. URI from which to fetch the object. It should contain both the protocol and path following the format `{protocol}://{location}`. */
+  uri?: string | undefined;
+  /** SHA256 checksum of the remote file. */
+  sha256Checksum?: string | undefined;
 }
-export type OSPolicyAssignmentRolloutStateEnum =
-  | "ROLLOUT_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "CANCELLING"
-  | "CANCELLED"
-  | "SUCCEEDED";
 /** Specifies a file available as a Cloud Storage Object. */
 export interface OSPolicyResourceFileGcs {
   /** Generation number of the Cloud Storage object. */
@@ -385,29 +374,64 @@ export interface OSPolicyResourceFileGcs {
   /** Required. Bucket of the Cloud Storage object. */
   bucket?: string | undefined;
 }
-/** Specifies a file available via some URI. */
-export interface OSPolicyResourceFileRemote {
-  /** SHA256 checksum of the remote file. */
-  sha256Checksum?: string | undefined;
-  /** Required. URI from which to fetch the object. It should contain both the protocol and path following the format `{protocol}://{location}`. */
-  uri?: string | undefined;
-}
 /** A remote or local file. */
 export interface OSPolicyResourceFile {
-  /** A Cloud Storage object. */
-  gcs?: OSPolicyResourceFileGcs | undefined;
   /** A generic remote file. */
   remote?: OSPolicyResourceFileRemote | undefined;
-  /** Defaults to false. When false, files are subject to validations based on the file type: Remote: A checksum must be specified. Cloud Storage: An object generation number must be specified. */
-  allowInsecure?: boolean | undefined;
   /** A local path within the VM to use. */
   localPath?: string | undefined;
+  /** A Cloud Storage object. */
+  gcs?: OSPolicyResourceFileGcs | undefined;
+  /** Defaults to false. When false, files are subject to validations based on the file type: Remote: A checksum must be specified. Cloud Storage: An object generation number must be specified. */
+  allowInsecure?: boolean | undefined;
 }
-/** A deb package file. dpkg packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceDeb {
-  /** Required. A deb package. */
+/** A file or script to execute. */
+export interface OSPolicyResourceExecResourceExec {
+  /** Required. The script interpreter to use. */
+  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
+  /** An inline script. The size of the script is limited to 32KiB. */
+  script?: string | undefined;
+  /** Optional arguments to pass to the source during execution. */
+  args?: StringList | undefined;
+  /** Only recorded for enforce Exec. Path to an output file (that is created by this Exec) whose content will be recorded in OSPolicyResourceCompliance after a successful run. Absence or failure to read this file will result in this ExecResource being non-compliant. Output file size is limited to 500K bytes. */
+  outputFilePath?: string | undefined;
+  /** A remote or local file. */
+  file?: OSPolicyResourceFile | undefined;
+}
+/** A resource that allows executing scripts on the VM. The `ExecResource` has 2 stages: `validate` and `enforce` and both stages accept a script as an argument to execute. When the `ExecResource` is applied by the agent, it first executes the script in the `validate` stage. The `validate` stage can signal that the `ExecResource` is already in the desired state by returning an exit code of `100`. If the `ExecResource` is not in the desired state, it should return an exit code of `101`. Any other exit code returned by this stage is considered an error. If the `ExecResource` is not in the desired state based on the exit code from the `validate` stage, the agent proceeds to execute the script from the `enforce` stage. If the `ExecResource` is already in the desired state, the `enforce` stage will not be run. Similar to `validate` stage, the `enforce` stage should return an exit code of `100` to indicate that the resource in now in its desired state. Any other exit code is considered an error. NOTE: An exit code of `100` was chosen over `0` (and `101` vs `1`) to have an explicit indicator of `in desired state`, `not in desired state` and errors. Because, for example, Powershell will always return an exit code of `0` unless an `exit` statement is provided in the script. So, for reasons of consistency and being explicit, exit codes `100` and `101` were chosen. */
+export interface OSPolicyResourceExecResource {
+  /** What to run to bring this resource into the desired state. An exit code of 100 indicates "success", any other exit code indicates a failure running enforce. */
+  enforce?: OSPolicyResourceExecResourceExec | undefined;
+  /** Required. What to run to validate this resource is in the desired state. An exit code of 100 indicates "in desired state", and exit code of 101 indicates "not in desired state". Any other exit code indicates a failure running validate. */
+  validate?: OSPolicyResourceExecResourceExec | undefined;
+}
+export type OSPolicyResourceFileResourceStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "PRESENT"
+  | "ABSENT"
+  | "CONTENTS_MATCH";
+/** A resource that manages the state of a file. */
+export interface OSPolicyResourceFileResource {
+  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
+  permissions?: string | undefined;
+  /** A file with this content. The size of the content is limited to 32KiB. */
+  content?: string | undefined;
+  /** A remote or local source. */
+  file?: OSPolicyResourceFile | undefined;
+  /** Required. The absolute path of the file within the VM. */
+  path?: string | undefined;
+  /** Required. Desired state of the file. */
+  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
+}
+export type OSPolicyResourcePackageResourceDesiredStateEnum =
+  | "DESIRED_STATE_UNSPECIFIED"
+  | "INSTALLED"
+  | "REMOVED";
+/** An RPM package file. RPM packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceRPM {
+  /** Required. An rpm package. */
   source?: OSPolicyResourceFile | undefined;
-  /** Whether dependencies should also be installed. - install when false: `dpkg -i package` - install when true: `apt-get update && apt-get -y install package.deb` */
+  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
   pullDeps?: boolean | undefined;
 }
 /** A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package` */
@@ -415,52 +439,48 @@ export interface OSPolicyResourcePackageResourceZypper {
   /** Required. Package name. */
   name?: string | undefined;
 }
-export type OSPolicyResourcePackageResourceDesiredStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "INSTALLED"
-  | "REMOVED";
-/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
-export type OSPolicyResourcePackageResourceAPT = OSPolicyResourcePackageResourceZypper;
+/** A deb package file. dpkg packages only support INSTALLED state. */
+export interface OSPolicyResourcePackageResourceDeb {
+  /** Whether dependencies should also be installed. - install when false: `dpkg -i package` - install when true: `apt-get update && apt-get -y install package.deb` */
+  pullDeps?: boolean | undefined;
+  /** Required. A deb package. */
+  source?: OSPolicyResourceFile | undefined;
+}
 /** A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package` */
 export type OSPolicyResourcePackageResourceYUM = OSPolicyResourcePackageResourceZypper;
-/** An RPM package file. RPM packages only support INSTALLED state. */
-export interface OSPolicyResourcePackageResourceRPM {
-  /** Whether dependencies should also be installed. - install when false: `rpm --upgrade --replacepkgs package.rpm` - install when true: `yum -y install package.rpm` or `zypper -y install package.rpm` */
-  pullDeps?: boolean | undefined;
-  /** Required. An rpm package. */
-  source?: OSPolicyResourceFile | undefined;
-}
-/** A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package` */
-export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceZypper;
 /** An MSI package. MSI packages only support INSTALLED state. */
 export interface OSPolicyResourcePackageResourceMSI {
-  /** Required. The MSI package. */
-  source?: OSPolicyResourceFile | undefined;
   /** Additional properties to use during installation. This should be in the format of Property=Setting. Appended to the defaults of `ACTION=INSTALL REBOOT=ReallySuppress`. */
   properties?: StringList | undefined;
+  /** Required. The MSI package. */
+  source?: OSPolicyResourceFile | undefined;
 }
+/** A package managed by APT. - install: `apt-get update && apt-get -y install [name]` - remove: `apt-get -y remove [name]` */
+export type OSPolicyResourcePackageResourceAPT = OSPolicyResourcePackageResourceZypper;
+/** A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package` */
+export type OSPolicyResourcePackageResourceGooGet = OSPolicyResourcePackageResourceZypper;
 /** A resource that manages a system package. */
 export interface OSPolicyResourcePackageResource {
-  /** A deb package file. */
-  deb?: OSPolicyResourcePackageResourceDeb | undefined;
-  /** A package managed by Zypper. */
-  zypper?: OSPolicyResourcePackageResourceZypper | undefined;
   /** Required. The desired state the agent should maintain for this package. */
   desiredState?: OSPolicyResourcePackageResourceDesiredStateEnum | (string & {}) | undefined;
-  /** A package managed by Apt. */
-  apt?: OSPolicyResourcePackageResourceZypper | undefined;
-  /** A package managed by YUM. */
-  yum?: OSPolicyResourcePackageResourceZypper | undefined;
   /** An rpm package file. */
   rpm?: OSPolicyResourcePackageResourceRPM | undefined;
-  /** A package managed by GooGet. */
-  googet?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** A package managed by Zypper. */
+  zypper?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** A deb package file. */
+  deb?: OSPolicyResourcePackageResourceDeb | undefined;
+  /** A package managed by YUM. */
+  yum?: OSPolicyResourcePackageResourceZypper | undefined;
   /** An MSI package. */
   msi?: OSPolicyResourcePackageResourceMSI | undefined;
+  /** A package managed by Apt. */
+  apt?: OSPolicyResourcePackageResourceZypper | undefined;
+  /** A package managed by GooGet. */
+  googet?: OSPolicyResourcePackageResourceZypper | undefined;
 }
-/** Represents a single zypper package repository. These are added to a repo file that is managed at `/etc/zypp/repos.d/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceZypperRepository {
-  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
+/** Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceYumRepository {
+  /** Required. A one word, unique name for this repository. This is the `repo id` in the yum config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for resource conflicts. */
   id?: string | undefined;
   /** The display name of the repository. */
   displayName?: string | undefined;
@@ -471,10 +491,10 @@ export interface OSPolicyResourceRepositoryResourceZypperRepository {
 }
 /** Represents a Goo package repository. These are added to a repo file that is managed at `C:/ProgramData/GooGet/repos/google_osconfig.repo`. */
 export interface OSPolicyResourceRepositoryResourceGooRepository {
-  /** Required. The url of the repository. */
-  url?: string | undefined;
   /** Required. The name of the repository. */
   name?: string | undefined;
+  /** Required. The url of the repository. */
+  url?: string | undefined;
 }
 export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
   | "ARCHIVE_TYPE_UNSPECIFIED"
@@ -482,172 +502,157 @@ export type OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum =
   | "DEB_SRC";
 /** Represents a single apt package repository. These will be added to a repo file that will be managed at `/etc/apt/sources.list.d/google_osconfig.list`. */
 export interface OSPolicyResourceRepositoryResourceAptRepository {
-  /** URI of the key file for this repository. The agent maintains a keyring at `/etc/apt/trusted.gpg.d/osconfig_agent_managed.gpg`. */
-  gpgKey?: string | undefined;
-  /** Required. Distribution of this repository. */
-  distribution?: string | undefined;
   /** Required. Type of archive files in this repository. */
   archiveType?:
     | OSPolicyResourceRepositoryResourceAptRepositoryArchiveTypeEnum
     | (string & {})
     | undefined;
+  /** Required. Distribution of this repository. */
+  distribution?: string | undefined;
   /** Required. URI for this repository. */
   uri?: string | undefined;
+  /** URI of the key file for this repository. The agent maintains a keyring at `/etc/apt/trusted.gpg.d/osconfig_agent_managed.gpg`. */
+  gpgKey?: string | undefined;
   /** Required. List of components for this repository. Must contain at least one item. */
   components?: StringList | undefined;
 }
-/** Represents a single yum package repository. These are added to a repo file that is managed at `/etc/yum.repos.d/google_osconfig.repo`. */
-export interface OSPolicyResourceRepositoryResourceYumRepository {
-  /** Required. A one word, unique name for this repository. This is the `repo id` in the yum config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for resource conflicts. */
+/** Represents a single zypper package repository. These are added to a repo file that is managed at `/etc/zypp/repos.d/google_osconfig.repo`. */
+export interface OSPolicyResourceRepositoryResourceZypperRepository {
+  /** The display name of the repository. */
+  displayName?: string | undefined;
+  /** Required. A one word, unique name for this repository. This is the `repo id` in the zypper config file and also the `display_name` if `display_name` is omitted. This id is also used as the unique identifier when checking for GuestPolicy conflicts. */
   id?: string | undefined;
   /** Required. The location of the repository directory. */
   baseUrl?: string | undefined;
   /** URIs of GPG keys. */
   gpgKeys?: StringList | undefined;
-  /** The display name of the repository. */
-  displayName?: string | undefined;
 }
 /** A resource that manages a package repository. */
 export interface OSPolicyResourceRepositoryResource {
-  /** A Zypper Repository. */
-  zypper?: OSPolicyResourceRepositoryResourceZypperRepository | undefined;
+  /** A Yum Repository. */
+  yum?: OSPolicyResourceRepositoryResourceYumRepository | undefined;
   /** A Goo Repository. */
   goo?: OSPolicyResourceRepositoryResourceGooRepository | undefined;
   /** An Apt Repository. */
   apt?: OSPolicyResourceRepositoryResourceAptRepository | undefined;
-  /** A Yum Repository. */
-  yum?: OSPolicyResourceRepositoryResourceYumRepository | undefined;
-}
-export type OSPolicyResourceExecResourceExecInterpreterEnum =
-  | "INTERPRETER_UNSPECIFIED"
-  | "NONE"
-  | "SHELL"
-  | "POWERSHELL";
-/** A file or script to execute. */
-export interface OSPolicyResourceExecResourceExec {
-  /** A remote or local file. */
-  file?: OSPolicyResourceFile | undefined;
-  /** Only recorded for enforce Exec. Path to an output file (that is created by this Exec) whose content will be recorded in OSPolicyResourceCompliance after a successful run. Absence or failure to read this file will result in this ExecResource being non-compliant. Output file size is limited to 500K bytes. */
-  outputFilePath?: string | undefined;
-  /** An inline script. The size of the script is limited to 32KiB. */
-  script?: string | undefined;
-  /** Required. The script interpreter to use. */
-  interpreter?: OSPolicyResourceExecResourceExecInterpreterEnum | (string & {}) | undefined;
-  /** Optional arguments to pass to the source during execution. */
-  args?: StringList | undefined;
-}
-/** A resource that allows executing scripts on the VM. The `ExecResource` has 2 stages: `validate` and `enforce` and both stages accept a script as an argument to execute. When the `ExecResource` is applied by the agent, it first executes the script in the `validate` stage. The `validate` stage can signal that the `ExecResource` is already in the desired state by returning an exit code of `100`. If the `ExecResource` is not in the desired state, it should return an exit code of `101`. Any other exit code returned by this stage is considered an error. If the `ExecResource` is not in the desired state based on the exit code from the `validate` stage, the agent proceeds to execute the script from the `enforce` stage. If the `ExecResource` is already in the desired state, the `enforce` stage will not be run. Similar to `validate` stage, the `enforce` stage should return an exit code of `100` to indicate that the resource in now in its desired state. Any other exit code is considered an error. NOTE: An exit code of `100` was chosen over `0` (and `101` vs `1`) to have an explicit indicator of `in desired state`, `not in desired state` and errors. Because, for example, Powershell will always return an exit code of `0` unless an `exit` statement is provided in the script. So, for reasons of consistency and being explicit, exit codes `100` and `101` were chosen. */
-export interface OSPolicyResourceExecResource {
-  /** Required. What to run to validate this resource is in the desired state. An exit code of 100 indicates "in desired state", and exit code of 101 indicates "not in desired state". Any other exit code indicates a failure running validate. */
-  validate?: OSPolicyResourceExecResourceExec | undefined;
-  /** What to run to bring this resource into the desired state. An exit code of 100 indicates "success", any other exit code indicates a failure running enforce. */
-  enforce?: OSPolicyResourceExecResourceExec | undefined;
-}
-export type OSPolicyResourceFileResourceStateEnum =
-  | "DESIRED_STATE_UNSPECIFIED"
-  | "PRESENT"
-  | "ABSENT"
-  | "CONTENTS_MATCH";
-/** A resource that manages the state of a file. */
-export interface OSPolicyResourceFileResource {
-  /** Required. Desired state of the file. */
-  state?: OSPolicyResourceFileResourceStateEnum | (string & {}) | undefined;
-  /** A remote or local source. */
-  file?: OSPolicyResourceFile | undefined;
-  /** Required. The absolute path of the file within the VM. */
-  path?: string | undefined;
-  /** Consists of three octal digits which represent, in order, the permissions of the owner, group, and other users for the file (similarly to the numeric mode used in the linux chmod utility). Each digit represents a three bit number with the 4 bit corresponding to the read permissions, the 2 bit corresponds to the write bit, and the one bit corresponds to the execute permission. Default behavior is 755. Below are some examples of permissions and their associated values: read, write, and execute: 7 read and execute: 5 read and write: 6 read only: 4 */
-  permissions?: string | undefined;
-  /** A file with this content. The size of the content is limited to 32KiB. */
-  content?: string | undefined;
+  /** A Zypper Repository. */
+  zypper?: OSPolicyResourceRepositoryResourceZypperRepository | undefined;
 }
 /** An OS policy resource is used to define the desired state configuration and provides a specific functionality like installing/removing packages, executing a script etc. The system ensures that resources are always in their desired state by taking necessary actions if they have drifted from their desired state. */
 export interface OSPolicyResource {
+  /** Exec resource */
+  exec?: OSPolicyResourceExecResource | undefined;
+  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
+  id?: string | undefined;
+  /** File resource */
+  file?: OSPolicyResourceFileResource | undefined;
   /** Package resource */
   pkg?: OSPolicyResourcePackageResource | undefined;
   /** Package repository resource */
   repository?: OSPolicyResourceRepositoryResource | undefined;
-  /** Required. The id of the resource with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the OS policy. */
-  id?: string | undefined;
-  /** Exec resource */
-  exec?: OSPolicyResourceExecResource | undefined;
-  /** File resource */
-  file?: OSPolicyResourceFileResource | undefined;
 }
 export type OSPolicyResourceList = Array<OSPolicyResource>;
-/** Filtering criteria to select VMs based on inventory details. */
-export type OSPolicyInventoryFilter = OSPolicyAssignmentInstanceFilterInventory;
-export type OSPolicyInventoryFilterList = Array<OSPolicyAssignmentInstanceFilterInventory>;
 /** Resource groups provide a mechanism to group OS policy resources. Resource groups enable OS policy authors to create a single OS policy to be applied to VMs running different operating Systems. When the OS policy is applied to a target VM, the appropriate resource group within the OS policy is selected based on the `OSFilter` specified within the resource group. */
 export interface OSPolicyResourceGroup {
-  /** Required. List of resources configured for this resource group. The resources are executed in the exact order specified here. */
-  resources?: OSPolicyResourceList | undefined;
   /** List of inventory filters for the resource group. The resources in this resource group are applied to the target VM if it satisfies at least one of the following inventory filters. For example, to apply this resource group to VMs running either `RHEL` or `CentOS` operating systems, specify 2 items for the list with following values: inventory_filters[0].os_short_name='rhel' and inventory_filters[1].os_short_name='centos' If the list is empty, this resource group will be applied to the target VM unconditionally. */
   inventoryFilters?: OSPolicyInventoryFilterList | undefined;
+  /** Required. List of resources configured for this resource group. The resources are executed in the exact order specified here. */
+  resources?: OSPolicyResourceList | undefined;
 }
 export type OSPolicyResourceGroupList = Array<OSPolicyResourceGroup>;
-export type OSPolicyModeEnum = "MODE_UNSPECIFIED" | "VALIDATION" | "ENFORCEMENT";
 /** An OS policy defines the desired state configuration for a VM. */
 export interface OSPolicy {
+  /** Required. The id of the OS policy with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the assignment. */
+  id?: string | undefined;
+  /** Required. Policy mode */
+  mode?: OSPolicyModeEnum | (string & {}) | undefined;
+  /** Policy description. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
   /** Required. List of resource groups for the policy. For a particular VM, resource groups are evaluated in the order specified and the first resource group that is applicable is selected and the rest are ignored. If none of the resource groups are applicable for a VM, the VM is considered to be non-compliant w.r.t this policy. This behavior can be toggled by the flag `allow_no_resource_group_match` */
   resourceGroups?: OSPolicyResourceGroupList | undefined;
   /** This flag determines the OS policy compliance status when none of the resource groups within the policy are applicable for a VM. Set this value to `true` if the policy needs to be reported as compliant even if the policy has nothing to validate or enforce. */
   allowNoResourceGroupMatch?: boolean | undefined;
-  /** Required. The id of the OS policy with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the assignment. */
-  id?: string | undefined;
-  /** Policy description. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
-  /** Required. Policy mode */
-  mode?: OSPolicyModeEnum | (string & {}) | undefined;
 }
 export type OSPolicyList = Array<OSPolicy>;
+export type OSPolicyAssignmentRolloutStateEnum =
+  | "ROLLOUT_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "CANCELLING"
+  | "CANCELLED"
+  | "SUCCEEDED";
+/** VM inventory details. */
+export interface OSPolicyAssignmentInstanceFilterInventory {
+  /** The OS version Prefix matches are supported if asterisk(*) is provided as the last character. For example, to match all versions with a major version of `7`, specify the following value for this field `7.*` An empty string matches all OS versions. */
+  osVersion?: string | undefined;
+  /** Required. The OS short name */
+  osShortName?: string | undefined;
+}
+export type OSPolicyAssignmentInstanceFilterInventoryList =
+  Array<OSPolicyAssignmentInstanceFilterInventory>;
+/** Message representing label set. * A label is a key value pair set for a VM. * A LabelSet is a set of labels. * Labels within a LabelSet are ANDed. In other words, a LabelSet is applicable for a VM only if it matches all the labels in the LabelSet. * Example: A LabelSet with 2 labels: `env=prod` and `type=webserver` will only be applicable for those VMs with both labels present. */
+export interface OSPolicyAssignmentLabelSet {
+  /** Labels are identified by key/value pairs in this map. A VM should contain all the key/value pairs specified in this map to be selected. */
+  labels?: StringMap | undefined;
+}
+export type OSPolicyAssignmentLabelSetList = Array<OSPolicyAssignmentLabelSet>;
+/** Filters to select target VMs for an assignment. If more than one filter criteria is specified below, a VM will be selected if and only if it satisfies all of them. */
+export interface OSPolicyAssignmentInstanceFilter {
+  /** Target all VMs in the project. If true, no other criteria is permitted. */
+  all?: boolean | undefined;
+  /** List of inventories to select VMs. A VM is selected if its inventory data matches at least one of the following inventories. */
+  inventories?: OSPolicyAssignmentInstanceFilterInventoryList | undefined;
+  /** List of label sets used for VM exclusion. If the list has more than one label set, the VM is excluded if any of the label sets are applicable for the VM. */
+  exclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
+  /** List of label sets used for VM inclusion. If the list has more than one `LabelSet`, the VM is included if any of the label sets are applicable for the VM. */
+  inclusionLabels?: OSPolicyAssignmentLabelSetList | undefined;
+}
 /** OS policy assignment is an API resource that is used to apply a set of OS policies to a dynamically targeted group of Compute Engine VM instances. An OS policy is used to define the desired state configuration for a Compute Engine VM instance through a set of configuration resources that provide capabilities such as installing or removing software packages, or executing a script. For more information about the OS policy resource definitions and examples, see [OS policy and OS policy assignment](https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies). */
 export interface OSPolicyAssignment {
-  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
-  etag?: string | undefined;
+  /** Output only. Server generated unique id for the OS policy assignment resource. */
+  uid?: string | undefined;
+  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
+  reconciling?: boolean | undefined;
+  /** OS policy assignment description. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
   /** Required. Rollout to deploy the OS policy assignment. A rollout is triggered in the following situations: 1) OSPolicyAssignment is created. 2) OSPolicyAssignment is updated and the update contains changes to one of the following fields: - instance_filter - os_policies 3) OSPolicyAssignment is deleted. */
   rollout?: OSPolicyAssignmentRollout | undefined;
   /** Output only. Indicates that this revision deletes the OS policy assignment. */
   deleted?: boolean | undefined;
-  /** Required. Filter to select VMs. */
-  instanceFilter?: OSPolicyAssignmentInstanceFilter | undefined;
-  /** Output only. Indicates that reconciliation is in progress for the revision. This value is `true` when the `rollout_state` is one of: * IN_PROGRESS * CANCELLING */
-  reconciling?: boolean | undefined;
-  /** Output only. OS policy assignment rollout state */
-  rolloutState?: OSPolicyAssignmentRolloutStateEnum | (string & {}) | undefined;
-  /** Output only. The timestamp that the revision was created. */
-  revisionCreateTime?: string | undefined;
-  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
-  baseline?: boolean | undefined;
-  /** Output only. Server generated unique id for the OS policy assignment resource. */
-  uid?: string | undefined;
-  /** OS policy assignment description. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
-  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
-  name?: string | undefined;
   /** Output only. The assignment revision ID A new revision is committed whenever a rollout is triggered for a OS policy assignment */
   revisionId?: string | undefined;
   /** Required. List of OS policies to be applied to the VMs. */
   osPolicies?: OSPolicyList | undefined;
+  /** Output only. OS policy assignment rollout state */
+  rolloutState?: OSPolicyAssignmentRolloutStateEnum | (string & {}) | undefined;
+  /** Output only. Indicates that this revision has been successfully rolled out in this zone and new VMs will be assigned OS policies from this revision. For a given OS policy assignment, there is only one revision with a value of `true` for this field. */
+  baseline?: boolean | undefined;
+  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
+  name?: string | undefined;
+  /** Output only. The timestamp that the revision was created. */
+  revisionCreateTime?: string | undefined;
+  /** The etag for this OS policy assignment. If this is provided on update, it must match the server's etag. */
+  etag?: string | undefined;
+  /** Required. Filter to select VMs. */
+  instanceFilter?: OSPolicyAssignmentInstanceFilter | undefined;
 }
 export interface CreateProjectsLocationsOsPolicyAssignmentsRequest extends OSPolicyAssignment {
-  /** Required. The logical name of the OS policy assignment in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
-  osPolicyAssignmentId?: string | undefined;
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. The parent resource name in the form: projects/{project}/locations/{location}. Note: Specify the zone of your VMs as the location. */
   parent: string;
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
+  /** Required. The logical name of the OS policy assignment in the project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
+  osPolicyAssignmentId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -655,14 +660,30 @@ export interface Operation {
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export type PatchDeploymentStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "PAUSED";
+/** Sets the time for a one time patch deployment. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+export interface OneTimeSchedule {
+  /** Required. The desired patch job execution time. */
+  executeTime?: string | undefined;
+}
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+}
 export type WeeklyScheduleDayOfWeekEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -677,22 +698,6 @@ export interface WeeklySchedule {
   /** Required. Day of the week. */
   dayOfWeek?: WeeklyScheduleDayOfWeekEnum | (string & {}) | undefined;
 }
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-}
-export type RecurringScheduleFrequencyEnum =
-  | "FREQUENCY_UNSPECIFIED"
-  | "WEEKLY"
-  | "MONTHLY"
-  | "DAILY";
 export type WeekDayOfMonthDayOfWeekEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -704,20 +709,25 @@ export type WeekDayOfMonthDayOfWeekEnum =
   | "SUNDAY";
 /** Represents one week day in a month. An example is "the 4th Sunday". */
 export interface WeekDayOfMonth {
-  /** Required. A day of the week. */
-  dayOfWeek?: WeekDayOfMonthDayOfWeekEnum | (string & {}) | undefined;
   /** Optional. Represents the number of days before or after the given week day of month that the patch deployment is scheduled for. For example if `week_ordinal` and `day_of_week` values point to the second Tuesday of the month and the `day_offset` value is set to `3`, patch deployment takes place three days after the second Tuesday of the month. If this value is negative, for example -5, patches are deployed five days before the second Tuesday of the month. Allowed values are in range [-30, 30]. */
   dayOffset?: number | undefined;
   /** Required. Week number in a month. 1-4 indicates the 1st to 4th week of the month. -1 indicates the last week of the month. */
   weekOrdinal?: number | undefined;
+  /** Required. A day of the week. */
+  dayOfWeek?: WeekDayOfMonthDayOfWeekEnum | (string & {}) | undefined;
 }
 /** Represents a monthly schedule. An example of a valid monthly schedule is "on the third Tuesday of the month" or "on the 15th of the month". */
 export interface MonthlySchedule {
-  /** Required. Week day in a month. */
-  weekDayOfMonth?: WeekDayOfMonth | undefined;
   /** Required. One day of the month. 1-31 indicates the 1st to the 31st day. -1 indicates the last day of the month. Months without the target day will be skipped. For example, a schedule to run "every month on the 31st" will not run in February, April, June, etc. */
   monthDay?: number | undefined;
+  /** Required. Week day in a month. */
+  weekDayOfMonth?: WeekDayOfMonth | undefined;
 }
+export type RecurringScheduleFrequencyEnum =
+  | "FREQUENCY_UNSPECIFIED"
+  | "WEEKLY"
+  | "MONTHLY"
+  | "DAILY";
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
 export interface TimeZone {
   /** IANA Time Zone Database time zone. For example "America/New_York". */
@@ -727,62 +737,57 @@ export interface TimeZone {
 }
 /** Sets the time for recurring patch deployments. */
 export interface RecurringSchedule {
-  /** Output only. The time the next patch job is scheduled to run. */
-  nextExecuteTime?: string | undefined;
-  /** Required. Schedule with weekly executions. */
-  weekly?: WeeklySchedule | undefined;
   /** Required. Time of the day to run a recurring deployment. */
   timeOfDay?: TimeOfDay | undefined;
   /** Optional. The time that the recurring schedule becomes effective. Defaults to `create_time` of the patch deployment. */
   startTime?: string | undefined;
-  /** Required. The frequency unit of this recurring schedule. */
-  frequency?: RecurringScheduleFrequencyEnum | (string & {}) | undefined;
-  /** Required. Schedule with monthly executions. */
-  monthly?: MonthlySchedule | undefined;
-  /** Required. Defines the time zone that `time_of_day` is relative to. The rules for daylight saving time are determined by the chosen time zone. */
-  timeZone?: TimeZone | undefined;
+  /** Required. Schedule with weekly executions. */
+  weekly?: WeeklySchedule | undefined;
   /** Optional. The end time at which a recurring patch deployment schedule is no longer active. */
   endTime?: string | undefined;
+  /** Required. Schedule with monthly executions. */
+  monthly?: MonthlySchedule | undefined;
+  /** Output only. The time the next patch job is scheduled to run. */
+  nextExecuteTime?: string | undefined;
   /** Output only. The time the last patch job ran successfully. */
   lastExecuteTime?: string | undefined;
-}
-/** Sets the time for a one time patch deployment. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-export interface OneTimeSchedule {
-  /** Required. The desired patch job execution time. */
-  executeTime?: string | undefined;
+  /** Required. The frequency unit of this recurring schedule. */
+  frequency?: RecurringScheduleFrequencyEnum | (string & {}) | undefined;
+  /** Required. Defines the time zone that `time_of_day` is relative to. The rules for daylight saving time are determined by the chosen time zone. */
+  timeZone?: TimeZone | undefined;
 }
 /** Patch deployments are configurations that individual patch jobs use to complete a patch. These configurations include instance filter, package repository settings, and a schedule. For more information about creating and managing patch deployments, see [Scheduling patch jobs](https://cloud.google.com/compute/docs/os-patch-management/schedule-patch-jobs). */
 export interface PatchDeployment {
-  /** Optional. Patch configuration that is applied. */
-  patchConfig?: PatchConfig | undefined;
   /** Required. VM instances to patch. */
   instanceFilter?: PatchInstanceFilter | undefined;
-  /** Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment. */
-  name?: string | undefined;
-  /** Output only. Time the patch deployment was created. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  createTime?: string | undefined;
-  /** Output only. Current state of the patch deployment. */
-  state?: PatchDeploymentStateEnum | (string & {}) | undefined;
-  /** Required. Schedule recurring executions. */
-  recurringSchedule?: RecurringSchedule | undefined;
-  /** Optional. Description of the patch deployment. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
-  /** Output only. Time the patch deployment was last updated. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  updateTime?: string | undefined;
-  /** Required. Schedule a one-time execution. */
-  oneTimeSchedule?: OneTimeSchedule | undefined;
   /** Optional. Duration of the patch. After the duration ends, the patch times out. */
   duration?: string | undefined;
-  /** Optional. Rollout strategy of the patch job. */
-  rollout?: PatchRollout | undefined;
+  /** Optional. Patch configuration that is applied. */
+  patchConfig?: PatchConfig | undefined;
+  /** Output only. Current state of the patch deployment. */
+  state?: PatchDeploymentStateEnum | (string & {}) | undefined;
+  /** Output only. Time the patch deployment was last updated. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  updateTime?: string | undefined;
   /** Output only. The last time a patch job was started by this deployment. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   lastExecuteTime?: string | undefined;
+  /** Required. Schedule a one-time execution. */
+  oneTimeSchedule?: OneTimeSchedule | undefined;
+  /** Optional. Description of the patch deployment. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
+  /** Required. Schedule recurring executions. */
+  recurringSchedule?: RecurringSchedule | undefined;
+  /** Output only. Time the patch deployment was created. Timestamp is in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  createTime?: string | undefined;
+  /** Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment. */
+  name?: string | undefined;
+  /** Optional. Rollout strategy of the patch job. */
+  rollout?: PatchRollout | undefined;
 }
 export interface CreateProjectsPatchDeploymentsRequest extends PatchDeployment {
-  /** Required. A name for the patch deployment in the project. When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
-  patchDeploymentId?: string | undefined;
   /** Required. The project to apply this patch deployment to in the form `projects/*`. */
   parent: string;
+  /** Required. A name for the patch deployment in the project. When creating a name the following rules apply: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the project. */
+  patchDeploymentId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOsPolicyAssignmentsRequest {
   /** Required. The name of the OS policy assignment to be deleted */
@@ -796,20 +801,20 @@ export interface DeleteProjectsPatchDeploymentsRequest {
 }
 /** A request message to initiate patching across Compute Engine instances. */
 export interface ExecutePatchJobRequest {
-  /** Required. Instances to patch, either explicitly or filtered by some criteria such as zone or labels. */
-  instanceFilter?: PatchInstanceFilter | undefined;
-  /** Patch configuration being applied. If omitted, instances are patched using the default configurations. */
-  patchConfig?: PatchConfig | undefined;
-  /** Description of the patch job. Length of the description is limited to 1024 characters. */
-  description?: string | undefined;
-  /** Display name for this patch job. This does not have to be unique. */
-  displayName?: string | undefined;
   /** Rollout strategy of the patch job. */
   rollout?: PatchRollout | undefined;
   /** Duration of the patch job. After the duration ends, the patch job times out. */
   duration?: string | undefined;
   /** If this patch is a dry-run only, instances are contacted but will do nothing. */
   dryRun?: boolean | undefined;
+  /** Display name for this patch job. This does not have to be unique. */
+  displayName?: string | undefined;
+  /** Required. Instances to patch, either explicitly or filtered by some criteria such as zone or labels. */
+  instanceFilter?: PatchInstanceFilter | undefined;
+  /** Patch configuration being applied. If omitted, instances are patched using the default configurations. */
+  patchConfig?: PatchConfig | undefined;
+  /** Description of the patch job. Length of the description is limited to 1024 characters. */
+  description?: string | undefined;
 }
 export interface ExecuteProjectsPatchJobsRequest extends ExecutePatchJobRequest {
   /** Required. The project in which to run this patch in the form `projects/*` */
@@ -838,63 +843,29 @@ export type GetProjectsLocationsInstancesInventoriesViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsInstancesInventoriesRequest {
-  /** Required. API resource name for inventory resource. Format: `projects/{project}/locations/{location}/instances/{instance}/inventory` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
-  name: string;
   /** Optional. Inventory view indicating what information should be included in the inventory resource. If unspecified, the default view is BASIC. */
   view?: GetProjectsLocationsInstancesInventoriesViewEnum | (string & {}) | undefined;
+  /** Required. API resource name for inventory resource. Format: `projects/{project}/locations/{location}/instances/{instance}/inventory` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
+  name: string;
 }
-/** Details related to a Zypper Patch. */
-export interface InventoryZypperPatch {
-  /** The category of the patch. */
-  category?: string | undefined;
-  /** Any summary information provided about this patch. */
-  summary?: string | undefined;
-  /** The severity specified for this patch */
-  severity?: string | undefined;
-  /** The name of the patch. */
-  patchName?: string | undefined;
-}
-/** Information related to a Quick Fix Engineering package. Fields are taken from Windows QuickFixEngineering Interface and match the source names: https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering */
-export interface InventoryWindowsQuickFixEngineeringPackage {
-  /** Unique identifier associated with a particular QFE update. */
-  hotFixId?: string | undefined;
-  /** A short textual description of the QFE update. */
-  caption?: string | undefined;
-  /** A textual description of the QFE update. */
-  description?: string | undefined;
-  /** Date that the QFE update was installed. Mapped from installed_on field. */
-  installTime?: string | undefined;
-}
-/** Information related to the a standard versioned package. This includes package info for APT, Yum, Zypper, and Googet package managers. */
-export interface InventoryVersionedPackage {
-  /** The system architecture this package is intended for. */
+/** Operating system information for the VM. */
+export interface InventoryOsInfo {
+  /** The kernel version of the operating system. */
+  kernelVersion?: string | undefined;
+  /** The VM hostname. */
+  hostname?: string | undefined;
+  /** The operating system long name. For example 'Debian GNU/Linux 9' or 'Microsoft Window Server 2019 Datacenter'. */
+  longName?: string | undefined;
+  /** The operating system short name. For example, 'windows' or 'debian'. */
+  shortName?: string | undefined;
+  /** The current version of the OS Config agent running on the VM. */
+  osconfigAgentVersion?: string | undefined;
+  /** The system architecture of the operating system. */
   architecture?: string | undefined;
-  /** The version of the package. */
+  /** The kernel release of the operating system. */
+  kernelRelease?: string | undefined;
+  /** The version of the operating system. */
   version?: string | undefined;
-  /** The name of the package. */
-  packageName?: string | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Osconfig_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Contains information about a Windows application that is retrieved from the Windows Registry. For more information about these fields, see: https://docs.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key */
-export interface InventoryWindowsApplication {
-  /** The last time this product received service. The value of this property is replaced each time a patch is applied or removed from the product or the command-line option is used to repair the product. */
-  installDate?: Osconfig_Date | undefined;
-  /** The name of the manufacturer for the product or application. */
-  publisher?: string | undefined;
-  /** The version of the product or application in string format. */
-  displayVersion?: string | undefined;
-  /** The internet address for technical support. */
-  helpLink?: string | undefined;
-  /** The name of the application or product. */
-  displayName?: string | undefined;
 }
 /** Categories specified by the Windows Update. */
 export interface InventoryWindowsUpdatePackageWindowsUpdateCategory {
@@ -907,108 +878,133 @@ export type InventoryWindowsUpdatePackageWindowsUpdateCategoryList =
   Array<InventoryWindowsUpdatePackageWindowsUpdateCategory>;
 /** Details related to a Windows Update package. Field data and names are taken from Windows Update API IUpdate Interface: https://docs.microsoft.com/en-us/windows/win32/api/_wua/ Descriptive fields like title, and description are localized based on the locale of the VM being updated. */
 export interface InventoryWindowsUpdatePackage {
-  /** A hyperlink to the language-specific support information for the update. */
-  supportUrl?: string | undefined;
-  /** The revision number of this update package. */
-  revisionNumber?: number | undefined;
-  /** The last published date of the update, in (UTC) date and time. */
-  lastDeploymentChangeTime?: string | undefined;
-  /** A collection of URLs that provide more information about the update package. */
-  moreInfoUrls?: StringList | undefined;
   /** The localized title of the update package. */
   title?: string | undefined;
-  /** A collection of Microsoft Knowledge Base article IDs that are associated with the update package. */
-  kbArticleIds?: StringList | undefined;
-  /** The categories that are associated with this update package. */
-  categories?: InventoryWindowsUpdatePackageWindowsUpdateCategoryList | undefined;
   /** Gets the identifier of an update package. Stays the same across revisions. */
   updateId?: string | undefined;
   /** The localized description of the update package. */
   description?: string | undefined;
+  /** A collection of Microsoft Knowledge Base article IDs that are associated with the update package. */
+  kbArticleIds?: StringList | undefined;
+  /** A hyperlink to the language-specific support information for the update. */
+  supportUrl?: string | undefined;
+  /** The categories that are associated with this update package. */
+  categories?: InventoryWindowsUpdatePackageWindowsUpdateCategoryList | undefined;
+  /** The revision number of this update package. */
+  revisionNumber?: number | undefined;
+  /** A collection of URLs that provide more information about the update package. */
+  moreInfoUrls?: StringList | undefined;
+  /** The last published date of the update, in (UTC) date and time. */
+  lastDeploymentChangeTime?: string | undefined;
+}
+/** Information related to the a standard versioned package. This includes package info for APT, Yum, Zypper, and Googet package managers. */
+export interface InventoryVersionedPackage {
+  /** The name of the package. */
+  packageName?: string | undefined;
+  /** The version of the package. */
+  version?: string | undefined;
+  /** The system architecture this package is intended for. */
+  architecture?: string | undefined;
+}
+/** Information related to a Quick Fix Engineering package. Fields are taken from Windows QuickFixEngineering Interface and match the source names: https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering */
+export interface InventoryWindowsQuickFixEngineeringPackage {
+  /** Date that the QFE update was installed. Mapped from installed_on field. */
+  installTime?: string | undefined;
+  /** A short textual description of the QFE update. */
+  caption?: string | undefined;
+  /** A textual description of the QFE update. */
+  description?: string | undefined;
+  /** Unique identifier associated with a particular QFE update. */
+  hotFixId?: string | undefined;
+}
+/** Details related to a Zypper Patch. */
+export interface InventoryZypperPatch {
+  /** The name of the patch. */
+  patchName?: string | undefined;
+  /** The category of the patch. */
+  category?: string | undefined;
+  /** Any summary information provided about this patch. */
+  summary?: string | undefined;
+  /** The severity specified for this patch */
+  severity?: string | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Osconfig_Date {
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+}
+/** Contains information about a Windows application that is retrieved from the Windows Registry. For more information about these fields, see: https://docs.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key */
+export interface InventoryWindowsApplication {
+  /** The name of the application or product. */
+  displayName?: string | undefined;
+  /** The name of the manufacturer for the product or application. */
+  publisher?: string | undefined;
+  /** The internet address for technical support. */
+  helpLink?: string | undefined;
+  /** The last time this product received service. The value of this property is replaced each time a patch is applied or removed from the product or the command-line option is used to repair the product. */
+  installDate?: Osconfig_Date | undefined;
+  /** The version of the product or application in string format. */
+  displayVersion?: string | undefined;
 }
 /** Software package information of the operating system. */
 export interface InventorySoftwarePackage {
-  /** Details of a Zypper patch. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
-  zypperPatch?: InventoryZypperPatch | undefined;
-  /** Details of a Windows Quick Fix engineering package. See https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering for info in Windows Quick Fix Engineering. */
-  qfePackage?: InventoryWindowsQuickFixEngineeringPackage | undefined;
-  /** Details of a Zypper package. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
-  zypperPackage?: InventoryVersionedPackage | undefined;
-  /** Details of Windows Application. */
-  windowsApplication?: InventoryWindowsApplication | undefined;
-  /** Yum package info. For details about the yum package manager, see https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/ch-yum. */
-  yumPackage?: InventoryVersionedPackage | undefined;
   /** Details of a Windows Update package. See https://docs.microsoft.com/en-us/windows/win32/api/_wua/ for information about Windows Update. */
   wuaPackage?: InventoryWindowsUpdatePackage | undefined;
-  /** Details of an APT package. For details about the apt package manager, see https://wiki.debian.org/Apt. */
-  aptPackage?: InventoryVersionedPackage | undefined;
+  /** Details of a Zypper package. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
+  zypperPackage?: InventoryVersionedPackage | undefined;
+  /** Details of a Windows Quick Fix engineering package. See https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering for info in Windows Quick Fix Engineering. */
+  qfePackage?: InventoryWindowsQuickFixEngineeringPackage | undefined;
+  /** Details of a Zypper patch. For details about the Zypper package manager, see https://en.opensuse.org/SDB:Zypper_manual. */
+  zypperPatch?: InventoryZypperPatch | undefined;
   /** Details of a COS package. */
   cosPackage?: InventoryVersionedPackage | undefined;
+  /** Details of Windows Application. */
+  windowsApplication?: InventoryWindowsApplication | undefined;
+  /** Details of an APT package. For details about the apt package manager, see https://wiki.debian.org/Apt. */
+  aptPackage?: InventoryVersionedPackage | undefined;
   /** Details of a Googet package. For details about the googet package manager, see https://github.com/google/googet. */
   googetPackage?: InventoryVersionedPackage | undefined;
+  /** Yum package info. For details about the yum package manager, see https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/ch-yum. */
+  yumPackage?: InventoryVersionedPackage | undefined;
 }
 export type InventoryItemTypeEnum = "TYPE_UNSPECIFIED" | "INSTALLED_PACKAGE" | "AVAILABLE_PACKAGE";
 export type InventoryItemOriginTypeEnum = "ORIGIN_TYPE_UNSPECIFIED" | "INVENTORY_REPORT";
 /** A single piece of inventory on a VM. */
 export interface InventoryItem {
-  /** Software package present on the VM instance. */
-  installedPackage?: InventorySoftwarePackage | undefined;
-  /** The specific type of inventory, correlating to its specific details. */
-  type?: InventoryItemTypeEnum | undefined;
-  /** Identifier for this item, unique across items for this VM. */
-  id?: string | undefined;
-  /** Software package available to be installed on the VM instance. */
-  availablePackage?: InventorySoftwarePackage | undefined;
-  /** When this inventory item was first detected. */
-  createTime?: string | undefined;
-  /** The origin of this inventory item. */
-  originType?: InventoryItemOriginTypeEnum | undefined;
   /** When this inventory item was last modified. */
   updateTime?: string | undefined;
+  /** Software package available to be installed on the VM instance. */
+  availablePackage?: InventorySoftwarePackage | undefined;
+  /** The specific type of inventory, correlating to its specific details. */
+  type?: InventoryItemTypeEnum | undefined;
+  /** Software package present on the VM instance. */
+  installedPackage?: InventorySoftwarePackage | undefined;
+  /** Identifier for this item, unique across items for this VM. */
+  id?: string | undefined;
+  /** The origin of this inventory item. */
+  originType?: InventoryItemOriginTypeEnum | undefined;
+  /** When this inventory item was first detected. */
+  createTime?: string | undefined;
 }
 export type InventoryItemMap = { [key: string]: InventoryItem | undefined };
-/** Operating system information for the VM. */
-export interface InventoryOsInfo {
-  /** The kernel version of the operating system. */
-  kernelVersion?: string | undefined;
-  /** The version of the operating system. */
-  version?: string | undefined;
-  /** The current version of the OS Config agent running on the VM. */
-  osconfigAgentVersion?: string | undefined;
-  /** The system architecture of the operating system. */
-  architecture?: string | undefined;
-  /** The kernel release of the operating system. */
-  kernelRelease?: string | undefined;
-  /** The VM hostname. */
-  hostname?: string | undefined;
-  /** The operating system long name. For example 'Debian GNU/Linux 9' or 'Microsoft Window Server 2019 Datacenter'. */
-  longName?: string | undefined;
-  /** The operating system short name. For example, 'windows' or 'debian'. */
-  shortName?: string | undefined;
-}
 /** This API resource represents the available inventory data for a Compute Engine virtual machine (VM) instance at a given point in time. You can use this API resource to determine the inventory data of your VM. For more information, see [Information provided by OS inventory management](https://cloud.google.com/compute/docs/instances/os-inventory-management#data-collected). */
 export interface Inventory {
-  /** Inventory items related to the VM keyed by an opaque unique identifier for each inventory item. The identifier is unique to each distinct and addressable inventory item and will change, when there is a new package version. */
-  items?: InventoryItemMap | undefined;
   /** Base level operating system information for the VM. */
   osInfo?: InventoryOsInfo | undefined;
-  /** Output only. The `Inventory` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/inventory` */
-  name?: string | undefined;
   /** Output only. Timestamp of the last reported inventory for the VM. */
   updateTime?: string | undefined;
+  /** Output only. The `Inventory` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/inventory` */
+  name?: string | undefined;
+  /** Inventory items related to the VM keyed by an opaque unique identifier for each inventory item. The identifier is unique to each distinct and addressable inventory item and will change, when there is a new package version. */
+  items?: InventoryItemMap | undefined;
 }
 export interface GetProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest {
   /** Required. API resource name for OS policy assignment report. Format: `/projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/{assignment}/report` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance_id}`, either Compute Engine `instance-id` or `instance-name` can be provided. For `{assignment_id}`, the OSPolicyAssignment id must be provided. */
   name: string;
-}
-export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum =
-  | "UNKNOWN"
-  | "COMPLIANT"
-  | "NON_COMPLIANT";
-/** ExecResource specific output. */
-export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput {
-  /** Output from enforcement phase output file (if run). Output size is limited to 100K bytes. */
-  enforcementOutput?: string | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -1018,33 +1014,42 @@ export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance
   | "DESIRED_STATE_CHECK_POST_ENFORCEMENT";
 /** Step performed by the OS Config agent for configuring an `OSPolicy` resource to its desired state. */
 export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep {
+  /** An error message recorded during the execution of this step. Only populated if errors were encountered during this step execution. */
+  errorMessage?: string | undefined;
   /** Configuration step type. */
   type?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepTypeEnum
     | undefined;
-  /** An error message recorded during the execution of this step. Only populated if errors were encountered during this step execution. */
-  errorMessage?: string | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList =
   Array<OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep>;
+/** ExecResource specific output. */
+export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput {
+  /** Output from enforcement phase output file (if run). Output size is limited to 100K bytes. */
+  enforcementOutput?: string | undefined;
+}
+export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum =
+  | "UNKNOWN"
+  | "COMPLIANT"
+  | "NON_COMPLIANT";
 /** Compliance data for an OS policy resource. */
 export interface OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance {
+  /** Ordered list of configuration completed by the agent for the OS policy resource. */
+  configSteps?:
+    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList
+    | undefined;
+  /** ExecResource specific output. */
+  execResourceOutput?:
+    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput
+    | undefined;
+  /** The ID of the OS policy resource. */
+  osPolicyResourceId?: string | undefined;
   /** The compliance state of the resource. */
   complianceState?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceComplianceStateEnum
     | undefined;
   /** A reason for the resource to be in the given compliance state. This field is always populated when `compliance_state` is `UNKNOWN`. The following values are supported when `compliance_state == UNKNOWN` * `execution-errors`: Errors were encountered by the agent while executing the resource and the compliance state couldn't be determined. * `execution-skipped-by-agent`: Resource execution was skipped by the agent because errors were encountered while executing prior resources in the OS policy. * `os-policy-execution-attempt-failed`: The execution of the OS policy containing this resource failed and the compliance state couldn't be determined. * `os-policy-execution-pending`: OS policy that owns this resource was assigned to the given VM, but was not executed yet. */
   complianceStateReason?: string | undefined;
-  /** The ID of the OS policy resource. */
-  osPolicyResourceId?: string | undefined;
-  /** ExecResource specific output. */
-  execResourceOutput?:
-    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput
-    | undefined;
-  /** Ordered list of configuration completed by the agent for the OS policy resource. */
-  configSteps?:
-    | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStepList
-    | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceList =
   Array<OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance>;
@@ -1054,33 +1059,33 @@ export type OSPolicyAssignmentReportOSPolicyComplianceComplianceStateEnum =
   | "NON_COMPLIANT";
 /** Compliance data for an OS policy */
 export interface OSPolicyAssignmentReportOSPolicyCompliance {
+  /** The OS policy id */
+  osPolicyId?: string | undefined;
   /** Compliance data for each resource within the policy that is applied to the VM. */
   osPolicyResourceCompliances?:
     | OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceList
     | undefined;
-  /** The compliance state of the OS policy. */
-  complianceState?: OSPolicyAssignmentReportOSPolicyComplianceComplianceStateEnum | undefined;
-  /** The OS policy id */
-  osPolicyId?: string | undefined;
   /** The reason for the OS policy to be in an unknown compliance state. This field is always populated when `compliance_state` is `UNKNOWN`. If populated, the field can contain one of the following values: * `vm-not-running`: The VM was not running. * `os-policies-not-supported-by-agent`: The version of the OS Config agent running on the VM does not support running OS policies. * `no-agent-detected`: The OS Config agent is not detected for the VM. * `resource-execution-errors`: The OS Config agent encountered errors while executing one or more resources in the policy. See `os_policy_resource_compliances` for details. * `task-timeout`: The task sent to the agent to apply the policy timed out. * `unexpected-agent-state`: The OS Config agent did not report the final status of the task that attempted to apply the policy. Instead, the agent unexpectedly started working on a different task. This mostly happens when the agent or VM unexpectedly restarts while applying OS policies. * `internal-service-errors`: Internal service errors were encountered while attempting to apply the policy. * `os-policy-execution-pending`: OS policy was assigned to the given VM, but was not executed yet. Typically this is a transient condition that will go away after the next policy execution cycle. */
   complianceStateReason?: string | undefined;
+  /** The compliance state of the OS policy. */
+  complianceState?: OSPolicyAssignmentReportOSPolicyComplianceComplianceStateEnum | undefined;
 }
 export type OSPolicyAssignmentReportOSPolicyComplianceList =
   Array<OSPolicyAssignmentReportOSPolicyCompliance>;
 /** A report of the OS policy assignment status for a given instance. */
 export interface OSPolicyAssignmentReport {
-  /** Compliance data for each `OSPolicy` that is applied to the VM. */
-  osPolicyCompliances?: OSPolicyAssignmentReportOSPolicyComplianceList | undefined;
   /** The `OSPolicyAssignmentReport` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/osPolicyAssignments/{os_policy_assignment_id}/report` */
   name?: string | undefined;
-  /** Unique identifier of the last attempted run to apply the OS policies associated with this assignment on the VM. This ID is logged by the OS Config agent while applying the OS policies associated with this assignment on the VM. NOTE: If the service is unable to successfully connect to the agent for this run, then this id will not be available in the agent logs. */
-  lastRunId?: string | undefined;
-  /** Timestamp for when the report was last generated. */
-  updateTime?: string | undefined;
   /** The Compute Engine VM instance name. */
   instance?: string | undefined;
+  /** Compliance data for each `OSPolicy` that is applied to the VM. */
+  osPolicyCompliances?: OSPolicyAssignmentReportOSPolicyComplianceList | undefined;
+  /** Timestamp for when the report was last generated. */
+  updateTime?: string | undefined;
   /** Reference to the `OSPolicyAssignment` API resource that the `OSPolicy` belongs to. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id@revision_id}` */
   osPolicyAssignment?: string | undefined;
+  /** Unique identifier of the last attempted run to apply the OS policies associated with this assignment on the VM. This ID is logged by the OS Config agent while applying the OS policies associated with this assignment on the VM. NOTE: If the service is unable to successfully connect to the agent for this run, then this id will not be available in the agent logs. */
+  lastRunId?: string | undefined;
 }
 export interface GetProjectsLocationsInstancesVulnerabilityReportsRequest {
   /** Required. API resource name for vulnerability resource. Format: `projects/{project}/locations/{location}/instances/{instance}/vulnerabilityReport` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either Compute Engine `instance-id` or `instance-name` can be provided. */
@@ -1094,17 +1099,21 @@ export type VulnerabilityReportHighestUpgradableCveSeverityEnum =
   | "MEDIUM"
   | "HIGH"
   | "CRITICAL";
-export type CVSSv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
+/** A reference for this vulnerability. */
+export interface VulnerabilityReportVulnerabilityDetailsReference {
+  /** The url of the reference. */
+  url?: string | undefined;
+  /** The source of the reference e.g. NVD. */
+  source?: string | undefined;
+}
+export type VulnerabilityReportVulnerabilityDetailsReferenceList =
+  Array<VulnerabilityReportVulnerabilityDetailsReference>;
 export type CVSSv3AvailabilityImpactEnum =
   | "IMPACT_UNSPECIFIED"
   | "IMPACT_HIGH"
   | "IMPACT_LOW"
   | "IMPACT_NONE";
-export type CVSSv3UserInteractionEnum =
-  | "USER_INTERACTION_UNSPECIFIED"
-  | "USER_INTERACTION_NONE"
-  | "USER_INTERACTION_REQUIRED";
-export type CVSSv3ConfidentialityImpactEnum =
+export type CVSSv3IntegrityImpactEnum =
   | "IMPACT_UNSPECIFIED"
   | "IMPACT_HIGH"
   | "IMPACT_LOW"
@@ -1118,102 +1127,98 @@ export type CVSSv3PrivilegesRequiredEnum =
   | "PRIVILEGES_REQUIRED_NONE"
   | "PRIVILEGES_REQUIRED_LOW"
   | "PRIVILEGES_REQUIRED_HIGH";
-export type CVSSv3IntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE";
 export type CVSSv3AttackVectorEnum =
   | "ATTACK_VECTOR_UNSPECIFIED"
   | "ATTACK_VECTOR_NETWORK"
   | "ATTACK_VECTOR_ADJACENT"
   | "ATTACK_VECTOR_LOCAL"
   | "ATTACK_VECTOR_PHYSICAL";
+export type CVSSv3ScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
+export type CVSSv3UserInteractionEnum =
+  | "USER_INTERACTION_UNSPECIFIED"
+  | "USER_INTERACTION_NONE"
+  | "USER_INTERACTION_REQUIRED";
+export type CVSSv3ConfidentialityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE";
 /** Common Vulnerability Scoring System version 3. For details, see https://www.first.org/cvss/specification-document */
 export interface CVSSv3 {
-  /** The Impact sub-score equation is derived from the Base Impact metrics. */
-  impactScore?: number | undefined;
-  /** The Scope metric captures whether a vulnerability in one vulnerable component impacts resources in components beyond its security scope. */
-  scope?: CVSSv3ScopeEnum | undefined;
-  /** This metric measures the impact to the availability of the impacted component resulting from a successfully exploited vulnerability. */
-  availabilityImpact?: CVSSv3AvailabilityImpactEnum | undefined;
-  /** This metric captures the requirement for a human user, other than the attacker, to participate in the successful compromise of the vulnerable component. */
-  userInteraction?: CVSSv3UserInteractionEnum | undefined;
   /** The Exploitability sub-score equation is derived from the Base Exploitability metrics. https://www.first.org/cvss/specification-document#2-1-Exploitability-Metrics */
   exploitabilityScore?: number | undefined;
-  /** This metric measures the impact to the confidentiality of the information resources managed by a software component due to a successfully exploited vulnerability. */
-  confidentialityImpact?: CVSSv3ConfidentialityImpactEnum | undefined;
-  /** The base score is a function of the base metric scores. https://www.first.org/cvss/specification-document#Base-Metrics */
-  baseScore?: number | undefined;
+  /** This metric measures the impact to the availability of the impacted component resulting from a successfully exploited vulnerability. */
+  availabilityImpact?: CVSSv3AvailabilityImpactEnum | undefined;
+  /** This metric measures the impact to integrity of a successfully exploited vulnerability. */
+  integrityImpact?: CVSSv3IntegrityImpactEnum | undefined;
   /** This metric describes the conditions beyond the attacker's control that must exist in order to exploit the vulnerability. */
   attackComplexity?: CVSSv3AttackComplexityEnum | undefined;
   /** This metric describes the level of privileges an attacker must possess before successfully exploiting the vulnerability. */
   privilegesRequired?: CVSSv3PrivilegesRequiredEnum | undefined;
-  /** This metric measures the impact to integrity of a successfully exploited vulnerability. */
-  integrityImpact?: CVSSv3IntegrityImpactEnum | undefined;
   /** This metric reflects the context by which vulnerability exploitation is possible. */
   attackVector?: CVSSv3AttackVectorEnum | undefined;
+  /** The Scope metric captures whether a vulnerability in one vulnerable component impacts resources in components beyond its security scope. */
+  scope?: CVSSv3ScopeEnum | undefined;
+  /** This metric captures the requirement for a human user, other than the attacker, to participate in the successful compromise of the vulnerable component. */
+  userInteraction?: CVSSv3UserInteractionEnum | undefined;
+  /** The base score is a function of the base metric scores. https://www.first.org/cvss/specification-document#Base-Metrics */
+  baseScore?: number | undefined;
+  /** This metric measures the impact to the confidentiality of the information resources managed by a software component due to a successfully exploited vulnerability. */
+  confidentialityImpact?: CVSSv3ConfidentialityImpactEnum | undefined;
+  /** The Impact sub-score equation is derived from the Base Impact metrics. */
+  impactScore?: number | undefined;
 }
-/** A reference for this vulnerability. */
-export interface VulnerabilityReportVulnerabilityDetailsReference {
-  /** The source of the reference e.g. NVD. */
-  source?: string | undefined;
-  /** The url of the reference. */
-  url?: string | undefined;
-}
-export type VulnerabilityReportVulnerabilityDetailsReferenceList =
-  Array<VulnerabilityReportVulnerabilityDetailsReference>;
 /** Contains metadata information for the vulnerability. This information is collected from the upstream feed of the operating system. */
 export interface VulnerabilityReportVulnerabilityDetails {
-  /** The CVE of the vulnerability. CVE cannot be empty and the combination of should be unique across vulnerabilities for a VM. */
-  cve?: string | undefined;
-  /** The full description of the CVSSv3 for this vulnerability from NVD. */
-  cvssV3?: CVSSv3 | undefined;
-  /** The CVSS V2 score of this vulnerability. CVSS V2 score is on a scale of 0 - 10 where 0 indicates low severity and 10 indicates high severity. */
-  cvssV2Score?: number | undefined;
-  /** Assigned severity/impact ranking from the distro. */
-  severity?: string | undefined;
-  /** The note or description describing the vulnerability from the distro. */
-  description?: string | undefined;
   /** Corresponds to the references attached to the `VulnerabilityDetails`. */
   references?: VulnerabilityReportVulnerabilityDetailsReferenceList | undefined;
+  /** The CVSS V2 score of this vulnerability. CVSS V2 score is on a scale of 0 - 10 where 0 indicates low severity and 10 indicates high severity. */
+  cvssV2Score?: number | undefined;
+  /** The CVE of the vulnerability. CVE cannot be empty and the combination of should be unique across vulnerabilities for a VM. */
+  cve?: string | undefined;
+  /** The note or description describing the vulnerability from the distro. */
+  description?: string | undefined;
+  /** Assigned severity/impact ranking from the distro. */
+  severity?: string | undefined;
+  /** The full description of the CVSSv3 for this vulnerability from NVD. */
+  cvssV3?: CVSSv3 | undefined;
 }
 /** OS inventory item that is affected by a vulnerability or fixed as a result of a vulnerability. */
 export interface VulnerabilityReportVulnerabilityItem {
-  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some operating systems, this field might be empty. */
-  installedInventoryItemId?: string | undefined;
-  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
-  availableInventoryItemId?: string | undefined;
   /** The upstream OS patch, packages or KB that fixes the vulnerability. */
   upstreamFix?: string | undefined;
   /** The recommended [CPE URI](https://cpe.mitre.org/specification/) update that contains a fix for this vulnerability. */
   fixedCpeUri?: string | undefined;
+  /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some operating systems, this field might be empty. */
+  installedInventoryItemId?: string | undefined;
+  /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
+  availableInventoryItemId?: string | undefined;
 }
 export type VulnerabilityReportVulnerabilityItemList = Array<VulnerabilityReportVulnerabilityItem>;
 /** A vulnerability affecting the VM instance. */
 export interface VulnerabilityReportVulnerability {
-  /** Contains metadata as per the upstream feed of the operating system and NVD. */
-  details?: VulnerabilityReportVulnerabilityDetails | undefined;
+  /** The timestamp for when the vulnerability was first detected. */
+  createTime?: string | undefined;
   /** Corresponds to the `INSTALLED_PACKAGE` inventory item on the VM. This field displays the inventory items affected by this vulnerability. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. For some distros, this field may be empty. */
   installedInventoryItemIds?: StringList | undefined;
   /** Corresponds to the `AVAILABLE_PACKAGE` inventory item on the VM. If the vulnerability report was not updated after the VM inventory update, these values might not display in VM inventory. If there is no available fix, the field is empty. The `inventory_item` value specifies the latest `SoftwarePackage` available to the VM that fixes the vulnerability. */
   availableInventoryItemIds?: StringList | undefined;
-  /** The timestamp for when the vulnerability was last modified. */
-  updateTime?: string | undefined;
-  /** The timestamp for when the vulnerability was first detected. */
-  createTime?: string | undefined;
+  /** Contains metadata as per the upstream feed of the operating system and NVD. */
+  details?: VulnerabilityReportVulnerabilityDetails | undefined;
   /** List of items affected by the vulnerability. */
   items?: VulnerabilityReportVulnerabilityItemList | undefined;
+  /** The timestamp for when the vulnerability was last modified. */
+  updateTime?: string | undefined;
 }
 export type VulnerabilityReportVulnerabilityList = Array<VulnerabilityReportVulnerability>;
 /** This API resource represents the vulnerability report for a specified Compute Engine virtual machine (VM) instance at a given point in time. For more information, see [Vulnerability reports](https://cloud.google.com/compute/docs/instances/os-inventory-management#vulnerability-reports). */
 export interface VulnerabilityReport {
+  /** Output only. The `vulnerabilityReport` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/vulnerabilityReport` */
+  name?: string | undefined;
   /** Output only. Highest level of severity among all the upgradable vulnerabilities with CVEs attached. */
   highestUpgradableCveSeverity?: VulnerabilityReportHighestUpgradableCveSeverityEnum | undefined;
   /** Output only. List of vulnerabilities affecting the VM. */
   vulnerabilities?: VulnerabilityReportVulnerabilityList | undefined;
-  /** Output only. The `vulnerabilityReport` API resource name. Format: `projects/{project_number}/locations/{location}/instances/{instance_id}/vulnerabilityReport` */
-  name?: string | undefined;
   /** Output only. The timestamp for when the last vulnerability report was generated for the VM. */
   updateTime?: string | undefined;
 }
@@ -1238,12 +1243,12 @@ export type ListProjectsLocationsInstancesInventoriesViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsInstancesInventoriesRequest {
-  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
-  parent: string;
-  /** Optional. A pagination token returned from a previous call to `ListInventories` that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** Optional. Inventory view indicating what information should be included in the inventory resource. If unspecified, the default view is BASIC. */
   view?: ListProjectsLocationsInstancesInventoriesViewEnum | (string & {}) | undefined;
+  /** Optional. A pagination token returned from a previous call to `ListInventories` that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
+  parent: string;
   /** Optional. The maximum number of results to return. */
   pageSize?: number | undefined;
   /** Optional. If provided, this field specifies the criteria that must be met by a `Inventory` API resource to be included in the response. */
@@ -1260,12 +1265,12 @@ export interface ListInventoriesResponse {
 export interface ListProjectsLocationsInstancesOsPolicyAssignmentsReportsRequest {
   /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/{assignment}/reports` For `{project}`, either `project-number` or `project-id` can be provided. For `{instance}`, either `instance-name`, `instance-id`, or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all instances in the project/location. For `{assignment}`, either `assignment-id` or `-` can be provided. If '-' is provided, the response will include OSPolicyAssignmentReports for all OSPolicyAssignments in the project/location. Either {instance} or {assignment} must be `-`. For example: `projects/{project}/locations/{location}/instances/{instance}/osPolicyAssignments/-/reports` returns all reports for the instance `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/{assignment-id}/reports` returns all the reports for the given assignment across all instances. `projects/{project}/locations/{location}/instances/-/osPolicyAssignments/-/reports` returns all the reports for all assignments across all instances. */
   parent: string;
-  /** A pagination token returned from a previous call to the `ListOSPolicyAssignmentReports` method that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** If provided, this field specifies the criteria that must be met by the `OSPolicyAssignmentReport` API resource that is included in the response. */
   filter?: string | undefined;
   /** The maximum number of results to return. */
   pageSize?: number | undefined;
+  /** A pagination token returned from a previous call to the `ListOSPolicyAssignmentReports` method that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 export type OSPolicyAssignmentReportList = Array<OSPolicyAssignmentReport>;
 /** A response message for listing OS Policy assignment reports including the page of results and page token. */
@@ -1276,28 +1281,28 @@ export interface ListOSPolicyAssignmentReportsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesVulnerabilityReportsRequest {
+  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
+  parent: string;
   /** This field supports filtering by the severity level for the vulnerability. For a list of severity levels, see [Severity levels for vulnerabilities](https://cloud.google.com/container-analysis/docs/container-scanning-overview#severity_levels_for_vulnerabilities). The filter field follows the rules described in the [AIP-160](https://google.aip.dev/160) guidelines as follows: + **Filter for a specific severity type**: you can list reports that contain vulnerabilities that are classified as medium by specifying `vulnerabilities.details.severity:MEDIUM`. + **Filter for a range of severities** : you can list reports that have vulnerabilities that are classified as critical or high by specifying `vulnerabilities.details.severity:HIGH OR vulnerabilities.details.severity:CRITICAL` */
   filter?: string | undefined;
   /** A pagination token returned from a previous call to `ListVulnerabilityReports` that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. */
   pageSize?: number | undefined;
-  /** Required. The parent resource name. Format: `projects/{project}/locations/{location}/instances/-` For `{project}`, either `project-number` or `project-id` can be provided. */
-  parent: string;
 }
 export type VulnerabilityReportList = Array<VulnerabilityReport>;
 /** A response message for listing vulnerability reports for all VM instances in the specified location. */
 export interface ListVulnerabilityReportsResponse {
-  /** List of vulnerabilityReport objects. */
-  vulnerabilityReports?: VulnerabilityReportList | undefined;
   /** The pagination token to retrieve the next page of vulnerabilityReports object. */
   nextPageToken?: string | undefined;
+  /** List of vulnerabilityReport objects. */
+  vulnerabilityReports?: VulnerabilityReportList | undefined;
 }
 export interface ListProjectsLocationsOsPolicyAssignmentsRequest {
-  /** Required. The parent resource name. */
-  parent: string;
   /** The maximum number of assignments to return. */
   pageSize?: number | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
   /** A pagination token returned from a previous call to `ListOSPolicyAssignments` that indicates where this listing should continue from. */
   pageToken?: string | undefined;
 }
@@ -1310,12 +1315,12 @@ export interface ListOSPolicyAssignmentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchDeploymentsRequest {
-  /** Optional. A pagination token returned from a previous call to ListPatchDeployments that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the parent in the form `projects/*`. */
-  parent: string;
   /** Optional. The maximum number of patch deployments to return. Default is 100. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the parent in the form `projects/*`. */
+  parent: string;
+  /** Optional. A pagination token returned from a previous call to ListPatchDeployments that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 export type PatchDeploymentList = Array<PatchDeployment>;
 /** A response message for listing patch deployments. */
@@ -1326,32 +1331,32 @@ export interface ListPatchDeploymentsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchJobsRequest {
-  /** If provided, this field specifies the criteria that must be met by patch jobs to be included in the response. Currently, filtering is only available on the patch_deployment field. */
-  filter?: string | undefined;
-  /** The maximum number of instance status to return. */
-  pageSize?: number | undefined;
-  /** Required. In the form of `projects/*` */
-  parent: string;
   /** A pagination token returned from a previous call that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** Required. In the form of `projects/*` */
+  parent: string;
+  /** The maximum number of instance status to return. */
+  pageSize?: number | undefined;
+  /** If provided, this field specifies the criteria that must be met by patch jobs to be included in the response. Currently, filtering is only available on the patch_deployment field. */
+  filter?: string | undefined;
 }
 export type PatchJobList = Array<PatchJob>;
 /** A response message for listing patch jobs. */
 export interface ListPatchJobsResponse {
-  /** A pagination token that can be used to get the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of patch jobs. */
   patchJobs?: PatchJobList | undefined;
+  /** A pagination token that can be used to get the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsPatchJobsInstanceDetailsRequest {
+  /** A pagination token returned from a previous call that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
+  /** Required. The parent for the instances are in the form of `projects/*\/patchJobs/*`. */
+  parent: string;
   /** A filter expression that filters results listed in the response. This field supports filtering results by instance zone, name, state, or `failure_reason`. */
   filter?: string | undefined;
   /** The maximum number of instance details records to return. Default is 100. */
   pageSize?: number | undefined;
-  /** Required. The parent for the instances are in the form of `projects/*\/patchJobs/*`. */
-  parent: string;
-  /** A pagination token returned from a previous call that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
 }
 export type PatchJobInstanceDetailsStateEnum =
   | "PATCH_STATE_UNSPECIFIED"
@@ -1373,32 +1378,32 @@ export type PatchJobInstanceDetailsStateEnum =
   | "SKIPPED";
 /** Patch details for a VM instance. For more information about reviewing VM instance details, see [Listing all VM instance details for a specific patch job](https://cloud.google.com/compute/docs/os-patch-management/manage-patch-jobs#list-instance-details). */
 export interface PatchJobInstanceDetails {
+  /** The unique identifier for the instance. This identifier is defined by the server. */
+  instanceSystemId?: string | undefined;
   /** Current state of instance patch. */
   state?: PatchJobInstanceDetailsStateEnum | undefined;
   /** The instance name in the form `projects/*\/zones/*\/instances/*` */
   name?: string | undefined;
   /** If the patch fails, this field provides the reason. */
   failureReason?: string | undefined;
-  /** The unique identifier for the instance. This identifier is defined by the server. */
-  instanceSystemId?: string | undefined;
   /** The number of times the agent that the agent attempts to apply the patch. */
   attemptCount?: string | undefined;
 }
 export type PatchJobInstanceDetailsList = Array<PatchJobInstanceDetails>;
 /** A response message for listing the instances details for a patch job. */
 export interface ListPatchJobInstanceDetailsResponse {
-  /** A pagination token that can be used to get the next page of results. */
-  nextPageToken?: string | undefined;
   /** A list of instance status. */
   patchJobInstanceDetails?: PatchJobInstanceDetailsList | undefined;
+  /** A pagination token that can be used to get the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListRevisionsProjectsLocationsOsPolicyAssignmentsRequest {
-  /** A pagination token returned from a previous call to `ListOSPolicyAssignmentRevisions` that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
-  /** Required. The name of the OS policy assignment to list revisions for. */
-  name: string;
   /** The maximum number of revisions to return. */
   pageSize?: number | undefined;
+  /** Required. The name of the OS policy assignment to list revisions for. */
+  name: string;
+  /** A pagination token returned from a previous call to `ListOSPolicyAssignmentRevisions` that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 /** A response message for listing all revisions for a OS policy assignment. */
 export interface ListOSPolicyAssignmentRevisionsResponse {
@@ -1411,20 +1416,20 @@ export interface PatchProjectsLocationsOsPolicyAssignmentsRequest extends Omit<
   OSPolicyAssignment,
   "name"
 > {
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
-  requestId?: string | undefined;
-  /** Optional. Field mask that controls which fields of the assignment should be updated. */
-  updateMask?: string | undefined;
-  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
-  name: string;
   /** Optional. If set to true, and the OS policy assignment is not found, a new OS policy assignment will be created. In this situation, `update_mask` is ignored. */
   allowMissing?: boolean | undefined;
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is only idempotent if a `request_id` is provided. */
+  requestId?: string | undefined;
+  /** Resource name. Format: `projects/{project_number}/locations/{location}/osPolicyAssignments/{os_policy_assignment_id}` This field is ignored when you create an OS policy assignment. */
+  name: string;
+  /** Optional. Field mask that controls which fields of the assignment should be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsPatchDeploymentsRequest extends Omit<PatchDeployment, "name"> {
-  /** Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment. */
-  name: string;
   /** Optional. Field mask that controls which fields of the patch deployment should be updated. */
   updateMask?: string | undefined;
+  /** Unique name for the patch deployment resource in a project. The patch deployment name is in the form: `projects/{project_id}/patchDeployments/{patch_deployment_id}`. This field is ignored when you create a new patch deployment. */
+  name: string;
 }
 /** A request message for pausing a patch deployment. */
 export type PausePatchDeploymentRequest = CancelOperationRequest;
@@ -1718,7 +1723,7 @@ export const getProjectsLocationsOsPolicyAssignments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetProjectsLocationsOsPolicyAssignmentsRequest>,
-  output: __S(1146, __c35, 26) as any as S.Schema<OSPolicyAssignment>,
+  output: __S(1148, __c35, 28) as any as S.Schema<OSPolicyAssignment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2094,13 +2099,13 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          instanceFilter: S.optional(__S(1057, __c33, 1)),
-          patchConfig: S.optional(__S(1067, __c33, 11)),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          rollout: S.optional(__S(1056, __c33, 0)),
+          rollout: S.optional(__S(1066, __c33, 10)),
           duration: S.optional(S.String),
           dryRun: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          instanceFilter: S.optional(__S(1067, __c33, 11)),
+          patchConfig: S.optional(__S(1065, __c33, 9)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutePatchJobRequest" });
     case 1:
@@ -2148,8 +2153,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://osconfig.googleapis.com/" }),
         ),
@@ -2161,118 +2166,118 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          summary: S.optional(S.String),
-          severity: S.optional(S.String),
-          patchName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InventoryZypperPatch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hotFixId: S.optional(S.String),
-          caption: S.optional(S.String),
-          description: S.optional(S.String),
-          installTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InventoryWindowsQuickFixEngineeringPackage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          kernelVersion: S.optional(S.String),
+          hostname: S.optional(S.String),
+          longName: S.optional(S.String),
+          shortName: S.optional(S.String),
+          osconfigAgentVersion: S.optional(S.String),
           architecture: S.optional(S.String),
+          kernelRelease: S.optional(S.String),
           version: S.optional(S.String),
-          packageName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryVersionedPackage" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          month: S.optional(S.Number),
-          day: S.optional(S.Number),
-          year: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Osconfig_Date" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          installDate: S.optional(__S(131, __c4, 3)),
-          publisher: S.optional(S.String),
-          displayVersion: S.optional(S.String),
-          helpLink: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InventoryWindowsApplication" });
-    case 5:
+      ).annotate({ identifier: "InventoryOsInfo" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "InventoryWindowsUpdatePackageWindowsUpdateCategory" });
+    case 2:
+      return S.Array(__S(129, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          updateId: S.optional(S.String),
+          description: S.optional(S.String),
+          kbArticleIds: S.optional(__S(992, __c31, 0)),
+          supportUrl: S.optional(S.String),
+          categories: S.optional(__S(130, __c4, 2)),
+          revisionNumber: S.optional(S.Number),
+          moreInfoUrls: S.optional(__S(992, __c31, 0)),
+          lastDeploymentChangeTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InventoryWindowsUpdatePackage" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          packageName: S.optional(S.String),
+          version: S.optional(S.String),
+          architecture: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InventoryVersionedPackage" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          installTime: S.optional(S.String),
+          caption: S.optional(S.String),
+          description: S.optional(S.String),
+          hotFixId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InventoryWindowsQuickFixEngineeringPackage" });
     case 6:
-      return S.Array(__S(133, __c4, 5));
+      return S.suspend(() =>
+        S.Struct({
+          patchName: S.optional(S.String),
+          category: S.optional(S.String),
+          summary: S.optional(S.String),
+          severity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InventoryZypperPatch" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          supportUrl: S.optional(S.String),
-          revisionNumber: S.optional(S.Number),
-          lastDeploymentChangeTime: S.optional(S.String),
-          moreInfoUrls: S.optional(__S(992, __c31, 0)),
-          title: S.optional(S.String),
-          kbArticleIds: S.optional(__S(992, __c31, 0)),
-          categories: S.optional(__S(134, __c4, 6)),
-          updateId: S.optional(S.String),
-          description: S.optional(S.String),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "InventoryWindowsUpdatePackage" });
+      ).annotate({ identifier: "Osconfig_Date" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          zypperPatch: S.optional(__S(128, __c4, 0)),
-          qfePackage: S.optional(__S(129, __c4, 1)),
-          zypperPackage: S.optional(__S(130, __c4, 2)),
-          windowsApplication: S.optional(__S(132, __c4, 4)),
-          yumPackage: S.optional(__S(130, __c4, 2)),
-          wuaPackage: S.optional(__S(135, __c4, 7)),
-          aptPackage: S.optional(__S(130, __c4, 2)),
-          cosPackage: S.optional(__S(130, __c4, 2)),
-          googetPackage: S.optional(__S(130, __c4, 2)),
+          displayName: S.optional(S.String),
+          publisher: S.optional(S.String),
+          helpLink: S.optional(S.String),
+          installDate: S.optional(__S(135, __c4, 7)),
+          displayVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventorySoftwarePackage" });
+      ).annotate({ identifier: "InventoryWindowsApplication" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          installedPackage: S.optional(__S(136, __c4, 8)),
-          type: S.optional(S.String),
-          id: S.optional(S.String),
-          availablePackage: S.optional(__S(136, __c4, 8)),
-          createTime: S.optional(S.String),
-          originType: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          wuaPackage: S.optional(__S(131, __c4, 3)),
+          zypperPackage: S.optional(__S(132, __c4, 4)),
+          qfePackage: S.optional(__S(133, __c4, 5)),
+          zypperPatch: S.optional(__S(134, __c4, 6)),
+          cosPackage: S.optional(__S(132, __c4, 4)),
+          windowsApplication: S.optional(__S(136, __c4, 8)),
+          aptPackage: S.optional(__S(132, __c4, 4)),
+          googetPackage: S.optional(__S(132, __c4, 4)),
+          yumPackage: S.optional(__S(132, __c4, 4)),
         }),
-      ).annotate({ identifier: "InventoryItem" });
+      ).annotate({ identifier: "InventorySoftwarePackage" });
     case 10:
-      return S.Record(S.String, __S(137, __c4, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          kernelVersion: S.optional(S.String),
-          version: S.optional(S.String),
-          osconfigAgentVersion: S.optional(S.String),
-          architecture: S.optional(S.String),
-          kernelRelease: S.optional(S.String),
-          hostname: S.optional(S.String),
-          longName: S.optional(S.String),
-          shortName: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          availablePackage: S.optional(__S(137, __c4, 9)),
+          type: S.optional(S.String),
+          installedPackage: S.optional(__S(137, __c4, 9)),
+          id: S.optional(S.String),
+          originType: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryOsInfo" });
+      ).annotate({ identifier: "InventoryItem" });
+    case 11:
+      return S.Record(S.String, __S(138, __c4, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(138, __c4, 10)),
-          osInfo: S.optional(__S(139, __c4, 11)),
-          name: S.optional(S.String),
+          osInfo: S.optional(__S(128, __c4, 0)),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          items: S.optional(__S(139, __c4, 11)),
         }),
       ).annotate({ identifier: "Inventory" });
   }
@@ -2294,32 +2299,32 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          errorMessage: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep",
+      });
+    case 1:
+      return S.Array(__S(192, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           enforcementOutput: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceExecResourceOutput",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceComplianceOSPolicyResourceConfigStep",
-      });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          configSteps: S.optional(__S(193, __c6, 1)),
+          execResourceOutput: S.optional(__S(194, __c6, 2)),
+          osPolicyResourceId: S.optional(S.String),
           complianceState: S.optional(S.String),
           complianceStateReason: S.optional(S.String),
-          osPolicyResourceId: S.optional(S.String),
-          execResourceOutput: S.optional(__S(192, __c6, 0)),
-          configSteps: S.optional(__S(194, __c6, 2)),
         }),
       ).annotate({
         identifier: "OSPolicyAssignmentReportOSPolicyComplianceOSPolicyResourceCompliance",
@@ -2329,10 +2334,10 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          osPolicyResourceCompliances: S.optional(__S(196, __c6, 4)),
-          complianceState: S.optional(S.String),
           osPolicyId: S.optional(S.String),
+          osPolicyResourceCompliances: S.optional(__S(196, __c6, 4)),
           complianceStateReason: S.optional(S.String),
+          complianceState: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyAssignmentReportOSPolicyCompliance" });
     case 6:
@@ -2340,12 +2345,12 @@ function __c6(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          osPolicyCompliances: S.optional(__S(198, __c6, 6)),
           name: S.optional(S.String),
-          lastRunId: S.optional(S.String),
-          updateTime: S.optional(S.String),
           instance: S.optional(S.String),
+          osPolicyCompliances: S.optional(__S(198, __c6, 6)),
+          updateTime: S.optional(S.String),
           osPolicyAssignment: S.optional(S.String),
+          lastRunId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyAssignmentReport" });
   }
@@ -2367,46 +2372,46 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          impactScore: S.optional(S.Number),
-          scope: S.optional(S.String),
-          availabilityImpact: S.optional(S.String),
-          userInteraction: S.optional(S.String),
-          exploitabilityScore: S.optional(S.Number),
-          confidentialityImpact: S.optional(S.String),
-          baseScore: S.optional(S.Number),
-          attackComplexity: S.optional(S.String),
-          privilegesRequired: S.optional(S.String),
-          integrityImpact: S.optional(S.String),
-          attackVector: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CVSSv3" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.String),
           url: S.optional(S.String),
+          source: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerabilityDetailsReference" });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
     case 2:
-      return S.Array(__S(257, __c8, 1));
+      return S.suspend(() =>
+        S.Struct({
+          exploitabilityScore: S.optional(S.Number),
+          availabilityImpact: S.optional(S.String),
+          integrityImpact: S.optional(S.String),
+          attackComplexity: S.optional(S.String),
+          privilegesRequired: S.optional(S.String),
+          attackVector: S.optional(S.String),
+          scope: S.optional(S.String),
+          userInteraction: S.optional(S.String),
+          baseScore: S.optional(S.Number),
+          confidentialityImpact: S.optional(S.String),
+          impactScore: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CVSSv3" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cve: S.optional(S.String),
-          cvssV3: S.optional(__S(256, __c8, 0)),
+          references: S.optional(__S(257, __c8, 1)),
           cvssV2Score: S.optional(S.Number),
-          severity: S.optional(S.String),
+          cve: S.optional(S.String),
           description: S.optional(S.String),
-          references: S.optional(__S(258, __c8, 2)),
+          severity: S.optional(S.String),
+          cvssV3: S.optional(__S(258, __c8, 2)),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerabilityDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          installedInventoryItemId: S.optional(S.String),
-          availableInventoryItemId: S.optional(S.String),
           upstreamFix: S.optional(S.String),
           fixedCpeUri: S.optional(S.String),
+          installedInventoryItemId: S.optional(S.String),
+          availableInventoryItemId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerabilityItem" });
     case 5:
@@ -2414,12 +2419,12 @@ function __c8(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(259, __c8, 3)),
+          createTime: S.optional(S.String),
           installedInventoryItemIds: S.optional(__S(992, __c31, 0)),
           availableInventoryItemIds: S.optional(__S(992, __c31, 0)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          details: S.optional(__S(259, __c8, 3)),
           items: S.optional(__S(261, __c8, 5)),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReportVulnerability" });
     case 7:
@@ -2427,9 +2432,9 @@ function __c8(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           highestUpgradableCveSeverity: S.optional(S.String),
           vulnerabilities: S.optional(__S(263, __c8, 7)),
-          name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VulnerabilityReport" });
@@ -2488,9 +2493,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2518,9 +2523,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2545,10 +2550,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2562,8 +2567,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vulnerabilityReports: S.optional(__S(481, __c15, 1)),
           nextPageToken: S.optional(S.String),
+          vulnerabilityReports: S.optional(__S(481, __c15, 1)),
         }),
       ).annotate({ identifier: "ListVulnerabilityReportsResponse" });
   }
@@ -2573,8 +2578,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2589,7 +2594,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1146, __c35, 26));
+      return S.Array(__S(1148, __c35, 28));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2604,9 +2609,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2631,10 +2636,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2648,8 +2653,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           patchJobs: S.optional(__S(609, __c19, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPatchJobsResponse" });
   }
@@ -2659,10 +2664,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2674,10 +2679,10 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          instanceSystemId: S.optional(S.String),
           state: S.optional(S.String),
           name: S.optional(S.String),
           failureReason: S.optional(S.String),
-          instanceSystemId: S.optional(S.String),
           attemptCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "PatchJobInstanceDetails" });
@@ -2686,8 +2691,8 @@ function __c20(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           patchJobInstanceDetails: S.optional(__S(642, __c20, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPatchJobInstanceDetailsResponse" });
   }
@@ -2697,9 +2702,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2715,12 +2720,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1146, __c35, 26),
+          __S(1148, __c35, 28),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2739,8 +2744,8 @@ function __c23(j: number): any {
         S.Extend(
           __S(1223, __c38, 7),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2851,42 +2856,42 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timedOutInstanceCount: S.optional(S.String),
-          notifiedInstanceCount: S.optional(S.String),
-          inactiveInstanceCount: S.optional(S.String),
-          noAgentDetectedInstanceCount: S.optional(S.String),
           ackedInstanceCount: S.optional(S.String),
-          rebootingInstanceCount: S.optional(S.String),
-          skippedInstanceCount: S.optional(S.String),
-          succeededInstanceCount: S.optional(S.String),
-          succeededRebootRequiredInstanceCount: S.optional(S.String),
           pendingInstanceCount: S.optional(S.String),
-          applyingPatchesInstanceCount: S.optional(S.String),
+          notifiedInstanceCount: S.optional(S.String),
+          startedInstanceCount: S.optional(S.String),
+          succeededRebootRequiredInstanceCount: S.optional(S.String),
+          rebootingInstanceCount: S.optional(S.String),
+          noAgentDetectedInstanceCount: S.optional(S.String),
+          timedOutInstanceCount: S.optional(S.String),
+          skippedInstanceCount: S.optional(S.String),
+          failedInstanceCount: S.optional(S.String),
+          prePatchStepInstanceCount: S.optional(S.String),
           postPatchStepInstanceCount: S.optional(S.String),
           downloadingPatchesInstanceCount: S.optional(S.String),
-          startedInstanceCount: S.optional(S.String),
-          prePatchStepInstanceCount: S.optional(S.String),
-          failedInstanceCount: S.optional(S.String),
+          succeededInstanceCount: S.optional(S.String),
+          applyingPatchesInstanceCount: S.optional(S.String),
+          inactiveInstanceCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "PatchJobInstanceDetailsSummary" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dryRun: S.optional(S.Boolean),
-          rollout: S.optional(__S(1056, __c33, 0)),
-          instanceFilter: S.optional(__S(1057, __c33, 1)),
-          patchConfig: S.optional(__S(1067, __c33, 11)),
-          duration: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          percentComplete: S.optional(S.Number),
-          errorMessage: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
           patchDeployment: S.optional(S.String),
-          instanceDetailsSummary: S.optional(__S(960, __c30, 0)),
+          patchConfig: S.optional(__S(1065, __c33, 9)),
+          rollout: S.optional(__S(1066, __c33, 10)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
           displayName: S.optional(S.String),
-          description: S.optional(S.String),
+          dryRun: S.optional(S.Boolean),
+          duration: S.optional(S.String),
           createTime: S.optional(S.String),
+          percentComplete: S.optional(S.Number),
+          instanceFilter: S.optional(__S(1067, __c33, 11)),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          instanceDetailsSummary: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "PatchJob" });
   }
@@ -2923,50 +2928,26 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          disruptionBudget: S.optional(__S(1024, __c32, 0)),
+          security: S.optional(S.Boolean),
+          minimal: S.optional(S.Boolean),
+          excludes: S.optional(__S(992, __c31, 0)),
+          exclusivePackages: S.optional(__S(992, __c31, 0)),
         }),
-      ).annotate({ identifier: "PatchRollout" });
+      ).annotate({ identifier: "YumSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(992, __c31, 0)),
-          instanceNamePrefixes: S.optional(__S(992, __c31, 0)),
-          zones: S.optional(__S(992, __c31, 0)),
-          groupLabels: S.optional(__S(1027, __c32, 3)),
-          all: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PatchInstanceFilter" });
-    case 2:
-      return S.Array(S.String);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           excludes: S.optional(__S(992, __c31, 0)),
-          exclusivePatches: S.optional(__S(992, __c31, 0)),
-          classifications: S.optional(__S(1058, __c33, 2)),
-        }),
-      ).annotate({ identifier: "WindowsUpdateSettings" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          excludes: S.optional(__S(992, __c31, 0)),
-          exclusivePackages: S.optional(__S(992, __c31, 0)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AptSettings" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           withOptional: S.optional(S.Boolean),
-          exclusivePatches: S.optional(__S(992, __c31, 0)),
-          excludes: S.optional(__S(992, __c31, 0)),
-          categories: S.optional(__S(992, __c31, 0)),
           severities: S.optional(__S(992, __c31, 0)),
+          categories: S.optional(__S(992, __c31, 0)),
+          exclusivePatches: S.optional(__S(992, __c31, 0)),
           withUpdate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ZypperSettings" });
-    case 6:
+    case 2:
+      return S.Array(S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.String),
@@ -2974,48 +2955,72 @@ function __c33(j: number): any {
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsObject" });
-    case 7:
-      return S.Array(S.Number);
-    case 8:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           interpreter: S.optional(S.String),
-          gcsObject: S.optional(__S(1062, __c33, 6)),
-          allowedSuccessCodes: S.optional(__S(1063, __c33, 7)),
+          allowedSuccessCodes: S.optional(__S(1058, __c33, 2)),
           localPath: S.optional(S.String),
+          gcsObject: S.optional(__S(1059, __c33, 3)),
         }),
       ).annotate({ identifier: "ExecStepConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          windowsExecStepConfig: S.optional(__S(1060, __c33, 4)),
+          linuxExecStepConfig: S.optional(__S(1060, __c33, 4)),
+        }),
+      ).annotate({ identifier: "ExecStep" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          excludes: S.optional(__S(992, __c31, 0)),
+          exclusivePackages: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "AptSettings" });
+    case 7:
+      return S.Array(S.String);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          excludes: S.optional(__S(992, __c31, 0)),
+          exclusivePatches: S.optional(__S(992, __c31, 0)),
+          classifications: S.optional(__S(1063, __c33, 7)),
+        }),
+      ).annotate({ identifier: "WindowsUpdateSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          linuxExecStepConfig: S.optional(__S(1064, __c33, 8)),
-          windowsExecStepConfig: S.optional(__S(1064, __c33, 8)),
+          rebootConfig: S.optional(S.String),
+          yum: S.optional(__S(1056, __c33, 0)),
+          zypper: S.optional(__S(1057, __c33, 1)),
+          postStep: S.optional(__S(1061, __c33, 5)),
+          skipUnpatchableVms: S.optional(S.Boolean),
+          goo: S.optional(__S(896, __c28, 0)),
+          preStep: S.optional(__S(1061, __c33, 5)),
+          apt: S.optional(__S(1062, __c33, 6)),
+          windowsUpdate: S.optional(__S(1064, __c33, 8)),
+          migInstancesAllowed: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ExecStep" });
+      ).annotate({ identifier: "PatchConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          minimal: S.optional(S.Boolean),
-          excludes: S.optional(__S(992, __c31, 0)),
-          security: S.optional(S.Boolean),
-          exclusivePackages: S.optional(__S(992, __c31, 0)),
+          mode: S.optional(S.String),
+          disruptionBudget: S.optional(__S(1024, __c32, 0)),
         }),
-      ).annotate({ identifier: "YumSettings" });
+      ).annotate({ identifier: "PatchRollout" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          windowsUpdate: S.optional(__S(1059, __c33, 3)),
-          rebootConfig: S.optional(S.String),
-          apt: S.optional(__S(1060, __c33, 4)),
-          zypper: S.optional(__S(1061, __c33, 5)),
-          goo: S.optional(__S(896, __c28, 0)),
-          migInstancesAllowed: S.optional(S.Boolean),
-          postStep: S.optional(__S(1065, __c33, 9)),
-          skipUnpatchableVms: S.optional(S.Boolean),
-          yum: S.optional(__S(1066, __c33, 10)),
-          preStep: S.optional(__S(1065, __c33, 9)),
+          instances: S.optional(__S(992, __c31, 0)),
+          all: S.optional(S.Boolean),
+          groupLabels: S.optional(__S(1027, __c32, 3)),
+          zones: S.optional(__S(992, __c31, 0)),
+          instanceNamePrefixes: S.optional(__S(992, __c31, 0)),
         }),
-      ).annotate({ identifier: "PatchConfig" });
+      ).annotate({ identifier: "PatchInstanceFilter" });
   }
 }
 function __c34(j: number): any {
@@ -3023,11 +3028,11 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1146, __c35, 26),
+          __S(1148, __c35, 28),
           S.Struct({
-            osPolicyAssignmentId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            osPolicyAssignmentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3044,8 +3049,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minWaitDuration: S.optional(S.String),
           disruptionBudget: S.optional(__S(1024, __c32, 0)),
+          minWaitDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "OSPolicyAssignmentRollout" });
     case 1:
@@ -3054,18 +3059,16 @@ function __c35(j: number): any {
           osShortName: S.optional(S.String),
           osVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilterInventory" });
+      ).annotate({ identifier: "OSPolicyInventoryFilter" });
     case 2:
       return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inclusionLabels: S.optional(__S(1027, __c32, 3)),
-          inventories: S.optional(__S(1122, __c35, 2)),
-          exclusionLabels: S.optional(__S(1027, __c32, 3)),
-          all: S.optional(S.Boolean),
+          uri: S.optional(S.String),
+          sha256Checksum: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
+      ).annotate({ identifier: "OSPolicyResourceFileRemote" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3077,179 +3080,190 @@ function __c35(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sha256Checksum: S.optional(S.String),
-          uri: S.optional(S.String),
+          remote: S.optional(__S(1123, __c35, 3)),
+          localPath: S.optional(S.String),
+          gcs: S.optional(__S(1124, __c35, 4)),
+          allowInsecure: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OSPolicyResourceFileRemote" });
+      ).annotate({ identifier: "OSPolicyResourceFile" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          gcs: S.optional(__S(1124, __c35, 4)),
-          remote: S.optional(__S(1125, __c35, 5)),
-          allowInsecure: S.optional(S.Boolean),
-          localPath: S.optional(S.String),
+          interpreter: S.optional(S.String),
+          script: S.optional(S.String),
+          args: S.optional(__S(992, __c31, 0)),
+          outputFilePath: S.optional(S.String),
+          file: S.optional(__S(1125, __c35, 5)),
         }),
-      ).annotate({ identifier: "OSPolicyResourceFile" });
+      ).annotate({ identifier: "OSPolicyResourceExecResourceExec" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(1126, __c35, 6)),
-          pullDeps: S.optional(S.Boolean),
+          enforce: S.optional(__S(1126, __c35, 6)),
+          validate: S.optional(__S(1126, __c35, 6)),
         }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceDeb" });
+      ).annotate({ identifier: "OSPolicyResourceExecResource" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          permissions: S.optional(S.String),
+          content: S.optional(S.String),
+          file: S.optional(__S(1125, __c35, 5)),
+          path: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceZypper" });
+      ).annotate({ identifier: "OSPolicyResourceFileResource" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          source: S.optional(__S(1125, __c35, 5)),
           pullDeps: S.optional(S.Boolean),
-          source: S.optional(__S(1126, __c35, 6)),
         }),
       ).annotate({ identifier: "OSPolicyResourcePackageResourceRPM" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(1126, __c35, 6)),
-          properties: S.optional(__S(992, __c31, 0)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OSPolicyResourcePackageResourceMSI" });
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceZypper" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          deb: S.optional(__S(1127, __c35, 7)),
-          zypper: S.optional(__S(1128, __c35, 8)),
+          pullDeps: S.optional(S.Boolean),
+          source: S.optional(__S(1125, __c35, 5)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceDeb" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          properties: S.optional(__S(992, __c31, 0)),
+          source: S.optional(__S(1125, __c35, 5)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourcePackageResourceMSI" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           desiredState: S.optional(S.String),
-          apt: S.optional(__S(1128, __c35, 8)),
-          yum: S.optional(__S(1128, __c35, 8)),
           rpm: S.optional(__S(1129, __c35, 9)),
-          googet: S.optional(__S(1128, __c35, 8)),
-          msi: S.optional(__S(1130, __c35, 10)),
+          zypper: S.optional(__S(1130, __c35, 10)),
+          deb: S.optional(__S(1131, __c35, 11)),
+          yum: S.optional(__S(1130, __c35, 10)),
+          msi: S.optional(__S(1132, __c35, 12)),
+          apt: S.optional(__S(1130, __c35, 10)),
+          googet: S.optional(__S(1130, __c35, 10)),
         }),
       ).annotate({ identifier: "OSPolicyResourcePackageResource" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           displayName: S.optional(S.String),
+          baseUrl: S.optional(S.String),
+          gpgKeys: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceYumRepository" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceGooRepository" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          archiveType: S.optional(S.String),
+          distribution: S.optional(S.String),
+          uri: S.optional(S.String),
+          gpgKey: S.optional(S.String),
+          components: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceAptRepository" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          id: S.optional(S.String),
           baseUrl: S.optional(S.String),
           gpgKeys: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "OSPolicyResourceRepositoryResourceZypperRepository" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceGooRepository" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          gpgKey: S.optional(S.String),
-          distribution: S.optional(S.String),
-          archiveType: S.optional(S.String),
-          uri: S.optional(S.String),
-          components: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceAptRepository" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          baseUrl: S.optional(S.String),
-          gpgKeys: S.optional(__S(992, __c31, 0)),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResourceYumRepository" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          zypper: S.optional(__S(1132, __c35, 12)),
-          goo: S.optional(__S(1133, __c35, 13)),
-          apt: S.optional(__S(1134, __c35, 14)),
-          yum: S.optional(__S(1135, __c35, 15)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceRepositoryResource" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          file: S.optional(__S(1126, __c35, 6)),
-          outputFilePath: S.optional(S.String),
-          script: S.optional(S.String),
-          interpreter: S.optional(S.String),
-          args: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceExecResourceExec" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          validate: S.optional(__S(1137, __c35, 17)),
-          enforce: S.optional(__S(1137, __c35, 17)),
+          yum: S.optional(__S(1134, __c35, 14)),
+          goo: S.optional(__S(1135, __c35, 15)),
+          apt: S.optional(__S(1136, __c35, 16)),
+          zypper: S.optional(__S(1137, __c35, 17)),
         }),
-      ).annotate({ identifier: "OSPolicyResourceExecResource" });
+      ).annotate({ identifier: "OSPolicyResourceRepositoryResource" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          file: S.optional(__S(1126, __c35, 6)),
-          path: S.optional(S.String),
-          permissions: S.optional(S.String),
-          content: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OSPolicyResourceFileResource" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          pkg: S.optional(__S(1131, __c35, 11)),
-          repository: S.optional(__S(1136, __c35, 16)),
+          exec: S.optional(__S(1127, __c35, 7)),
           id: S.optional(S.String),
-          exec: S.optional(__S(1138, __c35, 18)),
-          file: S.optional(__S(1139, __c35, 19)),
+          file: S.optional(__S(1128, __c35, 8)),
+          pkg: S.optional(__S(1133, __c35, 13)),
+          repository: S.optional(__S(1138, __c35, 18)),
         }),
       ).annotate({ identifier: "OSPolicyResource" });
+    case 20:
+      return S.Array(__S(1139, __c35, 19));
     case 21:
-      return S.Array(__S(1140, __c35, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(1141, __c35, 21)),
           inventoryFilters: S.optional(__S(1122, __c35, 2)),
+          resources: S.optional(__S(1140, __c35, 20)),
         }),
       ).annotate({ identifier: "OSPolicyResourceGroup" });
+    case 22:
+      return S.Array(__S(1141, __c35, 21));
     case 23:
-      return S.Array(__S(1142, __c35, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
-          resourceGroups: S.optional(__S(1143, __c35, 23)),
-          allowNoResourceGroupMatch: S.optional(S.Boolean),
           id: S.optional(S.String),
-          description: S.optional(S.String),
           mode: S.optional(S.String),
+          description: S.optional(S.String),
+          resourceGroups: S.optional(__S(1142, __c35, 22)),
+          allowNoResourceGroupMatch: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OSPolicy" });
+    case 24:
+      return S.Array(__S(1143, __c35, 23));
     case 25:
-      return S.Array(__S(1144, __c35, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
+          osVersion: S.optional(S.String),
+          osShortName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilterInventory" });
+    case 26:
+      return S.Array(__S(1145, __c35, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.Boolean),
+          inventories: S.optional(__S(1146, __c35, 26)),
+          exclusionLabels: S.optional(__S(1027, __c32, 3)),
+          inclusionLabels: S.optional(__S(1027, __c32, 3)),
+        }),
+      ).annotate({ identifier: "OSPolicyAssignmentInstanceFilter" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          description: S.optional(S.String),
           rollout: S.optional(__S(1120, __c35, 0)),
           deleted: S.optional(S.Boolean),
-          instanceFilter: S.optional(__S(1123, __c35, 3)),
-          reconciling: S.optional(S.Boolean),
-          rolloutState: S.optional(S.String),
-          revisionCreateTime: S.optional(S.String),
-          baseline: S.optional(S.Boolean),
-          uid: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
           revisionId: S.optional(S.String),
-          osPolicies: S.optional(__S(1145, __c35, 25)),
+          osPolicies: S.optional(__S(1144, __c35, 24)),
+          rolloutState: S.optional(S.String),
+          baseline: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          revisionCreateTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          instanceFilter: S.optional(__S(1147, __c35, 27)),
         }),
       ).annotate({ identifier: "OSPolicyAssignment" });
   }
@@ -3263,9 +3277,9 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(1153, __c36, 1)),
           message: S.optional(S.String),
           code: S.optional(S.Number),
-          details: S.optional(__S(1153, __c36, 1)),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
@@ -3273,9 +3287,9 @@ function __c36(j: number): any {
         S.Struct({
           error: S.optional(__S(1154, __c36, 2)),
           metadata: S.optional(__S(1152, __c36, 0)),
-          response: S.optional(__S(1152, __c36, 0)),
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          response: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3287,8 +3301,8 @@ function __c37(j: number): any {
         S.Extend(
           __S(1223, __c38, 7),
           S.Struct({
-            patchDeploymentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            patchDeploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3305,75 +3319,75 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dayOfWeek: S.optional(S.String),
+          executeTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WeeklySchedule" });
+      ).annotate({ identifier: "OneTimeSchedule" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minutes: S.optional(S.Number),
-          nanos: S.optional(S.Number),
           hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
           seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           dayOfWeek: S.optional(S.String),
-          dayOffset: S.optional(S.Number),
-          weekOrdinal: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WeekDayOfMonth" });
+      ).annotate({ identifier: "WeeklySchedule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          weekDayOfMonth: S.optional(__S(1218, __c38, 2)),
+          dayOffset: S.optional(S.Number),
+          weekOrdinal: S.optional(S.Number),
+          dayOfWeek: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WeekDayOfMonth" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           monthDay: S.optional(S.Number),
+          weekDayOfMonth: S.optional(__S(1219, __c38, 3)),
         }),
       ).annotate({ identifier: "MonthlySchedule" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeZone" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          nextExecuteTime: S.optional(S.String),
-          weekly: S.optional(__S(1216, __c38, 0)),
-          timeOfDay: S.optional(__S(1217, __c38, 1)),
-          startTime: S.optional(S.String),
-          frequency: S.optional(S.String),
-          monthly: S.optional(__S(1219, __c38, 3)),
-          timeZone: S.optional(__S(1220, __c38, 4)),
-          endTime: S.optional(S.String),
-          lastExecuteTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RecurringSchedule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          executeTime: S.optional(S.String),
+          timeOfDay: S.optional(__S(1217, __c38, 1)),
+          startTime: S.optional(S.String),
+          weekly: S.optional(__S(1218, __c38, 2)),
+          endTime: S.optional(S.String),
+          monthly: S.optional(__S(1220, __c38, 4)),
+          nextExecuteTime: S.optional(S.String),
+          lastExecuteTime: S.optional(S.String),
+          frequency: S.optional(S.String),
+          timeZone: S.optional(__S(1221, __c38, 5)),
         }),
-      ).annotate({ identifier: "OneTimeSchedule" });
+      ).annotate({ identifier: "RecurringSchedule" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          patchConfig: S.optional(__S(1067, __c33, 11)),
-          instanceFilter: S.optional(__S(1057, __c33, 1)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          recurringSchedule: S.optional(__S(1221, __c38, 5)),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          oneTimeSchedule: S.optional(__S(1222, __c38, 6)),
+          instanceFilter: S.optional(__S(1067, __c33, 11)),
           duration: S.optional(S.String),
-          rollout: S.optional(__S(1056, __c33, 0)),
+          patchConfig: S.optional(__S(1065, __c33, 9)),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
           lastExecuteTime: S.optional(S.String),
+          oneTimeSchedule: S.optional(__S(1216, __c38, 0)),
+          description: S.optional(S.String),
+          recurringSchedule: S.optional(__S(1222, __c38, 6)),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          rollout: S.optional(__S(1066, __c33, 10)),
         }),
       ).annotate({ identifier: "PatchDeployment" });
   }

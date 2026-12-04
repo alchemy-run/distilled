@@ -3420,6 +3420,8 @@ export interface RulesCreateResultRulesetRulesItemSetConfigurationRuleActionPara
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -5754,6 +5756,8 @@ export interface CreateRequestRulesItemSetConfigRuleActionParameters {
   contentConverter?: boolean | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -8115,6 +8119,8 @@ export interface CreateResultRulesetRulesItemSetConfigurationRuleActionParameter
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -10595,6 +10601,8 @@ export interface RulesDeleteResultRulesetRulesItemSetConfigurationRuleActionPara
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -13047,6 +13055,8 @@ export interface PhasesGetResponseRulesItemSetConfigurationRuleActionParameters 
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -15516,6 +15526,8 @@ export interface PhasesVersionsGetResponseRulesItemSetConfigurationRuleActionPar
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -17895,6 +17907,8 @@ export interface GetResponseRulesItemSetConfigurationRuleActionParameters {
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -20299,6 +20313,8 @@ export interface VersionsGetResponseRulesItemSetConfigurationRuleActionParameter
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -23859,6 +23875,8 @@ export interface RulesEditResultRulesetRulesItemSetConfigurationRuleActionParame
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -26113,6 +26131,8 @@ export interface PhasesUpdateRequestRulesItemSetConfigRuleActionParameters {
   contentConverter?: boolean | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -28541,6 +28561,8 @@ export interface PhasesUpdateResultRulesetRulesItemSetConfigurationRuleActionPar
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -30816,6 +30838,8 @@ export interface UpdateRequestRulesItemSetConfigRuleActionParameters {
   contentConverter?: boolean | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
@@ -33179,6 +33203,8 @@ export interface UpdateResultRulesetRulesItemSetConfigurationRuleActionParameter
   contentConverter?: boolean | null | undefined;
   /** Cloudflare Apps are deprected. */
   disableApps?: boolean | null | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | null | undefined;
   /** Whether to disable Pay Per Crawl. */
   disablePayPerCrawl?: boolean | null | undefined;
   /** Whether to disable Real User Monitoring (RUM). */
