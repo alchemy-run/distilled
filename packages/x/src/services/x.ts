@@ -4526,7 +4526,7 @@ export interface GetBroadcastChatResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetBroadcastChatResponse {
-  data: GetBroadcastChatResponseDataList;
+  data?: GetBroadcastChatResponseDataList | undefined;
   errors?: GetBroadcastChatResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -4787,7 +4787,7 @@ export interface GetChatConversationEventsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetChatConversationEventsResponse {
-  data: GetChatConversationEventsResponseDataList;
+  data?: GetChatConversationEventsResponseDataList | undefined;
   errors?: GetChatConversationEventsResponseErrorsList | undefined;
   meta?: GetChatConversationEventsResponseMeta | undefined;
 }
@@ -4814,7 +4814,7 @@ export type GetChatConversationPinnedMessagesResponseDataList = Array<ChatPinned
 export type GetChatConversationPinnedMessagesResponseErrorsList = Array<Problem>;
 export type GetChatConversationPinnedMessagesResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetChatConversationPinnedMessagesResponse {
-  data: GetChatConversationPinnedMessagesResponseDataList;
+  data?: GetChatConversationPinnedMessagesResponseDataList | undefined;
   errors?: GetChatConversationPinnedMessagesResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -4923,7 +4923,7 @@ export interface GetChatConversationsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetChatConversationsResponse {
-  data: GetChatConversationsResponseDataList;
+  data?: GetChatConversationsResponseDataList | undefined;
   errors?: GetChatConversationsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetChatConversationsResponseMeta | undefined;
@@ -5026,7 +5026,7 @@ export interface GetChatGroupAdminRequestsResponseMeta {
   total_count?: number | undefined;
 }
 export interface GetChatGroupAdminRequestsResponse {
-  data: GetChatGroupAdminRequestsResponseDataList;
+  data?: GetChatGroupAdminRequestsResponseDataList | undefined;
   errors?: GetChatGroupAdminRequestsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetChatGroupAdminRequestsResponseMeta | undefined;
@@ -5169,7 +5169,7 @@ export type GetChatMessageRequestsResponseDataList = Array<ChatMessageRequest>;
 export type GetChatMessageRequestsResponseErrorsList = Array<Problem>;
 export type GetChatMessageRequestsResponseMeta = GetChatGroupAdminRequestsResponseMeta;
 export interface GetChatMessageRequestsResponse {
-  data: GetChatMessageRequestsResponseDataList;
+  data?: GetChatMessageRequestsResponseDataList | undefined;
   errors?: GetChatMessageRequestsResponseErrorsList | undefined;
   meta?: GetChatGroupAdminRequestsResponseMeta | undefined;
 }
@@ -5331,7 +5331,7 @@ export type GetChatMutedUsersResponseDataList = Array<BroadcastChatMute>;
 export type GetChatMutedUsersResponseErrorsList = Array<Problem>;
 export type GetChatMutedUsersResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetChatMutedUsersResponse {
-  data: GetChatMutedUsersResponseDataList;
+  data?: GetChatMutedUsersResponseDataList | undefined;
   errors?: GetChatMutedUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -5523,7 +5523,7 @@ export type GetConnectionHistoryResponseDataList = Array<Connection>;
 export type GetConnectionHistoryResponseErrorsList = Array<Problem>;
 export type GetConnectionHistoryResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetConnectionHistoryResponse {
-  data: GetConnectionHistoryResponseDataList;
+  data?: GetConnectionHistoryResponseDataList | undefined;
   errors?: GetConnectionHistoryResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -5742,7 +5742,7 @@ export interface GetDirectMessagesEventsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetDirectMessagesEventsResponse {
-  data: GetDirectMessagesEventsResponseDataList;
+  data?: GetDirectMessagesEventsResponseDataList | undefined;
   errors?: GetDirectMessagesEventsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -5885,7 +5885,7 @@ export type GetDirectMessagesEventsByConversationIdResponseErrorsList = Array<Pr
 export type GetDirectMessagesEventsByConversationIdResponseMeta =
   GetDirectMessagesEventsResponseMeta;
 export interface GetDirectMessagesEventsByConversationIdResponse {
-  data: GetDirectMessagesEventsByConversationIdResponseDataList;
+  data?: GetDirectMessagesEventsByConversationIdResponseDataList | undefined;
   errors?: GetDirectMessagesEventsByConversationIdResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6156,7 +6156,7 @@ export type GetDirectMessagesEventsByParticipantIdResponseErrorsList = Array<Pro
 export type GetDirectMessagesEventsByParticipantIdResponseMeta =
   GetDirectMessagesEventsResponseMeta;
 export interface GetDirectMessagesEventsByParticipantIdResponse {
-  data: GetDirectMessagesEventsByParticipantIdResponseDataList;
+  data?: GetDirectMessagesEventsByParticipantIdResponseDataList | undefined;
   errors?: GetDirectMessagesEventsByParticipantIdResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6327,7 +6327,7 @@ export type GetListsFollowersResponseDataList = Array<User>;
 export type GetListsFollowersResponseErrorsList = Array<Problem>;
 export type GetListsFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsFollowersResponse {
-  data: GetListsFollowersResponseDataList;
+  data?: GetListsFollowersResponseDataList | undefined;
   errors?: GetListsFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6424,7 +6424,7 @@ export type GetListsMembersResponseDataList = Array<User>;
 export type GetListsMembersResponseErrorsList = Array<Problem>;
 export type GetListsMembersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsMembersResponse {
-  data: GetListsMembersResponseDataList;
+  data?: GetListsMembersResponseDataList | undefined;
   errors?: GetListsMembersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6578,7 +6578,7 @@ export type GetListsPostsResponseDataList = Array<Post>;
 export type GetListsPostsResponseErrorsList = Array<Problem>;
 export type GetListsPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsPostsResponse {
-  data: GetListsPostsResponseDataList;
+  data?: GetListsPostsResponseDataList | undefined;
   errors?: GetListsPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6920,7 +6920,7 @@ export type GetPostDraftsResponseDataList = Array<GetPostDraftsResponseData>;
 export type GetPostDraftsResponseErrorsList = Array<Problem>;
 export type GetPostDraftsResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetPostDraftsResponse {
-  data: GetPostDraftsResponseDataList;
+  data?: GetPostDraftsResponseDataList | undefined;
   errors?: GetPostDraftsResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -7354,7 +7354,7 @@ export interface GetPostsCountsAllResponseMeta {
   total_post_count?: number | undefined;
 }
 export interface GetPostsCountsAllResponse {
-  data: GetPostsCountsAllResponseDataList;
+  data?: GetPostsCountsAllResponseDataList | undefined;
   errors?: GetPostsCountsAllResponseErrorsList | undefined;
   meta?: GetPostsCountsAllResponseMeta | undefined;
 }
@@ -7378,7 +7378,7 @@ export type GetPostsCountsRecentResponseDataList = Array<GetPostsCountsAllRespon
 export type GetPostsCountsRecentResponseErrorsList = Array<Problem>;
 export type GetPostsCountsRecentResponseMeta = GetPostsCountsAllResponseMeta;
 export interface GetPostsCountsRecentResponse {
-  data: GetPostsCountsRecentResponseDataList;
+  data?: GetPostsCountsRecentResponseDataList | undefined;
   errors?: GetPostsCountsRecentResponseErrorsList | undefined;
   meta?: GetPostsCountsAllResponseMeta | undefined;
 }
@@ -7474,7 +7474,7 @@ export type GetPostsLikingUsersResponseDataList = Array<User>;
 export type GetPostsLikingUsersResponseErrorsList = Array<Problem>;
 export type GetPostsLikingUsersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsLikingUsersResponse {
-  data: GetPostsLikingUsersResponseDataList;
+  data?: GetPostsLikingUsersResponseDataList | undefined;
   errors?: GetPostsLikingUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7633,7 +7633,7 @@ export type GetPostsQuotedPostsResponseDataList = Array<Post>;
 export type GetPostsQuotedPostsResponseErrorsList = Array<Problem>;
 export type GetPostsQuotedPostsResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetPostsQuotedPostsResponse {
-  data: GetPostsQuotedPostsResponseDataList;
+  data?: GetPostsQuotedPostsResponseDataList | undefined;
   errors?: GetPostsQuotedPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -7730,7 +7730,7 @@ export type GetPostsRepostedByResponseDataList = Array<User>;
 export type GetPostsRepostedByResponseErrorsList = Array<Problem>;
 export type GetPostsRepostedByResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsRepostedByResponse {
-  data: GetPostsRepostedByResponseDataList;
+  data?: GetPostsRepostedByResponseDataList | undefined;
   errors?: GetPostsRepostedByResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7884,7 +7884,7 @@ export type GetPostsRepostsResponseDataList = Array<Post>;
 export type GetPostsRepostsResponseErrorsList = Array<Problem>;
 export type GetPostsRepostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsRepostsResponse {
-  data: GetPostsRepostsResponseDataList;
+  data?: GetPostsRepostsResponseDataList | undefined;
   errors?: GetPostsRepostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7946,7 +7946,7 @@ export type GetRulesResponseDataList = Array<GetRulesResponseData>;
 export type GetRulesResponseErrorsList = Array<Problem>;
 export type GetRulesResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetRulesResponse {
-  data: GetRulesResponseDataList;
+  data?: GetRulesResponseDataList | undefined;
   errors?: GetRulesResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -8213,7 +8213,7 @@ export type GetSpacesBuyersResponseDataList = Array<User>;
 export type GetSpacesBuyersResponseErrorsList = Array<Problem>;
 export type GetSpacesBuyersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetSpacesBuyersResponse {
-  data: GetSpacesBuyersResponseDataList;
+  data?: GetSpacesBuyersResponseDataList | undefined;
   errors?: GetSpacesBuyersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -8643,7 +8643,7 @@ export type GetSpacesPostsResponseDataList = Array<Post>;
 export type GetSpacesPostsResponseErrorsList = Array<Problem>;
 export type GetSpacesPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetSpacesPostsResponse {
-  data: GetSpacesPostsResponseDataList;
+  data?: GetSpacesPostsResponseDataList | undefined;
   errors?: GetSpacesPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -8923,7 +8923,7 @@ export type GetUsersAffiliatesResponseDataList = Array<User>;
 export type GetUsersAffiliatesResponseErrorsList = Array<Problem>;
 export type GetUsersAffiliatesResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersAffiliatesResponse {
-  data: GetUsersAffiliatesResponseDataList;
+  data?: GetUsersAffiliatesResponseDataList | undefined;
   errors?: GetUsersAffiliatesResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9019,7 +9019,7 @@ export type GetUsersBlockingResponseDataList = Array<User>;
 export type GetUsersBlockingResponseErrorsList = Array<Problem>;
 export type GetUsersBlockingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersBlockingResponse {
-  data: GetUsersBlockingResponseDataList;
+  data?: GetUsersBlockingResponseDataList | undefined;
   errors?: GetUsersBlockingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9193,7 +9193,7 @@ export type GetUsersBookmarksResponseDataList = Array<Post>;
 export type GetUsersBookmarksResponseErrorsList = Array<Problem>;
 export type GetUsersBookmarksResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersBookmarksResponse {
-  data: GetUsersBookmarksResponseDataList;
+  data?: GetUsersBookmarksResponseDataList | undefined;
   errors?: GetUsersBookmarksResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9651,7 +9651,7 @@ export type GetUsersFollowedListsResponseDataList = Array<List>;
 export type GetUsersFollowedListsResponseErrorsList = Array<Problem>;
 export type GetUsersFollowedListsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowedListsResponse {
-  data: GetUsersFollowedListsResponseDataList;
+  data?: GetUsersFollowedListsResponseDataList | undefined;
   errors?: GetUsersFollowedListsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9749,7 +9749,7 @@ export type GetUsersFollowersResponseDataList = Array<User>;
 export type GetUsersFollowersResponseErrorsList = Array<Problem>;
 export type GetUsersFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowersResponse {
-  data: GetUsersFollowersResponseDataList;
+  data?: GetUsersFollowersResponseDataList | undefined;
   errors?: GetUsersFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9847,7 +9847,7 @@ export type GetUsersFollowingResponseDataList = Array<User>;
 export type GetUsersFollowingResponseErrorsList = Array<Problem>;
 export type GetUsersFollowingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowingResponse {
-  data: GetUsersFollowingResponseDataList;
+  data?: GetUsersFollowingResponseDataList | undefined;
   errors?: GetUsersFollowingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10001,7 +10001,7 @@ export type GetUsersLikedPostsResponseDataList = Array<Post>;
 export type GetUsersLikedPostsResponseErrorsList = Array<Problem>;
 export type GetUsersLikedPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersLikedPostsResponse {
-  data: GetUsersLikedPostsResponseDataList;
+  data?: GetUsersLikedPostsResponseDataList | undefined;
   errors?: GetUsersLikedPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10070,7 +10070,7 @@ export type GetUsersListMembershipsResponseDataList = Array<List>;
 export type GetUsersListMembershipsResponseErrorsList = Array<Problem>;
 export type GetUsersListMembershipsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersListMembershipsResponse {
-  data: GetUsersListMembershipsResponseDataList;
+  data?: GetUsersListMembershipsResponseDataList | undefined;
   errors?: GetUsersListMembershipsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10257,7 +10257,7 @@ export type GetUsersMeFollowersResponseDataList = Array<User>;
 export type GetUsersMeFollowersResponseErrorsList = Array<Problem>;
 export type GetUsersMeFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMeFollowersResponse {
-  data: GetUsersMeFollowersResponseDataList;
+  data?: GetUsersMeFollowersResponseDataList | undefined;
   errors?: GetUsersMeFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10354,7 +10354,7 @@ export type GetUsersMeFollowingResponseDataList = Array<User>;
 export type GetUsersMeFollowingResponseErrorsList = Array<Problem>;
 export type GetUsersMeFollowingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMeFollowingResponse {
-  data: GetUsersMeFollowingResponseDataList;
+  data?: GetUsersMeFollowingResponseDataList | undefined;
   errors?: GetUsersMeFollowingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10525,7 +10525,7 @@ export interface GetUsersMentionsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetUsersMentionsResponse {
-  data: GetUsersMentionsResponseDataList;
+  data?: GetUsersMentionsResponseDataList | undefined;
   errors?: GetUsersMentionsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -10621,7 +10621,7 @@ export type GetUsersMutingResponseDataList = Array<User>;
 export type GetUsersMutingResponseErrorsList = Array<Problem>;
 export type GetUsersMutingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMutingResponse {
-  data: GetUsersMutingResponseDataList;
+  data?: GetUsersMutingResponseDataList | undefined;
   errors?: GetUsersMutingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10706,7 +10706,7 @@ export type GetUsersOwnedListsResponseDataList = Array<List>;
 export type GetUsersOwnedListsResponseErrorsList = Array<Problem>;
 export type GetUsersOwnedListsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersOwnedListsResponse {
-  data: GetUsersOwnedListsResponseDataList;
+  data?: GetUsersOwnedListsResponseDataList | undefined;
   errors?: GetUsersOwnedListsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10938,7 +10938,7 @@ export type GetUsersPostsResponseDataList = Array<Post>;
 export type GetUsersPostsResponseErrorsList = Array<Problem>;
 export type GetUsersPostsResponseMeta = GetUsersMentionsResponseMeta;
 export interface GetUsersPostsResponse {
-  data: GetUsersPostsResponseDataList;
+  data?: GetUsersPostsResponseDataList | undefined;
   errors?: GetUsersPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -11147,7 +11147,7 @@ export type GetUsersRepostsOfMeResponseDataList = Array<Post>;
 export type GetUsersRepostsOfMeResponseErrorsList = Array<Problem>;
 export type GetUsersRepostsOfMeResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersRepostsOfMeResponse {
-  data: GetUsersRepostsOfMeResponseDataList;
+  data?: GetUsersRepostsOfMeResponseDataList | undefined;
   errors?: GetUsersRepostsOfMeResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -11312,7 +11312,7 @@ export type GetUsersTimelineResponseDataList = Array<Post>;
 export type GetUsersTimelineResponseErrorsList = Array<Problem>;
 export type GetUsersTimelineResponseMeta = GetUsersMentionsResponseMeta;
 export interface GetUsersTimelineResponse {
-  data: GetUsersTimelineResponseDataList;
+  data?: GetUsersTimelineResponseDataList | undefined;
   errors?: GetUsersTimelineResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -11563,7 +11563,7 @@ export type ListBroadcastsResponseDataList = Array<Broadcast>;
 export type ListBroadcastsResponseErrorsList = Array<Problem>;
 export type ListBroadcastsResponseMeta = GetBroadcastChatResponseMeta;
 export interface ListBroadcastsResponse {
-  data: ListBroadcastsResponseDataList;
+  data?: ListBroadcastsResponseDataList | undefined;
   errors?: ListBroadcastsResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -12354,7 +12354,7 @@ export interface SearchCommunitiesResponseMeta {
   next_token?: string | undefined;
 }
 export interface SearchCommunitiesResponse {
-  data: SearchCommunitiesResponseDataList;
+  data?: SearchCommunitiesResponseDataList | undefined;
   errors?: SearchCommunitiesResponseErrorsList | undefined;
   meta?: SearchCommunitiesResponseMeta | undefined;
 }
@@ -12526,7 +12526,7 @@ export type SearchCommunityNotesWrittenResponseDataList = Array<Note>;
 export type SearchCommunityNotesWrittenResponseErrorsList = Array<Problem>;
 export type SearchCommunityNotesWrittenResponseMeta = GetBroadcastChatResponseMeta;
 export interface SearchCommunityNotesWrittenResponse {
-  data: SearchCommunityNotesWrittenResponseDataList;
+  data?: SearchCommunityNotesWrittenResponseDataList | undefined;
   errors?: SearchCommunityNotesWrittenResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -12679,7 +12679,7 @@ export type SearchEligiblePostsResponseDataList = Array<Post>;
 export type SearchEligiblePostsResponseErrorsList = Array<Problem>;
 export type SearchEligiblePostsResponseMeta = GetBroadcastChatResponseMeta;
 export interface SearchEligiblePostsResponse {
-  data: SearchEligiblePostsResponseDataList;
+  data?: SearchEligiblePostsResponseDataList | undefined;
   errors?: SearchEligiblePostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -12874,7 +12874,7 @@ export type SearchPostsAllResponseDataList = Array<Post>;
 export type SearchPostsAllResponseErrorsList = Array<Problem>;
 export type SearchPostsAllResponseMeta = GetUsersMentionsResponseMeta;
 export interface SearchPostsAllResponse {
-  data: SearchPostsAllResponseDataList;
+  data?: SearchPostsAllResponseDataList | undefined;
   errors?: SearchPostsAllResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -13037,7 +13037,7 @@ export type SearchPostsRecentResponseDataList = Array<Post>;
 export type SearchPostsRecentResponseErrorsList = Array<Problem>;
 export type SearchPostsRecentResponseMeta = GetUsersMentionsResponseMeta;
 export interface SearchPostsRecentResponse {
-  data: SearchPostsRecentResponseDataList;
+  data?: SearchPostsRecentResponseDataList | undefined;
   errors?: SearchPostsRecentResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -13226,7 +13226,7 @@ export interface SearchUsersResponseMeta {
   previous_token?: string | undefined;
 }
 export interface SearchUsersResponse {
-  data: SearchUsersResponseDataList;
+  data?: SearchUsersResponseDataList | undefined;
   errors?: SearchUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: SearchUsersResponseMeta | undefined;
@@ -22309,7 +22309,7 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(450, __c14, 2),
+          data: S.optional(__S(450, __c14, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11488, __c359, 0)),
         }),
@@ -22373,7 +22373,7 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(546, __c17, 2),
+          data: S.optional(__S(546, __c17, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -22524,7 +22524,7 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(738, __c23, 2),
+          data: S.optional(__S(738, __c23, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -22662,7 +22662,7 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(928, __c29, 0),
+          data: S.optional(__S(928, __c29, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -22805,7 +22805,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -22851,7 +22851,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -23149,7 +23149,7 @@ function __c52(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1670, __c52, 6),
+          data: S.optional(__S(1670, __c52, 6)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -23334,7 +23334,7 @@ function __c58(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1857, __c58, 1),
+          data: S.optional(__S(1857, __c58, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(1858, __c58, 2)),
         }),
@@ -23520,7 +23520,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -23624,7 +23624,7 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2209, __c69, 1),
+          data: S.optional(__S(2209, __c69, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -24391,7 +24391,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3520, __c110, 0),
+          data: S.optional(__S(3520, __c110, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -24559,7 +24559,7 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(3840, __c120, 0)),
@@ -25033,7 +25033,7 @@ function __c143(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4577, __c143, 1),
+          data: S.optional(__S(4577, __c143, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -25855,7 +25855,7 @@ function __c184(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5889, __c184, 1),
+          data: S.optional(__S(5889, __c184, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(5890, __c184, 2)),
         }),
@@ -25962,7 +25962,7 @@ function __c185(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5933, __c185, 13),
+          data: S.optional(__S(5933, __c185, 13)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -26132,7 +26132,7 @@ function __c192(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(6145, __c192, 1)),
@@ -29413,7 +29413,7 @@ function __c350(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11202, __c350, 2),
+          data: S.optional(__S(11202, __c350, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -29570,7 +29570,7 @@ function __c355(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11362, __c355, 2),
+          data: S.optional(__S(11362, __c355, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11363, __c355, 3)),
         }),
@@ -29602,7 +29602,7 @@ function __c356(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11394, __c356, 2),
+          data: S.optional(__S(11394, __c356, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -29645,7 +29645,7 @@ function __c357(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11425, __c357, 1),
+          data: S.optional(__S(11425, __c357, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11426, __c357, 2)),
@@ -29670,7 +29670,7 @@ function __c358(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11488, __c359, 0)),
