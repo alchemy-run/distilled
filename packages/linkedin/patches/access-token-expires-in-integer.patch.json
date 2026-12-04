@@ -1,0 +1,10 @@
+{
+  "description": "The token endpoint answers `expires_in` in seconds as a number (the authorization-code-flow and programmatic-refresh-tokens pages show 5184000 and 86400); only the client-credentials page's sample quotes it as \"1800\", which left the merged sample schema untyped.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateAccessTokenResponse/members/expires_in/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

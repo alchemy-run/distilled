@@ -54,8 +54,8 @@ export interface CreateLlmAnalyticsClusteringConfigSetEventFilterRequest {
   /** PostHog property filters to save for automated clustering jobs. Pass an empty array to clear filters. */
   event_filters: CreateLlmAnalyticsClusteringConfigSetEventFilterRequestEventFiltersList;
 }
-/** * `trace` - trace * `generation` - generation * `evaluation` - evaluation */
-export type ClusteringAnalysisLevelEnum = "trace" | "generation" | "evaluation";
+/** * `trace` - trace * `generation` - generation */
+export type ClusteringAnalysisLevelEnum = "trace" | "generation";
 export type CreateLlmAnalyticsClusteringJobRequestEventFiltersItemMap = {
   [key: string]: unknown | undefined;
 };
@@ -121,7 +121,7 @@ export interface CreateLlmAnalyticsClusteringRunRequest {
   kmeans_min_k?: number | undefined;
   /** Maximum number of clusters to try for k-means */
   kmeans_max_k?: number | undefined;
-  /** Optional label/tag for the clustering run (used as suffix in run_id for tracking experiments) */
+  /** Optional label/tag for the clustering run, used as the suffix of its run_id. Defaults to `manual`. */
   run_label?: string | undefined;
   /** Method for 2D scatter plot visualization: 'umap', 'pca', or 'tsne' * `umap` - umap * `pca` - pca * `tsne` - tsne */
   visualization_method?: VisualizationMethodEnum | (string & {}) | undefined;
@@ -155,7 +155,7 @@ export interface ClusteringRunRequest {
   kmeans_min_k?: number | undefined;
   /** Maximum number of clusters to try for k-means */
   kmeans_max_k?: number | undefined;
-  /** Optional label/tag for the clustering run (used as suffix in run_id for tracking experiments) */
+  /** Optional label/tag for the clustering run, used as the suffix of its run_id. Defaults to `manual`. */
   run_label?: string | undefined;
   /** Method for 2D scatter plot visualization: 'umap', 'pca', or 'tsne' * `umap` - umap * `pca` - pca * `tsne` - tsne */
   visualization_method?: VisualizationMethodEnum | undefined;
@@ -184,6 +184,8 @@ export type LLMProviderEnum =
   | "openai_compatible";
 /** * `unknown` - Unknown * `ok` - Ok * `invalid` - Invalid * `error` - Error */
 export type LLMProviderKeyStateEnum = "unknown" | "ok" | "invalid" | "error";
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -202,6 +204,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -3839,6 +3843,7 @@ function __c48(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),

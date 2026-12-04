@@ -4826,7 +4826,7 @@ export const apikeyRequest: API.OperationMethod<
 }));
 
 export type ApikeyRevokeShareError = BadRequest | PorkbunOpError;
-/** Revoke a site share Ends a site share by `id` (from `/apikey/shares`). An unclaimed link and code stop working; if the other person already connected, their key is disabled and their app or agent loses access within seconds. Supports `dryRun`. **Errors:** `NOT_FOUND`, `DOMAIN_NOT_ALLOWED`, `INSUFFICIENT_SCOPE`. */
+/** Revoke a site share Ends a site share by `id` (from `/apikey/shares`). An unclaimed link and code stop working; if the other person already connected, their key is disabled and their app or agent loses access within seconds. Ending a share also removes what it left on the website: any WordPress application password the share key created (on the live site and on a staging copy cloned during the share) is deleted, and the staging gate password the share key was shown is rotated. The staging copy itself is kept -- it is the account's. The same cleanup runs when the share's `accessHours` run out, when the other person returns the key with `/apikey/revoke`, and when the key is switched off in API Access. Supports `dryRun`. **Errors:** `NOT_FOUND`, `DOMAIN_NOT_ALLOWED`, `INSUFFICIENT_SCOPE`. */
 export const apikeyRevokeShare: API.OperationMethod<
   ApikeyRevokeShareRequest,
   ApikeyRevokeShareResponse,
@@ -5006,7 +5006,7 @@ export const cloudflareGetConnection: API.OperationMethod<
 }));
 
 export type CloudflareGetQueueError = PorkbunOpError;
-/** List every Cloudflare move for the account Every Cloudflare move this account has requested, with status and message. Queue rows are never deleted, so this doubles as the audit trail. Also available via POST. **Status values** (poll until one of the terminal ones): Poll on a sensible interval (a few seconds early on, then back off) -- a zone typically leaves `queued` within seconds but can sit in `setup` or `activating` while Cloudflare provisions the zone and DNS propagates. */
+/** List every Cloudflare move for the account Every Cloudflare move this account has requested, with status and message. Queue rows are never deleted, so this doubles as the audit trail. Also available via POST. A key with an **Allowed domains** restriction sees only those domains. **Status values** (poll until one of the terminal ones): Poll on a sensible interval (a few seconds early on, then back off) -- a zone typically leaves `queued` within seconds but can sit in `setup` or `activating` while Cloudflare provisions the zone and DNS propagates. */
 export const cloudflareGetQueue: API.OperationMethod<
   CloudflareGetQueueRequest,
   CloudflareGetQueueResponse,
@@ -5078,7 +5078,7 @@ export const cloudflareGetZoneSettings: API.OperationMethod<
 }));
 
 export type CloudflareInventoryError = PorkbunOpError;
-/** List every domain with its Cloudflare eligibility Every domain in the account with a `state` (`eligible`, `warn`, `blocked`, `connected`, `inprogress`) and a human-readable `reason`. Read this **before** queueing to see what will be skipped and why. Works even with no Cloudflare connection yet, so an agent can plan while the owner is still authorizing. Also available via POST. */
+/** List every domain with its Cloudflare eligibility Every domain in the account with a `state` (`eligible`, `warn`, `blocked`, `connected`, `inprogress`) and a human-readable `reason`. A key with an **Allowed domains** restriction sees only those domains. Read this **before** queueing to see what will be skipped and why. Works even with no Cloudflare connection yet, so an agent can plan while the owner is still authorizing. Also available via POST. */
 export const cloudflareInventory: API.OperationMethod<
   CloudflareInventoryRequest,
   CloudflareInventoryResponse,
@@ -5348,7 +5348,7 @@ export const deployHosting: API.OperationMethod<
 }));
 
 export type DisconnectCloudflareError = PorkbunOpError;
-/** Remove the stored Cloudflare connection Revoke and forget this account's Cloudflare grant. Domains already moved stay on Cloudflare and keep resolving; this only stops us making further changes on the customer's behalf. Reconnecting requires the browser authorization again. Supports `dryRun`. */
+/** Remove the stored Cloudflare connection Revoke and forget this account's Cloudflare grant. Domains already moved stay on Cloudflare and keep resolving; this only stops us making further changes on the customer's behalf. Reconnecting requires the browser authorization again. Supports `dryRun`. This is account-wide, so a key with an **Allowed domains** restriction cannot call it and gets `DOMAIN_NOT_ALLOWED`: the grant it would revoke covers domains outside the key. Use an unrestricted key, or disconnect on porkbun.com. */
 export const disconnectCloudflare: API.OperationMethod<
   DisconnectCloudflareRequest,
   DisconnectCloudflareResponse,
@@ -6730,7 +6730,7 @@ export const hostingCreateStaging: API.OperationMethod<
 }));
 
 export type HostingCreateWpCredentialsError = BadRequest | PorkbunOpError;
-/** Mint WordPress REST API credentials (WordPress only) **To edit a site's content from an agent, use `/hosting/wpRequest` and `/hosting/wpUploadMedia` instead: they run inside the site and need no password.** This endpoint is for code that calls the WordPress REST API itself. **Applies to:** Cloud for WordPress only. Creates a WordPress **Application Password** so an agent or integration can drive the site over the WP REST API at `https://{domain}/wp-json/` using HTTP Basic auth. The password is returned **once** -- WordPress stores only a hash. Defaults to a dedicated least-privilege `porkbun-agent` user with the `editor` role (created on first use), which can manage content but not install code. `role: "administrator"` grants full site control **including plugin installation (arbitrary code execution on the site)** and therefore requires `acknowledgeFullAccess: true`. Revoke any time via `/hosting/deleteWpCredentials/{domain}` or in wp-admin under Users -> Profile. Requires the site to be provisioned and ACTIVE (poll `/hosting/get/{domain}`). Free **preview** sites (the $0 parked plan) are excluded -- they return `PREVIEW_SITE_NOT_SUPPORTED`; upgrade to a paid plan first. Works on any Cloud for WordPress site in the account regardless of whether it was provisioned via the API or the website, including sites migrated onto WP Cloud from the legacy WordPress product. For `role: "administrator"` the site's actual administrator account is looked up rather than assumed, so a renamed admin user is handled. **Rate limit:** 20 mints per account per hour (`dryRun` calls are free). */
+/** Mint WordPress REST API credentials (WordPress only) **To edit a site's content from an agent, use `/hosting/wpRequest` and `/hosting/wpUploadMedia` instead: they run inside the site and need no password.** This endpoint is for code that calls the WordPress REST API itself. **Applies to:** Cloud for WordPress only. Creates a WordPress **Application Password** so an agent or integration can drive the site over the WP REST API at `https://{domain}/wp-json/` using HTTP Basic auth. The password is returned **once** -- WordPress stores only a hash. Defaults to a dedicated least-privilege `porkbun-agent` user with the `editor` role (created on first use), which can manage content but not install code. `role: "administrator"` grants full site control **including plugin installation (arbitrary code execution on the site)** and therefore requires `acknowledgeFullAccess: true`. Revoke any time via `/hosting/deleteWpCredentials/{domain}` or in wp-admin under Users -> Profile; the response's `uuid` is what identifies this password there. Requires the site to be provisioned and ACTIVE (poll `/hosting/get/{domain}`). **Site-share keys.** A key from an approved site share (`site`) may mint an `editor` password only, and that password is recorded against the share and **deleted when the share ends** (revoked, returned, or its `accessHours` run out). `role: "administrator"` from a share key returns `SHARE_CANNOT_MINT_ADMIN`, because the password would outlive the share: use `/hosting/wpRequest/{domain}` with `asAdministrator`, which runs inside WordPress and stores no password. Free **preview** sites (the $0 parked plan) are excluded -- they return `PREVIEW_SITE_NOT_SUPPORTED`; upgrade to a paid plan first. Works on any Cloud for WordPress site in the account regardless of whether it was provisioned via the API or the website, including sites migrated onto WP Cloud from the legacy WordPress product. For `role: "administrator"` the site's actual administrator account is looked up rather than assumed, so a renamed admin user is handled. **Rate limit:** 20 mints per account per hour (`dryRun` calls are free). */
 export const hostingCreateWpCredentials: API.OperationMethod<
   HostingCreateWpCredentialsRequest,
   HostingCreateWpCredentialsResponse,
@@ -6802,7 +6802,7 @@ export const hostingDeleteStaging: API.OperationMethod<
 }));
 
 export type HostingDeleteWpCredentialsError = BadRequest | PorkbunOpError;
-/** Revoke WordPress application passwords (WordPress only) **Applies to:** Cloud for WordPress only. Revokes an application password by `uuid` (from `/hosting/getWpCredentials`), or every one for the user with `all: true`. Any integration using it stops authenticating immediately. Free preview sites are excluded (`PREVIEW_SITE_NOT_SUPPORTED`). */
+/** Revoke WordPress application passwords (WordPress only) **Applies to:** Cloud for WordPress only. Revokes an application password by `uuid` (from `/hosting/getWpCredentials`), or every one with `all: true`. Any integration using it stops authenticating immediately. With no `wpUser`, it covers the dedicated `porkbun-agent` user **and every administrator on the site**: a `uuid` is revoked wherever it lives, and `all: true` clears all of them. `wpUsers` in the response lists who was actually changed. Pass `wpUser` to act on one user only. (Before API 3.115 it acted on `porkbun-agent` alone, which failed on sites without that user.) Free preview sites are excluded (`PREVIEW_SITE_NOT_SUPPORTED`). */
 export const hostingDeleteWpCredentials: API.OperationMethod<
   HostingDeleteWpCredentialsRequest,
   HostingDeleteWpCredentialsResponse,
@@ -6892,7 +6892,7 @@ export const hostingGetStagingGet: API.OperationMethod<
 }));
 
 export type HostingGetWpCredentialsError = BadRequest | PorkbunOpError;
-/** List WordPress application passwords (WordPress only) **Applies to:** Cloud for WordPress only. Lists the application passwords on the site (uuid, name, created, last used) so you can audit or pick one to revoke. Metadata only -- WordPress stores just a hash, so a password can never be re-read. Optional `wpUser` (defaults to the dedicated `porkbun-agent` user). Free preview sites are excluded (`PREVIEW_SITE_NOT_SUPPORTED`). */
+/** List WordPress application passwords (WordPress only) **Applies to:** Cloud for WordPress only. Lists the application passwords on the site (uuid, wpUser, name, created, last used) so you can audit or pick one to revoke. Metadata only -- WordPress stores just a hash, so a password can never be re-read. With no `wpUser`, it covers the dedicated `porkbun-agent` user **and every administrator on the site**, and `wpUsers` says which were read; each credential carries the `wpUser` holding it. Pass `wpUser` to look at one user only. (Before API 3.115 it read `porkbun-agent` alone, so administrator passwords did not appear.) Free preview sites are excluded (`PREVIEW_SITE_NOT_SUPPORTED`). */
 export const hostingGetWpCredentials: API.OperationMethod<
   HostingGetWpCredentialsRequest,
   HostingGetWpCredentialsResponse,

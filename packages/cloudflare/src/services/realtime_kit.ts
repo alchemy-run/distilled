@@ -10287,7 +10287,7 @@ export const patchPreset: API.OperationMethod<
 }));
 
 export type PauseResumeStopRecordingRecordingError = CloudflareOpError;
-/** Pause/Resume/Stop a given recording ID. **Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes. */
+/** Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes. */
 export const pauseResumeStopRecordingRecording: API.OperationMethod<
   PauseResumeStopRecordingRecordingRequest,
   PauseResumeStopRecordingRecordingResponse,

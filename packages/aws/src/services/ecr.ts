@@ -714,6 +714,7 @@ export type Url = string;
 export type UpstreamRegistry =
   | "ecr"
   | "ecr-public"
+  | "ecr-public-premium"
   | "quay"
   | "k8s"
   | "docker-hub"
@@ -731,6 +732,7 @@ export interface CreatePullThroughCacheRuleRequest {
   upstreamRegistry?: UpstreamRegistry | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export type CreationTimestamp = Date;
@@ -742,6 +744,7 @@ export interface CreatePullThroughCacheRuleResponse {
   upstreamRegistry?: UpstreamRegistry | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export type TagKey = string;
@@ -860,6 +863,7 @@ export interface DeletePullThroughCacheRuleResponse {
   registryId?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export interface DeleteRegistryPolicyRequest {}
@@ -1224,6 +1228,7 @@ export interface PullThroughCacheRule {
   registryId?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
   upstreamRegistry?: UpstreamRegistry | undefined;
   updatedAt?: Date | undefined;
@@ -1726,6 +1731,7 @@ export interface UpdatePullThroughCacheRuleRequest {
   ecrRepositoryPrefix: string;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
 }
 export interface UpdatePullThroughCacheRuleResponse {
   ecrRepositoryPrefix?: string | undefined;
@@ -1733,6 +1739,7 @@ export interface UpdatePullThroughCacheRuleResponse {
   updatedAt?: Date | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
 }
 export interface UpdateRepositoryCreationTemplateRequest {
@@ -1778,6 +1785,7 @@ export interface ValidatePullThroughCacheRuleResponse {
   upstreamRegistryUrl?: string | undefined;
   credentialArn?: string | undefined;
   customRoleArn?: string | undefined;
+  upstreamRoleArn?: string | undefined;
   upstreamRepositoryPrefix?: string | undefined;
   isValid?: boolean | undefined;
   failure?: string | undefined;
@@ -4083,6 +4091,7 @@ function __c9(j: number): any {
           ecrRepositoryPrefix: S.String,
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdatePullThroughCacheRuleRequest" });
     case 1:
@@ -4093,6 +4102,7 @@ function __c9(j: number): any {
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "UpdatePullThroughCacheRuleResponse" });
@@ -4157,6 +4167,7 @@ function __c12(j: number): any {
           upstreamRegistryUrl: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
           isValid: S.optional(S.Boolean),
           failure: S.optional(S.String),
@@ -4375,6 +4386,7 @@ function __c24(j: number): any {
           upstreamRegistry: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePullThroughCacheRuleRequest" });
@@ -4388,6 +4400,7 @@ function __c24(j: number): any {
           upstreamRegistry: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreatePullThroughCacheRuleResponse" });
@@ -4564,6 +4577,7 @@ function __c37(j: number): any {
           registryId: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DeletePullThroughCacheRuleResponse" });
@@ -5023,6 +5037,7 @@ function __c56(j: number): any {
           registryId: S.optional(S.String),
           credentialArn: S.optional(S.String),
           customRoleArn: S.optional(S.String),
+          upstreamRoleArn: S.optional(S.String),
           upstreamRepositoryPrefix: S.optional(S.String),
           upstreamRegistry: S.optional(S.String),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),

@@ -1473,7 +1473,7 @@ export interface DependencyPackageInput {
   readonly version: string;
 }
 
-/** The metadata and optional Markdown body for a new document. Choose exactly one container: a project, issue, or release. The document's UUID identifies its metadata, while a separate DocumentContent record holds its body. */
+/** The metadata and optional Markdown body for a new document. Choose exactly one container: a project, team, issue, or release. To create a page (sub-document) under another document, set parentDocumentId instead. The document's UUID identifies its metadata, while a separate DocumentContent record holds its body. */
 export interface DocumentCreateInput {
   readonly id?: string | null | undefined;
   readonly title: string;
@@ -1481,12 +1481,20 @@ export interface DocumentCreateInput {
   readonly color?: string | null | undefined;
   readonly content?: string | null | undefined;
   readonly projectId?: string | null | undefined;
+  readonly initiativeId?: string | null | undefined;
+  readonly teamId?: string | null | undefined;
   readonly issueId?: string | null | undefined;
   readonly releaseId?: string | null | undefined;
+  readonly cycleId?: string | null | undefined;
+  readonly parentOrganizationId?: string | null | undefined;
+  readonly parentDocumentId?: string | null | undefined;
+  readonly subDocumentSortOrder?: number | null | undefined;
   readonly lastAppliedTemplateId?: string | null | undefined;
   readonly ownerId?: string | null | undefined;
   readonly sortOrder?: number | null | undefined;
   readonly personalUserId?: string | null | undefined;
+  readonly createdAt?: string | null | undefined;
+  readonly updatedAt?: string | null | undefined;
 }
 
 /** Document creation date sorting options. */
@@ -1519,6 +1527,7 @@ export interface DocumentFilter {
   readonly release?: ReleaseFilter | null | undefined;
   readonly parentDocument?: NullableDocumentFilter | null | undefined;
   readonly personalUser?: NullableUserFilter | null | undefined;
+  readonly isWorkspaceLevel?: BooleanComparator | null | undefined;
   readonly and?: ReadonlyArray<DocumentFilter> | null | undefined;
   readonly or?: ReadonlyArray<DocumentFilter> | null | undefined;
 }
@@ -1551,8 +1560,14 @@ export interface DocumentUpdateInput {
   readonly color?: string | null | undefined;
   readonly content?: string | null | undefined;
   readonly projectId?: string | null | undefined;
+  readonly initiativeId?: string | null | undefined;
+  readonly teamId?: string | null | undefined;
   readonly issueId?: string | null | undefined;
   readonly releaseId?: string | null | undefined;
+  readonly cycleId?: string | null | undefined;
+  readonly parentOrganizationId?: string | null | undefined;
+  readonly parentDocumentId?: string | null | undefined;
+  readonly subDocumentSortOrder?: number | null | undefined;
   readonly lastAppliedTemplateId?: string | null | undefined;
   readonly ownerId?: string | null | undefined;
   readonly hiddenAt?: string | null | undefined;
@@ -2992,6 +3007,7 @@ export interface NullableDocumentFilter {
   readonly release?: ReleaseFilter | null | undefined;
   readonly parentDocument?: NullableDocumentFilter | null | undefined;
   readonly personalUser?: NullableUserFilter | null | undefined;
+  readonly isWorkspaceLevel?: BooleanComparator | null | undefined;
   readonly null?: boolean | null | undefined;
   readonly and?: ReadonlyArray<NullableDocumentFilter> | null | undefined;
   readonly or?: ReadonlyArray<NullableDocumentFilter> | null | undefined;
@@ -4058,6 +4074,7 @@ export interface PushSubscriptionCreateInput {
   readonly id?: string | null | undefined;
   readonly data: string;
   readonly type?: "web" | "apple" | "appleDevelopment" | "firebase" | null | undefined;
+  readonly encryptionKey?: string | Redacted.Redacted<string> | null | undefined;
 }
 
 /** Conditions on a collection of reactions. Use some to require a matching item, every to check the whole collection, or length to check its size. Direct reaction fields act as some only when no and, or, some, every, or length clause is supplied. */
@@ -4750,6 +4767,40 @@ export interface TeamMembershipUpdateInput {
   readonly sortOrder?: number | null | undefined;
 }
 
+/** Input for creating a team pinned resource. */
+export interface TeamPinnedResourceCreateInput {
+  readonly id?: string | null | undefined;
+  readonly teamId: string;
+  readonly documentId?: string | null | undefined;
+  readonly entityExternalLinkId?: string | null | undefined;
+  readonly sectionId?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
+  readonly showAsCard?: boolean | null | undefined;
+  readonly cardSortOrder?: number | null | undefined;
+}
+
+/** Input for updating a pinned resource row. */
+export interface TeamPinnedResourceUpdateInput {
+  readonly sectionId?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
+  readonly showAsCard?: boolean | null | undefined;
+  readonly cardSortOrder?: number | null | undefined;
+}
+
+/** Input for creating a team resource section on a team home. */
+export interface TeamResourceSectionCreateInput {
+  readonly id?: string | null | undefined;
+  readonly teamId: string;
+  readonly title: string;
+  readonly sortOrder?: number | null | undefined;
+}
+
+/** Input for updating a team resource section. */
+export interface TeamResourceSectionUpdateInput {
+  readonly title?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
+}
+
 /** Minimum team roles required for specific actions. Omitted permissions retain their current settings. */
 export interface TeamSecuritySettingsInput {
   readonly issueSharing?: "owner" | "member" | null | undefined;
@@ -5259,6 +5310,38 @@ export interface WorkflowStateUpdateInput {
   readonly color?: string | null | undefined;
   readonly description?: string | null | undefined;
   readonly position?: number | null | undefined;
+}
+
+/** Input for pinning a workspace document or link to the workspace home. */
+export interface WorkspacePinnedResourceCreateInput {
+  readonly id?: string | null | undefined;
+  readonly documentId?: string | null | undefined;
+  readonly entityExternalLinkId?: string | null | undefined;
+  readonly sectionId?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
+  readonly showAsCard?: boolean | null | undefined;
+  readonly cardSortOrder?: number | null | undefined;
+}
+
+/** Input for updating a workspace home pin. */
+export interface WorkspacePinnedResourceUpdateInput {
+  readonly sectionId?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
+  readonly showAsCard?: boolean | null | undefined;
+  readonly cardSortOrder?: number | null | undefined;
+}
+
+/** Input for creating a section on the workspace home. */
+export interface WorkspaceResourceSectionCreateInput {
+  readonly id?: string | null | undefined;
+  readonly title: string;
+  readonly sortOrder?: number | null | undefined;
+}
+
+/** Input for updating a section on the workspace home. */
+export interface WorkspaceResourceSectionUpdateInput {
+  readonly title?: string | null | undefined;
+  readonly sortOrder?: number | null | undefined;
 }
 
 /** The content of one agent activity. Select __typename and use an inline fragment for the returned content type: thought reports progress, action describes work, response addresses the user, prompt comes from the user, error reports failure, and elicitation asks for input. Each variant also carries its AgentActivityType in type. */
@@ -6328,6 +6411,7 @@ export interface Document {
   readonly content: string | null;
   readonly createdAt: string;
   readonly creator: User | null;
+  readonly cycle: Cycle | null;
   readonly documentContentId: string | null;
   readonly generalAccess: "edit" | "comment" | "view" | null;
   readonly hiddenAt: string | null;
@@ -6335,14 +6419,19 @@ export interface Document {
   readonly id: string;
   readonly initiative: Initiative | null;
   readonly issue: Issue | null;
+  readonly isWorkspaceLevel: boolean;
   readonly lastAppliedTemplate: Template | null;
   readonly owner: User | null;
+  readonly parentDocument: Document | null;
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
   readonly slugId: string;
   readonly sortOrder: number;
+  readonly subDocumentSortOrder: number | null;
   readonly subscribers: ReadonlyArray<User>;
+  readonly team: Team | null;
+  readonly teamPinnedResources: ReadonlyArray<TeamPinnedResource>;
   readonly title: string;
   readonly trashed: boolean | null;
   readonly updatedAt: string;
@@ -6494,6 +6583,7 @@ export interface DocumentSearchResult {
   readonly content: string | null;
   readonly createdAt: string;
   readonly creator: User | null;
+  readonly cycle: Cycle | null;
   readonly documentContentId: string | null;
   readonly generalAccess: "edit" | "comment" | "view" | null;
   readonly hiddenAt: string | null;
@@ -6501,15 +6591,20 @@ export interface DocumentSearchResult {
   readonly id: string;
   readonly initiative: Initiative | null;
   readonly issue: Issue | null;
+  readonly isWorkspaceLevel: boolean;
   readonly lastAppliedTemplate: Template | null;
   readonly metadata: unknown;
   readonly owner: User | null;
+  readonly parentDocument: Document | null;
   readonly personalUser: User | null;
   readonly project: Project | null;
   readonly release: Release | null;
   readonly slugId: string;
   readonly sortOrder: number;
+  readonly subDocumentSortOrder: number | null;
   readonly subscribers: ReadonlyArray<User>;
+  readonly team: Team | null;
+  readonly teamPinnedResources: ReadonlyArray<TeamPinnedResource>;
   readonly title: string;
   readonly trashed: boolean | null;
   readonly updatedAt: string;
@@ -10124,10 +10219,12 @@ export interface Team {
   readonly name: string;
   readonly organization: Organization;
   readonly parent: Team | null;
+  readonly pinnedResources: ReadonlyArray<TeamPinnedResource>;
   readonly private: boolean;
   readonly projects: ReadonlyArray<Project>;
   readonly releasePipelines: ReadonlyArray<ReleasePipeline>;
   readonly requirePriorityToLeaveTriage: boolean;
+  readonly resourceSections: ReadonlyArray<TeamResourceSection>;
   readonly retiredAt: string | null;
   readonly reviewWorkflowState: WorkflowState | null;
   readonly scimGroupName: string | null;
@@ -10243,16 +10340,25 @@ export interface TeamPayload {
 /** References a document or external link pinned to a team home for quick access. Pinning does not move the underlying resource; the same resource may be pinned on multiple teams. */
 export interface TeamPinnedResource {
   readonly archivedAt: string | null;
+  readonly cardSortOrder: number | null;
   readonly createdAt: string;
   readonly creator: User | null;
   readonly document: Document | null;
   readonly entityExternalLink: EntityExternalLink | null;
   readonly id: string;
   readonly section: TeamResourceSection | null;
+  readonly showAsCard: boolean;
   readonly sortOrder: number;
   readonly team: Team;
   readonly updatedAt: string;
   readonly updatedBy: User | null;
+}
+
+/** The result of a team pinned resource mutation. */
+export interface TeamPinnedResourcePayload {
+  readonly lastSyncId: number;
+  readonly success: boolean;
+  readonly teamPinnedResource: TeamPinnedResource | null;
 }
 
 /** A titled section on a team home that groups pinned resources (documents and external links). Sections are specific to the team home and do not change where resources live in their source team or project. */
@@ -10261,11 +10367,19 @@ export interface TeamResourceSection {
   readonly createdAt: string;
   readonly creator: User | null;
   readonly id: string;
+  readonly isDefault: boolean;
   readonly sortOrder: number;
   readonly team: Team;
   readonly title: string;
   readonly updatedAt: string;
   readonly updatedBy: User | null;
+}
+
+/** The result of a team resource section mutation. */
+export interface TeamResourceSectionPayload {
+  readonly lastSyncId: number;
+  readonly success: boolean;
+  readonly teamResourceSection: TeamResourceSection | null;
 }
 
 /** Reusable defaults for creating issues, projects, documents, and other resources. The template's name and description help people choose it; templateData holds the fields and content it applies. Templates can belong to the workspace, a team, or a release pipeline, and team templates can be inherited. */
@@ -10887,6 +11001,7 @@ export interface ViewPreferencesValues {
   readonly releasePipelineFieldType: boolean | null;
   readonly releasePipelineGrouping: string | null;
   readonly releasePipelinesViewOrdering: string | null;
+  readonly reviewFieldAgentActivity: boolean | null;
   readonly reviewFieldAvatar: boolean | null;
   readonly reviewFieldChecks: boolean | null;
   readonly reviewFieldGithubTeam: boolean | null;
@@ -11294,6 +11409,49 @@ export interface WorkspaceAnnouncementNotification {
   readonly updatedAt: string;
   readonly user: User;
   readonly workspaceAnnouncementId: string;
+}
+
+/** References a workspace-level document or external link pinned to the workspace home. Pinning does not move the underlying resource. */
+export interface WorkspacePinnedResource {
+  readonly archivedAt: string | null;
+  readonly cardSortOrder: number | null;
+  readonly createdAt: string;
+  readonly creator: User | null;
+  readonly document: Document | null;
+  readonly entityExternalLink: EntityExternalLink | null;
+  readonly id: string;
+  readonly section: WorkspaceResourceSection | null;
+  readonly showAsCard: boolean;
+  readonly sortOrder: number;
+  readonly updatedAt: string;
+  readonly updatedBy: User | null;
+}
+
+/** The result of a workspace pinned resource mutation. */
+export interface WorkspacePinnedResourcePayload {
+  readonly lastSyncId: number;
+  readonly success: boolean;
+  readonly workspacePinnedResource: WorkspacePinnedResource | null;
+}
+
+/** A titled section on the workspace home that groups pinned resources (documents and external links). Sections only organize the workspace home and do not change where resources live. */
+export interface WorkspaceResourceSection {
+  readonly archivedAt: string | null;
+  readonly createdAt: string;
+  readonly creator: User | null;
+  readonly id: string;
+  readonly isDefault: boolean;
+  readonly sortOrder: number;
+  readonly title: string;
+  readonly updatedAt: string;
+  readonly updatedBy: User | null;
+}
+
+/** The result of a workspace resource section mutation. */
+export interface WorkspaceResourceSectionPayload {
+  readonly lastSyncId: number;
+  readonly success: boolean;
+  readonly workspaceResourceSection: WorkspaceResourceSection | null;
 }
 
 export const AccessKey: TypeMeta = {
@@ -13696,10 +13854,22 @@ export const TeamPinnedResource: TypeMeta = {
     return TeamPinnedResourceFields;
   },
 };
+export const TeamPinnedResourcePayload: TypeMeta = {
+  name: "TeamPinnedResourcePayload",
+  get fields() {
+    return TeamPinnedResourcePayloadFields;
+  },
+};
 export const TeamResourceSection: TypeMeta = {
   name: "TeamResourceSection",
   get fields() {
     return TeamResourceSectionFields;
+  },
+};
+export const TeamResourceSectionPayload: TypeMeta = {
+  name: "TeamResourceSectionPayload",
+  get fields() {
+    return TeamResourceSectionPayloadFields;
   },
 };
 export const Template: TypeMeta = {
@@ -14060,6 +14230,30 @@ export const WorkspaceAnnouncementNotification: TypeMeta = {
   name: "WorkspaceAnnouncementNotification",
   get fields() {
     return WorkspaceAnnouncementNotificationFields;
+  },
+};
+export const WorkspacePinnedResource: TypeMeta = {
+  name: "WorkspacePinnedResource",
+  get fields() {
+    return WorkspacePinnedResourceFields;
+  },
+};
+export const WorkspacePinnedResourcePayload: TypeMeta = {
+  name: "WorkspacePinnedResourcePayload",
+  get fields() {
+    return WorkspacePinnedResourcePayloadFields;
+  },
+};
+export const WorkspaceResourceSection: TypeMeta = {
+  name: "WorkspaceResourceSection",
+  get fields() {
+    return WorkspaceResourceSectionFields;
+  },
+};
+export const WorkspaceResourceSectionPayload: TypeMeta = {
+  name: "WorkspaceResourceSectionPayload",
+  get fields() {
+    return WorkspaceResourceSectionPayloadFields;
   },
 };
 export const AgentActivityContent: TypeMeta = {
@@ -15022,6 +15216,7 @@ const DocumentFields: TypeMeta["fields"] = {
   content: scalarField("content"),
   createdAt: scalarField("createdAt"),
   creator: objectField("creator", User),
+  cycle: objectField("cycle", Cycle),
   documentContentId: scalarField("documentContentId"),
   generalAccess: scalarField("generalAccess"),
   hiddenAt: scalarField("hiddenAt"),
@@ -15029,13 +15224,16 @@ const DocumentFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   initiative: objectField("initiative", Initiative),
   issue: objectField("issue", Issue),
+  isWorkspaceLevel: scalarField("isWorkspaceLevel"),
   lastAppliedTemplate: objectField("lastAppliedTemplate", Template),
   owner: objectField("owner", User),
+  parentDocument: objectField("parentDocument", Document),
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
+  subDocumentSortOrder: scalarField("subDocumentSortOrder"),
   subscribers: connectionField("subscribers", User, {
     filter: "UserFilter",
     includeDisabled: "Boolean",
@@ -15046,6 +15244,8 @@ const DocumentFields: TypeMeta["fields"] = {
     includeArchived: "Boolean",
     orderBy: "PaginationOrderBy",
   }),
+  team: objectField("team", Team),
+  teamPinnedResources: listField("teamPinnedResources", TeamPinnedResource),
   title: scalarField("title"),
   trashed: scalarField("trashed"),
   updatedAt: scalarField("updatedAt"),
@@ -15176,6 +15376,7 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
   content: scalarField("content"),
   createdAt: scalarField("createdAt"),
   creator: objectField("creator", User),
+  cycle: objectField("cycle", Cycle),
   documentContentId: scalarField("documentContentId"),
   generalAccess: scalarField("generalAccess"),
   hiddenAt: scalarField("hiddenAt"),
@@ -15183,14 +15384,17 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   initiative: objectField("initiative", Initiative),
   issue: objectField("issue", Issue),
+  isWorkspaceLevel: scalarField("isWorkspaceLevel"),
   lastAppliedTemplate: objectField("lastAppliedTemplate", Template),
   metadata: scalarField("metadata"),
   owner: objectField("owner", User),
+  parentDocument: objectField("parentDocument", Document),
   personalUser: objectField("personalUser", User),
   project: objectField("project", Project),
   release: objectField("release", Release),
   slugId: scalarField("slugId"),
   sortOrder: scalarField("sortOrder"),
+  subDocumentSortOrder: scalarField("subDocumentSortOrder"),
   subscribers: connectionField("subscribers", User, {
     filter: "UserFilter",
     includeDisabled: "Boolean",
@@ -15201,6 +15405,8 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
     includeArchived: "Boolean",
     orderBy: "PaginationOrderBy",
   }),
+  team: objectField("team", Team),
+  teamPinnedResources: listField("teamPinnedResources", TeamPinnedResource),
   title: scalarField("title"),
   trashed: scalarField("trashed"),
   updatedAt: scalarField("updatedAt"),
@@ -18925,6 +19131,7 @@ const TeamFields: TypeMeta["fields"] = {
   name: scalarField("name"),
   organization: objectField("organization", Organization),
   parent: objectField("parent", Team),
+  pinnedResources: listField("pinnedResources", TeamPinnedResource),
   private: scalarField("private"),
   projects: connectionField("projects", Project, {
     includeSubTeams: "Boolean",
@@ -18947,6 +19154,7 @@ const TeamFields: TypeMeta["fields"] = {
     orderBy: "PaginationOrderBy",
   }),
   requirePriorityToLeaveTriage: scalarField("requirePriorityToLeaveTriage"),
+  resourceSections: listField("resourceSections", TeamResourceSection),
   retiredAt: scalarField("retiredAt"),
   reviewWorkflowState: objectField("reviewWorkflowState", WorkflowState),
   scimGroupName: scalarField("scimGroupName"),
@@ -19069,16 +19277,24 @@ const TeamPayloadFields: TypeMeta["fields"] = {
 
 const TeamPinnedResourceFields: TypeMeta["fields"] = {
   archivedAt: scalarField("archivedAt"),
+  cardSortOrder: scalarField("cardSortOrder"),
   createdAt: scalarField("createdAt"),
   creator: objectField("creator", User),
   document: objectField("document", Document),
   entityExternalLink: objectField("entityExternalLink", EntityExternalLink),
   id: scalarField("id"),
   section: objectField("section", TeamResourceSection),
+  showAsCard: scalarField("showAsCard"),
   sortOrder: scalarField("sortOrder"),
   team: objectField("team", Team),
   updatedAt: scalarField("updatedAt"),
   updatedBy: objectField("updatedBy", User),
+};
+
+const TeamPinnedResourcePayloadFields: TypeMeta["fields"] = {
+  lastSyncId: scalarField("lastSyncId"),
+  success: scalarField("success"),
+  teamPinnedResource: objectField("teamPinnedResource", TeamPinnedResource),
 };
 
 const TeamResourceSectionFields: TypeMeta["fields"] = {
@@ -19086,11 +19302,18 @@ const TeamResourceSectionFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   creator: objectField("creator", User),
   id: scalarField("id"),
+  isDefault: scalarField("isDefault"),
   sortOrder: scalarField("sortOrder"),
   team: objectField("team", Team),
   title: scalarField("title"),
   updatedAt: scalarField("updatedAt"),
   updatedBy: objectField("updatedBy", User),
+};
+
+const TeamResourceSectionPayloadFields: TypeMeta["fields"] = {
+  lastSyncId: scalarField("lastSyncId"),
+  success: scalarField("success"),
+  teamResourceSection: objectField("teamResourceSection", TeamResourceSection),
 };
 
 const TemplateFields: TypeMeta["fields"] = {
@@ -19712,6 +19935,7 @@ const ViewPreferencesValuesFields: TypeMeta["fields"] = {
   releasePipelineFieldType: scalarField("releasePipelineFieldType"),
   releasePipelineGrouping: scalarField("releasePipelineGrouping"),
   releasePipelinesViewOrdering: scalarField("releasePipelinesViewOrdering"),
+  reviewFieldAgentActivity: scalarField("reviewFieldAgentActivity"),
   reviewFieldAvatar: scalarField("reviewFieldAvatar"),
   reviewFieldChecks: scalarField("reviewFieldChecks"),
   reviewFieldGithubTeam: scalarField("reviewFieldGithubTeam"),
@@ -20009,6 +20233,45 @@ const WorkspaceAnnouncementNotificationFields: TypeMeta["fields"] = {
   updatedAt: scalarField("updatedAt"),
   user: objectField("user", User),
   workspaceAnnouncementId: scalarField("workspaceAnnouncementId"),
+};
+
+const WorkspacePinnedResourceFields: TypeMeta["fields"] = {
+  archivedAt: scalarField("archivedAt"),
+  cardSortOrder: scalarField("cardSortOrder"),
+  createdAt: scalarField("createdAt"),
+  creator: objectField("creator", User),
+  document: objectField("document", Document),
+  entityExternalLink: objectField("entityExternalLink", EntityExternalLink),
+  id: scalarField("id"),
+  section: objectField("section", WorkspaceResourceSection),
+  showAsCard: scalarField("showAsCard"),
+  sortOrder: scalarField("sortOrder"),
+  updatedAt: scalarField("updatedAt"),
+  updatedBy: objectField("updatedBy", User),
+};
+
+const WorkspacePinnedResourcePayloadFields: TypeMeta["fields"] = {
+  lastSyncId: scalarField("lastSyncId"),
+  success: scalarField("success"),
+  workspacePinnedResource: objectField("workspacePinnedResource", WorkspacePinnedResource),
+};
+
+const WorkspaceResourceSectionFields: TypeMeta["fields"] = {
+  archivedAt: scalarField("archivedAt"),
+  createdAt: scalarField("createdAt"),
+  creator: objectField("creator", User),
+  id: scalarField("id"),
+  isDefault: scalarField("isDefault"),
+  sortOrder: scalarField("sortOrder"),
+  title: scalarField("title"),
+  updatedAt: scalarField("updatedAt"),
+  updatedBy: objectField("updatedBy", User),
+};
+
+const WorkspaceResourceSectionPayloadFields: TypeMeta["fields"] = {
+  lastSyncId: scalarField("lastSyncId"),
+  success: scalarField("success"),
+  workspaceResourceSection: objectField("workspaceResourceSection", WorkspaceResourceSection),
 };
 
 export const Linear = {
@@ -21852,6 +22115,28 @@ export const Linear = {
       },
       globalErrors,
     ),
+  teamPinnedResources: (args: {
+    readonly teamId: string;
+  }): Query<ReadonlyArray<TeamPinnedResource>, LinearGlobalError> =>
+    rootList(
+      "query",
+      "teamPinnedResources",
+      TeamPinnedResource,
+      args,
+      { teamId: "String!" },
+      globalErrors,
+    ),
+  teamResourceSections: (args: {
+    readonly teamId: string;
+  }): Query<ReadonlyArray<TeamResourceSection>, LinearGlobalError> =>
+    rootList(
+      "query",
+      "teamResourceSections",
+      TeamResourceSection,
+      args,
+      { teamId: "String!" },
+      globalErrors,
+    ),
   teams: (args?: {
     readonly filter?: TeamFilter | null | undefined;
     readonly before?: string | null | undefined;
@@ -22192,6 +22477,27 @@ export const Linear = {
       },
       globalErrors,
     ),
+  workspacePinnedResources: (): Query<ReadonlyArray<WorkspacePinnedResource>, LinearGlobalError> =>
+    rootList(
+      "query",
+      "workspacePinnedResources",
+      WorkspacePinnedResource,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
+  workspaceResourceSections: (): Query<
+    ReadonlyArray<WorkspaceResourceSection>,
+    LinearGlobalError
+  > =>
+    rootList(
+      "query",
+      "workspaceResourceSections",
+      WorkspaceResourceSection,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
   agentActivityCreate: (args: {
     readonly input: AgentActivityCreateInput;
   }): Query<AgentActivityPayload, LinearGlobalError> =>
@@ -22378,6 +22684,7 @@ export const Linear = {
     readonly createAsUser?: string | null | undefined;
     readonly displayIconUrl?: string | null | undefined;
     readonly title?: string | null | undefined;
+    readonly skipLinkback?: boolean | null | undefined;
     readonly linkKind?: "closes" | "contributes" | "links" | null | undefined;
   }): Query<AttachmentPayload, LinearGlobalError> =>
     root(
@@ -22390,6 +22697,7 @@ export const Linear = {
         createAsUser: "String",
         displayIconUrl: "String",
         title: "String",
+        skipLinkback: "Boolean",
         issueId: "String!",
         url: "String!",
         linkKind: "GitLinkKind",
@@ -22405,6 +22713,7 @@ export const Linear = {
     readonly createAsUser?: string | null | undefined;
     readonly displayIconUrl?: string | null | undefined;
     readonly title?: string | null | undefined;
+    readonly skipLinkback?: boolean | null | undefined;
   }): Query<AttachmentPayload, LinearGlobalError> =>
     root(
       "mutation",
@@ -22416,6 +22725,7 @@ export const Linear = {
         createAsUser: "String",
         displayIconUrl: "String",
         title: "String",
+        skipLinkback: "Boolean",
         issueId: "String!",
         url: "String!",
         projectPathWithNamespace: "String!",
@@ -22528,6 +22838,7 @@ export const Linear = {
     readonly createAsUser?: string | null | undefined;
     readonly displayIconUrl?: string | null | undefined;
     readonly title?: string | null | undefined;
+    readonly skipLinkback?: boolean | null | undefined;
   }): Query<AttachmentPayload, LinearGlobalError> =>
     root(
       "mutation",
@@ -22539,6 +22850,7 @@ export const Linear = {
         createAsUser: "String",
         displayIconUrl: "String",
         title: "String",
+        skipLinkback: "Boolean",
         url: "String!",
         issueId: "String!",
       },
@@ -25656,6 +25968,74 @@ export const Linear = {
       { input: "TeamMembershipUpdateInput!", id: "String!" },
       globalErrors,
     ),
+  teamPinnedResourceCreate: (args: {
+    readonly input: TeamPinnedResourceCreateInput;
+  }): Query<TeamPinnedResourcePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamPinnedResourceCreate",
+      TeamPinnedResourcePayload,
+      args,
+      { input: "TeamPinnedResourceCreateInput!" },
+      globalErrors,
+    ),
+  teamPinnedResourceDelete: (args: {
+    readonly id: string;
+  }): Query<DeletePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamPinnedResourceDelete",
+      DeletePayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+    ),
+  teamPinnedResourceUpdate: (args: {
+    readonly input: TeamPinnedResourceUpdateInput;
+    readonly id: string;
+  }): Query<TeamPinnedResourcePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamPinnedResourceUpdate",
+      TeamPinnedResourcePayload,
+      args,
+      { input: "TeamPinnedResourceUpdateInput!", id: "String!" },
+      globalErrors,
+    ),
+  teamResourceSectionCreate: (args: {
+    readonly input: TeamResourceSectionCreateInput;
+  }): Query<TeamResourceSectionPayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamResourceSectionCreate",
+      TeamResourceSectionPayload,
+      args,
+      { input: "TeamResourceSectionCreateInput!" },
+      globalErrors,
+    ),
+  teamResourceSectionDelete: (args: {
+    readonly id: string;
+  }): Query<DeletePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamResourceSectionDelete",
+      DeletePayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+    ),
+  teamResourceSectionUpdate: (args: {
+    readonly input: TeamResourceSectionUpdateInput;
+    readonly id: string;
+  }): Query<TeamResourceSectionPayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "teamResourceSectionUpdate",
+      TeamResourceSectionPayload,
+      args,
+      { input: "TeamResourceSectionUpdateInput!", id: "String!" },
+      globalErrors,
+    ),
   teamUnarchive: (args: { readonly id: string }): Query<TeamArchivePayload, LinearGlobalError> =>
     root("mutation", "teamUnarchive", TeamArchivePayload, args, { id: "String!" }, globalErrors),
   teamUpdate: (args: {
@@ -26157,6 +26537,74 @@ export const Linear = {
       WorkflowStatePayload,
       args,
       { input: "WorkflowStateUpdateInput!", id: "String!" },
+      globalErrors,
+    ),
+  workspacePinnedResourceCreate: (args: {
+    readonly input: WorkspacePinnedResourceCreateInput;
+  }): Query<WorkspacePinnedResourcePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspacePinnedResourceCreate",
+      WorkspacePinnedResourcePayload,
+      args,
+      { input: "WorkspacePinnedResourceCreateInput!" },
+      globalErrors,
+    ),
+  workspacePinnedResourceDelete: (args: {
+    readonly id: string;
+  }): Query<DeletePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspacePinnedResourceDelete",
+      DeletePayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+    ),
+  workspacePinnedResourceUpdate: (args: {
+    readonly input: WorkspacePinnedResourceUpdateInput;
+    readonly id: string;
+  }): Query<WorkspacePinnedResourcePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspacePinnedResourceUpdate",
+      WorkspacePinnedResourcePayload,
+      args,
+      { input: "WorkspacePinnedResourceUpdateInput!", id: "String!" },
+      globalErrors,
+    ),
+  workspaceResourceSectionCreate: (args: {
+    readonly input: WorkspaceResourceSectionCreateInput;
+  }): Query<WorkspaceResourceSectionPayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspaceResourceSectionCreate",
+      WorkspaceResourceSectionPayload,
+      args,
+      { input: "WorkspaceResourceSectionCreateInput!" },
+      globalErrors,
+    ),
+  workspaceResourceSectionDelete: (args: {
+    readonly id: string;
+  }): Query<DeletePayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspaceResourceSectionDelete",
+      DeletePayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+    ),
+  workspaceResourceSectionUpdate: (args: {
+    readonly input: WorkspaceResourceSectionUpdateInput;
+    readonly id: string;
+  }): Query<WorkspaceResourceSectionPayload, LinearGlobalError> =>
+    root(
+      "mutation",
+      "workspaceResourceSectionUpdate",
+      WorkspaceResourceSectionPayload,
+      args,
+      { input: "WorkspaceResourceSectionUpdateInput!", id: "String!" },
       globalErrors,
     ),
 };

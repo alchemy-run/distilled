@@ -9787,7 +9787,13 @@ export interface DeleteIAMPolicyAssignmentResponse {
   RequestId?: string | undefined;
   Status?: number | undefined;
 }
-export type ServiceType = "REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG" | (string & {});
+export type ServiceType =
+  | "REDSHIFT"
+  | "QBUSINESS"
+  | "ATHENA"
+  | "GLUE_DATA_CATALOG"
+  | "KIRO"
+  | (string & {});
 export interface DeleteIdentityPropagationConfigRequest {
   AwsAccountId: string;
   Service: ServiceType;

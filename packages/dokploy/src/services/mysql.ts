@@ -241,6 +241,11 @@ export interface UpdateMysqlRequestEndpointSpecSwarm {
   Mode?: string | undefined;
   Ports?: UpdateMysqlRequestEndpointSpecSwarmPortsList | undefined;
 }
+export type UpdateMysqlRequestLogDriverSwarmOptionsMap = { [key: string]: string | undefined };
+export interface UpdateMysqlRequestLogDriverSwarm {
+  Name?: string | undefined;
+  Options?: UpdateMysqlRequestLogDriverSwarmOptionsMap | undefined;
+}
 export interface UpdateMysqlRequestUlimitsSwarmItem {
   Name: string;
   Soft: number;
@@ -265,6 +270,7 @@ export interface UpdateMysqlRequest {
   memoryLimit?: string | null | undefined;
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
+  shmSize?: string | null | undefined;
   externalPort?: number | null | undefined;
   applicationStatus?: UpdateMysqlRequestApplicationStatus | (string & {}) | undefined;
   healthCheckSwarm?: UpdateMysqlRequestHealthCheckSwarm | null | undefined;
@@ -277,6 +283,7 @@ export interface UpdateMysqlRequest {
   networkSwarm?: UpdateMysqlRequestNetworkSwarmList | null | undefined;
   stopGracePeriodSwarm?: number | null | undefined;
   endpointSpecSwarm?: UpdateMysqlRequestEndpointSpecSwarm | null | undefined;
+  logDriverSwarm?: UpdateMysqlRequestLogDriverSwarm | null | undefined;
   ulimitsSwarm?: UpdateMysqlRequestUlimitsSwarmList | null | undefined;
   replicas?: number | undefined;
   createdAt?: string | undefined;
@@ -584,7 +591,7 @@ export const updateMysql: API.OperationMethod<
   UpdateMysqlError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(309, __c9, 21) as any as S.Schema<UpdateMysqlRequest>,
+  input: __S(310, __c9, 22) as any as S.Schema<UpdateMysqlRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateMysqlResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -829,14 +836,21 @@ function __c9(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Options: S.optional(__S(301, __c9, 13)),
+        }),
+      ).annotate({ identifier: "UpdateMysqlRequestLogDriverSwarm" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Soft: S.Number,
           Hard: S.Number,
         }),
       ).annotate({ identifier: "UpdateMysqlRequestUlimitsSwarmItem" });
-    case 20:
-      return S.Array(__S(307, __c9, 19));
     case 21:
+      return S.Array(__S(308, __c9, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           mysqlId: S.String,
@@ -855,6 +869,7 @@ function __c9(j: number): any {
           memoryLimit: S.optional(S.NullOr(S.String)),
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
+          shmSize: S.optional(S.NullOr(S.String)),
           externalPort: S.optional(S.NullOr(S.Number)),
           applicationStatus: S.optional(S.String),
           healthCheckSwarm: S.optional(S.NullOr(__S(289, __c9, 1))),
@@ -867,7 +882,8 @@ function __c9(j: number): any {
           networkSwarm: S.optional(S.NullOr(__S(303, __c9, 15))),
           stopGracePeriodSwarm: S.optional(S.NullOr(S.Number)),
           endpointSpecSwarm: S.optional(S.NullOr(__S(306, __c9, 18))),
-          ulimitsSwarm: S.optional(S.NullOr(__S(308, __c9, 20))),
+          logDriverSwarm: S.optional(S.NullOr(__S(307, __c9, 19))),
+          ulimitsSwarm: S.optional(S.NullOr(__S(309, __c9, 21))),
           replicas: S.optional(S.Number),
           createdAt: S.optional(S.String),
           networkIds: S.optional(S.NullOr(__S(288, __c9, 0))),

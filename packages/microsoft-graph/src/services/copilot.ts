@@ -509,6 +509,13 @@ export interface GetPackagesRequest {
 }
 export type PackageStatus = "none" | "some" | "all" | "unknownFutureValue";
 export type GetPackagesResponseElementTypesList = Array<string>;
+export type AccessEntityType = "user" | "group" | "unknownFutureValue";
+export interface PackageAccessEntity {
+  resourceId?: string | undefined;
+  resourceType?: AccessEntityType | undefined;
+  odataType?: string | undefined;
+}
+export type GetPackagesResponseOwnersList = Array<PackageAccessEntity>;
 /** The lifecycle status of a package governance request. */
 export type CopilotPackageRequestStatus =
   | "pending"
@@ -524,12 +531,6 @@ export type CopilotPackageRequestType =
   | "unknownFutureValue";
 export type GetPackagesResponseSupportedHostsList = Array<string>;
 export type PackageType = "microsoft" | "external" | "shared" | "custom" | "unknownFutureValue";
-export type AccessEntityType = "user" | "group" | "unknownFutureValue";
-export interface PackageAccessEntity {
-  resourceId?: string | undefined;
-  resourceType?: AccessEntityType | undefined;
-  odataType?: string | undefined;
-}
 export type GetPackagesResponseAcquireUsersAndGroupsList = Array<PackageAccessEntity>;
 export type GetPackagesResponseAllowedUsersAndGroupsList = Array<PackageAccessEntity>;
 export type GetPackagesResponseCategoriesList = Array<string>;
@@ -616,6 +617,7 @@ export interface GetPackagesResponse {
   manifestId?: string | null | undefined;
   manifestVersion?: string | null | undefined;
   ownerId?: string | null | undefined;
+  owners?: GetPackagesResponseOwnersList | undefined;
   platform?: string | null | undefined;
   publisher?: string | null | undefined;
   requestStatus?: CopilotPackageRequestStatus | null | undefined;
@@ -820,6 +822,7 @@ export interface ListPackagesRequest {
   nextLink?: string | undefined;
 }
 export type CopilotPackageDetailElementTypesList = Array<string>;
+export type CopilotPackageDetailOwnersList = Array<PackageAccessEntity>;
 export type CopilotPackageDetailSupportedHostsList = Array<string>;
 export type CopilotPackageDetailAcquireUsersAndGroupsList = Array<PackageAccessEntity>;
 export type CopilotPackageDetailAllowedUsersAndGroupsList = Array<PackageAccessEntity>;
@@ -848,6 +851,7 @@ export interface CopilotPackageDetail {
   manifestId?: string | null | undefined;
   manifestVersion?: string | null | undefined;
   ownerId?: string | null | undefined;
+  owners?: CopilotPackageDetailOwnersList | undefined;
   platform?: string | null | undefined;
   publisher?: string | null | undefined;
   requestStatus?: CopilotPackageRequestStatus | null | undefined;
@@ -2682,6 +2686,7 @@ function __c29(j: number): any {
           manifestId: S.optional(S.NullOr(S.String)),
           manifestVersion: S.optional(S.NullOr(S.String)),
           ownerId: S.optional(S.NullOr(S.String)),
+          owners: S.optional(__S(481, __c30, 1)),
           platform: S.optional(S.NullOr(S.String)),
           publisher: S.optional(S.NullOr(S.String)),
           requestStatus: S.optional(S.NullOr(S.String)),
@@ -2981,6 +2986,7 @@ function __c42(j: number): any {
           manifestId: S.optional(S.NullOr(S.String)),
           manifestVersion: S.optional(S.NullOr(S.String)),
           ownerId: S.optional(S.NullOr(S.String)),
+          owners: S.optional(__S(481, __c30, 1)),
           platform: S.optional(S.NullOr(S.String)),
           publisher: S.optional(S.NullOr(S.String)),
           requestStatus: S.optional(S.NullOr(S.String)),

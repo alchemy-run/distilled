@@ -83,6 +83,9 @@ clearModels(outDir);
 const services = fs.readdirSync(modelsRoot).sort();
 let written = 0;
 const skipped: string[] = [];
+const skippedCborStreaming: string[] = [];
+const hasStreamingShape = (model: { shapes?: Record<string, any> }) =>
+  Object.values(model.shapes ?? {}).some((s) => s?.traits?.["smithy.api#streaming"] != null);
 for (const service of services) {
   const base = path.join(modelsRoot, service, "service");
   if (!fs.existsSync(base)) continue;
@@ -96,8 +99,15 @@ for (const service of services) {
   const model = JSON.parse(fs.readFileSync(path.join(base, version, file), "utf8"));
   // A service with no protocol the runtime implements (an rpcv2Json-only
   // one, say) has no SDK yet.
-  if (supportedProtocol(serviceOf(model)?.traits) === undefined) {
+  const protocol = supportedProtocol(serviceOf(model)?.traits);
+  if (protocol === undefined) {
     skipped.push(service);
+    continue;
+  }
+  // The rpcv2Cbor runtime has no event streams or streaming blobs yet
+  // (spec.ts refuses them), so such a service has no SDK yet either.
+  if (protocol === "smithy.protocols#rpcv2Cbor" && hasStreamingShape(model)) {
+    skippedCborStreaming.push(service);
     continue;
   }
   const dropped = dropForeignNamespaceShapes(model);
@@ -113,6 +123,9 @@ for (const service of services) {
 console.log(`✅ ${written} AWS Smithy models → ${outDir}`);
 if (skipped.length > 0) {
   console.log(`   skipped (no supported protocol): ${skipped.join(", ")}`);
+}
+if (skippedCborStreaming.length > 0) {
+  console.log(`   skipped (rpcv2Cbor streaming): ${skippedCborStreaming.join(", ")}`);
 }
 
 // ---- Event schemas ----------------------------------------------------------

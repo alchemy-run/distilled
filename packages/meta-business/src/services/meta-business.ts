@@ -4307,7 +4307,7 @@ export interface CreateAdAccountAdsRequest {
   ad_schedule_end_time?: string | undefined;
   ad_schedule_start_time?: string | undefined;
   adlabels?: CreateAdAccountAdsRequestAdlabelsList | undefined;
-  adset_id?: number | undefined;
+  adset_id?: string | undefined;
   adset_spec?: AdSet | undefined;
   audience_id?: string | undefined;
   bid_amount?: number | undefined;
@@ -13729,7 +13729,7 @@ export type CreateIGUserForIGOnlyAPIMediaResponseBodyMap = { [key: string]: unkn
 export type CreateIGUserForIGOnlyAPIMediaResponse = CreateIGUserForIGOnlyAPIMediaResponseBodyMap;
 export interface CreateIGUserForIGOnlyAPIMediapublishRequest {
   ig_user_for_ig_only_api_id: string;
-  creation_id: number;
+  creation_id: string;
 }
 export type CreateIGUserForIGOnlyAPIMediapublishResponseBodyMap = {
   [key: string]: unknown | undefined;
@@ -13959,7 +13959,7 @@ export interface CreateIGUserMediaRequest {
 }
 export interface CreateIGUserMediaPublishRequest {
   ig_user_id: string;
-  creation_id: number;
+  creation_id: string;
 }
 export interface CreateIGUserMentionsRequest {
   ig_user_id: string;
@@ -15769,7 +15769,68 @@ export interface CreatePageMessageAttachmentsRequest {
 export type CreatePageMessageAttachmentsResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreatePageMessageAttachmentsResponse = CreatePageMessageAttachmentsResponseBodyMap;
 export type PagemessagesFolderEnumParam = "PARTNERSHIP";
-export type CreatePageMessagesRequestMessageMap = { [key: string]: unknown | undefined };
+export type PageMessagesAttachmentType = "audio" | "file" | "image" | "template" | "video";
+export type PageMessagesTemplateType = "button" | "generic" | "media";
+export type PageMessagesButtonType =
+  | "account_link"
+  | "account_unlink"
+  | "game_play"
+  | "phone_number"
+  | "postback"
+  | "web_url";
+export interface PageMessagesButton {
+  type?: PageMessagesButtonType | (string & {}) | undefined;
+  title?: string | undefined;
+  url?: string | undefined;
+  payload?: string | undefined;
+  webview_height_ratio?: string | undefined;
+  messenger_extensions?: boolean | undefined;
+  fallback_url?: string | undefined;
+  webview_share_button?: string | undefined;
+}
+export type PageMessagesButtonList = Array<PageMessagesButton>;
+export interface PageMessagesTemplateElement {
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  image_url?: string | undefined;
+  default_action?: PageMessagesButton | undefined;
+  media_type?: string | undefined;
+  url?: string | undefined;
+  attachment_id?: string | undefined;
+  buttons?: PageMessagesButtonList | undefined;
+}
+export type PageMessagesTemplateElementList = Array<PageMessagesTemplateElement>;
+export interface PageMessagesAttachmentPayload {
+  url?: string | undefined;
+  is_reusable?: boolean | undefined;
+  attachment_id?: string | undefined;
+  template_type?: PageMessagesTemplateType | (string & {}) | undefined;
+  text?: string | undefined;
+  elements?: PageMessagesTemplateElementList | undefined;
+  buttons?: PageMessagesButtonList | undefined;
+  sharable?: boolean | undefined;
+  image_aspect_ratio?: string | undefined;
+}
+export interface PageMessagesAttachment {
+  type: PageMessagesAttachmentType | (string & {});
+  payload: PageMessagesAttachmentPayload;
+}
+export type PageMessagesAttachmentList = Array<PageMessagesAttachment>;
+export type PageMessagesQuickReplyContentType = "text" | "user_email" | "user_phone_number";
+export interface PageMessagesQuickReply {
+  content_type: PageMessagesQuickReplyContentType | (string & {});
+  title?: string | undefined;
+  payload?: string | undefined;
+  image_url?: string | undefined;
+}
+export type PageMessagesQuickReplyList = Array<PageMessagesQuickReply>;
+export interface PageMessagesMessage {
+  text?: string | undefined;
+  attachment?: PageMessagesAttachment | undefined;
+  attachments?: PageMessagesAttachmentList | undefined;
+  quick_replies?: PageMessagesQuickReplyList | undefined;
+  metadata?: string | undefined;
+}
 export type PagemessagesMessagingTypeEnumParam = "MESSAGE_TAG" | "RESPONSE" | "UPDATE" | "UTILITY";
 export type PagemessagesNotificationTypeEnumParam = "NO_PUSH" | "REGULAR" | "SILENT_PUSH";
 export type CreatePageMessagesRequestRecipientMap = { [key: string]: unknown | undefined };
@@ -15781,12 +15842,17 @@ export type PagemessagesSenderActionEnumParam =
   | "TYPING_ON"
   | "UNREACT";
 export type PagemessagesSuggestionActionEnumParam = "ACCEPT" | "DISMISS" | "IMPRESSION";
-export type CreatePageMessagesRequestTagMap = { [key: string]: unknown | undefined };
+export type PageMessagesTag =
+  | "ACCOUNT_UPDATE"
+  | "CONFIRMED_EVENT_UPDATE"
+  | "CUSTOMER_FEEDBACK"
+  | "HUMAN_AGENT"
+  | "POST_PURCHASE_UPDATE";
 export type CreatePageMessagesRequestThreadControlMap = { [key: string]: unknown | undefined };
 export interface CreatePageMessagesRequest {
   page_id: string;
   folder?: PagemessagesFolderEnumParam | (string & {}) | undefined;
-  message?: CreatePageMessagesRequestMessageMap | undefined;
+  message?: PageMessagesMessage | undefined;
   messaging_type?: PagemessagesMessagingTypeEnumParam | (string & {}) | undefined;
   notification_type?: PagemessagesNotificationTypeEnumParam | (string & {}) | undefined;
   payload?: string | undefined;
@@ -15795,8 +15861,12 @@ export interface CreatePageMessagesRequest {
   reply_to?: CreatePageMessagesRequestReplyToMap | undefined;
   sender_action?: PagemessagesSenderActionEnumParam | (string & {}) | undefined;
   suggestion_action?: PagemessagesSuggestionActionEnumParam | (string & {}) | undefined;
-  tag?: CreatePageMessagesRequestTagMap | undefined;
+  tag?: PageMessagesTag | (string & {}) | undefined;
   thread_control?: CreatePageMessagesRequestThreadControlMap | undefined;
+}
+export interface PageMessagesSent {
+  recipient_id?: string | undefined;
+  message_id?: string | undefined;
 }
 export type PagemessageTemplatesCategoryEnumParam = "UTILITY";
 export type CreatePageMessageTemplatesRequestComponentsItemMap = {
@@ -16470,6 +16540,11 @@ export interface CreatePageVideoReelsRequest {
   upload_phase: PagevideoReelsUploadPhaseEnumParam | (string & {});
   video_id?: string | undefined;
   video_state?: PagevideoReelsVideoStateEnumParam | (string & {}) | undefined;
+}
+export interface PageVideoReelsResult {
+  video_id?: string | undefined;
+  upload_url?: string | undefined;
+  success?: boolean | undefined;
 }
 export type CreatePageVideosRequestAdBreaksList = Array<unknown>;
 export type CreatePageVideosRequestBackdatedPostList = Array<unknown>;
@@ -35067,7 +35142,6 @@ export interface ListAdVideoVideoInsightsRequest {
   after?: string | undefined;
   before?: string | undefined;
 }
-export type InsightsValueValueMap = { [key: string]: unknown | undefined };
 export interface InsightsValue {
   campaign_id?: string | undefined;
   earning_source?: string | undefined;
@@ -35082,7 +35156,7 @@ export interface InsightsValue {
   recurring_notifications_frequency?: string | undefined;
   recurring_notifications_topic?: string | undefined;
   start_time?: string | undefined;
-  value?: InsightsValueValueMap | undefined;
+  value?: unknown | undefined;
 }
 export type InsightsResultValuesList = Array<InsightsValue>;
 export interface InsightsResult {
@@ -39920,25 +39994,21 @@ export type ShadowigmediainsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGMediaInsightsRequestPeriodList = Array<
-  ShadowigmediainsightsPeriodEnumParam | (string & {})
->;
 export type ListIGMediaInsightsRequestFieldsList = Array<string>;
 export interface ListIGMediaInsightsRequest {
   ig_media_id: string;
   breakdown?: ListIGMediaInsightsRequestBreakdownList | undefined;
   metric: ListIGMediaInsightsRequestMetricList;
-  period?: ListIGMediaInsightsRequestPeriodList | undefined;
+  period?: ShadowigmediainsightsPeriodEnumParam | (string & {}) | undefined;
   fields?: ListIGMediaInsightsRequestFieldsList | undefined;
   limit?: number | undefined;
   after?: string | undefined;
   before?: string | undefined;
 }
 export type InstagramInsightsResultTotalValueMap = { [key: string]: unknown | undefined };
-export type InstagramInsightsValueValueMap = { [key: string]: unknown | undefined };
 export interface InstagramInsightsValue {
   end_time?: string | undefined;
-  value?: InstagramInsightsValueValueMap | undefined;
+  value?: unknown | undefined;
 }
 export type InstagramInsightsResultValuesList = Array<InstagramInsightsValue>;
 export interface InstagramInsightsResult {
@@ -41081,9 +41151,6 @@ export type UserinsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGUserForIGOnlyAPIInsightsRequestPeriodList = Array<
-  UserinsightsPeriodEnumParam | (string & {})
->;
 export type UserinsightsTimeframeEnumParam =
   | "last_14_days"
   | "last_30_days"
@@ -41097,7 +41164,7 @@ export interface ListIGUserForIGOnlyAPIInsightsRequest {
   breakdown?: ListIGUserForIGOnlyAPIInsightsRequestBreakdownList | undefined;
   metric: ListIGUserForIGOnlyAPIInsightsRequestMetricList;
   metric_type?: UserinsightsMetricTypeEnumParam | (string & {}) | undefined;
-  period: ListIGUserForIGOnlyAPIInsightsRequestPeriodList;
+  period: UserinsightsPeriodEnumParam | (string & {});
   since?: string | undefined;
   timeframe?: UserinsightsTimeframeEnumParam | (string & {}) | undefined;
   until?: string | undefined;
@@ -41106,7 +41173,7 @@ export interface ListIGUserForIGOnlyAPIInsightsRequest {
   after?: string | undefined;
   before?: string | undefined;
 }
-export type ListIGUserForIGOnlyAPIInsightsResponseDataList = Array<InsightsResult>;
+export type ListIGUserForIGOnlyAPIInsightsResponseDataList = Array<InstagramInsightsResult>;
 export type ListIGUserForIGOnlyAPIInsightsResponseSummaryMap = {
   [key: string]: unknown | undefined;
 };
@@ -41309,9 +41376,6 @@ export type ShadowiguserinsightsPeriodEnumParam =
   | "month"
   | "total_over_range"
   | "week";
-export type ListIGUserInsightsRequestPeriodList = Array<
-  ShadowiguserinsightsPeriodEnumParam | (string & {})
->;
 export type ShadowiguserinsightsTimeframeEnumParam =
   | "last_14_days"
   | "last_30_days"
@@ -41325,7 +41389,7 @@ export interface ListIGUserInsightsRequest {
   breakdown?: ListIGUserInsightsRequestBreakdownList | undefined;
   metric: ListIGUserInsightsRequestMetricList;
   metric_type?: ShadowiguserinsightsMetricTypeEnumParam | (string & {}) | undefined;
-  period: ListIGUserInsightsRequestPeriodList;
+  period: ShadowiguserinsightsPeriodEnumParam | (string & {});
   since?: string | undefined;
   timeframe?: ShadowiguserinsightsTimeframeEnumParam | (string & {}) | undefined;
   until?: string | undefined;
@@ -42909,8 +42973,7 @@ export type PageinsightsDatePresetEnumParam =
   | "this_year"
   | "today"
   | "yesterday";
-export type ListPageInsightsRequestMetricItemMap = { [key: string]: unknown | undefined };
-export type ListPageInsightsRequestMetricList = Array<ListPageInsightsRequestMetricItemMap>;
+export type ListPageInsightsRequestMetricList = Array<string>;
 export type PageinsightsPeriodEnumParam =
   | "day"
   | "days_28"
@@ -43401,8 +43464,7 @@ export type PagepostinsightsDatePresetEnumParam =
   | "this_year"
   | "today"
   | "yesterday";
-export type ListPagePostInsightsRequestMetricItemMap = { [key: string]: unknown | undefined };
-export type ListPagePostInsightsRequestMetricList = Array<ListPagePostInsightsRequestMetricItemMap>;
+export type ListPagePostInsightsRequestMetricList = Array<string>;
 export type PagepostinsightsPeriodEnumParam =
   | "day"
   | "days_28"
@@ -56826,12 +56888,12 @@ export const createPageMessageAttachments: API.OperationMethod<
 export type CreatePageMessagesError = MetaBusinessOpError;
 export const createPageMessages: API.OperationMethod<
   CreatePageMessagesRequest,
-  Page,
+  PageMessagesSent,
   CreatePageMessagesError,
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26656, __c833, 0) as any as S.Schema<CreatePageMessagesRequest>,
-  output: __S(24496, __c765, 16) as any as S.Schema<Page>,
+  input: __S(26666, __c833, 10) as any as S.Schema<CreatePageMessagesRequest>,
+  output: __S(26667, __c833, 11) as any as S.Schema<PageMessagesSent>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -57340,12 +57402,12 @@ export const createPageVideoCopyrights: API.OperationMethod<
 export type CreatePageVideoReelsError = MetaBusinessOpError;
 export const createPageVideoReels: API.OperationMethod<
   CreatePageVideoReelsRequest,
-  AdVideo,
+  PageVideoReelsResult,
   CreatePageVideoReelsError,
   MetaBusinessOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28000, __c875, 0) as any as S.Schema<CreatePageVideoReelsRequest>,
-  output: __S(24487, __c765, 7) as any as S.Schema<AdVideo>,
+  output: __S(28001, __c875, 1) as any as S.Schema<PageVideoReelsResult>,
   errors: [],
   serviceErrors: MetaBusinessServiceErrors,
   protocol: MetaBusinessProtocol,
@@ -77437,11 +77499,11 @@ export const listIGUserForIGOnlyAPIInsights: API.PaginatedOperationMethod<
   ListIGUserForIGOnlyAPIInsightsResponse,
   ListIGUserForIGOnlyAPIInsightsError,
   MetaBusinessOpContext,
-  InsightsResult
+  InstagramInsightsResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(6560, __c205, 0) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsRequest>,
-    output: __S(56292, __c1759, 4) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsResponse>,
+    output: __S(5764, __c180, 4) as any as S.Schema<ListIGUserForIGOnlyAPIInsightsResponse>,
     errors: [],
     serviceErrors: MetaBusinessServiceErrors,
     protocol: MetaBusinessProtocol,
@@ -91707,9 +91769,9 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_media_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
-          period: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
+          period: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -91724,7 +91786,7 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end_time: S.optional(S.String),
-          value: S.optional(__S(32, __c1, 0)),
+          value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InstagramInsightsValue" });
     case 1:
@@ -92329,10 +92391,10 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
-          period: __S(23424, __c732, 0).pipe(T.Query()),
+          period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -92527,10 +92589,10 @@ function __c217(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query())),
-          metric: __S(23424, __c732, 0).pipe(T.Query()),
+          breakdown: S.optional(__S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          metric: __S(23424, __c732, 0).pipe(T.Query(), T.CommaDelimited({})),
           metric_type: S.optional(S.String.pipe(T.Query())),
-          period: __S(23424, __c732, 0).pipe(T.Query()),
+          period: S.String.pipe(T.Query()),
           since: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -94443,7 +94505,7 @@ function __c317(j: number): any {
           page_id: S.String.pipe(T.Label()),
           breakdown: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
           date_preset: S.optional(S.String.pipe(T.Query())),
-          metric: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
+          metric: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           period: S.optional(S.String.pipe(T.Query())),
           show_description_from_api_doc: S.optional(S.Boolean.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
@@ -95004,7 +95066,7 @@ function __c343(j: number): any {
         S.Struct({
           page_post_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
-          metric: S.optional(__S(23392, __c731, 0).pipe(T.Query())),
+          metric: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           period: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
@@ -102608,9 +102670,9 @@ function __c707(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_for_ig_only_api_id: S.String.pipe(T.Label()),
-          creation_id: S.Number,
+          creation_id: S.String,
         }).pipe(
-          T.Http({ method: "POST", uri: "/{ig_user_for_ig_only_api_id}/mediapublish", code: 200 }),
+          T.Http({ method: "POST", uri: "/{ig_user_for_ig_only_api_id}/media_publish", code: 200 }),
         ),
       ).annotate({ identifier: "CreateIGUserForIGOnlyAPIMediapublishRequest" });
   }
@@ -102847,7 +102909,7 @@ function __c720(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ig_user_id: S.String.pipe(T.Label()),
-          creation_id: S.Number,
+          creation_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/{ig_user_id}/media_publish", code: 200 })),
       ).annotate({ identifier: "CreateIGUserMediaPublishRequest" });
   }
@@ -108031,9 +108093,83 @@ function __c833(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+          title: S.optional(S.String),
+          url: S.optional(S.String),
+          payload: S.optional(S.String),
+          webview_height_ratio: S.optional(S.String),
+          messenger_extensions: S.optional(S.Boolean),
+          fallback_url: S.optional(S.String),
+          webview_share_button: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesButton" });
+    case 1:
+      return S.Array(__S(26656, __c833, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          image_url: S.optional(S.String),
+          default_action: S.optional(__S(26656, __c833, 0)),
+          media_type: S.optional(S.String),
+          url: S.optional(S.String),
+          attachment_id: S.optional(S.String),
+          buttons: S.optional(__S(26657, __c833, 1)),
+        }),
+      ).annotate({ identifier: "PageMessagesTemplateElement" });
+    case 3:
+      return S.Array(__S(26658, __c833, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          is_reusable: S.optional(S.Boolean),
+          attachment_id: S.optional(S.String),
+          template_type: S.optional(S.String),
+          text: S.optional(S.String),
+          elements: S.optional(__S(26659, __c833, 3)),
+          buttons: S.optional(__S(26657, __c833, 1)),
+          sharable: S.optional(S.Boolean),
+          image_aspect_ratio: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesAttachmentPayload" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          payload: __S(26660, __c833, 4),
+        }),
+      ).annotate({ identifier: "PageMessagesAttachment" });
+    case 6:
+      return S.Array(__S(26661, __c833, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          content_type: S.String,
+          title: S.optional(S.String),
+          payload: S.optional(S.String),
+          image_url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesQuickReply" });
+    case 8:
+      return S.Array(__S(26663, __c833, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          attachment: S.optional(__S(26661, __c833, 5)),
+          attachments: S.optional(__S(26662, __c833, 6)),
+          quick_replies: S.optional(__S(26664, __c833, 8)),
+          metadata: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesMessage" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           page_id: S.String.pipe(T.Label()),
           folder: S.optional(S.String),
-          message: S.optional(__S(32, __c1, 0)),
+          message: S.optional(__S(26665, __c833, 9)),
           messaging_type: S.optional(S.String),
           notification_type: S.optional(S.String),
           payload: S.optional(S.String),
@@ -108042,10 +108178,17 @@ function __c833(j: number): any {
           reply_to: S.optional(__S(32, __c1, 0)),
           sender_action: S.optional(S.String),
           suggestion_action: S.optional(S.String),
-          tag: S.optional(__S(32, __c1, 0)),
+          tag: S.optional(S.String),
           thread_control: S.optional(__S(32, __c1, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{page_id}/messages", code: 200 })),
       ).annotate({ identifier: "CreatePageMessagesRequest" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          recipient_id: S.optional(S.String),
+          message_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PageMessagesSent" });
   }
 }
 function __c834(j: number): any {
@@ -108841,6 +108984,14 @@ function __c875(j: number): any {
           video_state: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/{page_id}/video_reels", code: 200 })),
       ).annotate({ identifier: "CreatePageVideoReelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          video_id: S.optional(S.String),
+          upload_url: S.optional(S.String),
+          success: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PageVideoReelsResult" });
   }
 }
 function __c876(j: number): any {
@@ -126237,7 +126388,7 @@ function __c1726(j: number): any {
           ad_schedule_end_time: S.optional(S.String),
           ad_schedule_start_time: S.optional(S.String),
           adlabels: S.optional(__S(23392, __c731, 0)),
-          adset_id: S.optional(S.Number),
+          adset_id: S.optional(S.String),
           adset_spec: S.optional(__S(24459, __c764, 11)),
           audience_id: S.optional(S.String),
           bid_amount: S.optional(S.Number),
@@ -127015,7 +127166,7 @@ function __c1759(j: number): any {
           recurring_notifications_frequency: S.optional(S.String),
           recurring_notifications_topic: S.optional(S.String),
           start_time: S.optional(S.String),
-          value: S.optional(__S(32, __c1, 0)),
+          value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InsightsValue" });
     case 1:

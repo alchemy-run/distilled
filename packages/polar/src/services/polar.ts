@@ -39,6 +39,7 @@ export class BadRequest
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -53,6 +54,7 @@ export class BadRequest
     | PaymentMethodInUseByActiveSubscription
     | RotateNotPermitted
     | BadRequest2
+    | OrganizationDomainVerificationFailed
     | string;
 }
 
@@ -70,6 +72,9 @@ export class Conflict
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -98,6 +103,9 @@ export class Conflict
     | AmbiguousExternalCustomerID
     | DisputeNotOpenError
     | AmbiguousExternalMeterID
+    | OrganizationDomainAlreadyExists
+    | OrganizationDomainRequiredBySSO
+    | OrganizationDomainVerifiedElsewhere
     | Error409Body5
     | ProductNotDeletable
     | RefundPaymentAlreadyRefundedByStripe
@@ -171,7 +179,7 @@ export class UnprocessableEntity
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1251, __c156, 3)),
+          /*@__PURE__*/ S.suspend(() => __S(1323, __c165, 3)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
@@ -3406,7 +3414,7 @@ export type CheckoutConfirmSharedPaymentTokenCustomFieldDataValue = string | num
 export type CheckoutConfirmSharedPaymentTokenCustomFieldDataMap = {
   [key: string]: CheckoutConfirmSharedPaymentTokenCustomFieldDataValue | null | undefined;
 };
-/** Confirm a checkout session using a Stripe shared payment token granted by an agent. Only supported for one-time payments. */
+/** Confirm a checkout session using a Stripe shared payment token granted by an agent. Subscriptions require a recurring token matching the product's interval and currency, which is then charged on every renewal. Not supported for trials or free checkouts. */
 export interface CheckoutConfirmSharedPaymentToken {
   /** Key-value object storing custom field values. */
   custom_field_data?: CheckoutConfirmSharedPaymentTokenCustomFieldDataMap | undefined;
@@ -3464,6 +3472,7 @@ export type CheckoutPublicConfirmedDiscount =
 export type SubscriptionProrationBehavior = "invoice" | "prorate" | "next_period" | "reset";
 /** Proration behavior applied when customer updates their subscription from the portal. */
 export type CheckoutOrganizationProrationBehavior = SubscriptionProrationBehavior | string;
+export type OrganizationPaymentUnavailableReason = "test_mode" | "denied" | "unavailable";
 export interface CheckoutOrganization {
   /** Creation timestamp of the object. */
   created_at: string;
@@ -3481,10 +3490,53 @@ export interface CheckoutOrganization {
   proration_behavior: CheckoutOrganizationProrationBehavior;
   /** Whether customers can update their subscriptions from the customer portal. */
   allow_customer_updates: boolean;
+  /** Whether the organization can accept payments. */
+  payment_ready: boolean;
+  /** Why the organization can't accept payments. */
+  payment_unavailable_reason: OrganizationPaymentUnavailableReason | null;
 }
 export type CheckoutPublicConfirmedAttachedCustomFieldsList = Array<AttachedCustomField>;
 /** Payment method types to offer in the payment form. */
 export type CheckoutPublicConfirmedPaymentMethodTypesList = Array<string>;
+export interface UCPCardInstrument {
+  type?: string | undefined;
+}
+export interface UCPStripeBusinessProfile {
+  /** ID of the Stripe business profile. */
+  business_profile: string;
+}
+export interface UCPLinkInstrument {
+  type?: string | undefined;
+  config: UCPStripeBusinessProfile;
+}
+export type UCPPaymentHandlerAvailableInstrumentsItem = UCPCardInstrument | UCPLinkInstrument;
+export type UCPPaymentHandlerAvailableInstrumentsList =
+  Array<UCPPaymentHandlerAvailableInstrumentsItem>;
+export type UCPStripePaymentHandlerConfigEnvironment = "testmode" | "livemode";
+export interface UCPStripePaymentHandlerConfig {
+  /** ID of the Stripe business profile. */
+  business_profile: string;
+  environment: UCPStripePaymentHandlerConfigEnvironment;
+}
+/** A payment handler, as defined by the Universal Commerce Protocol. */
+export interface UCPPaymentHandler {
+  id: string;
+  version: string;
+  spec: string;
+  schema: string;
+  available_instruments: UCPPaymentHandlerAvailableInstrumentsList;
+  config: UCPStripePaymentHandlerConfig;
+}
+export type UCPPaymentHandlersValueList = Array<UCPPaymentHandler>;
+/** Payment handlers an agent can pay with, keyed by handler name. */
+export type UCPPaymentHandlersMap = { [key: string]: UCPPaymentHandlersValueList | undefined };
+/** Universal Commerce Protocol metadata. */
+export interface UCP {
+  /** Version of the Universal Commerce Protocol. */
+  version: string;
+  /** Payment handlers an agent can pay with, keyed by handler name. */
+  payment_handlers: UCPPaymentHandlersMap;
+}
 /** Checkout session data retrieved using the client secret after confirmation. It contains a customer session token to retrieve order information right after the checkout. */
 export interface CheckoutPublicConfirmed {
   /** The ID of the object. */
@@ -3594,6 +3646,7 @@ export interface CheckoutPublicConfirmed {
   attached_custom_fields: CheckoutPublicConfirmedAttachedCustomFieldsList | null;
   /** Payment method types to offer in the payment form. */
   payment_method_types: CheckoutPublicConfirmedPaymentMethodTypesList;
+  ucp: UCP;
   customer_session_token: string | Redacted.Redacted<string> | null;
 }
 /** Schema to manually grant credits on a customer meter using Polar IDs. */
@@ -5200,6 +5253,8 @@ export interface CustomerOrder {
   net_amount: number;
   /** Sales tax amount in cents. */
   tax_amount: number;
+  /** Tax behavior of the order. `inclusive` means the price includes tax, `exclusive` means tax is added on top. `null` if tax was not calculated. */
+  tax_behavior: TaxBehavior | null;
   /** Amount in cents, after discounts and taxes. */
   total_amount: number;
   /** Customer's balance amount applied to this invoice. Can increase the total amount paid, if the customer has a negative balance, or decrease it, if the customer has a positive balance.Amount in cents. */
@@ -5215,6 +5270,7 @@ export interface CustomerOrder {
   /** The name of the customer that should appear on the invoice. */
   billing_name: string | null;
   billing_address: Address | null;
+  tax_id: CustomerOrderTaxIdList | null;
   /** The invoice number associated with this order. `null` while the order is in `draft` status; assigned at finalize. */
   invoice_number: string | null;
   /** Whether an invoice has been generated for this order. */
@@ -5232,7 +5288,6 @@ export interface CustomerOrder {
   checkout_id: string | null;
   /** When the next automatic payment retry is scheduled. `null` if the order is not in dunning or all retries have been exhausted. */
   next_payment_attempt_at?: string | null | undefined;
-  tax_id: CustomerOrderTaxIdList | null;
   product: CustomerOrderProduct | null;
   subscription: CustomerOrderSubscription | null;
   /** Line items composing the order. */
@@ -5350,6 +5405,19 @@ export interface CustomerOrderPayConfirmationToken {
   payment_processor: PaymentProcessor;
   confirmation_token_id: string;
 }
+/** Pay an order with a Stripe shared payment token granted by an agent. */
+export interface CustomerOrderPaySharedPaymentToken {
+  /** The name of the customer that should appear on the invoice. */
+  billing_name?: string | null | undefined;
+  /** The address of the customer that should appear on the invoice. Address fields used for tax calculation can only be updated on draft orders. */
+  billing_address?: AddressInput | undefined;
+  /** Tax ID for the billing address on a draft order. Set to null to remove it. */
+  tax_id?: string | null | undefined;
+  /** Discount code to apply to the draft order. Set to null to remove it. */
+  discount_code?: string | null | undefined;
+  /** ID of the Stripe shared payment token (`spt_...`). */
+  shared_payment_token_id: string;
+}
 /** Pay a zero-due order that needs no payment method for future charges. */
 export interface CustomerOrderPayWithoutCredentials {
   /** The name of the customer that should appear on the invoice. */
@@ -5364,6 +5432,7 @@ export interface CustomerOrderPayWithoutCredentials {
 export type CustomerOrderPay =
   | CustomerOrderPayPaymentMethod
   | CustomerOrderPayConfirmationToken
+  | CustomerOrderPaySharedPaymentToken
   | CustomerOrderPayWithoutCredentials;
 export interface CustomerPortalOrdersPayRequest {
   /** The order ID. */
@@ -5768,10 +5837,6 @@ export interface CustomerSubscriptionResume {
   /** Resume a paused subscription immediately, starting a new billing period and charging the customer. */
   resume: boolean;
 }
-export interface CustomerSubscriptionReactivate {
-  /** Reactivate a subscription whose trial ended. */
-  reactivate: boolean;
-}
 export interface CustomerSubscriptionUpdateClear {
   /** Clear the pending subscription update. */
   pending_update: unknown | null;
@@ -5783,7 +5848,6 @@ export type CustomerSubscriptionUpdate =
   | CustomerSubscriptionCancel
   | CustomerSubscriptionPause
   | CustomerSubscriptionResume
-  | CustomerSubscriptionReactivate
   | CustomerSubscriptionUpdateClear;
 export interface CustomerPortalSubscriptionsUpdateRequest {
   /** The subscription ID. */
@@ -8200,10 +8264,20 @@ export interface LLMMetadata {
   response?: string | null | undefined;
   /** The number of LLM input tokens used for the event. */
   input_tokens: number;
+  /** The number of LLM input tokens neither read from nor written to the cache. `input_tokens` is the sum of `uncached_input_tokens`, `cache_read_input_tokens` and `cache_write_input_tokens`. */
+  uncached_input_tokens?: number | undefined;
+  /** The number of LLM input tokens read from the cache. Part of `input_tokens`. Replaces the deprecated `cached_input_tokens`. */
+  cache_read_input_tokens?: number | undefined;
+  /** The number of LLM input tokens written to the cache, with any retention. Part of `input_tokens`. */
+  cache_write_input_tokens?: number | undefined;
+  /** The part of `cache_write_input_tokens` written to the cache with a 1-hour retention. */
+  cache_write_1h_input_tokens?: number | undefined;
   /** The number of LLM cached tokens that were used for the event. */
   cached_input_tokens?: number | undefined;
   /** The number of LLM output tokens used for the event. */
   output_tokens: number;
+  /** The number of LLM reasoning (thinking) tokens used for the event. Part of `output_tokens`. */
+  reasoning_output_tokens?: number | undefined;
   /** The total number of LLM tokens used for the event. */
   total_tokens: number;
 }
@@ -8867,6 +8941,7 @@ export interface CheckoutPublic {
   attached_custom_fields: CheckoutPublicAttachedCustomFieldsList | null;
   /** Payment method types to offer in the payment form. */
   payment_method_types: CheckoutPublicPaymentMethodTypesList;
+  ucp: UCP;
 }
 export type LicenseKeysActivateRequestConditionsValue = string | number | number | boolean;
 /** Key-value object allowing you to set conditions that must match when validating the license key. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -10794,6 +10869,8 @@ export type Scope =
   | "products:write"
   | "benefits:read"
   | "benefits:write"
+  | "catalogs:read"
+  | "catalogs:write"
   | "events:read"
   | "events:write"
   | "meters:read"
@@ -10880,6 +10957,8 @@ export type Oauth2ClientsOauth2CreateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2CreateClientRequestGrantTypesItem | (string & {})
 >;
 export type Oauth2ClientsOauth2CreateClientRequestResponseTypesList = Array<string>;
+/** Signing algorithm for ID tokens. Defaults to RS256. */
+export type Oauth2ClientsOauth2CreateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export type SubType = "user" | "organization";
 export interface Oauth2ClientsOauth2CreateClientRequest {
   redirect_uris: Oauth2ClientsOauth2CreateClientRequestRedirectUrisList;
@@ -10889,6 +10968,11 @@ export interface Oauth2ClientsOauth2CreateClientRequest {
     | undefined;
   grant_types?: Oauth2ClientsOauth2CreateClientRequestGrantTypesList | undefined;
   response_types?: Oauth2ClientsOauth2CreateClientRequestResponseTypesList | undefined;
+  /** Signing algorithm for ID tokens. Defaults to RS256. */
+  id_token_signed_response_alg?:
+    | Oauth2ClientsOauth2CreateClientRequestIdTokenSignedResponseAlg
+    | (string & {})
+    | undefined;
   scope?: string | undefined;
   client_name: string;
   client_uri?: string | null | undefined;
@@ -10918,6 +11002,8 @@ export type Oauth2ClientsOauth2UpdateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2UpdateClientRequestGrantTypesItem | (string & {})
 >;
 export type Oauth2ClientsOauth2UpdateClientRequestResponseTypesList = Array<string>;
+/** Signing algorithm for ID tokens. Defaults to RS256. */
+export type Oauth2ClientsOauth2UpdateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export interface Oauth2ClientsOauth2UpdateClientRequest {
   client_id: string;
   redirect_uris: Oauth2ClientsOauth2UpdateClientRequestRedirectUrisList;
@@ -10927,6 +11013,11 @@ export interface Oauth2ClientsOauth2UpdateClientRequest {
     | undefined;
   grant_types?: Oauth2ClientsOauth2UpdateClientRequestGrantTypesList | undefined;
   response_types?: Oauth2ClientsOauth2UpdateClientRequestResponseTypesList | undefined;
+  /** Signing algorithm for ID tokens. Defaults to RS256. */
+  id_token_signed_response_alg?:
+    | Oauth2ClientsOauth2UpdateClientRequestIdTokenSignedResponseAlg
+    | (string & {})
+    | undefined;
   scope?: string | undefined;
   client_name: string;
   client_uri?: string | null | undefined;
@@ -11147,6 +11238,7 @@ export type OrdersCreateRequestBody =
 export interface OrdersCreateRequest {
   body: OrdersCreateRequestBody;
 }
+export type OrderTaxIdList = Array<unknown>;
 export type OrderCustomFieldDataValue = string | number | boolean;
 /** Key-value object storing custom field values. */
 export type OrderCustomFieldDataMap = {
@@ -11310,6 +11402,8 @@ export interface Order {
   net_amount: number;
   /** Sales tax amount in cents. */
   tax_amount: number;
+  /** Tax behavior of the order. `inclusive` means the price includes tax, `exclusive` means tax is added on top. `null` if tax was not calculated. */
+  tax_behavior: TaxBehavior | null;
   /** Amount in cents, after discounts and taxes. */
   total_amount: number;
   /** Customer's balance amount applied to this invoice. Can increase the total amount paid, if the customer has a negative balance, or decrease it, if the customer has a positive balance.Amount in cents. */
@@ -11325,6 +11419,7 @@ export interface Order {
   /** The name of the customer that should appear on the invoice. */
   billing_name: string | null;
   billing_address: Address | null;
+  tax_id: OrderTaxIdList | null;
   /** The invoice number associated with this order. `null` while the order is in `draft` status; assigned at finalize. */
   invoice_number: string | null;
   /** Whether an invoice has been generated for this order. */
@@ -11558,6 +11653,61 @@ export interface OrdersUpdateRequest {
   tax_id?: string | null | undefined;
   /** Discount code to apply to the draft order. Set to null to remove it. */
   discount_code?: string | null | undefined;
+}
+export interface OrganizationDomainsCreateRequest {
+  id: string;
+  /** Domain name, without scheme or path. */
+  domain: string;
+}
+export interface OrganizationDomain {
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  /** The ID of the object. */
+  id: string;
+  /** Domain name. */
+  domain: string;
+  /** When Polar verified the domain. `null` while pending. */
+  verified_at: string | null;
+  /** Name of the DNS TXT record that proves ownership. */
+  verification_record_name: string;
+  /** Value of the DNS TXT record that proves ownership. */
+  verification_record_value: string | null;
+}
+export interface OrganizationDomainsDeleteRequest {
+  id: string;
+  domain_id: string;
+}
+export interface OrganizationDomainsDeleteResponse {}
+export interface OrganizationDomainsListRequest {
+  id: string;
+  /** Page number, defaults to 1. */
+  page?: number | undefined;
+  /** Size of a page, defaults to 10. Maximum is 100. */
+  limit?: number | undefined;
+}
+export type ListResourceOrganizationDomainItemsList = Array<OrganizationDomain>;
+export interface ListResourceOrganizationDomain {
+  items: ListResourceOrganizationDomainItemsList;
+  pagination: Pagination;
+}
+export interface OrganizationDomainsVerifyRequest {
+  id: string;
+  domain_id: string;
+}
+/** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
+export type OrganizationsAddEmbedHostsRequestHostsList = Array<string>;
+export interface OrganizationsAddEmbedHostsRequest {
+  id: string;
+  /** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
+  hosts: OrganizationsAddEmbedHostsRequestHostsList;
+}
+/** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
+export type OrganizationEmbedHostsHostsList = Array<string>;
+export interface OrganizationEmbedHosts {
+  /** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
+  hosts: OrganizationEmbedHostsHostsList;
 }
 export interface OrganizationIndividualLegalEntitySchema {
   type: string;
@@ -11966,8 +12116,6 @@ export interface OrganizationFeatureSettings {
 export interface OrganizationDisputeSettings {
   auto_accept_below_amount: number | null;
 }
-/** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
-export type OrganizationEmbedHostsList = Array<string>;
 export type OrganizationCountry =
   | "AD"
   | "AE"
@@ -12277,8 +12425,6 @@ export interface Organization {
   customer_portal_settings: OrganizationCustomerPortalSettings;
   /** Settings related to disputes */
   dispute_settings: OrganizationDisputeSettings;
-  /** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
-  embed_hosts: OrganizationEmbedHostsList;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
   country?: OrganizationCountry | null | undefined;
   /** ID of the transactions account. */
@@ -12317,6 +12463,14 @@ export type ListResourceOrganizationItemsList = Array<Organization>;
 export interface ListResourceOrganization {
   items: ListResourceOrganizationItemsList;
   pagination: Pagination;
+}
+export interface OrganizationsListEmbedHostsRequest {
+  id: string;
+}
+export interface OrganizationsRemoveEmbedHostRequest {
+  id: string;
+  /** The host to remove, as written on the list. */
+  host: string;
 }
 /** Links to social profiles. */
 export type OrganizationsUpdateRequestSocialsList = Array<OrganizationSocialLink>;
@@ -12569,8 +12723,6 @@ export interface OrganizationDisputeSettingsUpdate {
   /** Concede disputes below this amount, in USD cents, without asking the organization. A dispute charged in another currency converts at the rate its payment settled at. `null` turns it off. The disputed amount and the processor's dispute fee are still deducted. */
   auto_accept_below_amount?: number | null | undefined;
 }
-/** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
-export type OrganizationsUpdateRequestEmbedHostsList = Array<string>;
 export interface OrganizationsUpdateRequest {
   id: string;
   name?: string | undefined;
@@ -12590,8 +12742,6 @@ export interface OrganizationsUpdateRequest {
   customer_email_settings?: OrganizationCustomerEmailSettings | undefined;
   customer_portal_settings?: OrganizationCustomerPortalSettings | undefined;
   dispute_settings?: OrganizationDisputeSettingsUpdate | undefined;
-  /** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
-  embed_hosts?: OrganizationsUpdateRequestEmbedHostsList | undefined;
   /** Default presentment currency for the organization */
   default_presentment_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** Default tax behavior applied on products. */
@@ -12620,6 +12770,8 @@ export interface CardPaymentMetadata {
   brand: string;
   /** The last 4 digits of the card number. */
   last4: string;
+  /** The digital wallet the card was paid through, if any, e.g. Apple Pay or Google Pay. */
+  wallet: string | null;
 }
 /** Schema of a payment with a card payment method. */
 export interface CardPayment {
@@ -12986,6 +13138,9 @@ export type ProductsListRequestBenefitIdCase1List = Array<string>;
 /** Filter products granting specific benefit. */
 export type ProductsListRequestBenefitId = string | ProductsListRequestBenefitIdCase1List;
 export type ProductsListRequestVisibilityList = Array<ProductVisibility | (string & {})>;
+export type ProductsListRequestMeterIdCase1List = Array<string>;
+/** Filter products with a metered price on one of these meters. */
+export type ProductsListRequestMeterId = string | ProductsListRequestMeterIdCase1List;
 export type ProductSortProperty =
   | "created_at"
   | "-created_at"
@@ -13017,6 +13172,8 @@ export interface ProductsListRequest {
   benefit_id?: ProductsListRequestBenefitId | undefined;
   /** Filter by visibility. */
   visibility?: ProductsListRequestVisibilityList | undefined;
+  /** Filter products with a metered price on one of these meters. */
+  meter_id?: ProductsListRequestMeterId | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -13702,6 +13859,8 @@ export type WebhookEventType =
   | "subscription.migrated"
   | "refund.created"
   | "refund.updated"
+  | "dispute.created"
+  | "dispute.updated"
   | "product.created"
   | "product.updated"
   | "discount.created"
@@ -13921,6 +14080,7 @@ export type PaymentMethodSetupFailed = PaymentError;
 export type PaymentMethodInUseByActiveSubscription = PaymentError;
 export type RotateNotPermitted = PaymentError;
 export type BadRequest2 = PaymentError;
+export type OrganizationDomainVerificationFailed = PaymentError;
 export type BenefitGrantAlreadyExists = PaymentError;
 export type CheckoutLocked = PaymentError;
 export type CustomerMeterCreditExternalIDConflict = PaymentError;
@@ -13933,11 +14093,12 @@ export type PaymentAlreadyInProgress = PaymentError;
 export type Error409Body = PaymentError | PaymentError;
 export type PaymentMethodRequired = PaymentError;
 export type SubscriptionNotScheduledToCancel = PaymentError;
-export type NotTrialEndedSubscription = PaymentError;
-export type MissingBillingDetails = PaymentError;
-export type Error409Body2 = PaymentError | PaymentError | PaymentError | PaymentError;
+export type Error409Body2 = PaymentError | PaymentError;
 export type DisputeNotOpenError = PaymentError;
 export type AmbiguousExternalMeterID = PaymentError;
+export type OrganizationDomainAlreadyExists = PaymentError;
+export type OrganizationDomainRequiredBySSO = PaymentError;
+export type OrganizationDomainVerifiedElsewhere = PaymentError;
 export type SSOEnforcementRequiresConnection = PaymentError;
 export type SSORequiresVerifiedDomain = PaymentError;
 export type Error409Body5 = PaymentError | PaymentError;
@@ -13966,13 +14127,7 @@ export type PauseResumeNotAllowed = PaymentError;
 export type UpdateSubscriptionPlanNotAllowed = PaymentError;
 export type UpdateSubscriptionSeatsNotAllowed = PaymentError;
 export type UpdateSubscriptionUnitsNotAllowed = PaymentError;
-export type Error403Body =
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError;
+export type Error403Body = PaymentError | PaymentError | PaymentError | PaymentError | PaymentError;
 export type OffSessionChargesNotEnabled = PaymentError;
 export type OrganizationNotReadyForPayments = PaymentError;
 export type Error403Body3 = PaymentError | PaymentError;
@@ -14005,8 +14160,8 @@ export const benefitGrantsCreate: API.OperationMethod<
   BenefitGrantsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1416, __c177, 0) as any as S.Schema<BenefitGrantsCreateRequest>,
-  output: __S(1425, __c178, 1) as any as S.Schema<BenefitGrant>,
+  input: __S(1488, __c186, 0) as any as S.Schema<BenefitGrantsCreateRequest>,
+  output: __S(1497, __c187, 1) as any as S.Schema<BenefitGrant>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14025,8 +14180,8 @@ export const benefitGrantsList: API.PaginatedOperationMethod<
   BenefitGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1584, __c198, 0) as any as S.Schema<BenefitGrantsListRequest>,
-    output: __S(1601, __c200, 1) as any as S.Schema<ListResourceBenefitGrant>,
+    input: __S(1656, __c207, 0) as any as S.Schema<BenefitGrantsListRequest>,
+    output: __S(1673, __c209, 1) as any as S.Schema<ListResourceBenefitGrant>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14052,8 +14207,8 @@ export const benefitGrantsRevoke: API.OperationMethod<
   BenefitGrantsRevokeError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1736, __c217, 0) as any as S.Schema<BenefitGrantsRevokeRequest>,
-  output: __S(1425, __c178, 1) as any as S.Schema<BenefitGrant>,
+  input: __S(1808, __c226, 0) as any as S.Schema<BenefitGrantsRevokeRequest>,
+  output: __S(1497, __c187, 1) as any as S.Schema<BenefitGrant>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14075,8 +14230,8 @@ export const benefitGrantsUpdate: API.OperationMethod<
   BenefitGrantsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1832, __c229, 0) as any as S.Schema<BenefitGrantsUpdateRequest>,
-  output: __S(1425, __c178, 1) as any as S.Schema<BenefitGrant>,
+  input: __S(1904, __c238, 0) as any as S.Schema<BenefitGrantsUpdateRequest>,
+  output: __S(1497, __c187, 1) as any as S.Schema<BenefitGrant>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14093,8 +14248,8 @@ export const benefitsCreate: API.OperationMethod<
   BenefitsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c242, 0) as any as S.Schema<BenefitsCreateRequest>,
-  output: __S(1944, __c243, 0) as any as S.Schema<BenefitsCreateResponse>,
+  input: __S(2008, __c251, 0) as any as S.Schema<BenefitsCreateRequest>,
+  output: __S(2016, __c252, 0) as any as S.Schema<BenefitsCreateResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14159,7 +14314,7 @@ export const benefitsGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<BenefitsGetRequest>,
-  output: __S(1944, __c243, 0) as any as S.Schema<BenefitsGetResponse>,
+  output: __S(2016, __c252, 0) as any as S.Schema<BenefitsGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14179,7 +14334,7 @@ export const benefitsGrants: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(320, __c40, 0) as any as S.Schema<BenefitsGrantsRequest>,
-    output: __S(1601, __c200, 1) as any as S.Schema<ListResourceBenefitGrant>,
+    output: __S(1673, __c209, 1) as any as S.Schema<ListResourceBenefitGrant>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14235,7 +14390,7 @@ export const benefitsUpdate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(520, __c65, 0) as any as S.Schema<BenefitsUpdateRequest>,
-  output: __S(1944, __c243, 0) as any as S.Schema<BenefitsUpdateResponse>,
+  output: __S(2016, __c252, 0) as any as S.Schema<BenefitsUpdateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14270,7 +14425,7 @@ export const checkoutLinksDelete: API.OperationMethod<
   CheckoutLinksDeleteError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<CheckoutLinksDeleteRequest>,
+  input: __S(776, __c97, 0) as any as S.Schema<CheckoutLinksDeleteRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CheckoutLinksDeleteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -14288,7 +14443,7 @@ export const checkoutLinksGet: API.OperationMethod<
   CheckoutLinksGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<CheckoutLinksGetRequest>,
+  input: __S(880, __c110, 0) as any as S.Schema<CheckoutLinksGetRequest>,
   output: __S(626, __c78, 2) as any as S.Schema<CheckoutLink>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -14308,8 +14463,8 @@ export const checkoutLinksList: API.PaginatedOperationMethod<
   CheckoutLink
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(968, __c121, 0) as any as S.Schema<CheckoutLinksListRequest>,
-    output: __S(970, __c121, 2) as any as S.Schema<ListResourceCheckoutLink>,
+    input: __S(976, __c122, 0) as any as S.Schema<CheckoutLinksListRequest>,
+    output: __S(978, __c122, 2) as any as S.Schema<ListResourceCheckoutLink>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14335,7 +14490,7 @@ export const checkoutLinksUpdate: API.OperationMethod<
   CheckoutLinksUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(985, __c123, 1) as any as S.Schema<CheckoutLinksUpdateRequest>,
+  input: __S(1057, __c132, 1) as any as S.Schema<CheckoutLinksUpdateRequest>,
   output: __S(626, __c78, 2) as any as S.Schema<CheckoutLink>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -14353,8 +14508,8 @@ export const checkoutsCreate: API.OperationMethod<
   CheckoutsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c124, 0) as any as S.Schema<CheckoutsCreateRequest>,
-  output: __S(1002, __c125, 2) as any as S.Schema<Checkout>,
+  input: __S(1064, __c133, 0) as any as S.Schema<CheckoutsCreateRequest>,
+  output: __S(1074, __c134, 2) as any as S.Schema<Checkout>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14371,8 +14526,8 @@ export const checkoutsGet: API.OperationMethod<
   CheckoutsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<CheckoutsGetRequest>,
-  output: __S(1002, __c125, 2) as any as S.Schema<Checkout>,
+  input: __S(1112, __c139, 0) as any as S.Schema<CheckoutsGetRequest>,
+  output: __S(1074, __c134, 2) as any as S.Schema<Checkout>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14391,8 +14546,8 @@ export const checkoutsList: API.PaginatedOperationMethod<
   Checkout
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1048, __c131, 0) as any as S.Schema<CheckoutsListRequest>,
-    output: __S(1050, __c131, 2) as any as S.Schema<ListResourceCheckout>,
+    input: __S(1120, __c140, 0) as any as S.Schema<CheckoutsListRequest>,
+    output: __S(1122, __c140, 2) as any as S.Schema<ListResourceCheckout>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14418,8 +14573,8 @@ export const checkoutsUpdate: API.OperationMethod<
   CheckoutsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1059, __c132, 3) as any as S.Schema<CheckoutsUpdateRequest>,
-  output: __S(1002, __c125, 2) as any as S.Schema<Checkout>,
+  input: __S(1131, __c141, 3) as any as S.Schema<CheckoutsUpdateRequest>,
+  output: __S(1074, __c134, 2) as any as S.Schema<Checkout>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14441,8 +14596,8 @@ export const claimCustomerSeatsGetInfo: API.OperationMethod<
   ClaimCustomerSeatsGetInfoError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<ClaimCustomerSeatsGetInfoRequest>,
-  output: __S(1065, __c133, 1) as any as S.Schema<SeatClaimInfo>,
+  input: __S(1136, __c142, 0) as any as S.Schema<ClaimCustomerSeatsGetInfoRequest>,
+  output: __S(1137, __c142, 1) as any as S.Schema<SeatClaimInfo>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14465,8 +14620,8 @@ export const confirmCheckoutsClient: API.OperationMethod<
   ConfirmCheckoutsClientError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<ConfirmCheckoutsClientRequest>,
-  output: __S(1074, __c134, 2) as any as S.Schema<CheckoutPublicConfirmed>,
+  input: __S(1144, __c143, 0) as any as S.Schema<ConfirmCheckoutsClientRequest>,
+  output: __S(1146, __c143, 2) as any as S.Schema<CheckoutPublicConfirmed>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14483,8 +14638,8 @@ export const customerMetersCredits: API.OperationMethod<
   CustomerMetersCreditsError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c136, 0) as any as S.Schema<CustomerMetersCreditsRequest>,
-  output: __S(1097, __c137, 1) as any as S.Schema<MeterCreditEvent>,
+  input: __S(1160, __c145, 0) as any as S.Schema<CustomerMetersCreditsRequest>,
+  output: __S(1169, __c146, 1) as any as S.Schema<MeterCreditEvent>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14501,8 +14656,8 @@ export const customerMetersGet: API.OperationMethod<
   CustomerMetersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c138, 0) as any as S.Schema<CustomerMetersGetRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<CustomerMeter>,
+  input: __S(1176, __c147, 0) as any as S.Schema<CustomerMetersGetRequest>,
+  output: __S(1184, __c148, 0) as any as S.Schema<CustomerMeter>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14521,8 +14676,8 @@ export const customerMetersList: API.PaginatedOperationMethod<
   CustomerMeter
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1128, __c141, 0) as any as S.Schema<CustomerMetersListRequest>,
-    output: __S(1130, __c141, 2) as any as S.Schema<ListResourceCustomerMeter>,
+    input: __S(1200, __c150, 0) as any as S.Schema<CustomerMetersListRequest>,
+    output: __S(1202, __c150, 2) as any as S.Schema<ListResourceCustomerMeter>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14553,8 +14708,8 @@ export const customerMetersReverseCredit: API.OperationMethod<
   CustomerMetersReverseCreditError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<CustomerMetersReverseCreditRequest>,
-  output: __S(1097, __c137, 1) as any as S.Schema<MeterCreditEvent>,
+  input: __S(1208, __c151, 0) as any as S.Schema<CustomerMetersReverseCreditRequest>,
+  output: __S(1169, __c146, 1) as any as S.Schema<MeterCreditEvent>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14571,8 +14726,8 @@ export const customerPortalBenefitGrantsGet: API.OperationMethod<
   CustomerPortalBenefitGrantsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<CustomerPortalBenefitGrantsGetRequest>,
-  output: __S(1152, __c144, 0) as any as S.Schema<CustomerPortalBenefitGrantsGetResponse>,
+  input: __S(1216, __c152, 0) as any as S.Schema<CustomerPortalBenefitGrantsGetRequest>,
+  output: __S(1224, __c153, 0) as any as S.Schema<CustomerPortalBenefitGrantsGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14591,8 +14746,8 @@ export const customerPortalBenefitGrantsList: API.PaginatedOperationMethod<
   CustomerBenefitGrant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1160, __c145, 0) as any as S.Schema<CustomerPortalBenefitGrantsListRequest>,
-    output: __S(1162, __c145, 2) as any as S.Schema<ListResourceCustomerBenefitGrant>,
+    input: __S(1232, __c154, 0) as any as S.Schema<CustomerPortalBenefitGrantsListRequest>,
+    output: __S(1234, __c154, 2) as any as S.Schema<ListResourceCustomerBenefitGrant>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14622,8 +14777,8 @@ export const customerPortalBenefitGrantsUpdate: API.OperationMethod<
   CustomerPortalBenefitGrantsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c146, 0) as any as S.Schema<CustomerPortalBenefitGrantsUpdateRequest>,
-  output: __S(1152, __c144, 0) as any as S.Schema<CustomerPortalBenefitGrantsUpdateResponse>,
+  input: __S(1240, __c155, 0) as any as S.Schema<CustomerPortalBenefitGrantsUpdateRequest>,
+  output: __S(1224, __c153, 0) as any as S.Schema<CustomerPortalBenefitGrantsUpdateResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14640,8 +14795,8 @@ export const customerPortalCustomerMetersGet: API.OperationMethod<
   CustomerPortalCustomerMetersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c147, 0) as any as S.Schema<CustomerPortalCustomerMetersGetRequest>,
-  output: __S(1184, __c148, 0) as any as S.Schema<CustomerCustomerMeter>,
+  input: __S(1248, __c156, 0) as any as S.Schema<CustomerPortalCustomerMetersGetRequest>,
+  output: __S(1256, __c157, 0) as any as S.Schema<CustomerCustomerMeter>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14660,8 +14815,8 @@ export const customerPortalCustomerMetersList: API.PaginatedOperationMethod<
   CustomerCustomerMeter
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1200, __c150, 0) as any as S.Schema<CustomerPortalCustomerMetersListRequest>,
-    output: __S(1202, __c150, 2) as any as S.Schema<ListResourceCustomerCustomerMeter>,
+    input: __S(1272, __c159, 0) as any as S.Schema<CustomerPortalCustomerMetersListRequest>,
+    output: __S(1274, __c159, 2) as any as S.Schema<ListResourceCustomerCustomerMeter>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14690,8 +14845,8 @@ export const customerPortalCustomersAddPaymentMethod: API.OperationMethod<
   CustomerPortalCustomersAddPaymentMethodError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1208, __c151, 0) as any as S.Schema<CustomerPortalCustomersAddPaymentMethodRequest>,
-  output: __S(1216, __c152, 0) as any as S.Schema<CustomerPortalCustomersAddPaymentMethodResponse>,
+  input: __S(1280, __c160, 0) as any as S.Schema<CustomerPortalCustomersAddPaymentMethodRequest>,
+  output: __S(1288, __c161, 0) as any as S.Schema<CustomerPortalCustomersAddPaymentMethodResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14712,13 +14867,13 @@ export const customerPortalCustomersConfirmPaymentMethod: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1224,
-    __c153,
+    1296,
+    __c162,
     0,
   ) as any as S.Schema<CustomerPortalCustomersConfirmPaymentMethodRequest>,
   output: __S(
-    1216,
-    __c152,
+    1288,
+    __c161,
     0,
   ) as any as S.Schema<CustomerPortalCustomersConfirmPaymentMethodResponse>,
   errors: [Forbidden, UnprocessableEntity],
@@ -14741,7 +14896,7 @@ export const customerPortalCustomersDeletePaymentMethod: API.OperationMethod<
   CustomerPortalCustomersDeletePaymentMethodError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c154, 0) as any as S.Schema<CustomerPortalCustomersDeletePaymentMethodRequest>,
+  input: __S(1304, __c163, 0) as any as S.Schema<CustomerPortalCustomersDeletePaymentMethodRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomerPortalCustomersDeletePaymentMethodResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -14760,11 +14915,11 @@ export const customerPortalCustomerSessionGetAuthenticatedUser: API.OperationMet
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1240,
-    __c155,
+    1312,
+    __c164,
     0,
   ) as any as S.Schema<CustomerPortalCustomerSessionGetAuthenticatedUserRequest>,
-  output: __S(1241, __c155, 1) as any as S.Schema<PortalAuthenticatedUser>,
+  output: __S(1313, __c164, 1) as any as S.Schema<PortalAuthenticatedUser>,
   errors: [],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14781,8 +14936,8 @@ export const customerPortalCustomerSessionIntrospect: API.OperationMethod<
   CustomerPortalCustomerSessionIntrospectError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1256, __c157, 0) as any as S.Schema<CustomerPortalCustomerSessionIntrospectRequest>,
-  output: __S(1257, __c157, 1) as any as S.Schema<CustomerCustomerSession>,
+  input: __S(1328, __c166, 0) as any as S.Schema<CustomerPortalCustomerSessionIntrospectRequest>,
+  output: __S(1329, __c166, 1) as any as S.Schema<CustomerCustomerSession>,
   errors: [],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14799,8 +14954,8 @@ export const customerPortalCustomersGet: API.OperationMethod<
   CustomerPortalCustomersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c158, 0) as any as S.Schema<CustomerPortalCustomersGetRequest>,
-  output: __S(1274, __c159, 2) as any as S.Schema<CustomerPortalCustomer>,
+  input: __S(1336, __c167, 0) as any as S.Schema<CustomerPortalCustomersGetRequest>,
+  output: __S(1346, __c168, 2) as any as S.Schema<CustomerPortalCustomer>,
   errors: [],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14820,11 +14975,11 @@ export const customerPortalCustomersListPaymentMethods: API.PaginatedOperationMe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      1288,
-      __c161,
+      1360,
+      __c170,
       0,
     ) as any as S.Schema<CustomerPortalCustomersListPaymentMethodsRequest>,
-    output: __S(1290, __c161, 2) as any as S.Schema<ListResourceCustomerPaymentMethod>,
+    output: __S(1362, __c170, 2) as any as S.Schema<ListResourceCustomerPaymentMethod>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14850,8 +15005,8 @@ export const customerPortalCustomersUpdate: API.OperationMethod<
   CustomerPortalCustomersUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c162, 0) as any as S.Schema<CustomerPortalCustomersUpdateRequest>,
-  output: __S(1274, __c159, 2) as any as S.Schema<CustomerPortalCustomer>,
+  input: __S(1368, __c171, 0) as any as S.Schema<CustomerPortalCustomersUpdateRequest>,
+  output: __S(1346, __c168, 2) as any as S.Schema<CustomerPortalCustomer>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14870,8 +15025,8 @@ export const customerPortalDownloadablesList: API.PaginatedOperationMethod<
   DownloadableRead
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1304, __c163, 0) as any as S.Schema<CustomerPortalDownloadablesListRequest>,
-    output: __S(1309, __c163, 5) as any as S.Schema<ListResourceDownloadableRead>,
+    input: __S(1376, __c172, 0) as any as S.Schema<CustomerPortalDownloadablesListRequest>,
+    output: __S(1381, __c172, 5) as any as S.Schema<ListResourceDownloadableRead>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14901,8 +15056,8 @@ export const customerPortalLicenseKeysActivate: API.OperationMethod<
   CustomerPortalLicenseKeysActivateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1314, __c164, 2) as any as S.Schema<CustomerPortalLicenseKeysActivateRequest>,
-  output: __S(1322, __c165, 2) as any as S.Schema<LicenseKeyActivationCreated>,
+  input: __S(1386, __c173, 2) as any as S.Schema<CustomerPortalLicenseKeysActivateRequest>,
+  output: __S(1394, __c174, 2) as any as S.Schema<LicenseKeyActivationCreated>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14922,7 +15077,7 @@ export const customerPortalLicenseKeysDeactivate: API.OperationMethod<
   CustomerPortalLicenseKeysDeactivateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1352, __c169, 0) as any as S.Schema<CustomerPortalLicenseKeysDeactivateRequest>,
+  input: __S(1424, __c178, 0) as any as S.Schema<CustomerPortalLicenseKeysDeactivateRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomerPortalLicenseKeysDeactivateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -14940,8 +15095,8 @@ export const customerPortalLicenseKeysGet: API.OperationMethod<
   CustomerPortalLicenseKeysGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c170, 0) as any as S.Schema<CustomerPortalLicenseKeysGetRequest>,
-  output: __S(1369, __c171, 1) as any as S.Schema<LicenseKeyWithActivations>,
+  input: __S(1432, __c179, 0) as any as S.Schema<CustomerPortalLicenseKeysGetRequest>,
+  output: __S(1441, __c180, 1) as any as S.Schema<LicenseKeyWithActivations>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -14960,8 +15115,8 @@ export const customerPortalLicenseKeysList: API.PaginatedOperationMethod<
   LicenseKeyRead
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1384, __c173, 0) as any as S.Schema<CustomerPortalLicenseKeysListRequest>,
-    output: __S(1393, __c174, 1) as any as S.Schema<ListResourceLicenseKeyRead>,
+    input: __S(1456, __c182, 0) as any as S.Schema<CustomerPortalLicenseKeysListRequest>,
+    output: __S(1465, __c183, 1) as any as S.Schema<ListResourceLicenseKeyRead>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -14991,8 +15146,8 @@ export const customerPortalLicenseKeysRotate: API.OperationMethod<
   CustomerPortalLicenseKeysRotateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c176, 0) as any as S.Schema<CustomerPortalLicenseKeysRotateRequest>,
-  output: __S(1400, __c175, 0) as any as S.Schema<RotatedLicenseKey>,
+  input: __S(1480, __c185, 0) as any as S.Schema<CustomerPortalLicenseKeysRotateRequest>,
+  output: __S(1472, __c184, 0) as any as S.Schema<RotatedLicenseKey>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15013,8 +15168,8 @@ export const customerPortalLicenseKeysValidate: API.OperationMethod<
   CustomerPortalLicenseKeysValidateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1441, __c180, 1) as any as S.Schema<CustomerPortalLicenseKeysValidateRequest>,
-  output: __S(1448, __c181, 0) as any as S.Schema<ValidatedLicenseKey>,
+  input: __S(1513, __c189, 1) as any as S.Schema<CustomerPortalLicenseKeysValidateRequest>,
+  output: __S(1520, __c190, 0) as any as S.Schema<ValidatedLicenseKey>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15035,8 +15190,8 @@ export const customerPortalMembersAddMember: API.OperationMethod<
   CustomerPortalMembersAddMemberError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c182, 0) as any as S.Schema<CustomerPortalMembersAddMemberRequest>,
-  output: __S(1464, __c183, 0) as any as S.Schema<CustomerPortalMember>,
+  input: __S(1528, __c191, 0) as any as S.Schema<CustomerPortalMembersAddMemberRequest>,
+  output: __S(1536, __c192, 0) as any as S.Schema<CustomerPortalMember>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15055,8 +15210,8 @@ export const customerPortalMembersListMembers: API.PaginatedOperationMethod<
   CustomerPortalMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1472, __c184, 0) as any as S.Schema<CustomerPortalMembersListMembersRequest>,
-    output: __S(1474, __c184, 2) as any as S.Schema<ListResourceCustomerPortalMember>,
+    input: __S(1544, __c193, 0) as any as S.Schema<CustomerPortalMembersListMembersRequest>,
+    output: __S(1546, __c193, 2) as any as S.Schema<ListResourceCustomerPortalMember>,
     errors: [Forbidden, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15087,7 +15242,7 @@ export const customerPortalMembersRemoveMember: API.OperationMethod<
   CustomerPortalMembersRemoveMemberError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1480, __c185, 0) as any as S.Schema<CustomerPortalMembersRemoveMemberRequest>,
+  input: __S(1552, __c194, 0) as any as S.Schema<CustomerPortalMembersRemoveMemberRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomerPortalMembersRemoveMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15110,8 +15265,8 @@ export const customerPortalMembersUpdateMember: API.OperationMethod<
   CustomerPortalMembersUpdateMemberError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c186, 0) as any as S.Schema<CustomerPortalMembersUpdateMemberRequest>,
-  output: __S(1464, __c183, 0) as any as S.Schema<CustomerPortalMember>,
+  input: __S(1560, __c195, 0) as any as S.Schema<CustomerPortalMembersUpdateMemberRequest>,
+  output: __S(1536, __c192, 0) as any as S.Schema<CustomerPortalMember>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15128,8 +15283,8 @@ export const customerPortalOrdersCreate: API.OperationMethod<
   CustomerPortalOrdersCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1496, __c187, 0) as any as S.Schema<CustomerPortalOrdersCreateRequest>,
-  output: __S(1505, __c188, 1) as any as S.Schema<CustomerOrder>,
+  input: __S(1568, __c196, 0) as any as S.Schema<CustomerPortalOrdersCreateRequest>,
+  output: __S(1577, __c197, 1) as any as S.Schema<CustomerOrder>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15150,7 +15305,7 @@ export const customerPortalOrdersGenerateInvoice: API.OperationMethod<
   CustomerPortalOrdersGenerateInvoiceError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1544, __c193, 0) as any as S.Schema<CustomerPortalOrdersGenerateInvoiceRequest>,
+  input: __S(1616, __c202, 0) as any as S.Schema<CustomerPortalOrdersGenerateInvoiceRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomerPortalOrdersGenerateInvoiceResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15168,8 +15323,8 @@ export const customerPortalOrdersGet: API.OperationMethod<
   CustomerPortalOrdersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<CustomerPortalOrdersGetRequest>,
-  output: __S(1505, __c188, 1) as any as S.Schema<CustomerOrder>,
+  input: __S(1624, __c203, 0) as any as S.Schema<CustomerPortalOrdersGetRequest>,
+  output: __S(1577, __c197, 1) as any as S.Schema<CustomerOrder>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15186,8 +15341,8 @@ export const customerPortalOrdersInvoice: API.OperationMethod<
   CustomerPortalOrdersInvoiceError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<CustomerPortalOrdersInvoiceRequest>,
-  output: __S(1568, __c196, 0) as any as S.Schema<CustomerOrderInvoice>,
+  input: __S(1632, __c204, 0) as any as S.Schema<CustomerPortalOrdersInvoiceRequest>,
+  output: __S(1640, __c205, 0) as any as S.Schema<CustomerOrderInvoice>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15206,8 +15361,8 @@ export const customerPortalOrdersList: API.PaginatedOperationMethod<
   CustomerOrder
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1576, __c197, 0) as any as S.Schema<CustomerPortalOrdersListRequest>,
-    output: __S(1578, __c197, 2) as any as S.Schema<ListResourceCustomerOrder>,
+    input: __S(1648, __c206, 0) as any as S.Schema<CustomerPortalOrdersListRequest>,
+    output: __S(1650, __c206, 2) as any as S.Schema<ListResourceCustomerOrder>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15233,7 +15388,7 @@ export const customerPortalOrdersPay: API.OperationMethod<
   CustomerPortalOrdersPayError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c202, 0) as any as S.Schema<CustomerPortalOrdersPayRequest>,
+  input: __S(1688, __c211, 0) as any as S.Schema<CustomerPortalOrdersPayRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomerPortalOrdersPayResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15251,8 +15406,8 @@ export const customerPortalOrdersReceipt: API.OperationMethod<
   CustomerPortalOrdersReceiptError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1624, __c203, 0) as any as S.Schema<CustomerPortalOrdersReceiptRequest>,
-  output: __S(1568, __c196, 0) as any as S.Schema<CustomerOrderReceipt>,
+  input: __S(1696, __c212, 0) as any as S.Schema<CustomerPortalOrdersReceiptRequest>,
+  output: __S(1640, __c205, 0) as any as S.Schema<CustomerOrderReceipt>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15269,8 +15424,8 @@ export const customerPortalOrdersUpdate: API.OperationMethod<
   CustomerPortalOrdersUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c204, 0) as any as S.Schema<CustomerPortalOrdersUpdateRequest>,
-  output: __S(1505, __c188, 1) as any as S.Schema<CustomerOrder>,
+  input: __S(1704, __c213, 0) as any as S.Schema<CustomerPortalOrdersUpdateRequest>,
+  output: __S(1577, __c197, 1) as any as S.Schema<CustomerOrder>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15287,8 +15442,8 @@ export const customerPortalOrganizationsGet: API.OperationMethod<
   CustomerPortalOrganizationsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1640, __c205, 0) as any as S.Schema<CustomerPortalOrganizationsGetRequest>,
-  output: __S(1643, __c205, 3) as any as S.Schema<CustomerOrganizationData>,
+  input: __S(1712, __c214, 0) as any as S.Schema<CustomerPortalOrganizationsGetRequest>,
+  output: __S(1715, __c214, 3) as any as S.Schema<CustomerOrganizationData>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15310,8 +15465,8 @@ export const customerPortalSeatsAssignSeat: API.OperationMethod<
   CustomerPortalSeatsAssignSeatError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c206, 0) as any as S.Schema<CustomerPortalSeatsAssignSeatRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1720, __c215, 0) as any as S.Schema<CustomerPortalSeatsAssignSeatRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15331,11 +15486,11 @@ export const customerPortalSeatsListClaimedSubscriptions: API.PaginatedOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      1664,
-      __c208,
+      1736,
+      __c217,
       0,
     ) as any as S.Schema<CustomerPortalSeatsListClaimedSubscriptionsRequest>,
-    output: __S(1689, __c211, 1) as any as S.Schema<ListResourceCustomerSubscription>,
+    output: __S(1761, __c220, 1) as any as S.Schema<ListResourceCustomerSubscription>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15365,8 +15520,8 @@ export const customerPortalSeatsListSeats: API.OperationMethod<
   CustomerPortalSeatsListSeatsError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c212, 0) as any as S.Schema<CustomerPortalSeatsListSeatsRequest>,
-  output: __S(1705, __c213, 1) as any as S.Schema<SeatsList>,
+  input: __S(1768, __c221, 0) as any as S.Schema<CustomerPortalSeatsListSeatsRequest>,
+  output: __S(1777, __c222, 1) as any as S.Schema<SeatsList>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15388,8 +15543,8 @@ export const customerPortalSeatsResendInvitation: API.OperationMethod<
   CustomerPortalSeatsResendInvitationError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c214, 0) as any as S.Schema<CustomerPortalSeatsResendInvitationRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1784, __c223, 0) as any as S.Schema<CustomerPortalSeatsResendInvitationRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15410,8 +15565,8 @@ export const customerPortalSeatsRevokeSeat: API.OperationMethod<
   CustomerPortalSeatsRevokeSeatError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1720, __c215, 0) as any as S.Schema<CustomerPortalSeatsRevokeSeatRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1792, __c224, 0) as any as S.Schema<CustomerPortalSeatsRevokeSeatRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15432,8 +15587,8 @@ export const customerPortalSubscriptionsCancel: API.OperationMethod<
   CustomerPortalSubscriptionsCancelError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c216, 0) as any as S.Schema<CustomerPortalSubscriptionsCancelRequest>,
-  output: __S(1674, __c209, 2) as any as S.Schema<CustomerSubscription>,
+  input: __S(1800, __c225, 0) as any as S.Schema<CustomerPortalSubscriptionsCancelRequest>,
+  output: __S(1746, __c218, 2) as any as S.Schema<CustomerSubscription>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15450,8 +15605,8 @@ export const customerPortalSubscriptionsGet: API.OperationMethod<
   CustomerPortalSubscriptionsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c218, 0) as any as S.Schema<CustomerPortalSubscriptionsGetRequest>,
-  output: __S(1674, __c209, 2) as any as S.Schema<CustomerSubscription>,
+  input: __S(1816, __c227, 0) as any as S.Schema<CustomerPortalSubscriptionsGetRequest>,
+  output: __S(1746, __c218, 2) as any as S.Schema<CustomerSubscription>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15470,8 +15625,8 @@ export const customerPortalSubscriptionsList: API.PaginatedOperationMethod<
   CustomerSubscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1752, __c219, 0) as any as S.Schema<CustomerPortalSubscriptionsListRequest>,
-    output: __S(1689, __c211, 1) as any as S.Schema<ListResourceCustomerSubscription>,
+    input: __S(1824, __c228, 0) as any as S.Schema<CustomerPortalSubscriptionsListRequest>,
+    output: __S(1761, __c220, 1) as any as S.Schema<ListResourceCustomerSubscription>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15502,8 +15657,8 @@ export const customerPortalSubscriptionsUpdate: API.OperationMethod<
   CustomerPortalSubscriptionsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<CustomerPortalSubscriptionsUpdateRequest>,
-  output: __S(1674, __c209, 2) as any as S.Schema<CustomerSubscription>,
+  input: __S(1832, __c229, 0) as any as S.Schema<CustomerPortalSubscriptionsUpdateRequest>,
+  output: __S(1746, __c218, 2) as any as S.Schema<CustomerSubscription>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15520,8 +15675,8 @@ export const customersCreate: API.OperationMethod<
   CustomersCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1768, __c221, 0) as any as S.Schema<CustomersCreateRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<CustomersCreateResponse>,
+  input: __S(1840, __c230, 0) as any as S.Schema<CustomersCreateRequest>,
+  output: __S(1848, __c231, 0) as any as S.Schema<CustomersCreateResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15538,7 +15693,7 @@ export const customersDelete: API.OperationMethod<
   CustomersDeleteError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1784, __c223, 0) as any as S.Schema<CustomersDeleteRequest>,
+  input: __S(1856, __c232, 0) as any as S.Schema<CustomersDeleteRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomersDeleteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15556,7 +15711,7 @@ export const customersDeleteExternal: API.OperationMethod<
   CustomersDeleteExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c224, 0) as any as S.Schema<CustomersDeleteExternalRequest>,
+  input: __S(1864, __c233, 0) as any as S.Schema<CustomersDeleteExternalRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomersDeleteExternalResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15579,8 +15734,8 @@ export const customerSeatsAssignSeat: API.OperationMethod<
   CustomerSeatsAssignSeatError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1800, __c225, 0) as any as S.Schema<CustomerSeatsAssignSeatRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1872, __c234, 0) as any as S.Schema<CustomerSeatsAssignSeatRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15601,8 +15756,8 @@ export const customerSeatsClaimSeat: API.OperationMethod<
   CustomerSeatsClaimSeatError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c226, 0) as any as S.Schema<CustomerSeatsClaimSeatRequest>,
-  output: __S(1809, __c226, 1) as any as S.Schema<CustomerSeatClaimResponse>,
+  input: __S(1880, __c235, 0) as any as S.Schema<CustomerSeatsClaimSeatRequest>,
+  output: __S(1881, __c235, 1) as any as S.Schema<CustomerSeatClaimResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15619,8 +15774,8 @@ export const customerSeatsListSeats: API.OperationMethod<
   CustomerSeatsListSeatsError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1816, __c227, 0) as any as S.Schema<CustomerSeatsListSeatsRequest>,
-  output: __S(1705, __c213, 1) as any as S.Schema<SeatsList>,
+  input: __S(1888, __c236, 0) as any as S.Schema<CustomerSeatsListSeatsRequest>,
+  output: __S(1777, __c222, 1) as any as S.Schema<SeatsList>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15642,8 +15797,8 @@ export const customerSeatsResendInvitation: API.OperationMethod<
   CustomerSeatsResendInvitationError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c228, 0) as any as S.Schema<CustomerSeatsResendInvitationRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1896, __c237, 0) as any as S.Schema<CustomerSeatsResendInvitationRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15664,8 +15819,8 @@ export const customerSeatsRevokeSeat: API.OperationMethod<
   CustomerSeatsRevokeSeatError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c230, 0) as any as S.Schema<CustomerSeatsRevokeSeatRequest>,
-  output: __S(1657, __c207, 1) as any as S.Schema<CustomerSeat>,
+  input: __S(1912, __c239, 0) as any as S.Schema<CustomerSeatsRevokeSeatRequest>,
+  output: __S(1729, __c216, 1) as any as S.Schema<CustomerSeat>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15682,8 +15837,8 @@ export const customerSessionsCreate: API.OperationMethod<
   CustomerSessionsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1848, __c231, 0) as any as S.Schema<CustomerSessionsCreateRequest>,
-  output: __S(1849, __c231, 1) as any as S.Schema<CustomerSession>,
+  input: __S(1920, __c240, 0) as any as S.Schema<CustomerSessionsCreateRequest>,
+  output: __S(1921, __c240, 1) as any as S.Schema<CustomerSession>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15700,8 +15855,8 @@ export const customersGet: API.OperationMethod<
   CustomersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c232, 0) as any as S.Schema<CustomersGetRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<CustomersGetResponse>,
+  input: __S(1928, __c241, 0) as any as S.Schema<CustomersGetRequest>,
+  output: __S(1848, __c231, 0) as any as S.Schema<CustomersGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15718,8 +15873,8 @@ export const customersGetExternal: API.OperationMethod<
   CustomersGetExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1864, __c233, 0) as any as S.Schema<CustomersGetExternalRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<CustomersGetExternalResponse>,
+  input: __S(1936, __c242, 0) as any as S.Schema<CustomersGetExternalRequest>,
+  output: __S(1848, __c231, 0) as any as S.Schema<CustomersGetExternalResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15736,8 +15891,8 @@ export const customersGetState: API.OperationMethod<
   CustomersGetStateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c234, 0) as any as S.Schema<CustomersGetStateRequest>,
-  output: __S(1880, __c235, 0) as any as S.Schema<CustomersGetStateResponse>,
+  input: __S(1944, __c243, 0) as any as S.Schema<CustomersGetStateRequest>,
+  output: __S(1952, __c244, 0) as any as S.Schema<CustomersGetStateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15754,8 +15909,8 @@ export const customersGetStateExternal: API.OperationMethod<
   CustomersGetStateExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c236, 0) as any as S.Schema<CustomersGetStateExternalRequest>,
-  output: __S(1880, __c235, 0) as any as S.Schema<CustomersGetStateExternalResponse>,
+  input: __S(1960, __c245, 0) as any as S.Schema<CustomersGetStateExternalRequest>,
+  output: __S(1952, __c244, 0) as any as S.Schema<CustomersGetStateExternalResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15774,8 +15929,8 @@ export const customersList: API.PaginatedOperationMethod<
   Customer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1896, __c237, 0) as any as S.Schema<CustomersListRequest>,
-    output: __S(1898, __c237, 2) as any as S.Schema<ListResourceCustomer>,
+    input: __S(1968, __c246, 0) as any as S.Schema<CustomersListRequest>,
+    output: __S(1970, __c246, 2) as any as S.Schema<ListResourceCustomer>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15803,8 +15958,8 @@ export const customersListPaymentMethods: API.PaginatedOperationMethod<
   PaymentMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1904, __c238, 0) as any as S.Schema<CustomersListPaymentMethodsRequest>,
-    output: __S(1913, __c239, 1) as any as S.Schema<ListResourcePaymentMethod>,
+    input: __S(1976, __c247, 0) as any as S.Schema<CustomersListPaymentMethodsRequest>,
+    output: __S(1985, __c248, 1) as any as S.Schema<ListResourcePaymentMethod>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15835,8 +15990,8 @@ export const customersListPaymentMethodsExternal: API.PaginatedOperationMethod<
   PaymentMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1920, __c240, 0) as any as S.Schema<CustomersListPaymentMethodsExternalRequest>,
-    output: __S(1913, __c239, 1) as any as S.Schema<ListResourcePaymentMethod>,
+    input: __S(1992, __c249, 0) as any as S.Schema<CustomersListPaymentMethodsExternalRequest>,
+    output: __S(1985, __c248, 1) as any as S.Schema<ListResourcePaymentMethod>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -15862,8 +16017,8 @@ export const customersMembersCreate: API.OperationMethod<
   CustomersMembersCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1928, __c241, 0) as any as S.Schema<CustomersMembersCreateRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2000, __c250, 0) as any as S.Schema<CustomersMembersCreateRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15885,8 +16040,8 @@ export const customersMembersCreateExternal: API.OperationMethod<
   CustomersMembersCreateExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c244, 0) as any as S.Schema<CustomersMembersCreateExternalRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2024, __c253, 0) as any as S.Schema<CustomersMembersCreateExternalRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15903,7 +16058,7 @@ export const customersMembersDelete: API.OperationMethod<
   CustomersMembersDeleteError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1960, __c245, 0) as any as S.Schema<CustomersMembersDeleteRequest>,
+  input: __S(2032, __c254, 0) as any as S.Schema<CustomersMembersDeleteRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomersMembersDeleteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15925,7 +16080,7 @@ export const customersMembersDeleteExternal: API.OperationMethod<
   CustomersMembersDeleteExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c246, 0) as any as S.Schema<CustomersMembersDeleteExternalRequest>,
+  input: __S(2040, __c255, 0) as any as S.Schema<CustomersMembersDeleteExternalRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<CustomersMembersDeleteExternalResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -15943,8 +16098,8 @@ export const customersMembersGet: API.OperationMethod<
   CustomersMembersGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1976, __c247, 0) as any as S.Schema<CustomersMembersGetRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2048, __c256, 0) as any as S.Schema<CustomersMembersGetRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15965,8 +16120,8 @@ export const customersMembersGetExternal: API.OperationMethod<
   CustomersMembersGetExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c248, 0) as any as S.Schema<CustomersMembersGetExternalRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2056, __c257, 0) as any as S.Schema<CustomersMembersGetExternalRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -15985,8 +16140,8 @@ export const customersMembersList: API.PaginatedOperationMethod<
   Member
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1992, __c249, 0) as any as S.Schema<CustomersMembersListRequest>,
-    output: __S(2001, __c250, 1) as any as S.Schema<ListResourceMember>,
+    input: __S(2064, __c258, 0) as any as S.Schema<CustomersMembersListRequest>,
+    output: __S(2073, __c259, 1) as any as S.Schema<ListResourceMember>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -16018,8 +16173,8 @@ export const customersMembersListExternal: API.PaginatedOperationMethod<
   Member
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2008, __c251, 0) as any as S.Schema<CustomersMembersListExternalRequest>,
-    output: __S(2001, __c250, 1) as any as S.Schema<ListResourceMember>,
+    input: __S(2080, __c260, 0) as any as S.Schema<CustomersMembersListExternalRequest>,
+    output: __S(2073, __c259, 1) as any as S.Schema<ListResourceMember>,
     errors: [NotFound, Conflict, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -16045,8 +16200,8 @@ export const customersMembersUpdate: API.OperationMethod<
   CustomersMembersUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c252, 0) as any as S.Schema<CustomersMembersUpdateRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2088, __c261, 0) as any as S.Schema<CustomersMembersUpdateRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16067,8 +16222,8 @@ export const customersMembersUpdateExternal: API.OperationMethod<
   CustomersMembersUpdateExternalError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2024, __c253, 0) as any as S.Schema<CustomersMembersUpdateExternalRequest>,
-  output: __S(1432, __c179, 0) as any as S.Schema<Member>,
+  input: __S(2096, __c262, 0) as any as S.Schema<CustomersMembersUpdateExternalRequest>,
+  output: __S(1504, __c188, 0) as any as S.Schema<Member>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16085,8 +16240,8 @@ export const customersUpdate: API.OperationMethod<
   CustomersUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2033, __c254, 1) as any as S.Schema<CustomersUpdateRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<CustomersUpdateResponse>,
+  input: __S(2105, __c263, 1) as any as S.Schema<CustomersUpdateRequest>,
+  output: __S(1848, __c231, 0) as any as S.Schema<CustomersUpdateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16104,7 +16259,7 @@ export const customersUpdateExternal: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25, __c3, 1) as any as S.Schema<CustomersUpdateExternalRequest>,
-  output: __S(1776, __c222, 0) as any as S.Schema<CustomersUpdateExternalResponse>,
+  output: __S(1848, __c231, 0) as any as S.Schema<CustomersUpdateExternalResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16638,7 +16793,7 @@ export const licenseKeysActivate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(290, __c36, 2) as any as S.Schema<LicenseKeysActivateRequest>,
-  output: __S(1322, __c165, 2) as any as S.Schema<LicenseKeyActivationCreated>,
+  output: __S(1394, __c174, 2) as any as S.Schema<LicenseKeyActivationCreated>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16674,7 +16829,7 @@ export const licenseKeysGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c38, 0) as any as S.Schema<LicenseKeysGetRequest>,
-  output: __S(1369, __c171, 1) as any as S.Schema<LicenseKeyWithActivations>,
+  output: __S(1441, __c180, 1) as any as S.Schema<LicenseKeyWithActivations>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16712,7 +16867,7 @@ export const licenseKeysList: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(328, __c41, 0) as any as S.Schema<LicenseKeysListRequest>,
-    output: __S(1393, __c174, 1) as any as S.Schema<ListResourceLicenseKeyRead>,
+    output: __S(1465, __c183, 1) as any as S.Schema<ListResourceLicenseKeyRead>,
     errors: [NotFound, UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -16739,7 +16894,7 @@ export const licenseKeysRotate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c42, 0) as any as S.Schema<LicenseKeysRotateRequest>,
-  output: __S(1400, __c175, 0) as any as S.Schema<RotatedLicenseKey>,
+  output: __S(1472, __c184, 0) as any as S.Schema<RotatedLicenseKey>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16757,7 +16912,7 @@ export const licenseKeysUpdate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(344, __c43, 0) as any as S.Schema<LicenseKeysUpdateRequest>,
-  output: __S(1400, __c175, 0) as any as S.Schema<LicenseKeyRead>,
+  output: __S(1472, __c184, 0) as any as S.Schema<LicenseKeyRead>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16775,7 +16930,7 @@ export const licenseKeysValidate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(353, __c44, 1) as any as S.Schema<LicenseKeysValidateRequest>,
-  output: __S(1448, __c181, 0) as any as S.Schema<ValidatedLicenseKey>,
+  output: __S(1520, __c190, 0) as any as S.Schema<ValidatedLicenseKey>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16793,7 +16948,7 @@ export const metersCreate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(361, __c45, 1) as any as S.Schema<MetersCreateRequest>,
-  output: __S(1122, __c140, 2) as any as S.Schema<Meter>,
+  output: __S(1194, __c149, 2) as any as S.Schema<Meter>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16811,7 +16966,7 @@ export const metersGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c46, 0) as any as S.Schema<MetersGetRequest>,
-  output: __S(1122, __c140, 2) as any as S.Schema<Meter>,
+  output: __S(1194, __c149, 2) as any as S.Schema<Meter>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16829,7 +16984,7 @@ export const metersGetExternal: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(376, __c47, 0) as any as S.Schema<MetersGetExternalRequest>,
-  output: __S(1122, __c140, 2) as any as S.Schema<Meter>,
+  output: __S(1194, __c149, 2) as any as S.Schema<Meter>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -16894,7 +17049,7 @@ export const metersUpdate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(401, __c50, 1) as any as S.Schema<MetersUpdateRequest>,
-  output: __S(1122, __c140, 2) as any as S.Schema<Meter>,
+  output: __S(1194, __c149, 2) as any as S.Schema<Meter>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17138,7 +17293,7 @@ export const ordersExport: API.OperationMethod<
 }));
 
 export type OrdersFinalizeError = Forbidden | NotFound | UnprocessableEntity | PolarOpError;
-/** Finalize Order Finalize a draft order and synchronously attempt an off-session charge. On success, the order transitions to `paid` and benefit grants fire before the response returns. On failure (decline, missing payment method, SCA challenge), the order stays in `draft` and a 4xx error is returned. The request fails with 412 if the order is not in `draft` status. **Scopes**: `orders:write` */
+/** Finalize Order Finalize a draft order and synchronously attempt an off-session charge. On success, the order transitions to `paid` and benefit grants fire before the response returns. On failure (decline, missing payment method, SCA challenge), the order stays in `draft` and a 4xx error is returned. If the charge requires customer authentication (`PaymentActionRequired`), send the customer to `https://polar.sh/<org-slug>/portal/orders/<order-id>/pay` (`https://sandbox.polar.sh/...` in the sandbox) to authenticate and pay it in the customer portal. The request fails with 412 if the order is not in `draft` status. **Scopes**: `orders:write` */
 export const ordersFinalize: API.OperationMethod<
   OrdersFinalizeRequest,
   Order,
@@ -17200,7 +17355,7 @@ export const ordersInvoice: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(584, __c73, 0) as any as S.Schema<OrdersInvoiceRequest>,
-  output: __S(1568, __c196, 0) as any as S.Schema<OrderInvoice>,
+  output: __S(1640, __c205, 0) as any as S.Schema<OrderInvoice>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17247,7 +17402,7 @@ export const ordersReceipt: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(600, __c75, 0) as any as S.Schema<OrdersReceiptRequest>,
-  output: __S(1568, __c196, 0) as any as S.Schema<OrderReceipt>,
+  output: __S(1640, __c205, 0) as any as S.Schema<OrderReceipt>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17274,6 +17429,127 @@ export const ordersUpdate: API.OperationMethod<
   span: "OrdersUpdate",
 }));
 
+export type OrganizationDomainsCreateError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PolarOpError;
+/** Create Organization Domain Add a domain to an organization, pending verification. Add a DNS TXT record with the returned `verification_record_name` and `verification_record_value`, then verify the domain. **Scopes**: `organizations:write` */
+export const organizationDomainsCreate: API.OperationMethod<
+  OrganizationDomainsCreateRequest,
+  OrganizationDomain,
+  OrganizationDomainsCreateError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(664, __c83, 0) as any as S.Schema<OrganizationDomainsCreateRequest>,
+  output: __S(672, __c84, 0) as any as S.Schema<OrganizationDomain>,
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationDomainsCreate",
+}));
+
+export type OrganizationDomainsDeleteError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PolarOpError;
+/** Delete Organization Domain Remove a domain from an organization. Apple Pay and Google Pay stop on its hosts. The domain stays in the embed hosts. **Scopes**: `organizations:write` */
+export const organizationDomainsDelete: API.OperationMethod<
+  OrganizationDomainsDeleteRequest,
+  OrganizationDomainsDeleteResponse,
+  OrganizationDomainsDeleteError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(680, __c85, 0) as any as S.Schema<OrganizationDomainsDeleteRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<OrganizationDomainsDeleteResponse>,
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationDomainsDelete",
+}));
+
+export type OrganizationDomainsListError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PolarOpError;
+/** List Organization Domains List the domains of an organization, verified or pending. **Scopes**: `organizations:read` `organizations:write` */
+export const organizationDomainsList: API.PaginatedOperationMethod<
+  OrganizationDomainsListRequest,
+  ListResourceOrganizationDomain,
+  OrganizationDomainsListError,
+  PolarOpContext,
+  OrganizationDomain
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(688, __c86, 0) as any as S.Schema<OrganizationDomainsListRequest>,
+    output: __S(690, __c86, 2) as any as S.Schema<ListResourceOrganizationDomain>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PolarServiceErrors,
+    protocol: PolarProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "OrganizationDomainsList",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "pagination.max_page",
+      items: "items",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginatePolar,
+) as any;
+
+export type OrganizationDomainsVerifyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PolarOpError;
+/** Verify Organization Domain Verify a domain by looking up its DNS TXT record. Adds the domain and its subdomains to the embed hosts. Once the organization can take payments, Apple Pay and Google Pay work on them. DNS changes can take a few minutes to propagate: retry on a 400. Verifying a verified domain returns it unchanged. **Scopes**: `organizations:write` */
+export const organizationDomainsVerify: API.OperationMethod<
+  OrganizationDomainsVerifyRequest,
+  OrganizationDomain,
+  OrganizationDomainsVerifyError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(696, __c87, 0) as any as S.Schema<OrganizationDomainsVerifyRequest>,
+  output: __S(672, __c84, 0) as any as S.Schema<OrganizationDomain>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationDomainsVerify",
+}));
+
+export type OrganizationsAddEmbedHostsError = NotFound | UnprocessableEntity | PolarOpError;
+/** Add Organization Embed Hosts Allow hosts to embed an organization's checkout. Hosts already on the list are left as they are. **Scopes**: `organizations:write` */
+export const organizationsAddEmbedHosts: API.OperationMethod<
+  OrganizationsAddEmbedHostsRequest,
+  OrganizationEmbedHosts,
+  OrganizationsAddEmbedHostsError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c88, 0) as any as S.Schema<OrganizationsAddEmbedHostsRequest>,
+  output: __S(712, __c89, 0) as any as S.Schema<OrganizationEmbedHosts>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationsAddEmbedHosts",
+}));
+
 export type OrganizationsCreateError = Forbidden | UnprocessableEntity | PolarOpError;
 /** Create Organization Create an organization. **Scopes**: `organizations:write` */
 export const organizationsCreate: API.OperationMethod<
@@ -17282,8 +17558,8 @@ export const organizationsCreate: API.OperationMethod<
   OrganizationsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<OrganizationsCreateRequest>,
-  output: __S(679, __c84, 7) as any as S.Schema<Organization>,
+  input: __S(720, __c90, 0) as any as S.Schema<OrganizationsCreateRequest>,
+  output: __S(735, __c91, 7) as any as S.Schema<Organization>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17300,8 +17576,8 @@ export const organizationsGet: API.OperationMethod<
   OrganizationsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<OrganizationsGetRequest>,
-  output: __S(679, __c84, 7) as any as S.Schema<Organization>,
+  input: __S(744, __c93, 0) as any as S.Schema<OrganizationsGetRequest>,
+  output: __S(735, __c91, 7) as any as S.Schema<Organization>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17320,8 +17596,8 @@ export const organizationsList: API.PaginatedOperationMethod<
   Organization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(696, __c87, 0) as any as S.Schema<OrganizationsListRequest>,
-    output: __S(698, __c87, 2) as any as S.Schema<ListResourceOrganization>,
+    input: __S(752, __c94, 0) as any as S.Schema<OrganizationsListRequest>,
+    output: __S(754, __c94, 2) as any as S.Schema<ListResourceOrganization>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17339,6 +17615,42 @@ export const organizationsList: API.PaginatedOperationMethod<
   paginatePolar,
 ) as any;
 
+export type OrganizationsListEmbedHostsError = NotFound | UnprocessableEntity | PolarOpError;
+/** List Organization Embed Hosts List the hosts allowed to embed an organization's checkout. **Scopes**: `organizations:read` `organizations:write` */
+export const organizationsListEmbedHosts: API.OperationMethod<
+  OrganizationsListEmbedHostsRequest,
+  OrganizationEmbedHosts,
+  OrganizationsListEmbedHostsError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(760, __c95, 0) as any as S.Schema<OrganizationsListEmbedHostsRequest>,
+  output: __S(712, __c89, 0) as any as S.Schema<OrganizationEmbedHosts>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationsListEmbedHosts",
+}));
+
+export type OrganizationsRemoveEmbedHostError = NotFound | UnprocessableEntity | PolarOpError;
+/** Remove Organization Embed Host Stop a host from embedding an organization's checkout. Embeds on that host stop working at once. **Scopes**: `organizations:write` */
+export const organizationsRemoveEmbedHost: API.OperationMethod<
+  OrganizationsRemoveEmbedHostRequest,
+  OrganizationEmbedHosts,
+  OrganizationsRemoveEmbedHostError,
+  PolarOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c96, 0) as any as S.Schema<OrganizationsRemoveEmbedHostRequest>,
+  output: __S(712, __c89, 0) as any as S.Schema<OrganizationEmbedHosts>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: PolarServiceErrors,
+  protocol: PolarProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrganizationsRemoveEmbedHost",
+}));
+
 export type OrganizationsUpdateError =
   | Forbidden
   | NotFound
@@ -17352,8 +17664,8 @@ export const organizationsUpdate: API.OperationMethod<
   OrganizationsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c88, 1) as any as S.Schema<OrganizationsUpdateRequest>,
-  output: __S(679, __c84, 7) as any as S.Schema<Organization>,
+  input: __S(785, __c98, 1) as any as S.Schema<OrganizationsUpdateRequest>,
+  output: __S(735, __c91, 7) as any as S.Schema<Organization>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17370,8 +17682,8 @@ export const paymentsGet: API.OperationMethod<
   PaymentsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<PaymentsGetRequest>,
-  output: __S(713, __c89, 1) as any as S.Schema<PaymentsGetResponse>,
+  input: __S(792, __c99, 0) as any as S.Schema<PaymentsGetRequest>,
+  output: __S(793, __c99, 1) as any as S.Schema<PaymentsGetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17390,8 +17702,8 @@ export const paymentsList: API.PaginatedOperationMethod<
   Payment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(720, __c90, 0) as any as S.Schema<PaymentsListRequest>,
-    output: __S(722, __c90, 2) as any as S.Schema<ListResourcePayment>,
+    input: __S(800, __c100, 0) as any as S.Schema<PaymentsListRequest>,
+    output: __S(802, __c100, 2) as any as S.Schema<ListResourcePayment>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17417,8 +17729,8 @@ export const productsCreate: API.OperationMethod<
   ProductsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<ProductsCreateRequest>,
-  output: __S(736, __c92, 0) as any as S.Schema<Product>,
+  input: __S(808, __c101, 0) as any as S.Schema<ProductsCreateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<Product>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17440,7 +17752,7 @@ export const productsDelete: API.OperationMethod<
   ProductsDeleteError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<ProductsDeleteRequest>,
+  input: __S(824, __c103, 0) as any as S.Schema<ProductsDeleteRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<ProductsDeleteResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17458,8 +17770,8 @@ export const productsGet: API.OperationMethod<
   ProductsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<ProductsGetRequest>,
-  output: __S(736, __c92, 0) as any as S.Schema<Product>,
+  input: __S(832, __c104, 0) as any as S.Schema<ProductsGetRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<Product>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17478,8 +17790,8 @@ export const productsList: API.PaginatedOperationMethod<
   Product
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(760, __c95, 0) as any as S.Schema<ProductsListRequest>,
-    output: __S(762, __c95, 2) as any as S.Schema<ListResourceProduct>,
+    input: __S(840, __c105, 0) as any as S.Schema<ProductsListRequest>,
+    output: __S(842, __c105, 2) as any as S.Schema<ListResourceProduct>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17505,8 +17817,8 @@ export const productsUpdate: API.OperationMethod<
   ProductsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(780, __c97, 4) as any as S.Schema<ProductsUpdateRequest>,
-  output: __S(736, __c92, 0) as any as S.Schema<Product>,
+  input: __S(852, __c106, 4) as any as S.Schema<ProductsUpdateRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<Product>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17523,8 +17835,8 @@ export const productsUpdateBenefits: API.OperationMethod<
   ProductsUpdateBenefitsError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<ProductsUpdateBenefitsRequest>,
-  output: __S(736, __c92, 0) as any as S.Schema<Product>,
+  input: __S(856, __c107, 0) as any as S.Schema<ProductsUpdateBenefitsRequest>,
+  output: __S(816, __c102, 0) as any as S.Schema<Product>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17541,8 +17853,8 @@ export const refundsCreate: API.OperationMethod<
   RefundsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(793, __c99, 1) as any as S.Schema<RefundsCreateRequest>,
-  output: __S(801, __c100, 1) as any as S.Schema<Refund>,
+  input: __S(865, __c108, 1) as any as S.Schema<RefundsCreateRequest>,
+  output: __S(873, __c109, 1) as any as S.Schema<Refund>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17561,8 +17873,8 @@ export const refundsList: API.PaginatedOperationMethod<
   Refund
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(808, __c101, 0) as any as S.Schema<RefundsListRequest>,
-    output: __S(810, __c101, 2) as any as S.Schema<ListResourceRefund>,
+    input: __S(888, __c111, 0) as any as S.Schema<RefundsListRequest>,
+    output: __S(890, __c111, 2) as any as S.Schema<ListResourceRefund>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17588,8 +17900,8 @@ export const subscriptionsCreate: API.OperationMethod<
   SubscriptionsCreateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<SubscriptionsCreateRequest>,
-  output: __S(827, __c103, 3) as any as S.Schema<Subscription>,
+  input: __S(896, __c112, 0) as any as S.Schema<SubscriptionsCreateRequest>,
+  output: __S(907, __c113, 3) as any as S.Schema<Subscription>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17606,8 +17918,8 @@ export const subscriptionsGet: API.OperationMethod<
   SubscriptionsGetError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<SubscriptionsGetRequest>,
-  output: __S(827, __c103, 3) as any as S.Schema<Subscription>,
+  input: __S(912, __c114, 0) as any as S.Schema<SubscriptionsGetRequest>,
+  output: __S(907, __c113, 3) as any as S.Schema<Subscription>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17626,8 +17938,8 @@ export const subscriptionsList: API.PaginatedOperationMethod<
   Subscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(840, __c105, 0) as any as S.Schema<SubscriptionsListRequest>,
-    output: __S(842, __c105, 2) as any as S.Schema<ListResourceSubscription>,
+    input: __S(920, __c115, 0) as any as S.Schema<SubscriptionsListRequest>,
+    output: __S(922, __c115, 2) as any as S.Schema<ListResourceSubscription>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17658,8 +17970,8 @@ export const subscriptionsRevoke: API.OperationMethod<
   SubscriptionsRevokeError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<SubscriptionsRevokeRequest>,
-  output: __S(827, __c103, 3) as any as S.Schema<Subscription>,
+  input: __S(928, __c116, 0) as any as S.Schema<SubscriptionsRevokeRequest>,
+  output: __S(907, __c113, 3) as any as S.Schema<Subscription>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17681,8 +17993,8 @@ export const subscriptionsUpdate: API.OperationMethod<
   SubscriptionsUpdateError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(856, __c107, 0) as any as S.Schema<SubscriptionsUpdateRequest>,
-  output: __S(827, __c103, 3) as any as S.Schema<Subscription>,
+  input: __S(936, __c117, 0) as any as S.Schema<SubscriptionsUpdateRequest>,
+  output: __S(907, __c113, 3) as any as S.Schema<Subscription>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17704,7 +18016,7 @@ export const updateCheckoutsClient: API.OperationMethod<
   UpdateCheckoutsClientError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(865, __c108, 1) as any as S.Schema<UpdateCheckoutsClientRequest>,
+  input: __S(945, __c118, 1) as any as S.Schema<UpdateCheckoutsClientRequest>,
   output: __S(281, __c35, 1) as any as S.Schema<CheckoutPublic>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17722,7 +18034,7 @@ export const updateCustomerPortalCustomersCheckEmail: API.OperationMethod<
   UpdateCustomerPortalCustomersCheckEmailError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c110, 0) as any as S.Schema<UpdateCustomerPortalCustomersCheckEmailRequest>,
+  input: __S(952, __c119, 0) as any as S.Schema<UpdateCustomerPortalCustomersCheckEmailRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<UpdateCustomerPortalCustomersCheckEmailResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17740,7 +18052,7 @@ export const updateCustomerPortalCustomersRequestEmail: API.OperationMethod<
   UpdateCustomerPortalCustomersRequestEmailError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(888, __c111, 0) as any as S.Schema<UpdateCustomerPortalCustomersRequestEmailRequest>,
+  input: __S(960, __c120, 0) as any as S.Schema<UpdateCustomerPortalCustomersRequestEmailRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<UpdateCustomerPortalCustomersRequestEmailResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17758,8 +18070,8 @@ export const updateCustomerPortalCustomersVerifyEmail: API.OperationMethod<
   UpdateCustomerPortalCustomersVerifyEmailError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<UpdateCustomerPortalCustomersVerifyEmailRequest>,
-  output: __S(897, __c112, 1) as any as S.Schema<CustomerEmailUpdateVerifyResponse>,
+  input: __S(968, __c121, 0) as any as S.Schema<UpdateCustomerPortalCustomersVerifyEmailRequest>,
+  output: __S(969, __c121, 1) as any as S.Schema<CustomerEmailUpdateVerifyResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17776,8 +18088,8 @@ export const webhooksCreateWebhookEndpoint: API.OperationMethod<
   WebhooksCreateWebhookEndpointError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(904, __c113, 0) as any as S.Schema<WebhooksCreateWebhookEndpointRequest>,
-  output: __S(912, __c114, 0) as any as S.Schema<WebhookEndpoint>,
+  input: __S(984, __c123, 0) as any as S.Schema<WebhooksCreateWebhookEndpointRequest>,
+  output: __S(992, __c124, 0) as any as S.Schema<WebhookEndpoint>,
   errors: [UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17794,7 +18106,7 @@ export const webhooksDeleteWebhookEndpoint: API.OperationMethod<
   WebhooksDeleteWebhookEndpointError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<WebhooksDeleteWebhookEndpointRequest>,
+  input: __S(1000, __c125, 0) as any as S.Schema<WebhooksDeleteWebhookEndpointRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<WebhooksDeleteWebhookEndpointResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17812,8 +18124,8 @@ export const webhooksGetWebhookEndpoint: API.OperationMethod<
   WebhooksGetWebhookEndpointError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<WebhooksGetWebhookEndpointRequest>,
-  output: __S(912, __c114, 0) as any as S.Schema<WebhookEndpoint>,
+  input: __S(1008, __c126, 0) as any as S.Schema<WebhooksGetWebhookEndpointRequest>,
+  output: __S(992, __c124, 0) as any as S.Schema<WebhookEndpoint>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17832,8 +18144,8 @@ export const webhooksListWebhookDeliveries: API.PaginatedOperationMethod<
   WebhookDelivery
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(936, __c117, 0) as any as S.Schema<WebhooksListWebhookDeliveriesRequest>,
-    output: __S(940, __c117, 4) as any as S.Schema<ListResourceWebhookDelivery>,
+    input: __S(1016, __c127, 0) as any as S.Schema<WebhooksListWebhookDeliveriesRequest>,
+    output: __S(1020, __c127, 4) as any as S.Schema<ListResourceWebhookDelivery>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17861,8 +18173,8 @@ export const webhooksListWebhookEndpoints: API.PaginatedOperationMethod<
   WebhookEndpoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(944, __c118, 0) as any as S.Schema<WebhooksListWebhookEndpointsRequest>,
-    output: __S(946, __c118, 2) as any as S.Schema<ListResourceWebhookEndpoint>,
+    input: __S(1024, __c128, 0) as any as S.Schema<WebhooksListWebhookEndpointsRequest>,
+    output: __S(1026, __c128, 2) as any as S.Schema<ListResourceWebhookEndpoint>,
     errors: [UnprocessableEntity],
     serviceErrors: PolarServiceErrors,
     protocol: PolarProtocol,
@@ -17888,7 +18200,7 @@ export const webhooksRedeliverWebhookEvent: API.OperationMethod<
   WebhooksRedeliverWebhookEventError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<WebhooksRedeliverWebhookEventRequest>,
+  input: __S(1032, __c129, 0) as any as S.Schema<WebhooksRedeliverWebhookEventRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<WebhooksRedeliverWebhookEventResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
@@ -17906,8 +18218,8 @@ export const webhooksResetWebhookEndpointSecret: API.OperationMethod<
   WebhooksResetWebhookEndpointSecretError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c120, 0) as any as S.Schema<WebhooksResetWebhookEndpointSecretRequest>,
-  output: __S(912, __c114, 0) as any as S.Schema<WebhookEndpoint>,
+  input: __S(1040, __c130, 0) as any as S.Schema<WebhooksResetWebhookEndpointSecretRequest>,
+  output: __S(992, __c124, 0) as any as S.Schema<WebhookEndpoint>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17924,8 +18236,8 @@ export const webhooksUpdateWebhookEndpoint: API.OperationMethod<
   WebhooksUpdateWebhookEndpointError,
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c122, 0) as any as S.Schema<WebhooksUpdateWebhookEndpointRequest>,
-  output: __S(912, __c114, 0) as any as S.Schema<WebhookEndpoint>,
+  input: __S(1048, __c131, 0) as any as S.Schema<WebhooksUpdateWebhookEndpointRequest>,
+  output: __S(992, __c124, 0) as any as S.Schema<WebhookEndpoint>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17973,7 +18285,7 @@ function __c3(j: number): any {
           metadata: S.optional(__S(24, __c3, 0)),
           email: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
-          billing_address: S.optional(__S(1024, __c128, 0)),
+          billing_address: S.optional(__S(1096, __c137, 0)),
           tax_id: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -18032,7 +18344,7 @@ function __c8(j: number): any {
           catalog_status: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/custom-fields/", code: 200 })),
       ).annotate({ identifier: "CustomFieldsListRequest" });
     case 1:
@@ -18041,7 +18353,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(65, __c8, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomField" });
   }
@@ -18104,7 +18416,7 @@ function __c14(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/discounts/", code: 200 })),
       ).annotate({ identifier: "DiscountsListRequest" });
     case 1:
@@ -18113,7 +18425,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(113, __c14, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceDiscount" });
   }
@@ -18158,7 +18470,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(122, __c15, 2),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceBenefitDownloadableFile" });
   }
@@ -18219,7 +18531,7 @@ function __c18(j: number): any {
           past_due: S.Boolean,
           order_id: S.String,
           payment_id: S.String,
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           case_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Dispute" });
@@ -18245,7 +18557,7 @@ function __c20(j: number): any {
           status: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/disputes/", code: 200 })),
       ).annotate({ identifier: "DisputesListRequest" });
     case 1:
@@ -18254,7 +18566,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(161, __c20, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceDispute" });
   }
@@ -18311,7 +18623,7 @@ function __c23(j: number): any {
           depth: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/events/", code: 200 })),
       ).annotate({ identifier: "EventsListRequest" });
@@ -18333,7 +18645,7 @@ function __c24(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/events/names", code: 200 })),
       ).annotate({ identifier: "EventsListNamesRequest" });
     case 1:
@@ -18353,7 +18665,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(194, __c24, 2),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceEventName" });
   }
@@ -18372,7 +18684,7 @@ function __c25(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/event-types/", code: 200 })),
       ).annotate({ identifier: "EventTypesListRequest" });
     case 1:
@@ -18397,7 +18709,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(202, __c25, 2),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceEventTypeWithStats" });
   }
@@ -18453,7 +18765,7 @@ function __c28(j: number): any {
           checksum_sha256_base64: S.optional(S.NullOr(S.String)),
           url: S.String,
           expires_at: S.String,
-          headers: S.optional(__S(1032, __c129, 0)),
+          headers: S.optional(__S(1104, __c138, 0)),
         }),
       ).annotate({ identifier: "S3FileUploadPart" });
     case 2:
@@ -18516,7 +18828,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(241, __c30, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceFileRead" });
   }
@@ -18625,20 +18937,21 @@ function __c35(j: number): any {
           customer_email: S.NullOr(S.String),
           customer_ip_address: S.NullOr(S.String),
           customer_billing_name: S.NullOr(S.String),
-          customer_billing_address: S.NullOr(__S(1024, __c128, 0)),
+          customer_billing_address: S.NullOr(__S(1096, __c137, 0)),
           customer_tax_id: S.NullOr(S.String),
           locale: S.optional(S.NullOr(S.String)),
           payment_method_type: S.NullOr(S.String),
-          payment_processor_metadata: __S(1032, __c129, 0),
-          billing_address_fields: __S(1016, __c127, 0),
-          products: __S(1018, __c127, 2),
-          product: S.NullOr(__S(1017, __c127, 1)),
+          payment_processor_metadata: __S(1104, __c138, 0),
+          billing_address_fields: __S(1088, __c136, 0),
+          products: __S(1090, __c136, 2),
+          product: S.NullOr(__S(1089, __c136, 1)),
           product_price: S.NullOr(S.Unknown),
-          prices: S.NullOr(__S(1019, __c127, 3)),
+          prices: S.NullOr(__S(1091, __c136, 3)),
           discount: S.NullOr(S.Unknown),
-          organization: __S(1080, __c135, 0),
-          attached_custom_fields: S.NullOr(__S(1009, __c126, 1)),
+          organization: __S(1152, __c144, 0),
+          attached_custom_fields: S.NullOr(__S(1081, __c135, 1)),
           payment_method_types: __S(656, __c82, 0),
+          ucp: __S(1158, __c144, 6),
         }),
       ).annotate({ identifier: "CheckoutPublic" });
   }
@@ -18709,7 +19022,7 @@ function __c39(j: number): any {
           meta: __S(313, __c39, 1),
           created_at: S.String,
           modified_at: S.NullOr(S.String),
-          license_key: __S(1400, __c175, 0),
+          license_key: __S(1472, __c184, 0),
         }),
       ).annotate({ identifier: "LicenseKeyActivationRead" });
   }
@@ -18801,7 +19114,7 @@ function __c45(j: number): any {
           unit: S.optional(S.String),
           custom_label: S.optional(S.NullOr(S.String)),
           custom_multiplier: S.optional(S.NullOr(S.Number)),
-          filter: __S(1121, __c140, 1),
+          filter: __S(1193, __c149, 1),
           aggregation: S.Unknown,
           organization_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/meters/", code: 200 })),
@@ -18841,17 +19154,17 @@ function __c48(j: number): any {
           is_archived: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/", code: 200 })),
       ).annotate({ identifier: "MetersListRequest" });
     case 1:
-      return S.Array(__S(1122, __c140, 2));
+      return S.Array(__S(1194, __c149, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           items: __S(385, __c48, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceMeter" });
   }
@@ -18904,7 +19217,7 @@ function __c50(j: number): any {
           unit: S.optional(S.String),
           custom_label: S.optional(S.NullOr(S.String)),
           custom_multiplier: S.optional(S.NullOr(S.Number)),
-          filter: S.optional(__S(1121, __c140, 1)),
+          filter: S.optional(__S(1193, __c149, 1)),
           aggregation: S.optional(S.Unknown),
           is_archived: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/meters/{id}", code: 200 })),
@@ -18926,7 +19239,7 @@ function __c51(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefits/", code: 200 })),
       ).annotate({ identifier: "BenefitsListRequest" });
@@ -18934,7 +19247,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(416, __c52, 0),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceBenefit" });
   }
@@ -19220,8 +19533,9 @@ function __c57(j: number): any {
         S.Struct({
           redirect_uris: __S(656, __c82, 0),
           token_endpoint_auth_method: S.optional(S.String),
-          grant_types: S.optional(__S(1608, __c201, 0)),
+          grant_types: S.optional(__S(1680, __c210, 0)),
           response_types: S.optional(__S(656, __c82, 0)),
+          id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
           client_uri: S.optional(S.NullOr(S.String)),
@@ -19269,8 +19583,9 @@ function __c61(j: number): any {
           client_id: S.String.pipe(T.Label()),
           redirect_uris: __S(656, __c82, 0),
           token_endpoint_auth_method: S.optional(S.String),
-          grant_types: S.optional(__S(1608, __c201, 0)),
+          grant_types: S.optional(__S(1680, __c210, 0)),
           response_types: S.optional(__S(656, __c82, 0)),
+          id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
           client_uri: S.optional(S.NullOr(S.String)),
@@ -19454,6 +19769,7 @@ function __c68(j: number): any {
           discount_amount: S.Number,
           net_amount: S.Number,
           tax_amount: S.Number,
+          tax_behavior: S.NullOr(S.String),
           total_amount: S.Number,
           applied_balance_amount: S.Number,
           due_amount: S.Number,
@@ -19462,7 +19778,8 @@ function __c68(j: number): any {
           currency: S.String,
           billing_reason: S.String,
           billing_name: S.NullOr(S.String),
-          billing_address: S.NullOr(__S(1024, __c128, 0)),
+          billing_address: S.NullOr(__S(1096, __c137, 0)),
+          tax_id: S.NullOr(__S(1352, __c169, 0)),
           invoice_number: S.NullOr(S.String),
           is_invoice_generated: S.Boolean,
           receipt_number: S.NullOr(S.String),
@@ -19478,11 +19795,11 @@ function __c68(j: number): any {
           custom_field_data: S.optional(__S(544, __c68, 0)),
           platform_fee_amount: S.Number,
           platform_fee_currency: S.NullOr(S.String),
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           product: S.NullOr(__S(545, __c68, 1)),
           discount: S.NullOr(S.Unknown),
           subscription: S.NullOr(__S(546, __c68, 2)),
-          items: __S(1513, __c189, 1),
+          items: __S(1585, __c198, 1),
           description: S.String,
           refundable_amount: S.Number,
           refundable_tax_amount: S.Number,
@@ -19568,7 +19885,7 @@ function __c74(j: number): any {
           created_before: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/orders/", code: 200 })),
       ).annotate({ identifier: "OrdersListRequest" });
@@ -19578,7 +19895,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(593, __c74, 1),
-          pagination: __S(1592, __c199, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceOrder" });
   }
@@ -19600,7 +19917,7 @@ function __c76(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           billing_name: S.optional(S.NullOr(S.String)),
-          billing_address: S.optional(__S(1024, __c128, 0)),
+          billing_address: S.optional(__S(1096, __c137, 0)),
           tax_id: S.optional(S.NullOr(S.String)),
           discount_code: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/orders/{id}", code: 200 })),
@@ -19741,26 +20058,129 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          domain: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/{id}/domains/", code: 200 })),
+      ).annotate({ identifier: "OrganizationDomainsCreateRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.String,
+          modified_at: S.NullOr(S.String),
+          id: S.String,
+          domain: S.String,
+          verified_at: S.NullOr(S.String),
+          verification_record_name: S.String,
+          verification_record_value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationDomain" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          domain_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{id}/domains/{domain_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "OrganizationDomainsDeleteRequest" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/{id}/domains/", code: 200 })),
+      ).annotate({ identifier: "OrganizationDomainsListRequest" });
+    case 1:
+      return S.Array(__S(672, __c84, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(689, __c86, 1),
+          pagination: __S(1664, __c208, 0),
+        }),
+      ).annotate({ identifier: "ListResourceOrganizationDomain" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          domain_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{id}/domains/{domain_id}/verify",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "OrganizationDomainsVerifyRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          hosts: __S(656, __c82, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/{id}/embed-hosts", code: 200 })),
+      ).annotate({ identifier: "OrganizationsAddEmbedHostsRequest" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          hosts: __S(656, __c82, 0),
+        }),
+      ).annotate({ identifier: "OrganizationEmbedHosts" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           slug: S.String,
           avatar_url: S.optional(S.NullOr(S.String)),
           legal_entity: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(S.NullOr(__S(673, __c84, 1))),
-          details: S.optional(S.NullOr(__S(680, __c85, 0))),
+          socials: S.optional(S.NullOr(__S(729, __c91, 1))),
+          details: S.optional(S.NullOr(__S(736, __c92, 0))),
           country: S.optional(S.NullOr(S.String)),
-          feature_settings: S.optional(S.NullOr(__S(681, __c85, 1))),
-          subscription_settings: S.optional(S.NullOr(__S(674, __c84, 2))),
-          customer_email_settings: S.optional(S.NullOr(__S(675, __c84, 3))),
-          customer_portal_settings: S.optional(S.NullOr(__S(1531, __c191, 3))),
+          feature_settings: S.optional(S.NullOr(__S(737, __c92, 1))),
+          subscription_settings: S.optional(S.NullOr(__S(730, __c91, 2))),
+          customer_email_settings: S.optional(S.NullOr(__S(731, __c91, 3))),
+          customer_portal_settings: S.optional(S.NullOr(__S(1603, __c200, 3))),
           default_presentment_currency: S.optional(S.String),
           default_tax_behavior: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/organizations/", code: 200 })),
       ).annotate({ identifier: "OrganizationsCreateRequest" });
   }
 }
-function __c84(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19770,7 +20190,7 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationSocialLink" });
     case 1:
-      return S.Array(__S(672, __c84, 0));
+      return S.Array(__S(728, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19850,28 +20270,27 @@ function __c84(j: number): any {
           allow_customer_updates: S.Boolean,
           email: S.NullOr(S.String),
           website: S.NullOr(S.String),
-          socials: __S(673, __c84, 1),
+          socials: __S(729, __c91, 1),
           status: S.String,
           details_submitted_at: S.NullOr(S.String),
           onboarding_resubmission_requested_at: S.NullOr(S.String),
           sso_enforced: S.Boolean,
           default_presentment_currency: S.String,
           default_tax_behavior: S.String,
-          feature_settings: S.NullOr(__S(676, __c84, 4)),
-          subscription_settings: __S(674, __c84, 2),
-          customer_email_settings: __S(675, __c84, 3),
-          customer_portal_settings: __S(1531, __c191, 3),
-          dispute_settings: __S(677, __c84, 5),
-          embed_hosts: __S(656, __c82, 0),
+          feature_settings: S.NullOr(__S(732, __c91, 4)),
+          subscription_settings: __S(730, __c91, 2),
+          customer_email_settings: __S(731, __c91, 3),
+          customer_portal_settings: __S(1603, __c200, 3),
+          dispute_settings: __S(733, __c91, 5),
           country: S.optional(S.NullOr(S.String)),
           account_id: S.NullOr(S.String),
           payout_account_id: S.NullOr(S.String),
-          capabilities: __S(678, __c84, 6),
+          capabilities: __S(734, __c91, 6),
         }),
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c85(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19892,7 +20311,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "OrganizationFeatureSettingsUpdate" });
   }
 }
-function __c86(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19902,7 +20321,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "OrganizationsGetRequest" });
   }
 }
-function __c87(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19910,21 +20329,52 @@ function __c87(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/", code: 200 })),
       ).annotate({ identifier: "OrganizationsListRequest" });
     case 1:
-      return S.Array(__S(679, __c84, 7));
+      return S.Array(__S(735, __c91, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(697, __c87, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(753, __c94, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceOrganization" });
   }
 }
-function __c88(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/{id}/embed-hosts", code: 200 })),
+      ).annotate({ identifier: "OrganizationsListEmbedHostsRequest" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          host: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/organizations/{id}/embed-hosts", code: 200 })),
+      ).annotate({ identifier: "OrganizationsRemoveEmbedHostRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/checkout-links/{id}", code: 200 })),
+      ).annotate({ identifier: "CheckoutLinksDeleteRequest" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19940,15 +20390,14 @@ function __c88(j: number): any {
           avatar_url: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(__S(673, __c84, 1)),
-          details: S.optional(__S(680, __c85, 0)),
+          socials: S.optional(__S(729, __c91, 1)),
+          details: S.optional(__S(736, __c92, 0)),
           country: S.optional(S.NullOr(S.String)),
-          feature_settings: S.optional(__S(681, __c85, 1)),
-          subscription_settings: S.optional(__S(674, __c84, 2)),
-          customer_email_settings: S.optional(__S(675, __c84, 3)),
-          customer_portal_settings: S.optional(__S(1531, __c191, 3)),
-          dispute_settings: S.optional(__S(704, __c88, 0)),
-          embed_hosts: S.optional(__S(656, __c82, 0)),
+          feature_settings: S.optional(__S(737, __c92, 1)),
+          subscription_settings: S.optional(__S(730, __c91, 2)),
+          customer_email_settings: S.optional(__S(731, __c91, 3)),
+          customer_portal_settings: S.optional(__S(1603, __c200, 3)),
+          dispute_settings: S.optional(__S(784, __c98, 0)),
           default_presentment_currency: S.optional(S.String),
           default_tax_behavior: S.optional(S.String),
           sso_enforced: S.optional(S.Boolean),
@@ -19956,7 +20405,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "OrganizationsUpdateRequest" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19970,7 +20419,7 @@ function __c89(j: number): any {
       });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19984,7 +20433,7 @@ function __c90(j: number): any {
           customer_email: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/payments/", code: 200 })),
       ).annotate({ identifier: "PaymentsListRequest" });
     case 1:
@@ -19992,13 +20441,13 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(721, __c90, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(801, __c100, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourcePayment" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20008,7 +20457,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ProductsCreateRequest" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20037,12 +20486,12 @@ function __c92(j: number): any {
           prices: __S(632, __c79, 0),
           benefits: __S(416, __c52, 0),
           medias: __S(634, __c79, 2),
-          attached_custom_fields: __S(1009, __c126, 1),
+          attached_custom_fields: __S(1081, __c135, 1),
         }),
       ).annotate({ identifier: "Product" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20052,7 +20501,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "ProductsDeleteRequest" });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20062,7 +20511,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "ProductsGetRequest" });
   }
 }
-function __c95(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20076,35 +20525,26 @@ function __c95(j: number): any {
           is_archived: S.optional(S.Boolean.pipe(T.Query())),
           is_recurring: S.optional(S.Boolean.pipe(T.Query())),
           benefit_id: S.optional(S.Unknown.pipe(T.Query())),
-          visibility: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          visibility: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
+          meter_id: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/products/", code: 200 })),
       ).annotate({ identifier: "ProductsListRequest" });
     case 1:
-      return S.Array(__S(736, __c92, 0));
+      return S.Array(__S(816, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(761, __c95, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(841, __c105, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceProduct" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/checkout-links/{id}", code: 200 })),
-      ).annotate({ identifier: "CheckoutLinksDeleteRequest" });
-  }
-}
-function __c97(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20114,7 +20554,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "AttachedCustomFieldCreate" });
     case 1:
-      return S.Array(__S(776, __c97, 0));
+      return S.Array(__S(848, __c106, 0));
     case 2:
       return S.Record(S.String, S.Unknown);
     case 3:
@@ -20124,22 +20564,22 @@ function __c97(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           external_id: S.optional(S.String),
-          metadata: S.optional(__S(778, __c97, 2)),
+          metadata: S.optional(__S(850, __c106, 2)),
           trial_interval: S.optional(S.NullOr(S.String)),
           trial_interval_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           is_archived: S.optional(S.Boolean),
           visibility: S.optional(S.String),
-          prices: S.optional(__S(779, __c97, 3)),
+          prices: S.optional(__S(851, __c106, 3)),
           medias: S.optional(__S(656, __c82, 0)),
-          attached_custom_fields: S.optional(__S(777, __c97, 1)),
+          attached_custom_fields: S.optional(__S(849, __c106, 1)),
           trial_payment_setup_required: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/products/{id}", code: 200 })),
       ).annotate({ identifier: "ProductsUpdateRequest" });
   }
 }
-function __c98(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20150,14 +20590,14 @@ function __c98(j: number): any {
       ).annotate({ identifier: "ProductsUpdateBenefitsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(792, __c99, 0)),
+          metadata: S.optional(__S(864, __c108, 0)),
           order_id: S.String,
           reason: S.String,
           amount: S.Number,
@@ -20167,7 +20607,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "RefundsCreateRequest" });
   }
 }
-function __c100(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20205,12 +20645,22 @@ function __c100(j: number): any {
           subscription_id: S.NullOr(S.String),
           customer_id: S.String,
           revoke_benefits: S.Boolean,
-          dispute: S.NullOr(__S(800, __c100, 0)),
+          dispute: S.NullOr(__S(872, __c109, 0)),
         }),
       ).annotate({ identifier: "Refund" });
   }
 }
-function __c101(j: number): any {
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/checkout-links/{id}", code: 200 })),
+      ).annotate({ identifier: "CheckoutLinksGetRequest" });
+  }
+}
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20224,21 +20674,21 @@ function __c101(j: number): any {
           succeeded: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/refunds/", code: 200 })),
       ).annotate({ identifier: "RefundsListRequest" });
     case 1:
-      return S.Array(__S(801, __c100, 1));
+      return S.Array(__S(873, __c109, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(809, __c101, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(889, __c111, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceRefund" });
   }
 }
-function __c102(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20248,7 +20698,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "SubscriptionsCreateRequest" });
   }
 }
-function __c103(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -20262,11 +20712,11 @@ function __c103(j: number): any {
           credited_units: S.Number,
           amount: S.Number,
           meter_id: S.String,
-          meter: __S(1122, __c140, 2),
+          meter: __S(1194, __c149, 2),
         }),
       ).annotate({ identifier: "SubscriptionMeter" });
     case 2:
-      return S.Array(__S(825, __c103, 1));
+      return S.Array(__S(905, __c113, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20302,18 +20752,18 @@ function __c103(j: number): any {
           customer_cancellation_reason: S.NullOr(S.String),
           customer_cancellation_comment: S.NullOr(S.String),
           metadata: __S(648, __c81, 0),
-          custom_field_data: S.optional(__S(824, __c103, 0)),
-          customer: __S(1328, __c166, 0),
-          product: __S(736, __c92, 0),
+          custom_field_data: S.optional(__S(904, __c113, 0)),
+          customer: __S(1400, __c175, 0),
+          product: __S(816, __c102, 0),
           discount: S.NullOr(S.Unknown),
           prices: __S(632, __c79, 0),
-          meters: __S(826, __c103, 2),
-          pending_update: S.NullOr(__S(1680, __c210, 0)),
+          meters: __S(906, __c113, 2),
+          pending_update: S.NullOr(__S(1752, __c219, 0)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
 }
-function __c104(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20323,7 +20773,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "SubscriptionsGetRequest" });
   }
 }
-function __c105(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20345,22 +20795,22 @@ function __c105(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/", code: 200 })),
       ).annotate({ identifier: "SubscriptionsListRequest" });
     case 1:
-      return S.Array(__S(827, __c103, 3));
+      return S.Array(__S(907, __c113, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(841, __c105, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(921, __c115, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceSubscription" });
   }
 }
-function __c106(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20370,7 +20820,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "SubscriptionsRevokeRequest" });
   }
 }
-function __c107(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20381,7 +20831,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "SubscriptionsUpdateRequest" });
   }
 }
-function __c108(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -20389,7 +20839,7 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           client_secret: S.String.pipe(T.Label()),
-          custom_field_data: S.optional(__S(864, __c108, 0)),
+          custom_field_data: S.optional(__S(944, __c118, 0)),
           product_id: S.optional(S.String),
           amount: S.optional(S.Number),
           seats: S.optional(S.Number),
@@ -20398,7 +20848,7 @@ function __c108(j: number): any {
           customer_name: S.optional(S.NullOr(S.String)),
           customer_email: S.optional(S.NullOr(S.String)),
           customer_billing_name: S.optional(S.NullOr(S.String)),
-          customer_billing_address: S.optional(__S(1024, __c128, 0)),
+          customer_billing_address: S.optional(__S(1096, __c137, 0)),
           customer_tax_id: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           payment_method_type: S.optional(S.NullOr(S.String)),
@@ -20410,17 +20860,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateCheckoutsClientRequest" });
   }
 }
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/checkout-links/{id}", code: 200 })),
-      ).annotate({ identifier: "CheckoutLinksGetRequest" });
-  }
-}
-function __c110(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20436,7 +20876,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateCustomerPortalCustomersCheckEmailRequest" });
   }
 }
-function __c111(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20452,7 +20892,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateCustomerPortalCustomersRequestEmailRequest" });
   }
 }
-function __c112(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20474,7 +20914,30 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CustomerEmailUpdateVerifyResponse" });
   }
 }
-function __c113(j: number): any {
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.optional(S.Unknown.pipe(T.Query())),
+          product_id: S.optional(S.Unknown.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/checkout-links/", code: 200 })),
+      ).annotate({ identifier: "CheckoutLinksListRequest" });
+    case 1:
+      return S.Array(__S(626, __c78, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(977, __c122, 1),
+          pagination: __S(1664, __c208, 0),
+        }),
+      ).annotate({ identifier: "ListResourceCheckoutLink" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20483,13 +20946,13 @@ function __c113(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           api_version: S.optional(S.String),
           format: S.String,
-          events: __S(1608, __c201, 0),
+          events: __S(1680, __c210, 0),
           organization_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/webhooks/endpoints", code: 200 })),
       ).annotate({ identifier: "WebhooksCreateWebhookEndpointRequest" });
   }
 }
-function __c114(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20504,14 +20967,14 @@ function __c114(j: number): any {
           format: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
           organization_id: S.String,
-          events: __S(1608, __c201, 0),
+          events: __S(1680, __c210, 0),
           enabled: S.Boolean,
           uses_standard_webhook_signature: S.Boolean,
         }),
       ).annotate({ identifier: "WebhookEndpoint" });
   }
 }
-function __c115(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20521,7 +20984,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "WebhooksDeleteWebhookEndpointRequest" });
   }
 }
-function __c116(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20531,7 +20994,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "WebhooksGetWebhookEndpointRequest" });
   }
 }
-function __c117(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20571,21 +21034,21 @@ function __c117(j: number): any {
           succeeded: S.Boolean,
           http_code: S.NullOr(S.Number),
           response: S.NullOr(S.String),
-          webhook_event: __S(937, __c117, 1),
+          webhook_event: __S(1017, __c127, 1),
         }),
       ).annotate({ identifier: "WebhookDelivery" });
     case 3:
-      return S.Array(__S(938, __c117, 2));
+      return S.Array(__S(1018, __c127, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(939, __c117, 3),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1019, __c127, 3),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceWebhookDelivery" });
   }
 }
-function __c118(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20597,17 +21060,17 @@ function __c118(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/webhooks/endpoints", code: 200 })),
       ).annotate({ identifier: "WebhooksListWebhookEndpointsRequest" });
     case 1:
-      return S.Array(__S(912, __c114, 0));
+      return S.Array(__S(992, __c124, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(945, __c118, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1025, __c128, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceWebhookEndpoint" });
   }
 }
-function __c119(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20617,7 +21080,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "WebhooksRedeliverWebhookEventRequest" });
   }
 }
-function __c120(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20627,30 +21090,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "WebhooksResetWebhookEndpointSecretRequest" });
   }
 }
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.optional(S.Unknown.pipe(T.Query())),
-          product_id: S.optional(S.Unknown.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/checkout-links/", code: 200 })),
-      ).annotate({ identifier: "CheckoutLinksListRequest" });
-    case 1:
-      return S.Array(__S(626, __c78, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(969, __c121, 1),
-          pagination: __S(1592, __c199, 0),
-        }),
-      ).annotate({ identifier: "ListResourceCheckoutLink" });
-  }
-}
-function __c122(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20660,13 +21100,13 @@ function __c122(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           api_version: S.optional(S.String),
           format: S.optional(S.String),
-          events: S.optional(__S(1608, __c201, 0)),
+          events: S.optional(__S(1680, __c210, 0)),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/webhooks/endpoints/{id}", code: 200 })),
       ).annotate({ identifier: "WebhooksUpdateWebhookEndpointRequest" });
   }
 }
-function __c123(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -20676,7 +21116,7 @@ function __c123(j: number): any {
           id: S.String.pipe(T.Label()),
           trial_interval: S.optional(S.NullOr(S.String)),
           trial_interval_count: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(__S(984, __c123, 0)),
+          metadata: S.optional(__S(1056, __c132, 0)),
           trial_payment_setup_required: S.optional(S.NullOr(S.Boolean)),
           products: S.optional(__S(656, __c82, 0)),
           label: S.optional(S.NullOr(S.String)),
@@ -20691,7 +21131,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "CheckoutLinksUpdateRequest" });
   }
 }
-function __c124(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20701,7 +21141,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "CheckoutsCreateRequest" });
   }
 }
-function __c125(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -20713,7 +21153,7 @@ function __c125(j: number): any {
           id: S.String,
           created_at: S.String,
           modified_at: S.NullOr(S.String),
-          custom_field_data: S.optional(__S(1000, __c125, 0)),
+          custom_field_data: S.optional(__S(1072, __c134, 0)),
           payment_processor: S.String,
           status: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
@@ -20755,29 +21195,29 @@ function __c125(j: number): any {
           customer_email: S.NullOr(S.String),
           customer_ip_address: S.NullOr(S.String),
           customer_billing_name: S.NullOr(S.String),
-          customer_billing_address: S.NullOr(__S(1024, __c128, 0)),
+          customer_billing_address: S.NullOr(__S(1096, __c137, 0)),
           customer_tax_id: S.NullOr(S.String),
           locale: S.optional(S.NullOr(S.String)),
           payment_method_type: S.NullOr(S.String),
-          payment_processor_metadata: __S(1032, __c129, 0),
-          billing_address_fields: __S(1016, __c127, 0),
+          payment_processor_metadata: __S(1104, __c138, 0),
+          billing_address_fields: __S(1088, __c136, 0),
           trial_interval: S.NullOr(S.String),
           trial_interval_count: S.NullOr(S.Number),
           metadata: __S(648, __c81, 0),
           external_customer_id: S.NullOr(S.String),
-          products: __S(1018, __c127, 2),
-          product: S.NullOr(__S(1017, __c127, 1)),
+          products: __S(1090, __c136, 2),
+          product: S.NullOr(__S(1089, __c136, 1)),
           product_price: S.NullOr(S.Unknown),
-          prices: S.NullOr(__S(1019, __c127, 3)),
+          prices: S.NullOr(__S(1091, __c136, 3)),
           discount: S.NullOr(S.Unknown),
           subscription_id: S.NullOr(S.String),
-          attached_custom_fields: S.NullOr(__S(1009, __c126, 1)),
-          customer_metadata: __S(1001, __c125, 1),
+          attached_custom_fields: S.NullOr(__S(1081, __c135, 1)),
+          customer_metadata: __S(1073, __c134, 1),
         }),
       ).annotate({ identifier: "Checkout" });
   }
 }
-function __c126(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20789,10 +21229,10 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "AttachedCustomField" });
     case 1:
-      return S.Array(__S(1008, __c126, 0));
+      return S.Array(__S(1080, __c135, 0));
   }
 }
-function __c127(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20831,12 +21271,12 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "CheckoutProduct" });
     case 2:
-      return S.Array(__S(1017, __c127, 1));
+      return S.Array(__S(1089, __c136, 1));
     case 3:
       return S.Record(S.String, __S(632, __c79, 0));
   }
 }
-function __c128(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20851,13 +21291,13 @@ function __c128(j: number): any {
       ).annotate({ identifier: "Address" });
   }
 }
-function __c129(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c130(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20867,7 +21307,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CheckoutsGetRequest" });
   }
 }
-function __c131(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20883,21 +21323,21 @@ function __c131(j: number): any {
           created_before: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/checkouts/", code: 200 })),
       ).annotate({ identifier: "CheckoutsListRequest" });
     case 1:
-      return S.Array(__S(1002, __c125, 2));
+      return S.Array(__S(1074, __c134, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1049, __c131, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1121, __c140, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCheckout" });
   }
 }
-function __c132(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -20909,7 +21349,7 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          custom_field_data: S.optional(__S(1056, __c132, 0)),
+          custom_field_data: S.optional(__S(1128, __c141, 0)),
           product_id: S.optional(S.String),
           amount: S.optional(S.Number),
           seats: S.optional(S.Number),
@@ -20918,12 +21358,12 @@ function __c132(j: number): any {
           customer_name: S.optional(S.NullOr(S.String)),
           customer_email: S.optional(S.NullOr(S.String)),
           customer_billing_name: S.optional(S.NullOr(S.String)),
-          customer_billing_address: S.optional(__S(1024, __c128, 0)),
+          customer_billing_address: S.optional(__S(1096, __c137, 0)),
           customer_tax_id: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           trial_interval: S.optional(S.NullOr(S.String)),
           trial_interval_count: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(__S(1057, __c132, 1)),
+          metadata: S.optional(__S(1129, __c141, 1)),
           external_product_id: S.optional(S.String),
           currency: S.optional(S.String),
           discount_id: S.optional(S.NullOr(S.String)),
@@ -20931,7 +21371,7 @@ function __c132(j: number): any {
           require_billing_address: S.optional(S.Boolean),
           allow_trial: S.optional(S.Boolean),
           customer_ip_address: S.optional(S.NullOr(S.String)),
-          customer_metadata: S.optional(__S(1058, __c132, 2)),
+          customer_metadata: S.optional(__S(1130, __c141, 2)),
           success_url: S.optional(S.NullOr(S.String)),
           return_url: S.optional(S.NullOr(S.String)),
           embed_origin: S.optional(S.NullOr(S.String)),
@@ -20939,7 +21379,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "CheckoutsUpdateRequest" });
   }
 }
-function __c133(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20962,7 +21402,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "SeatClaimInfo" });
   }
 }
-function __c134(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20985,7 +21425,7 @@ function __c134(j: number): any {
           id: S.String,
           created_at: S.String,
           modified_at: S.NullOr(S.String),
-          custom_field_data: S.optional(__S(1073, __c134, 1)),
+          custom_field_data: S.optional(__S(1145, __c143, 1)),
           payment_processor: S.String,
           status: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
@@ -21027,26 +21467,27 @@ function __c134(j: number): any {
           customer_email: S.NullOr(S.String),
           customer_ip_address: S.NullOr(S.String),
           customer_billing_name: S.NullOr(S.String),
-          customer_billing_address: S.NullOr(__S(1024, __c128, 0)),
+          customer_billing_address: S.NullOr(__S(1096, __c137, 0)),
           customer_tax_id: S.NullOr(S.String),
           locale: S.optional(S.NullOr(S.String)),
           payment_method_type: S.NullOr(S.String),
-          payment_processor_metadata: __S(1032, __c129, 0),
-          billing_address_fields: __S(1016, __c127, 0),
-          products: __S(1018, __c127, 2),
-          product: S.NullOr(__S(1017, __c127, 1)),
+          payment_processor_metadata: __S(1104, __c138, 0),
+          billing_address_fields: __S(1088, __c136, 0),
+          products: __S(1090, __c136, 2),
+          product: S.NullOr(__S(1089, __c136, 1)),
           product_price: S.NullOr(S.Unknown),
-          prices: S.NullOr(__S(1019, __c127, 3)),
+          prices: S.NullOr(__S(1091, __c136, 3)),
           discount: S.NullOr(S.Unknown),
-          organization: __S(1080, __c135, 0),
-          attached_custom_fields: S.NullOr(__S(1009, __c126, 1)),
+          organization: __S(1152, __c144, 0),
+          attached_custom_fields: S.NullOr(__S(1081, __c135, 1)),
           payment_method_types: __S(656, __c82, 0),
+          ucp: __S(1158, __c144, 6),
           customer_session_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CheckoutPublicConfirmed" });
   }
 }
-function __c135(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21059,11 +21500,44 @@ function __c135(j: number): any {
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
+          payment_ready: S.Boolean,
+          payment_unavailable_reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CheckoutOrganization" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          business_profile: S.String,
+          environment: S.String,
+        }),
+      ).annotate({ identifier: "UCPStripePaymentHandlerConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          version: S.String,
+          spec: S.String,
+          schema: S.String,
+          available_instruments: __S(1153, __c144, 1),
+          config: __S(1154, __c144, 2),
+        }),
+      ).annotate({ identifier: "UCPPaymentHandler" });
+    case 4:
+      return S.Array(__S(1155, __c144, 3));
+    case 5:
+      return S.Record(S.String, __S(1156, __c144, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.String,
+          payment_handlers: __S(1157, __c144, 5),
+        }),
+      ).annotate({ identifier: "UCP" });
   }
 }
-function __c136(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21073,7 +21547,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CustomerMetersCreditsRequest" });
   }
 }
-function __c137(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21100,170 +21574,9 @@ function __c137(j: number): any {
           label: S.String,
           source: S.String,
           name: S.String,
-          metadata: __S(1096, __c137, 0),
+          metadata: __S(1168, __c146, 0),
         }),
       ).annotate({ identifier: "MeterCreditEvent" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-meters/{id}", code: 200 })),
-      ).annotate({ identifier: "CustomerMetersGetRequest" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          created_at: S.String,
-          modified_at: S.NullOr(S.String),
-          customer_id: S.String,
-          meter_id: S.String,
-          consumed_units: S.Number,
-          credited_units: S.Number,
-          balance: S.Number,
-          customer: S.Unknown,
-          meter: __S(1122, __c140, 2),
-        }),
-      ).annotate({ identifier: "CustomerMeter" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          conjunction: S.String,
-          clauses: __S(1120, __c140, 0),
-        }),
-      ).annotate({ identifier: "Filter" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          external_id: S.NullOr(S.String),
-          metadata: __S(648, __c81, 0),
-          created_at: S.String,
-          modified_at: S.NullOr(S.String),
-          id: S.String,
-          name: S.String,
-          unit: S.String,
-          custom_label: S.optional(S.NullOr(S.String)),
-          custom_multiplier: S.optional(S.NullOr(S.Number)),
-          filter: __S(1121, __c140, 1),
-          aggregation: S.Unknown,
-          organization_id: S.String,
-          archived_at: S.optional(S.NullOr(S.String)),
-          catalog_id: S.NullOr(S.String),
-          is_current: S.Boolean,
-        }),
-      ).annotate({ identifier: "Meter" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.optional(S.Unknown.pipe(T.Query())),
-          customer_id: S.optional(S.Unknown.pipe(T.Query())),
-          external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
-          meter_id: S.optional(S.Unknown.pipe(T.Query())),
-          external_meter_id: S.optional(S.Unknown.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-meters/", code: 200 })),
-      ).annotate({ identifier: "CustomerMetersListRequest" });
-    case 1:
-      return S.Array(__S(1112, __c139, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1129, __c141, 1),
-          pagination: __S(1592, __c199, 0),
-        }),
-      ).annotate({ identifier: "ListResourceCustomerMeter" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/customer-meters/credits/{id}/reverse", code: 200 }),
-        ),
-      ).annotate({ identifier: "CustomerMetersReverseCreditRequest" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/customer-portal/benefit-grants/{id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "CustomerPortalBenefitGrantsGetRequest" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CustomerPortalBenefitGrantsGetResponse",
-      });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.Unknown.pipe(T.Query())),
-          benefit_id: S.optional(S.Unknown.pipe(T.Query())),
-          checkout_id: S.optional(S.Unknown.pipe(T.Query())),
-          order_id: S.optional(S.Unknown.pipe(T.Query())),
-          subscription_id: S.optional(S.Unknown.pipe(T.Query())),
-          member_id: S.optional(S.Unknown.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/benefit-grants/", code: 200 })),
-      ).annotate({ identifier: "CustomerPortalBenefitGrantsListRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1161, __c145, 1),
-          pagination: __S(1592, __c199, 0),
-        }),
-      ).annotate({ identifier: "ListResourceCustomerBenefitGrant" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/v1/customer-portal/benefit-grants/{id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "CustomerPortalBenefitGrantsUpdateRequest" });
   }
 }
 function __c147(j: number): any {
@@ -21272,8 +21585,8 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/meters/{id}", code: 200 })),
-      ).annotate({ identifier: "CustomerPortalCustomerMetersGetRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-meters/{id}", code: 200 })),
+      ).annotate({ identifier: "CustomerMetersGetRequest" });
   }
 }
 function __c148(j: number): any {
@@ -21289,12 +21602,173 @@ function __c148(j: number): any {
           consumed_units: S.Number,
           credited_units: S.Number,
           balance: S.Number,
-          meter: __S(1192, __c149, 0),
+          customer: S.Unknown,
+          meter: __S(1194, __c149, 2),
+        }),
+      ).annotate({ identifier: "CustomerMeter" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conjunction: S.String,
+          clauses: __S(1192, __c149, 0),
+        }),
+      ).annotate({ identifier: "Filter" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          external_id: S.NullOr(S.String),
+          metadata: __S(648, __c81, 0),
+          created_at: S.String,
+          modified_at: S.NullOr(S.String),
+          id: S.String,
+          name: S.String,
+          unit: S.String,
+          custom_label: S.optional(S.NullOr(S.String)),
+          custom_multiplier: S.optional(S.NullOr(S.Number)),
+          filter: __S(1193, __c149, 1),
+          aggregation: S.Unknown,
+          organization_id: S.String,
+          archived_at: S.optional(S.NullOr(S.String)),
+          catalog_id: S.NullOr(S.String),
+          is_current: S.Boolean,
+        }),
+      ).annotate({ identifier: "Meter" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.optional(S.Unknown.pipe(T.Query())),
+          customer_id: S.optional(S.Unknown.pipe(T.Query())),
+          external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
+          meter_id: S.optional(S.Unknown.pipe(T.Query())),
+          external_meter_id: S.optional(S.Unknown.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-meters/", code: 200 })),
+      ).annotate({ identifier: "CustomerMetersListRequest" });
+    case 1:
+      return S.Array(__S(1184, __c148, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1201, __c150, 1),
+          pagination: __S(1664, __c208, 0),
+        }),
+      ).annotate({ identifier: "ListResourceCustomerMeter" });
+  }
+}
+function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/customer-meters/credits/{id}/reverse", code: 200 }),
+        ),
+      ).annotate({ identifier: "CustomerMetersReverseCreditRequest" });
+  }
+}
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/customer-portal/benefit-grants/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "CustomerPortalBenefitGrantsGetRequest" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CustomerPortalBenefitGrantsGetResponse",
+      });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.Unknown.pipe(T.Query())),
+          benefit_id: S.optional(S.Unknown.pipe(T.Query())),
+          checkout_id: S.optional(S.Unknown.pipe(T.Query())),
+          order_id: S.optional(S.Unknown.pipe(T.Query())),
+          subscription_id: S.optional(S.Unknown.pipe(T.Query())),
+          member_id: S.optional(S.Unknown.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/benefit-grants/", code: 200 })),
+      ).annotate({ identifier: "CustomerPortalBenefitGrantsListRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1233, __c154, 1),
+          pagination: __S(1664, __c208, 0),
+        }),
+      ).annotate({ identifier: "ListResourceCustomerBenefitGrant" });
+  }
+}
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/v1/customer-portal/benefit-grants/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "CustomerPortalBenefitGrantsUpdateRequest" });
+  }
+}
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/meters/{id}", code: 200 })),
+      ).annotate({ identifier: "CustomerPortalCustomerMetersGetRequest" });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          created_at: S.String,
+          modified_at: S.NullOr(S.String),
+          customer_id: S.String,
+          meter_id: S.String,
+          consumed_units: S.Number,
+          credited_units: S.Number,
+          balance: S.Number,
+          meter: __S(1264, __c158, 0),
         }),
       ).annotate({ identifier: "CustomerCustomerMeter" });
   }
 }
-function __c149(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21307,7 +21781,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "CustomerCustomerMeterMeter" });
   }
 }
-function __c150(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21316,21 +21790,21 @@ function __c150(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/meters/", code: 200 })),
       ).annotate({ identifier: "CustomerPortalCustomerMetersListRequest" });
     case 1:
-      return S.Array(__S(1184, __c148, 0));
+      return S.Array(__S(1256, __c157, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1201, __c150, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1273, __c159, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomerCustomerMeter" });
   }
 }
-function __c151(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21348,7 +21822,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "CustomerPortalCustomersAddPaymentMethodRequest" });
   }
 }
-function __c152(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -21356,7 +21830,7 @@ function __c152(j: number): any {
       });
   }
 }
-function __c153(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21373,7 +21847,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "CustomerPortalCustomersConfirmPaymentMethodRequest" });
   }
 }
-function __c154(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21389,7 +21863,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "CustomerPortalCustomersDeletePaymentMethodRequest" });
   }
 }
-function __c155(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21410,14 +21884,14 @@ function __c155(j: number): any {
       ).annotate({ identifier: "PortalAuthenticatedUser" });
   }
 }
-function __c156(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          loc: __S(1248, __c156, 0),
+          loc: __S(1320, __c165, 0),
           msg: S.String,
           type: S.String,
           input: S.optional(S.Unknown),
@@ -21425,16 +21899,16 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "ValidationError" });
     case 2:
-      return S.Array(__S(1249, __c156, 1));
+      return S.Array(__S(1321, __c165, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          detail: S.optional(__S(1250, __c156, 2)),
+          detail: S.optional(__S(1322, __c165, 2)),
         }),
       ).annotate({ identifier: "HTTPValidationError" });
   }
 }
-function __c157(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21455,7 +21929,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "CustomerCustomerSession" });
   }
 }
-function __c158(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21465,7 +21939,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "CustomerPortalCustomersGetRequest" });
   }
 }
-function __c159(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21475,7 +21949,7 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "CustomerPortalOAuthAccount" });
     case 1:
-      return S.Record(S.String, __S(1272, __c159, 0));
+      return S.Record(S.String, __S(1344, __c168, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21486,9 +21960,9 @@ function __c159(j: number): any {
           email_verified: S.Boolean,
           name: S.NullOr(S.String),
           billing_name: S.NullOr(S.String),
-          billing_address: S.NullOr(__S(1024, __c128, 0)),
-          tax_id: S.NullOr(__S(1280, __c160, 0)),
-          oauth_accounts: __S(1273, __c159, 1),
+          billing_address: S.NullOr(__S(1096, __c137, 0)),
+          tax_id: S.NullOr(__S(1352, __c169, 0)),
+          oauth_accounts: __S(1345, __c168, 1),
           default_payment_method_id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
@@ -21496,13 +21970,13 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CustomerPortalCustomer" });
   }
 }
-function __c160(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c161(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21522,26 +21996,26 @@ function __c161(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1289, __c161, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1361, __c170, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomerPaymentMethod" });
   }
 }
-function __c162(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           billing_name: S.optional(S.String),
-          billing_address: S.optional(__S(1024, __c128, 0)),
+          billing_address: S.optional(__S(1096, __c137, 0)),
           tax_id: S.optional(S.NullOr(S.String)),
           default_payment_method_id: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/customer-portal/customers/me", code: 200 })),
       ).annotate({ identifier: "CustomerPortalCustomersUpdateRequest" });
   }
 }
-function __c163(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21555,7 +22029,7 @@ function __c163(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          headers: S.optional(__S(1032, __c129, 0)),
+          headers: S.optional(__S(1104, __c138, 0)),
           expires_at: S.String,
         }),
       ).annotate({ identifier: "S3DownloadURL" });
@@ -21573,7 +22047,7 @@ function __c163(j: number): any {
           checksum_sha256_base64: S.NullOr(S.String),
           checksum_sha256_hex: S.NullOr(S.String),
           last_modified_at: S.NullOr(S.String),
-          download: __S(1305, __c163, 1),
+          download: __S(1377, __c172, 1),
           version: S.NullOr(S.String),
           is_uploaded: S.Boolean,
           service: S.String,
@@ -21585,21 +22059,21 @@ function __c163(j: number): any {
         S.Struct({
           id: S.String,
           benefit_id: S.String,
-          file: __S(1306, __c163, 2),
+          file: __S(1378, __c172, 2),
         }),
       ).annotate({ identifier: "DownloadableRead" });
     case 4:
-      return S.Array(__S(1307, __c163, 3));
+      return S.Array(__S(1379, __c172, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1308, __c163, 4),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1380, __c172, 4),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceDownloadableRead" });
   }
 }
-function __c164(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -21611,15 +22085,15 @@ function __c164(j: number): any {
           key: S.String,
           organization_id: S.String,
           label: S.String,
-          conditions: S.optional(__S(1312, __c164, 0)),
-          meta: S.optional(__S(1313, __c164, 1)),
+          conditions: S.optional(__S(1384, __c173, 0)),
+          meta: S.optional(__S(1385, __c173, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/customer-portal/license-keys/activate", code: 200 }),
         ),
       ).annotate({ identifier: "CustomerPortalLicenseKeysActivateRequest" });
   }
 }
-function __c165(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -21631,9 +22105,9 @@ function __c165(j: number): any {
           modified_at: S.NullOr(S.String),
           organization_id: S.String,
           customer_id: S.String,
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           member_id: S.NullOr(S.String),
-          member: S.NullOr(__S(1336, __c167, 0)),
+          member: S.NullOr(__S(1408, __c176, 0)),
           benefit_id: S.String,
           key: S.String,
           display_key: S.String,
@@ -21645,9 +22119,9 @@ function __c165(j: number): any {
           last_validated_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
           subscription_id: S.NullOr(S.String),
-          subscription: S.NullOr(__S(1344, __c168, 0)),
+          subscription: S.NullOr(__S(1416, __c177, 0)),
           order_id: S.NullOr(S.String),
-          order: S.NullOr(__S(1345, __c168, 1)),
+          order: S.NullOr(__S(1417, __c177, 1)),
         }),
       ).annotate({ identifier: "GrantedLicenseKey" });
     case 2:
@@ -21656,15 +22130,15 @@ function __c165(j: number): any {
           id: S.String,
           license_key_id: S.String,
           label: S.String,
-          meta: __S(1320, __c165, 0),
+          meta: __S(1392, __c174, 0),
           created_at: S.String,
           modified_at: S.NullOr(S.String),
-          license_key: __S(1321, __c165, 1),
+          license_key: __S(1393, __c174, 1),
         }),
       ).annotate({ identifier: "LicenseKeyActivationCreated" });
   }
 }
-function __c166(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21679,8 +22153,8 @@ function __c166(j: number): any {
           type: S.String,
           name: S.NullOr(S.String),
           billing_name: S.NullOr(S.String),
-          billing_address: S.NullOr(__S(1024, __c128, 0)),
-          tax_id: S.NullOr(__S(1280, __c160, 0)),
+          billing_address: S.NullOr(__S(1096, __c137, 0)),
+          tax_id: S.NullOr(__S(1352, __c169, 0)),
           locale: S.optional(S.NullOr(S.String)),
           organization_id: S.String,
           default_payment_method_id: S.optional(S.NullOr(S.String)),
@@ -21691,7 +22165,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "LicenseKeyCustomer" });
   }
 }
-function __c167(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21703,7 +22177,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "LicenseKeyMember" });
   }
 }
-function __c168(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21727,7 +22201,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "LicenseKeyOrder" });
   }
 }
-function __c169(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21741,7 +22215,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "CustomerPortalLicenseKeysDeactivateRequest" });
   }
 }
-function __c170(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21751,10 +22225,10 @@ function __c170(j: number): any {
       ).annotate({ identifier: "CustomerPortalLicenseKeysGetRequest" });
   }
 }
-function __c171(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1377, __c172, 1));
+      return S.Array(__S(1449, __c181, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -21763,9 +22237,9 @@ function __c171(j: number): any {
           modified_at: S.NullOr(S.String),
           organization_id: S.String,
           customer_id: S.String,
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           member_id: S.NullOr(S.String),
-          member: S.NullOr(__S(1336, __c167, 0)),
+          member: S.NullOr(__S(1408, __c176, 0)),
           benefit_id: S.String,
           key: S.String,
           display_key: S.String,
@@ -21776,12 +22250,12 @@ function __c171(j: number): any {
           validations: S.Number,
           last_validated_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          activations: __S(1368, __c171, 0),
+          activations: __S(1440, __c180, 0),
         }),
       ).annotate({ identifier: "LicenseKeyWithActivations" });
   }
 }
-function __c172(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -21791,14 +22265,14 @@ function __c172(j: number): any {
           id: S.String,
           license_key_id: S.String,
           label: S.String,
-          meta: __S(1376, __c172, 0),
+          meta: __S(1448, __c181, 0),
           created_at: S.String,
           modified_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "LicenseKeyActivationBase" });
   }
 }
-function __c173(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21810,20 +22284,20 @@ function __c173(j: number): any {
       ).annotate({ identifier: "CustomerPortalLicenseKeysListRequest" });
   }
 }
-function __c174(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1400, __c175, 0));
+      return S.Array(__S(1472, __c184, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1392, __c174, 0),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1464, __c183, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceLicenseKeyRead" });
   }
 }
-function __c175(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21833,9 +22307,9 @@ function __c175(j: number): any {
           modified_at: S.NullOr(S.String),
           organization_id: S.String,
           customer_id: S.String,
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           member_id: S.NullOr(S.String),
-          member: S.NullOr(__S(1336, __c167, 0)),
+          member: S.NullOr(__S(1408, __c176, 0)),
           benefit_id: S.String,
           key: S.String,
           display_key: S.String,
@@ -21850,7 +22324,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "LicenseKeyRead" });
   }
 }
-function __c176(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21866,7 +22340,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "CustomerPortalLicenseKeysRotateRequest" });
   }
 }
-function __c177(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21876,7 +22350,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "BenefitGrantsCreateRequest" });
   }
 }
-function __c178(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21903,16 +22377,16 @@ function __c178(j: number): any {
           customer_id: S.String,
           member_id: S.optional(S.NullOr(S.String)),
           benefit_id: S.String,
-          error: S.optional(S.NullOr(__S(1424, __c178, 0))),
+          error: S.optional(S.NullOr(__S(1496, __c187, 0))),
           customer: S.Unknown,
-          member: S.optional(S.NullOr(__S(1432, __c179, 0))),
+          member: S.optional(S.NullOr(__S(1504, __c188, 0))),
           benefit: S.Unknown,
           properties: S.Unknown,
         }),
       ).annotate({ identifier: "BenefitGrant" });
   }
 }
-function __c179(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21929,7 +22403,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "Member" });
   }
 }
-function __c180(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -21944,14 +22418,14 @@ function __c180(j: number): any {
           customer_id: S.optional(S.String),
           external_customer_id: S.optional(S.String),
           increment_usage: S.optional(S.Number),
-          conditions: S.optional(__S(1440, __c180, 0)),
+          conditions: S.optional(__S(1512, __c189, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/customer-portal/license-keys/validate", code: 200 }),
         ),
       ).annotate({ identifier: "CustomerPortalLicenseKeysValidateRequest" });
   }
 }
-function __c181(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21961,9 +22435,9 @@ function __c181(j: number): any {
           modified_at: S.NullOr(S.String),
           organization_id: S.String,
           customer_id: S.String,
-          customer: __S(1328, __c166, 0),
+          customer: __S(1400, __c175, 0),
           member_id: S.NullOr(S.String),
-          member: S.NullOr(__S(1336, __c167, 0)),
+          member: S.NullOr(__S(1408, __c176, 0)),
           benefit_id: S.String,
           key: S.String,
           display_key: S.String,
@@ -21975,15 +22449,15 @@ function __c181(j: number): any {
           last_validated_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
           subscription_id: S.NullOr(S.String),
-          subscription: S.NullOr(__S(1344, __c168, 0)),
+          subscription: S.NullOr(__S(1416, __c177, 0)),
           order_id: S.NullOr(S.String),
-          order: S.NullOr(__S(1345, __c168, 1)),
-          activation: S.optional(S.NullOr(__S(1377, __c172, 1))),
+          order: S.NullOr(__S(1417, __c177, 1)),
+          activation: S.optional(S.NullOr(__S(1449, __c181, 1))),
         }),
       ).annotate({ identifier: "ValidatedLicenseKey" });
   }
 }
-function __c182(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21995,7 +22469,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "CustomerPortalMembersAddMemberRequest" });
   }
 }
-function __c183(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22010,7 +22484,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "CustomerPortalMember" });
   }
 }
-function __c184(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22020,17 +22494,17 @@ function __c184(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/members", code: 200 })),
       ).annotate({ identifier: "CustomerPortalMembersListMembersRequest" });
     case 1:
-      return S.Array(__S(1464, __c183, 0));
+      return S.Array(__S(1536, __c192, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1473, __c184, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1545, __c193, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomerPortalMember" });
   }
 }
-function __c185(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22040,7 +22514,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "CustomerPortalMembersRemoveMemberRequest" });
   }
 }
-function __c186(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22052,7 +22526,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "CustomerPortalMembersUpdateMemberRequest" });
   }
 }
-function __c187(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22062,7 +22536,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersCreateRequest" });
   }
 }
-function __c188(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22112,6 +22586,7 @@ function __c188(j: number): any {
           discount_amount: S.Number,
           net_amount: S.Number,
           tax_amount: S.Number,
+          tax_behavior: S.NullOr(S.String),
           total_amount: S.Number,
           applied_balance_amount: S.Number,
           due_amount: S.Number,
@@ -22120,7 +22595,8 @@ function __c188(j: number): any {
           currency: S.String,
           billing_reason: S.String,
           billing_name: S.NullOr(S.String),
-          billing_address: S.NullOr(__S(1024, __c128, 0)),
+          billing_address: S.NullOr(__S(1096, __c137, 0)),
+          tax_id: S.NullOr(__S(1352, __c169, 0)),
           invoice_number: S.NullOr(S.String),
           is_invoice_generated: S.Boolean,
           receipt_number: S.NullOr(S.String),
@@ -22132,21 +22608,20 @@ function __c188(j: number): any {
           subscription_id: S.NullOr(S.String),
           checkout_id: S.NullOr(S.String),
           next_payment_attempt_at: S.optional(S.NullOr(S.String)),
-          tax_id: S.NullOr(__S(1280, __c160, 0)),
-          product: S.NullOr(__S(1536, __c192, 0)),
-          subscription: S.NullOr(__S(1504, __c188, 0)),
-          items: __S(1513, __c189, 1),
+          product: S.NullOr(__S(1608, __c201, 0)),
+          subscription: S.NullOr(__S(1576, __c197, 0)),
+          items: __S(1585, __c198, 1),
           description: S.String,
           is_payment_required: S.Boolean,
           is_payment_setup_required: S.Boolean,
-          payment_processor_metadata: __S(1032, __c129, 0),
+          payment_processor_metadata: __S(1104, __c138, 0),
           refundable_amount: S.Number,
           refundable_tax_amount: S.Number,
         }),
       ).annotate({ identifier: "CustomerOrder" });
   }
 }
-function __c189(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22164,10 +22639,10 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "OrderItemSchema" });
     case 1:
-      return S.Array(__S(1512, __c189, 0));
+      return S.Array(__S(1584, __c198, 0));
   }
 }
-function __c190(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22186,13 +22661,13 @@ function __c190(j: number): any {
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
-          customer_portal_settings: __S(1531, __c191, 3),
-          organization_features: S.optional(__S(1520, __c190, 0)),
+          customer_portal_settings: __S(1603, __c200, 3),
+          organization_features: S.optional(__S(1592, __c199, 0)),
         }),
       ).annotate({ identifier: "CustomerOrganization" });
   }
 }
-function __c191(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22218,14 +22693,14 @@ function __c191(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          usage: __S(1528, __c191, 0),
-          subscription: __S(1529, __c191, 1),
-          customer: S.optional(__S(1530, __c191, 2)),
+          usage: __S(1600, __c200, 0),
+          subscription: __S(1601, __c200, 1),
+          customer: S.optional(__S(1602, __c200, 2)),
         }),
       ).annotate({ identifier: "OrganizationCustomerPortalSettings" });
   }
 }
-function __c192(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22248,12 +22723,12 @@ function __c192(j: number): any {
           prices: __S(632, __c79, 0),
           benefits: __S(640, __c80, 0),
           medias: __S(634, __c79, 2),
-          organization: __S(1521, __c190, 1),
+          organization: __S(1593, __c199, 1),
         }),
       ).annotate({ identifier: "CustomerOrderProduct" });
   }
 }
-function __c193(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22265,7 +22740,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersGenerateInvoiceRequest" });
   }
 }
-function __c194(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22275,7 +22750,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersGetRequest" });
   }
 }
-function __c195(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22287,7 +22762,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersInvoiceRequest" });
   }
 }
-function __c196(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22297,7 +22772,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "CustomerOrderInvoice" });
   }
 }
-function __c197(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22309,21 +22784,21 @@ function __c197(j: number): any {
           status: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/orders/", code: 200 })),
       ).annotate({ identifier: "CustomerPortalOrdersListRequest" });
     case 1:
-      return S.Array(__S(1505, __c188, 1));
+      return S.Array(__S(1577, __c197, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1577, __c197, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1649, __c206, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomerOrder" });
   }
 }
-function __c198(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22337,12 +22812,12 @@ function __c198(j: number): any {
           is_granted: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefit-grants/", code: 200 })),
       ).annotate({ identifier: "BenefitGrantsListRequest" });
   }
 }
-function __c199(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22353,26 +22828,26 @@ function __c199(j: number): any {
       ).annotate({ identifier: "Pagination" });
   }
 }
-function __c200(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1425, __c178, 1));
+      return S.Array(__S(1497, __c187, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1600, __c200, 0),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1672, __c209, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceBenefitGrant" });
   }
 }
-function __c201(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c202(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22383,7 +22858,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersPayRequest" });
   }
 }
-function __c203(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22395,21 +22870,21 @@ function __c203(j: number): any {
       ).annotate({ identifier: "CustomerPortalOrdersReceiptRequest" });
   }
 }
-function __c204(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           billing_name: S.optional(S.NullOr(S.String)),
-          billing_address: S.optional(__S(1024, __c128, 0)),
+          billing_address: S.optional(__S(1096, __c137, 0)),
           tax_id: S.optional(S.NullOr(S.String)),
           discount_code: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/customer-portal/orders/{id}", code: 200 })),
       ).annotate({ identifier: "CustomerPortalOrdersUpdateRequest" });
   }
 }
-function __c205(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22443,17 +22918,17 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "CustomerProduct" });
     case 2:
-      return S.Array(__S(1641, __c205, 1));
+      return S.Array(__S(1713, __c214, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          organization: __S(1521, __c190, 1),
-          products: __S(1642, __c205, 2),
+          organization: __S(1593, __c199, 1),
+          products: __S(1714, __c214, 2),
         }),
       ).annotate({ identifier: "CustomerOrganizationData" });
   }
 }
-function __c206(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22465,14 +22940,14 @@ function __c206(j: number): any {
           customer_id: S.optional(S.NullOr(S.String)),
           external_member_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1656, __c207, 0))),
+          metadata: S.optional(S.NullOr(__S(1728, __c216, 0))),
           immediate_claim: S.optional(S.Boolean),
           checkout_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/customer-portal/seats", code: 200 })),
       ).annotate({ identifier: "CustomerPortalSeatsAssignSeatRequest" });
   }
 }
-function __c207(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -22487,18 +22962,18 @@ function __c207(j: number): any {
           status: S.String,
           customer_id: S.NullOr(S.String),
           member_id: S.NullOr(S.String),
-          member: S.NullOr(__S(1432, __c179, 0)),
+          member: S.NullOr(__S(1504, __c188, 0)),
           email: S.NullOr(S.String),
           customer_email: S.NullOr(S.String),
           invitation_token_expires_at: S.NullOr(S.String),
           claimed_at: S.NullOr(S.String),
           revoked_at: S.NullOr(S.String),
-          seat_metadata: S.NullOr(__S(1656, __c207, 0)),
+          seat_metadata: S.NullOr(__S(1728, __c216, 0)),
         }),
       ).annotate({ identifier: "CustomerSeat" });
   }
 }
-function __c208(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22511,7 +22986,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "CustomerPortalSeatsListClaimedSubscriptionsRequest" });
   }
 }
-function __c209(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22523,11 +22998,11 @@ function __c209(j: number): any {
           credited_units: S.Number,
           amount: S.Number,
           meter_id: S.String,
-          meter: __S(1192, __c149, 0),
+          meter: __S(1264, __c158, 0),
         }),
       ).annotate({ identifier: "CustomerSubscriptionMeter" });
     case 1:
-      return S.Array(__S(1672, __c209, 0));
+      return S.Array(__S(1744, __c218, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22562,16 +23037,16 @@ function __c209(j: number): any {
           units: S.NullOr(S.Number),
           customer_cancellation_reason: S.NullOr(S.String),
           customer_cancellation_comment: S.NullOr(S.String),
-          product: __S(1536, __c192, 0),
+          product: __S(1608, __c201, 0),
           payment_method_id: S.NullOr(S.String),
           prices: __S(632, __c79, 0),
-          meters: __S(1673, __c209, 1),
-          pending_update: S.NullOr(__S(1680, __c210, 0)),
+          meters: __S(1745, __c218, 1),
+          pending_update: S.NullOr(__S(1752, __c219, 0)),
         }),
       ).annotate({ identifier: "CustomerSubscription" });
   }
 }
-function __c210(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22589,20 +23064,20 @@ function __c210(j: number): any {
       ).annotate({ identifier: "PendingSubscriptionUpdate" });
   }
 }
-function __c211(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1674, __c209, 2));
+      return S.Array(__S(1746, __c218, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1688, __c211, 0),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1760, __c220, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomerSubscription" });
   }
 }
-function __c212(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22613,21 +23088,21 @@ function __c212(j: number): any {
       ).annotate({ identifier: "CustomerPortalSeatsListSeatsRequest" });
   }
 }
-function __c213(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1657, __c207, 1));
+      return S.Array(__S(1729, __c216, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seats: __S(1704, __c213, 0),
+          seats: __S(1776, __c222, 0),
           available_seats: S.Number,
           total_seats: S.Number,
         }),
       ).annotate({ identifier: "SeatsList" });
   }
 }
-function __c214(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22639,7 +23114,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "CustomerPortalSeatsResendInvitationRequest" });
   }
 }
-function __c215(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22651,7 +23126,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "CustomerPortalSeatsRevokeSeatRequest" });
   }
 }
-function __c216(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22663,7 +23138,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "CustomerPortalSubscriptionsCancelRequest" });
   }
 }
-function __c217(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22673,7 +23148,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "BenefitGrantsRevokeRequest" });
   }
 }
-function __c218(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22685,7 +23160,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "CustomerPortalSubscriptionsGetRequest" });
   }
 }
-function __c219(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22695,12 +23170,12 @@ function __c219(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customer-portal/subscriptions/", code: 200 })),
       ).annotate({ identifier: "CustomerPortalSubscriptionsListRequest" });
   }
 }
-function __c220(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22713,7 +23188,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "CustomerPortalSubscriptionsUpdateRequest" });
   }
 }
-function __c221(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22723,7 +23198,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "CustomersCreateRequest" });
   }
 }
-function __c222(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -22731,7 +23206,7 @@ function __c222(j: number): any {
       });
   }
 }
-function __c223(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22742,7 +23217,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "CustomersDeleteRequest" });
   }
 }
-function __c224(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22755,7 +23230,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "CustomersDeleteExternalRequest" });
   }
 }
-function __c225(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22767,13 +23242,13 @@ function __c225(j: number): any {
           customer_id: S.optional(S.NullOr(S.String)),
           external_member_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1656, __c207, 0))),
+          metadata: S.optional(S.NullOr(__S(1728, __c216, 0))),
           immediate_claim: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/customer-seats", code: 200 })),
       ).annotate({ identifier: "CustomerSeatsAssignSeatRequest" });
   }
 }
-function __c226(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22784,13 +23259,13 @@ function __c226(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          seat: __S(1657, __c207, 1),
+          seat: __S(1729, __c216, 1),
           customer_session_token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CustomerSeatClaimResponse" });
   }
 }
-function __c227(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22801,7 +23276,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "CustomerSeatsListSeatsRequest" });
   }
 }
-function __c228(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22811,7 +23286,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "CustomerSeatsResendInvitationRequest" });
   }
 }
-function __c229(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22822,7 +23297,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "BenefitGrantsUpdateRequest" });
   }
 }
-function __c230(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22832,7 +23307,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "CustomerSeatsRevokeSeatRequest" });
   }
 }
-function __c231(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22856,7 +23331,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "CustomerSession" });
   }
 }
-function __c232(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22866,7 +23341,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "CustomersGetRequest" });
   }
 }
-function __c233(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22876,7 +23351,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "CustomersGetExternalRequest" });
   }
 }
-function __c234(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22886,7 +23361,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "CustomersGetStateRequest" });
   }
 }
-function __c235(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -22894,7 +23369,7 @@ function __c235(j: number): any {
       });
   }
 }
-function __c236(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22906,7 +23381,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CustomersGetStateExternalRequest" });
   }
 }
-function __c237(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22917,7 +23392,7 @@ function __c237(j: number): any {
           active: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
           metadata: S.optional(__S(424, __c53, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customers/", code: 200 })),
       ).annotate({ identifier: "CustomersListRequest" });
@@ -22926,13 +23401,13 @@ function __c237(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1897, __c237, 1),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1969, __c246, 1),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceCustomer" });
   }
 }
-function __c238(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22944,20 +23419,20 @@ function __c238(j: number): any {
       ).annotate({ identifier: "CustomersListPaymentMethodsRequest" });
   }
 }
-function __c239(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1912, __c239, 0),
-          pagination: __S(1592, __c199, 0),
+          items: __S(1984, __c248, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourcePaymentMethod" });
   }
 }
-function __c240(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22975,7 +23450,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CustomersListPaymentMethodsExternalRequest" });
   }
 }
-function __c241(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22989,7 +23464,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "CustomersMembersCreateRequest" });
   }
 }
-function __c242(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22999,7 +23474,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "BenefitsCreateRequest" });
   }
 }
-function __c243(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -23007,7 +23482,7 @@ function __c243(j: number): any {
       });
   }
 }
-function __c244(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23026,7 +23501,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "CustomersMembersCreateExternalRequest" });
   }
 }
-function __c245(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23039,7 +23514,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "CustomersMembersDeleteRequest" });
   }
 }
-function __c246(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23056,7 +23531,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "CustomersMembersDeleteExternalRequest" });
   }
 }
-function __c247(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23069,7 +23544,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "CustomersMembersGetRequest" });
   }
 }
-function __c248(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23086,7 +23561,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "CustomersMembersGetExternalRequest" });
   }
 }
-function __c249(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23095,25 +23570,25 @@ function __c249(j: number): any {
           role: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customers/{id}/members", code: 200 })),
       ).annotate({ identifier: "CustomersMembersListRequest" });
   }
 }
-function __c250(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1432, __c179, 0));
+      return S.Array(__S(1504, __c188, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2000, __c250, 0),
-          pagination: __S(1592, __c199, 0),
+          items: __S(2072, __c259, 0),
+          pagination: __S(1664, __c208, 0),
         }),
       ).annotate({ identifier: "ListResourceMember" });
   }
 }
-function __c251(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23122,14 +23597,14 @@ function __c251(j: number): any {
           role: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          sorting: S.optional(__S(1608, __c201, 0).pipe(T.Query())),
+          sorting: S.optional(__S(1680, __c210, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/customers/external/{external_id}/members", code: 200 }),
         ),
       ).annotate({ identifier: "CustomersMembersListExternalRequest" });
   }
 }
-function __c252(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23145,7 +23620,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CustomersMembersUpdateRequest" });
   }
 }
-function __c253(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23165,7 +23640,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "CustomersMembersUpdateExternalRequest" });
   }
 }
-function __c254(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -23173,10 +23648,10 @@ function __c254(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(2032, __c254, 0)),
+          metadata: S.optional(__S(2104, __c263, 0)),
           email: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
-          billing_address: S.optional(__S(1024, __c128, 0)),
+          billing_address: S.optional(__S(1096, __c137, 0)),
           tax_id: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           external_id: S.optional(S.String),

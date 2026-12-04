@@ -1103,6 +1103,8 @@ export type CreateForAuthenticatedUserRequestSquashMergeCommitMessage =
 export type CreateForAuthenticatedUserRequestMergeCommitTitle = "PR_TITLE" | "MERGE_MESSAGE";
 /** The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message. */
 export type CreateForAuthenticatedUserRequestMergeCommitMessage = "PR_BODY" | "PR_TITLE" | "BLANK";
+/** The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change. */
+export type CreateForAuthenticatedUserRequestHashAlgorithm = "sha1" | "sha256";
 export interface CreateForAuthenticatedUserRequest {
   /** The name of the repository. */
   name: string;
@@ -1162,6 +1164,8 @@ export interface CreateForAuthenticatedUserRequest {
   has_downloads?: boolean | undefined;
   /** Whether this repository acts as a template that can be used to generate new repositories. */
   is_template?: boolean | undefined;
+  /** The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change. */
+  hash_algorithm?: CreateForAuthenticatedUserRequestHashAlgorithm | (string & {}) | undefined;
 }
 export type FullRepositoryTopicsList = Array<string>;
 /** The policy controlling who can create pull requests: all or collaborators_only. */
@@ -1644,6 +1648,8 @@ export type CreateInOrgRequestSquashMergeCommitMessage = "PR_BODY" | "COMMIT_MES
 export type CreateInOrgRequestMergeCommitTitle = "PR_TITLE" | "MERGE_MESSAGE";
 /** The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message. */
 export type CreateInOrgRequestMergeCommitMessage = "PR_BODY" | "PR_TITLE" | "BLANK";
+/** The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change. */
+export type CreateInOrgRequestHashAlgorithm = "sha1" | "sha256";
 /** The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values. */
 export type CreateInOrgRequestCustomPropertiesMap = { [key: string]: unknown | undefined };
 export interface CreateInOrgRequest {
@@ -1700,6 +1706,8 @@ export interface CreateInOrgRequest {
   merge_commit_title?: CreateInOrgRequestMergeCommitTitle | (string & {}) | undefined;
   /** The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. - `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message. */
   merge_commit_message?: CreateInOrgRequestMergeCommitMessage | (string & {}) | undefined;
+  /** The hash algorithm to be used for this repository. This value cannot be changed after repository creation. - `sha1` - Use the SHA-1 hash algorithm. - `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer. > [!NOTE] > Repositories with the SHA-256 hash algorithm are in preview and subject to change. */
+  hash_algorithm?: CreateInOrgRequestHashAlgorithm | (string & {}) | undefined;
   /** The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values. */
   custom_properties?: CreateInOrgRequestCustomPropertiesMap | undefined;
 }
@@ -8478,7 +8486,7 @@ export const getCombinedStatusForRef: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetCommitError = GithubOpError;
-/** Get a commit Returns the contents of a single commit reference. You must have `read` access for the repository to use this endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing. This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." Pagination query parameters are not supported for these media types. - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code. - **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status code. - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1 reference as the ETag. **Signature verification object** The response will include a `verification` object that describes the result of verifying the commit's signature. The following fields are included in the `verification` object: These are the possible values for `reason` in the `verification` object: */
+/** Get a commit Returns the contents of a single commit reference. You must have `read` access for the repository to use this endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing. This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." Pagination query parameters are not supported for these media types. - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code. - **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status code. - **`application/vnd.github.sha`**: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag. **Signature verification object** The response will include a `verification` object that describes the result of verifying the commit's signature. The following fields are included in the `verification` object: These are the possible values for `reason` in the `verification` object: */
 export const getCommit: API.OperationMethod<
   GetCommitRequest & { readonly accept?: "application/vnd.github+json" | undefined },
   Commit,
@@ -14251,6 +14259,7 @@ function __c160(j: number): any {
           merge_commit_message: S.optional(S.String),
           has_downloads: S.optional(S.Boolean),
           is_template: S.optional(S.Boolean),
+          hash_algorithm: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/user/repos", code: 200 })),
       ).annotate({ identifier: "CreateForAuthenticatedUserRequest" });
   }
@@ -14575,6 +14584,7 @@ function __c166(j: number): any {
           squash_merge_commit_message: S.optional(S.String),
           merge_commit_title: S.optional(S.String),
           merge_commit_message: S.optional(S.String),
+          hash_algorithm: S.optional(S.String),
           custom_properties: S.optional(__S(2208, __c138, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/orgs/{org}/repos", code: 200 })),
       ).annotate({ identifier: "CreateInOrgRequest" });

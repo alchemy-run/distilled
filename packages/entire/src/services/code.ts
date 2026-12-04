@@ -244,6 +244,8 @@ export interface CommitCheckpointInfo {
 export type ResolvedRepoCommitCheckpointsList = Array<CommitCheckpointInfo>;
 export type ResolvedRepoCommitFileStatsList = Array<FileStats>;
 export type ResolvedRepoCommitFilesTouchedList = Array<string>;
+/** Direct parent SHAs in Git parent order; empty for a root commit. */
+export type ResolvedRepoCommitParentShasList = Array<string>;
 /** All repository-local change numbers whose head is this commit, ascending */
 export type ResolvedRepoCommitTrailNumbersList = Array<number>;
 export interface ResolvedRepoCommit {
@@ -262,6 +264,8 @@ export interface ResolvedRepoCommit {
   fileStats: ResolvedRepoCommitFileStatsList | null;
   filesChanged: number | null;
   filesTouched: ResolvedRepoCommitFilesTouchedList | null;
+  /** Direct parent SHAs in Git parent order; empty for a root commit. */
+  parentShas: ResolvedRepoCommitParentShasList;
   /** Most recently updated change whose head is this commit; see trailNumbers when several share it */
   trailNumber: number | null;
   /** All repository-local change numbers whose head is this commit, ascending */
@@ -347,6 +351,8 @@ export interface CheckRunStep {
 export type TrailCheckRunJSONStepsList = Array<CheckRunStep>;
 export interface TrailCheckRunJSON {
   app_name: string | null;
+  /** True for a GitHub commit status rather than a check run. The checks gate counts one only when required_checks names it. */
+  commit_status?: boolean | undefined;
   completed_at: string | null;
   conclusion: string | null;
   details_url: string | null;
@@ -387,6 +393,8 @@ export interface ListRepoCommitsRequest {
 export type RepoCommitListItemCheckpointsList = Array<CommitCheckpointInfo>;
 export type RepoCommitListItemFileStatsList = Array<FileStats>;
 export type RepoCommitListItemFilesTouchedList = Array<string>;
+/** Direct parent SHAs in Git parent order; empty for a root commit. */
+export type RepoCommitListItemParentShasList = Array<string>;
 export interface RepoCommitListItem {
   additions: number | null;
   checkpoints: RepoCommitListItemCheckpointsList | null;
@@ -403,6 +411,8 @@ export interface RepoCommitListItem {
   fileStats: RepoCommitListItemFileStatsList | null;
   filesChanged: number | null;
   filesTouched: RepoCommitListItemFilesTouchedList | null;
+  /** Direct parent SHAs in Git parent order; empty for a root commit. */
+  parentShas: RepoCommitListItemParentShasList;
   url: string | null;
 }
 export type RepoCommitsOutputBodyCommitsList = Array<RepoCommitListItem>;
@@ -421,6 +431,58 @@ export interface RepoCommitsOutputBody {
   repo_full_name: string;
   session_branch_exists: boolean;
   updated_at: string;
+}
+export interface PatchRepoCompareFileRequest {
+  repo_id: string;
+  /** The files read's base_sha */
+  base?: string | undefined;
+  /** The files read's head_sha */
+  head?: string | undefined;
+  /** The changed file's path at head */
+  path?: string | undefined;
+}
+export interface CompareFilePatchOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The file's unified diff; null when it has no textual diff or is too large */
+  patch: string | null;
+  /** True when the file's diff is too large to return */
+  too_large: boolean;
+}
+export interface RepoCompareFilesRequest {
+  repo_id: string;
+  /** Base: a branch name or a full 40- or 64-char hex commit SHA */
+  base?: string | undefined;
+  /** Head: a branch name or a full 40- or 64-char hex commit SHA */
+  head?: string | undefined;
+}
+export interface CompareFile {
+  additions: number;
+  deletions: number;
+  filename: string;
+  /** Unified diff of this file; absent when there is none or it was withheld */
+  patch?: string | undefined;
+  /** True when this file's patch was dropped for its size */
+  patch_truncated?: boolean | undefined;
+  /** Path before a rename or copy */
+  previous_filename?: string | undefined;
+  status: string;
+}
+export type CompareFilesOutputBodyFilesList = Array<CompareFile>;
+export interface CompareFilesOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Lines added, summed over files */
+  additions: number;
+  /** Merge base of base and head: the commit the files are diffed from */
+  base_sha: string;
+  /** Lines deleted, summed over files */
+  deletions: number;
+  files: CompareFilesOutputBodyFilesList | null;
+  /** Head commit the files are diffed to */
+  head_sha: string;
+  /** True when files is a prefix of the change set, or when the patches are withheld because the diff could not be read whole */
+  truncated: boolean;
 }
 /** Full commit shas (40- or 64-hex) to resolve; malformed shas are treated as unknown */
 export type ResolveRepoCommitRowsRequestCommitShasList = Array<string>;
@@ -480,8 +542,8 @@ export const getRepoCommit: API.OperationMethod<
   GetRepoCommitError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetRepoCommitRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<CommitDetailOutputBody>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetRepoCommitRequest>,
+  output: __S(115, __c7, 3) as any as S.Schema<CommitDetailOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -498,8 +560,8 @@ export const getRepoRawFile: API.OperationMethod<
   GetRepoRawFileError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetRepoRawFileRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetRepoRawFileResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetRepoRawFileRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<GetRepoRawFileResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -516,8 +578,8 @@ export const getRepoTree: API.OperationMethod<
   GetRepoTreeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetRepoTreeRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetRepoTreeResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetRepoTreeRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<GetRepoTreeResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -534,8 +596,8 @@ export const listCompareContributors: API.OperationMethod<
   ListCompareContributorsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListCompareContributorsRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<CompareContributorsOutputBody>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListCompareContributorsRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<CompareContributorsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -552,8 +614,8 @@ export const listRepoBranches: API.OperationMethod<
   ListRepoBranchesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListRepoBranchesRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<BranchesOutputBody>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListRepoBranchesRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<BranchesOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -570,8 +632,8 @@ export const listRepoCommitChecks: API.OperationMethod<
   ListRepoCommitChecksError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListRepoCommitChecksRequest>,
-  output: __S(197, __c12, 5) as any as S.Schema<CommitChecksResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListRepoCommitChecksRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<CommitChecksResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -590,8 +652,8 @@ export const listRepoCommits: API.PaginatedOperationMethod<
   RepoCommitListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListRepoCommitsRequest>,
-    output: __S(210, __c13, 2) as any as S.Schema<RepoCommitsOutputBody>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListRepoCommitsRequest>,
+    output: __S(242, __c15, 2) as any as S.Schema<RepoCommitsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -608,6 +670,42 @@ export const listRepoCommits: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type PatchRepoCompareFileError = EntireOpError;
+/** One changed file's patch between two commits One changed file's unified diff between two commits, for a file the compare files read left out for its size. Pass that read's base_sha and head_sha, so the patch is computed at the same pinned revisions. patch is null when the file has no textual diff; too_large is true when its diff is too large to return. */
+export const patchRepoCompareFile: API.OperationMethod<
+  PatchRepoCompareFileRequest,
+  CompareFilePatchOutputBody,
+  PatchRepoCompareFileError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<PatchRepoCompareFileRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<CompareFilePatchOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchRepoCompareFile",
+}));
+
+export type RepoCompareFilesError = EntireOpError;
+/** Files changed between the merge base of two commits and head, with patches The files head changed since it forked from base: a three-dot comparison, diffed from the merge base of the two commits rather than from base itself, so commits only base has are not reported as reverted. base_sha reports that merge base. base and head are each a branch name or a full commit SHA; head_sha reports the commit head resolved to. Two commits with no common history return not found. truncated means the answer is incomplete: either files is a prefix of the change set, or the diff could not be read whole and every patch is withheld while the per-file line counts are still served. A single patch over the size cap is dropped on its own and flagged patch_truncated on that file. */
+export const repoCompareFiles: API.OperationMethod<
+  RepoCompareFilesRequest,
+  CompareFilesOutputBody,
+  RepoCompareFilesError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<RepoCompareFilesRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<CompareFilesOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RepoCompareFiles",
+}));
+
 export type ResolveRepoCommitRowsError = EntireOpError;
 /** Resolve commit shas to commit list rows Resolves a batch of commit shas to rows with the same shape the commits list serves, including embedded checkpoint previews with resolved session names. The map is keyed by each sha exactly as requested; the row's own commitSha is the canonical lowercase form and may differ in case from its key -- join on the key, not the row field. Unknown, garbage-collected, and malformed shas are absent from the map, so callers keep whatever fallback they already hold. Diff stats come from the same git computation the commits list serves (first-parent diff); a commit whose diff missed entiredb's per-commit budget carries null stats, exactly like the list. Checkpoint preview placement follows the requested sha set -- a checkpoint anchors to its latest linking commit within the set -- so a commit's previews can differ from the list page's placement. Built for search-result hydration: the search index stores only index-time text, and this read overlays live row data at query time. */
 export const resolveRepoCommitRows: API.OperationMethod<
@@ -616,8 +714,8 @@ export const resolveRepoCommitRows: API.OperationMethod<
   ResolveRepoCommitRowsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ResolveRepoCommitRowsRequest>,
-  output: __S(242, __c15, 2) as any as S.Schema<CommitRowsResolveOutputBody>,
+  input: __S(96, __c6, 0) as any as S.Schema<ResolveRepoCommitRowsRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<CommitRowsResolveOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -864,6 +962,70 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
+          base: S.optional(S.String.pipe(T.Query())),
+          head: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/compare/files", code: 200 })),
+      ).annotate({ identifier: "RepoCompareFilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additions: S.Number,
+          deletions: S.Number,
+          filename: S.String,
+          patch: S.optional(S.String),
+          patch_truncated: S.optional(S.Boolean),
+          previous_filename: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CompareFile" });
+    case 2:
+      return S.Array(__S(81, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          additions: S.Number,
+          base_sha: S.String,
+          deletions: S.Number,
+          files: S.NullOr(__S(82, __c5, 2)),
+          head_sha: S.String,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "CompareFilesOutputBody" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
+          commitShas: S.NullOr(__S(16, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/repos/{repo_id}/commits:resolve-rows",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResolveRepoCommitRowsRequest" });
+    case 1:
+      return S.Record(S.String, __S(256, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          rows: __S(97, __c6, 1),
+        }),
+      ).annotate({ identifier: "CommitRowsResolveOutputBody" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
           sha: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/commits/{sha}", code: 200 })),
       ).annotate({ identifier: "GetRepoCommitRequest" });
@@ -873,7 +1035,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additions: S.NullOr(S.Number),
-          checkpoints: S.NullOr(__S(99, __c6, 3)),
+          checkpoints: S.NullOr(__S(131, __c8, 3)),
           commitAuthor: S.String,
           commitAuthorAvatarUrl: S.optional(S.String),
           commitAuthorIdentity: S.optional(__S(62, __c3, 14)),
@@ -884,11 +1046,12 @@ function __c5(j: number): any {
           commitSha: S.String,
           commitSubject: S.String,
           deletions: S.NullOr(S.Number),
-          fileStats: S.NullOr(__S(97, __c6, 1)),
+          fileStats: S.NullOr(__S(129, __c8, 1)),
           filesChanged: S.NullOr(S.Number),
           filesTouched: S.NullOr(__S(16, __c1, 0)),
+          parentShas: __S(16, __c1, 0),
           trailNumber: S.NullOr(S.Number),
-          trailNumbers: S.NullOr(__S(81, __c5, 1)),
+          trailNumbers: S.NullOr(__S(113, __c7, 1)),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ResolvedRepoCommit" });
@@ -897,7 +1060,7 @@ function __c5(j: number): any {
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           branches: S.NullOr(__S(16, __c1, 0)),
-          commit: __S(82, __c5, 2),
+          commit: __S(114, __c7, 2),
           commit_sha: S.String,
           default_branch: S.NullOr(S.String),
           repo_full_name: S.String,
@@ -906,7 +1069,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CommitDetailOutputBody" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -921,7 +1084,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "FileStats" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -942,7 +1105,7 @@ function __c6(j: number): any {
           commitSubject: S.String,
           createdAt: S.String,
           deletions: S.NullOr(S.Number),
-          fileStats: S.NullOr(__S(97, __c6, 1)),
+          fileStats: S.NullOr(__S(129, __c8, 1)),
           filesChanged: S.NullOr(S.Number),
           filesTouched: S.NullOr(__S(16, __c1, 0)),
           inputTokens: S.NullOr(S.Number),
@@ -953,10 +1116,10 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CommitCheckpointInfo" });
     case 3:
-      return S.Array(__S(98, __c6, 2));
+      return S.Array(__S(130, __c8, 2));
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -968,13 +1131,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRepoRawFileRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "GetRepoRawFileResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -987,7 +1150,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetRepoTreeRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1009,17 +1172,17 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "CompareContributor" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          contributors: S.NullOr(__S(162, __c10, 2)),
+          contributors: S.NullOr(__S(194, __c12, 2)),
         }),
       ).annotate({ identifier: "CompareContributorsOutputBody" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1039,7 +1202,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "BranchesOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1062,11 +1225,12 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "CheckRunStep" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
           completed_at: S.NullOr(S.String),
           conclusion: S.NullOr(S.String),
           details_url: S.NullOr(S.String),
@@ -1074,25 +1238,25 @@ function __c12(j: number): any {
           source: S.optional(S.String),
           started_at: S.NullOr(S.String),
           status: S.String,
-          steps: S.optional(S.NullOr(__S(194, __c12, 2))),
+          steps: S.optional(S.NullOr(__S(226, __c14, 2))),
         }),
       ).annotate({ identifier: "TrailCheckRunJSON" });
     case 4:
-      return S.Array(__S(195, __c12, 3));
+      return S.Array(__S(227, __c14, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           availability: S.String,
           branch: S.String,
-          checks: S.NullOr(__S(196, __c12, 4)),
+          checks: S.NullOr(__S(228, __c14, 4)),
           commit_sha: S.String,
           source_availability: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "CommitChecksResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1106,13 +1270,13 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/commits", code: 200 })),
       ).annotate({ identifier: "ListRepoCommitsRequest" });
     case 1:
-      return S.Array(__S(224, __c14, 0));
+      return S.Array(__S(256, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           app_has_access: S.Boolean,
-          commits: S.NullOr(__S(209, __c13, 1)),
+          commits: S.NullOr(__S(241, __c15, 1)),
           from_cache: S.Boolean,
           has_more: S.Boolean,
           history_complete: S.Boolean,
@@ -1127,13 +1291,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "RepoCommitsOutputBody" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           additions: S.NullOr(S.Number),
-          checkpoints: S.NullOr(__S(99, __c6, 3)),
+          checkpoints: S.NullOr(__S(131, __c8, 3)),
           commitAuthor: S.String,
           commitAuthorAvatarUrl: S.optional(S.String),
           commitAuthorIdentity: S.optional(__S(62, __c3, 14)),
@@ -1144,38 +1308,36 @@ function __c14(j: number): any {
           commitSha: S.String,
           commitSubject: S.String,
           deletions: S.NullOr(S.Number),
-          fileStats: S.NullOr(__S(97, __c6, 1)),
+          fileStats: S.NullOr(__S(129, __c8, 1)),
           filesChanged: S.NullOr(S.Number),
           filesTouched: S.NullOr(__S(16, __c1, 0)),
+          parentShas: __S(16, __c1, 0),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RepoCommitListItem" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
-          commitShas: S.NullOr(__S(16, __c1, 0)),
+          base: S.optional(S.String.pipe(T.Query())),
+          head: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
         }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/repos/{repo_id}/commits:resolve-rows",
-            code: 200,
-          }),
+          T.Http({ method: "GET", uri: "/api/v1/repos/{repo_id}/compare/files/patch", code: 200 }),
         ),
-      ).annotate({ identifier: "ResolveRepoCommitRowsRequest" });
+      ).annotate({ identifier: "PatchRepoCompareFileRequest" });
     case 1:
-      return S.Record(S.String, __S(224, __c14, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          rows: __S(241, __c15, 1),
+          patch: S.NullOr(S.String),
+          too_large: S.Boolean,
         }),
-      ).annotate({ identifier: "CommitRowsResolveOutputBody" });
+      ).annotate({ identifier: "CompareFilePatchOutputBody" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

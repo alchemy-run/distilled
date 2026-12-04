@@ -211,6 +211,7 @@ export interface CancelJobResponse {
   /** Network group the job belongs to. */
   network?: CancelJobResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: CancelJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: CancelJobResponseInitiator | undefined;
@@ -357,6 +358,8 @@ export interface CreateScheduledJobRequestJobSpecCase0 {
   flavor: CreateScheduledJobRequestJobSpecCase0Flavor | (string & {});
   arch?: CreateScheduledJobRequestJobSpecCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -461,6 +464,8 @@ export interface CreateScheduledJobRequestJobSpecCase1 {
   flavor: CreateScheduledJobRequestJobSpecCase1Flavor | (string & {});
   arch?: CreateScheduledJobRequestJobSpecCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -598,6 +603,7 @@ export interface CreateScheduledJobResponseJobSpec {
   expose?: CreateScheduledJobResponseJobSpecExpose | undefined;
   /** Network group the job belongs to. */
   network?: CreateScheduledJobResponseJobSpecNetwork | undefined;
+  schedulingTimeoutSeconds?: number | undefined;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   secrets?: CreateScheduledJobResponseJobSpecSecretsList | undefined;
   labels?: CreateScheduledJobResponseJobSpecLabelsMap | undefined;
@@ -767,6 +773,7 @@ export interface DuplicateJobResponse {
   /** Network group the job belongs to. */
   network?: DuplicateJobResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: DuplicateJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: DuplicateJobResponseInitiator | undefined;
@@ -919,6 +926,7 @@ export interface GetJobResponse {
   /** Network group the job belongs to. */
   network?: GetJobResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: GetJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: GetJobResponseInitiator | undefined;
@@ -927,7 +935,11 @@ export interface GetJobResponse {
   labels?: GetJobResponseLabelsMap | undefined;
   hfToken?: GetJobResponseHfToken | undefined;
 }
-export interface GetJobHardwareRequest {}
+/** CPU architecture of the job, for `availability` */
+export type GetJobHardwareRequestArch = "amd64" | "arm64";
+export interface GetJobHardwareRequest {
+  arch?: GetJobHardwareRequestArch | (string & {}) | undefined;
+}
 export type GetJobHardwareResponseBodyItemAcceleratorType = "gpu" | "neuron";
 export type GetJobHardwareResponseBodyItemAcceleratorManufacturer = "Nvidia" | "AWS";
 export interface GetJobHardwareResponseBodyItemAccelerator {
@@ -937,6 +949,8 @@ export interface GetJobHardwareResponseBodyItemAccelerator {
   vram: string;
   manufacturer: GetJobHardwareResponseBodyItemAcceleratorManufacturer;
 }
+/** Whether a job submitted now would get this hardware soon. Absent when unknown. */
+export type GetJobHardwareResponseBodyItemAvailability = "available" | "low" | "not_available";
 export interface GetJobHardwareResponseBodyItem {
   name: string;
   prettyName: string;
@@ -947,6 +961,8 @@ export interface GetJobHardwareResponseBodyItem {
   unitCostMicroUSD: number;
   unitCostUSD: number;
   unitLabel: string;
+  /** Whether a job submitted now would get this hardware soon. Absent when unknown. */
+  availability?: GetJobHardwareResponseBodyItemAvailability | undefined;
 }
 export type GetJobHardwareResponseBodyList = Array<GetJobHardwareResponseBodyItem>;
 export type GetJobHardwareResponse = GetJobHardwareResponseBodyList;
@@ -1058,6 +1074,7 @@ export interface GetScheduledJobResponseJobSpec {
   expose?: GetScheduledJobResponseJobSpecExpose | undefined;
   /** Network group the job belongs to. */
   network?: GetScheduledJobResponseJobSpecNetwork | undefined;
+  schedulingTimeoutSeconds?: number | undefined;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   secrets?: GetScheduledJobResponseJobSpecSecretsList | undefined;
   labels?: GetScheduledJobResponseJobSpecLabelsMap | undefined;
@@ -1244,6 +1261,7 @@ export interface ListJobsResponseBodyItem {
   /** Network group the job belongs to. */
   network?: ListJobsResponseBodyItemNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: ListJobsResponseBodyItemOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: ListJobsResponseBodyItemInitiator | undefined;
@@ -1371,6 +1389,7 @@ export interface ListScheduledJobsResponseBodyItemJobSpec {
   expose?: ListScheduledJobsResponseBodyItemJobSpecExpose | undefined;
   /** Network group the job belongs to. */
   network?: ListScheduledJobsResponseBodyItemJobSpecNetwork | undefined;
+  schedulingTimeoutSeconds?: number | undefined;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   secrets?: ListScheduledJobsResponseBodyItemJobSpecSecretsList | undefined;
   labels?: ListScheduledJobsResponseBodyItemJobSpecLabelsMap | undefined;
@@ -1540,6 +1559,7 @@ export interface RunJobResponse {
   /** Network group the job belongs to. */
   network?: RunJobResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: RunJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: RunJobResponseInitiator | undefined;
@@ -1631,6 +1651,8 @@ export interface StartJobRequestBodyCase0 {
   flavor: StartJobRequestBodyCase0Flavor | (string & {});
   arch?: StartJobRequestBodyCase0Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -1728,6 +1750,8 @@ export interface StartJobRequestBodyCase1 {
   flavor: StartJobRequestBodyCase1Flavor | (string & {});
   arch?: StartJobRequestBodyCase1Arch | (string & {}) | undefined;
   timeoutSeconds?: number | null | undefined;
+  /** Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours). */
+  schedulingTimeoutSeconds?: number | undefined;
   /** Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails. */
   attempts?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
@@ -1887,6 +1911,7 @@ export interface StartJobResponse {
   /** Network group the job belongs to. */
   network?: StartJobResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: StartJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: StartJobResponseInitiator | undefined;
@@ -2068,6 +2093,7 @@ export interface UpdateJobExposedPortsResponse {
   /** Network group the job belongs to. */
   network?: UpdateJobExposedPortsResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: UpdateJobExposedPortsResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: UpdateJobExposedPortsResponseInitiator | undefined;
@@ -2226,6 +2252,7 @@ export interface UpdateJobLabelsResponse {
   /** Network group the job belongs to. */
   network?: UpdateJobLabelsResponseNetwork | undefined;
   type: string;
+  schedulingTimeoutSeconds?: number | undefined;
   owner: UpdateJobLabelsResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   initiator?: UpdateJobLabelsResponseInitiator | undefined;
@@ -2344,6 +2371,7 @@ export interface UpdateJobScheduleResponseJobSpec {
   expose?: UpdateJobScheduleResponseJobSpecExpose | undefined;
   /** Network group the job belongs to. */
   network?: UpdateJobScheduleResponseJobSpecNetwork | undefined;
+  schedulingTimeoutSeconds?: number | undefined;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   secrets?: UpdateJobScheduleResponseJobSpecSecretsList | undefined;
   labels?: UpdateJobScheduleResponseJobSpecLabelsMap | undefined;
@@ -2482,6 +2510,7 @@ export interface UpdateScheduledJobLabelsResponseJobSpec {
   expose?: UpdateScheduledJobLabelsResponseJobSpecExpose | undefined;
   /** Network group the job belongs to. */
   network?: UpdateScheduledJobLabelsResponseJobSpecNetwork | undefined;
+  schedulingTimeoutSeconds?: number | undefined;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
   secrets?: UpdateScheduledJobLabelsResponseJobSpecSecretsList | undefined;
   labels?: UpdateScheduledJobLabelsResponseJobSpecLabelsMap | undefined;
@@ -2971,6 +3000,7 @@ function __c1(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3127,6 +3157,7 @@ function __c6(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3223,6 +3254,7 @@ function __c9(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3277,6 +3309,7 @@ function __c10(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3413,6 +3446,7 @@ function __c17(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3468,6 +3502,7 @@ function __c18(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3603,6 +3638,7 @@ function __c24(j: number): any {
           volumes: S.optional(__S(52, __c3, 4)),
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
+          schedulingTimeoutSeconds: S.optional(S.Number),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           secrets: S.optional(__S(49, __c3, 1)),
           labels: S.optional(__S(48, __c3, 0)),
@@ -3691,6 +3727,7 @@ function __c27(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3745,6 +3782,7 @@ function __c28(j: number): any {
           expose: S.optional(__S(54, __c3, 6)),
           network: S.optional(__S(55, __c3, 7)),
           type: S.String,
+          schedulingTimeoutSeconds: S.optional(S.Number),
           owner: __S(64, __c4, 0),
           resourceGroup: S.optional(__S(56, __c3, 8)),
           initiator: S.optional(S.Unknown),
@@ -3760,7 +3798,9 @@ function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/jobs/hardware", code: 200 })),
+        S.Struct({
+          arch: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/jobs/hardware", code: 200 })),
       ).annotate({ identifier: "GetJobHardwareRequest" });
     case 1:
       return S.suspend(() =>
@@ -3784,6 +3824,7 @@ function __c29(j: number): any {
           unitCostMicroUSD: S.Number,
           unitCostUSD: S.Number,
           unitLabel: S.String,
+          availability: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetJobHardwareResponseBodyItem" });
     case 3:

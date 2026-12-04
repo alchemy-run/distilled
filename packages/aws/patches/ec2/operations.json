@@ -18382,6 +18382,363 @@
       "value": {
         "target": "com.amazonaws.ec2#UnauthorizedOperation"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGateway/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGateway/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisement/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisement/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTable/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTable/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeer/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeer/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGateway/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGateway/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTable/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTable/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociation/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeer/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeer/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutes/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociations/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociations/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFib/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFib/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRib/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRib/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTables/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTables/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGateways/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkGateways/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeers/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidAction"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeers/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#UnsupportedOperation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateVirtualEdgeNetworkGateway/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidParameterValue"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#CreateSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondaryNetworks/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondaryNetworkIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#DependencyViolation"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondaryNetwork/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DescribeSecondarySubnets/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondarySubnetIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidSecondarySubnetIdNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#DeleteSecondarySubnet/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InvalidState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ec2#AllocateHosts/errors/-",
+      "value": {
+        "target": "com.amazonaws.ec2#InsufficientHostCapacity"
+      }
     }
   ]
 }

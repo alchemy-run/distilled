@@ -97,6 +97,8 @@ export interface CreateLlmSkillRequest {
 export type LLMSkillAllowedToolsList = Array<string>;
 /** Arbitrary key-value metadata. */
 export type LLMSkillMetadataMap = { [key: string]: unknown | undefined };
+/** * `human` - Human * `service_account` - Service account */
+export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
 /** * `engineering` - Engineering * `data` - Data * `product` - Product Management * `founder` - Founder * `leadership` - Leadership * `marketing` - Marketing * `sales` - Sales / Success * `student` - Student * `other` - Other */
 export type RoleAtOrganizationEnum =
@@ -115,6 +117,8 @@ export interface UserBasic {
   id?: number | undefined;
   uuid?: string | undefined;
   distinct_id?: string | null | undefined;
+  /** Whether this user is a human or a service account. * `human` - Human * `service_account` - Service account */
+  type: UserTypeEnum;
   first_name?: string | undefined;
   last_name?: string | undefined;
   email?: string | undefined;
@@ -198,6 +202,28 @@ export interface LLMSkill {
   version_count?: number | undefined;
   first_version_created_at?: string | undefined;
 }
+/** Candidate skill names to look up by exact name. Names that match no readable ordinary skill are ignored, so callers may pass every word of a request. */
+export type CreateLlmSkillsByNameRequestNamesList = Array<string>;
+export interface CreateLlmSkillsByNameRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Candidate skill names to look up by exact name. Names that match no readable ordinary skill are ignored, so callers may pass every word of a request. */
+  names: CreateLlmSkillsByNameRequestNamesList;
+}
+export interface LLMSkillNamedLookupResult {
+  /** Unique skill name. */
+  name: string;
+  /** What this skill does and when to use it. */
+  description: string;
+}
+/** The latest version of each readable ordinary skill whose name was passed, by name. */
+export type LLMSkillNamedLookupResponseResultsList = Array<LLMSkillNamedLookupResult>;
+export interface LLMSkillNamedLookupResponse {
+  /** Number of skills found. */
+  count: number;
+  /** The latest version of each readable ordinary skill whose name was passed, by name. */
+  results: LLMSkillNamedLookupResponseResultsList;
+}
 export interface CreateLlmSkillsNameFileRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -237,13 +263,21 @@ export interface GetLlmSkillsNameFileRequest {
   project_id: string;
   skill_name: string;
   file_path: string;
+  /** Maximum number of characters of the content to return starting at content_offset. Omit to return the whole file from the offset onwards. When the slice stops before the end, content_next_offset is the offset to request next. */
+  content_length?: number | undefined;
+  /** Zero-based character offset to start the returned content from. Use with content_length to page through a large file that a client would otherwise truncate. Compare the returned content length against content_total_length to detect truncation, then re-fetch from content_next_offset. Defaults to 0 (start of file). */
+  content_offset?: number | undefined;
   /** Specific skill version to fetch. If omitted, the latest version is returned. */
   version?: number | undefined;
 }
 export interface LLMSkillFile {
   path?: string | undefined;
-  content?: string | undefined;
   content_type?: string | undefined;
+  /** Total length of the full file content in characters, independent of any content_offset/content_length paging. Compare against the length of the returned content to detect a truncated response. */
+  content_total_length: number;
+  /** When content_length paging stops before the end of the file, the character offset to request next (pass as content_offset). Null when the returned content reaches the end. */
+  content_next_offset: number | null;
+  content?: string | undefined;
 }
 export interface GetLlmSkillsNameManifestRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -700,6 +734,24 @@ export const createLlmSkill: API.OperationMethod<
   span: "CreateLlmSkill",
 }));
 
+export type CreateLlmSkillsByNameError = PosthogOpError;
+/** Look up skills by exact name */
+export const createLlmSkillsByName: API.OperationMethod<
+  CreateLlmSkillsByNameRequest,
+  LLMSkillNamedLookupResponse,
+  CreateLlmSkillsByNameError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<CreateLlmSkillsByNameRequest>,
+  output: __S(179, __c22, 3) as any as S.Schema<LLMSkillNamedLookupResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLlmSkillsByName",
+}));
+
 export type CreateLlmSkillsNameFileError = PosthogOpError;
 export const createLlmSkillsNameFile: API.OperationMethod<
   CreateLlmSkillsNameFileRequest,
@@ -707,7 +759,7 @@ export const createLlmSkillsNameFile: API.OperationMethod<
   CreateLlmSkillsNameFileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateLlmSkillsNameFileRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateLlmSkillsNameFileRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -725,8 +777,8 @@ export const getLlmSkillsBundle: API.OperationMethod<
   GetLlmSkillsBundleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetLlmSkillsBundleRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<GetLlmSkillsBundleResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetLlmSkillsBundleRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<GetLlmSkillsBundleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -742,7 +794,7 @@ export const getLlmSkillsName: API.OperationMethod<
   GetLlmSkillsNameError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetLlmSkillsNameRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetLlmSkillsNameRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -759,8 +811,8 @@ export const getLlmSkillsNameFile: API.OperationMethod<
   GetLlmSkillsNameFileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetLlmSkillsNameFileRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<LLMSkillFile>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetLlmSkillsNameFileRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<LLMSkillFile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -777,8 +829,8 @@ export const getLlmSkillsNameManifest: API.OperationMethod<
   GetLlmSkillsNameManifestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetLlmSkillsNameManifestRequest>,
-  output: __S(227, __c28, 3) as any as S.Schema<LLMSkillManifest>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetLlmSkillsNameManifestRequest>,
+  output: __S(235, __c29, 3) as any as S.Schema<LLMSkillManifest>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -795,8 +847,8 @@ export const getLlmSkillsNameSkillMd: API.OperationMethod<
   GetLlmSkillsNameSkillMdError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetLlmSkillsNameSkillMdRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<LLMSkillMarkdown>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetLlmSkillsNameSkillMdRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<LLMSkillMarkdown>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -812,8 +864,8 @@ export const getLlmSkillsResolveName: API.OperationMethod<
   GetLlmSkillsResolveNameError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetLlmSkillsResolveNameRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<LLMSkillResolveResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<GetLlmSkillsResolveNameRequest>,
+  output: __S(11, __c1, 3) as any as S.Schema<LLMSkillResolveResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -829,8 +881,8 @@ export const listLlmSkills: API.OperationMethod<
   ListLlmSkillsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ListLlmSkillsRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<PaginatedLLMSkillListList>,
+  input: __S(16, __c2, 0) as any as S.Schema<ListLlmSkillsRequest>,
+  output: __S(19, __c2, 3) as any as S.Schema<PaginatedLLMSkillListList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -847,8 +899,8 @@ export const listLlmSkillsManifests: API.OperationMethod<
   ListLlmSkillsManifestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<ListLlmSkillsManifestsRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<PaginatedLLMSkillManifestList>,
+  input: __S(24, __c3, 0) as any as S.Schema<ListLlmSkillsManifestsRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<PaginatedLLMSkillManifestList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -864,7 +916,7 @@ export const llmSkillsImportCreate: API.OperationMethod<
   LlmSkillsImportCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<LlmSkillsImportCreateRequest>,
+  input: __S(32, __c4, 0) as any as S.Schema<LlmSkillsImportCreateRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -882,8 +934,8 @@ export const llmSkillsMarketplaceInstallCommandCreate: API.OperationMethod<
   LlmSkillsMarketplaceInstallCommandCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<LlmSkillsMarketplaceInstallCommandCreateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<LLMSkillMarketplaceCommand>,
+  input: __S(40, __c5, 0) as any as S.Schema<LlmSkillsMarketplaceInstallCommandCreateRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<LLMSkillMarketplaceCommand>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -900,8 +952,8 @@ export const llmSkillsMarketplaceInstallCommandRetrieve: API.OperationMethod<
   LlmSkillsMarketplaceInstallCommandRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<LlmSkillsMarketplaceInstallCommandRetrieveRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<LLMSkillMarketplaceCommand>,
+  input: __S(56, __c7, 0) as any as S.Schema<LlmSkillsMarketplaceInstallCommandRetrieveRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<LLMSkillMarketplaceCommand>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -917,8 +969,8 @@ export const llmSkillsNameArchiveCreate: API.OperationMethod<
   LlmSkillsNameArchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<LlmSkillsNameArchiveCreateRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<LlmSkillsNameArchiveCreateResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<LlmSkillsNameArchiveCreateRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<LlmSkillsNameArchiveCreateResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -934,7 +986,7 @@ export const llmSkillsNameDuplicateCreate: API.OperationMethod<
   LlmSkillsNameDuplicateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<LlmSkillsNameDuplicateCreateRequest>,
+  input: __S(72, __c9, 0) as any as S.Schema<LlmSkillsNameDuplicateCreateRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -951,8 +1003,8 @@ export const llmSkillsNameExportRetrieve: API.OperationMethod<
   LlmSkillsNameExportRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<LlmSkillsNameExportRetrieveRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<LlmSkillsNameExportRetrieveResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<LlmSkillsNameExportRetrieveRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<LlmSkillsNameExportRetrieveResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -968,7 +1020,7 @@ export const llmSkillsNameFilesDestroy: API.OperationMethod<
   LlmSkillsNameFilesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<LlmSkillsNameFilesDestroyRequest>,
+  input: __S(88, __c11, 0) as any as S.Schema<LlmSkillsNameFilesDestroyRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -985,7 +1037,7 @@ export const llmSkillsNameFilesRenameCreate: API.OperationMethod<
   LlmSkillsNameFilesRenameCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<LlmSkillsNameFilesRenameCreateRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<LlmSkillsNameFilesRenameCreateRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<LLMSkill>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1080,6 +1132,49 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          skill_name: S.String.pipe(T.Label()),
+          before_version: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          version: S.optional(S.Number.pipe(T.Query())),
+          version_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/llm_skills/resolve/name/{skill_name}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetLlmSkillsResolveNameRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          version: S.optional(S.Number),
+          version_description: S.optional(S.NullOr(S.String)),
+          created_by: S.optional(S.NullOr(__S(121, __c15, 1))),
+          created_at: S.optional(S.String),
+          is_latest: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LLMSkillVersionSummary" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          skill: S.optional(__S(130, __c16, 2)),
+          versions: S.optional(__S(10, __c1, 2)),
+          has_more: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LLMSkillResolveResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           category: S.optional(S.String.pipe(T.Query())),
           created_by_id: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -1117,19 +1212,19 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "LLMSkillList" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(10, __c1, 2)),
+          results: S.optional(__S(18, __c2, 2)),
         }),
       ).annotate({ identifier: "PaginatedLLMSkillListList" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1151,19 +1246,19 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListLlmSkillsManifestsRequest" });
     case 1:
-      return S.Array(__S(227, __c28, 3));
+      return S.Array(__S(235, __c29, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(17, __c2, 1),
+          results: __S(25, __c3, 1),
         }),
       ).annotate({ identifier: "PaginatedLLMSkillManifestList" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1181,7 +1276,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "LlmSkillsImportCreateRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1198,7 +1293,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "LlmSkillsMarketplaceInstallCommandCreateRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1221,7 +1316,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "LLMSkillMarketplaceCommand" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1237,7 +1332,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "LlmSkillsMarketplaceInstallCommandRetrieveRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1254,7 +1349,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "LlmSkillsNameArchiveCreateRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1272,7 +1367,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "LlmSkillsNameDuplicateCreateRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1290,7 +1385,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "LlmSkillsNameExportRetrieveRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1309,26 +1404,6 @@ function __c10(j: number): any {
       ).annotate({ identifier: "LlmSkillsNameFilesDestroyRequest" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          skill_name: S.String.pipe(T.Label()),
-          old_path: S.optional(S.String),
-          new_path: S.optional(S.String),
-          base_version: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/llm_skills/name/{skill_name}/files-rename/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "LlmSkillsNameFilesRenameCreateRequest" });
-  }
-}
 function __c12(j: number): any {
   switch (j) {
     case 0:
@@ -1343,7 +1418,7 @@ function __c12(j: number): any {
           allowed_tools: S.optional(__S(112, __c14, 0)),
           metadata: S.optional(__S(120, __c15, 0)),
           owners: S.optional(__S(112, __c14, 0)),
-          files: S.optional(__S(104, __c13, 0)),
+          files: S.optional(__S(105, __c13, 1)),
           version_description: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/llm_skills/", code: 200 }),
@@ -1354,7 +1429,15 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(136, __c17, 0));
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          content: S.optional(S.String),
+          content_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LLMSkillFileInput" });
+    case 1:
+      return S.Array(__S(104, __c13, 0));
   }
 }
 function __c14(j: number): any {
@@ -1373,6 +1456,7 @@ function __c15(j: number): any {
           id: S.optional(S.Number),
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
+          type: S.String,
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           email: S.optional(S.String),
@@ -1456,11 +1540,19 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          content: S.optional(S.String),
-          content_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LLMSkillFileInput" });
+          project_id: S.String.pipe(T.Label()),
+          skill_name: S.String.pipe(T.Label()),
+          old_path: S.optional(S.String),
+          new_path: S.optional(S.String),
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/llm_skills/name/{skill_name}/files-rename/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "LlmSkillsNameFilesRenameCreateRequest" });
   }
 }
 function __c18(j: number): any {
@@ -1600,7 +1692,7 @@ function __c21(j: number): any {
           compatibility: S.optional(S.String),
           allowed_tools: S.optional(__S(112, __c14, 0)),
           metadata: S.optional(__S(120, __c15, 0)),
-          files: S.optional(__S(104, __c13, 0)),
+          files: S.optional(__S(105, __c13, 1)),
           file_edits: S.optional(__S(171, __c21, 3)),
           owners: S.optional(__S(112, __c14, 0)),
           base_version: S.optional(S.Number),
@@ -1621,6 +1713,39 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          names: __S(112, __c14, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/llm_skills/by_names/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateLlmSkillsByNameRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.String,
+        }),
+      ).annotate({ identifier: "LLMSkillNamedLookupResult" });
+    case 2:
+      return S.Array(__S(177, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          results: __S(178, __c22, 2),
+        }),
+      ).annotate({ identifier: "LLMSkillNamedLookupResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           skill_name: S.String.pipe(T.Label()),
           path: S.optional(S.String),
           content: S.optional(S.String),
@@ -1636,7 +1761,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateLlmSkillsNameFileRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1654,13 +1779,13 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetLlmSkillsBundleRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "GetLlmSkillsBundleResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1680,7 +1805,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetLlmSkillsNameRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1688,6 +1813,8 @@ function __c26(j: number): any {
           project_id: S.String.pipe(T.Label()),
           skill_name: S.String.pipe(T.Label()),
           file_path: S.String.pipe(T.Label()),
+          content_length: S.optional(S.Number.pipe(T.Query())),
+          content_offset: S.optional(S.Number.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1697,9 +1824,19 @@ function __c26(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetLlmSkillsNameFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          content_type: S.optional(S.String),
+          content_total_length: S.Number,
+          content_next_offset: S.NullOr(S.Number),
+          content: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LLMSkillFile" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1717,7 +1854,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetLlmSkillsNameManifestRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1729,7 +1866,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "LLMSkillManifestResource" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.Array(S.String);
     case 3:
@@ -1737,17 +1874,17 @@ function __c28(j: number): any {
         S.Struct({
           name: S.String,
           version: S.Number,
-          frontmatter: __S(233, __c29, 1),
-          resources: __S(225, __c28, 1),
+          frontmatter: __S(241, __c30, 1),
+          resources: __S(233, __c29, 1),
           file_count: S.Number,
           total_size: S.Number,
           servable: S.Boolean,
-          unservable_reasons: __S(226, __c28, 2),
+          unservable_reasons: __S(234, __c29, 2),
         }),
       ).annotate({ identifier: "LLMSkillManifest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1758,13 +1895,13 @@ function __c29(j: number): any {
           description: S.String,
           license: S.optional(S.String),
           compatibility: S.optional(S.String),
-          metadata: __S(232, __c29, 0),
+          metadata: __S(240, __c30, 0),
           allowed_tools: S.optional(S.String.pipe(T.Body("allowed-tools"))),
         }),
       ).annotate({ identifier: "LLMSkillManifestFrontmatter" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1786,52 +1923,9 @@ function __c30(j: number): any {
           name: S.String,
           version: S.Number,
           content: S.String,
-          frontmatter: __S(233, __c29, 1),
+          frontmatter: __S(241, __c30, 1),
         }),
       ).annotate({ identifier: "LLMSkillMarkdown" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          skill_name: S.String.pipe(T.Label()),
-          before_version: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          version: S.optional(S.Number.pipe(T.Query())),
-          version_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/llm_skills/resolve/name/{skill_name}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetLlmSkillsResolveNameRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          version: S.optional(S.Number),
-          version_description: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(S.NullOr(__S(121, __c15, 1))),
-          created_at: S.optional(S.String),
-          is_latest: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LLMSkillVersionSummary" });
-    case 2:
-      return S.Array(__S(249, __c31, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          skill: S.optional(__S(130, __c16, 2)),
-          versions: S.optional(__S(250, __c31, 2)),
-          has_more: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LLMSkillResolveResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

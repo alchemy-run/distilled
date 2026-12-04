@@ -163,7 +163,7 @@ export interface PartnerReferralRequestLead {
   revenue_band: string | null;
   /** When the business was created, as an ISO 8601 timestamp. */
   signed_up_at: string;
-  /** The business's website. `null` when the business has none. */
+  /** The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither. */
   website: string | null;
 }
 export interface AccountSummary {

@@ -397,6 +397,8 @@ export interface ChatMessage {
   plain_content: string | null;
   poll: ChatMessagePoll | null;
   reaction_counts: ChatMessageReactionCountsList;
+  /** Number of direct replies in the same channel, excluding deleted replies. Zero for a deleted message. */
+  reply_count: number;
   /** The replied-to message. Omitted unless `include_replying_to_message=true`. Includes all message fields except `replying_to_message`. `null` when this message is deleted or no same-channel target exists. */
   replying_to_message?: ChatMessage | null | undefined;
   replying_to_message_id: string | null;
@@ -513,6 +515,63 @@ export interface ReactToMessageRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+export type SearchMessagesRequestKindItem = "private" | "community";
+export type SearchMessagesRequestKindList = Array<SearchMessagesRequestKindItem | (string & {})>;
+export type SearchMessagesRequestMentionedUserIdsList = Array<string>;
+export type SearchMessagesRequestContentTypesItem =
+  | "image"
+  | "video"
+  | "audio"
+  | "file"
+  | "poll"
+  | "link"
+  | "embed";
+export type SearchMessagesRequestContentTypesList = Array<
+  SearchMessagesRequestContentTypesItem | (string & {})
+>;
+export type SearchMessagesRequestMessageType = "regular" | "system" | "automated";
+export type SearchMessagesRequestOrder = "created_at";
+export type SearchMessagesRequestDirection = "asc" | "desc";
+export interface SearchMessagesRequest {
+  /** Channel kinds to search. Required unless `channel_id` or `experience_id` identifies the kind. `private` includes direct messages and groups. `community` includes chats. */
+  kind?: SearchMessagesRequestKindList | undefined;
+  /** Text to search for. Omit to filter accessible messages. */
+  query?: string | undefined;
+  /** Account ID, prefixed `biz_`. Limits chat messages and direct messages to this account. */
+  account_id?: string | undefined;
+  /** Experience ID, prefixed `exp_`. Limits messages to this experience and excludes direct messages. */
+  experience_id?: string | undefined;
+  /** Channel ID. Search messages in this channel only. */
+  channel_id?: string | undefined;
+  /** User ID of the message author, prefixed `user_`. */
+  author_user_id?: string | undefined;
+  /** Return messages that mention any of these user IDs. */
+  mentioned_user_ids?: SearchMessagesRequestMentionedUserIdsList | undefined;
+  /** Return messages with any of these attachment or content types. */
+  content_types?: SearchMessagesRequestContentTypesList | undefined;
+  /** Filter messages by whether they are pinned. */
+  pinned?: boolean | undefined;
+  /** Message type to search. System messages are excluded from search. */
+  message_type?: SearchMessagesRequestMessageType | (string & {}) | undefined;
+  /** Return messages created after this ISO 8601 timestamp. */
+  created_after?: string | undefined;
+  /** Return messages created before this ISO 8601 timestamp. */
+  created_before?: string | undefined;
+  /** How to sort messages. */
+  order?: SearchMessagesRequestOrder | (string & {}) | undefined;
+  /** Sort direction. */
+  direction?: SearchMessagesRequestDirection | (string & {}) | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+}
+export type SearchMessagesResponseDataList = Array<ChatMessage>;
+export type SearchMessagesResponsePageInfo = ListMessageReactionsResponsePageInfo;
+export interface SearchMessagesResponse {
+  data: SearchMessagesResponseDataList;
+  page_info: ListMessageReactionsResponsePageInfo;
+}
 export interface UnpinMessageRequest {
   /** The message to unpin. */
   id: string;
@@ -575,8 +634,8 @@ export const createMessage: API.OperationMethod<
   CreateMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(195, __c6, 3) as any as S.Schema<CreateMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(227, __c7, 3) as any as S.Schema<CreateMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -593,8 +652,8 @@ export const deleteMessage: API.OperationMethod<
   DeleteMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DeleteMessageRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<DeleteMessageResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteMessageRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<DeleteMessageResponse>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -611,8 +670,8 @@ export const getMessage: API.OperationMethod<
   GetMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -631,8 +690,8 @@ export const listMessageReactions: API.PaginatedOperationMethod<
   ChatReaction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListMessageReactionsRequest>,
-    output: __S(387, __c12, 3) as any as S.Schema<ListMessageReactionsResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListMessageReactionsRequest>,
+    output: __S(419, __c13, 3) as any as S.Schema<ListMessageReactionsResponse>,
     errors: [],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -661,8 +720,8 @@ export const listMessages: API.PaginatedOperationMethod<
   ChatMessage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListMessagesRequest>,
-    output: __S(450, __c14, 2) as any as S.Schema<ListMessagesResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<ListMessagesRequest>,
+    output: __S(513, __c16, 1) as any as S.Schema<ListMessagesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -689,8 +748,8 @@ export const pinMessage: API.OperationMethod<
   PinMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<PinMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(544, __c17, 0) as any as S.Schema<PinMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -708,7 +767,7 @@ export const reactToMessage: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ReactToMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -716,6 +775,36 @@ export const reactToMessage: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ReactToMessage",
 }));
+
+export type SearchMessagesError = BadRequest | Forbidden | NotFound | WhopOpError;
+/** Search Messages Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`. */
+export const searchMessages: API.PaginatedOperationMethod<
+  SearchMessagesRequest,
+  SearchMessagesResponse,
+  SearchMessagesError,
+  WhopOpContext,
+  ChatMessage
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(65, __c2, 1) as any as S.Schema<SearchMessagesRequest>,
+    output: __S(513, __c16, 1) as any as S.Schema<SearchMessagesResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: WhopServiceErrors,
+    protocol: WhopProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "SearchMessages",
+    pagination: {
+      mode: "relay",
+      inputToken: "after",
+      outputToken: "page_info.end_cursor",
+      hasNextPage: "page_info.has_next_page",
+      items: "data",
+      pageSize: "first",
+    } as const,
+  }),
+  paginateRelay,
+) as any;
 
 export type UnpinMessageError = Forbidden | NotFound | Conflict | WhopOpError;
 /** Unpin Message Unpins a message in its channel. Requires the channel's pin permission. */
@@ -725,8 +814,8 @@ export const unpinMessage: API.OperationMethod<
   UnpinMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<UnpinMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(96, __c3, 0) as any as S.Schema<UnpinMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -743,8 +832,8 @@ export const unreactToMessage: API.OperationMethod<
   UnreactToMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<UnreactToMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(128, __c4, 0) as any as S.Schema<UnreactToMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -761,8 +850,8 @@ export const updateMessage: API.OperationMethod<
   UpdateMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<UpdateMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -779,8 +868,8 @@ export const voteOnMessage: API.OperationMethod<
   VoteOnMessageError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<VoteOnMessageRequest>,
-  output: __S(312, __c9, 24) as any as S.Schema<ChatMessage>,
+  input: __S(192, __c6, 0) as any as S.Schema<VoteOnMessageRequest>,
+  output: __S(344, __c10, 24) as any as S.Schema<ChatMessage>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -825,6 +914,33 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          account_id: S.optional(S.String.pipe(T.Query())),
+          experience_id: S.optional(S.String.pipe(T.Query())),
+          channel_id: S.optional(S.String.pipe(T.Query())),
+          author_user_id: S.optional(S.String.pipe(T.Query())),
+          mentioned_user_ids: S.optional(__S(338, __c10, 18).pipe(T.Query())),
+          content_types: S.optional(__S(64, __c2, 0).pipe(T.Query())),
+          pinned: S.optional(S.Boolean.pipe(T.Query())),
+          message_type: S.optional(S.String.pipe(T.Query())),
+          created_after: S.optional(S.String.pipe(T.Query())),
+          created_before: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/messages/search", code: 200 })),
+      ).annotate({ identifier: "SearchMessagesRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -835,7 +951,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UnpinMessageRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -849,21 +965,21 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UnreactToMessageRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          attachments: S.optional(__S(225, __c7, 1)),
+          attachments: S.optional(__S(257, __c8, 1)),
           content: S.optional(S.String),
-          gifs: S.optional(__S(289, __c9, 1)),
-          link_previews: S.optional(__S(226, __c7, 2)),
+          gifs: S.optional(__S(321, __c10, 1)),
+          link_previews: S.optional(__S(258, __c8, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/messages/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMessageRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -877,7 +993,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "VoteOnMessageRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -887,25 +1003,25 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CreateMessageRequestPollOptionsItem" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          options: __S(193, __c6, 1),
+          options: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "CreateMessageRequestPoll" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attachments: S.optional(__S(225, __c7, 1)),
+          attachments: S.optional(__S(257, __c8, 1)),
           auto_detect_links: S.optional(S.Boolean),
           channel_id: S.String,
           content: S.String,
           email_address: S.optional(S.String),
-          gifs: S.optional(__S(289, __c9, 1)),
+          gifs: S.optional(__S(321, __c10, 1)),
           id: S.optional(S.String),
-          link_previews: S.optional(__S(226, __c7, 2)),
-          poll: S.optional(__S(194, __c6, 2)),
+          link_previews: S.optional(__S(258, __c8, 2)),
+          poll: S.optional(__S(226, __c7, 2)),
           replying_to_message_id: S.optional(S.String),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -914,7 +1030,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateMessageRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -923,12 +1039,12 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "CreateMessageRequestAttachmentsItem" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
-    case 2:
       return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.Array(__S(288, __c9, 0));
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -943,20 +1059,20 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 2:
-      return S.Array(__S(257, __c8, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(258, __c8, 2),
+          badges: __S(290, __c9, 2),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(256, __c8, 0),
+          profile_picture: __S(288, __c9, 0),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -971,7 +1087,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateMessageRequestGifsItem" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -980,7 +1096,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "FileMultipartUrl" });
     case 3:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(__S(322, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -993,7 +1109,7 @@ function __c9(j: number): any {
           id: S.String,
           multipart_chunk_size: S.optional(S.NullOr(S.Number)),
           multipart_upload_id: S.optional(S.NullOr(S.String)),
-          multipart_upload_urls: S.optional(S.NullOr(__S(291, __c9, 3))),
+          multipart_upload_urls: S.optional(S.NullOr(__S(323, __c10, 3))),
           object: S.String,
           optimized_url: S.NullOr(S.String),
           removed_by_moderation: S.Boolean,
@@ -1008,7 +1124,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "File" });
     case 5:
-      return S.Array(__S(292, __c9, 4));
+      return S.Array(__S(324, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1020,7 +1136,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           display_name: S.NullOr(S.String),
-          profile_picture: S.NullOr(__S(292, __c9, 4)),
+          profile_picture: S.NullOr(__S(324, __c10, 4)),
         }),
       ).annotate({ identifier: "MessageCustomAuthor" });
     case 8:
@@ -1032,7 +1148,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "EmbedField" });
     case 9:
-      return S.Array(__S(296, __c9, 8));
+      return S.Array(__S(328, __c10, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -1045,7 +1161,7 @@ function __c9(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          icon: S.NullOr(__S(298, __c9, 10)),
+          icon: S.NullOr(__S(330, __c10, 10)),
           text: S.String,
         }),
       ).annotate({ identifier: "EmbedFooter" });
@@ -1054,17 +1170,17 @@ function __c9(j: number): any {
         S.Struct({
           color: S.NullOr(S.Number),
           description: S.NullOr(S.String),
-          fields: __S(297, __c9, 9),
-          footer: S.NullOr(__S(299, __c9, 11)),
-          image: S.NullOr(__S(298, __c9, 10)),
-          thumbnail: S.NullOr(__S(298, __c9, 10)),
+          fields: __S(329, __c10, 9),
+          footer: S.NullOr(__S(331, __c10, 11)),
+          image: S.NullOr(__S(330, __c10, 10)),
+          thumbnail: S.NullOr(__S(330, __c10, 10)),
           timestamp_at: S.NullOr(S.String),
           title: S.NullOr(S.String),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Embed" });
     case 13:
-      return S.Array(__S(300, __c9, 12));
+      return S.Array(__S(332, __c10, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -1089,7 +1205,7 @@ function __c9(j: number): any {
         S.Struct({
           description: S.NullOr(S.String),
           favicon_url: S.NullOr(S.String),
-          footer: S.NullOr(__S(303, __c9, 15)),
+          footer: S.NullOr(__S(335, __c10, 15)),
           image_url: S.NullOr(S.String),
           processing: S.Boolean,
           title: S.NullOr(S.String),
@@ -1097,7 +1213,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "MessageLinkPreview" });
     case 17:
-      return S.Array(__S(304, __c9, 16));
+      return S.Array(__S(336, __c10, 16));
     case 18:
       return S.Array(S.String);
     case 19:
@@ -1110,11 +1226,11 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ChatMessagePollOption" });
     case 20:
-      return S.Array(__S(307, __c9, 19));
+      return S.Array(__S(339, __c10, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          options: __S(308, __c9, 20),
+          options: __S(340, __c10, 20),
         }),
       ).annotate({ identifier: "ChatMessagePoll" });
     case 22:
@@ -1128,33 +1244,34 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "MessageReactionCount" });
     case 23:
-      return S.Array(__S(310, __c9, 22));
+      return S.Array(__S(342, __c10, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          attachments: __S(293, __c9, 5),
-          author: S.NullOr(__S(259, __c8, 3)),
+          attachments: __S(325, __c10, 5),
+          author: S.NullOr(__S(291, __c9, 3)),
           author_is_team_member: S.Boolean,
           author_user_id: S.NullOr(S.String),
-          automation: S.NullOr(__S(294, __c9, 6)),
+          automation: S.NullOr(__S(326, __c10, 6)),
           channel_id: S.String,
           content: S.NullOr(S.String),
           created_at: S.String,
-          custom_author: S.NullOr(__S(295, __c9, 7)),
+          custom_author: S.NullOr(__S(327, __c10, 7)),
           deleted_at: S.NullOr(S.String),
           edited: S.Boolean,
-          embeds: __S(301, __c9, 13),
-          external_message: S.NullOr(__S(302, __c9, 14)),
-          gifs: __S(289, __c9, 1),
+          embeds: __S(333, __c10, 13),
+          external_message: S.NullOr(__S(334, __c10, 14)),
+          gifs: __S(321, __c10, 1),
           id: S.String,
-          link_previews: __S(305, __c9, 17),
-          mentioned_user_ids: __S(306, __c9, 18),
+          link_previews: __S(337, __c10, 17),
+          mentioned_user_ids: __S(338, __c10, 18),
           message_type: S.String,
           pinned: S.Boolean,
           plain_content: S.NullOr(S.String),
-          poll: S.NullOr(__S(309, __c9, 21)),
-          reaction_counts: __S(311, __c9, 23),
-          replying_to_message: S.optional(S.NullOr(__S(312, __c9, 24))),
+          poll: S.NullOr(__S(341, __c10, 21)),
+          reaction_counts: __S(343, __c10, 23),
+          reply_count: S.Number,
+          replying_to_message: S.optional(S.NullOr(__S(344, __c10, 24))),
           replying_to_message_id: S.NullOr(S.String),
           replying_to_user_id: S.NullOr(S.String),
           updated_at: S.String,
@@ -1163,7 +1280,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ChatMessage" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1175,7 +1292,7 @@ function __c10(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteMessageResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1186,7 +1303,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetMessageRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1204,22 +1321,22 @@ function __c12(j: number): any {
         S.Struct({
           created_at: S.String,
           emoji: S.String,
-          user: __S(259, __c8, 3),
+          user: __S(291, __c9, 3),
           user_id: S.String,
         }),
       ).annotate({ identifier: "ChatReaction" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(386, __c12, 2),
-          page_info: __S(416, __c13, 0),
+          data: __S(418, __c13, 2),
+          page_info: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "ListMessageReactionsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1232,7 +1349,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListMessageReactionsResponsePageInfo" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1257,18 +1374,22 @@ function __c14(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/messages", code: 200 })),
       ).annotate({ identifier: "ListMessagesRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(344, __c10, 24));
     case 1:
-      return S.Array(__S(312, __c9, 24));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(449, __c14, 1),
-          page_info: __S(416, __c13, 0),
+          data: __S(512, __c16, 0),
+          page_info: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "ListMessagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

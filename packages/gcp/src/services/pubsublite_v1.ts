@@ -114,10 +114,10 @@ export interface Cursor {
 }
 /** Request for CommitCursor. */
 export interface CommitCursorRequest {
-  /** The new value for the committed cursor. */
-  cursor?: Cursor | undefined;
   /** The partition for which to update the cursor. Partitions are zero indexed, so `partition` must be in the range [0, topic.num_partitions). */
   partition?: string | undefined;
+  /** The new value for the committed cursor. */
+  cursor?: Cursor | undefined;
 }
 export interface CommitCursorCursorProjectsLocationsSubscriptionsRequest extends CommitCursorRequest {
   /** The subscription for which to update the cursor. */
@@ -141,12 +141,12 @@ export interface ComputeHeadCursorResponse {
 }
 /** Compute statistics about a range of messages in a given topic and partition. */
 export interface ComputeMessageStatsRequest {
-  /** Required. The partition for which we should compute message stats. */
-  partition?: string | undefined;
   /** The exclusive end of the range. The range is empty if end_cursor <= start_cursor. Specifying a start_cursor before the first message and an end_cursor after the last message will retrieve all messages. */
   endCursor?: Cursor | undefined;
   /** The inclusive start of the range. */
   startCursor?: Cursor | undefined;
+  /** Required. The partition for which we should compute message stats. */
+  partition?: string | undefined;
 }
 export interface ComputeMessageStatsTopicStatsProjectsLocationsTopicsRequest extends ComputeMessageStatsRequest {
   /** Required. The topic for which we should compute message stats. */
@@ -154,21 +154,21 @@ export interface ComputeMessageStatsTopicStatsProjectsLocationsTopicsRequest ext
 }
 /** Response containing stats for messages in the requested topic and partition. */
 export interface ComputeMessageStatsResponse {
-  /** The minimum event timestamp across these messages. For the purposes of this computation, if a message does not have an event time, we use the publish time. The timestamp will be unset if there are no messages. */
-  minimumEventTime?: string | undefined;
+  /** The number of quota bytes accounted to these messages. */
+  messageBytes?: string | undefined;
   /** The minimum publish timestamp across these messages. Note that publish timestamps within a partition are not guaranteed to be non-decreasing. The timestamp will be unset if there are no messages. */
   minimumPublishTime?: string | undefined;
   /** The count of messages. */
   messageCount?: string | undefined;
-  /** The number of quota bytes accounted to these messages. */
-  messageBytes?: string | undefined;
+  /** The minimum event timestamp across these messages. For the purposes of this computation, if a message does not have an event time, we use the publish time. The timestamp will be unset if there are no messages. */
+  minimumEventTime?: string | undefined;
 }
 /** A target publish or event time. Can be used for seeking to or retrieving the corresponding cursor. */
 export interface TimeTarget {
-  /** Request the cursor of the first message with publish time greater than or equal to `publish_time`. All messages thereafter are guaranteed to have publish times >= `publish_time`. */
-  publishTime?: string | undefined;
   /** Request the cursor of the first message with event time greater than or equal to `event_time`. If messages are missing an event time, the publish time is used as a fallback. As event times are user supplied, subsequent messages may have event times less than `event_time` and should be filtered by the client, if necessary. */
   eventTime?: string | undefined;
+  /** Request the cursor of the first message with publish time greater than or equal to `publish_time`. All messages thereafter are guaranteed to have publish times >= `publish_time`. */
+  publishTime?: string | undefined;
 }
 /** Compute the corresponding cursor for a publish or event time in a topic partition. */
 export interface ComputeTimeCursorRequest {
@@ -199,34 +199,6 @@ export interface CreateAdminProjectsLocationsReservationsRequest extends Reserva
   /** Required. The ID to use for the reservation, which will become the final component of the reservation's name. This value is structured like: `my-reservation-name`. */
   reservationId?: string | undefined;
 }
-export type ExportConfigDesiredStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "PAUSED"
-  | "PERMISSION_DENIED"
-  | "NOT_FOUND";
-/** Configuration for exporting to a Pub/Sub topic. */
-export interface PubSubConfig {
-  /** The name of the Pub/Sub topic. Structured like: projects/{project_number}/topics/{topic_id}. The topic may be changed. */
-  topic?: string | undefined;
-}
-export type ExportConfigCurrentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "PAUSED"
-  | "PERMISSION_DENIED"
-  | "NOT_FOUND";
-/** Configuration for a Pub/Sub Lite subscription that writes messages to a destination. User subscriber clients must not connect to this subscription. */
-export interface ExportConfig {
-  /** Optional. The name of an optional Pub/Sub Lite topic to publish messages that can not be exported to the destination. For example, the message can not be published to the Pub/Sub service because it does not satisfy the constraints documented at https://cloud.google.com/pubsub/docs/publisher. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id}. Must be within the same project and location as the subscription. The topic may be changed or removed. */
-  deadLetterTopic?: string | undefined;
-  /** The desired state of this export. Setting this to values other than `ACTIVE` and `PAUSED` will result in an error. */
-  desiredState?: ExportConfigDesiredStateEnum | (string & {}) | undefined;
-  /** Messages are automatically written from the Pub/Sub Lite topic associated with this subscription to a Pub/Sub topic. */
-  pubsubConfig?: PubSubConfig | undefined;
-  /** Output only. The current state of the export, which may be different to the desired state due to errors. This field is output only. */
-  currentState?: ExportConfigCurrentStateEnum | (string & {}) | undefined;
-}
 export type DeliveryConfigDeliveryRequirementEnum =
   | "DELIVERY_REQUIREMENT_UNSPECIFIED"
   | "DELIVER_IMMEDIATELY"
@@ -236,69 +208,97 @@ export interface DeliveryConfig {
   /** The DeliveryRequirement for this subscription. */
   deliveryRequirement?: DeliveryConfigDeliveryRequirementEnum | (string & {}) | undefined;
 }
+/** Configuration for exporting to a Pub/Sub topic. */
+export interface PubSubConfig {
+  /** The name of the Pub/Sub topic. Structured like: projects/{project_number}/topics/{topic_id}. The topic may be changed. */
+  topic?: string | undefined;
+}
+export type ExportConfigDesiredStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "PAUSED"
+  | "PERMISSION_DENIED"
+  | "NOT_FOUND";
+export type ExportConfigCurrentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "PAUSED"
+  | "PERMISSION_DENIED"
+  | "NOT_FOUND";
+/** Configuration for a Pub/Sub Lite subscription that writes messages to a destination. User subscriber clients must not connect to this subscription. */
+export interface ExportConfig {
+  /** Messages are automatically written from the Pub/Sub Lite topic associated with this subscription to a Pub/Sub topic. */
+  pubsubConfig?: PubSubConfig | undefined;
+  /** Optional. The name of an optional Pub/Sub Lite topic to publish messages that can not be exported to the destination. For example, the message can not be published to the Pub/Sub service because it does not satisfy the constraints documented at https://cloud.google.com/pubsub/docs/publisher. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id}. Must be within the same project and location as the subscription. The topic may be changed or removed. */
+  deadLetterTopic?: string | undefined;
+  /** The desired state of this export. Setting this to values other than `ACTIVE` and `PAUSED` will result in an error. */
+  desiredState?: ExportConfigDesiredStateEnum | (string & {}) | undefined;
+  /** Output only. The current state of the export, which may be different to the desired state due to errors. This field is output only. */
+  currentState?: ExportConfigCurrentStateEnum | (string & {}) | undefined;
+}
 /** Metadata about a subscription resource. */
 export interface Subscription {
-  /** The name of the subscription. Structured like: projects/{project_number}/locations/{location}/subscriptions/{subscription_id} */
-  name?: string | undefined;
-  /** The name of the topic this subscription is attached to. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
-  topic?: string | undefined;
-  /** If present, messages are automatically written from the Pub/Sub Lite topic associated with this subscription to a destination. */
-  exportConfig?: ExportConfig | undefined;
   /** The settings for this subscription's message delivery. */
   deliveryConfig?: DeliveryConfig | undefined;
+  /** The name of the topic this subscription is attached to. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
+  topic?: string | undefined;
+  /** The name of the subscription. Structured like: projects/{project_number}/locations/{location}/subscriptions/{subscription_id} */
+  name?: string | undefined;
+  /** If present, messages are automatically written from the Pub/Sub Lite topic associated with this subscription to a destination. */
+  exportConfig?: ExportConfig | undefined;
 }
 export interface CreateAdminProjectsLocationsSubscriptionsRequest extends Subscription {
+  /** Required. The ID to use for the subscription, which will become the final component of the subscription's name. This value is structured like: `my-sub-name`. */
+  subscriptionId?: string | undefined;
   /** If true, the newly created subscription will only receive messages published after the subscription was created. Otherwise, the entire message backlog will be received on the subscription. Defaults to false. */
   skipBacklog?: boolean | undefined;
   /** Required. The parent location in which to create the subscription. Structured like `projects/{project_number}/locations/{location}`. */
   parent: string;
-  /** Required. The ID to use for the subscription, which will become the final component of the subscription's name. This value is structured like: `my-sub-name`. */
-  subscriptionId?: string | undefined;
+}
+/** The settings for a topic's message retention. */
+export interface RetentionConfig {
+  /** The provisioned storage, in bytes, per partition. If the number of bytes stored in any of the topic's partitions grows beyond this value, older messages will be dropped to make room for newer ones, regardless of the value of `period`. */
+  perPartitionBytes?: string | undefined;
+  /** How long a published message is retained. If unset, messages will be retained as long as the bytes retained for each partition is below `per_partition_bytes`. */
+  period?: string | undefined;
 }
 /** The throughput capacity configuration for each partition. */
 export interface Capacity {
-  /** Subscribe throughput capacity per partition in MiB/s. Must be >= 4 and <= 32. */
-  subscribeMibPerSec?: number | undefined;
   /** Publish throughput capacity per partition in MiB/s. Must be >= 4 and <= 16. */
   publishMibPerSec?: number | undefined;
+  /** Subscribe throughput capacity per partition in MiB/s. Must be >= 4 and <= 32. */
+  subscribeMibPerSec?: number | undefined;
 }
 /** The settings for a topic's partitions. */
 export interface PartitionConfig {
+  /** The number of partitions in the topic. Must be at least 1. Once a topic has been created the number of partitions can be increased but not decreased. Message ordering is not guaranteed across a topic resize. For more information see https://cloud.google.com/pubsub/lite/docs/topics#scaling_capacity */
+  count?: string | undefined;
   /** DEPRECATED: Use capacity instead which can express a superset of configurations. Every partition in the topic is allocated throughput equivalent to `scale` times the standard partition throughput (4 MiB/s). This is also reflected in the cost of this topic; a topic with `scale` of 2 and count of 10 is charged for 20 partitions. This value must be in the range [1,4]. */
   scale?: number | undefined;
   /** The capacity configuration. */
   capacity?: Capacity | undefined;
-  /** The number of partitions in the topic. Must be at least 1. Once a topic has been created the number of partitions can be increased but not decreased. Message ordering is not guaranteed across a topic resize. For more information see https://cloud.google.com/pubsub/lite/docs/topics#scaling_capacity */
-  count?: string | undefined;
 }
 /** The settings for this topic's Reservation usage. */
 export interface ReservationConfig {
   /** The Reservation to use for this topic's throughput capacity. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
   throughputReservation?: string | undefined;
 }
-/** The settings for a topic's message retention. */
-export interface RetentionConfig {
-  /** How long a published message is retained. If unset, messages will be retained as long as the bytes retained for each partition is below `per_partition_bytes`. */
-  period?: string | undefined;
-  /** The provisioned storage, in bytes, per partition. If the number of bytes stored in any of the topic's partitions grows beyond this value, older messages will be dropped to make room for newer ones, regardless of the value of `period`. */
-  perPartitionBytes?: string | undefined;
-}
 /** Metadata about a topic resource. */
 export interface Topic {
-  /** The settings for this topic's partitions. */
-  partitionConfig?: PartitionConfig | undefined;
-  /** The name of the topic. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
-  name?: string | undefined;
-  /** The settings for this topic's Reservation usage. */
-  reservationConfig?: ReservationConfig | undefined;
   /** The settings for this topic's message retention. */
   retentionConfig?: RetentionConfig | undefined;
+  /** The name of the topic. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
+  name?: string | undefined;
+  /** The settings for this topic's partitions. */
+  partitionConfig?: PartitionConfig | undefined;
+  /** The settings for this topic's Reservation usage. */
+  reservationConfig?: ReservationConfig | undefined;
 }
 export interface CreateAdminProjectsLocationsTopicsRequest extends Topic {
-  /** Required. The parent location in which to create the topic. Structured like `projects/{project_number}/locations/{location}`. */
-  parent: string;
   /** Required. The ID to use for the topic, which will become the final component of the topic's name. This value is structured like: `my-topic-name`. */
   topicId?: string | undefined;
+  /** Required. The parent location in which to create the topic. Structured like `projects/{project_number}/locations/{location}`. */
+  parent: string;
 }
 export interface DeleteAdminProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
@@ -324,25 +324,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
 }
 export interface GetAdminProjectsLocationsReservationsRequest {
   /** Required. The name of the reservation whose configuration to return. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
@@ -366,51 +366,51 @@ export interface TopicPartitions {
   partitionCount?: string | undefined;
 }
 export interface ListAdminProjectsLocationsOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
 }
-export type StringList = Array<string>;
 export type OperationList = Array<Operation>;
+export type StringList = Array<string>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListAdminProjectsLocationsReservationsRequest {
-  /** Required. The parent whose reservations are to be listed. Structured like `projects/{project_number}/locations/{location}`. */
-  parent: string;
-  /** A page token, received from a previous `ListReservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReservations` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** The maximum number of reservations to return. The service may return fewer than this value. If unset or zero, all reservations for the parent will be returned. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListReservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReservations` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent whose reservations are to be listed. Structured like `projects/{project_number}/locations/{location}`. */
+  parent: string;
 }
 export type ReservationList = Array<Reservation>;
 /** Response for ListReservations. */
 export interface ListReservationsResponse {
-  /** The list of reservation in the requested parent. The order of the reservations is unspecified. */
-  reservations?: ReservationList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page of results. If this field is omitted, there are no more results. */
   nextPageToken?: string | undefined;
+  /** The list of reservation in the requested parent. The order of the reservations is unspecified. */
+  reservations?: ReservationList | undefined;
 }
 export interface ListAdminProjectsLocationsReservationsTopicsRequest {
+  /** Required. The name of the reservation whose topics to list. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
+  name: string;
   /** A page token, received from a previous `ListReservationTopics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReservationTopics` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of topics to return. The service may return fewer than this value. If unset or zero, all topics for the given reservation will be returned. */
   pageSize?: number | undefined;
-  /** Required. The name of the reservation whose topics to list. Structured like: projects/{project_number}/locations/{location}/reservations/{reservation_id} */
-  name: string;
 }
 /** Response for ListReservationTopics. */
 export interface ListReservationTopicsResponse {
@@ -438,26 +438,26 @@ export interface ListSubscriptionsResponse {
 export interface ListAdminProjectsLocationsTopicsRequest {
   /** The maximum number of topics to return. The service may return fewer than this value. If unset or zero, all topics for the parent will be returned. */
   pageSize?: number | undefined;
-  /** A page token, received from a previous `ListTopics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopics` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent whose topics are to be listed. Structured like `projects/{project_number}/locations/{location}`. */
   parent: string;
+  /** A page token, received from a previous `ListTopics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopics` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type TopicList = Array<Topic>;
 /** Response for ListTopics. */
 export interface ListTopicsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page of results. If this field is omitted, there are no more results. */
-  nextPageToken?: string | undefined;
   /** The list of topic in the requested parent. The order of the topics is unspecified. */
   topics?: TopicList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page of results. If this field is omitted, there are no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAdminProjectsLocationsTopicsSubscriptionsRequest {
-  /** A page token, received from a previous `ListTopicSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopicSubscriptions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The name of the topic whose subscriptions to list. */
-  name: string;
   /** The maximum number of subscriptions to return. The service may return fewer than this value. If unset or zero, all subscriptions for the given topic will be returned. */
   pageSize?: number | undefined;
+  /** Required. The name of the topic whose subscriptions to list. */
+  name: string;
+  /** A page token, received from a previous `ListTopicSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopicSubscriptions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response for ListTopicSubscriptions. */
 export interface ListTopicSubscriptionsResponse {
@@ -467,19 +467,19 @@ export interface ListTopicSubscriptionsResponse {
   subscriptions?: StringList | undefined;
 }
 export interface ListCursorProjectsLocationsSubscriptionsCursorsRequest {
-  /** A page token, received from a previous `ListPartitionCursors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPartitionCursors` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** The maximum number of cursors to return. The service may return fewer than this value. If unset or zero, all cursors for the parent will be returned. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListPartitionCursors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPartitionCursors` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The subscription for which to retrieve cursors. Structured like `projects/{project_number}/locations/{location}/subscriptions/{subscription_id}`. */
   parent: string;
 }
 /** A pair of a Cursor and the partition it is for. */
 export interface PartitionCursor {
-  /** The partition this is for. */
-  partition?: string | undefined;
   /** The value of the cursor. */
   cursor?: Cursor | undefined;
+  /** The partition this is for. */
+  partition?: string | undefined;
 }
 export type PartitionCursorList = Array<PartitionCursor>;
 /** Response for ListPartitionCursors */
@@ -499,16 +499,16 @@ export interface PatchAdminProjectsLocationsSubscriptionsRequest extends Omit<
   Subscription,
   "name"
 > {
-  /** Required. A mask specifying the subscription fields to change. */
-  updateMask?: string | undefined;
   /** The name of the subscription. Structured like: projects/{project_number}/locations/{location}/subscriptions/{subscription_id} */
   name: string;
+  /** Required. A mask specifying the subscription fields to change. */
+  updateMask?: string | undefined;
 }
 export interface PatchAdminProjectsLocationsTopicsRequest extends Omit<Topic, "name"> {
-  /** The name of the topic. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
-  name: string;
   /** Required. A mask specifying the topic fields to change. */
   updateMask?: string | undefined;
+  /** The name of the topic. Structured like: projects/{project_number}/locations/{location}/topics/{topic_id} */
+  name: string;
 }
 export type SeekSubscriptionRequestNamedTargetEnum = "NAMED_TARGET_UNSPECIFIED" | "TAIL" | "HEAD";
 /** Request for SeekSubscription. */
@@ -1189,9 +1189,9 @@ function __c2(j: number): any {
         S.Extend(
           __S(27, __c3, 3),
           S.Struct({
+            subscriptionId: S.optional(S.String.pipe(T.Query())),
             skipBacklog: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            subscriptionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1208,31 +1208,31 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          topic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PubSubConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          deadLetterTopic: S.optional(S.String),
-          desiredState: S.optional(S.String),
-          pubsubConfig: S.optional(__S(24, __c3, 0)),
-          currentState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           deliveryRequirement: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeliveryConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          topic: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PubSubConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          pubsubConfig: S.optional(__S(25, __c3, 1)),
+          deadLetterTopic: S.optional(S.String),
+          desiredState: S.optional(S.String),
+          currentState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExportConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          deliveryConfig: S.optional(__S(24, __c3, 0)),
           topic: S.optional(S.String),
-          exportConfig: S.optional(__S(25, __c3, 1)),
-          deliveryConfig: S.optional(__S(26, __c3, 2)),
+          name: S.optional(S.String),
+          exportConfig: S.optional(__S(26, __c3, 2)),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -1244,8 +1244,8 @@ function __c4(j: number): any {
         S.Extend(
           __S(44, __c5, 4),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             topicId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1262,38 +1262,38 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscribeMibPerSec: S.optional(S.Number),
-          publishMibPerSec: S.optional(S.Number),
+          perPartitionBytes: S.optional(S.String),
+          period: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Capacity" });
+      ).annotate({ identifier: "RetentionConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scale: S.optional(S.Number),
-          capacity: S.optional(__S(40, __c5, 0)),
+          publishMibPerSec: S.optional(S.Number),
+          subscribeMibPerSec: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Capacity" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           count: S.optional(S.String),
+          scale: S.optional(S.Number),
+          capacity: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "PartitionConfig" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           throughputReservation: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReservationConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          period: S.optional(S.String),
-          perPartitionBytes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RetentionConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          partitionConfig: S.optional(__S(41, __c5, 1)),
+          retentionConfig: S.optional(__S(40, __c5, 0)),
           name: S.optional(S.String),
-          reservationConfig: S.optional(__S(42, __c5, 2)),
-          retentionConfig: S.optional(__S(43, __c5, 3)),
+          partitionConfig: S.optional(__S(42, __c5, 2)),
+          reservationConfig: S.optional(__S(43, __c5, 3)),
         }),
       ).annotate({ identifier: "Topic" });
   }
@@ -1387,19 +1387,19 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          details: S.optional(__S(89, __c11, 1)),
           message: S.optional(S.String),
+          details: S.optional(__S(89, __c11, 1)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(88, __c11, 0)),
           name: S.optional(S.String),
+          error: S.optional(__S(90, __c11, 2)),
+          response: S.optional(__S(88, __c11, 0)),
           done: S.optional(S.Boolean),
           metadata: S.optional(__S(88, __c11, 0)),
-          error: S.optional(__S(90, __c11, 2)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1479,10 +1479,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1497,9 +1497,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(136, __c17, 0)),
           operations: S.optional(__S(129, __c16, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1515,9 +1515,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1531,8 +1531,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reservations: S.optional(__S(145, __c18, 1)),
           nextPageToken: S.optional(S.String),
+          reservations: S.optional(__S(145, __c18, 1)),
         }),
       ).annotate({ identifier: "ListReservationsResponse" });
   }
@@ -1542,9 +1542,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1595,8 +1595,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1610,8 +1610,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           topics: S.optional(__S(169, __c21, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTopicsResponse" });
   }
@@ -1621,9 +1621,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1646,8 +1646,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1660,8 +1660,8 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          partition: S.optional(S.String),
           cursor: S.optional(__S(248, __c31, 0)),
+          partition: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartitionCursor" });
     case 2:
@@ -1702,8 +1702,8 @@ function __c25(j: number): any {
         S.Extend(
           __S(27, __c3, 3),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1722,8 +1722,8 @@ function __c26(j: number): any {
         S.Extend(
           __S(44, __c5, 4),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1789,8 +1789,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cursor: S.optional(__S(248, __c31, 0)),
           partition: S.optional(S.String),
+          cursor: S.optional(__S(248, __c31, 0)),
         }),
       ).annotate({ identifier: "CommitCursorRequest" });
     case 1:
@@ -1856,9 +1856,9 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          partition: S.optional(S.String),
           endCursor: S.optional(__S(248, __c31, 0)),
           startCursor: S.optional(__S(248, __c31, 0)),
+          partition: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputeMessageStatsRequest" });
     case 1:
@@ -1879,10 +1879,10 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minimumEventTime: S.optional(S.String),
+          messageBytes: S.optional(S.String),
           minimumPublishTime: S.optional(S.String),
           messageCount: S.optional(S.String),
-          messageBytes: S.optional(S.String),
+          minimumEventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputeMessageStatsResponse" });
   }
@@ -1924,8 +1924,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publishTime: S.optional(S.String),
           eventTime: S.optional(S.String),
+          publishTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeTarget" });
   }

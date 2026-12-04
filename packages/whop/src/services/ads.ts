@@ -360,7 +360,7 @@ export interface Ad {
   unique_clicks: number;
   /** When the ad was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
-  /** The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there. */
+  /** The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there. */
   url: string | null;
   /** Query parameters appended to `url`, keyed by name. Whop's click-attribution parameters are reserved. */
   url_parameters: unknown;
@@ -898,7 +898,7 @@ export const listAds: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseAdError = Conflict | WhopOpError;
-/** Pause an Ad Pauses an active ad. */
+/** Pause an Ad Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused. */
 export const pauseAd: API.OperationMethod<PauseAdRequest, Ad, PauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(32, __c2, 0) as any as S.Schema<PauseAdRequest>,
@@ -930,7 +930,7 @@ export const reportAdIssues: API.OperationMethod<
 }));
 
 export type UnpauseAdError = Conflict | WhopOpError;
-/** Unpause an Ad Resumes a paused ad. */
+/** Unpause an Ad Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAd: API.OperationMethod<UnpauseAdRequest, Ad, UnpauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(64, __c4, 0) as any as S.Schema<UnpauseAdRequest>,

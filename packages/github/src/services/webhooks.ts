@@ -44110,11 +44110,11 @@ export interface SecretScanningLocationCommit {
   start_column: number;
   /** The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII */
   end_column: number;
-  /** SHA-1 hash ID of the associated blob */
+  /** Object ID of the associated blob */
   blob_sha: string;
   /** The API URL to get the associated blob resource */
   blob_url: string;
-  /** SHA-1 hash ID of the associated commit */
+  /** Object ID of the associated commit */
   commit_sha: string;
   /** The API URL to get the associated commit resource */
   commit_url: string;
@@ -44133,11 +44133,11 @@ export interface SecretScanningLocationWikiCommit {
   start_column: number;
   /** The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII. */
   end_column: number;
-  /** SHA-1 hash ID of the associated blob */
+  /** Object ID of the associated blob */
   blob_sha: string;
   /** The GitHub URL to get the associated wiki page */
   page_url: string;
-  /** SHA-1 hash ID of the associated commit */
+  /** Object ID of the associated commit */
   commit_sha: string;
   /** The GitHub URL to get the associated wiki commit */
   commit_url: string;

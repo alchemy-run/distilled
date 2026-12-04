@@ -37,7 +37,7 @@ export type RealtimeCohortsJoinStateEnum =
   | "refused"
   | "failed";
 export interface RealtimeCohortsJoinState {
-  /** Where this project stands in joining the realtime cohorts beta. `serving`: the project has realtime cohorts. `setting_up`: a join is in progress. `available`: a POST to `join` starts one. `not_open`: this region takes no new projects. `refused`: the project cannot join by itself, and support can turn realtime cohorts on for it. `failed`: the last join did not finish, and a join an hour later tries again. * `serving` - Serving * `setting_up` - Setting up * `available` - Available * `not_open` - Not open * `refused` - Refused * `failed` - Failed */
+  /** Where this project stands in joining the real-time cohorts beta. `serving`: the project has real-time cohorts. `setting_up`: a join is in progress. `available`: a POST to `join` starts one. `not_open`: this region takes no new projects. `refused`: the project cannot join by itself, and support can turn real-time cohorts on for it. `failed`: the last join did not finish, and a join an hour later tries again. * `serving` - Serving * `setting_up` - Setting up * `available` - Available * `not_open` - Not open * `refused` - Refused * `failed` - Failed */
   state: RealtimeCohortsJoinStateEnum;
 }
 export interface GetRealtimeCohortsJoinRequest {
@@ -45,7 +45,7 @@ export interface GetRealtimeCohortsJoinRequest {
   project_id: string;
 }
 export type CreateRealtimeCohortsJoinError = PosthogOpError;
-/** Join the realtime cohorts beta for this project when it can join by itself, and return where it stands. A repeated call starts nothing more. */
+/** Join the real-time cohorts beta for this project when it can join by itself, and return where it stands. A repeated call starts nothing more. */
 export const createRealtimeCohortsJoin: API.OperationMethod<
   CreateRealtimeCohortsJoinRequest,
   RealtimeCohortsJoinState,
@@ -63,7 +63,7 @@ export const createRealtimeCohortsJoin: API.OperationMethod<
 }));
 
 export type GetRealtimeCohortsJoinError = PosthogOpError;
-/** Where this project stands in joining the realtime cohorts beta. */
+/** Where this project stands in joining the real-time cohorts beta. */
 export const getRealtimeCohortsJoin: API.OperationMethod<
   GetRealtimeCohortsJoinRequest,
   RealtimeCohortsJoinState,

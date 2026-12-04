@@ -2132,12 +2132,14 @@ export type ListHookResultsTargetType =
   | "CLOUD_CONTROL"
   | (string & {});
 export type HookResultId = string;
+export type HookCategory = "MANAGED" | "CUSTOM" | (string & {});
 export interface ListHookResultsInput {
   TargetType?: ListHookResultsTargetType | undefined;
   TargetId?: string | undefined;
   TypeArn?: string | undefined;
   Status?: HookStatus | undefined;
   NextToken?: string | undefined;
+  HookCategory?: HookCategory | undefined;
 }
 export interface HookResultSummary {
   HookResultId?: string | undefined;
@@ -2153,6 +2155,7 @@ export interface HookResultSummary {
   TargetId?: string | undefined;
   TypeArn?: string | undefined;
   HookExecutionTarget?: string | undefined;
+  HookCategory?: HookCategory | undefined;
 }
 export type HookResultSummaries = HookResultSummary[];
 export interface ListHookResultsOutput {
@@ -2551,7 +2554,13 @@ export interface ListTypeRegistrationsOutput {
   RegistrationTokenList?: string[] | undefined;
   NextToken?: string | undefined;
 }
-export type Category = "REGISTERED" | "ACTIVATED" | "THIRD_PARTY" | "AWS_TYPES" | (string & {});
+export type Category =
+  | "REGISTERED"
+  | "ACTIVATED"
+  | "THIRD_PARTY"
+  | "AWS_TYPES"
+  | "AWS_MANAGED"
+  | (string & {});
 export type TypeNamePrefix = string;
 export interface TypeFilters {
   Category?: Category | undefined;
@@ -4535,6 +4544,15 @@ export type ListHookResultsError = HookResultNotFoundException | CommonErrors;
  *
  * - `TargetId` and `TargetType`: Returns summaries for a specific
  * Hook invocation target.
+ *
+ * - `HookCategory` only: Returns summaries for the specified category.
+ *
+ * - `HookCategory`, `TargetId`, and `TargetType` set to
+ * `CHANGE_SET`: Returns summaries for the specified category and change
+ * set.
+ *
+ * A response can contain no results and a `NextToken`. Continue calling with
+ * `NextToken` until no token is returned.
  */
 export const listHookResults: API.OperationMethod<
   ListHookResultsInput & RegionInput,
@@ -8231,6 +8249,7 @@ function __c106(j: number): any {
           TypeArn: S.optional(S.String),
           Status: S.optional(S.String),
           NextToken: S.optional(S.String),
+          HookCategory: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListHookResultsInput" });
     case 1:
@@ -8249,6 +8268,7 @@ function __c106(j: number): any {
           TargetId: S.optional(S.String),
           TypeArn: S.optional(S.String),
           HookExecutionTarget: S.optional(S.String),
+          HookCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "HookResultSummary" });
     case 2:

@@ -663,6 +663,7 @@ export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
   info?: unknown | undefined;
   createdAt: string;
+  name?: string | undefined;
   recipient: string;
 }
 export type IMerchantStringSettlementAddressesRecipientAddressesList =
@@ -774,6 +775,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"
@@ -859,6 +861,7 @@ export type PaymentProcessor =
   | "mock"
   | "shift4"
   | "greenlight"
+  | "netevia"
   | "nmi_direct"
   | "mvb"
   | "fifththird"
@@ -897,6 +900,7 @@ export interface GreenlightMerchantArgs {
   securityKey: string;
   mid: string;
 }
+export type NeteviaMerchantArgs = GreenlightMerchantArgs;
 export interface NuveiV1MerchantArgs {
   merchantId: string;
   merchantSiteId: string;
@@ -1335,6 +1339,7 @@ export interface CardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   enforce3DSWhenProtectionExempt: boolean;
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
+  neteviaMerchantArgs?: GreenlightMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
@@ -1458,7 +1463,7 @@ export interface TierSettings {
   enabled: boolean;
 }
 /** Crypto pay-in providers, ordered by the merchant in edit settings (mirrors `CryptoPayoutProvider`). The first provider in the ordered list that supports a chosen chain/token services the payment. */
-export type CryptoPayinProvider = "glide" | "relay" | "flashnet";
+export type CryptoPayinProvider = "glide" | "relay" | "flashnet" | "solana_direct";
 export type CryptoPayInSettingsCryptoPayinProvidersList = Array<CryptoPayinProvider>;
 export interface CryptoPayInSettings {
   stables: TierSettings;
@@ -1477,6 +1482,7 @@ export interface CryptoPayInSettings {
   fixedFee?: Cents | undefined;
   enableStableDepositAddresses?: boolean | undefined;
   inlineCheckout?: boolean | undefined;
+  directSolanaUsdcEnabled?: boolean | undefined;
   /** Cap on the number of simultaneously-active customer pay-in passive deposit addresses for this merchant. Undefined = no cap. Paused addresses don't count against the cap. */
   maxActivePassiveAddresses?: number | undefined;
 }
@@ -1668,6 +1674,8 @@ export interface RainCompanyCardsSettings {
   pendingTopUps?: RainCompanyCardsSettingsPendingTopUpsList | undefined;
   processedSpendTxnIds?: RainCompanyCardsSettingsProcessedSpendTxnIdsList | undefined;
   livenessInquiries?: RainCompanyCardsSettingsLivenessInquiriesList | undefined;
+  /** Overrides the global CoinflowSpendRewardsRateBps for this merchant. */
+  rewardsRateBps?: number | undefined;
 }
 export type PayPalProcessor = "mock" | "paypal";
 export interface PayPalSettings {
@@ -1742,10 +1750,12 @@ export interface VerisoulSettings {
   enabled: boolean;
   riskThresholds: VerisoulRiskThresholds;
 }
-/** Per-merchant chargeback-fight enrollment. This is the only per-merchant dimension of the `shouldFight` flag: when `enabled` is false (or the settings are absent) `shouldFight` is always false for that merchant. The actual match rules (processor + protection decision) live in the global {@link ChargebackFightRuleset }, configured by ops on the Chargeback Ops page. */
-export interface ChargebackFightSettings {
-  /** Master enrollment switch. When false, shouldFight is always false. */
+export interface ChargebackFightVendorSettings {
   enabled: boolean;
+}
+export interface ChargebackFightSettings {
+  enabled: boolean;
+  justt?: ChargebackFightVendorSettings | undefined;
 }
 /** Card BINs declined at checkout before orchestration. Each entry is a 6-8 digit prefix or an inclusive equal-length range (`411100-411199`); see `BlockedBins`. */
 export type IMerchantStringBlockConfigBlockedBinsList = Array<string>;
@@ -2185,6 +2195,19 @@ export interface MpcMigrationTransfer {
   reason?: string | undefined;
 }
 export type MpcMigrationTransfersList = Array<MpcMigrationTransfer>;
+export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
+export interface MerchantEditor {
+  editor: string;
+  editorType: EditorType;
+  /** `merchantId` of the ISV whose credentials made the change, for an ISV write or an embed session. May be a grandparent of the merchant changed. */
+  parentMerchantId?: string | undefined;
+  /** `publicUuid` of the API key the change was made with. */
+  apiKeyId?: string | undefined;
+  /** A Coinflow admin acting through merchant impersonation. */
+  impersonated?: boolean | undefined;
+  ipAddress: string;
+  userAgent?: string | undefined;
+}
 export interface MpcMigration {
   status: MpcMigrationStatus;
   priorAddress: string;
@@ -2194,6 +2217,9 @@ export interface MpcMigration {
   transfers?: MpcMigrationTransfersList | undefined;
   completedAt?: string | undefined;
   reason?: string | undefined;
+  /** Email of the dashboard user given signer access to the new Turnkey wallet */
+  grantAccessTo?: string | undefined;
+  startedBy?: MerchantEditor | undefined;
 }
 export interface MerchantBankSettlementOptions {
   token: string | Redacted.Redacted<string>;
@@ -2273,6 +2299,8 @@ export interface IMerchantStringRiskControls {
 export interface MerchantSsoSettings {
   requireSso: boolean;
 }
+/** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+export type IMerchantStringDashboardAllowedIpsList = Array<string>;
 /** The zones a merchant can save as their statement timezone. */
 export type StatementTimezone =
   | "UTC"
@@ -2407,6 +2435,8 @@ export interface IMerchantString {
   firstPartyPayoutOverrides?: IMerchantStringFirstPartyPayoutOverrides | undefined;
   maxTransactionAmount?: Cents | undefined;
   minTransactionAmount?: Cents | undefined;
+  /** Sandbox-only per-purchase cap; when unset, the SandboxPurchaseLimitCents platform config applies. */
+  sandboxPurchaseLimit?: Cents | null | undefined;
   refundBalanceLimit: Cents;
   parent?: string | undefined;
   /** Set on a parent: lets its submerchants' customers inherit each other's fraud-control overrides. */
@@ -2439,6 +2469,8 @@ export interface IMerchantString {
   bankSettlementOptions?: MerchantBankSettlementOptions | undefined;
   allowAttestedKyc?: boolean | undefined;
   attestedKycSsnNotRequired?: boolean | undefined;
+  /** Attested KYC registrations must carry overallResult and kycEvidence, and the end user's ID front must already be uploaded. */
+  attestedKycEvidenceRequired?: boolean | undefined;
   allowAccountSharing?: boolean | undefined;
   personaKycShareTokenTemplate?: string | undefined;
   /** Per-country Persona inquiry templates that replace the platform default template for this merchant's users from that country. */
@@ -2460,6 +2492,8 @@ export interface IMerchantString {
   riskControls?: IMerchantStringRiskControls | undefined;
   acceptedToS?: boolean | undefined;
   ssoSettings?: MerchantSsoSettings | undefined;
+  /** IPs/CIDRs allowed to use merchant dashboard sessions. Empty or unset means no restriction. */
+  dashboardAllowedIps?: IMerchantStringDashboardAllowedIpsList | undefined;
   chargebackFeeCents?: number | undefined;
   /** Opt in to daily statements. Beta-gated per merchant rather than fleet-wide: `wallet_movements` sorts on `tokenAccount` and partitions by month, so a daily query prunes to the same partition a monthly one does and costs about the same -- fleet-wide daily is ~30x today's warehouse load until a per-day rollup exists. */
   dailyStatementsEnabled?: boolean | undefined;
@@ -2638,7 +2672,11 @@ export interface PickIPayPalExcludeKeyofIPayPalVendorData {
   alias: string;
   token: string | Redacted.Redacted<string>;
   type: PickIPayPalExcludeKeyofIPayPalVendorDataType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
 }
+/** Active PayPal accounts, most recently linked first. */
+export type IWithdrawerWithAccountsPaypalsList = Array<PickIPayPalExcludeKeyofIPayPalVendorData>;
 export type PickIInteracExcludeKeyofIInteracVendorDataType = "interac";
 /** From T, pick a set of properties whose keys are in the union K */
 export interface PickIInteracExcludeKeyofIInteracVendorData {
@@ -2656,8 +2694,8 @@ export interface IWithdrawerMobileAccount {
   disbursementStatus?: DisbursementStatus | undefined;
   currency?: Currency | undefined;
   retiredTokens?: IWithdrawerMobileAccountRetiredTokensList | undefined;
-  genus: MobileGenus;
   deletedAt?: string | undefined;
+  genus: MobileGenus;
   expMonth?: string | undefined;
   expYear?: string | undefined;
 }
@@ -2707,12 +2745,16 @@ export interface IWithdrawerWithAccounts {
   localBankAccounts: IWithdrawerWithAccountsLocalBankAccountsList;
   venmo?: PickIVenmoExcludeKeyofIVenmoVendorData | undefined;
   paypal?: PickIPayPalExcludeKeyofIPayPalVendorData | undefined;
+  /** Active PayPal accounts, most recently linked first. */
+  paypals: IWithdrawerWithAccountsPaypalsList;
   interac?: PickIInteracExcludeKeyofIInteracVendorData | undefined;
   mobiles: IWithdrawerWithAccountsMobilesList;
   p2cAvailable: boolean;
   applePayAvailable: boolean;
   bankCurrencyOptions: IWithdrawerWithAccountsBankCurrencyOptionsList;
   freeWithdrawSpeeds: IWithdrawerWithAccountsFreeWithdrawSpeedsList;
+  /** Linking another PayPal account adds it alongside `paypals`. False while PayPal multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
+  canAddPaypal: boolean;
 }
 export type AddWithdrawMethodResponseTokensRequiringWireRoutingNumberList = Array<string>;
 export interface AddWithdrawMethodResponse {
@@ -2950,6 +2992,7 @@ export interface IBackwardUser {
 export interface WithdrawCreateKycResponse200 {
   withdrawer: IBackwardUser;
 }
+export type AttestedKycResult = "pass" | "fail";
 export interface CreateKycAttestedRequest {
   /** ISO 3166-1 alpha-2 country codes */
   country: string;
@@ -2964,6 +3007,8 @@ export interface CreateKycAttestedRequest {
   dob: string;
   /** Digits only. US: last 4 digits of the SSN. BR: full CPF (11 digits) or CNPJ (14 digits), used as the PIX tax ID. */
   ssn?: string | undefined;
+  overallResult?: AttestedKycResult | (string & {}) | undefined;
+  kycEvidence?: unknown | undefined;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authUserId: string;
 }
@@ -3523,6 +3568,22 @@ export interface WithdrawStartPaypalLoginResponse200 {
   state: string;
   url: string;
 }
+export interface UploadKycAttestedDocumentsRequest {
+  /** Front of the government-issued photo ID */
+  idFront: string;
+  /** Back of the ID, where it has one */
+  idBack?: string | undefined;
+  /** The selfie or video still matched against the ID photo */
+  selfie?: string | undefined;
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
+}
+export type AttestedKycDocumentKind = "id_front" | "id_back" | "selfie";
+export type WithdrawUploadKycAttestedDocumentsResponse200DocumentsList =
+  Array<AttestedKycDocumentKind>;
+export interface WithdrawUploadKycAttestedDocumentsResponse200 {
+  documents: WithdrawUploadKycAttestedDocumentsResponse200DocumentsList;
+}
 export interface ValidateKycRequest {
   /** First name of the user */
   firstName: string;
@@ -3602,8 +3663,8 @@ export const addApplePay: API.OperationMethod<
   AddApplePayError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1385, __c43, 9) as any as S.Schema<AddApplePayRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddApplePayResponse>,
+  input: __S(1449, __c45, 9) as any as S.Schema<AddApplePayRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddApplePayResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3620,8 +3681,8 @@ export const addDebitCard: API.OperationMethod<
   AddDebitCardError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<AddDebitCardRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddDebitCardResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<AddDebitCardRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddDebitCardResponse>,
   errors: [PreconditionFailed],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3638,8 +3699,8 @@ export const addInterac: API.OperationMethod<
   AddInteracError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<AddInteracRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddInteracResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<AddInteracRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddInteracResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3656,8 +3717,8 @@ export const addPaypal: API.OperationMethod<
   AddPaypalError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<AddPaypalRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddPaypalResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<AddPaypalRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddPaypalResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3674,8 +3735,8 @@ export const addVenmo: API.OperationMethod<
   AddVenmoError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<AddVenmoRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<AddVenmoResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<AddVenmoRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<AddVenmoResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3710,8 +3771,8 @@ export const createEftAccount: API.OperationMethod<
   CreateEftAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateEftAccountRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<CreateEftAccountResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateEftAccountRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreateEftAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3728,8 +3789,8 @@ export const createIbanAccount: API.OperationMethod<
   CreateIbanAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateIbanAccountRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<CreateIbanAccountResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateIbanAccountRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreateIbanAccountResponse>,
   errors: [UpgradeRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3746,8 +3807,8 @@ export const createKyb: API.OperationMethod<
   CreateKybError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c7, 2) as any as S.Schema<CreateKybRequest>,
-  output: __S(228, __c7, 4) as any as S.Schema<WithdrawCreateKybResponse200>,
+  input: __S(258, __c8, 2) as any as S.Schema<CreateKybRequest>,
+  output: __S(260, __c8, 4) as any as S.Schema<WithdrawCreateKybResponse200>,
   errors: [Conflict, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3764,8 +3825,8 @@ export const createKyc: API.OperationMethod<
   CreateKycError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateKycRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<WithdrawCreateKycResponse200>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateKycRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<WithdrawCreateKycResponse200>,
   errors: [Conflict, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3782,8 +3843,8 @@ export const createKycAttested: API.OperationMethod<
   CreateKycAttestedError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateKycAttestedRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<WithdrawCreateKycAttestedResponse200>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateKycAttestedRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<WithdrawCreateKycAttestedResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3800,8 +3861,8 @@ export const createKycDocument: API.OperationMethod<
   CreateKycDocumentError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateKycDocumentRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<WithdrawCreateKycDocumentResponse200>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateKycDocumentRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<WithdrawCreateKycDocumentResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3818,8 +3879,8 @@ export const createKycShareToken: API.OperationMethod<
   CreateKycShareTokenError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateKycShareTokenRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<WithdrawCreateKycShareTokenResponse200>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateKycShareTokenRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<WithdrawCreateKycShareTokenResponse200>,
   errors: [BadRequest],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3836,7 +3897,7 @@ export const createLocalBankAccount: API.OperationMethod<
   CreateLocalBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<CreateLocalBankAccountRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateLocalBankAccountRequest>,
   output: __S(
     64,
     __c2,
@@ -3858,8 +3919,8 @@ export const createPixAccount: API.OperationMethod<
   CreatePixAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreatePixAccountRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<CreatePixAccountResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreatePixAccountRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreatePixAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3876,8 +3937,8 @@ export const createSwiftAccount: API.OperationMethod<
   CreateSwiftAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c15, 1) as any as S.Schema<CreateSwiftAccountRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<CreateSwiftAccountResponse>,
+  input: __S(513, __c16, 1) as any as S.Schema<CreateSwiftAccountRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<CreateSwiftAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3894,8 +3955,8 @@ export const deleteEftAccount: API.OperationMethod<
   DeleteEftAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteEftAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteEftAccountResponse200>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteEftAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteEftAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3912,8 +3973,8 @@ export const deleteIbanAccount: API.OperationMethod<
   DeleteIbanAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteIbanAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteIbanAccountResponse200>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteIbanAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteIbanAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3930,8 +3991,8 @@ export const deleteLocalBankAccount: API.OperationMethod<
   DeleteLocalBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteLocalBankAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteLocalBankAccountResponse200>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteLocalBankAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteLocalBankAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3948,8 +4009,8 @@ export const deletePixAccount: API.OperationMethod<
   DeletePixAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeletePixAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeletePixAccountResponse200>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeletePixAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeletePixAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3966,8 +4027,8 @@ export const deleteSwiftAccount: API.OperationMethod<
   DeleteSwiftAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteSwiftAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteSwiftAccountResponse200>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteSwiftAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteSwiftAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3984,8 +4045,8 @@ export const deleteWithdrawerAccount: API.OperationMethod<
   DeleteWithdrawerAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteWithdrawerAccountRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerAccountResponse200>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteWithdrawerAccountRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerAccountResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4002,8 +4063,8 @@ export const deleteWithdrawerCard: API.OperationMethod<
   DeleteWithdrawerCardError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteWithdrawerCardRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerCardResponse200>,
+  input: __S(768, __c24, 0) as any as S.Schema<DeleteWithdrawerCardRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerCardResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4020,8 +4081,8 @@ export const deleteWithdrawerInterac: API.OperationMethod<
   DeleteWithdrawerInteracError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteWithdrawerInteracRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerInteracResponse200>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteWithdrawerInteracRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerInteracResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4038,8 +4099,8 @@ export const deleteWithdrawerMobile: API.OperationMethod<
   DeleteWithdrawerMobileError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteWithdrawerMobileRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerMobileResponse200>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteWithdrawerMobileRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerMobileResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4056,8 +4117,8 @@ export const deleteWithdrawerPaypal: API.OperationMethod<
   DeleteWithdrawerPaypalError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteWithdrawerPaypalRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerPaypalResponse200>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteWithdrawerPaypalRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerPaypalResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4074,8 +4135,8 @@ export const deleteWithdrawerVenmo: API.OperationMethod<
   DeleteWithdrawerVenmoError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteWithdrawerVenmoRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<WithdrawDeleteWithdrawerVenmoResponse200>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteWithdrawerVenmoRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<WithdrawDeleteWithdrawerVenmoResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4092,8 +4153,8 @@ export const getEvmMessage: API.OperationMethod<
   GetEvmMessageError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetEvmMessageRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<GetMessageResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetEvmMessageRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<GetMessageResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4110,10 +4171,10 @@ export const getExactOutQuote: API.OperationMethod<
   GetExactOutQuoteError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetExactOutQuoteRequest>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetExactOutQuoteRequest>,
   output: __S(
-    962,
-    __c30,
+    994,
+    __c31,
     2,
   ) as any as S.Schema<RecordWithdrawSpeedWithdrawExactOutQuoteOrUndefined>,
   errors: [],
@@ -4132,8 +4193,8 @@ export const getPaypalLoginStatus: API.OperationMethod<
   GetPaypalLoginStatusError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetPaypalLoginStatusRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<WithdrawGetPaypalLoginStatusResponse200>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetPaypalLoginStatusRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<WithdrawGetPaypalLoginStatusResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4150,8 +4211,8 @@ export const getQuote: API.OperationMethod<
   GetQuoteError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetQuoteRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<WithdrawQuote>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetQuoteRequest>,
+  output: __S(1122, __c35, 2) as any as S.Schema<WithdrawQuote>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4168,8 +4229,8 @@ export const getTransaction: API.OperationMethod<
   GetTransactionError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetTransactionRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<GetWithdrawTransactionResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetTransactionRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<GetWithdrawTransactionResponse>,
   errors: [PreconditionFailed, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4186,8 +4247,8 @@ export const getWithdrawBalances: API.OperationMethod<
   GetWithdrawBalancesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetWithdrawBalancesRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<WithdrawGetWithdrawBalancesResponse200>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetWithdrawBalancesRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<WithdrawGetWithdrawBalancesResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4204,8 +4265,8 @@ export const getWithdrawer: API.OperationMethod<
   GetWithdrawerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetWithdrawerRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<GetWithdrawerResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetWithdrawerRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetWithdrawerResponse>,
   errors: [VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4222,8 +4283,8 @@ export const getWithdrawerHistory: API.OperationMethod<
   GetWithdrawerHistoryError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetWithdrawerHistoryRequest>,
-  output: __S(1257, __c39, 9) as any as S.Schema<WithdrawGetWithdrawerHistoryResponse200>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetWithdrawerHistoryRequest>,
+  output: __S(1289, __c40, 9) as any as S.Schema<WithdrawGetWithdrawerHistoryResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4240,8 +4301,8 @@ export const sendEvmGaslessTransaction: API.OperationMethod<
   SendEvmGaslessTransactionError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<SendEvmGaslessTransactionRequest>,
-  output: __S(1281, __c40, 1) as any as S.Schema<WithdrawSendEvmGaslessTransactionResponse200>,
+  input: __S(1312, __c41, 0) as any as S.Schema<SendEvmGaslessTransactionRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<WithdrawSendEvmGaslessTransactionResponse200>,
   errors: [PreconditionFailed],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4258,14 +4319,32 @@ export const startPaypalLogin: API.OperationMethod<
   StartPaypalLoginError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<StartPaypalLoginRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<WithdrawStartPaypalLoginResponse200>,
+  input: __S(1344, __c42, 0) as any as S.Schema<StartPaypalLoginRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<WithdrawStartPaypalLoginResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartPaypalLogin",
+}));
+
+export type UploadKycAttestedDocumentsError = CoinflowOpError;
+/** Upload ID Images For Attested KYC */
+export const uploadKycAttestedDocuments: API.OperationMethod<
+  UploadKycAttestedDocumentsRequest,
+  WithdrawUploadKycAttestedDocumentsResponse200,
+  UploadKycAttestedDocumentsError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c43, 0) as any as S.Schema<UploadKycAttestedDocumentsRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<WithdrawUploadKycAttestedDocumentsResponse200>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UploadKycAttestedDocuments",
 }));
 
 export type ValidateKycError = CoinflowOpError;
@@ -4276,8 +4355,8 @@ export const validateKyc: API.OperationMethod<
   ValidateKycError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<ValidateKycRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<WithdrawValidateKycResponse200>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ValidateKycRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<WithdrawValidateKycResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -4297,7 +4376,7 @@ function __c0(j: number): any {
           accountNumber: S.String,
           wireRoutingNumber: S.optional(S.String),
           type: S.String,
-          address: S.optional(__S(1504, __c47, 0)),
+          address: S.optional(__S(1568, __c49, 0)),
           name: S.optional(S.String),
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
@@ -4307,8 +4386,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(146, __c4, 18),
-          tokensRequiringWireRoutingNumber: S.optional(__S(1408, __c44, 0)),
+          withdrawer: __S(147, __c4, 19),
+          tokensRequiringWireRoutingNumber: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "AddWithdrawMethodResponse" });
   }
@@ -4345,7 +4424,7 @@ function __c1(j: number): any {
           shareToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           shareTokenStatus: S.optional(S.String),
           sessionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          rejectionReasons: S.optional(__S(1408, __c44, 0)),
+          rejectionReasons: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "Verification" });
     case 4:
@@ -4398,8 +4477,6 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -4416,9 +4493,9 @@ function __c4(j: number): any {
           rtpEligible: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SerializedBankAccount" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
     case 2:
-      return S.Array(__S(129, __c4, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -4430,18 +4507,18 @@ function __c4(j: number): any {
           nameOnCard: S.optional(S.String),
           createdAt: S.String,
           walletGenus: S.optional(S.String),
-          retiredTokens: S.optional(__S(1408, __c44, 0)),
+          retiredTokens: S.optional(__S(1472, __c46, 0)),
           funding: S.optional(S.String),
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWithdrawerCardAccount" });
+    case 3:
+      return S.Array(__S(130, __c4, 2));
     case 4:
-      return S.Array(__S(131, __c4, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(1408, __c44, 0)),
+          accountOwnerNames: S.optional(__S(1472, __c46, 0)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           last4: S.String,
@@ -4455,9 +4532,9 @@ function __c4(j: number): any {
           bic: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
+    case 5:
+      return S.Array(__S(132, __c4, 4));
     case 6:
-      return S.Array(__S(133, __c4, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           swiftCode: S.String,
@@ -4465,7 +4542,7 @@ function __c4(j: number): any {
           bankName: S.String,
         }),
       ).annotate({ identifier: "ISwiftAccountIntermediaryBank" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -4476,12 +4553,12 @@ function __c4(j: number): any {
           beneficiaryBankName: S.String,
           beneficiaryBankAddress: __S(96, __c3, 0),
           swiftCode: S.String,
-          intermediaryBank: S.optional(__S(135, __c4, 7)),
+          intermediaryBank: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ISwiftAccount" });
+    case 8:
+      return S.Array(__S(135, __c4, 7));
     case 9:
-      return S.Array(__S(136, __c4, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -4489,12 +4566,12 @@ function __c4(j: number): any {
           token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "IPixAccount" });
+    case 10:
+      return S.Array(__S(137, __c4, 9));
     case 11:
-      return S.Array(__S(138, __c4, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(1408, __c44, 0)),
+          accountOwnerNames: S.optional(__S(1472, __c46, 0)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           isDeleted: S.optional(S.Boolean),
@@ -4510,11 +4587,11 @@ function __c4(j: number): any {
           transit_number: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIEftAccountExcludeKeyofIEftAccountVendorData" });
+    case 12:
+      return S.Array(__S(139, __c4, 11));
     case 13:
-      return S.Array(__S(140, __c4, 12));
-    case 14:
       return S.Array(__S(64, __c2, 0));
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           isDeleted: S.optional(S.Boolean),
@@ -4523,7 +4600,20 @@ function __c4(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "PickIVenmoExcludeKeyofIVenmoVendorData" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          isDeleted: S.optional(S.Boolean),
+          alias: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          linkedAt: S.optional(S.String),
+          deletedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PickIPayPalExcludeKeyofIPayPalVendorData" });
     case 16:
+      return S.Array(__S(143, __c4, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -4531,16 +4621,16 @@ function __c4(j: number): any {
           type: S.String,
           disbursementStatus: S.optional(S.String),
           currency: S.optional(S.String),
-          retiredTokens: S.optional(__S(1408, __c44, 0)),
-          genus: S.String,
+          retiredTokens: S.optional(__S(1472, __c46, 0)),
           deletedAt: S.optional(S.String),
+          genus: S.String,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWithdrawerMobileAccount" });
-    case 17:
-      return S.Array(__S(144, __c4, 16));
     case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -4559,26 +4649,34 @@ function __c4(j: number): any {
           blockCardReuseExempt: S.optional(S.Boolean),
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
-          bankAccounts: __S(130, __c4, 2),
-          cards: __S(132, __c4, 4),
-          ibans: __S(134, __c4, 6),
-          swifts: __S(137, __c4, 9),
-          pixes: __S(139, __c4, 11),
-          efts: __S(141, __c4, 13),
-          localBankAccounts: __S(142, __c4, 14),
-          venmo: S.optional(__S(143, __c4, 15)),
+          bankAccounts: __S(129, __c4, 1),
+          cards: __S(131, __c4, 3),
+          ibans: __S(133, __c4, 5),
+          swifts: __S(136, __c4, 8),
+          pixes: __S(138, __c4, 10),
+          efts: __S(140, __c4, 12),
+          localBankAccounts: __S(141, __c4, 13),
+          venmo: S.optional(__S(142, __c4, 14)),
           paypal: S.optional(__S(143, __c4, 15)),
-          interac: S.optional(__S(143, __c4, 15)),
-          mobiles: __S(145, __c4, 17),
+          paypals: __S(144, __c4, 16),
+          interac: S.optional(__S(142, __c4, 14)),
+          mobiles: __S(146, __c4, 18),
           p2cAvailable: S.Boolean,
           applePayAvailable: S.Boolean,
-          bankCurrencyOptions: __S(128, __c4, 0),
-          freeWithdrawSpeeds: __S(128, __c4, 0),
+          bankCurrencyOptions: __S(160, __c5, 0),
+          freeWithdrawSpeeds: __S(160, __c5, 0),
+          canAddPaypal: S.Boolean,
         }),
       ).annotate({ identifier: "IWithdrawerWithAccounts" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4596,7 +4694,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateEftAccountRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4611,7 +4709,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateIbanAccountRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4624,13 +4722,13 @@ function __c7(j: number): any {
           shareToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           shareTokenStatus: S.optional(S.String),
           sessionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          rejectionReasons: S.optional(__S(1408, __c44, 0)),
+          rejectionReasons: S.optional(__S(1472, __c46, 0)),
           ownershipPct: S.optional(S.Number),
           isControllingPerson: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UboEntry" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4659,18 +4757,18 @@ function __c7(j: number): any {
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
           business: S.Boolean,
-          ubos: __S(225, __c7, 1),
+          ubos: __S(257, __c8, 1),
         }),
       ).annotate({ identifier: "IBackwardBusiness" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(227, __c7, 3),
+          withdrawer: __S(259, __c8, 3),
         }),
       ).annotate({ identifier: "WithdrawCreateKybResponse200" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4681,7 +4779,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateKycRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4712,7 +4810,7 @@ function __c9(j: number): any {
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
           user: S.Boolean,
-          dwolla: S.optional(__S(288, __c9, 0)),
+          dwolla: S.optional(__S(320, __c10, 0)),
           watchlistExempt: S.String,
           watchlistId: S.optional(S.String),
         }),
@@ -4720,12 +4818,12 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(289, __c9, 1),
+          withdrawer: __S(321, __c10, 1),
         }),
       ).annotate({ identifier: "WithdrawCreateKycResponse200" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4740,12 +4838,14 @@ function __c10(j: number): any {
           zip: S.String,
           dob: S.String,
           ssn: S.optional(S.String),
+          overallResult: S.optional(S.String),
+          kycEvidence: S.optional(S.Unknown),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/kyc/attested", code: 200 })),
       ).annotate({ identifier: "CreateKycAttestedRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4763,7 +4863,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateKycDocumentRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4774,7 +4874,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateKycShareTokenRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4787,7 +4887,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateLocalBankAccountRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4798,7 +4898,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreatePixAccountRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4816,13 +4916,13 @@ function __c15(j: number): any {
           swiftCode: S.String,
           beneficiaryBankName: S.String,
           beneficiaryBankAddress: __S(96, __c3, 0),
-          intermediaryBank: S.optional(__S(480, __c15, 0)),
+          intermediaryBank: S.optional(__S(512, __c16, 0)),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/swift", code: 200 })),
       ).annotate({ identifier: "CreateSwiftAccountRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4833,17 +4933,17 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteEftAccountRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(146, __c4, 18),
+          withdrawer: __S(147, __c4, 19),
         }),
       ).annotate({ identifier: "WithdrawDeleteEftAccountResponse200" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4854,7 +4954,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteIbanAccountRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4865,7 +4965,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteLocalBankAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4876,7 +4976,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeletePixAccountRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4887,7 +4987,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteSwiftAccountRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4898,7 +4998,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerAccountRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4909,7 +5009,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerCardRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4920,7 +5020,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerInteracRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4931,7 +5031,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerMobileRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4942,7 +5042,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerPaypalRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4953,14 +5053,14 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteWithdrawerVenmoRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
-          token: S.optional(__S(928, __c29, 0)),
-          userLocation: S.optional(__S(929, __c29, 1)),
+          token: S.optional(__S(960, __c30, 0)),
+          userLocation: S.optional(__S(961, __c30, 1)),
           authorizationType: S.optional(S.String),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
           authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
@@ -4970,12 +5070,12 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.NullOr(S.String),
-          transferAuthorization: S.optional(__S(930, __c29, 2)),
+          transferAuthorization: S.optional(__S(962, __c30, 2)),
         }),
       ).annotate({ identifier: "GetMessageResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5001,7 +5101,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "EvmTransferWithAuthorizationParams" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5020,32 +5120,32 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inputAmount: S.Number,
-          exactAmountOut: __S(1024, __c32, 0),
-          quote: __S(994, __c31, 2),
+          exactAmountOut: __S(1056, __c33, 0),
+          quote: __S(1026, __c32, 2),
         }),
       ).annotate({ identifier: "WithdrawExactOutQuote" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          asap: __S(961, __c30, 1),
-          same_day: __S(961, __c30, 1),
-          standard: __S(961, __c30, 1),
-          card: __S(961, __c30, 1),
-          iban: __S(961, __c30, 1),
-          pix: __S(961, __c30, 1),
-          eft: __S(961, __c30, 1),
-          venmo: __S(961, __c30, 1),
-          paypal: __S(961, __c30, 1),
-          wire: __S(961, __c30, 1),
-          interac: __S(961, __c30, 1),
-          swift: __S(961, __c30, 1),
-          npp: __S(961, __c30, 1),
-          crypto: __S(961, __c30, 1),
+          asap: __S(993, __c31, 1),
+          same_day: __S(993, __c31, 1),
+          standard: __S(993, __c31, 1),
+          card: __S(993, __c31, 1),
+          iban: __S(993, __c31, 1),
+          pix: __S(993, __c31, 1),
+          eft: __S(993, __c31, 1),
+          venmo: __S(993, __c31, 1),
+          paypal: __S(993, __c31, 1),
+          wire: __S(993, __c31, 1),
+          interac: __S(993, __c31, 1),
+          swift: __S(993, __c31, 1),
+          npp: __S(993, __c31, 1),
+          crypto: __S(993, __c31, 1),
         }),
       ).annotate({ identifier: "RecordWithdrawSpeedWithdrawExactOutQuoteOrUndefined" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5058,31 +5158,31 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          estimatedAmount: __S(1024, __c32, 0),
+          estimatedAmount: __S(1056, __c33, 0),
           currency: S.String,
           rate: S.Number,
           isEstimate: S.Boolean,
-          minimumAmount: __S(1024, __c32, 0),
+          minimumAmount: __S(1056, __c33, 0),
           belowMinimum: S.Boolean,
         }),
       ).annotate({ identifier: "LocalPayoutEstimate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fee: __S(1024, __c32, 0),
-          merchantFee: S.optional(__S(1024, __c32, 0)),
-          limit: __S(1024, __c32, 0),
-          finalSettlement: __S(1024, __c32, 0),
+          fee: __S(1056, __c33, 0),
+          merchantFee: S.optional(__S(1056, __c33, 0)),
+          limit: __S(1056, __c33, 0),
+          finalSettlement: __S(1056, __c33, 0),
           expectedDeliveryDate: S.String,
           expectedDeliveryDateISO: S.optional(S.String),
-          customFee: S.optional(__S(992, __c31, 0)),
+          customFee: S.optional(__S(1024, __c32, 0)),
           accountIneligible: S.optional(S.Boolean),
-          localEstimate: S.optional(__S(993, __c31, 1)),
+          localEstimate: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "WithdrawQuoteFeesAndLimit" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5093,7 +5193,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CurrencyCents" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5110,7 +5210,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "WithdrawGetPaypalLoginStatusResponse200" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5128,35 +5228,35 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gasFees: __S(1024, __c32, 0),
+          gasFees: __S(1056, __c33, 0),
           gasFeesWei: S.String,
         }),
       ).annotate({ identifier: "GasFeeEstimate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          asap: __S(994, __c31, 2),
-          same_day: __S(994, __c31, 2),
-          standard: __S(994, __c31, 2),
-          card: __S(994, __c31, 2),
-          iban: __S(994, __c31, 2),
-          pix: __S(994, __c31, 2),
-          eft: __S(994, __c31, 2),
-          venmo: __S(994, __c31, 2),
-          paypal: __S(994, __c31, 2),
-          wire: __S(994, __c31, 2),
-          interac: __S(994, __c31, 2),
-          swift: __S(994, __c31, 2),
-          npp: __S(994, __c31, 2),
-          crypto: __S(994, __c31, 2),
-          quote: __S(1024, __c32, 0),
-          gasFees: S.optional(__S(1089, __c34, 1)),
-          swapFees: S.optional(__S(1024, __c32, 0)),
+          asap: __S(1026, __c32, 2),
+          same_day: __S(1026, __c32, 2),
+          standard: __S(1026, __c32, 2),
+          card: __S(1026, __c32, 2),
+          iban: __S(1026, __c32, 2),
+          pix: __S(1026, __c32, 2),
+          eft: __S(1026, __c32, 2),
+          venmo: __S(1026, __c32, 2),
+          paypal: __S(1026, __c32, 2),
+          wire: __S(1026, __c32, 2),
+          interac: __S(1026, __c32, 2),
+          swift: __S(1026, __c32, 2),
+          npp: __S(1026, __c32, 2),
+          crypto: __S(1026, __c32, 2),
+          quote: __S(1056, __c33, 0),
+          gasFees: S.optional(__S(1121, __c35, 1)),
+          swapFees: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "WithdrawQuote" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5165,11 +5265,11 @@ function __c35(j: number): any {
           merchantId: S.String,
           speed: S.String,
           account: S.Unknown,
-          token: S.optional(__S(928, __c29, 0)),
-          evmTransferAuthorizationData: S.optional(__S(1152, __c36, 0)),
-          bankAccountDetails: S.optional(__S(1153, __c36, 1)),
-          address: S.optional(__S(1154, __c36, 2)),
-          userLocation: S.optional(__S(929, __c29, 1)),
+          token: S.optional(__S(960, __c30, 0)),
+          evmTransferAuthorizationData: S.optional(__S(1184, __c37, 0)),
+          bankAccountDetails: S.optional(__S(1185, __c37, 1)),
+          address: S.optional(__S(1186, __c37, 2)),
+          userLocation: S.optional(__S(961, __c30, 1)),
           ownerOverride: S.optional(S.String),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
           authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
@@ -5178,18 +5278,18 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          transactions: __S(1408, __c44, 0),
+          transactions: __S(1472, __c46, 0),
         }),
       ).annotate({ identifier: "GetWithdrawTransactionResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           data: S.String,
-          transferAuthorization: S.optional(__S(930, __c29, 2)),
+          transferAuthorization: S.optional(__S(962, __c30, 2)),
         }),
       ).annotate({ identifier: "EvmTransferAuthorizationData" });
     case 1:
@@ -5212,7 +5312,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "AddressOptionalState" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5236,16 +5336,16 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "WithdrawToken" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          balances: __S(1186, __c37, 2),
+          balances: __S(1218, __c38, 2),
         }),
       ).annotate({ identifier: "WithdrawGetWithdrawBalancesResponse200" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5257,7 +5357,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetWithdrawerRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5268,29 +5368,29 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          processingFees: S.optional(__S(1024, __c32, 0)),
-          customFees: S.optional(__S(1024, __c32, 0)),
-          swapFees: __S(1024, __c32, 0),
-          gasFees: __S(1024, __c32, 0),
-          fees: __S(1024, __c32, 0),
+          processingFees: S.optional(__S(1056, __c33, 0)),
+          customFees: S.optional(__S(1056, __c33, 0)),
+          swapFees: __S(1056, __c33, 0),
+          gasFees: __S(1056, __c33, 0),
+          fees: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "WithdrawalResponseUserPaidFees" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          merchantFundedAmount: S.optional(__S(1024, __c32, 0)),
+          merchantFundedAmount: S.optional(__S(1056, __c33, 0)),
           settledInline: S.optional(S.Boolean),
-          swapFees: __S(1024, __c32, 0),
-          gasFees: __S(1024, __c32, 0),
-          fees: __S(1024, __c32, 0),
+          swapFees: __S(1056, __c33, 0),
+          gasFees: __S(1056, __c33, 0),
+          fees: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "WithdrawalResponseMerchantPaidFees" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          receivedAmount: S.optional(__S(1024, __c32, 0)),
+          receivedAmount: S.optional(__S(1056, __c33, 0)),
           rate: S.optional(S.Number),
-          estimatedAmount: __S(1024, __c32, 0),
+          estimatedAmount: __S(1056, __c33, 0),
           estimatedRate: S.Number,
           currency: S.String,
           country: S.String,
@@ -5334,18 +5434,18 @@ function __c39(j: number): any {
           wallet: S.String,
           blockchain: S.String,
           accountId: S.String,
-          amount: __S(1024, __c32, 0),
+          amount: __S(1056, __c33, 0),
           usdToForeignExchangeRate: S.Number,
-          userPaidFees: __S(1249, __c39, 1),
-          merchantPaidFees: __S(1250, __c39, 2),
-          outstanding: __S(1024, __c32, 0),
+          userPaidFees: __S(1281, __c40, 1),
+          merchantPaidFees: __S(1282, __c40, 2),
+          outstanding: __S(1056, __c33, 0),
           returnStatus: S.optional(S.String),
-          localPayout: S.optional(__S(1251, __c39, 3)),
+          localPayout: S.optional(__S(1283, __c40, 3)),
           unclaimedAt: S.optional(S.String),
           awaitingProviderReturnAt: S.optional(S.String),
-          cryptoPayoutInfo: S.optional(__S(1252, __c39, 4)),
+          cryptoPayoutInfo: S.optional(__S(1284, __c40, 4)),
           expectedDeliveryDate: S.String,
-          merchant: __S(1253, __c39, 5),
+          merchant: __S(1285, __c40, 5),
           updatedAt: S.String,
           speed: S.String,
           returnTransaction: S.optional(S.String),
@@ -5359,35 +5459,35 @@ function __c39(j: number): any {
           payoutInitiated: S.optional(S.Boolean),
           payoutInitiatedAt: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
-          userLocation: S.optional(__S(1254, __c39, 6)),
+          userLocation: S.optional(__S(1286, __c40, 6)),
           achTraceId: S.String,
           status: S.Unknown,
         }),
       ).annotate({ identifier: "WithdrawalResponse" });
     case 8:
-      return S.Array(__S(1255, __c39, 7));
+      return S.Array(__S(1287, __c40, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          withdraws: __S(1256, __c39, 8),
+          withdraws: __S(1288, __c40, 8),
         }),
       ).annotate({ identifier: "WithdrawGetWithdrawerHistoryResponse200" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           merchantId: S.String,
-          token: __S(928, __c29, 0),
+          token: __S(960, __c30, 0),
           amount: S.Number,
           speed: S.String,
           account: S.Unknown,
-          evmTransferAuthorizationData: __S(1152, __c36, 0),
-          bankAccountDetails: S.optional(__S(1153, __c36, 1)),
-          userLocation: S.optional(__S(929, __c29, 1)),
-          address: S.optional(__S(1154, __c36, 2)),
+          evmTransferAuthorizationData: __S(1184, __c37, 0),
+          bankAccountDetails: S.optional(__S(1185, __c37, 1)),
+          userLocation: S.optional(__S(961, __c30, 1)),
+          address: S.optional(__S(1186, __c37, 2)),
           authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
           authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/evm/transaction", code: 200 })),
@@ -5400,7 +5500,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "WithdrawSendEvmGaslessTransactionResponse200" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5419,7 +5519,33 @@ function __c41(j: number): any {
       ).annotate({ identifier: "WithdrawStartPaypalLoginResponse200" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idFront: S.String,
+          idBack: S.optional(S.String),
+          selfie: S.optional(S.String),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/withdraw/kyc/attested/documents",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "UploadKycAttestedDocumentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          documents: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "WithdrawUploadKycAttestedDocumentsResponse200" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5435,13 +5561,13 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invalidFields: __S(1408, __c44, 0),
+          invalidFields: __S(1472, __c46, 0),
           valid: S.Boolean,
         }),
       ).annotate({ identifier: "WithdrawValidateKycResponse200" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5463,7 +5589,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.String,
-          header: __S(1377, __c43, 1),
+          header: __S(1441, __c45, 1),
           signature: S.String,
           data: S.String,
         }),
@@ -5472,8 +5598,8 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transactionIdentifier: S.String,
-          paymentMethod: __S(1376, __c43, 0),
-          paymentData: __S(1378, __c43, 2),
+          paymentMethod: __S(1440, __c45, 0),
+          paymentData: __S(1442, __c45, 2),
         }),
       ).annotate({ identifier: "ApplePayPaymentToken" });
     case 4:
@@ -5481,7 +5607,7 @@ function __c43(j: number): any {
         S.Struct({
           givenName: S.String,
           familyName: S.String,
-          addressLines: __S(1408, __c44, 0),
+          addressLines: __S(1472, __c46, 0),
           country: S.optional(S.String),
           emailAddress: S.optional(S.String),
           postalCode: S.optional(S.String),
@@ -5513,35 +5639,35 @@ function __c43(j: number): any {
           transactionAmount: S.Number,
           deviceManufacturerIdentifier: S.String,
           paymentDataType: S.String,
-          paymentData: __S(1382, __c43, 6),
+          paymentData: __S(1446, __c45, 6),
         }),
       ).annotate({ identifier: "DecryptedApplePayToken" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          token: __S(1379, __c43, 3),
-          billingContact: __S(1380, __c43, 4),
-          shippingContact: S.optional(__S(1381, __c43, 5)),
-          decrypted: S.optional(__S(1383, __c43, 7)),
+          token: __S(1443, __c45, 3),
+          billingContact: __S(1444, __c45, 4),
+          shippingContact: S.optional(__S(1445, __c45, 5)),
+          decrypted: S.optional(__S(1447, __c45, 7)),
         }),
       ).annotate({ identifier: "ApplePayPayment" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          applePayPayment: __S(1384, __c43, 8),
+          applePayPayment: __S(1448, __c45, 8),
           merchantId: S.optional(S.String),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/apple-pay", code: 200 })),
       ).annotate({ identifier: "AddApplePayRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
@@ -5549,7 +5675,7 @@ function __c45(j: number): any {
       });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5558,14 +5684,14 @@ function __c46(j: number): any {
           expMonth: S.String,
           additionalVendorData: S.optional(S.Unknown),
           cardToken: S.String.pipe(T.SensitiveValue({})),
-          address: S.optional(__S(1504, __c47, 0)),
+          address: S.optional(__S(1568, __c49, 0)),
           merchantId: S.optional(S.String),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/debit-card", code: 200 })),
       ).annotate({ identifier: "AddDebitCardRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5578,7 +5704,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "IAccountAddress" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5591,7 +5717,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "AddInteracRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5604,7 +5730,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "AddPaypalRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

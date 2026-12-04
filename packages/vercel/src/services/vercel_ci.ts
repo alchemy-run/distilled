@@ -158,7 +158,7 @@ export interface GetVercelCiInvocationResponseInvocationCompleted {
 export interface GetVercelCiInvocationResponseInvocationSetupConclusion {
   result: string;
 }
-/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type GetVercelCiInvocationResponseInvocationRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 export interface GetVercelCiInvocationResponseInvocation {
@@ -179,7 +179,7 @@ export interface GetVercelCiInvocationResponseInvocation {
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
-  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   status: string;
 }
@@ -262,7 +262,7 @@ export type GetVercelCiInvocationTreeResponseInvocationCompleted =
 /** The terminal setup result. Omitted while invocation setup is still running. */
 export type GetVercelCiInvocationTreeResponseInvocationSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
-/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type GetVercelCiInvocationTreeResponseInvocationRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 export interface GetVercelCiInvocationTreeResponseInvocation {
@@ -285,7 +285,7 @@ export interface GetVercelCiInvocationTreeResponseInvocation {
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
-  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   status: string;
 }
@@ -497,6 +497,7 @@ export interface GetVercelCiJobRunLogsResponse {
 export type GetVercelCiRepositorySettingsRequestProvider =
   | "bitbucket"
   | "cursor-origin"
+  | "entire"
   | "github"
   | "gitlab"
   | "vercel";
@@ -695,7 +696,7 @@ export type ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted =
 /** The terminal setup result. Omitted while invocation setup is still running. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
-/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
@@ -718,7 +719,7 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
-  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   status: string;
 }
@@ -816,7 +817,7 @@ export type ListVercelCiInvocationsResponseInvocationsItemCompleted =
 /** The terminal setup result. Omitted while invocation setup is still running. */
 export type ListVercelCiInvocationsResponseInvocationsItemSetupConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
-/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+/** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
 export type ListVercelCiInvocationsResponseInvocationsItemRunConclusion =
   GetVercelCiInvocationResponseInvocationSetupConclusion;
 export interface ListVercelCiInvocationsResponseInvocationsItem {
@@ -839,7 +840,7 @@ export interface ListVercelCiInvocationsResponseInvocationsItem {
   completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
-  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
+  /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
   runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   status: string;
 }
@@ -1109,6 +1110,7 @@ export interface SearchVercelCiLogsResponse {
 export type UpdateVercelCiRepositorySettingsRequestProvider =
   | "bitbucket"
   | "cursor-origin"
+  | "entire"
   | "github"
   | "gitlab"
   | "vercel";

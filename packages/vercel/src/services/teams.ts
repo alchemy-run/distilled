@@ -2148,7 +2148,13 @@ export const inviteUserToTeam: API.OperationMethod<
   span: "InviteUserToTeam",
 }));
 
-export type JoinTeamError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
+export type JoinTeamError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
 /** Join a team Join a team with a provided invite code or team ID. */
 export const joinTeam: API.OperationMethod<
   JoinTeamRequest,
@@ -2158,7 +2164,7 @@ export const joinTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<JoinTeamRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<JoinTeamResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,

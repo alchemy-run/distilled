@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -547,9 +549,31 @@ export interface FileSystemDescription {
   Tags: Tag[];
   FileSystemProtection?: FileSystemProtectionDescription | undefined;
 }
-export type SubnetId = string;
+export type NetworkOrigin = "AWS_NETWORK" | "EXTERNAL_NETWORK" | (string & {});
+export interface CreateMountSessionRequest {
+  FileSystemId: string;
+  PreferredAvailabilityZoneId?: string | undefined;
+  NetworkOrigin?: NetworkOrigin | undefined;
+}
 export type IpAddress = string;
 export type Ipv6Address = string;
+export type MountSessionPort = number;
+export type MountToken = string | redacted.Redacted<string>;
+export interface MountSessionEndpoint {
+  AvailabilityZoneId?: string | undefined;
+  Ipv4Address?: string | undefined;
+  Ipv6Address?: string | undefined;
+  Port?: number | undefined;
+  MountToken?: string | redacted.Redacted<string> | undefined;
+  IssuedAt?: Date | undefined;
+}
+export type MountSessionEndpoints = MountSessionEndpoint[];
+export interface CreateMountSessionResponse {
+  FileSystemId?: string | undefined;
+  PreferredAvailabilityZoneId?: string | undefined;
+  Endpoints?: MountSessionEndpoint[] | undefined;
+}
+export type SubnetId = string;
 export type IpAddressType = "IPV4_ONLY" | "IPV6_ONLY" | "DUAL_STACK" | (string & {});
 export type SecurityGroup = string;
 export type SecurityGroups = string[];
@@ -564,6 +588,7 @@ export interface CreateMountTargetRequest {
 export type MountTargetId = string;
 export type NetworkInterfaceId = string;
 export type VpcId = string;
+export type StatusMessage = string;
 export interface MountTargetDescription {
   OwnerId?: string | undefined;
   MountTargetId: string;
@@ -576,6 +601,7 @@ export interface MountTargetDescription {
   AvailabilityZoneId?: string | undefined;
   AvailabilityZoneName?: string | undefined;
   VpcId?: string | undefined;
+  StatusMessage?: string | undefined;
 }
 export type RegionName = string;
 export type RoleArn = string;
@@ -599,7 +625,6 @@ export type ReplicationStatus =
   | "PAUSED"
   | "PAUSING"
   | (string & {});
-export type StatusMessage = string;
 export interface Destination {
   Status: ReplicationStatus;
   FileSystemId: string;
@@ -907,6 +932,7 @@ export type CreateFileSystemError =
   | FileSystemLimitExceeded
   | InsufficientThroughputCapacity
   | InternalServerError
+  | ThrottlingException
   | ThroughputLimitExceeded
   | UnsupportedAvailabilityZone
   | CommonErrors;
@@ -987,6 +1013,7 @@ export const createFileSystem: API.OperationMethod<
     FileSystemLimitExceeded,
     InsufficientThroughputCapacity,
     InternalServerError,
+    ThrottlingException,
     ThroughputLimitExceeded,
     UnsupportedAvailabilityZone,
   ],
@@ -996,6 +1023,47 @@ export const createFileSystem: API.OperationMethod<
   operationName: "CreateFileSystem",
   telemetry: TELEMETRY,
   span: "CreateFileSystem",
+}));
+
+export type CreateMountSessionError =
+  | BadRequest
+  | FileSystemNotFound
+  | IncorrectFileSystemLifeCycleState
+  | InternalServerError
+  | ThrottlingException
+  | CommonErrors;
+/**
+ * Creates a mount session for an Amazon EFS file system and returns a set of
+ * endpoints that you can use to mount the file system. Each endpoint includes an IP address, a
+ * port, and a mount token that a client presents when it connects to the endpoint.
+ *
+ * To create a mount session, the file system's lifecycle state must be
+ * `available`. For more information, see DescribeFileSystems.
+ *
+ * This operation requires permissions for the
+ * `elasticfilesystem:CreateMountSession` action.
+ */
+export const createMountSession: API.OperationMethod<
+  CreateMountSessionRequest & RegionInput,
+  CreateMountSessionResponse,
+  CreateMountSessionError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<CreateMountSessionRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<CreateMountSessionResponse>,
+  errors: [
+    BadRequest,
+    FileSystemNotFound,
+    IncorrectFileSystemLifeCycleState,
+    InternalServerError,
+    ThrottlingException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "CreateMountSession",
+  telemetry: TELEMETRY,
+  span: "CreateMountSession",
 }));
 
 export type CreateMountTargetError =
@@ -1011,115 +1079,67 @@ export type CreateMountTargetError =
   | SecurityGroupLimitExceeded
   | SecurityGroupNotFound
   | SubnetNotFound
+  | ThrottlingException
   | UnsupportedAvailabilityZone
   | CommonErrors;
 /**
  * Creates a mount target for a file system. You can then mount the file system on EC2
- * instances by using the mount target.
+ * instances by using the mount target. For more information about mount targets, see Managing mount targets.
  *
- * You can create one mount target in each Availability Zone in your VPC. All EC2 instances
- * in a VPC within a given Availability Zone share a single mount target for a given file system. If
- * you have multiple subnets in an Availability Zone, you create a mount target in one of the subnets.
- * EC2 instances do not need to be in the same subnet as the mount target in order to
- * access their file system.
+ * To create a mount target for an EFS file system, the file system's
+ * lifecycle state must be `available`. For more information, see DescribeFileSystems.
  *
- * You can create only one mount target for a One Zone file system. You must
- * create that mount target in the same Availability Zone in which the file system is located. Use the
- * `AvailabilityZoneName` and `AvailabiltyZoneId` properties in the DescribeFileSystems response object to get this information. Use the
- * `subnetId` associated with the file system's Availability Zone when creating the mount
- * target.
- *
- * For more information, see Amazon EFS: How it Works.
- *
- * To create a mount target for a file system, the file system's lifecycle state must be
- * `available`. For more information, see DescribeFileSystems.
- *
- * In the request, provide the following:
- *
- * - The file system ID for which you are creating the mount
- * target.
- *
- * - A subnet ID, which determines the following:
- *
- * - The VPC in which Amazon EFS creates the mount target
- *
- * - The Availability Zone in which Amazon EFS creates the mount target
- *
- * - The IP address range from which Amazon EFS selects the IP address of the mount target
- * (if you don't specify an IP address in the request)
- *
- * After creating the mount target, Amazon EFS returns a response that includes, a
- * `MountTargetId` and an `IpAddress`. You use this IP address when
- * mounting the file system in an EC2 instance. You can also use the mount target's
- * DNS name when mounting the file system. The EC2 instance on which you mount the file
- * system by using the mount target can resolve the mount target's DNS name to its IP
- * address. For more information, see How it Works:
- * Implementation Overview.
+ * After creating the mount target, Amazon EFS returns a response that includes a
+ * `MountTargetId` and an IP address (`IpAddress` or
+ * `Ipv6Address`). You use this IP address when mounting the file system in an
+ * EC2 instance. You can also use the mount target's DNS name when mounting the file
+ * system. The EC2 instance on which you mount the file system by using the mount target
+ * can resolve the mount target's DNS name to its IP address. For more information, see
+ * How Amazon EFS
+ * works.
  *
  * Note that you can create mount targets for a file system in only one VPC, and there can be
- * only one mount target per Availability Zone. That is, if the file system already has one or more
- * mount targets created for it, the subnet specified in the request to add another mount target
- * must meet the following requirements:
- *
- * - Must belong to the same VPC as the subnets of the existing mount targets
- *
- * - Must not be in the same Availability Zone as any of the subnets of the existing mount
- * targets
+ * only one mount target per Availability Zone. For more information, see Creating mount
+ * targets.
  *
  * If the request satisfies the requirements, Amazon EFS does the following:
  *
  * - Creates a new mount target in the specified subnet.
  *
- * - Also creates a new network interface in the subnet as follows:
+ * - Creates a new network interface in the subnet with the folowing:
  *
- * - If the request provides an `IpAddress`, Amazon EFS assigns that
- * IP address to the network interface. Otherwise, Amazon EFS assigns a free
- * address in the subnet (in the same way that the Amazon EC2
- * `CreateNetworkInterface` call does when a request does not specify a
- * primary private IP address).
- *
- * - If the request provides `SecurityGroups`, this network interface is
- * associated with those security groups. Otherwise, it belongs to the default security
- * group for the subnet's VPC.
- *
- * - Assigns the description Mount target *fsmt-id* for
- * file system *fs-id*
+ * - The description Mount target *fsmt-id* for file system
+ * *fs-id*
  * where
  * *fsmt-id*
  * is the mount target ID, and
  * *fs-id*
  * is the `FileSystemId`.
  *
- * - Sets the `requesterManaged` property of the network interface to
- * `true`, and the `requesterId` value to
+ * - The `requesterManaged` property of the network interface set to
+ * `true`, and the `requesterId` value set to
  * `EFS`.
  *
- * Each Amazon EFS mount target has one corresponding requester-managed
- * EC2 network interface. After the network interface is created, Amazon EFS
- * sets the `NetworkInterfaceId` field in the mount target's description to
- * the network interface ID, and the `IpAddress` field to its address. If network
- * interface creation fails, the entire `CreateMountTarget` operation
- * fails.
+ * Each mount target has one corresponding requester-managed EC2 network
+ * interface. After the network interface is created, Amazon EFS sets the
+ * `NetworkInterfaceId` field in the mount target's description to the
+ * network interface ID, and the IP address to its address. If network interface creation
+ * fails, the entire `CreateMountTarget` operation fails.
  *
  * The `CreateMountTarget` call returns only after creating the network
  * interface, but while the mount target state is still `creating`, you can check
  * the mount target creation status by calling the DescribeMountTargets operation, which among other things returns the mount
  * target state.
  *
- * We recommend that you create a mount target in each of the Availability Zones. There are cost
- * considerations for using a file system in an Availability Zone through a mount target created in
- * another Availability Zone. For more information, see Amazon EFS pricing. In addition, by always using a mount target local to the
- * instance's Availability Zone, you eliminate a partial failure scenario. If the Availability Zone in
- * which your mount target is created goes down, then you can't access your file system
- * through that mount target.
- *
  * This operation requires permissions for the following action on the file
  * system:
  *
  * - `elasticfilesystem:CreateMountTarget`
  *
- * This operation also requires permissions for the following Amazon EC2
- * actions:
+ * Unless you use the Amazon EFS service-linked
+ * role, which performs these actions on
+ * your behalf by default, this operation also requires permissions for the following Amazon
+ * EC2 actions:
  *
  * - `ec2:DescribeSubnets`
  *
@@ -1133,8 +1153,8 @@ export const createMountTarget: API.OperationMethod<
   CreateMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateMountTargetRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<MountTargetDescription>,
+  input: __S(56, __c7, 0) as any as S.Schema<CreateMountTargetRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<MountTargetDescription>,
   errors: [
     AvailabilityZonesMismatch,
     BadRequest,
@@ -1148,6 +1168,7 @@ export const createMountTarget: API.OperationMethod<
     SecurityGroupLimitExceeded,
     SecurityGroupNotFound,
     SubnetNotFound,
+    ThrottlingException,
     UnsupportedAvailabilityZone,
   ],
   serviceErrors: AwsServiceErrors,
@@ -1201,8 +1222,8 @@ export const createReplicationConfiguration: API.OperationMethod<
   CreateReplicationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(74, __c9, 2) as any as S.Schema<CreateReplicationConfigurationRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<ReplicationConfigurationDescription>,
+  input: __S(82, __c10, 2) as any as S.Schema<CreateReplicationConfigurationRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<ReplicationConfigurationDescription>,
   errors: [
     BadRequest,
     ConflictException,
@@ -1243,8 +1264,8 @@ export const createTags: API.OperationMethod<
   CreateTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateTagsRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<CreateTagsResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateTagsRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateTagsResponse>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1272,8 +1293,8 @@ export const deleteAccessPoint: API.OperationMethod<
   DeleteAccessPointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteAccessPointRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteAccessPointResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteAccessPointRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteAccessPointResponse>,
   errors: [AccessPointNotFound, BadRequest, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1318,8 +1339,8 @@ export const deleteFileSystem: API.OperationMethod<
   DeleteFileSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteFileSystemRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteFileSystemResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteFileSystemRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteFileSystemResponse>,
   errors: [BadRequest, FileSystemInUse, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1348,8 +1369,8 @@ export const deleteFileSystemPolicy: API.OperationMethod<
   DeleteFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteFileSystemPolicyRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteFileSystemPolicyResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteFileSystemPolicyRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteFileSystemPolicyResponse>,
   errors: [BadRequest, FileSystemNotFound, IncorrectFileSystemLifeCycleState, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1364,6 +1385,7 @@ export type DeleteMountTargetError =
   | DependencyTimeout
   | InternalServerError
   | MountTargetNotFound
+  | ThrottlingException
   | CommonErrors;
 /**
  * Deletes the specified mount target.
@@ -1385,8 +1407,10 @@ export type DeleteMountTargetError =
  * `deleting`. You can check the mount target deletion by calling the DescribeMountTargets operation, which returns a list of mount target
  * descriptions for the given file system.
  *
- * The operation also requires permissions for the following Amazon EC2 action on the
- * mount target's network interface:
+ * Unless you use the Amazon EFS service-linked
+ * role, which performs this action on
+ * your behalf by default, this operation also requires permissions for the following Amazon
+ * EC2 action on the mount target's network interface:
  *
  * - `ec2:DeleteNetworkInterface`
  */
@@ -1396,9 +1420,15 @@ export const deleteMountTarget: API.OperationMethod<
   DeleteMountTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteMountTargetRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteMountTargetResponse>,
-  errors: [BadRequest, DependencyTimeout, InternalServerError, MountTargetNotFound],
+  input: __S(136, __c17, 0) as any as S.Schema<DeleteMountTargetRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteMountTargetResponse>,
+  errors: [
+    BadRequest,
+    DependencyTimeout,
+    InternalServerError,
+    MountTargetNotFound,
+    ThrottlingException,
+  ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -1412,6 +1442,7 @@ export type DeleteReplicationConfigurationError =
   | FileSystemNotFound
   | InternalServerError
   | ReplicationNotFound
+  | ThrottlingException
   | CommonErrors;
 /**
  * Deletes a replication configuration. Deleting a replication configuration ends the
@@ -1428,9 +1459,15 @@ export const deleteReplicationConfiguration: API.OperationMethod<
   DeleteReplicationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteReplicationConfigurationRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteReplicationConfigurationResponse>,
-  errors: [BadRequest, FileSystemNotFound, InternalServerError, ReplicationNotFound],
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteReplicationConfigurationRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteReplicationConfigurationResponse>,
+  errors: [
+    BadRequest,
+    FileSystemNotFound,
+    InternalServerError,
+    ReplicationNotFound,
+    ThrottlingException,
+  ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
   retry: Retry,
@@ -1458,8 +1495,8 @@ export const deleteTags: API.OperationMethod<
   DeleteTagsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteTagsRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<DeleteTagsResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<DeleteTagsRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteTagsResponse>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1491,8 +1528,8 @@ export const describeAccessPoints: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccessPointDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DescribeAccessPointsRequest>,
-  output: __S(154, __c19, 2) as any as S.Schema<DescribeAccessPointsResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DescribeAccessPointsRequest>,
+  output: __S(162, __c20, 2) as any as S.Schema<DescribeAccessPointsResponse>,
   errors: [AccessPointNotFound, BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1518,8 +1555,8 @@ export const describeAccountPreferences: API.OperationMethod<
   DescribeAccountPreferencesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DescribeAccountPreferencesRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<DescribeAccountPreferencesResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DescribeAccountPreferencesRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<DescribeAccountPreferencesResponse>,
   errors: [InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1545,8 +1582,8 @@ export const describeBackupPolicy: API.OperationMethod<
   DescribeBackupPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DescribeBackupPolicyRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<BackupPolicyDescription>,
+  input: __S(184, __c23, 0) as any as S.Schema<DescribeBackupPolicyRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<BackupPolicyDescription>,
   errors: [
     BadRequest,
     FileSystemNotFound,
@@ -1580,8 +1617,8 @@ export const describeFileSystemPolicy: API.OperationMethod<
   DescribeFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeFileSystemPolicyRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<FileSystemPolicyDescription>,
+  input: __S(200, __c25, 0) as any as S.Schema<DescribeFileSystemPolicyRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<FileSystemPolicyDescription>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError, PolicyNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1629,8 +1666,8 @@ export const describeFileSystems: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FileSystemDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribeFileSystemsRequest>,
-  output: __S(210, __c26, 2) as any as S.Schema<DescribeFileSystemsResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DescribeFileSystemsRequest>,
+  output: __S(218, __c27, 2) as any as S.Schema<DescribeFileSystemsResponse>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1667,8 +1704,8 @@ export const describeLifecycleConfiguration: API.OperationMethod<
   DescribeLifecycleConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeLifecycleConfigurationRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<LifecycleConfigurationDescription>,
+  input: __S(224, __c28, 0) as any as S.Schema<DescribeLifecycleConfigurationRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<LifecycleConfigurationDescription>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1694,6 +1731,8 @@ export type DescribeMountTargetsError =
  * `elasticfilesystem:DescribeMountTargets` action, on either the file system ID
  * that you specify in `FileSystemId`, or on the file system of the mount target that
  * you specify in `MountTargetId`.
+ *
+ * The corresponding CLI command is `describe-mount-targets`.
  */
 export const describeMountTargets: API.PaginatedOperationMethod<
   DescribeMountTargetsRequest & RegionInput,
@@ -1702,8 +1741,8 @@ export const describeMountTargets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MountTargetDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DescribeMountTargetsRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<DescribeMountTargetsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DescribeMountTargetsRequest>,
+  output: __S(242, __c30, 2) as any as S.Schema<DescribeMountTargetsResponse>,
   errors: [
     AccessPointNotFound,
     BadRequest,
@@ -1750,8 +1789,8 @@ export const describeMountTargetSecurityGroups: API.OperationMethod<
   DescribeMountTargetSecurityGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DescribeMountTargetSecurityGroupsRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<DescribeMountTargetSecurityGroupsResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DescribeMountTargetSecurityGroupsRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<DescribeMountTargetSecurityGroupsResponse>,
   errors: [BadRequest, IncorrectMountTargetState, InternalServerError, MountTargetNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1780,8 +1819,8 @@ export const describeReplicationConfigurations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ReplicationConfigurationDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DescribeReplicationConfigurationsRequest>,
-  output: __S(250, __c31, 2) as any as S.Schema<DescribeReplicationConfigurationsResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DescribeReplicationConfigurationsRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<DescribeReplicationConfigurationsResponse>,
   errors: [
     BadRequest,
     FileSystemNotFound,
@@ -1827,8 +1866,8 @@ export const describeTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DescribeTagsRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<DescribeTagsResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DescribeTagsRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<DescribeTagsResponse>,
   errors: [BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1863,8 +1902,8 @@ export const listTagsForResource: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [AccessPointNotFound, BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1886,6 +1925,7 @@ export type ModifyMountTargetSecurityGroupsError =
   | MountTargetNotFound
   | SecurityGroupLimitExceeded
   | SecurityGroupNotFound
+  | ThrottlingException
   | CommonErrors;
 /**
  * Modifies the set of security groups in effect for a mount target.
@@ -1903,7 +1943,9 @@ export type ModifyMountTargetSecurityGroupsError =
  * target's file system.
  *
  * - `ec2:ModifyNetworkInterfaceAttribute` action on the mount target's network
- * interface.
+ * interface. Unless you use the Amazon EFS service-linked
+ * role, which performs this action on your behalf by default, you must have this
+ * permission.
  */
 export const modifyMountTargetSecurityGroups: API.OperationMethod<
   ModifyMountTargetSecurityGroupsRequest & RegionInput,
@@ -1911,8 +1953,8 @@ export const modifyMountTargetSecurityGroups: API.OperationMethod<
   ModifyMountTargetSecurityGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ModifyMountTargetSecurityGroupsRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<ModifyMountTargetSecurityGroupsResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<ModifyMountTargetSecurityGroupsRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<ModifyMountTargetSecurityGroupsResponse>,
   errors: [
     BadRequest,
     IncorrectMountTargetState,
@@ -1920,6 +1962,7 @@ export const modifyMountTargetSecurityGroups: API.OperationMethod<
     MountTargetNotFound,
     SecurityGroupLimitExceeded,
     SecurityGroupNotFound,
+    ThrottlingException,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1947,8 +1990,8 @@ export const putAccountPreferences: API.OperationMethod<
   PutAccountPreferencesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<PutAccountPreferencesRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<PutAccountPreferencesResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<PutAccountPreferencesRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<PutAccountPreferencesResponse>,
   errors: [BadRequest, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1974,8 +2017,8 @@ export const putBackupPolicy: API.OperationMethod<
   PutBackupPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<PutBackupPolicyRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<BackupPolicyDescription>,
+  input: __S(296, __c37, 0) as any as S.Schema<PutBackupPolicyRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<BackupPolicyDescription>,
   errors: [
     BadRequest,
     FileSystemNotFound,
@@ -2018,8 +2061,8 @@ export const putFileSystemPolicy: API.OperationMethod<
   PutFileSystemPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<PutFileSystemPolicyRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<FileSystemPolicyDescription>,
+  input: __S(304, __c38, 0) as any as S.Schema<PutFileSystemPolicyRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<FileSystemPolicyDescription>,
   errors: [
     BadRequest,
     FileSystemNotFound,
@@ -2102,8 +2145,8 @@ export const putLifecycleConfiguration: API.OperationMethod<
   PutLifecycleConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<PutLifecycleConfigurationRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<LifecycleConfigurationDescription>,
+  input: __S(312, __c39, 0) as any as S.Schema<PutLifecycleConfigurationRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<LifecycleConfigurationDescription>,
   errors: [BadRequest, FileSystemNotFound, IncorrectFileSystemLifeCycleState, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2131,8 +2174,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<TagResourceResponse>,
   errors: [AccessPointNotFound, BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2160,8 +2203,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [AccessPointNotFound, BadRequest, FileSystemNotFound, InternalServerError],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2190,7 +2233,7 @@ export const updateFileSystem: API.OperationMethod<
   UpdateFileSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<UpdateFileSystemRequest>,
+  input: __S(336, __c42, 0) as any as S.Schema<UpdateFileSystemRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<FileSystemDescription>,
   errors: [
     BadRequest,
@@ -2231,7 +2274,7 @@ export const updateFileSystemProtection: API.OperationMethod<
   UpdateFileSystemProtectionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<UpdateFileSystemProtectionRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<UpdateFileSystemProtectionRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<FileSystemProtectionDescription>,
   errors: [
     BadRequest,
@@ -2395,12 +2438,57 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          FileSystemId: S.String.pipe(T.HttpLabel("FileSystemId")),
+          PreferredAvailabilityZoneId: S.optional(S.String),
+          NetworkOrigin: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/2015-02-01/file-systems/{FileSystemId}/mount-sessions",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "CreateMountSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AvailabilityZoneId: S.optional(S.String),
+          Ipv4Address: S.optional(S.String),
+          Ipv6Address: S.optional(S.String),
+          Port: S.optional(S.Number),
+          MountToken: S.optional(SensitiveString),
+          IssuedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "MountSessionEndpoint" });
+    case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FileSystemId: S.optional(S.String),
+          PreferredAvailabilityZoneId: S.optional(S.String),
+          Endpoints: S.optional(__S(50, __c6, 2)),
+        }),
+      ).annotate({ identifier: "CreateMountSessionResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           FileSystemId: S.String,
           SubnetId: S.String,
           IpAddress: S.optional(S.String),
           Ipv6Address: S.optional(S.String),
           IpAddressType: S.optional(S.String),
-          SecurityGroups: S.optional(__S(56, __c7, 0)),
+          SecurityGroups: S.optional(__S(64, __c8, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/2015-02-01/mount-targets" }),
@@ -2414,13 +2502,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateMountTargetRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2436,11 +2524,12 @@ function __c8(j: number): any {
           AvailabilityZoneId: S.optional(S.String),
           AvailabilityZoneName: S.optional(S.String),
           VpcId: S.optional(S.String),
+          StatusMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "MountTargetDescription" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2453,12 +2542,12 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "DestinationToCreate" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           SourceFileSystemId: S.String.pipe(T.HttpLabel("SourceFileSystemId")),
-          Destinations: __S(73, __c9, 1),
+          Destinations: __S(81, __c10, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -2475,7 +2564,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateReplicationConfigurationRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2490,7 +2579,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "Destination" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2499,13 +2588,13 @@ function __c10(j: number): any {
           SourceFileSystemArn: S.String,
           OriginalSourceFileSystemArn: S.String,
           CreationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Destinations: __S(81, __c10, 1),
+          Destinations: __S(89, __c11, 1),
           SourceFileSystemOwnerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReplicationConfigurationDescription" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2525,13 +2614,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateTagsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CreateTagsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2548,7 +2637,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteAccessPointRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2565,7 +2654,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteFileSystemRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2582,7 +2671,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteFileSystemPolicyRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2599,7 +2688,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteMountTargetRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2622,13 +2711,13 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteReplicationConfigurationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String.pipe(T.HttpLabel("FileSystemId")),
-          TagKeys: __S(56, __c7, 0),
+          TagKeys: __S(64, __c8, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/2015-02-01/delete-tags/{FileSystemId}" }),
@@ -2642,7 +2731,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteTagsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2666,15 +2755,18 @@ function __c19(j: number): any {
       return S.Array(__S(20, __c2, 4));
     case 2:
       return S.suspend(() =>
-        S.Struct({ AccessPoints: S.optional(__S(153, __c19, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ AccessPoints: S.optional(__S(161, __c20, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "DescribeAccessPointsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), MaxResults: S.optional(S.Number) }).pipe(
+        S.Struct({
+          NextToken: S.optional(S.String).pipe(T.HttpQuery("NextToken")),
+          MaxResults: S.optional(S.Number).pipe(T.HttpQuery("MaxResults")),
+        }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/2015-02-01/account-preferences" }),
             svc,
@@ -2688,13 +2780,13 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ResourceIdPreference: S.optional(__S(169, __c21, 1)),
+          ResourceIdPreference: S.optional(__S(177, __c22, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAccountPreferencesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2702,12 +2794,12 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceIdType: S.optional(S.String),
-          Resources: S.optional(__S(168, __c21, 0)),
+          Resources: S.optional(__S(176, __c22, 0)),
         }),
       ).annotate({ identifier: "ResourceIdPreference" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2724,19 +2816,19 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DescribeBackupPolicyRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Status: S.String })).annotate({
         identifier: "BackupPolicy",
       });
     case 1:
-      return S.suspend(() => S.Struct({ BackupPolicy: S.optional(__S(184, __c23, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ BackupPolicy: S.optional(__S(192, __c24, 0)) })).annotate({
         identifier: "BackupPolicyDescription",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2753,7 +2845,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DescribeFileSystemPolicyRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2761,7 +2853,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "FileSystemPolicyDescription" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2787,13 +2879,13 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Marker: S.optional(S.String),
-          FileSystems: S.optional(__S(209, __c26, 1)),
+          FileSystems: S.optional(__S(217, __c27, 1)),
           NextMarker: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeFileSystemsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2813,7 +2905,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DescribeLifecycleConfigurationRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2824,14 +2916,14 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "LifecyclePolicy" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ LifecyclePolicies: S.optional(__S(225, __c28, 1)) }),
+        S.Struct({ LifecyclePolicies: S.optional(__S(233, __c29, 1)) }),
       ).annotate({ identifier: "LifecycleConfigurationDescription" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2853,18 +2945,18 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "DescribeMountTargetsRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Marker: S.optional(S.String),
-          MountTargets: S.optional(__S(233, __c29, 1)),
+          MountTargets: S.optional(__S(241, __c30, 1)),
           NextMarker: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMountTargetsResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2883,12 +2975,12 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "DescribeMountTargetSecurityGroupsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ SecurityGroups: __S(56, __c7, 0) })).annotate({
+      return S.suspend(() => S.Struct({ SecurityGroups: __S(64, __c8, 0) })).annotate({
         identifier: "DescribeMountTargetSecurityGroupsResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2908,14 +3000,14 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "DescribeReplicationConfigurationsRequest" });
     case 1:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(90, __c11, 2));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Replications: S.optional(__S(249, __c31, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ Replications: S.optional(__S(257, __c32, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "DescribeReplicationConfigurationsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2944,7 +3036,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DescribeTagsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2969,13 +3061,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           MountTargetId: S.String.pipe(T.HttpLabel("MountTargetId")),
-          SecurityGroups: S.optional(__S(56, __c7, 0)),
+          SecurityGroups: S.optional(__S(64, __c8, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -2992,7 +3084,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyMountTargetSecurityGroupsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3009,17 +3101,17 @@ function __c35(j: number): any {
       ).annotate({ identifier: "PutAccountPreferencesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ResourceIdPreference: S.optional(__S(169, __c21, 1)) }),
+        S.Struct({ ResourceIdPreference: S.optional(__S(177, __c22, 1)) }),
       ).annotate({ identifier: "PutAccountPreferencesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String.pipe(T.HttpLabel("FileSystemId")),
-          BackupPolicy: __S(184, __c23, 0),
+          BackupPolicy: __S(192, __c24, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/2015-02-01/file-systems/{FileSystemId}/backup-policy" }),
@@ -3033,7 +3125,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PutBackupPolicyRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3054,13 +3146,13 @@ function __c37(j: number): any {
       ).annotate({ identifier: "PutFileSystemPolicyRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileSystemId: S.String.pipe(T.HttpLabel("FileSystemId")),
-          LifecyclePolicies: __S(225, __c28, 1),
+          LifecyclePolicies: __S(233, __c29, 1),
         }).pipe(
           T.all(
             T.Http({
@@ -3077,7 +3169,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "PutLifecycleConfigurationRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3097,13 +3189,13 @@ function __c39(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ResourceId: S.String.pipe(T.HttpLabel("ResourceId")),
-          TagKeys: __S(56, __c7, 0).pipe(T.HttpQuery("tagKeys")),
+          TagKeys: __S(64, __c8, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/2015-02-01/resource-tags/{ResourceId}" }),
@@ -3117,7 +3209,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3138,7 +3230,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdateFileSystemRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

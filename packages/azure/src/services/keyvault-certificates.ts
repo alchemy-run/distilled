@@ -676,7 +676,7 @@ export interface UpdateCertificateRequest {
   /** The name of the certificate in the given key vault. */
   certificateName: string;
   /** The version of the certificate. */
-  certificateVersion: string;
+  certificateVersion?: string | undefined;
   /** The management policy for the certificate. */
   policy?: CertificatePolicyInput | undefined;
   /** The attributes of the certificate (optional). */
@@ -1990,7 +1990,7 @@ function __c20(j: number): any {
         S.Struct({
           vaultBaseUrl: S.String.pipe(T.HostLabel()),
           certificateName: S.String.pipe(T.Label()),
-          certificateVersion: S.String.pipe(T.Label()),
+          certificateVersion: S.optional(S.String.pipe(T.Label())),
           policy: S.optional(__S(432, __c27, 0)),
           attributes: S.optional(__S(416, __c26, 0)),
           tags: S.optional(__S(464, __c29, 0)),
