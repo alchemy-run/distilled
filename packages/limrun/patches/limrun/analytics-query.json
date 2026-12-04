@@ -1,0 +1,117 @@
+{
+  "description": "Send the analytics time filters the way Limrun reads them. The spec declares `startedAt` and `stoppedAt` on `GET /v1/analytics` and `GET /v1/analytics/instances` as `style: deepObject` objects `{gte, lte}`, which the REST protocol spells as dotted keys (`startedAt.gte=`). Limrun ignores those: observed 2026-12-03, `GET /v1/analytics?startedAt.gte=2026-11-01T00:00:00Z` answers 400 `{\"message\":\"bad analytics request: at least one time bound is required\"}`, and `?startedAt%5Bgte%5D=2026-11-01T00:00:00Z` answers 200. The official TypeScript SDK sends `startedAt[gte]` (limrun-inc/typescript-sdk@ad8496e src/resources/analytics.ts:1123-1133, `analyticsQuery`). Each bound becomes its own query member bound to the bracketed name.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/startedAt"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/startedAtGte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "startedAt[gte]",
+          "smithy.api#documentation": "Inclusive lower bound (RFC 3339) on when the instance started."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/startedAtLte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "startedAt[lte]",
+          "smithy.api#documentation": "Inclusive upper bound (RFC 3339) on when the instance started."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/stoppedAt"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/stoppedAtGte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "stoppedAt[gte]",
+          "smithy.api#documentation": "Inclusive lower bound (RFC 3339) on when the instance stopped."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsRequest/members/stoppedAtLte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "stoppedAt[lte]",
+          "smithy.api#documentation": "Inclusive upper bound (RFC 3339) on when the instance stopped."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/startedAt"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/startedAtGte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "startedAt[gte]",
+          "smithy.api#documentation": "Inclusive lower bound (RFC 3339) on when the instance started."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/startedAtLte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "startedAt[lte]",
+          "smithy.api#documentation": "Inclusive upper bound (RFC 3339) on when the instance started."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/stoppedAt"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/stoppedAtGte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "stoppedAt[gte]",
+          "smithy.api#documentation": "Inclusive lower bound (RFC 3339) on when the instance stopped."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetV1AnalyticsInstancesRequest/members/stoppedAtLte",
+      "before": "region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "stoppedAt[lte]",
+          "smithy.api#documentation": "Inclusive upper bound (RFC 3339) on when the instance stopped."
+        }
+      }
+    }
+  ]
+}
