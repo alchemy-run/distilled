@@ -2470,6 +2470,7 @@ export type PaymentFeeOrigin =
   | "revshare_percentage_fee"
   | "application_fee"
   | "high_risk_merchant_fee"
+  | "dispute_insurance_fee"
   | "economic_intelligence_percentage_fee"
   | "payment_return_fee";
 /** The family the fee belongs to: `whop_fee`, `processing_fee`, `affiliate_program_fee`, or `other_fee`. */

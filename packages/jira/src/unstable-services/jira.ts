@@ -2044,7 +2044,7 @@ export interface CustomFieldContextSingleUserPickerDefaults {
   /** The ID of the context. */
   contextId: string;
   type: string;
-  userFilter: UserFilter;
+  userFilter?: UserFilter | undefined;
 }
 /** The IDs of the default users. */
 export type CustomFieldContextDefaultValueMultiUserPickerAccountIdsList = Array<string>;
@@ -2167,7 +2167,7 @@ export interface CustomFieldContextDefaultValueSingleVersionPicker {
   type: string;
   /** The ID of the default version. */
   versionId: string;
-  /** The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
+  /** Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
   versionOrder?: string | undefined;
 }
 /** The IDs of the default versions. */
@@ -2179,7 +2179,7 @@ export interface CustomFieldContextDefaultValueMultipleVersionPicker {
   type: string;
   /** The IDs of the default versions. */
   versionIds: CustomFieldContextDefaultValueMultipleVersionPickerVersionIdsList;
-  /** The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
+  /** Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`. */
   versionOrder?: string | undefined;
 }
 /** The default text for a Forge string custom field. */
@@ -5155,7 +5155,7 @@ export const getBulkScreenTabs: API.OperationMethod<
 }));
 
 export type GetContextDefaultValuesError = BadRequest | Forbidden | NotFound | JiraOpError;
-/** Get default values for a custom field grouped by context and issue type Returns a paginated list of default values grouped by custom field context. Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \{@code issueTypeId\} limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter. The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+/** Get default values for a custom field grouped by context and issue type Returns a paginated list of default values grouped by custom field context. Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by \{@code issueTypeId\} limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter. The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`. Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const getContextDefaultValues: API.PaginatedOperationMethod<
   GetContextDefaultValuesRequest,
   PageBeanContextDefaultValues,
@@ -6246,7 +6246,7 @@ export const searchSecuritySchemes: API.PaginatedOperationMethod<
 ) as any;
 
 export type SetContextDefaultValuesError = BadRequest | Forbidden | NotFound | JiraOpError;
-/** Set default values for a custom field by context and issue type Updates default values for individual issue types in custom field contexts. Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details. Each entry targets either one issue type through \{@code issueTypeId\}, or the catch-all configuration through \{@code isAnyIssueType=true\}. Null clears the base default. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \{@code set\}, which requires a value. \{@code operation="removeOverride"\} requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid. */
+/** Set default values for a custom field by context and issue type Updates default values for individual issue types in custom field contexts. Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details. Each entry targets either one issue type through \{@code issueTypeId\}, or the catch-all configuration through \{@code isAnyIssueType=true\}. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to \{@code set\}, which requires a value. \{@code operation="removeOverride"\} requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid. */
 export const setContextDefaultValues: API.OperationMethod<
   SetContextDefaultValuesRequest,
   SetContextDefaultValuesResponse,
