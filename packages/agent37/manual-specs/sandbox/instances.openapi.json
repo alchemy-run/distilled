@@ -1,0 +1,1381 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 Instances",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/instances": {
+      "post": {
+        "operationId": "createInstance",
+        "tags": ["Instances"],
+        "summary": "Create an instance",
+        "description": "Creates a persistent sandbox from a template and returns once `status` is `running`. The wallet must hold one day of the instance's running rate (nothing is debited), and the instance's memory must fit under the workspace memory limit.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/create"
+        },
+        "requestBody": {
+          "required": false,
+          "description": "Every field is optional.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The full instance object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listInstances",
+        "tags": ["Instances"],
+        "summary": "List instances",
+        "description": "Lists the workspace's instances, newest first.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/list"
+        },
+        "responses": {
+          "200": {
+            "description": "Each item is the full instance object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstancesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}": {
+      "get": {
+        "operationId": "getInstance",
+        "tags": ["Instances"],
+        "summary": "Get an instance",
+        "description": "Reads an instance's status, resources, and URLs. Unknown, deleted, or other-workspace ids return `404 not_found`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/get"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The full instance object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "editInstance",
+        "tags": ["Instances"],
+        "summary": "Edit an instance",
+        "description": "Edits an instance's name, metadata, environment variables, auto-sleep, auto-delete, and network settings without touching the running container. Works in any state except `deleted`; edits never bill. New `env` values reach the container only on its next start, restart, update, or resize.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/edit"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Send at least one field; an empty body returns `400 invalid_request`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The full instance object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteInstance",
+        "tags": ["Instances"],
+        "summary": "Delete an instance",
+        "description": "Permanently deletes an instance, its files, and its backups, and ends its billing. Acts once: a repeat delete returns `404`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/delete"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The deletion acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteInstanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/stop": {
+      "post": {
+        "operationId": "stopInstance",
+        "tags": ["Instances"],
+        "summary": "Stop an instance",
+        "description": "Halts the container, keeping its data; a stopped instance bills disk only and stays down until an explicit start. Stopping a sleeper discards its checkpoint; returns `409 try_again` while a sleep checkpoint is being written, and `400` for a sleeper in cold storage.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/stop"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `{ id, status }` acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/start": {
+      "post": {
+        "operationId": "startInstance",
+        "tags": ["Instances"],
+        "summary": "Start an instance",
+        "description": "Starts a stopped instance or wakes a sleeping one. When the instance has to move hosts and the move outlives the request, it answers `202` with `status` still `starting`; poll `GET /v1/instances/{id}` until `running`. Returns `402` for a past-due instance and `409` when the memory limit or fleet capacity is exceeded.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/start"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `{ id, status }` acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAck"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The same acknowledgement, while a move to another host outlives the request: the instance reads `starting` until the platform finishes it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/sleep": {
+      "post": {
+        "operationId": "sleepInstance",
+        "tags": ["Instances"],
+        "summary": "Sleep an instance",
+        "description": "Puts a `running` instance to sleep now, saving memory and processes and billing disk only; returns once the instance is asleep. A sleep that cannot save memory returns `502 memory_not_saved` and leaves the instance asleep without its memory.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/sleep"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `{ id, status }` acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SleepInstanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/restart": {
+      "post": {
+        "operationId": "restartInstance",
+        "tags": ["Instances"],
+        "summary": "Restart an instance",
+        "description": "Recreates the container from the image already on the host, keeping its data; the instance must be `running`. Concurrent restarts return `409 try_again`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/restart"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The `{ id, status }` acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/update": {
+      "post": {
+        "operationId": "updateInstance",
+        "tags": ["Instances"],
+        "summary": "Update an instance",
+        "description": "Pulls the template's image and resets the operating system layer to it, keeping only the data at the instance's `mount_path`. Also sets, moves, or clears a version pin, or migrates the instance onto another template. A sleeping instance is woken first; a stopped one stays `stopped`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/update"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "Optional; omit to re-resolve the stored template.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The update acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateInstanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/resize": {
+      "post": {
+        "operationId": "resizeInstance",
+        "tags": ["Instances"],
+        "summary": "Resize an instance",
+        "description": "Changes an instance's CPU, memory, or disk, keeping its id and URLs; the container is recreated and in-memory state is lost. Disk only grows. When the instance has to move hosts and the move outlives the request, it answers `202` with `status` still `updating`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/resize"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The target shape.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResizeInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The resize acknowledgement with the new `resources`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResizeInstanceResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The same acknowledgement, while a move to another host outlives the request: the instance reads `updating` until the platform finishes it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResizeInstanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/fork": {
+      "post": {
+        "operationId": "forkInstance",
+        "tags": ["Instances"],
+        "summary": "Fork an instance",
+        "description": "Copies an instance's disk into a new, independent instance with its own id, URLs, budget, and meter; processes do not carry over. The source must be `running`, `stopped`, or `sleeping`. A long copy answers `202` with the new instance `provisioning`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/fork"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "Optional; every field defaults to the source's.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForkInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new instance's full object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The new instance's full object, while a copy the long way outlives the request: it reads `provisioning` until the platform finishes it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/snapshot": {
+      "post": {
+        "operationId": "snapshotInstance",
+        "tags": ["Instances"],
+        "summary": "Snapshot an instance",
+        "description": "Saves everything on the instance's disk as a workspace template that new instances can be created from; the instance keeps running. Requires a wallet balance and bills snapshot storage. Agent37 agent templates and `agent37-n8n` cannot be snapshotted.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/snapshot"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The template to save the snapshot as.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The template object, initially with `status: \"saving\"`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Template"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/backups": {
+      "get": {
+        "operationId": "listInstanceBackups",
+        "tags": ["Instances"],
+        "summary": "List backups",
+        "description": "Lists an instance's restore points, newest first: up to seven automatic nightly backups and one manual backup.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/list-backups"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The instance's backups.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInstanceBackupsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createInstanceBackup",
+        "tags": ["Instances"],
+        "summary": "Create a backup",
+        "description": "Backs the instance up now without pausing it and returns when the backup finishes, which can take minutes. One on-demand backup per instance every 15 minutes; a second call returns `429 rate_limited` with `Retry-After`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/create-backup"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "The backup record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceBackup"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/instances/{id}/restore": {
+      "post": {
+        "operationId": "restoreInstance",
+        "tags": ["Instances"],
+        "summary": "Restore a backup",
+        "description": "Replaces the instance's data in place with a backup; files written after it are lost and no safety copy is taken. The instance must be `running` or `stopped`; the call returns when the copy is done, up to 12 minutes.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/instances/restore"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The instance id, returned when you create an instance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{10}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The backup to restore.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreInstanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The `{ id, status }` acknowledgement.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceAck"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "InstanceStatus": {
+        "type": "string",
+        "enum": [
+          "provisioning",
+          "running",
+          "stopping",
+          "stopped",
+          "starting",
+          "restarting",
+          "updating",
+          "sleeping",
+          "waking",
+          "failed",
+          "deleting",
+          "deleted"
+        ],
+        "description": "The instance lifecycle state. `running` means the computer is up (poll `GET /v1/health` before the first message); `stopped` holds until an explicit start; `sleeping` wakes on any request to its URLs; `updating` covers update, resize, and restore."
+      },
+      "InstanceType": {
+        "type": "string",
+        "enum": ["default", "vm", "performance"],
+        "description": "`default` is the cheapest gVisor sandbox. `vm` is a whole virtual machine with its own kernel at 2.5x the default compute rate. `performance` is a VM with dedicated cores at 4x the default compute rate. Fixed for the life of the instance."
+      },
+      "InstanceRegion": {
+        "type": "string",
+        "enum": ["us", "eu", "ap-south"],
+        "description": "Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). Fixed for the life of the instance. `eu` and `ap-south` run only `vm` and `performance` instances."
+      },
+      "InstanceStatusReason": {
+        "type": "object",
+        "description": "Why the most recent lifecycle operation failed. Also reads `instance_limit_reached` on a sleeper woken past the memory limit, or `memory_not_saved` on a sleeper whose memory a sleep could not save.",
+        "required": ["code", "message", "operation", "at"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The failure code, for example `provisioning_failed`, `instance_limit_reached`, or `memory_not_saved`."
+          },
+          "message": {
+            "type": "string",
+            "description": "The classified failure reason, the same `message` the failing request's error carried."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Raw failure output, including the tail of the container's console log when the container exited or never opened its port. Present only when available."
+          },
+          "operation": {
+            "type": "string",
+            "description": "The lifecycle operation that failed, for example a create, `start`, `restart`, `update`, `resize`, or `restore`."
+          },
+          "at": {
+            "type": "integer",
+            "description": "When the failure happened, in epoch seconds."
+          }
+        }
+      },
+      "InstanceResources": {
+        "type": "object",
+        "description": "The instance shape: vCPUs, memory, and disk.",
+        "required": ["cpu", "memory", "disk"],
+        "properties": {
+          "cpu": {
+            "type": "integer",
+            "description": "vCPUs."
+          },
+          "memory": {
+            "type": "integer",
+            "description": "Memory in GB."
+          },
+          "disk": {
+            "type": "integer",
+            "description": "Disk in GB."
+          }
+        }
+      },
+      "InstanceResourcesRequest": {
+        "type": "object",
+        "description": "A requested instance shape. Valid shapes are 2 vCPU / 4 GB, 4 / 8, 4 / 16, 4 / 32, and on `vm` or `performance` also 8 / 64; disk is any whole number of GB within the shape's range. Omitted fields take their defaults.",
+        "properties": {
+          "cpu": {
+            "type": "integer",
+            "maximum": 8,
+            "description": "vCPUs: up to 4, or 8 with 64 GB of memory on a VM or Performance instance. On create, a request for more cores than a shape has keeps its memory and gets that shape's cores."
+          },
+          "memory": {
+            "type": "integer",
+            "description": "Memory in GB."
+          },
+          "disk": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 100,
+            "description": "Disk in GB: 2-12, 2-20, 2-40, or 2-80 by shape on `default`; 2-60 on the smallest shape and 2-100 on larger ones for `vm` and `performance`. Defaults to 4, 6, 12, or 24 by shape, 12 for `agent37-ubuntu` and `agent37-android`, 48 for 8 vCPU / 64 GB."
+          }
+        }
+      },
+      "InstanceNetwork": {
+        "description": "Where the instance can connect: `\"allow-all\"` (the public internet), `\"deny-all\"` (nothing, DNS included), or `{ \"allow\": [...] }` with domains and IPv4 addresses and ranges.",
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": ["allow-all", "deny-all"],
+            "description": "`allow-all` reaches the whole public internet; `deny-all` reaches nothing, including DNS."
+          },
+          {
+            "$ref": "#/components/schemas/InstanceNetworkAllowList"
+          }
+        ]
+      },
+      "InstanceNetworkAllowList": {
+        "type": "object",
+        "description": "An outbound allow list.",
+        "required": ["allow"],
+        "properties": {
+          "allow": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            },
+            "description": "Domains (`github.com`, or `*.github.com` for the name and every name under it) and IPv4 addresses and CIDR ranges, up to 100 entries. IPv6 is rejected. Stored lowercase, bare addresses as `/32`, ranges as their network address."
+          }
+        }
+      },
+      "InstancePublicPort": {
+        "type": "object",
+        "description": "A public port: a permanent, unauthenticated HTTPS URL for one port of the instance.",
+        "required": ["port", "url", "domain_urls", "prefix", "label", "created"],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "The container port the URL routes to."
+          },
+          "url": {
+            "type": "string",
+            "description": "The public HTTPS URL. With no `prefix`, the hostname is a server-minted 20-character random slug and the URL itself is the only credential; with a prefix it is `{prefix}-{instanceId}`.",
+            "x-sensitive": true
+          },
+          "domain_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The same URL mirrored under each of the workspace's active custom domains; empty until a domain is active."
+          },
+          "prefix": {
+            "type": "string",
+            "nullable": true,
+            "description": "The prefix chosen at creation, or `null` for a slug URL."
+          },
+          "label": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 64,
+            "description": "A cosmetic display name, up to 64 characters. Never affects the URL."
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the entry was created, in epoch seconds."
+          }
+        }
+      },
+      "InstancePublicPortSpec": {
+        "type": "object",
+        "description": "A public port to create with the instance.",
+        "required": ["port"],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "description": "The container port to expose. Any port except `22022` (SSH)."
+          },
+          "prefix": {
+            "type": "string",
+            "maxLength": 30,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "description": "A deterministic hostname `{prefix}-{instanceId}` instead of a random slug: 1-30 lowercase letters, digits, or hyphens, with no leading or trailing hyphen. Guessable by design."
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "A cosmetic display name, up to 64 characters."
+          }
+        }
+      },
+      "CreateInstanceBudget": {
+        "type": "object",
+        "description": "Caps on the instance's managed usage (managed LLM, Brave search, Composio, Perflo), in micros (USD x 1,000,000). Ceilings, not money: spend still draws the workspace wallet.",
+        "properties": {
+          "monthly_cap_micros": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "Monthly managed-spend cap in micros. Resets each UTC month."
+          },
+          "credit_micros": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "description": "One-time headroom in micros. Persists until consumed, after the monthly portion is exhausted."
+          }
+        }
+      },
+      "Instance": {
+        "type": "object",
+        "description": "A persistent, isolated sandbox. Timestamps are epoch seconds.",
+        "required": [
+          "id",
+          "status",
+          "status_reason",
+          "template",
+          "template_revision",
+          "image_ref",
+          "image_digest",
+          "type",
+          "region",
+          "mount_path",
+          "resources",
+          "url",
+          "domain_urls",
+          "public_ports",
+          "name",
+          "metadata",
+          "auto_sleep",
+          "idle_timeout_seconds",
+          "auto_delete_seconds",
+          "network",
+          "past_due",
+          "created"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]{10}$",
+            "description": "A bare 10-character lowercase alphanumeric id, no prefix. It doubles as the DNS label in the instance's URL."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceStatus"
+          },
+          "status_reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceStatusReason"
+              }
+            ],
+            "nullable": true,
+            "description": "Why the most recent lifecycle operation failed, or `null` when there is no failure reason."
+          },
+          "template": {
+            "type": "string",
+            "description": "The template the instance was built from, including its version pin when it has one (`agent37-hermes@<tag>`, `my-agent@2`)."
+          },
+          "template_revision": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The workspace template revision installed. Changes only on create or update; `null` for system templates and for instances created before revisions existed."
+          },
+          "image_ref": {
+            "type": "string",
+            "nullable": true,
+            "description": "The public source reference for a system template or registry-born workspace template. `null` for an image published by a cloud build."
+          },
+          "image_digest": {
+            "type": "string",
+            "nullable": true,
+            "description": "The immutable `sha256:...` digest of the image the instance runs. `null` only on older instances that predate digest pinning."
+          },
+          "type": {
+            "$ref": "#/components/schemas/InstanceType"
+          },
+          "region": {
+            "$ref": "#/components/schemas/InstanceRegion"
+          },
+          "mount_path": {
+            "type": "string",
+            "description": "The folder the disk is mounted at: the `mount_path` set on create, or else the image user's home folder."
+          },
+          "resources": {
+            "$ref": "#/components/schemas/InstanceResources"
+          },
+          "url": {
+            "type": "string",
+            "description": "The bare instance URL, `https://{instanceId}.agent37.app`, routed to the template's `default_port` (`3737` unless declared). Other ports are at `https://{instanceId}-{port}.agent37.app`."
+          },
+          "domain_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instance URL mirrored under each of the workspace's active custom domains; empty until a domain is active."
+          },
+          "public_ports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstancePublicPort"
+            },
+            "description": "The instance's public ports. `agent37-hermes` and `agent37-openclaw` instances start with one on `8443`, labelled `telegram`."
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Your label, echoed back."
+          },
+          "metadata": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Your key/value pairs, echoed back."
+          },
+          "auto_sleep": {
+            "type": "boolean",
+            "description": "Whether the instance sleeps on idle."
+          },
+          "idle_timeout_seconds": {
+            "type": "integer",
+            "description": "How long the instance must be idle before it sleeps, in seconds. Defaults to `900`."
+          },
+          "auto_delete_seconds": {
+            "type": "integer",
+            "nullable": true,
+            "description": "How long the instance may stay asleep or stopped before it is deleted, in seconds. `null` keeps it until you delete it."
+          },
+          "network": {
+            "$ref": "#/components/schemas/InstanceNetwork"
+          },
+          "slept_at": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Present only while `status` is `sleeping` or `waking`: when the instance fell asleep, in epoch seconds. Can be `null` or stale while the checkpoint is being written."
+          },
+          "past_due": {
+            "type": "boolean",
+            "description": "`true` when the workspace balance went negative and the instance was suspended. Top up to clear it."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Creation time in epoch seconds."
+          }
+        }
+      },
+      "CreateInstanceRequest": {
+        "type": "object",
+        "description": "Every field is optional; an empty body creates `agent37-base` on 2 vCPU / 4 GB.",
+        "properties": {
+          "template": {
+            "type": "string",
+            "default": "agent37-base",
+            "description": "A system or workspace template name, or another workspace's public template as `{workspace_id}/{name}`, with an optional `@<version>` pin (a tag on system templates, a revision number on workspace templates). Unknown names, unpublished versions, `@latest`, and direct image references return `400`."
+          },
+          "resources": {
+            "$ref": "#/components/schemas/InstanceResourcesRequest"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceType"
+              }
+            ],
+            "default": "default",
+            "description": "The instance type. `vm` and `performance` need a funded workspace and take longer to create; outside `us` only they are available."
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceRegion"
+              }
+            ],
+            "default": "us",
+            "description": "Where the instance runs. There is no fallback: a full region returns `503 no_capacity`."
+          },
+          "name": {
+            "type": "string",
+            "description": "A label for the instance."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Your own key/value pairs. Stored, never interpreted."
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Environment variables for the container, replayed on every restart, update, and wake. Keys are uppercase letters, digits, and underscores starting with a letter; each entry under 128 KB, 256 KB in total. Write-only; six platform-owned names are rejected.",
+            "x-sensitive": true
+          },
+          "budget": {
+            "$ref": "#/components/schemas/CreateInstanceBudget"
+          },
+          "auto_sleep": {
+            "type": "boolean",
+            "default": false,
+            "description": "Opt into auto-sleep: once no bytes have moved through the instance's URLs for `idle_timeout_seconds`, it is checkpointed to `sleeping` and bills disk alone."
+          },
+          "idle_timeout_seconds": {
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 86400,
+            "description": "How long the instance must be idle before it sleeps, in seconds. Only meaningful with `auto_sleep: true`.",
+            "default": 900
+          },
+          "auto_delete_seconds": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 3600,
+            "maximum": 31536000,
+            "description": "Delete the instance once it has stayed asleep or stopped for this many seconds. `null` keeps it until you delete it.",
+            "default": null
+          },
+          "public_ports": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/InstancePublicPortSpec"
+            },
+            "description": "Ports to expose at permanent unauthenticated URLs, at most 50 per instance and one per port."
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceNetwork"
+              }
+            ],
+            "description": "Where the instance can connect. Defaults to `\"allow-all\"`."
+          },
+          "mount_path": {
+            "type": "string",
+            "description": "The absolute folder the disk is mounted at, and the one folder an update keeps. Any absolute path except `/`; fixed for the life of the instance. Defaults to the image user's home folder (`/home/node` on system templates)."
+          }
+        }
+      },
+      "ListInstancesResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Instance"
+            },
+            "description": "The workspace's instances, newest first."
+          }
+        }
+      },
+      "EditInstanceRequest": {
+        "type": "object",
+        "minProperties": 1,
+        "description": "A partial edit: only the keys you send change. Send at least one field.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 60,
+            "description": "A label for the instance, up to 60 characters. `null` or `\"\"` clears it."
+          },
+          "metadata": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Your key/value pairs, up to 4 KB serialized. Replaces the stored object, not merged; `null` or `{}` clears it."
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Environment variables to set; a `null` value unsets that variable and unsent keys are left alone. Stored only: values reach the container on its next start, restart, update, or resize, never on a wake. Write-only.",
+            "x-sensitive": true
+          },
+          "auto_sleep": {
+            "type": "boolean",
+            "description": "Turn auto-sleep on or off. Takes effect within about half a minute, with no restart."
+          },
+          "idle_timeout_seconds": {
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 86400,
+            "description": "The new idle timeout, in seconds."
+          },
+          "auto_delete_seconds": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 3600,
+            "maximum": 31536000,
+            "description": "Delete the instance once it has stayed asleep or stopped for this many seconds, or `null` to turn it off."
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceNetwork"
+              }
+            ],
+            "description": "Where the instance can connect. Applies to the running instance within seconds, with no restart."
+          }
+        }
+      },
+      "DeleteInstanceResponse": {
+        "type": "object",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The deleted instance's id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Always `true`."
+          }
+        }
+      },
+      "InstanceAck": {
+        "type": "object",
+        "description": "A lifecycle acknowledgement carrying the resulting state only. `GET` the instance for its full representation.",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceStatus"
+          }
+        }
+      },
+      "SleepInstanceResponse": {
+        "type": "object",
+        "description": "A sleep acknowledgement.",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceStatus"
+          },
+          "status_reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstanceStatusReason"
+              }
+            ],
+            "nullable": true,
+            "description": "Present when the instance is asleep without its memory (`memory_not_saved`)."
+          }
+        }
+      },
+      "UpdateInstanceRequest": {
+        "type": "object",
+        "description": "The body is optional. Any field other than `template` returns `400`.",
+        "properties": {
+          "template": {
+            "type": "string",
+            "description": "A template name or version pin. The same template with `@<version>` sets or moves the pin, the bare name clears it, and a different template migrates the instance onto it. Omit to re-resolve the stored template."
+          }
+        }
+      },
+      "UpdateInstanceResponse": {
+        "type": "object",
+        "required": ["id", "status", "image_ref", "image_digest", "template_revision"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceStatus"
+          },
+          "template": {
+            "type": "string",
+            "description": "The applied template, present only when the request passed one."
+          },
+          "image_ref": {
+            "type": "string",
+            "nullable": true,
+            "description": "The public source reference of the applied image."
+          },
+          "image_digest": {
+            "type": "string",
+            "nullable": true,
+            "description": "The `sha256:...` digest of the applied image."
+          },
+          "template_revision": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The workspace template revision installed; `null` for system templates."
+          }
+        }
+      },
+      "ResizeInstanceRequest": {
+        "type": "object",
+        "minProperties": 1,
+        "description": "The target shape. Omitted fields keep their current value, at least one dimension must change, and the CPU and memory pair must be a valid shape (no adjustment, unlike create). Sending `region` returns `400`.",
+        "properties": {
+          "cpu": {
+            "type": "integer",
+            "maximum": 8,
+            "description": "Target vCPUs: up to 4, or 8 with 64 GB of memory on a VM or Performance instance."
+          },
+          "memory": {
+            "type": "integer",
+            "description": "Target memory in GB."
+          },
+          "disk": {
+            "type": "integer",
+            "maximum": 100,
+            "description": "Target disk in GB. Disk can grow but cannot shrink."
+          }
+        }
+      },
+      "ResizeInstanceResponse": {
+        "type": "object",
+        "required": ["id", "status", "resources"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The instance id."
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceStatus"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/InstanceResources"
+          }
+        }
+      },
+      "ForkInstanceRequest": {
+        "type": "object",
+        "description": "The body is optional and every field defaults to the source's value. An `env` field is ignored.",
+        "properties": {
+          "resources": {
+            "$ref": "#/components/schemas/InstanceResourcesRequest"
+          },
+          "name": {
+            "type": "string",
+            "description": "A label for the fork. Defaults to the source's."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Your key/value pairs. Defaults to the source's."
+          },
+          "auto_sleep": {
+            "type": "boolean",
+            "description": "Whether the fork sleeps on idle. Defaults to the source's."
+          },
+          "idle_timeout_seconds": {
+            "type": "integer",
+            "minimum": 300,
+            "maximum": 86400,
+            "description": "The fork's idle timeout, in seconds. Defaults to the source's."
+          },
+          "auto_delete_seconds": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 3600,
+            "maximum": 31536000,
+            "description": "The fork's auto-delete time, in seconds, or `null`. Defaults to the source's."
+          }
+        }
+      },
+      "SnapshotInstanceRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The template name to save the snapshot as: 2 to 63 lowercase letters, numbers, and hyphens, starting with a letter. A name already used publishes that template's next revision."
+          },
+          "description": {
+            "type": "string",
+            "description": "A note for your own reference."
+          }
+        }
+      },
+      "InstanceBackup": {
+        "type": "object",
+        "description": "A restore point.",
+        "required": ["id", "kind", "created", "size_bytes"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Names this one copy. When its slot is overwritten the id leaves the list, and unchanged trees share one id."
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["automatic", "manual"],
+            "description": "`automatic` for the nightly rotation (up to seven), `manual` for the one on-demand slot."
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the backup was taken, in epoch seconds."
+          },
+          "size_bytes": {
+            "type": "integer",
+            "description": "The compressed size in bytes."
+          }
+        }
+      },
+      "ListInstanceBackupsResponse": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceBackup"
+            },
+            "description": "Every restore point, newest first: up to seven `automatic` and one `manual`."
+          }
+        }
+      },
+      "RestoreInstanceRequest": {
+        "type": "object",
+        "required": ["backup"],
+        "properties": {
+          "backup": {
+            "type": "string",
+            "description": "A backup id from List backups. The only accepted field."
+          }
+        }
+      }
+    }
+  }
+}

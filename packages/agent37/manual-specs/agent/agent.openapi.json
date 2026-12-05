@@ -1,0 +1,1590 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Agent37 Agent API",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://{instanceId}.agent37.app",
+      "variables": {
+        "instanceId": {
+          "default": "instance",
+          "description": "The instance id (10 lowercase alphanumerics). Agent templates serve the Agent API on the instance URL, authenticated with the `sk_live_` key in the `X-Agent37-Key` header."
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/v1/responses": {
+      "post": {
+        "operationId": "createResponse",
+        "tags": ["Responses"],
+        "summary": "Send a message",
+        "description": "Runs one agentic turn on the instance's agent; omit `session_id` to start a new session. With `stream: true` the reply is a Server-Sent Events stream, otherwise the finished response as one JSON body (headers arrive when the turn starts and whitespace ticks keep the connection alive every 25 seconds; give the request a first-byte timeout of at least three minutes on a sleeping instance). A failed turn still returns 200 with `status: \"failed\"`, and a session runs one turn at a time (`409 session_busy`). Request bodies are capped at 2 MB.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/chat#request-body"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateResponseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The finished response object (`stream: false`), or an SSE stream of the turn's events (`stream: true`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentResponse"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "Server-Sent Events. Each frame is an `event:` line naming one of the nine `response.*` events and a `data:` line with its JSON payload (the `AgentStreamEvent*` schemas). `:keepalive` comment lines arrive every 30 seconds. The server closes the connection right after the terminal `response.completed` or `response.failed` event; there is no `[DONE]` sentinel."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/responses/{id}/stream": {
+      "get": {
+        "operationId": "streamResponse",
+        "tags": ["Responses"],
+        "summary": "Reconnect after a drop",
+        "description": "Replays every event of the response so far, in order from `response.created`, then stays attached live until the terminal event. About 60 seconds after a turn finishes the replay is synthesized (`response.created`, one `response.output_text.delta` with the full text, the terminal event); after about 30 minutes, a gateway restart or 1,000 newer responses the record expires and this returns `404 response_not_found`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/streaming#reconnect-after-a-drop"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The response id (32-character hex), from `id` on the response or the `response.created` event.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An SSE stream: replays all events, then attaches live.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "Server-Sent Events. Each frame is an `event:` line naming one of the nine `response.*` events and a `data:` line with its JSON payload (the `AgentStreamEvent*` schemas). `:keepalive` comment lines arrive every 30 seconds. The server closes the connection right after the terminal `response.completed` or `response.failed` event; there is no `[DONE]` sentinel."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/responses/{id}/cancel": {
+      "post": {
+        "operationId": "cancelResponse",
+        "tags": ["Responses"],
+        "summary": "Cancel a response",
+        "description": "Takes no body and stops a running turn. It returns the current response object as soon as the stop is requested, so the body normally still reads `status: \"in_progress\"`; the response settles to `cancelled` when the turn unwinds. Cancelling a finished response is a no-op that returns its terminal state, and nothing the agent already did is undone.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/chat#follow-up-on-a-response"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The response id (32-character hex), from `id` on the response or the `response.created` event.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current response object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "operationId": "listSessions",
+        "tags": ["Sessions"],
+        "summary": "List sessions",
+        "description": "Returns the harness's sessions, newest first, as metadata only (no history). Hermes returns up to 100 sessions; OpenClaw returns only sessions started through this API, drawn from its 1,000 most recently active. A harness without a list API returns `data: []`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/sessions#list-sessions"
+        },
+        "parameters": [
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness answers. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "description": "A named setup inside the agent (Hermes only today). Omit it, or send `default`, for the agent's own setup. An unknown profile is `404 profile_not_found`; `profile` with any harness other than `hermes` is `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The harness's session list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSessionsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{id}": {
+      "get": {
+        "operationId": "getSession",
+        "tags": ["Sessions"],
+        "summary": "Retrieve a session with history",
+        "description": "Returns the session's full transcript in order, projected from the harness, plus the running response's id. An unknown id returns an empty `history` rather than a 404, because the harness owns whether a session exists.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/sessions#retrieve-a-session-with-history"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The session id, the `session_id` every response in the conversation carries.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness answers. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "description": "A named setup inside the agent (Hermes only today). Omit it, or send `default`, for the agent's own setup. An unknown profile is `404 profile_not_found`; `profile` with any harness other than `hermes` is `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The session with its history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "renameSession",
+        "tags": ["Sessions"],
+        "summary": "Rename a session",
+        "description": "Sets the session's title in the harness's own store. A title used by another session is `409 title_conflict`; a harness with no editable title (`grok`, `pi`) answers `405 rename_unsupported`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/sessions#rename-a-session"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The session id, the `session_id` every response in the conversation carries.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness answers. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "description": "A named setup inside the agent (Hermes only today). Omit it, or send `default`, for the agent's own setup. An unknown profile is `404 profile_not_found`; `profile` with any harness other than `hermes` is `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The rename result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenameSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSession",
+        "tags": ["Sessions"],
+        "summary": "Delete a session",
+        "description": "Best-effort, idempotent removal of the session and its history from the harness's store; repeating it returns `deleted: false`. The instance's files, memory and connected accounts are untouched.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/sessions#delete-a-session"
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The session id, the `session_id` every response in the conversation carries.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness answers. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "description": "A named setup inside the agent (Hermes only today). Omit it, or send `default`, for the agent's own setup. An unknown profile is `404 profile_not_found`; `profile` with any harness other than `hermes` is `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The delete result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSessionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "operationId": "listModels",
+        "tags": ["Models"],
+        "summary": "List models",
+        "description": "Lists the models one harness can run, in the OpenAI list shape. On Hermes the result is cached for about 60 seconds; on OpenClaw it is read live on every call.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/models#list-models"
+        },
+        "parameters": [
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness to report on. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "description": "A named setup inside the agent (Hermes only today). Omit it, or send `default`, for the agent's own setup. An unknown profile is `404 profile_not_found`; `profile` with any harness other than `hermes` is `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The harness's models.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListModelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files": {
+      "get": {
+        "operationId": "listFiles",
+        "tags": ["Files"],
+        "summary": "List a directory",
+        "description": "Lists one directory level, directories first, then by name case-insensitively. Returns at most 1000 entries. Calls are not jailed to the workspace: the key can reach any path on the instance.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#list-a-directory"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "description": "The directory to list, absolute or `~/`. Defaults to the agent's workspace, `/home/node`. A path that is not a directory returns `400 not_a_directory`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The directory listing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListFilesResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteFile",
+        "tags": ["Files"],
+        "summary": "Delete a file or directory",
+        "description": "Removes the path recursively and by force, like `rm -rf`, with no confirmation; a symlink is removed itself, not followed. The only undo is restoring a backup.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#delete-a-file-or-directory"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "description": "The file or directory to delete, absolute or `~/`. A missing or empty `path` returns `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The delete result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteFileResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "moveFile",
+        "tags": ["Files"],
+        "summary": "Rename or move a file",
+        "description": "Renames or moves a path with `fs.rename`, so overwriting, moving into a directory and crossing devices behave like a shell `mv`. Returns the entry of the new path.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#rename-or-move-a-file"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveFileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The file entry of the new path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentFileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/content": {
+      "get": {
+        "operationId": "readFile",
+        "tags": ["Files"],
+        "summary": "Read, preview, or download a file",
+        "description": "Streams a file of any size off the instance; the `Content-Type` is set from the file extension. Serving agent-produced files `inline` on your own origin can run their scripts; force a download or use a sandboxed frame for untrusted files.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#read-preview-or-download-a-file"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "description": "The file to read, absolute or `~/`. A missing or empty `path`, or one that is not a regular file, returns `400 validation_error`; no file there returns `404 file_not_found`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "disposition",
+            "in": "query",
+            "description": "`attachment` sends `Content-Disposition: attachment` so a browser downloads the file; `inline` sends `Content-Disposition: inline` so a browser renders it.",
+            "schema": {
+              "type": "string",
+              "enum": ["attachment", "inline"],
+              "default": "attachment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file's bytes, with a `Content-Type` derived from its extension.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "writeFile",
+        "tags": ["Files"],
+        "summary": "Write a file",
+        "description": "Writes the raw request body (not multipart) to `path`, creating missing parent directories. This one call creates, overwrites, edits and uploads; it is exempt from the 2 MB JSON body cap. Returns the written file's entry.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#write-a-file"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "description": "Where to write, absolute or `~/`; parent directories are created as needed. A missing or empty `path` returns `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "overwrite",
+            "in": "query",
+            "description": "`true` replaces an existing file. `false` makes the write fail with `409 file_exists` if a file is already at `path`.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "X-Expected-Mtime",
+            "in": "header",
+            "description": "Optimistic-concurrency guard, epoch milliseconds: the file's `modified` exactly as returned, fractional part included. When the file exists and its `modified` differs, the write fails with `412 modified`. Ignored when the file does not exist.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The file's exact bytes.",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The written file's entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentFileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/archive": {
+      "get": {
+        "operationId": "downloadArchive",
+        "tags": ["Files"],
+        "summary": "Download a folder",
+        "description": "Streams a whole directory as a gzipped tar built on the fly, any size. It unpacks to a single top-level folder named after the directory; symlinks are stored as links, not followed. The `Content-Disposition` filename is the directory's name plus `.tar.gz`.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#download-a-folder"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "description": "The directory to archive, absolute or `~/`. Defaults to the agent's workspace, `/home/node`. No directory there returns `404 file_not_found`; a path that is not a directory returns `400 not_a_directory`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The directory as a `.tar.gz` archive.",
+            "content": {
+              "application/gzip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/files/dir": {
+      "post": {
+        "operationId": "createDirectory",
+        "tags": ["Files"],
+        "summary": "Create a directory",
+        "description": "Creates a directory and any missing parents (`mkdir -p`). Idempotent: a path that already exists returns its entry rather than erroring.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/files#create-a-directory"
+        },
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "description": "The directory to create, absolute or `~/`; parents are created as needed. A missing or empty `path` returns `400 validation_error`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The directory's file entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentFileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["Gateway"],
+        "summary": "Health",
+        "description": "Readiness probe: `ok` is true whenever the gateway is up, `healthy` whether the probed harness is reachable. An unreachable or unprovisioned harness, or a BYO-account harness with no account connected, reports `healthy: false` with a 200. Poll until `healthy` is true after create or start before sending work.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/health#health"
+        },
+        "parameters": [
+          {
+            "name": "agent",
+            "in": "query",
+            "description": "Which agent harness to probe. Omit it (or send it empty) for the instance's configured default harness. An unknown value is `400 validation_error`; a harness the instance was not provisioned with is `503 agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The gateway and harness health.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentHealth"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "operationId": "getVersion",
+        "tags": ["Gateway"],
+        "summary": "Version",
+        "description": "Returns the gateway build pinned in the instance's image.",
+        "externalDocs": {
+          "url": "https://www.agent37.com/docs/agents-api/health#version"
+        },
+        "responses": {
+          "200": {
+            "description": "The gateway build.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentVersion"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateResponseRequest": {
+        "type": "object",
+        "description": "A message or task to run as one turn.",
+        "required": ["input"],
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "The message or task, a plain string. To attach files, upload them first and list their paths in `files`."
+          },
+          "files": {
+            "type": "array",
+            "description": "Paths of existing files on the instance to attach to this turn, typically the `path` returned by `writeFile`. A path that names no file returns `400 validation_error`.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Continue an existing conversation; omit it to start a new one. An unseen id starts a fresh thread under that id, except on `codex`, `grok`, `opencode` and `pi`, which reject an id they did not issue with `400 validation_error`."
+          },
+          "stream": {
+            "type": "boolean",
+            "default": false,
+            "description": "`true` returns a Server-Sent Events stream; `false` returns the finished response as one JSON body."
+          },
+          "model": {
+            "type": "string",
+            "description": "The LLM to run this turn on, an id from `listModels` (`provider/model` on OpenClaw). Per turn on Hermes; on OpenClaw it sticks to the session."
+          },
+          "provider": {
+            "type": "string",
+            "description": "The model's provider, for example `anthropic`. Hermes only, per turn; OpenClaw ignores it but echoes it."
+          },
+          "reasoning_effort": {
+            "type": "string",
+            "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"],
+            "description": "How hard the model thinks, for this turn only. `max` and `ultra` need gateway `0.10.0`; a level a model does not accept runs at the nearest level below."
+          },
+          "metadata": {
+            "type": "object",
+            "maxProperties": 16,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Up to 16 key/value pairs, at most 64 KB serialized. Echoed back on the response, never interpreted."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which agent harness runs the turn; omit for the instance's configured default. Send it on every turn of a session that runs on a non-default harness. A harness the instance lacks settles the turn as `failed` with `agent_unavailable`. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "profile": {
+            "type": "string",
+            "description": "A named setup inside the agent (Hermes only); omit it or send `default` for the agent's own setup. Send it on every turn of the session. Lowercase letters, digits, `-` and `_`; an unknown profile is `404 profile_not_found`.",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["chat", "goal"],
+            "default": "chat",
+            "description": "`chat` runs one turn and replies. `goal` is reserved and returns `400 validation_error` today."
+          }
+        }
+      },
+      "AgentResponse": {
+        "type": "object",
+        "description": "One agentic turn. Ids are 32-character hex strings; timestamps are epoch milliseconds.",
+        "required": [
+          "id",
+          "session_id",
+          "status",
+          "agent",
+          "model",
+          "provider",
+          "output_text",
+          "usage",
+          "context",
+          "error",
+          "metadata",
+          "created"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The response id. Use it to reconnect or cancel the turn."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "The conversation this turn belongs to. Reuse it on the next call to continue the thread."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["in_progress", "completed", "failed", "cancelled"],
+            "description": "`in_progress`, then exactly one terminal `completed`, `failed`, or `cancelled`."
+          },
+          "agent": {
+            "type": "string",
+            "description": "The agent that ran the turn. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "profile": {
+            "type": "string",
+            "nullable": true,
+            "description": "The profile the turn ran in, or `null` for the agent's own setup."
+          },
+          "model": {
+            "type": "string",
+            "nullable": true,
+            "description": "The `model` sent on this request, echoed back; `null` when omitted."
+          },
+          "provider": {
+            "type": "string",
+            "nullable": true,
+            "description": "The `provider` sent on this request, echoed back; `null` when omitted."
+          },
+          "reasoning_effort": {
+            "type": "string",
+            "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"],
+            "nullable": true,
+            "description": "The reasoning level applied to this turn, which is not always the one requested; `null` when none was sent. Needs gateway `0.18.0`; older instances omit the field."
+          },
+          "output_text": {
+            "type": "string",
+            "description": "The agent's final answer. Always a string, empty if the turn produced none."
+          },
+          "usage": {
+            "$ref": "#/components/schemas/AgentUsage",
+            "nullable": true,
+            "description": "Token counts and cost for the turn, or `null`."
+          },
+          "context": {
+            "$ref": "#/components/schemas/AgentContext",
+            "nullable": true,
+            "description": "The session's context window as of this turn, or `null` when the harness reported no measurement (always on a cancelled turn)."
+          },
+          "error": {
+            "$ref": "#/components/schemas/AgentResponseError",
+            "nullable": true,
+            "description": "Set when the turn failed."
+          },
+          "metadata": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The request's `metadata`, echoed back verbatim."
+          },
+          "created": {
+            "type": "integer",
+            "description": "When the turn started, epoch milliseconds."
+          }
+        }
+      },
+      "AgentUsage": {
+        "type": "object",
+        "description": "Token counts and cost for a turn.",
+        "required": ["input_tokens", "output_tokens"],
+        "properties": {
+          "input_tokens": {
+            "type": "integer",
+            "description": "Input tokens."
+          },
+          "output_tokens": {
+            "type": "integer",
+            "description": "Output tokens."
+          },
+          "cost_usd": {
+            "type": "number",
+            "nullable": true,
+            "description": "Cost in US dollars; absent or `null` when the provider did not report a cost."
+          }
+        }
+      },
+      "AgentContext": {
+        "type": "object",
+        "description": "A session's context window: the tokens occupying the model's window against the window's size.",
+        "required": ["used_tokens", "window_tokens"],
+        "properties": {
+          "used_tokens": {
+            "type": "integer",
+            "description": "Tokens occupying the model's context window."
+          },
+          "window_tokens": {
+            "type": "integer",
+            "description": "The size of the model's context window, in tokens."
+          }
+        }
+      },
+      "AgentResponseError": {
+        "type": "object",
+        "description": "Why a turn failed.",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A stable, machine-readable code; branch on it. Open-ended: provider-specific codes pass through, so treat an unknown code as an agent-side failure."
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description. Safe to show; do not parse it."
+          },
+          "param": {
+            "type": "string",
+            "description": "The request field that was invalid, on `validation_error`."
+          },
+          "hint": {
+            "type": "string",
+            "description": "A suggested next step, when one applies."
+          }
+        }
+      },
+      "AgentSession": {
+        "type": "object",
+        "description": "One conversation on the instance, projected from the harness's store. A field the harness does not track is `null`.",
+        "required": ["id", "title", "last_active", "message_count", "preview"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The session id, the `session_id` every response in the conversation carries. 32 hex characters, no prefix."
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "description": "The harness's own editable title, exactly what `renameSession` writes."
+          },
+          "last_active": {
+            "type": "integer",
+            "nullable": true,
+            "description": "When the session was last active, epoch milliseconds; `null` when the harness reports no timestamp."
+          },
+          "message_count": {
+            "type": "integer",
+            "nullable": true,
+            "description": "How many messages the session holds; `null` on harnesses that do not track it (OpenClaw)."
+          },
+          "preview": {
+            "type": "string",
+            "nullable": true,
+            "description": "The opening of the session's first user message; `null` on harnesses that do not track it (OpenClaw)."
+          }
+        }
+      },
+      "ListSessionsResponse": {
+        "type": "object",
+        "description": "The harness's session list, newest first.",
+        "required": ["agent", "data"],
+        "properties": {
+          "agent": {
+            "type": "string",
+            "description": "Which harness the list is for. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "data": {
+            "type": "array",
+            "description": "The sessions, metadata only.",
+            "items": {
+              "$ref": "#/components/schemas/AgentSession"
+            }
+          }
+        }
+      },
+      "AgentSessionMessage": {
+        "type": "object",
+        "description": "One message in a session's history.",
+        "required": ["id", "session_id", "role", "content", "created_at"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message id. Opaque, in a different format from session and response ids."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "The session the message belongs to."
+          },
+          "role": {
+            "type": "string",
+            "enum": ["user", "assistant", "system"],
+            "description": "Who wrote the message."
+          },
+          "content": {
+            "type": "string",
+            "description": "The message text."
+          },
+          "thinking": {
+            "type": "string",
+            "description": "The assistant's reasoning for that turn, when the agent recorded any. Absent otherwise."
+          },
+          "created_at": {
+            "type": "integer",
+            "description": "When the message was created, epoch milliseconds."
+          }
+        }
+      },
+      "GetSessionResponse": {
+        "type": "object",
+        "description": "A session with its full transcript.",
+        "required": ["id", "agent", "active_response_id", "history", "context"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The session id."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness answered. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "active_response_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "The id of the response running on the session, or `null` when idle. While set, the running turn is normally not in `history` yet; follow it with `streamResponse`. Once `null`, the transcript is complete."
+          },
+          "history": {
+            "type": "array",
+            "description": "The full transcript in order. Empty for an unknown session id.",
+            "items": {
+              "$ref": "#/components/schemas/AgentSessionMessage"
+            }
+          },
+          "context": {
+            "$ref": "#/components/schemas/AgentContext",
+            "nullable": true,
+            "description": "The session's last reported context window; `null` until a turn reports one, and again after a gateway restart."
+          }
+        }
+      },
+      "RenameSessionRequest": {
+        "type": "object",
+        "description": "The new title.",
+        "required": ["title"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The new title. Cannot be empty and must be unique (`409 title_conflict`); Hermes also caps the length (`400 validation_error`).",
+            "minLength": 1
+          }
+        }
+      },
+      "RenameSessionResponse": {
+        "type": "object",
+        "description": "The rename result.",
+        "required": ["id", "agent", "renamed"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The session id."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness answered. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "renamed": {
+            "type": "boolean",
+            "description": "`false` when no session matched the id."
+          }
+        }
+      },
+      "DeleteSessionResponse": {
+        "type": "object",
+        "description": "The delete result.",
+        "required": ["id", "deleted"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The session id."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "`true` when a transcript was removed, `false` when nothing matched the id."
+          }
+        }
+      },
+      "AgentModel": {
+        "type": "object",
+        "description": "An OpenAI-compatible model object plus fields a UI can group and label on.",
+        "required": ["id", "object", "created", "owned_by", "label", "source", "is_default"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The model id; pass it as `model` on a turn. On Hermes a model of the default provider (or a `custom` entry) is the bare id and any other is `@provider:model`; on OpenClaw every id is `provider/model`."
+          },
+          "object": {
+            "type": "string",
+            "enum": ["model"],
+            "description": "Always `model`."
+          },
+          "created": {
+            "type": "integer",
+            "description": "Unix seconds; a stable placeholder (`0`), since per-model creation time is not tracked."
+          },
+          "owned_by": {
+            "type": "string",
+            "description": "The upstream provider, e.g. `nous` or `anthropic`. Hermes alias entries (`source: \"alias\"`) report `aliases` here."
+          },
+          "label": {
+            "type": "string",
+            "description": "A display name."
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the entry comes from. Known values: `catalog` (a built-in provider's model), `custom` (a user-defined custom provider), `current` (the configured default when no listed provider contains it), `alias` (Hermes `model_aliases`)."
+          },
+          "is_default": {
+            "type": "boolean",
+            "description": "`true` for the default model. Always `false` on OpenClaw."
+          }
+        }
+      },
+      "ListModelsResponse": {
+        "type": "object",
+        "description": "The models one harness can run, in the OpenAI list shape.",
+        "required": ["object", "agent", "default_model", "default_provider", "data"],
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": ["list"],
+            "description": "Always `list`."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Which harness this list is for. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "default_model": {
+            "type": "string",
+            "nullable": true,
+            "description": "The model used when a turn does not name one; `null` on OpenClaw."
+          },
+          "default_provider": {
+            "type": "string",
+            "nullable": true,
+            "description": "The default model's provider on Hermes; the literal `openclaw` on OpenClaw."
+          },
+          "data": {
+            "type": "array",
+            "description": "One entry per model.",
+            "items": {
+              "$ref": "#/components/schemas/AgentModel"
+            }
+          }
+        }
+      },
+      "AgentFileEntry": {
+        "type": "object",
+        "description": "A file or directory on the instance's disk. The absolute `path` is its identity.",
+        "required": ["name", "path", "type", "size", "modified", "hidden"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The basename, e.g. `leads.csv`."
+          },
+          "path": {
+            "type": "string",
+            "description": "The resolved absolute path on the instance; pass it to every other call and to `files` on `createResponse`."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["file", "directory", "symlink", "other"],
+            "description": "`other` covers sockets, devices and FIFOs."
+          },
+          "size": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Size in bytes; `null` for directories."
+          },
+          "modified": {
+            "type": "number",
+            "description": "Last-modified time (mtime), epoch milliseconds. May carry a fractional part; send it back unrounded as `X-Expected-Mtime`."
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "`true` when the name starts with `.`."
+          }
+        }
+      },
+      "ListFilesResponse": {
+        "type": "object",
+        "description": "One directory level.",
+        "required": ["path", "parentPath", "entries", "truncated"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The resolved absolute path of the directory listed."
+          },
+          "parentPath": {
+            "type": "string",
+            "nullable": true,
+            "description": "The parent directory's absolute path, or `null` at the filesystem root."
+          },
+          "entries": {
+            "type": "array",
+            "description": "The directory's immediate children, directories first, then by name case-insensitively. Never recurses.",
+            "items": {
+              "$ref": "#/components/schemas/AgentFileEntry"
+            }
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "`true` when the directory holds more than 1000 entries; only the first 1000 (after sorting) are returned."
+          }
+        }
+      },
+      "MoveFileRequest": {
+        "type": "object",
+        "description": "The rename or move.",
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "The current path, absolute or `~/`. Empty returns `400 validation_error`.",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "description": "The new path, absolute or `~/`. Empty returns `400 validation_error`.",
+            "minLength": 1
+          }
+        }
+      },
+      "DeleteFileResponse": {
+        "type": "object",
+        "description": "The delete result.",
+        "required": ["ok"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Always `true` on success."
+          }
+        }
+      },
+      "AgentHealth": {
+        "type": "object",
+        "description": "Gateway and harness readiness.",
+        "required": ["ok", "agent", "healthy"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "`true` whenever the gateway is up."
+          },
+          "agent": {
+            "type": "string",
+            "description": "The harness that was probed. Known values: `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, `pi`."
+          },
+          "healthy": {
+            "type": "boolean",
+            "description": "Whether the probed harness is reachable. Poll until `true` before sending work."
+          },
+          "hermes": {
+            "type": "boolean",
+            "description": "Present only when Hermes is probed; mirrors `healthy`, kept for backward compatibility."
+          }
+        }
+      },
+      "AgentVersion": {
+        "type": "object",
+        "description": "The gateway build.",
+        "required": ["name", "version"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The gateway name, `agent37-gateway`."
+          },
+          "version": {
+            "type": "string",
+            "description": "The gateway release (semver) pinned in the instance's image."
+          }
+        }
+      },
+      "AgentStreamEventCreated": {
+        "type": "object",
+        "description": "`response.created`: always the first event; the response id and the session it runs in.",
+        "required": ["id", "session_id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The response id; use it to reconnect or cancel."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "The session the response runs in."
+          }
+        }
+      },
+      "AgentStreamEventReasoningDelta": {
+        "type": "object",
+        "description": "`response.reasoning.delta`: a chunk of the agent's thinking.",
+        "required": ["text"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The reasoning chunk."
+          }
+        }
+      },
+      "AgentStreamEventOutputTextDelta": {
+        "type": "object",
+        "description": "`response.output_text.delta`: a chunk of the visible answer.",
+        "required": ["text"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The answer chunk."
+          }
+        }
+      },
+      "AgentStreamEventToolCallGenerating": {
+        "type": "object",
+        "description": "`response.tool_call.generating`: the model has begun a call to `tool` and is still writing its arguments. Emitted by Hermes only today.",
+        "required": ["tool"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "The tool name."
+          }
+        }
+      },
+      "AgentStreamEventToolCallStarted": {
+        "type": "object",
+        "description": "`response.tool_call.started`: the tool call is running.",
+        "required": ["tool"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "The tool name."
+          },
+          "label": {
+            "type": "string",
+            "description": "The harness's one-line summary of the call."
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The tool's actual input, with long string values clipped. Hermes only today."
+          }
+        }
+      },
+      "AgentStreamEventToolCallCompleted": {
+        "type": "object",
+        "description": "`response.tool_call.completed`: the tool call finished.",
+        "required": ["tool"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "The tool name."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "description": "How long the call took, in milliseconds."
+          }
+        }
+      },
+      "AgentStreamEventToolCallFailed": {
+        "type": "object",
+        "description": "`response.tool_call.failed`: the tool call failed; the run continues.",
+        "required": ["tool"],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "The tool name."
+          },
+          "error": {
+            "description": "Why the call failed. The docs do not give its shape."
+          }
+        }
+      },
+      "AgentStreamEventCompleted": {
+        "type": "object",
+        "description": "`response.completed`: terminal. Also ends a cancelled turn, carrying the text accumulated before the cancel.",
+        "required": ["output_text", "usage", "context"],
+        "properties": {
+          "output_text": {
+            "type": "string",
+            "description": "The agent's final answer."
+          },
+          "usage": {
+            "$ref": "#/components/schemas/AgentUsage",
+            "nullable": true,
+            "description": "Token counts and cost for the turn, or `null`."
+          },
+          "context": {
+            "$ref": "#/components/schemas/AgentContext",
+            "nullable": true,
+            "description": "The session's context window as of this turn, or `null`."
+          },
+          "reasoning_effort": {
+            "type": "string",
+            "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"],
+            "nullable": true,
+            "description": "The reasoning level applied to the turn, or `null`. Needs gateway `0.18.0`."
+          }
+        }
+      },
+      "AgentStreamEventFailed": {
+        "type": "object",
+        "description": "`response.failed`: terminal; the turn failed.",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/AgentResponseError",
+            "description": "Why the turn failed."
+          }
+        }
+      },
+      "AgentStreamFrameCreated": {
+        "type": "object",
+        "description": "One `response.created` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.created"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventCreated"
+          }
+        }
+      },
+      "AgentStreamFrameReasoningDelta": {
+        "type": "object",
+        "description": "One `response.reasoning.delta` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.reasoning.delta"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventReasoningDelta"
+          }
+        }
+      },
+      "AgentStreamFrameOutputTextDelta": {
+        "type": "object",
+        "description": "One `response.output_text.delta` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.output_text.delta"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventOutputTextDelta"
+          }
+        }
+      },
+      "AgentStreamFrameToolCallGenerating": {
+        "type": "object",
+        "description": "One `response.tool_call.generating` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.tool_call.generating"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventToolCallGenerating"
+          }
+        }
+      },
+      "AgentStreamFrameToolCallStarted": {
+        "type": "object",
+        "description": "One `response.tool_call.started` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.tool_call.started"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventToolCallStarted"
+          }
+        }
+      },
+      "AgentStreamFrameToolCallCompleted": {
+        "type": "object",
+        "description": "One `response.tool_call.completed` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.tool_call.completed"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventToolCallCompleted"
+          }
+        }
+      },
+      "AgentStreamFrameToolCallFailed": {
+        "type": "object",
+        "description": "One `response.tool_call.failed` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.tool_call.failed"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventToolCallFailed"
+          }
+        }
+      },
+      "AgentStreamFrameCompleted": {
+        "type": "object",
+        "description": "One `response.completed` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.completed"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventCompleted"
+          }
+        }
+      },
+      "AgentStreamFrameFailed": {
+        "type": "object",
+        "description": "One `response.failed` event of a turn's stream.",
+        "required": ["event", "data"],
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": ["response.failed"],
+            "description": "The SSE `event:` line."
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentStreamEventFailed"
+          }
+        }
+      },
+      "AgentStreamEvent": {
+        "description": "One Server-Sent Event of a turn: the `event:` name and the `data:` line's JSON payload.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameCreated"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameReasoningDelta"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameOutputTextDelta"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameToolCallGenerating"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameToolCallStarted"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameToolCallCompleted"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameToolCallFailed"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameCompleted"
+          },
+          {
+            "$ref": "#/components/schemas/AgentStreamFrameFailed"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "event",
+          "mapping": {
+            "response.created": "#/components/schemas/AgentStreamFrameCreated",
+            "response.reasoning.delta": "#/components/schemas/AgentStreamFrameReasoningDelta",
+            "response.output_text.delta": "#/components/schemas/AgentStreamFrameOutputTextDelta",
+            "response.tool_call.generating": "#/components/schemas/AgentStreamFrameToolCallGenerating",
+            "response.tool_call.started": "#/components/schemas/AgentStreamFrameToolCallStarted",
+            "response.tool_call.completed": "#/components/schemas/AgentStreamFrameToolCallCompleted",
+            "response.tool_call.failed": "#/components/schemas/AgentStreamFrameToolCallFailed",
+            "response.completed": "#/components/schemas/AgentStreamFrameCompleted",
+            "response.failed": "#/components/schemas/AgentStreamFrameFailed"
+          }
+        }
+      },
+      "AgentStreamEvents": {
+        "type": "object",
+        "description": "A turn's Server-Sent Events, in order.",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "Every event of the turn, in order. It ends after `response.completed` or `response.failed`.",
+            "items": {
+              "$ref": "#/components/schemas/AgentStreamEvent"
+            }
+          }
+        }
+      }
+    }
+  }
+}

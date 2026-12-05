@@ -1,0 +1,10 @@
+{
+  "description": "Each `domain_urls` entry of a signed URL is the same credential as `url` on a custom domain (https://www.agent37.com/docs/agents-api/urls). The fragment marks `url` with `x-sensitive`; the converter carries that mark to strings and string maps but not to list elements, so the element trait is added here.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstanceSignedUrlResponseDomainUrlsList/member/traits",
+      "value": { "smithy.api#sensitive": {} }
+    }
+  ]
+}
