@@ -105,14 +105,14 @@ export type VerificationMethodEnum =
   | "OFFLINE_VIDEO";
 /** A verification represents a verification attempt on a location. */
 export interface Verification {
-  /** The timestamp when the verification is requested. */
-  createTime?: string | undefined;
-  /** The state of the verification. */
-  state?: VerificationStateEnum | undefined;
-  /** Optional. Response announcement set only if the method is VETTED_PARTNER. */
-  announcement?: string | undefined;
   /** Resource name of the verification. */
   name?: string | undefined;
+  /** The timestamp when the verification is requested. */
+  createTime?: string | undefined;
+  /** Optional. Response announcement set only if the method is VETTED_PARTNER. */
+  announcement?: string | undefined;
+  /** The state of the verification. */
+  state?: VerificationStateEnum | undefined;
   /** The method of the verification. */
   method?: VerificationMethodEnum | undefined;
 }
@@ -124,28 +124,28 @@ export interface CompleteVerificationResponse {
 export type StringList = Array<string>;
 /** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
 export interface PostalAddress {
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
-  postalCode?: string | undefined;
-  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
-  sortingCode?: string | undefined;
-  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
-  revision?: number | undefined;
   /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
   regionCode?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
+  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
+  postalCode?: string | undefined;
   /** Optional. The name of the organization at the address. */
   organization?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
+  revision?: number | undefined;
+  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
+  sortingCode?: string | undefined;
   /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
   administrativeArea?: string | undefined;
   /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
   locality?: string | undefined;
   /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
   addressLines?: StringList | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
 }
 /** Additional data for service business verification. */
 export interface ServiceBusinessContext {
@@ -163,15 +163,6 @@ export interface FetchVerificationOptionsLocationsRequest extends FetchVerificat
   /** Required. The location to verify. */
   location: string;
 }
-/** Display data for verifications through postcard. */
-export interface AddressVerificationData {
-  /** Merchant's business name. */
-  business?: string | undefined;
-  /** Expected number of days it takes to deliver a postcard to the address's region. */
-  expectedDeliveryDaysRegion?: number | undefined;
-  /** Address that a postcard can be sent to. */
-  address?: PostalAddress | undefined;
-}
 /** Display data for verifications through offline video. */
 export interface OfflineVideoVerificationData {
   /** Output only. Actionable URL directing the user to the first-party video capture flow. */
@@ -179,12 +170,12 @@ export interface OfflineVideoVerificationData {
 }
 /** Display data for verifications through email. */
 export interface EmailVerificationData {
+  /** User name in the email address. e.g. "foo" in foo@gmail.com */
+  user?: string | undefined;
   /** Whether client is allowed to provide a different user name. */
   isUserNameEditable?: boolean | undefined;
   /** Domain name in the email address. e.g. "gmail.com" in foo@gmail.com */
   domain?: string | undefined;
-  /** User name in the email address. e.g. "foo" in foo@gmail.com */
-  user?: string | undefined;
 }
 export type VerificationOptionVerificationMethodEnum =
   | "VERIFICATION_METHOD_UNSPECIFIED"
@@ -195,20 +186,29 @@ export type VerificationOptionVerificationMethodEnum =
   | "AUTO"
   | "TRUSTED_PARTNER"
   | "OFFLINE_VIDEO";
+/** Display data for verifications through postcard. */
+export interface AddressVerificationData {
+  /** Merchant's business name. */
+  business?: string | undefined;
+  /** Address that a postcard can be sent to. */
+  address?: PostalAddress | undefined;
+  /** Expected number of days it takes to deliver a postcard to the address's region. */
+  expectedDeliveryDaysRegion?: number | undefined;
+}
 /** The verification option represents how to verify the location (indicated by verification method) and where the verification will be sent to (indicated by display data). */
 export interface VerificationOption {
-  /** Set only if the method is MAIL. */
-  addressData?: AddressVerificationData | undefined;
+  /** Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be sent to. */
+  phoneNumber?: string | undefined;
   /** Set only if the method is `OFFLINE_VIDEO`. */
   offlineVideoData?: OfflineVideoVerificationData | undefined;
   /** Set only if the method is EMAIL. */
   emailData?: EmailVerificationData | undefined;
-  /** Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be sent to. */
-  phoneNumber?: string | undefined;
-  /** Set only if the method is VETTED_PARTNER. */
-  announcement?: string | undefined;
   /** Method to verify the location. */
   verificationMethod?: VerificationOptionVerificationMethodEnum | undefined;
+  /** Set only if the method is MAIL. */
+  addressData?: AddressVerificationData | undefined;
+  /** Set only if the method is VETTED_PARTNER. */
+  announcement?: string | undefined;
 }
 export type VerificationOptionList = Array<VerificationOption>;
 /** Response message for Verifications.FetchVerificationOptions. */
@@ -257,26 +257,26 @@ export interface ComplyWithGuidelines {
 export type WaitForVoiceOfMerchant = ResolveOwnershipConflict;
 /** Response message for VoiceOfMerchant.GetVoiceOfMerchantState. */
 export interface VoiceOfMerchantState {
-  /** Indicates whether the location is in good standing and has control over the business on Google. Any edits made to the location will propagate to Maps after passing the review phase. */
-  hasVoiceOfMerchant?: boolean | undefined;
+  /** Indicates whether the location has the authority (ownership) over the business on Google. If true, another location cannot take over and become the dominant listing on Maps. However, edits will not become live unless Voice of Merchant is gained (i.e. has_voice_of_merchant is true). */
+  hasBusinessAuthority?: boolean | undefined;
   /** This location duplicates another location that is in good standing. If you have access to the location in good standing, use that location's id to perform operations. Otherwise, request access from the current owner. */
   resolveOwnershipConflict?: ResolveOwnershipConflict | undefined;
   /** Start or continue the verification process. */
   verify?: Verify | undefined;
+  /** Indicates whether the location is in good standing and has control over the business on Google. Any edits made to the location will propagate to Maps after passing the review phase. */
+  hasVoiceOfMerchant?: boolean | undefined;
   /** The location fails to comply with our [guidelines](https://support.google.com/business/answer/3038177) and requires additional steps for reinstatement. To fix this issue, consult the [Help Center Article](https://support.google.com/business/answer/4569145). */
   complyWithGuidelines?: ComplyWithGuidelines | undefined;
   /** Wait to gain Voice of Merchant. The location is under review for quality purposes. */
   waitForVoiceOfMerchant?: ResolveOwnershipConflict | undefined;
-  /** Indicates whether the location has the authority (ownership) over the business on Google. If true, another location cannot take over and become the dominant listing on Maps. However, edits will not become live unless Voice of Merchant is gained (i.e. has_voice_of_merchant is true). */
-  hasBusinessAuthority?: boolean | undefined;
 }
 export interface ListLocationsVerificationsRequest {
-  /** Required. Resource name of the location that verification requests belong to. */
-  parent: string;
-  /** If specified, returns the next page of verifications. */
-  pageToken?: string | undefined;
   /** How many verification to include per page. Minimum is 1, and the default and maximum page size is 100. */
   pageSize?: number | undefined;
+  /** If specified, returns the next page of verifications. */
+  pageToken?: string | undefined;
+  /** Required. Resource name of the location that verification requests belong to. */
+  parent: string;
 }
 export type VerificationList = Array<Verification>;
 /** Response message for Verifications.ListVerifications. */
@@ -302,22 +302,22 @@ export type VerifyLocationRequestMethodEnum =
   | "OFFLINE_VIDEO";
 /** Request message for Verifications.VerifyLocation. */
 export interface VerifyLocationRequest {
-  /** Optional. The input for ADDRESS method. Contact name the mail should be sent to. */
-  mailerContact?: string | undefined;
-  /** Optional. The input for EMAIL method. Email address where the PIN should be sent to. An email address is accepted only if it is one of the addresses provided by FetchVerificationOptions. If the EmailVerificationData has is_user_name_editable set to true, the client may specify a different user name (local-part) but must match the domain name. */
-  emailAddress?: string | undefined;
   /** Optional. The input for VETTED_PARTNER method available to select [partners.](https://support.google.com/business/answer/7674102) The input is not needed for a vetted account. Token that is associated to the location. Token that is associated to the location. */
   token?: VerificationToken | undefined;
-  /** Optional. Extra context information for the verification of service businesses. It is only required for the locations whose business type is CUSTOMER_LOCATION_ONLY. For ADDRESS verification, the address will be used to send out postcard. For other methods, it should be the same as the one that is passed to GetVerificationOptions. INVALID_ARGUMENT will be thrown if it is set for other types of business locations. */
-  context?: ServiceBusinessContext | undefined;
-  /** Optional. The BCP 47 language code representing the language that is to be used for the verification process. */
-  languageCode?: string | undefined;
+  /** Optional. The input for EMAIL method. Email address where the PIN should be sent to. An email address is accepted only if it is one of the addresses provided by FetchVerificationOptions. If the EmailVerificationData has is_user_name_editable set to true, the client may specify a different user name (local-part) but must match the domain name. */
+  emailAddress?: string | undefined;
+  /** Required. Verification method. */
+  method?: VerifyLocationRequestMethodEnum | (string & {}) | undefined;
+  /** Optional. The input for ADDRESS method. Contact name the mail should be sent to. */
+  mailerContact?: string | undefined;
   /** The input for TRUSTED_PARTNER method The verification token that is associated to the location. */
   trustedPartnerToken?: string | Redacted.Redacted<string> | undefined;
   /** Optional. The input for PHONE_CALL/SMS method The phone number that should be called or be sent SMS to. It must be one of the phone numbers in the eligible options. */
   phoneNumber?: string | undefined;
-  /** Required. Verification method. */
-  method?: VerifyLocationRequestMethodEnum | (string & {}) | undefined;
+  /** Optional. The BCP 47 language code representing the language that is to be used for the verification process. */
+  languageCode?: string | undefined;
+  /** Optional. Extra context information for the verification of service businesses. It is only required for the locations whose business type is CUSTOMER_LOCATION_ONLY. For ADDRESS verification, the address will be used to send out postcard. For other methods, it should be the same as the one that is passed to GetVerificationOptions. INVALID_ARGUMENT will be thrown if it is set for other types of business locations. */
+  context?: ServiceBusinessContext | undefined;
 }
 export interface VerifyLocationsRequest extends VerifyLocationRequest {
   /** Required. Resource name of the location to verify. */
@@ -484,10 +484,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          announcement: S.optional(S.String),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          announcement: S.optional(S.String),
+          state: S.optional(S.String),
           method: S.optional(S.String),
         }),
       ).annotate({ identifier: "Verification" });
@@ -530,34 +530,34 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          business: S.optional(S.String),
-          expectedDeliveryDaysRegion: S.optional(S.Number),
-          address: S.optional(__S(33, __c4, 1)),
-        }),
-      ).annotate({ identifier: "AddressVerificationData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           videoCaptureUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "OfflineVideoVerificationData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          user: S.optional(S.String),
+          isUserNameEditable: S.optional(S.Boolean),
+          domain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmailVerificationData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          isUserNameEditable: S.optional(S.Boolean),
-          domain: S.optional(S.String),
-          user: S.optional(S.String),
+          business: S.optional(S.String),
+          address: S.optional(__S(33, __c4, 1)),
+          expectedDeliveryDaysRegion: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EmailVerificationData" });
+      ).annotate({ identifier: "AddressVerificationData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          addressData: S.optional(__S(26, __c3, 2)),
-          offlineVideoData: S.optional(__S(27, __c3, 3)),
-          emailData: S.optional(__S(28, __c3, 4)),
           phoneNumber: S.optional(S.String),
-          announcement: S.optional(S.String),
+          offlineVideoData: S.optional(__S(26, __c3, 2)),
+          emailData: S.optional(__S(27, __c3, 3)),
           verificationMethod: S.optional(S.String),
+          addressData: S.optional(__S(28, __c3, 4)),
+          announcement: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerificationOption" });
     case 6:
@@ -577,17 +577,17 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sublocality: S.optional(S.String),
-          recipients: S.optional(__S(32, __c4, 0)),
-          postalCode: S.optional(S.String),
-          sortingCode: S.optional(S.String),
-          revision: S.optional(S.Number),
           regionCode: S.optional(S.String),
-          languageCode: S.optional(S.String),
+          postalCode: S.optional(S.String),
           organization: S.optional(S.String),
+          recipients: S.optional(__S(32, __c4, 0)),
+          languageCode: S.optional(S.String),
+          revision: S.optional(S.Number),
+          sortingCode: S.optional(S.String),
           administrativeArea: S.optional(S.String),
           locality: S.optional(S.String),
           addressLines: S.optional(__S(32, __c4, 0)),
+          sublocality: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalAddress" });
     case 2:
@@ -656,12 +656,12 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          hasVoiceOfMerchant: S.optional(S.Boolean),
+          hasBusinessAuthority: S.optional(S.Boolean),
           resolveOwnershipConflict: S.optional(__S(49, __c6, 1)),
           verify: S.optional(__S(50, __c6, 2)),
+          hasVoiceOfMerchant: S.optional(S.Boolean),
           complyWithGuidelines: S.optional(__S(51, __c6, 3)),
           waitForVoiceOfMerchant: S.optional(__S(49, __c6, 1)),
-          hasBusinessAuthority: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VoiceOfMerchantState" });
   }
@@ -671,9 +671,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -704,14 +704,14 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          mailerContact: S.optional(S.String),
-          emailAddress: S.optional(S.String),
           token: S.optional(__S(64, __c8, 0)),
-          context: S.optional(__S(34, __c4, 2)),
-          languageCode: S.optional(S.String),
+          emailAddress: S.optional(S.String),
+          method: S.optional(S.String),
+          mailerContact: S.optional(S.String),
           trustedPartnerToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           phoneNumber: S.optional(S.String),
-          method: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          context: S.optional(__S(34, __c4, 2)),
         }),
       ).annotate({ identifier: "VerifyLocationRequest" });
     case 2:

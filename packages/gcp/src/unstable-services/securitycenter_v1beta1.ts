@@ -91,33 +91,33 @@ export interface CancelOrganizationsOperationsRequest {
 }
 export interface Empty {}
 export interface Source {
-  displayName?: string | undefined;
   description?: string | undefined;
   name?: string | undefined;
+  displayName?: string | undefined;
 }
 export interface CreateOrganizationsSourcesRequest extends Source {
   parent: string;
 }
+export type DocumentMap = { [key: string]: unknown | undefined };
 export type StringMap = { [key: string]: string | undefined };
 export interface GoogleCloudSecuritycenterV1beta1SecurityMarks {
   marks?: StringMap | undefined;
   name?: string | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
 export type GoogleCloudSecuritycenterV1beta1FindingStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
   | "INACTIVE";
 export interface GoogleCloudSecuritycenterV1beta1Finding {
+  parent?: string | undefined;
+  eventTime?: string | undefined;
+  sourceProperties?: DocumentMap | undefined;
+  name?: string | undefined;
   securityMarks?: GoogleCloudSecuritycenterV1beta1SecurityMarks | undefined;
   resourceName?: string | undefined;
-  parent?: string | undefined;
-  sourceProperties?: DocumentMap | undefined;
-  state?: GoogleCloudSecuritycenterV1beta1FindingStateEnum | (string & {}) | undefined;
-  eventTime?: string | undefined;
   createTime?: string | undefined;
-  name?: string | undefined;
   category?: string | undefined;
+  state?: GoogleCloudSecuritycenterV1beta1FindingStateEnum | (string & {}) | undefined;
   externalUri?: string | undefined;
 }
 export interface CreateOrganizationsSourcesFindingsRequest extends Omit<
@@ -141,9 +141,9 @@ export interface GetIamPolicyOrganizationsSourcesRequest extends GetIamPolicyReq
 }
 export type StringList = Array<string>;
 export interface Expr {
+  description?: string | undefined;
   location?: string | undefined;
   title?: string | undefined;
-  description?: string | undefined;
   expression?: string | undefined;
 }
 export interface Binding {
@@ -158,20 +158,20 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_WRITE"
   | "DATA_READ";
 export interface AuditLogConfig {
-  exemptedMembers?: StringList | undefined;
   logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 export interface AuditConfig {
-  service?: string | undefined;
   auditLogConfigs?: AuditLogConfigList | undefined;
+  service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 export interface Policy {
-  version?: number | undefined;
-  etag?: string | undefined;
   bindings?: BindingList | undefined;
   auditConfigs?: AuditConfigList | undefined;
+  etag?: string | undefined;
+  version?: number | undefined;
 }
 export interface GetOrganizationSettingsOrganizationsRequest {
   name: string;
@@ -185,36 +185,36 @@ export interface AssetDiscoveryConfig {
   inclusionMode?: AssetDiscoveryConfigInclusionModeEnum | (string & {}) | undefined;
 }
 export interface OrganizationSettings {
-  assetDiscoveryConfig?: AssetDiscoveryConfig | undefined;
-  enableAssetDiscovery?: boolean | undefined;
   name?: string | undefined;
+  enableAssetDiscovery?: boolean | undefined;
+  assetDiscoveryConfig?: AssetDiscoveryConfig | undefined;
 }
 export interface GetOrganizationsOperationsRequest {
   name: string;
 }
 export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
+  message?: string | undefined;
   details?: DocumentMapList | undefined;
   code?: number | undefined;
-  message?: string | undefined;
 }
 export interface Operation {
-  response?: DocumentMap | undefined;
-  done?: boolean | undefined;
-  name?: string | undefined;
-  error?: Status | undefined;
   metadata?: DocumentMap | undefined;
+  error?: Status | undefined;
+  response?: DocumentMap | undefined;
+  name?: string | undefined;
+  done?: boolean | undefined;
 }
 export interface GetOrganizationsSourcesRequest {
   name: string;
 }
 export interface GroupAssetsRequest {
+  readTime?: string | undefined;
   filter?: string | undefined;
+  groupBy?: string | undefined;
+  pageSize?: number | undefined;
   pageToken?: string | undefined;
   compareDuration?: string | undefined;
-  groupBy?: string | undefined;
-  readTime?: string | undefined;
-  pageSize?: number | undefined;
 }
 export interface GroupOrganizationsAssetsRequest extends GroupAssetsRequest {
   parent: string;
@@ -230,11 +230,11 @@ export interface GroupAssetsResponse {
   nextPageToken?: string | undefined;
 }
 export interface GroupFindingsRequest {
-  pageToken?: string | undefined;
-  filter?: string | undefined;
-  readTime?: string | undefined;
-  pageSize?: number | undefined;
   groupBy?: string | undefined;
+  readTime?: string | undefined;
+  filter?: string | undefined;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface GroupOrganizationsSourcesFindingsRequest extends GroupFindingsRequest {
   parent: string;
@@ -245,14 +245,29 @@ export interface GroupFindingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsAssetsRequest {
-  orderBy?: string | undefined;
-  filter?: string | undefined;
-  compareDuration?: string | undefined;
-  parent: string;
-  fieldMask?: string | undefined;
-  pageToken?: string | undefined;
   readTime?: string | undefined;
+  pageToken?: string | undefined;
+  parent: string;
+  orderBy?: string | undefined;
+  compareDuration?: string | undefined;
+  filter?: string | undefined;
   pageSize?: number | undefined;
+  fieldMask?: string | undefined;
+}
+export interface SecurityCenterProperties {
+  resourceOwners?: StringList | undefined;
+  resourceParent?: string | undefined;
+  resourceName?: string | undefined;
+  resourceType?: string | undefined;
+  resourceProject?: string | undefined;
+}
+export interface Asset {
+  createTime?: string | undefined;
+  resourceProperties?: DocumentMap | undefined;
+  securityMarks?: GoogleCloudSecuritycenterV1beta1SecurityMarks | undefined;
+  name?: string | undefined;
+  updateTime?: string | undefined;
+  securityCenterProperties?: SecurityCenterProperties | undefined;
 }
 export type ListAssetsResultStateEnum =
   | "STATE_UNSPECIFIED"
@@ -260,44 +275,29 @@ export type ListAssetsResultStateEnum =
   | "ADDED"
   | "REMOVED"
   | "ACTIVE";
-export interface SecurityCenterProperties {
-  resourceParent?: string | undefined;
-  resourceName?: string | undefined;
-  resourceType?: string | undefined;
-  resourceOwners?: StringList | undefined;
-  resourceProject?: string | undefined;
-}
-export interface Asset {
-  securityMarks?: GoogleCloudSecuritycenterV1beta1SecurityMarks | undefined;
-  createTime?: string | undefined;
-  resourceProperties?: DocumentMap | undefined;
-  securityCenterProperties?: SecurityCenterProperties | undefined;
-  name?: string | undefined;
-  updateTime?: string | undefined;
-}
 export interface ListAssetsResult {
-  state?: ListAssetsResultStateEnum | undefined;
   asset?: Asset | undefined;
+  state?: ListAssetsResultStateEnum | undefined;
 }
 export type ListAssetsResultList = Array<ListAssetsResult>;
 export interface ListAssetsResponse {
+  nextPageToken?: string | undefined;
   totalSize?: number | undefined;
   listAssetsResults?: ListAssetsResultList | undefined;
   readTime?: string | undefined;
-  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsOperationsRequest {
-  name: string;
-  pageSize?: number | undefined;
-  returnPartialSuccess?: boolean | undefined;
-  pageToken?: string | undefined;
   filter?: string | undefined;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
+  name: string;
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 export interface ListOperationsResponse {
-  unreachable?: StringList | undefined;
-  operations?: OperationList | undefined;
   nextPageToken?: string | undefined;
+  operations?: OperationList | undefined;
+  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsSourcesRequest {
   pageSize?: number | undefined;
@@ -306,25 +306,25 @@ export interface ListOrganizationsSourcesRequest {
 }
 export type SourceList = Array<Source>;
 export interface ListSourcesResponse {
-  sources?: SourceList | undefined;
   nextPageToken?: string | undefined;
+  sources?: SourceList | undefined;
 }
 export interface ListOrganizationsSourcesFindingsRequest {
-  filter?: string | undefined;
-  orderBy?: string | undefined;
-  fieldMask?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
   readTime?: string | undefined;
+  orderBy?: string | undefined;
+  parent: string;
+  filter?: string | undefined;
   pageSize?: number | undefined;
+  fieldMask?: string | undefined;
 }
 export type GoogleCloudSecuritycenterV1beta1FindingList =
   Array<GoogleCloudSecuritycenterV1beta1Finding>;
 export interface ListFindingsResponse {
-  findings?: GoogleCloudSecuritycenterV1beta1FindingList | undefined;
-  nextPageToken?: string | undefined;
-  totalSize?: number | undefined;
   readTime?: string | undefined;
+  totalSize?: number | undefined;
+  nextPageToken?: string | undefined;
+  findings?: GoogleCloudSecuritycenterV1beta1FindingList | undefined;
 }
 export interface PatchOrganizationsSourcesRequest extends Omit<Source, "name"> {
   name: string;
@@ -378,16 +378,16 @@ export interface UpdateSecurityMarksOrganizationsAssetsRequest extends Omit<
   GoogleCloudSecuritycenterV1beta1SecurityMarks,
   "name"
 > {
-  name: string;
   updateMask?: string | undefined;
   startTime?: string | undefined;
+  name: string;
 }
 export interface UpdateSecurityMarksOrganizationsSourcesFindingsRequest extends Omit<
   GoogleCloudSecuritycenterV1beta1SecurityMarks,
   "name"
 > {
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
   startTime?: string | undefined;
 }
 export type CancelOrganizationsOperationsError =
@@ -907,19 +907,19 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
           details: S.optional(__S(8, __c1, 0)),
           code: S.optional(S.Number),
-          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(192, __c24, 0)),
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          error: S.optional(__S(9, __c1, 1)),
           metadata: S.optional(__S(192, __c24, 0)),
+          error: S.optional(__S(9, __c1, 1)),
+          response: S.optional(__S(192, __c24, 0)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -945,12 +945,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          readTime: S.optional(S.String),
           filter: S.optional(S.String),
+          groupBy: S.optional(S.String),
+          pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
           compareDuration: S.optional(S.String),
-          groupBy: S.optional(S.String),
-          readTime: S.optional(S.String),
-          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GroupAssetsRequest" });
     case 1:
@@ -996,11 +996,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String),
-          filter: S.optional(S.String),
-          readTime: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           groupBy: S.optional(S.String),
+          readTime: S.optional(S.String),
+          filter: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GroupFindingsRequest" });
     case 1:
@@ -1025,14 +1025,14 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          compareDuration: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          fieldMask: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           readTime: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          compareDuration: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1044,29 +1044,29 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          resourceOwners: S.optional(__S(240, __c30, 0)),
           resourceParent: S.optional(S.String),
           resourceName: S.optional(S.String),
           resourceType: S.optional(S.String),
-          resourceOwners: S.optional(__S(240, __c30, 0)),
           resourceProject: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityCenterProperties" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          securityMarks: S.optional(__S(201, __c25, 1)),
           createTime: S.optional(S.String),
           resourceProperties: S.optional(__S(192, __c24, 0)),
-          securityCenterProperties: S.optional(__S(49, __c6, 1)),
+          securityMarks: S.optional(__S(201, __c25, 1)),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          securityCenterProperties: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "Asset" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           asset: S.optional(__S(50, __c6, 2)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAssetsResult" });
     case 4:
@@ -1074,10 +1074,10 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
           listAssetsResults: S.optional(__S(52, __c6, 4)),
           readTime: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAssetsResponse" });
   }
@@ -1087,11 +1087,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1105,9 +1105,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(240, __c30, 0)),
-          operations: S.optional(__S(57, __c7, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(57, __c7, 1)),
+          unreachable: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1133,8 +1133,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(65, __c8, 1)),
           nextPageToken: S.optional(S.String),
+          sources: S.optional(__S(65, __c8, 1)),
         }),
       ).annotate({ identifier: "ListSourcesResponse" });
   }
@@ -1144,13 +1144,13 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          fieldMask: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           readTime: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          fieldMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1164,10 +1164,10 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          findings: S.optional(__S(73, __c9, 1)),
-          nextPageToken: S.optional(S.String),
-          totalSize: S.optional(S.Number),
           readTime: S.optional(S.String),
+          totalSize: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
+          findings: S.optional(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "ListFindingsResponse" });
   }
@@ -1333,9 +1333,9 @@ function __c17(j: number): any {
         S.Extend(
           __S(201, __c25, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             startTime: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1354,8 +1354,8 @@ function __c18(j: number): any {
         S.Extend(
           __S(201, __c25, 1),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             startTime: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1415,9 +1415,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Source" });
   }
@@ -1466,15 +1466,15 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          sourceProperties: S.optional(__S(192, __c24, 0)),
+          name: S.optional(S.String),
           securityMarks: S.optional(__S(201, __c25, 1)),
           resourceName: S.optional(S.String),
-          parent: S.optional(S.String),
-          sourceProperties: S.optional(__S(192, __c24, 0)),
-          state: S.optional(S.String),
-          eventTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
           category: S.optional(S.String),
+          state: S.optional(S.String),
           externalUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudSecuritycenterV1beta1Finding" });
@@ -1532,9 +1532,9 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
           location: S.optional(S.String),
           title: S.optional(S.String),
-          description: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
@@ -1551,8 +1551,8 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(240, __c30, 0)),
           logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -1560,8 +1560,8 @@ function __c29(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
           auditLogConfigs: S.optional(__S(236, __c29, 4)),
+          service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 6:
@@ -1569,10 +1569,10 @@ function __c29(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          etag: S.optional(S.String),
           bindings: S.optional(__S(234, __c29, 2)),
           auditConfigs: S.optional(__S(238, __c29, 6)),
+          etag: S.optional(S.String),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -1611,9 +1611,9 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assetDiscoveryConfig: S.optional(__S(256, __c32, 0)),
-          enableAssetDiscovery: S.optional(S.Boolean),
           name: S.optional(S.String),
+          enableAssetDiscovery: S.optional(S.Boolean),
+          assetDiscoveryConfig: S.optional(__S(256, __c32, 0)),
         }),
       ).annotate({ identifier: "OrganizationSettings" });
   }
