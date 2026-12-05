@@ -1,0 +1,135 @@
+{
+  "description": "Add wire fields returned by live Forem article endpoints on https://dev.to (observed 2026-12-05): SharedUser includes numeric user_id; ArticleIndex includes comments_count, collection_id, language, and subforem_id; GET /api/articles/{id} (GetArticleById) and GET /api/articles/{username}/{slug} (GetArticleByPath) return a typed ArticleDetail object (including body_html, body_markdown, tag_list as string, and tags as string[]) instead of an untyped Document.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#SharedUser/members/user_id",
+      "value": {
+        "target": "smithy.api#Integer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#ArticleIndex/members/comments_count",
+      "value": {
+        "target": "smithy.api#Integer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#ArticleIndex/members/collection_id",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#ArticleIndex/members/language",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#ArticleIndex/members/subforem_id",
+      "value": {
+        "target": "smithy.api#Integer",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/to.dev.api#ArticleDetail",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type_of": { "target": "smithy.api#String" },
+          "id": { "target": "smithy.api#Integer" },
+          "title": { "target": "smithy.api#String" },
+          "description": { "target": "smithy.api#String" },
+          "readable_publish_date": { "target": "smithy.api#String" },
+          "slug": { "target": "smithy.api#String" },
+          "path": { "target": "smithy.api#String" },
+          "url": { "target": "smithy.api#String" },
+          "comments_count": { "target": "smithy.api#Integer" },
+          "public_reactions_count": { "target": "smithy.api#Integer" },
+          "collection_id": {
+            "target": "smithy.api#Integer",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "published_timestamp": { "target": "smithy.api#String" },
+          "language": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "subforem_id": {
+            "target": "smithy.api#Integer",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "ai_disclosure_level": {
+            "target": "to.dev.api#ArticleIndexAiDisclosureLevel"
+          },
+          "ai_disclosure_label": { "target": "smithy.api#String" },
+          "positive_reactions_count": { "target": "smithy.api#Integer" },
+          "cover_image": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "social_image": { "target": "smithy.api#String" },
+          "canonical_url": { "target": "smithy.api#String" },
+          "created_at": { "target": "smithy.api#String" },
+          "edited_at": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "crossposted_at": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "published_at": {
+            "target": "smithy.api#String",
+            "traits": { "com.distilled.openapi#nullable": {} }
+          },
+          "last_comment_at": { "target": "smithy.api#String" },
+          "reading_time_minutes": { "target": "smithy.api#Integer" },
+          "tag_list": { "target": "smithy.api#String" },
+          "tags": { "target": "to.dev.api#ArticleIndexTagListList" },
+          "body_html": { "target": "smithy.api#String" },
+          "body_markdown": { "target": "smithy.api#String" },
+          "user": { "target": "to.dev.api#SharedUser" },
+          "organization": { "target": "to.dev.api#SharedOrganization" },
+          "flare_tag": { "target": "to.dev.api#ArticleFlareTag" }
+        },
+        "traits": {
+          "smithy.api#documentation": "Representation of a full published article returned by single-article endpoints"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetArticleById/output/target",
+      "value": "to.dev.api#ArticleDetail"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#GetArticleByIdResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/to.dev.api#GetArticleByPath/output/target",
+      "value": "to.dev.api#ArticleDetail"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/to.dev.api#GetArticleByPathResponse"
+    }
+  ]
+}

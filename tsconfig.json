@@ -98,6 +98,12 @@
       "path": "./packages/fly-io/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/dev-to/tsconfig.json"
+    },
+    {
+      "path": "./packages/dev-to/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/gcp/tsconfig.json"
     },
     { "path": "./packages/gcp/tsconfig.test.json" },
