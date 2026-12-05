@@ -221,6 +221,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "apache-superset",
       "meta-business",
       "tiktok-business",
+      "reddit-ads",
       "verified",
     ],
   ],
@@ -250,6 +251,8 @@ export const SEARCH_HINTS: Record<string, string> = {
     "social posts pages organizations community management marketing ads campaigns analytics rest.li",
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
+  "reddit-ads":
+    "reddit advertising marketing api campaigns ad groups ads reporting audiences pixels catalogs conversions",
   neon: "postgres serverless",
   clawhub: "openclaw skills plugins templates registry catalog packages",
   supabase: "postgres auth storage",

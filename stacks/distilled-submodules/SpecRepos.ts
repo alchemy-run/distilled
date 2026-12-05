@@ -149,6 +149,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // documentation pages.
   { package: "questrade" },
   { package: "railway" },
+  { package: "reddit-ads" },
   { package: "redis-cloud" },
   { package: "remote" },
   { package: "render" },
