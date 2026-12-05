@@ -282,7 +282,7 @@ export interface V2UserAccessRequest {
   assertion?: string | undefined;
 }
 /** The type of access token. */
-export type V2UserAccessResponseTokenType = "user";
+export type V2UserAccessResponseTokenType = "Bearer";
 /** Details about the team. */
 export type V2UserAccessResponseTeam = V2AccessResponseTeam;
 /** Details about the enterprise. */
