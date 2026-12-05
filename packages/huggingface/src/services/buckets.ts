@@ -410,6 +410,8 @@ export interface UpdateBucketSettingsRequest {
   namespace: string;
   repo: string;
   private?: unknown | undefined;
+  /** Free-text description. An empty string removes it. */
+  description?: string | undefined;
   cdnRegions?: UpdateBucketSettingsRequestCdnRegionsList | undefined;
 }
 export type UpdateBucketSettingsResponseCdnRegionsItemProvider = "gcp" | "aws";
@@ -422,6 +424,8 @@ export type UpdateBucketSettingsResponseCdnRegionsList =
   Array<UpdateBucketSettingsResponseCdnRegionsItem>;
 export interface UpdateBucketSettingsResponse {
   private?: boolean | undefined;
+  /** Free-text description. An empty string removes it. */
+  description?: string | undefined;
   cdnRegions?: UpdateBucketSettingsResponseCdnRegionsList | undefined;
 }
 export interface XetReadTokenRequest {
@@ -944,6 +948,7 @@ function __c11(j: number): any {
           namespace: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           private: S.optional(S.Unknown),
+          description: S.optional(S.String),
           cdnRegions: S.optional(__S(153, __c19, 1)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/buckets/{namespace}/{repo}/settings", code: 200 }),
@@ -953,6 +958,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           private: S.optional(S.Boolean),
+          description: S.optional(S.String),
           cdnRegions: S.optional(__S(153, __c19, 1)),
         }),
       ).annotate({ identifier: "UpdateBucketSettingsResponse" });
