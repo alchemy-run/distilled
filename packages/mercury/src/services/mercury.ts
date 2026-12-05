@@ -1264,6 +1264,7 @@ export type TransactionAttachmentType = "checkImage" | "receipt" | "other";
 export interface TransactionAttachment {
   attachmentType: TransactionAttachmentType;
   fileName: string;
+  id?: unknown | null | undefined;
   url: string;
 }
 export type TransactionAttachmentsList = Array<TransactionAttachment>;
@@ -5800,7 +5801,7 @@ export const getAccountCards: API.OperationMethod<
 }));
 
 export type GetAccountsError = BadRequest | MercuryOpError;
-/** Get all accounts Retrieve a paginated list of accounts. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters. */
+/** Get all accounts Retrieve a paginated list of the organization's Mercury bank accounts: its checking and savings deposit accounts. Use this endpoint to get the organization's bank and cash balances. Each account includes its current balance (currentBalance), available balance (availableBalance), kind (checking or savings), status, account number, and routing number. This endpoint does not need Books. For treasury account balances, use getTreasury. For credit card account balances, use listCredit. Supports cursor-based pagination with limit, order, start_after, and end_before query parameters. */
 export const getAccounts: API.OperationMethod<
   GetAccountsRequest,
   AccountsPaginatedResponse,
@@ -5962,7 +5963,7 @@ export const getBooksCloses: API.OperationMethod<
 }));
 
 export type GetBooksInstancesError = BadRequest | MercuryOpError;
-/** List the Books instances you can act on Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page. */
+/** List the Books instances you can act on Lists the Books instances, i.e. organizations' books (their general ledger: chart of accounts, journal entries, and reports), that this token can act on. Call this first, then pass an instance's `booksId` as the `booksId` argument of the other Books operations, such as the list ledgers endpoint (getBooksLedgers). A token can only act on its own organization's Books instance, so this lists at most that one instance; where `booksId` is optional, the token may omit it. Each instance has its `booksId`; the `organizationId`, `companyName`, and `callsign` of the organization it belongs to; and its `relationship` to the token's organization, which is `self`. Lists exactly the instances the other Books operations would let this token act on, given the scopes those operations need: the token's user must be an active member of the instance's organization with permission to manage Books, code transactions, and manage accounting integrations, and with access to all of its accounts, and the organization must have access to Books. An empty list means there is no instance this token can act on. The organization's bank account balances and transactions do not need Books: get them from the accounts (getAccounts), treasury (getTreasury), credit (listCredit), and transactions (listTransactions) endpoints. Instances are sorted by `companyName`, ignoring case, and returned a page at a time: when the response has a `nextPageToken`, pass it as `pageToken` to get the next page. */
 export const getBooksInstances: API.OperationMethod<
   GetBooksInstancesRequest,
   GetBooksAPIInstancesResponse,
@@ -6746,7 +6747,7 @@ export const getTransferMoneyApprovalRequest: API.OperationMethod<
 }));
 
 export type GetTreasuryError = BadRequest | MercuryOpError;
-/** Get all treasury accounts Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Use cursor parameters (start_after, end_before) for pagination. */
+/** Get all treasury accounts Retrieve a paginated list of all treasury accounts associated with the authenticated organization. Each treasury account includes its current balance (currentBalance), available balance (availableBalance), status, and monthly net returns (netReturns) with dividend and fee details. This endpoint does not need Books. For checking and savings account balances, use getAccounts. Use cursor parameters (start_after, end_before) for pagination. */
 export const getTreasury: API.OperationMethod<
   GetTreasuryRequest,
   TreasuryAccountsPaginatedResponse,
@@ -6962,7 +6963,7 @@ export const listCategories: API.OperationMethod<
 }));
 
 export type ListCreditError = MercuryOpError;
-/** List all credit accounts Retrieve a list of all credit accounts for the organization. */
+/** List all credit accounts Retrieve a list of all credit accounts for the organization: its Mercury IO credit card accounts. Each credit account includes its current balance (currentBalance), available balance (availableBalance), and status. This endpoint does not need Books. For checking and savings account balances, use getAccounts. */
 export const listCredit: API.OperationMethod<
   ListCreditRequest,
   CreditAccountsResponse,
@@ -7196,7 +7197,7 @@ export const listTasks: API.OperationMethod<
 }));
 
 export type ListTransactionsError = BadRequest | MercuryOpError;
-/** List all transactions Retrieve a paginated list of all transactions across all accounts. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination. */
+/** List all transactions Retrieve a paginated list of all transactions across all accounts: the bank transactions (such as ACH transfers, wires, and check deposits) and card transactions on the organization's checking, savings, and credit card accounts. Each transaction includes its amount, status, created date (createdAt), posted date (postedAt), and counterparty name (counterpartyName). This endpoint does not need Books. For treasury account transactions, use getTreasuryTransactions. Supports advanced filtering by date ranges, status, categories, and cursor-based pagination. */
 export const listTransactions: API.OperationMethod<
   ListTransactionsRequest,
   TransactionsPaginatedResponse,
@@ -9585,6 +9586,7 @@ function __c84(j: number): any {
         S.Struct({
           attachmentType: S.String,
           fileName: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
           url: S.String,
         }),
       ).annotate({ identifier: "TransactionAttachment" });
