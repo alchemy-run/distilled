@@ -1078,12 +1078,16 @@ export type UpdateResourceSecretsByIdRequestSecretsItemEnvironmentOverrides =
   ImportResourceRequestSecretsItemEnvironmentOverrides;
 export type UpdateResourceSecretsByIdRequestSecretsItem = ImportResourceRequestSecretsItem;
 export type UpdateResourceSecretsByIdRequestSecretsList = Array<ImportResourceRequestSecretsItem>;
+/** Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`. */
+export type UpdateResourceSecretsByIdRequestRemoveSecretsList = Array<string>;
 export interface UpdateResourceSecretsByIdRequest {
   integrationConfigurationId: string;
   resourceId: string;
   secrets: UpdateResourceSecretsByIdRequestSecretsList;
   /** If true, will only overwrite the provided secrets instead of replacing all secrets. */
   partial?: boolean | undefined;
+  /** Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`. */
+  removeSecrets?: UpdateResourceSecretsByIdRequestRemoveSecretsList | undefined;
 }
 export interface UpdateResourceSecretsByIdResponse {}
 export type CreateEventError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -2420,6 +2424,7 @@ function __c26(j: number): any {
           resourceId: S.String.pipe(T.Label()),
           secrets: __S(226, __c14, 2),
           partial: S.optional(S.Boolean),
+          removeSecrets: S.optional(__S(64, __c4, 0)),
         }).pipe(
           T.Http({
             method: "PUT",

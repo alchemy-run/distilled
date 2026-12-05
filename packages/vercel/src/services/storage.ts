@@ -107,6 +107,7 @@ export interface CreateStorageStoresBlobRequest {
   name: string;
   region?: CreateStorageStoresBlobRequestRegion | (string & {}) | undefined;
   access?: CreateStorageStoresBlobRequestAccess | (string & {}) | undefined;
+  /** ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`. */
   projectId?: string | undefined;
 }
 export type CreateStorageStoresBlobResponseStoreProjectFilterGitOwnersList = Array<string>;

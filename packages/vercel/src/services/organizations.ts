@@ -70,13 +70,14 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** Whether to create a new team under the organization (\"create\") or link an existing one (\"link\"). */
+/** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
 export type AddOrganizationTeamRequestMode = "create" | "link";
+/** The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. */
 export type AddOrganizationTeamRequestBillingPlan = "enterprise" | "platform";
 export interface AddOrganizationTeamRequest {
   /** The ID of the organization to create or add a team under. */
   organizationId: string;
-  /** Whether to create a new team under the organization (\"create\") or link an existing one (\"link\"). */
+  /** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
   mode: AddOrganizationTeamRequestMode | (string & {});
   /** The ID of an existing team to add to the organization (link mode). */
   teamId?: string | undefined;
@@ -84,6 +85,7 @@ export interface AddOrganizationTeamRequest {
   slug?: string | undefined;
   /** The display name for a new team. Required in create mode; rejected in link mode. */
   name?: string | undefined;
+  /** The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. */
   billingPlan?: AddOrganizationTeamRequestBillingPlan | (string & {}) | undefined;
 }
 /** The child team's billing profile within the organization. Optional: links created before this attribute existed have no stored value. */
@@ -388,7 +390,7 @@ export interface UpdateOrganizationRequest {
   slug?: string | undefined;
 }
 export type AddOrganizationTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` -- a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const addOrganizationTeam: API.OperationMethod<
   AddOrganizationTeamRequest,
   OrganizationTeam,

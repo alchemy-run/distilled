@@ -1354,7 +1354,48 @@ export interface GetDeploymentFeatureFlagsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type GetDeploymentFeatureFlagsResponseFlagsList = Array<unknown>;
+export type GetDeploymentFeatureFlagsResponseFlagsItemDefaultValueCase2List = Array<unknown>;
+export type GetDeploymentFeatureFlagsResponseFlagsItemDefaultValueCase3Map = {
+  [key: string]: unknown | undefined;
+};
+export type GetDeploymentFeatureFlagsResponseFlagsItemDefaultValue =
+  | string
+  | number
+  | GetDeploymentFeatureFlagsResponseFlagsItemDefaultValueCase2List
+  | GetDeploymentFeatureFlagsResponseFlagsItemDefaultValueCase3Map
+  | boolean;
+export type GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValueCase2List = Array<unknown>;
+export type GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValueCase3Map = {
+  [key: string]: unknown | undefined;
+};
+export type GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValue =
+  | string
+  | number
+  | GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValueCase2List
+  | GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValueCase3Map
+  | boolean;
+export interface GetDeploymentFeatureFlagsResponseFlagsItemOptionsItem {
+  label?: string | undefined;
+  value: GetDeploymentFeatureFlagsResponseFlagsItemOptionsItemValue | null;
+}
+export type GetDeploymentFeatureFlagsResponseFlagsItemOptionsList =
+  Array<GetDeploymentFeatureFlagsResponseFlagsItemOptionsItem>;
+export interface GetDeploymentFeatureFlagsResponseFlagsItemOriginCase1 {
+  provider: string;
+}
+export type GetDeploymentFeatureFlagsResponseFlagsItemOrigin =
+  | string
+  | GetDeploymentFeatureFlagsResponseFlagsItemOriginCase1;
+export interface GetDeploymentFeatureFlagsResponseFlagsItem {
+  defaultValue?: GetDeploymentFeatureFlagsResponseFlagsItemDefaultValue | null | undefined;
+  description?: string | undefined;
+  options?: GetDeploymentFeatureFlagsResponseFlagsItemOptionsList | undefined;
+  origin?: GetDeploymentFeatureFlagsResponseFlagsItemOrigin | undefined;
+  projectMismatch?: boolean | undefined;
+  slug: string;
+}
+export type GetDeploymentFeatureFlagsResponseFlagsList =
+  Array<GetDeploymentFeatureFlagsResponseFlagsItem>;
 export interface GetDeploymentFeatureFlagsResponseStatus {
   createdAt: number;
   deploymentId: string;
@@ -3532,8 +3573,8 @@ export const getDeploymentFeatureFlags: API.OperationMethod<
   GetDeploymentFeatureFlagsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c3, 1) as any as S.Schema<GetDeploymentFeatureFlagsRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<GetDeploymentFeatureFlagsResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetDeploymentFeatureFlagsRequest>,
+  output: __S(102, __c3, 6) as any as S.Schema<GetDeploymentFeatureFlagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4000,8 +4041,6 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           deploymentId: S.String.pipe(T.Label()),
@@ -4011,7 +4050,29 @@ function __c3(j: number): any {
           T.Http({ method: "GET", uri: "/v1/deployments/{deploymentId}/feature-flags", code: 200 }),
         ),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          value: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseFlagsItemOptionsItem" });
     case 2:
+      return S.Array(__S(97, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          defaultValue: S.optional(S.NullOr(S.Unknown)),
+          description: S.optional(S.String),
+          options: S.optional(__S(98, __c3, 2)),
+          origin: S.optional(S.Unknown),
+          projectMismatch: S.optional(S.Boolean),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseFlagsItem" });
+    case 4:
+      return S.Array(__S(99, __c3, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Number,
@@ -4021,11 +4082,11 @@ function __c3(j: number): any {
           responseStatus: S.Number,
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseStatus" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          flags: __S(96, __c3, 0),
-          status: S.NullOr(__S(98, __c3, 2)),
+          flags: __S(100, __c3, 4),
+          status: S.NullOr(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponse" });
   }
