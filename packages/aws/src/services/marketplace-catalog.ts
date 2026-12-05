@@ -815,7 +815,7 @@ export type OfferTargetAgreementIdFilterValueList = string[];
 export interface OfferTargetAgreementIdFilter {
   ValueList?: string[] | undefined;
 }
-export type OfferTargetAgreementIntentString = "Renew" | (string & {});
+export type OfferTargetAgreementIntentString = "Renew" | "Amend" | (string & {});
 export type OfferTargetAgreementIntentFilterValueList = OfferTargetAgreementIntentString[];
 export interface OfferTargetAgreementIntentFilter {
   ValueList?: OfferTargetAgreementIntentString[] | undefined;

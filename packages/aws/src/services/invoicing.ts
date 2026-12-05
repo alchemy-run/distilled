@@ -248,8 +248,9 @@ export type InvoiceUnitArnString = string;
 export interface CreateInvoiceUnitResponse {
   InvoiceUnitArn?: string | undefined;
 }
-export type ProcurementPortalName = "SAP_BUSINESS_NETWORK" | "COUPA" | (string & {});
+export type ProcurementPortalName = "SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | (string & {});
 export type BuyerDomain = "NetworkID" | (string & {});
+export type EmailString = string | redacted.Redacted<string>;
 export type SupplierDomain = "NetworkID" | (string & {});
 export type InvoiceUnitArns = string[];
 export type SellerOfRecords = string[];
@@ -264,6 +265,7 @@ export interface TestEnvPreferenceInput {
   SupplierIdentifier: string;
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
+  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
 }
 export type EinvoiceDeliveryDocumentType =
   | "AWS_CLOUD_INVOICE"
@@ -275,7 +277,7 @@ export type EinvoiceDeliveryDocumentType =
 export type EinvoiceDeliveryDocumentTypes = EinvoiceDeliveryDocumentType[];
 export type EinvoiceDeliveryAttachmentType = "INVOICE_PDF" | "RFP_PDF" | (string & {});
 export type EinvoiceDeliveryAttachmentTypes = EinvoiceDeliveryAttachmentType[];
-export type Protocol = "CXML" | (string & {});
+export type Protocol = "CXML" | "UBL" | (string & {});
 export type PurchaseOrderDataSourceType =
   | "ASSOCIATED_PURCHASE_ORDER_REQUIRED"
   | "PURCHASE_ORDER_NOT_REQUIRED"
@@ -300,16 +302,16 @@ export interface EinvoiceDeliveryPreference {
 export interface MarketplacePunchOutPreference {
   ApprovalRequestRedirectUrl?: string | undefined;
 }
-export type EmailString = string;
 export interface Contact {
   Name?: string | undefined;
-  Email?: string | undefined;
+  Email?: string | redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
 export interface CreateProcurementPortalPreferenceRequest {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
+  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
@@ -395,6 +397,7 @@ export interface TestEnvPreference {
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
+  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
 }
 export type ProcurementPortalPreferenceStatus =
   | "PENDING_VERIFICATION"
@@ -411,6 +414,7 @@ export interface ProcurementPortalPreference {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
+  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
@@ -473,7 +477,13 @@ export interface Entity {
 }
 export type InvoiceFrequency = "ONE_TIME" | "RECURRING" | (string & {});
 export type BillType = "ANNIVERSARY" | "PURCHASE" | "REFUND" | (string & {});
-export type InvoiceType = "INVOICE" | "CREDIT_MEMO" | "PAYMENT_RECEIPT" | (string & {});
+export type InvoiceType =
+  | "INVOICE"
+  | "CREDIT_MEMO"
+  | "PAYMENT_RECEIPT"
+  | "SETTLEMENT_STATEMENT"
+  | "SETTLEMENT_STATEMENT_CREDIT"
+  | (string & {});
 export type EinvoiceDeliveryStatus = "DELIVERED" | "NOT_DELIVERED" | (string & {});
 export type TaxAuthorityStatus = "ISSUED" | "CANCELLED" | (string & {});
 export type CurrencyCode = string;
@@ -1190,7 +1200,7 @@ export type ListProcurementPortalSuppliersError =
   | ValidationException
   | CommonErrors;
 /**
- * Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+ * Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
  */
 export const listProcurementPortalSuppliers: API.PaginatedOperationMethod<
   ListProcurementPortalSuppliersRequest & RegionInput,
@@ -1606,6 +1616,7 @@ function __c5(j: number): any {
           ProcurementPortalSharedSecret: S.optional(S.String),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TestEnvPreference" });
     case 2:
@@ -1616,6 +1627,7 @@ function __c5(j: number): any {
           ProcurementPortalName: S.String,
           BuyerDomain: S.String,
           BuyerIdentifier: S.String,
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
           Selector: S.optional(__S(464, __c29, 0)),
@@ -2116,6 +2128,7 @@ function __c27(j: number): any {
           ProcurementPortalName: S.String,
           BuyerDomain: S.String,
           BuyerIdentifier: S.String,
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
           Selector: S.optional(__S(464, __c29, 0)),
@@ -2187,7 +2200,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "MarketplacePunchOutPreference" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Name: S.optional(S.String), Email: S.optional(S.String) }),
+        S.Struct({ Name: S.optional(S.String), Email: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Contact" });
     case 5:
       return S.Array(__S(500, __c31, 4));
@@ -2204,6 +2217,7 @@ function __c32(j: number): any {
           SupplierIdentifier: S.String,
           ProcurementPortalSharedSecret: S.optional(S.String),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
+          EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TestEnvPreferenceInput" });
   }
