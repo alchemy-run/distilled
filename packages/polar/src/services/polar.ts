@@ -3681,12 +3681,15 @@ export type CustomerMetersCreditsRequestBody =
 export interface CustomerMetersCreditsRequest {
   body: CustomerMetersCreditsRequestBody;
 }
-export type MeterCreditedMetadataReason = "benefit" | "manual";
+export type MeterCreditedMetadataReason = "benefit" | "manual" | "meter_version_change";
 export interface MeterCreditedMetadata {
   meter_id: string;
   units: number;
   rollover: boolean;
   reason?: MeterCreditedMetadataReason | undefined;
+  from_meter_id?: string | undefined;
+  subscription_id?: string | undefined;
+  catalog_migration_id?: string | undefined;
 }
 /** An event created by Polar when credits are added to a customer meter. */
 export interface MeterCreditEvent {
@@ -7190,6 +7193,7 @@ export interface EventsGetRequest {
 }
 export interface MeterResetMetadata {
   meter_id: string;
+  to_meter_id?: string | undefined;
 }
 /** An event created by Polar when a customer meter is reset. */
 export interface MeterResetEvent {
@@ -12111,6 +12115,8 @@ export interface OrganizationFeatureSettings {
   config_as_code_enabled?: boolean | undefined;
   /** If this organization's metered usage is billed from the reducer instead of the legacy billing entries. */
   reducer_billing_enabled?: boolean | undefined;
+  /** If this organization can use unique aggregation meters with reducer billing. */
+  reducer_unique_meters_enabled?: boolean | undefined;
 }
 /** `auto_accept_below_amount` is in Polar's settlement currency (USD). */
 export interface OrganizationDisputeSettings {
@@ -20238,6 +20244,7 @@ function __c91(j: number): any {
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
           reducer_billing_enabled: S.optional(S.Boolean),
+          reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
     case 5:
@@ -21556,6 +21563,9 @@ function __c146(j: number): any {
           units: S.Number,
           rollover: S.Boolean,
           reason: S.optional(S.String),
+          from_meter_id: S.optional(S.String),
+          subscription_id: S.optional(S.String),
+          catalog_migration_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeterCreditedMetadata" });
     case 1:
