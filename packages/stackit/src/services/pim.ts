@@ -201,6 +201,18 @@ export interface FinOpsFocus {
   /** FinOps Focus service subcategory */
   serviceSubCategory?: string | undefined;
 }
+export interface Metering {
+  /** Conversion of the quantity value from the quantity input unit to the invoice unit. */
+  denominator: number;
+  /** Aggregation logic to be applied to the sent events within the metering bucket (currently 1 day) */
+  hourlyAggregation: string;
+  /** Indicates if the SKU metering is activate (e.g. `True`, `False`) */
+  isMetered: boolean;
+  /** Defines which type of calculation is applied. Either discrete (point-in-time) or continuously (continuous). */
+  meteringType: string;
+  /** The unit sent in the quantity field of the Consumption API and Metering API. */
+  quantityInputUnit: string;
+}
 /** Prices' currency code regarding ISO4217 */
 export type CurrencyCodes = "EUR" | "USD" | "GBP";
 /** Prices' currency symbol */
@@ -429,8 +441,6 @@ export interface GetSKUResponse {
   chargeDescription?: string | null | undefined;
   /** CPU overprovisioning */
   cpuOverprovisioning?: boolean | null | undefined;
-  /** Conversion of the quantity value from the quantity input unit to the invoice unit. */
-  denominator: number;
   /** Attribute that indicates if product is deprecated or not. */
   deprecated: string | null;
   /** Documentation URL */
@@ -442,8 +452,6 @@ export interface GetSKUResponse {
   focusDocumentation?: string | null | undefined;
   /** Category designation one level below the generic designation that describes the overall product group to which all the SKUs are allocated to. */
   generalProductGroup: string | null;
-  /** Aggregation logic to be applied to the sent events within the metering bucket (currently 1 day) */
-  hourlyAggregation: string;
   /** SKU ID \ Complete SAP article number with prefix. Will be shown on the invoice like this */
   id: string;
   /** Language of sku */
@@ -452,8 +460,7 @@ export interface GetSKUResponse {
   licenseName?: string | null | undefined;
   /** State of the SKU following the mandatory product's maturity model progress (e.g. `beta`, `ga`) */
   maturityModelState: string | null;
-  /** Defines which type of calculation is applied. Either discrete (point-in-time) or continuously (continuous). */
-  meteringType: string;
+  metering: Metering;
   /** Metric of service */
   metric?: string | null | undefined;
   /** How the line item will appear on the bill */
@@ -466,8 +473,6 @@ export interface GetSKUResponse {
   productId: string | null;
   /** Generic product (e.g. `Windows Server`, `Server Backup Management`, `Server`) */
   productName: string | null;
-  /** The unit sent in the quantity field of the Consumption API and Metering API. */
-  quantityInputUnit: string;
   /** Rate type of service */
   rateType?: string | null | undefined;
   /** Region of sku */
@@ -528,8 +533,6 @@ export interface GetSTAXSKUResponse {
   chargeDescription?: string | null | undefined;
   /** CPU overprovisioning */
   cpuOverprovisioning?: boolean | null | undefined;
-  /** Conversion of the quantity value from the quantity input unit to the invoice unit. */
-  denominator: number;
   /** Attribute that indicates if product is deprecated or not. */
   deprecated: string | null;
   /** Documentation URL */
@@ -541,8 +544,6 @@ export interface GetSTAXSKUResponse {
   focusDocumentation?: string | null | undefined;
   /** Category designation one level below the generic designation that describes the overall product group to which all the SKUs are allocated to. */
   generalProductGroup: string | null;
-  /** Aggregation logic to be applied to the sent events within the metering bucket (currently 1 day) */
-  hourlyAggregation: string;
   /** SKU ID \ Complete SAP article number with prefix. Will be shown on the invoice like this */
   id: string;
   /** Language of sku */
@@ -551,8 +552,7 @@ export interface GetSTAXSKUResponse {
   licenseName?: string | null | undefined;
   /** State of the SKU following the mandatory product's maturity model progress (e.g. `beta`, `ga`) */
   maturityModelState: string | null;
-  /** Defines which type of calculation is applied. Either discrete (point-in-time) or continuously (continuous). */
-  meteringType: string;
+  metering: Metering;
   /** Metric of service */
   metric?: string | null | undefined;
   /** How the line item will appear on the bill */
@@ -565,8 +565,6 @@ export interface GetSTAXSKUResponse {
   productId: string | null;
   /** Generic product (e.g. `Windows Server`, `Server Backup Management`, `Server`) */
   productName: string | null;
-  /** The unit sent in the quantity field of the Consumption API and Metering API. */
-  quantityInputUnit: string;
   /** Rate type of service */
   rateType?: string | null | undefined;
   /** Region of sku */
@@ -710,8 +708,6 @@ export interface PublicSKU {
   chargeDescription?: string | null | undefined;
   /** CPU overprovisioning */
   cpuOverprovisioning?: boolean | null | undefined;
-  /** Conversion of the quantity value from the quantity input unit to the invoice unit. */
-  denominator: number;
   /** Attribute that indicates if product is deprecated or not. */
   deprecated: string | null;
   /** Documentation URL */
@@ -723,8 +719,6 @@ export interface PublicSKU {
   focusDocumentation?: string | null | undefined;
   /** Category designation one level below the generic designation that describes the overall product group to which all the SKUs are allocated to. */
   generalProductGroup: string | null;
-  /** Aggregation logic to be applied to the sent events within the metering bucket (currently 1 day) */
-  hourlyAggregation: string;
   /** SKU ID \ Complete SAP article number with prefix. Will be shown on the invoice like this */
   id: string;
   /** Language of sku */
@@ -733,8 +727,7 @@ export interface PublicSKU {
   licenseName?: string | null | undefined;
   /** State of the SKU following the mandatory product's maturity model progress (e.g. `beta`, `ga`) */
   maturityModelState: string | null;
-  /** Defines which type of calculation is applied. Either discrete (point-in-time) or continuously (continuous). */
-  meteringType: string;
+  metering: Metering;
   /** Metric of service */
   metric?: string | null | undefined;
   /** How the line item will appear on the bill */
@@ -747,8 +740,6 @@ export interface PublicSKU {
   productId: string | null;
   /** Generic product (e.g. `Windows Server`, `Server Backup Management`, `Server`) */
   productName: string | null;
-  /** The unit sent in the quantity field of the Consumption API and Metering API. */
-  quantityInputUnit: string;
   /** Rate type of service */
   rateType?: string | null | undefined;
   /** Region of sku */
@@ -1353,26 +1344,23 @@ function __c4(j: number): any {
           categoryName: S.NullOr(S.String),
           chargeDescription: S.optional(S.NullOr(S.String)),
           cpuOverprovisioning: S.optional(S.NullOr(S.Boolean)),
-          denominator: S.Number,
           deprecated: S.NullOr(S.String),
           documentation: S.NullOr(S.String),
           finOpsFocus: __S(136, __c17, 0),
           focusConsumedUnit: S.String,
           focusDocumentation: S.optional(S.NullOr(S.String)),
           generalProductGroup: S.NullOr(S.String),
-          hourlyAggregation: S.String,
           id: S.String,
           language: S.optional(S.String),
           licenseName: S.optional(S.NullOr(S.String)),
           maturityModelState: S.NullOr(S.String),
-          meteringType: S.String,
+          metering: __S(137, __c17, 1),
           metric: S.optional(S.NullOr(S.String)),
           name: S.NullOr(S.String),
           priceListVisibility: S.NullOr(S.String),
-          prices: __S(138, __c17, 2),
+          prices: __S(139, __c17, 3),
           productId: S.NullOr(S.String),
           productName: S.NullOr(S.String),
-          quantityInputUnit: S.String,
           rateType: S.optional(S.NullOr(S.String)),
           region: S.String,
           serviceId: S.optional(__S(96, __c12, 0)),
@@ -1385,7 +1373,7 @@ function __c4(j: number): any {
           validStart: S.String,
           version: S.String,
           productSpecificAttributes: S.optional(S.Unknown),
-          savingsPlans: S.optional(__S(140, __c17, 4)),
+          savingsPlans: S.optional(__S(141, __c17, 5)),
         }),
       ).annotate({ identifier: "PublicSKU" });
     case 1:
@@ -1722,26 +1710,23 @@ function __c16(j: number): any {
           categoryName: S.NullOr(S.String),
           chargeDescription: S.optional(S.NullOr(S.String)),
           cpuOverprovisioning: S.optional(S.NullOr(S.Boolean)),
-          denominator: S.Number,
           deprecated: S.NullOr(S.String),
           documentation: S.NullOr(S.String),
           finOpsFocus: __S(136, __c17, 0),
           focusConsumedUnit: S.String,
           focusDocumentation: S.optional(S.NullOr(S.String)),
           generalProductGroup: S.NullOr(S.String),
-          hourlyAggregation: S.String,
           id: S.String,
           language: S.optional(S.String),
           licenseName: S.optional(S.NullOr(S.String)),
           maturityModelState: S.NullOr(S.String),
-          meteringType: S.String,
+          metering: __S(137, __c17, 1),
           metric: S.optional(S.NullOr(S.String)),
           name: S.NullOr(S.String),
           priceListVisibility: S.NullOr(S.String),
-          prices: __S(138, __c17, 2),
+          prices: __S(139, __c17, 3),
           productId: S.NullOr(S.String),
           productName: S.NullOr(S.String),
-          quantityInputUnit: S.String,
           rateType: S.optional(S.NullOr(S.String)),
           region: S.String,
           serviceId: S.optional(__S(96, __c12, 0)),
@@ -1754,7 +1739,7 @@ function __c16(j: number): any {
           validStart: S.String,
           version: S.String,
           productSpecificAttributes: S.optional(S.Unknown),
-          savingsPlans: S.optional(__S(140, __c17, 4)),
+          savingsPlans: S.optional(__S(141, __c17, 5)),
         }),
       ).annotate({ identifier: "GetSKUResponse" });
   }
@@ -1771,6 +1756,16 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          denominator: S.Number,
+          hourlyAggregation: S.String,
+          isMetered: S.Boolean,
+          meteringType: S.String,
+          quantityInputUnit: S.String,
+        }),
+      ).annotate({ identifier: "Metering" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           currencyCode: S.optional(S.String),
           currencySymbol: S.optional(S.NullOr(S.String)),
           monthlyPrice: S.optional(S.NullOr(S.String)),
@@ -1782,17 +1777,17 @@ function __c17(j: number): any {
           valueAsInt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Price" });
-    case 2:
-      return S.Array(__S(137, __c17, 1));
     case 3:
+      return S.Array(__S(138, __c17, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           discount: S.optional(S.Number),
           validityPeriodInYears: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PublicSavingsPlan" });
-    case 4:
-      return S.Array(__S(139, __c17, 3));
+    case 5:
+      return S.Array(__S(140, __c17, 4));
   }
 }
 function __c18(j: number): any {
@@ -1818,26 +1813,23 @@ function __c18(j: number): any {
           categoryName: S.NullOr(S.String),
           chargeDescription: S.optional(S.NullOr(S.String)),
           cpuOverprovisioning: S.optional(S.NullOr(S.Boolean)),
-          denominator: S.Number,
           deprecated: S.NullOr(S.String),
           documentation: S.NullOr(S.String),
           finOpsFocus: __S(136, __c17, 0),
           focusConsumedUnit: S.String,
           focusDocumentation: S.optional(S.NullOr(S.String)),
           generalProductGroup: S.NullOr(S.String),
-          hourlyAggregation: S.String,
           id: S.String,
           language: S.optional(S.String),
           licenseName: S.optional(S.NullOr(S.String)),
           maturityModelState: S.NullOr(S.String),
-          meteringType: S.String,
+          metering: __S(137, __c17, 1),
           metric: S.optional(S.NullOr(S.String)),
           name: S.NullOr(S.String),
           priceListVisibility: S.NullOr(S.String),
-          prices: __S(138, __c17, 2),
+          prices: __S(139, __c17, 3),
           productId: S.NullOr(S.String),
           productName: S.NullOr(S.String),
-          quantityInputUnit: S.String,
           rateType: S.optional(S.NullOr(S.String)),
           region: S.String,
           serviceId: S.optional(__S(96, __c12, 0)),
@@ -1850,7 +1842,7 @@ function __c18(j: number): any {
           validStart: S.String,
           version: S.String,
           productSpecificAttributes: S.optional(S.Unknown),
-          savingsPlans: S.optional(__S(140, __c17, 4)),
+          savingsPlans: S.optional(__S(141, __c17, 5)),
         }),
       ).annotate({ identifier: "GetSTAXSKUResponse" });
   }
