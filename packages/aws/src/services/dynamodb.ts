@@ -473,6 +473,15 @@ export class ContinuousBackupsUnavailableException
     "ContinuousBackupsUnavailableException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
   ).pipe(C.withConflictError, C.withRetryableError) {}
+export class DocumentApiAccessDenied
+  extends /*@__PURE__*/ S.TaggedError<DocumentApiAccessDenied>()(
+    "DocumentApiAccessDenied",
+    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    /*@__PURE__*/ T.SyntheticError({
+      from: "TransactionConflictException",
+      message: { includes: "status: AccessDenied" },
+    }),
+  ).pipe(C.withAuthError) {}
 export class DuplicateItemException
   extends /*@__PURE__*/ S.TaggedError<DuplicateItemException>()("DuplicateItemException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -2638,6 +2647,7 @@ export type BatchGetItemError =
   | RequestLimitExceeded
   | ResourceNotFoundException
   | ThrottlingException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * The `BatchGetItem` operation returns the attributes of one or more items
@@ -2712,6 +2722,7 @@ export const batchGetItem: API.OperationMethod<
     RequestLimitExceeded,
     ResourceNotFoundException,
     ThrottlingException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2738,6 +2749,7 @@ export type BatchWriteItemError =
   | RequestLimitExceeded
   | ResourceNotFoundException
   | ThrottlingException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * The `BatchWriteItem` operation puts or deletes multiple items in one or
@@ -2841,6 +2853,7 @@ export const batchWriteItem: API.OperationMethod<
     RequestLimitExceeded,
     ResourceNotFoundException,
     ThrottlingException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3141,6 +3154,7 @@ export type DeleteItemError =
   | ResourceNotFoundException
   | ThrottlingException
   | TransactionConflictException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * Deletes a single item in a table by primary key. You can perform a conditional delete
@@ -3177,6 +3191,7 @@ export const deleteItem: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
     TransactionConflictException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4079,6 +4094,7 @@ export type GetItemError =
   | RequestLimitExceeded
   | ResourceNotFoundException
   | ThrottlingException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * The `GetItem` operation returns a set of attributes for the item with the
@@ -4105,6 +4121,7 @@ export const getItem: API.OperationMethod<
     RequestLimitExceeded,
     ResourceNotFoundException,
     ThrottlingException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4498,6 +4515,7 @@ export type PutItemError =
   | ResourceNotFoundException
   | ThrottlingException
   | TransactionConflictException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * Creates a new item, or replaces an old item with a new item. If an item that has the
@@ -4548,6 +4566,7 @@ export const putItem: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
     TransactionConflictException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4632,6 +4651,7 @@ export type QueryError =
   | RequestLimitExceeded
   | ResourceNotFoundException
   | ThrottlingException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * You must provide the name of the partition key attribute and a single value for that
@@ -4703,6 +4723,7 @@ export const query: API.PaginatedOperationMethod<
     RequestLimitExceeded,
     ResourceNotFoundException,
     ThrottlingException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4886,6 +4907,7 @@ export type ScanError =
   | RequestLimitExceeded
   | ResourceNotFoundException
   | ThrottlingException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * The `Scan` operation returns one or more items and item attributes by
@@ -4948,6 +4970,7 @@ export const scan: API.PaginatedOperationMethod<
     RequestLimitExceeded,
     ResourceNotFoundException,
     ThrottlingException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5153,6 +5176,7 @@ export type TransactGetItemsError =
   | ResourceNotFoundException
   | ThrottlingException
   | TransactionCanceledException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * `TransactGetItems` is a synchronous operation that atomically retrieves
@@ -5193,6 +5217,7 @@ export const transactGetItems: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
     TransactionCanceledException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5219,6 +5244,7 @@ export type TransactWriteItemsError =
   | ThrottlingException
   | TransactionCanceledException
   | TransactionInProgressException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * `TransactWriteItems` is a synchronous write operation that groups up to 100
@@ -5296,6 +5322,7 @@ export const transactWriteItems: API.OperationMethod<
     ThrottlingException,
     TransactionCanceledException,
     TransactionInProgressException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5574,6 +5601,7 @@ export type UpdateItemError =
   | ResourceNotFoundException
   | ThrottlingException
   | TransactionConflictException
+  | DocumentApiAccessDenied
   | CommonErrors;
 /**
  * Edits an existing item's attributes, or adds a new item to the table if it does not
@@ -5604,6 +5632,7 @@ export const updateItem: API.OperationMethod<
     ResourceNotFoundException,
     ThrottlingException,
     TransactionConflictException,
+    DocumentApiAccessDenied,
   ],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,

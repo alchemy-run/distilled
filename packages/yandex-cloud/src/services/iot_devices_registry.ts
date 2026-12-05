@@ -7,6 +7,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -47,6 +48,40 @@ export interface Status {
   details: DocumentList;
 }
 export interface AddCertificateResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface AddDataStreamExportRequest {
+  /** Name of the YDS export. The name must be unique within the folder. */
+  name?: string | undefined;
+  /** ID of the registry to add a YDS export for. To get a registry ID make a [RegistryService.List] request. */
+  registryId?: string | undefined;
+  /** MQTT topic whose messages export to YDS. */
+  mqttTopicFilter?: string | undefined;
+  /** YDS database. */
+  database?: string | undefined;
+  /** YDS stream name. */
+  stream?: string | undefined;
+  /** ID of the service account which has permission to write to data stream. */
+  serviceAccountId?: string | undefined;
+}
+export interface AddDataStreamExportResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -161,6 +196,32 @@ export interface DeleteCertificateRequest {
   fingerprint: string;
 }
 export interface DeleteCertificateResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DeleteDataStreamExportRequest {
+  /** ID of a registry for which the YDS export is being deleted. */
+  registryId?: string | undefined;
+  /** ID of the YDS export to delete. */
+  dataStreamExportId?: string | undefined;
+}
+export interface DeleteDataStreamExportResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -349,6 +410,34 @@ export interface ListCertificatesResponse {
   /** List of certificates for the specified registry. */
   certificates: RegistryCertificateList;
 }
+export interface ListDataStreamExportsRequest {
+  /** ID of the registry to list YDS exports in. To get a registry ID make a [RegistryService.List] request. */
+  registryId?: string | undefined;
+}
+/** A Yandex Data Streams export. */
+export interface DataStreamExport {
+  /** ID of the YDS export. */
+  id: string;
+  /** Name of the YDS export. */
+  name: string;
+  /** ID of the registry that the YDS export belongs to. */
+  registryId: string;
+  /** MQTT topic whose messages export to YDS. */
+  mqttTopicFilter: string;
+  /** YDS database. */
+  database: string;
+  /** YDS stream name. */
+  stream: string;
+  /** ID of the service account which has permission to write to data stream. */
+  serviceAccountId: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+}
+export type DataStreamExportList = Array<DataStreamExport>;
+export interface ListDataStreamExportsResponse {
+  /** List of YDS exports for the specified registry. */
+  dataStreamExports: DataStreamExportList;
+}
 export interface ListDeviceTopicAliasesRequest {
   /** ID of the registry to list aliases for device topic. To get a registry ID make a [RegistryService.List] request. */
   registryId: string;
@@ -517,6 +606,24 @@ export const addCertificate: API.OperationMethod<
   span: "AddCertificate",
 }));
 
+export type AddDataStreamExportError = YandexCloudOpError;
+/** Adds YDS export for the specified registry. */
+export const addDataStreamExport: API.OperationMethod<
+  AddDataStreamExportRequest,
+  AddDataStreamExportResponse,
+  AddDataStreamExportError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<AddDataStreamExportRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<AddDataStreamExportResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddDataStreamExport",
+}));
+
 export type AddPasswordError = YandexCloudOpError;
 /** Adds password for the specified registry. */
 export const addPassword: API.OperationMethod<
@@ -525,7 +632,7 @@ export const addPassword: API.OperationMethod<
   AddPasswordError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<AddPasswordRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<AddPasswordRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<AddPasswordResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -543,7 +650,7 @@ export const createRegistry: API.OperationMethod<
   CreateRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38, __c9, 2) as any as S.Schema<CreateRegistryRequest>,
+  input: __S(58, __c14, 2) as any as S.Schema<CreateRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<CreateRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -561,7 +668,7 @@ export const deleteCertificate: API.OperationMethod<
   DeleteCertificateError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteCertificateRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<DeleteCertificateRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeleteCertificateResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -569,6 +676,24 @@ export const deleteCertificate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCertificate",
+}));
+
+export type DeleteDataStreamExportError = YandexCloudOpError;
+/** Deletes the specified YDS export. */
+export const deleteDataStreamExport: API.OperationMethod<
+  DeleteDataStreamExportRequest,
+  DeleteDataStreamExportResponse,
+  DeleteDataStreamExportError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(68, __c17, 0) as any as S.Schema<DeleteDataStreamExportRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<DeleteDataStreamExportResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDataStreamExport",
 }));
 
 export type DeletePasswordError = YandexCloudOpError;
@@ -579,7 +704,7 @@ export const deletePassword: API.OperationMethod<
   DeletePasswordError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<DeletePasswordRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<DeletePasswordRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeletePasswordResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -597,7 +722,7 @@ export const deleteRegistry: API.OperationMethod<
   DeleteRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DeleteRegistryRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<DeleteRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeleteRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -615,7 +740,7 @@ export const disableRegistry: API.OperationMethod<
   DisableRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<DisableRegistryRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<DisableRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DisableRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -633,7 +758,7 @@ export const enableRegistry: API.OperationMethod<
   EnableRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<EnableRegistryRequest>,
+  input: __S(84, __c21, 0) as any as S.Schema<EnableRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<EnableRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -650,8 +775,8 @@ export const getByName: API.OperationMethod<
   GetByNameError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetByNameRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<GetByNameResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetByNameRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetByNameResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -668,8 +793,8 @@ export const getRegistry: API.OperationMethod<
   GetRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetRegistryRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<GetRegistryResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetRegistryRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -686,14 +811,32 @@ export const listCertificates: API.OperationMethod<
   ListCertificatesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListCertificatesRequest>,
-  output: __S(15, __c3, 3) as any as S.Schema<ListCertificatesResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<ListCertificatesRequest>,
+  output: __S(27, __c6, 3) as any as S.Schema<ListCertificatesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCertificates",
+}));
+
+export type ListDataStreamExportsError = YandexCloudOpError;
+/** Retrieves the list of YDS exports for the specified registry. */
+export const listDataStreamExports: API.OperationMethod<
+  ListDataStreamExportsRequest,
+  ListDataStreamExportsResponse,
+  ListDataStreamExportsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<ListDataStreamExportsRequest>,
+  output: __S(31, __c7, 3) as any as S.Schema<ListDataStreamExportsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDataStreamExports",
 }));
 
 export type ListDeviceTopicAliasesError = YandexCloudOpError;
@@ -706,8 +849,8 @@ export const listDeviceTopicAliases: API.PaginatedOperationMethod<
   DeviceAlias
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c4, 0) as any as S.Schema<ListDeviceTopicAliasesRequest>,
-    output: __S(19, __c4, 3) as any as S.Schema<ListDeviceTopicAliasesResponse>,
+    input: __S(32, __c8, 0) as any as S.Schema<ListDeviceTopicAliasesRequest>,
+    output: __S(35, __c8, 3) as any as S.Schema<ListDeviceTopicAliasesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -734,8 +877,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(22, __c5, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(36, __c9, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(38, __c9, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -760,8 +903,8 @@ export const listPasswords: API.OperationMethod<
   ListPasswordsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListPasswordsRequest>,
-  output: __S(27, __c6, 3) as any as S.Schema<ListPasswordsResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<ListPasswordsRequest>,
+  output: __S(43, __c10, 3) as any as S.Schema<ListPasswordsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -780,8 +923,8 @@ export const listRegistries: API.PaginatedOperationMethod<
   Registry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<ListRegistriesRequest>,
-    output: __S(30, __c7, 2) as any as S.Schema<ListRegistriesResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<ListRegistriesRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<ListRegistriesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -806,7 +949,7 @@ export const updateRegistry: API.OperationMethod<
   UpdateRegistryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateRegistryRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<UpdateRegistryRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateRegistryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -868,20 +1011,77 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.String.pipe(T.Label()),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String),
+          registryId: S.optional(S.String),
+          mqttTopicFilter: S.optional(S.String),
+          database: S.optional(S.String),
+          stream: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/iot-devices/v1/registries/{registryId}/passwords",
+            uri: "/yandex.cloud.iot.devices.v1.RegistryService/AddDataStreamExport",
             code: 200,
             server: "iot-devices.api.cloud.yandex.net",
           }),
         ),
-      ).annotate({ identifier: "AddPasswordRequest" });
+      ).annotate({ identifier: "AddDataStreamExportRequest" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          folderId: S.optional(S.String.pipe(T.Query())),
+          registryName: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/iot-devices/v1/registries:getByName",
+            code: 200,
+            server: "iot-devices.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetByNameRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          folderId: S.String,
+          createdAt: S.optional(S.String),
+          name: S.String,
+          description: S.String,
+          labels: __S(60, __c15, 0),
+          status: S.String,
+          logGroupId: S.String,
+          logOptions: S.optional(__S(61, __c15, 1)),
+        }),
+      ).annotate({ identifier: "GetByNameResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/iot-devices/v1/registries/{registryId}",
+            code: 200,
+            server: "iot-devices.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetRegistryRequest" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -906,16 +1106,54 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "RegistryCertificate" });
     case 2:
-      return S.Array(__S(13, __c3, 1));
+      return S.Array(__S(25, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(14, __c3, 2),
+          certificates: __S(26, __c6, 2),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.iot.devices.v1.RegistryService/ListDataStreamExports",
+            code: 200,
+            server: "iot-devices.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListDataStreamExportsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          registryId: S.String,
+          mqttTopicFilter: S.String,
+          database: S.String,
+          stream: S.String,
+          serviceAccountId: S.String,
+          createdAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataStreamExport" });
+    case 2:
+      return S.Array(__S(29, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          dataStreamExports: __S(30, __c7, 2),
+        }),
+      ).annotate({ identifier: "ListDataStreamExportsResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -941,17 +1179,17 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "DeviceAlias" });
     case 2:
-      return S.Array(__S(17, __c4, 1));
+      return S.Array(__S(33, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          aliases: __S(18, __c4, 2),
+          aliases: __S(34, __c8, 2),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListDeviceTopicAliasesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -974,13 +1212,13 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(21, __c5, 1),
+          operations: __S(37, __c9, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1004,16 +1242,16 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "RegistryPassword" });
     case 2:
-      return S.Array(__S(25, __c6, 1));
+      return S.Array(__S(41, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwords: __S(26, __c6, 2).pipe(T.SensitiveValue({})),
+          passwords: __S(42, __c10, 2).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListPasswordsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1031,17 +1269,17 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListRegistriesRequest" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          registries: __S(29, __c7, 1),
+          registries: __S(45, __c11, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListRegistriesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1050,8 +1288,8 @@ function __c8(j: number): any {
           updateMask: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(40, __c10, 0)),
-          logOptions: S.optional(__S(41, __c10, 1)),
+          labels: S.optional(__S(60, __c15, 0)),
+          logOptions: S.optional(__S(61, __c15, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1063,7 +1301,25 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateRegistryRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.String.pipe(T.Label()),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/iot-devices/v1/registries/{registryId}/passwords",
+            code: 200,
+            server: "iot-devices.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "AddPasswordRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1072,17 +1328,17 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateRegistryRequestCertificate" });
     case 1:
-      return S.Array(__S(36, __c9, 0));
+      return S.Array(__S(56, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(40, __c10, 0)),
-          certificates: S.optional(__S(37, __c9, 1)),
+          labels: S.optional(__S(60, __c15, 0)),
+          certificates: S.optional(__S(57, __c14, 1)),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          logOptions: S.optional(__S(41, __c10, 1)),
+          logOptions: S.optional(__S(61, __c15, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1094,7 +1350,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateRegistryRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1109,7 +1365,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "LogOptions" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1127,7 +1383,25 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteCertificateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          registryId: S.optional(S.String),
+          dataStreamExportId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.iot.devices.v1.RegistryService/DeleteDataStreamExport",
+            code: 200,
+            server: "iot-devices.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDataStreamExportRequest" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1145,7 +1419,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeletePasswordRequest" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1162,7 +1436,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteRegistryRequest" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1179,7 +1453,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DisableRegistryRequest" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1194,59 +1468,6 @@ function __c15(j: number): any {
           }),
         ),
       ).annotate({ identifier: "EnableRegistryRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          folderId: S.optional(S.String.pipe(T.Query())),
-          registryName: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/iot-devices/v1/registries:getByName",
-            code: 200,
-            server: "iot-devices.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetByNameRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          folderId: S.String,
-          createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(40, __c10, 0),
-          status: S.String,
-          logGroupId: S.String,
-          logOptions: S.optional(__S(41, __c10, 1)),
-        }),
-      ).annotate({ identifier: "GetByNameResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          registryId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/iot-devices/v1/registries/{registryId}",
-            code: 200,
-            server: "iot-devices.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "GetRegistryRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

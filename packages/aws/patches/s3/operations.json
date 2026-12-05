@@ -654,6 +654,13 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.amazonaws.s3#DeleteObject/errors/-",
+      "value": {
+        "target": "com.amazonaws.s3#PreconditionFailed"
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.amazonaws.s3#PutObject/errors/-",
       "value": {
         "target": "com.amazonaws.s3#RequestLimitExceeded"

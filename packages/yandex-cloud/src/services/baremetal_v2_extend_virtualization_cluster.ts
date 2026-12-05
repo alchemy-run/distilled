@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -48,33 +49,33 @@ export type VirtualizationClusterState =
 export type StringMap = { [key: string]: string | undefined };
 export interface Node {
   /** ID of the server. */
-  serverId: string;
+  serverId?: string | undefined;
   /** ID of the configuration. */
-  configurationId: string;
+  configurationId?: string | undefined;
   /** IP address of the node in the management network. */
-  managementIpAddress: string;
+  managementIpAddress?: string | undefined;
   /** Hostname of the node inside the cluster. */
-  hostname: string;
+  hostname?: string | undefined;
 }
 export type NodeList = Array<Node>;
 export type StringList = Array<string>;
 /** NodeGroup describes a group of nodes with a common role. A group can be filled in one of three ways: 1. New servers only: `configuration_id` and `node_count` are set, `server_ids` is empty. `node_count` new servers of the given configuration will be leased. 2. Mixed group with a default configuration: `configuration_id` and `node_count` are set, `server_ids` is non-empty and `node_count >= len(server_ids)`. Servers listed in `server_ids` must already match `configuration_id` or be custom servers (assembled manually, not via a standard configuration). If `node_count == len(server_ids)`, no new servers are leased; otherwise `node_count - len(server_ids)` new servers of `configuration_id` are leased in addition to the existing ones. 3. Custom servers only: `configuration_id` is empty, `server_ids` is non-empty and contains only custom servers, `node_count == len(server_ids)`. Servers listed in `server_ids` must satisfy (checked synchronously before the create-cluster operation is created): the server's configuration matches `configuration_id` or the server is custom; the server's hardware pool matches the cluster's hardware pool; the server's status is not `QUARANTINED` or `DELETING`. If a server's status is `UPDATING` or `PROVISIONING`, the request is still accepted and the cluster-creation operation waits for the server's current operation to complete before proceeding. A server listed in `server_ids` can belong to only one group within a single request. */
 export interface NodeGroup {
   /** ID of the configuration. Required when automatically leasing new servers for the group (scenarios 1 and 2). Left blank when the group consists solely of custom servers (scenario 3). */
-  configurationId: string;
+  configurationId?: string | undefined;
   /** Total number of nodes in the group, including both newly leased and already leased (existing) servers listed in `server_ids`. Must be greater than or equal to `len(server_ids)`. The number of new servers leased for the group is `node_count - len(server_ids)`. Required (non-zero) when automatically leasing new servers for the group; */
-  nodeCount: string;
+  nodeCount?: string | undefined;
   /** Nodes in the group with detailed information. Set after group is filled. */
-  nodes: NodeList;
+  nodes?: NodeList | undefined;
   /** IDs of already leased servers to include in the NodeGroup. WARNING: the OS on these servers will be reinstalled as part of cluster creation, just like for newly leased servers. All data on the servers will be lost. */
-  serverIds: StringList;
+  serverIds?: StringList | undefined;
 }
 export type NodeGroupList = Array<NodeGroup>;
 export interface VirtualizationHostRoles {
   /** Node types used as compute standard ready nodes. */
-  compute: NodeGroupList;
+  compute?: NodeGroupList | undefined;
   /** Node types used as storage standard ready nodes. */
-  storage: NodeGroupList;
+  storage?: NodeGroupList | undefined;
 }
 /** Billing status of cluster or node consumption. */
 export type BillingStatus =
@@ -191,45 +192,45 @@ export interface ListVirtualizationClustersRequest {
 }
 export interface VirtualizationCluster {
   /** ID of the cluster. */
-  virtualizationClusterId: string;
+  virtualizationClusterId?: string | undefined;
   /** ID of the cloud that the cluster belongs to. */
-  cloudId: string;
+  cloudId?: string | undefined;
   /** ID of the folder that the cluster belongs to. */
-  folderId: string;
+  folderId?: string | undefined;
   /** Name of the cluster. The display name is unique within the folder. */
-  name: string;
+  name?: string | undefined;
   /** Description of the cluster. */
-  description: string;
+  description?: string | undefined;
   /** State of the cluster. */
-  state: VirtualizationClusterState;
+  state?: VirtualizationClusterState | (string & {}) | undefined;
   /** Creation timestamp. */
   createTime?: string | undefined;
   /** Update timestamp. */
   updateTime?: string | undefined;
   /** Resource labels as `key:value` pairs. */
-  annotations: StringMap;
+  annotations?: StringMap | undefined;
   /** ID of the hardware pool that the cluster belongs to. */
-  hardwarePoolId: string;
+  hardwarePoolId?: string | undefined;
   /** Which node types are to be used for cluster roles. */
   hostRoles?: VirtualizationHostRoles | undefined;
   /** Bastion node. */
   bastion?: Node | undefined;
   /** IDs of subnets used for VMs. Should be defined before cluster creation. */
-  vmSubnetIds: StringList;
+  vmSubnetIds?: StringList | undefined;
   /** Subnet used for management. */
-  managementSubnetId: string;
+  managementSubnetId?: string | undefined;
   /** Subnet used for migration traffic. */
-  migrationSubnetId: string;
+  migrationSubnetId?: string | undefined;
   /** Subnet used for storage traffic. */
-  storageSubnetId: string;
+  storageSubnetId?: string | undefined;
   /** Secret containing passwords for cluster. */
-  adminCredentialsLockboxSecretId: string;
+  adminCredentialsLockboxSecretId?: string | undefined;
   /** Management IP address used for the cluster control endpoint. */
-  managementIpAddress: string;
+  managementIpAddress?: string | undefined;
   /** Base cluster DNS domain. */
-  clusterDomain: string;
+  clusterDomain?: string | undefined;
   /** Billing status of the cluster's software licence consumption. */
-  billingStatus: BillingStatus;
+  billingStatus?: BillingStatus | (string & {}) | undefined;
 }
 export type VirtualizationClusterList = Array<VirtualizationCluster>;
 export interface ListVirtualizationClustersResponse {
@@ -237,6 +238,32 @@ export interface ListVirtualizationClustersResponse {
   clusters: VirtualizationClusterList;
   /** Token for getting the next page of the list. If the number of results is greater than [ListVirtualizationClustersRequest.page_size], use `next_page_token` as the value for the [ListVirtualizationClustersRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
+}
+export interface UpdateVirtualizationClusterRequest {
+  /** The cluster object to be updated */
+  cluster?: VirtualizationCluster | undefined;
+  /** Field mask that specifies which fields of the VirtualizationCluster resource are going to be updated. */
+  updateMask?: string | undefined;
+}
+export interface UpdateVirtualizationClusterResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
 }
 export type GetVirtualizationClusterError = YandexCloudOpError;
 /** Returns the specified Virtualization cluster. (-- api-linter: yc::1702::method-no-resource=disabled --) */
@@ -247,7 +274,7 @@ export const getVirtualizationCluster: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetVirtualizationClusterRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<GetVirtualizationClusterResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetVirtualizationClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -267,7 +294,7 @@ export const listVirtualizationClusterOperations: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(16, __c2, 0) as any as S.Schema<ListVirtualizationClusterOperationsRequest>,
-    output: __S(21, __c2, 5) as any as S.Schema<ListVirtualizationClusterOperationsResponse>,
+    output: __S(18, __c2, 2) as any as S.Schema<ListVirtualizationClusterOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -294,8 +321,8 @@ export const listVirtualizationClusters: API.PaginatedOperationMethod<
   VirtualizationCluster
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListVirtualizationClustersRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<ListVirtualizationClustersResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListVirtualizationClustersRequest>,
+    output: __S(34, __c4, 2) as any as S.Schema<ListVirtualizationClustersResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -311,6 +338,24 @@ export const listVirtualizationClusters: API.PaginatedOperationMethod<
   }),
   paginateCursor,
 ) as any;
+
+export type UpdateVirtualizationClusterError = YandexCloudOpError;
+/** Updates the specified Virtualization cluster. (-- api-linter: yc::1702::method-no-resource=disabled --) */
+export const updateVirtualizationCluster: API.OperationMethod<
+  UpdateVirtualizationClusterRequest,
+  UpdateVirtualizationClusterResponse,
+  UpdateVirtualizationClusterError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateVirtualizationClusterRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<UpdateVirtualizationClusterResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateVirtualizationCluster",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -330,44 +375,7 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetVirtualizationClusterRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          serverId: S.String,
-          configurationId: S.String,
-          managementIpAddress: S.String,
-          hostname: S.String,
-        }),
-      ).annotate({ identifier: "Node" });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          configurationId: S.String,
-          nodeCount: S.String,
-          nodes: __S(10, __c1, 2),
-          serverIds: __S(11, __c1, 3),
-        }),
-      ).annotate({ identifier: "NodeGroup" });
-    case 5:
-      return S.Array(__S(12, __c1, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          compute: __S(13, __c1, 5),
-          storage: __S(13, __c1, 5),
-        }),
-      ).annotate({ identifier: "VirtualizationHostRoles" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           virtualizationClusterId: S.String,
@@ -394,6 +402,43 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetVirtualizationClusterResponse" });
   }
 }
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          serverId: S.optional(S.String),
+          configurationId: S.optional(S.String),
+          managementIpAddress: S.optional(S.String),
+          hostname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Node" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.optional(S.String),
+          nodeCount: S.optional(S.String),
+          nodes: S.optional(__S(10, __c1, 2)),
+          serverIds: S.optional(__S(11, __c1, 3)),
+        }),
+      ).annotate({ identifier: "NodeGroup" });
+    case 5:
+      return S.Array(__S(12, __c1, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          compute: S.optional(__S(13, __c1, 5)),
+          storage: S.optional(__S(13, __c1, 5)),
+        }),
+      ).annotate({ identifier: "VirtualizationHostRoles" });
+  }
+}
 function __c2(j: number): any {
   switch (j) {
     case 0:
@@ -414,16 +459,29 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualizationClusterOperationsRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Array(__S(26, __c3, 2));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(17, __c2, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListVirtualizationClusterOperationsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           message: S.String,
-          details: __S(17, __c2, 1),
+          details: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "Status" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -433,22 +491,13 @@ function __c2(j: number): any {
           modifiedAt: S.optional(S.String),
           done: S.Boolean,
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(18, __c2, 2)),
+          error: S.optional(__S(25, __c3, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Operation" });
-    case 4:
-      return S.Array(__S(19, __c2, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          operations: __S(20, __c2, 4),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListVirtualizationClusterOperationsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -469,14 +518,61 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualizationClustersRequest" });
     case 1:
-      return S.Array(__S(15, __c1, 7));
+      return S.Array(__S(40, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(25, __c3, 1),
+          clusters: __S(33, __c4, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListVirtualizationClustersResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          virtualizationClusterId: S.optional(S.String),
+          cloudId: S.optional(S.String),
+          folderId: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          annotations: S.optional(__S(8, __c1, 0)),
+          hardwarePoolId: S.optional(S.String),
+          hostRoles: S.optional(__S(14, __c1, 6)),
+          bastion: S.optional(__S(9, __c1, 1)),
+          vmSubnetIds: S.optional(__S(11, __c1, 3)),
+          managementSubnetId: S.optional(S.String),
+          migrationSubnetId: S.optional(S.String),
+          storageSubnetId: S.optional(S.String),
+          adminCredentialsLockboxSecretId: S.optional(S.String),
+          managementIpAddress: S.optional(S.String),
+          clusterDomain: S.optional(S.String),
+          billingStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VirtualizationCluster" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cluster: S.optional(__S(40, __c5, 0)),
+          updateMask: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.baremetal.v2.extend.VirtualizationClusterService/UpdateVirtualizationCluster",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateVirtualizationClusterRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

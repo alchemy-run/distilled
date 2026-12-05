@@ -197,6 +197,13 @@ export interface ProtoConvertOptions {
    * is skipped and counted in `skippedNoHttpRule`.
    */
   readonly httpRules?: boolean;
+  /**
+   * With {@link httpRules}, route an RPC that has no rule, or one Smithy
+   * can't express, at its gRPC method path (`POST /<package>.<Service>/<Method>`)
+   * instead of skipping it, for a protocol that sends those operations as gRPC
+   * (see `protoDescriptors`' `methods`). Counted in `grpcRouted`.
+   */
+  readonly grpcFallback?: boolean;
   readonly skipDeprecated?: boolean;
   /**
    * Error shapes declared on every operation, matched by HTTP status and,
@@ -222,6 +229,8 @@ export interface ProtoConvertResult {
   readonly skippedDeprecated: number;
   /** RPCs `httpRules` skipped: no `google.api.http` rule, or one Smithy can't express. */
   readonly skippedNoHttpRule: number;
+  /** gRPC method paths of the RPCs `grpcFallback` routed at their gRPC path. */
+  readonly grpcRouted: ReadonlyArray<string>;
   readonly shapeCount: number;
 }
 
@@ -1232,6 +1241,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
   let skippedStreaming = 0;
   let skippedDeprecated = 0;
   let skippedNoHttpRule = 0;
+  const grpcRouted: string[] = [];
   const serviceOps: Array<{ target: string }> = [];
 
   // Reserve RPC local names so message/enum shapes that share an RPC's
@@ -1281,10 +1291,14 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
       skippedDeprecated++;
       continue;
     }
-    const rule = options.httpRules ? rpc.http : undefined;
-    if (options.httpRules && (rule === undefined || !isExpressibleRule(rule))) {
-      skippedNoHttpRule++;
-      continue;
+    const expressible = options.httpRules && rpc.http !== undefined && isExpressibleRule(rpc.http);
+    const rule = expressible ? rpc.http : undefined;
+    if (options.httpRules && !expressible) {
+      if (!options.grpcFallback) {
+        skippedNoHttpRule++;
+        continue;
+      }
+      grpcRouted.push(`/${service.fullName}/${rpc.name}`);
     }
 
     const opName = opNameOf(rpc);
@@ -1354,6 +1368,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     skippedStreaming,
     skippedDeprecated,
     skippedNoHttpRule,
+    grpcRouted,
     shapeCount: Object.keys(bag.shapes).length,
   };
 };
@@ -1453,7 +1468,16 @@ export interface ProtoDescriptorTable {
  */
 export const protoDescriptors = (
   files: readonly ProtoFile[],
-  options: { readonly collectServerStreams?: boolean; readonly skipDeprecated?: boolean } = {},
+  options: {
+    readonly collectServerStreams?: boolean;
+    readonly skipDeprecated?: boolean;
+    /**
+     * Keep only these gRPC method paths, and only the messages and enums
+     * their requests and responses reach. Default: every method, message
+     * and enum.
+     */
+    readonly methods?: ReadonlySet<string>;
+  } = {},
 ): ProtoDescriptorTable => {
   const index = indexFiles(files);
   const table: ProtoDescriptorTable = { messages: {}, enums: {}, methods: {} };
@@ -1501,10 +1525,39 @@ export const protoDescriptors = (
       if (rpc.requestStream || (rpc.responseStream && !options.collectServerStreams)) continue;
       const req = resolveName(rpc.requestType, pkg, undefined, index);
       const res = resolveName(rpc.responseType, pkg, undefined, index);
-      table.methods[`/${service.fullName}/${rpc.name}`] = serverStream ? [req, res, 1] : [req, res];
+      const methodPath = `/${service.fullName}/${rpc.name}`;
+      if (options.methods && !options.methods.has(methodPath)) continue;
+      table.methods[methodPath] = serverStream ? [req, res, 1] : [req, res];
     }
   }
-  return table;
+  return options.methods ? reachable(table) : table;
+};
+
+/** `table` with only the messages and enums its methods reach. */
+const reachable = (table: ProtoDescriptorTable): ProtoDescriptorTable => {
+  const messages: ProtoDescriptorTable["messages"] = {};
+  const enums: ProtoDescriptorTable["enums"] = {};
+  const visit = (name: string) => {
+    if (name in messages || name in enums) return;
+    const en = table.enums[name];
+    if (en !== undefined) {
+      enums[name] = en;
+      return;
+    }
+    const fields = table.messages[name];
+    if (fields === undefined) return;
+    messages[name] = fields;
+    for (const field of fields) {
+      const ref = field[3];
+      if (typeof ref === "string") visit(ref);
+      else if (Array.isArray(ref) && ref[2] !== undefined) visit(ref[2]);
+    }
+  };
+  for (const [req, res] of Object.values(table.methods)) {
+    visit(req);
+    visit(res);
+  }
+  return { messages, enums, methods: table.methods };
 };
 
 /**

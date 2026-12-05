@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -163,6 +164,36 @@ export interface GetBackupResponse {
   /** size of backup in bytes. */
   size: string;
 }
+export interface ListAccessBindingsRequest {
+  /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
+  resourceId?: string | undefined;
+  /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
+  pageToken?: string | undefined;
+}
+/** (-- api-linter: yc::1704::version-format=disabled --) */
+export interface Subject {
+  /** ID of the subject. It can contain one of the following values: * `allAuthenticatedUsers`: A special public group that represents anyone who is authenticated. It can be used only if the [type] is `system`. * `allUsers`: A special public group that represents anyone. No authentication is required. For example, you don't need to specify the IAM token in an API query. It can be used only if the [type] is `system`. * `group:organization:<id>:users`: A special system group that represents all members of organization with given <id>. It can be used only if the [type] is `system`. * `group:federation:<id>:users`: A special system group that represents all users of federation with given <id>. It can be used only if the [type] is `system`. * `group:userpool:<id>:users`: A special system group that represents all users of userpool with given <id>. It can be used only if the [type] is `system`. * `<cloud generated id>`: An identifier that represents a subject. It can be used only if the [type] is `group`, `invitee`, `serviceAccount` or `userAccount`. */
+  id?: string | undefined;
+  /** Type of the subject. It can contain one of the following values: * `invitee`: An existing or new user who has been invited to the organization but has not yet accepted the invitation. * `group`: A group of users. This type represents the [yandex.cloud.organizationmanager.v1.Group] resource. * `userAccount`: An account on Yandex ID. This type represents the [yandex.cloud.iam.v1.UserAccount] resource. * `serviceAccount`: A service account. This type represents the [yandex.cloud.iam.v1.ServiceAccount] resource. * `system`: System group. This type represents several accounts with a common system identifier. For more information, see [Subject to which the role is assigned](/docs/iam/concepts/access-control/#subject). */
+  type?: string | undefined;
+}
+export interface AccessBinding {
+  /** ID of the [yandex.cloud.iam.v1.Role] that is assigned to the [subject]. */
+  roleId?: string | undefined;
+  /** Identity for which access binding is being created. It can represent an account with a unique ID or several accounts with a system identifier. */
+  subject?: Subject | undefined;
+  /** CEL expression that must evaluate to true for the binding to apply. An empty expression does not restrict the binding. Only supported for services: * [yandex.cloud.resourcemanager.v1.CloudService] * [yandex.cloud.resourcemanager.v1.FolderService] * [yandex.cloud.organizationmanager.v1.OrganizationService] */
+  celExpression?: string | undefined;
+}
+export type AccessBindingList = Array<AccessBinding>;
+export interface ListAccessBindingsResponse {
+  /** List of access bindings for the specified resource. */
+  accessBindings: AccessBindingList;
+  /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListAccessBindingsRequest.page_size], use the [next_page_token] as the value for the [ListAccessBindingsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface ListBackupsRequest {
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListBackups requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
@@ -208,6 +239,66 @@ export interface ListPathsResponse {
   paths: StringList;
   nextPageToken: string;
 }
+export interface SetAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being set. To get the resource ID, use a corresponding List request. */
+  resourceId?: string | undefined;
+  /** Access bindings to be set. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBindings?: AccessBindingList | undefined;
+}
+export interface SetAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export interface AccessBindingDelta {
+  /** The action that is being performed on an access binding. */
+  action?: AccessBindingAction | (string & {}) | undefined;
+  /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
+  accessBinding?: AccessBinding | undefined;
+}
+export type AccessBindingDeltaList = Array<AccessBindingDelta>;
+export interface UpdateAccessBindingsRequest {
+  /** ID of the resource for which access bindings are being updated. */
+  resourceId?: string | undefined;
+  /** Updates to access bindings. */
+  accessBindingDeltas?: AccessBindingDeltaList | undefined;
+}
+export interface UpdateAccessBindingsResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type DeleteBackupError = YandexCloudOpError;
 /** Deletes the specified backup. */
 export const deleteBackup: API.OperationMethod<
@@ -217,7 +308,7 @@ export const deleteBackup: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteBackupRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<DeleteBackupResponse>,
+  output: __S(18, __c1, 2) as any as S.Schema<DeleteBackupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -234,8 +325,8 @@ export const getBackup: API.OperationMethod<
   GetBackupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetBackupRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<GetBackupResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetBackupRequest>,
+  output: __S(57, __c3, 9) as any as S.Schema<GetBackupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -243,6 +334,33 @@ export const getBackup: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetBackup",
 }));
+
+export type ListAccessBindingsError = YandexCloudOpError;
+export const listAccessBindings: API.PaginatedOperationMethod<
+  ListAccessBindingsRequest,
+  ListAccessBindingsResponse,
+  ListAccessBindingsError,
+  YandexCloudOpContext,
+  AccessBinding
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(80, __c5, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(81, __c5, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAccessBindings",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "accessBindings",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListBackupsError = YandexCloudOpError;
 /** Retrieves a list of backups. */
@@ -254,8 +372,8 @@ export const listBackups: API.PaginatedOperationMethod<
   Backup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListBackupsRequest>,
-    output: __S(66, __c4, 2) as any as S.Schema<ListBackupsResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListBackupsRequest>,
+    output: __S(130, __c8, 2) as any as S.Schema<ListBackupsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -281,8 +399,8 @@ export const listPaths: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListPathsRequest>,
-    output: __S(81, __c5, 1) as any as S.Schema<ListPathsResponse>,
+    input: __S(144, __c9, 0) as any as S.Schema<ListPathsRequest>,
+    output: __S(145, __c9, 1) as any as S.Schema<ListPathsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -298,6 +416,40 @@ export const listPaths: API.PaginatedOperationMethod<
   }),
   paginateCursor,
 ) as any;
+
+export type SetAccessBindingsError = YandexCloudOpError;
+export const setAccessBindings: API.OperationMethod<
+  SetAccessBindingsRequest,
+  SetAccessBindingsResponse,
+  SetAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(18, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAccessBindings",
+}));
+
+export type UpdateAccessBindingsError = YandexCloudOpError;
+export const updateAccessBindings: API.OperationMethod<
+  UpdateAccessBindingsRequest,
+  UpdateAccessBindingsResponse,
+  UpdateAccessBindingsError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(178, __c11, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(18, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAccessBindings",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -315,17 +467,21 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteBackupRequest" });
-    case 1:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.Unknown);
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           message: S.String,
-          details: __S(1, __c0, 1),
+          details: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "Status" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -335,13 +491,13 @@ function __c0(j: number): any {
           modifiedAt: S.optional(S.String),
           done: S.Boolean,
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(2, __c0, 2)),
+          error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "DeleteBackupResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -358,7 +514,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetBackupRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -372,7 +528,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executeTime: S.optional(__S(32, __c2, 0)),
+          executeTime: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "DailyBackupSchedule" });
     case 2:
@@ -380,16 +536,16 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          days: __S(34, __c2, 2),
-          executeTime: S.optional(__S(32, __c2, 0)),
+          days: __S(50, __c3, 2),
+          executeTime: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "DaysOfWeekBackupSchedule" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(51, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: __S(36, __c2, 4),
+          daysOfWeek: __S(52, __c3, 4),
         }),
       ).annotate({ identifier: "WeeklyBackupSchedule" });
     case 6:
@@ -402,9 +558,9 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dailyBackupSchedule: S.optional(__S(33, __c2, 1)),
-          weeklyBackupSchedule: S.optional(__S(37, __c2, 5)),
-          recurringBackupSchedule: S.optional(__S(38, __c2, 6)),
+          dailyBackupSchedule: S.optional(__S(49, __c3, 1)),
+          weeklyBackupSchedule: S.optional(__S(53, __c3, 5)),
+          recurringBackupSchedule: S.optional(__S(54, __c3, 6)),
           nextExecuteTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupSchedule" });
@@ -413,10 +569,10 @@ function __c2(j: number): any {
         S.Struct({
           name: S.String,
           description: S.String,
-          backupSchedule: S.optional(__S(39, __c2, 7)),
+          backupSchedule: S.optional(__S(55, __c3, 7)),
           backupTimeToLive: S.optional(S.String),
-          sourcePaths: __S(48, __c3, 0),
-          sourcePathsToExclude: __S(48, __c3, 0),
+          sourcePaths: __S(64, __c4, 0),
+          sourcePathsToExclude: __S(64, __c4, 0),
           type: S.String,
           storageClass: S.String,
         }),
@@ -433,20 +589,71 @@ function __c2(j: number): any {
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
           status: S.String,
-          backupSettings: S.optional(__S(40, __c2, 8)),
+          backupSettings: S.optional(__S(56, __c3, 8)),
           type: S.String,
           size: S.String,
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.ydb.v1.BackupService/ListAccessBindings",
+            code: 200,
+            server: "ydb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccessBindingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessBindings: __S(96, __c6, 0),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListAccessBindingsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(113, __c7, 1));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          roleId: S.optional(S.String),
+          subject: S.optional(__S(112, __c7, 0)),
+          celExpression: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessBinding" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -464,17 +671,17 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListBackupsRequest" });
     case 1:
-      return S.Array(__S(41, __c2, 9));
+      return S.Array(__S(57, __c3, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(65, __c4, 1),
+          backups: __S(129, __c8, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -494,10 +701,55 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(48, __c3, 0),
+          paths: __S(64, __c4, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListPathsResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(S.String),
+          accessBindings: S.optional(__S(96, __c6, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.ydb.v1.BackupService/SetAccessBindings",
+            code: 200,
+            server: "ydb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "SetAccessBindingsRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          accessBinding: S.optional(__S(113, __c7, 1)),
+        }),
+      ).annotate({ identifier: "AccessBindingDelta" });
+    case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.optional(S.String),
+          accessBindingDeltas: S.optional(__S(177, __c11, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.ydb.v1.BackupService/UpdateAccessBindings",
+            code: 200,
+            server: "ydb.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

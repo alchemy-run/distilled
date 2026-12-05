@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -384,6 +385,32 @@ export interface RemoveResourceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export interface ResizeDiskRequest {
+  /** ID of the project. */
+  projectId?: string | undefined;
+  /** Set new size project disk in gigabytes. */
+  newDiskSizeGb?: string | undefined;
+}
+export interface ResizeDiskResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export interface SetAccessBindingsRequest {
   /** ID of the resource for which access bindings are being set. To get the resource ID, use a corresponding List request. */
   resourceId: string;
@@ -576,7 +603,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -594,7 +621,7 @@ export const executeProject: API.OperationMethod<
   ExecuteProjectError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ExecuteProjectRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<ExecuteProjectRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<ExecuteProjectResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -612,8 +639,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<GetProjectResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<GetProjectResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -630,8 +657,8 @@ export const getRestrictions: API.OperationMethod<
   GetRestrictionsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetRestrictionsRequest>,
-  output: __S(65, __c16, 1) as any as S.Schema<GetRestrictionsResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetRestrictionsRequest>,
+  output: __S(69, __c17, 1) as any as S.Schema<GetRestrictionsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -648,8 +675,8 @@ export const getRestrictionsMeta: API.OperationMethod<
   GetRestrictionsMetaError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetRestrictionsMetaRequest>,
-  output: __S(75, __c18, 3) as any as S.Schema<GetRestrictionsMetaResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<GetRestrictionsMetaRequest>,
+  output: __S(79, __c19, 3) as any as S.Schema<GetRestrictionsMetaResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -666,8 +693,8 @@ export const getUnitBalance: API.OperationMethod<
   GetUnitBalanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetUnitBalanceRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<GetUnitBalanceResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<GetUnitBalanceRequest>,
+  output: __S(81, __c20, 1) as any as S.Schema<GetUnitBalanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -686,8 +713,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(81, __c20, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(84, __c21, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(85, __c21, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -714,8 +741,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c23, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(94, __c23, 2) as any as S.Schema<ListProjectsResponse>,
+    input: __S(96, __c24, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(98, __c24, 2) as any as S.Schema<ListProjectsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -768,6 +795,24 @@ export const removeResource: API.OperationMethod<
   span: "RemoveResource",
 }));
 
+export type ResizeDiskError = YandexCloudOpError;
+/** Resizes project disk */
+export const resizeDisk: API.OperationMethod<
+  ResizeDiskRequest,
+  ResizeDiskResponse,
+  ResizeDiskError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<ResizeDiskRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<ResizeDiskResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResizeDisk",
+}));
+
 export type SetAccessBindingsError = YandexCloudOpError;
 /** Sets access bindings for the project. */
 export const setAccessBindings: API.OperationMethod<
@@ -776,7 +821,7 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<SetAccessBindingsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -794,7 +839,7 @@ export const setRestrictions: API.OperationMethod<
   SetRestrictionsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<SetRestrictionsRequest>,
+  input: __S(36, __c9, 0) as any as S.Schema<SetRestrictionsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SetRestrictionsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -812,7 +857,7 @@ export const setUnitBalance: API.OperationMethod<
   SetUnitBalanceError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<SetUnitBalanceRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<SetUnitBalanceRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<SetUnitBalanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -830,7 +875,7 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c10, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  input: __S(46, __c11, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -848,7 +893,7 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<UpdateProjectRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<UpdateProjectRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateProjectResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1003,8 +1048,26 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projectId: S.optional(S.String),
+          newDiskSizeGb: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.datasphere.v2.ProjectService/ResizeDisk",
+            code: 200,
+            server: "datasphere.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ResizeDiskRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(84, __c21, 0)),
+          accessBindings: S.optional(__S(88, __c22, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1016,13 +1079,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          restrictions: S.optional(__S(70, __c17, 2)),
+          restrictions: S.optional(__S(74, __c18, 2)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1034,7 +1097,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "SetRestrictionsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1052,22 +1115,22 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SetUnitBalanceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(89, __c22, 1)),
+          accessBinding: S.optional(__S(93, __c23, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
-      return S.Array(__S(40, __c10, 0));
+      return S.Array(__S(44, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(41, __c10, 1)),
+          accessBindingDeltas: S.optional(__S(45, __c11, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1079,7 +1142,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1102,7 +1165,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1119,7 +1182,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1142,7 +1205,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ExecuteProjectRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1159,7 +1222,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1177,7 +1240,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetProjectResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1195,12 +1258,12 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restrictions: __S(70, __c17, 2),
+          restrictions: __S(74, __c18, 2),
         }),
       ).annotate({ identifier: "GetRestrictionsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Boolean);
@@ -1208,16 +1271,16 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          boolValue: S.optional(__S(68, __c17, 0)),
+          boolValue: S.optional(__S(72, __c18, 0)),
           longValue: S.optional(__S(12, __c3, 0)),
           stringValue: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "Restriction" });
     case 2:
-      return S.Array(__S(69, __c17, 1));
+      return S.Array(__S(73, __c18, 1));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1238,16 +1301,16 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "RestrictionMeta" });
     case 2:
-      return S.Array(__S(73, __c18, 1));
+      return S.Array(__S(77, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          restrictionsMeta: __S(74, __c18, 2),
+          restrictionsMeta: __S(78, __c19, 2),
         }),
       ).annotate({ identifier: "GetRestrictionsMetaResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1270,7 +1333,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetUnitBalanceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1290,19 +1353,19 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(84, __c21, 0),
+          accessBindings: __S(88, __c22, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(89, __c22, 1));
+      return S.Array(__S(93, __c23, 1));
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1315,13 +1378,13 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String),
-          subject: S.optional(__S(88, __c22, 0)),
+          subject: S.optional(__S(92, __c23, 0)),
           celExpression: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1341,11 +1404,11 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(64, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(93, __c23, 1),
+          projects: __S(97, __c24, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListProjectsResponse" });

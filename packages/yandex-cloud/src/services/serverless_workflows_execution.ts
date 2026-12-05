@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -168,6 +169,16 @@ export interface ListExecutionsResponse {
   /** Token for getting the next page of the list. If the number of results is greater than the specified [ListExecutionsRequest.page_size], use `next_page_token` as the value for the [ListExecutionsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
 }
+export interface StartExecutionRequest {
+  /** ID of the Workflow. */
+  workflowId?: string | undefined;
+  /** Input for the Workflow execution */
+  input?: ExecutionInput | undefined;
+}
+export interface StartExecutionResponse {
+  /** ID of the Workflow execution. */
+  executionId: string;
+}
 export interface StopExecutionRequest {
   /** ID of the Workflow execution. */
   executionId: string;
@@ -193,7 +204,7 @@ export const getExecution: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetExecutionRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<GetExecutionResponse>,
+  output: __S(3, __c0, 3) as any as S.Schema<GetExecutionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -210,8 +221,8 @@ export const getHistory: API.OperationMethod<
   GetHistoryError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetHistoryRequest>,
-  output: __S(21, __c2, 5) as any as S.Schema<GetHistoryResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetHistoryRequest>,
+  output: __S(29, __c3, 5) as any as S.Schema<GetHistoryResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -230,8 +241,8 @@ export const listExecutions: API.PaginatedOperationMethod<
   ExecutionPreview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c4, 0) as any as S.Schema<ListExecutionsRequest>,
-    output: __S(34, __c4, 2) as any as S.Schema<ListExecutionsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListExecutionsRequest>,
+    output: __S(42, __c5, 2) as any as S.Schema<ListExecutionsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -248,6 +259,24 @@ export const listExecutions: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type StartExecutionError = YandexCloudOpError;
+/** Starts new Workflow execution. */
+export const startExecution: API.OperationMethod<
+  StartExecutionRequest,
+  StartExecutionResponse,
+  StartExecutionError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<StartExecutionRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<StartExecutionResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartExecution",
+}));
+
 export type StopExecutionError = YandexCloudOpError;
 /** Stops specified Workflow execution. */
 export const stopExecution: API.OperationMethod<
@@ -256,8 +285,8 @@ export const stopExecution: API.OperationMethod<
   StopExecutionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<StopExecutionRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<StopExecutionResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<StopExecutionRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<StopExecutionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -274,8 +303,8 @@ export const terminateExecution: API.OperationMethod<
   TerminateExecutionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<TerminateExecutionRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<TerminateExecutionResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<TerminateExecutionRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<TerminateExecutionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -303,33 +332,26 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inputJson: S.optional(S.String),
-          inputValue: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ExecutionInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           resultJson: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutionResult" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           workflowId: S.String,
-          input: S.optional(__S(1, __c0, 1)),
-          result: S.optional(__S(2, __c0, 2)),
+          input: S.optional(__S(16, __c2, 0)),
+          result: S.optional(__S(1, __c0, 1)),
           error: S.optional(__S(8, __c1, 0)),
           status: S.String,
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "Execution" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          execution: S.optional(__S(3, __c0, 3)),
+          execution: S.optional(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "GetExecutionResponse" });
   }
@@ -346,6 +368,17 @@ function __c1(j: number): any {
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          inputJson: S.optional(S.String),
+          inputValue: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ExecutionInput" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -380,8 +413,8 @@ function __c2(j: number): any {
           description: S.String,
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
-          input: S.optional(__S(17, __c2, 1)),
-          output: S.optional(__S(18, __c2, 2)),
+          input: S.optional(__S(25, __c3, 1)),
+          output: S.optional(__S(26, __c3, 2)),
           error: S.optional(__S(8, __c1, 0)),
           status: S.String,
           type: S.String,
@@ -390,17 +423,17 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "HistoryEntry" });
     case 4:
-      return S.Array(__S(19, __c2, 3));
+      return S.Array(__S(27, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          execution: S.optional(__S(24, __c3, 0)),
-          entries: __S(20, __c2, 4),
+          execution: S.optional(__S(32, __c4, 0)),
+          entries: __S(28, __c3, 4),
         }),
       ).annotate({ identifier: "GetHistoryResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -414,7 +447,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ExecutionPreview" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -433,17 +466,45 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListExecutionsRequest" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          executions: __S(33, __c4, 1),
+          executions: __S(41, __c5, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListExecutionsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workflowId: S.optional(S.String),
+          input: S.optional(__S(16, __c2, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.serverless.workflows.v1.ExecutionService/Start",
+            code: 200,
+            server: "serverless-workflows.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "StartExecutionRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          executionId: S.String,
+        }),
+      ).annotate({ identifier: "StartExecutionResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -460,17 +521,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "StopExecutionRequest" });
   }
 }
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          executionId: S.String,
-        }),
-      ).annotate({ identifier: "StopExecutionResponse" });
-  }
-}
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

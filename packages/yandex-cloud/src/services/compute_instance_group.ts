@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -492,6 +493,60 @@ export interface DeleteInstancesRequest {
   createAnother?: boolean | undefined;
 }
 export interface DeleteInstancesResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface DisableZonesRequest {
+  /** ID of the instance group to disable zones. The length must be less than or equal to 50. This field is required. */
+  instanceGroupId?: string | undefined;
+  /** Zone IDs to disable. The number of elements must be greater than 0. */
+  zoneIds?: StringList | undefined;
+  /** The interval during which the zones will be disabled. Format 1m-72h. If not set then zone will be disabled until it is removed through a separate call. The value must satisfy: 1m-72h. */
+  duration?: string | undefined;
+}
+export interface DisableZonesResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface EnableZonesRequest {
+  /** ID of the instance group to enable zones. The length must be less than or equal to 50. This field is required. */
+  instanceGroupId?: string | undefined;
+  /** Zone IDs to enable. The number of elements must be greater than 0. */
+  zoneIds?: StringList | undefined;
+}
+export interface EnableZonesResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -1230,7 +1285,7 @@ export const deleteInstances: API.OperationMethod<
   DeleteInstancesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteInstancesRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteInstancesRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteInstancesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1238,6 +1293,42 @@ export const deleteInstances: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteInstances",
+}));
+
+export type DisableZonesError = YandexCloudOpError;
+/** Disable zones for the specified instance group. */
+export const disableZones: API.OperationMethod<
+  DisableZonesRequest,
+  DisableZonesResponse,
+  DisableZonesError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c21, 0) as any as S.Schema<DisableZonesRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<DisableZonesResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisableZones",
+}));
+
+export type EnableZonesError = YandexCloudOpError;
+/** Enable zones for the specified instance group. */
+export const enableZones: API.OperationMethod<
+  EnableZonesRequest,
+  EnableZonesResponse,
+  EnableZonesError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c22, 0) as any as S.Schema<EnableZonesRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<EnableZonesResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableZones",
 }));
 
 export type GetInstanceGroupError = YandexCloudOpError;
@@ -1248,8 +1339,8 @@ export const getInstanceGroup: API.OperationMethod<
   GetInstanceGroupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetInstanceGroupRequest>,
-  output: __S(644, __c20, 4) as any as S.Schema<GetInstanceGroupResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetInstanceGroupRequest>,
+  output: __S(772, __c24, 4) as any as S.Schema<GetInstanceGroupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -1268,8 +1359,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(673, __c21, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(800, __c25, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(801, __c25, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1296,8 +1387,8 @@ export const listInstanceGroups: API.PaginatedOperationMethod<
   InstanceGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c24, 0) as any as S.Schema<ListInstanceGroupsRequest>,
-    output: __S(770, __c24, 2) as any as S.Schema<ListInstanceGroupsResponse>,
+    input: __S(896, __c28, 0) as any as S.Schema<ListInstanceGroupsRequest>,
+    output: __S(898, __c28, 2) as any as S.Schema<ListInstanceGroupsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1324,8 +1415,8 @@ export const listInstances: API.PaginatedOperationMethod<
   ManagedInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c25, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(809, __c25, 9) as any as S.Schema<ListInstancesResponse>,
+    input: __S(928, __c29, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(937, __c29, 9) as any as S.Schema<ListInstancesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1352,8 +1443,8 @@ export const listLogRecords: API.PaginatedOperationMethod<
   LogRecord
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(832, __c26, 0) as any as S.Schema<ListLogRecordsRequest>,
-    output: __S(835, __c26, 3) as any as S.Schema<ListLogRecordsResponse>,
+    input: __S(192, __c6, 0) as any as S.Schema<ListLogRecordsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<ListLogRecordsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1380,8 +1471,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(866, __c27, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(226, __c7, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1406,7 +1497,7 @@ export const pauseProcesses: API.OperationMethod<
   PauseProcessesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PauseProcessesRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<PauseProcessesRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<PauseProcessesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1424,7 +1515,7 @@ export const recreateRolling: API.OperationMethod<
   RecreateRollingError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<RecreateRollingRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<RecreateRollingRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RecreateRollingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1442,7 +1533,7 @@ export const restartRolling: API.OperationMethod<
   RestartRollingError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<RestartRollingRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<RestartRollingRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RestartRollingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1460,7 +1551,7 @@ export const resumeProcesses: API.OperationMethod<
   ResumeProcessesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ResumeProcessesRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<ResumeProcessesRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<ResumeProcessesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1478,7 +1569,7 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<SetAccessBindingsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1496,7 +1587,7 @@ export const startInstanceGroup: API.OperationMethod<
   StartInstanceGroupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<StartInstanceGroupRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<StartInstanceGroupRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StartInstanceGroupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1514,7 +1605,7 @@ export const stopInstanceGroup: API.OperationMethod<
   StopInstanceGroupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<StopInstanceGroupRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<StopInstanceGroupRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StopInstanceGroupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1532,7 +1623,7 @@ export const stopInstances: API.OperationMethod<
   StopInstancesError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<StopInstancesRequest>,
+  input: __S(480, __c15, 0) as any as S.Schema<StopInstancesRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<StopInstancesResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1550,7 +1641,7 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(450, __c14, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  input: __S(546, __c17, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1568,7 +1659,7 @@ export const updateFromYaml: API.OperationMethod<
   UpdateFromYamlError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateFromYamlRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateFromYamlRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateFromYamlResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1586,7 +1677,7 @@ export const updateInstanceGroup: API.OperationMethod<
   UpdateInstanceGroupError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<UpdateInstanceGroupRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<UpdateInstanceGroupRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateInstanceGroupResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1978,6 +2069,71 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceGroupId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/compute/v1/instanceGroups/{instanceGroupId}:logs",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListLogRecordsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.optional(S.String),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "LogRecord" });
+    case 2:
+      return S.Array(__S(193, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          logRecords: __S(194, __c6, 2),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListLogRecordsResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/compute/v1/instanceGroups/{instanceGroupId}/operations",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListOperationsRequest" });
+    case 1:
+      return S.Array(__S(34, __c1, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(225, __c7, 1),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1989,7 +2145,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PauseProcessesRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2007,7 +2163,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "RecreateRollingRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2025,7 +2181,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "RestartRollingRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2042,13 +2198,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ResumeProcessesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(704, __c22, 0)),
+          accessBindings: S.optional(__S(832, __c26, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2060,7 +2216,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "SetAccessBindingsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2077,7 +2233,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "StartInstanceGroupRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2094,7 +2250,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "StopInstanceGroupRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2110,51 +2266,6 @@ function __c13(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StopInstancesRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          accessBinding: S.optional(__S(737, __c23, 1)),
-        }),
-      ).annotate({ identifier: "AccessBindingDelta" });
-    case 1:
-      return S.Array(__S(448, __c14, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(449, __c14, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/compute/v1/instanceGroups/{resourceId}:updateAccessBindings",
-            code: 200,
-            server: "compute.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceGroupId: S.String.pipe(T.Label()),
-          instanceGroupYaml: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/compute/v1/instanceGroups/{instanceGroupId}:yaml",
-            code: 200,
-            server: "compute.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateFromYamlRequest" });
   }
 }
 function __c16(j: number): any {
@@ -2175,6 +2286,51 @@ function __c16(j: number): any {
   }
 }
 function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          accessBinding: S.optional(__S(865, __c27, 1)),
+        }),
+      ).annotate({ identifier: "AccessBindingDelta" });
+    case 1:
+      return S.Array(__S(544, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindingDeltas: S.optional(__S(545, __c17, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/compute/v1/instanceGroups/{resourceId}:updateAccessBindings",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupId: S.String.pipe(T.Label()),
+          instanceGroupYaml: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/compute/v1/instanceGroups/{instanceGroupId}:yaml",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateFromYamlRequest" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2206,7 +2362,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateInstanceGroupRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2225,7 +2381,44 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteInstancesRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupId: S.optional(S.String),
+          zoneIds: S.optional(__S(96, __c3, 0)),
+          duration: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.compute.v1.instancegroup.InstanceGroupService/DisableZones",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "DisableZonesRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceGroupId: S.optional(S.String),
+          zoneIds: S.optional(__S(96, __c3, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.compute.v1.instancegroup.InstanceGroupService/EnableZones",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "EnableZonesRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2243,7 +2436,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetInstanceGroupRequest" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2269,7 +2462,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "DisableZoneStatus" });
     case 3:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(770, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2283,8 +2476,8 @@ function __c20(j: number): any {
           scalePolicy: S.optional(__S(153, __c4, 25)),
           deployPolicy: S.optional(__S(154, __c4, 26)),
           allocationPolicy: S.optional(__S(157, __c4, 29)),
-          loadBalancerState: S.optional(__S(640, __c20, 0)),
-          managedInstancesState: S.optional(__S(641, __c20, 1)),
+          loadBalancerState: S.optional(__S(768, __c24, 0)),
+          managedInstancesState: S.optional(__S(769, __c24, 1)),
           loadBalancerSpec: S.optional(__S(159, __c4, 31)),
           healthChecksSpec: S.optional(__S(164, __c5, 4)),
           serviceAccountId: S.String,
@@ -2292,14 +2485,14 @@ function __c20(j: number): any {
           variables: __S(166, __c5, 6),
           deletionProtection: S.Boolean,
           applicationLoadBalancerSpec: S.optional(__S(159, __c4, 31)),
-          applicationLoadBalancerState: S.optional(__S(640, __c20, 0)),
+          applicationLoadBalancerState: S.optional(__S(768, __c24, 0)),
           autoHealingPolicy: S.optional(__S(167, __c5, 7)),
-          disableZoneStatuses: __S(643, __c20, 3),
+          disableZoneStatuses: __S(771, __c24, 3),
         }),
       ).annotate({ identifier: "GetInstanceGroupResponse" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2319,19 +2512,19 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(704, __c22, 0),
+          accessBindings: __S(832, __c26, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(865, __c27, 1));
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2344,13 +2537,13 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String),
-          subject: S.optional(__S(736, __c23, 0)),
+          subject: S.optional(__S(864, __c27, 0)),
           celExpression: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2370,17 +2563,17 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListInstanceGroupsRequest" });
     case 1:
-      return S.Array(__S(644, __c20, 4));
+      return S.Array(__S(772, __c24, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instanceGroups: __S(769, __c24, 1),
+          instanceGroups: __S(897, __c28, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListInstanceGroupsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2408,21 +2601,21 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 2:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(929, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           ipVersion: S.String,
-          dnsRecords: __S(802, __c25, 2),
+          dnsRecords: __S(930, __c29, 2),
         }),
       ).annotate({ identifier: "OneToOneNat" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          oneToOneNat: S.optional(__S(803, __c25, 3)),
-          dnsRecords: __S(802, __c25, 2),
+          oneToOneNat: S.optional(__S(931, __c29, 3)),
+          dnsRecords: __S(930, __c29, 2),
         }),
       ).annotate({ identifier: "PrimaryAddress" });
     case 5:
@@ -2431,12 +2624,12 @@ function __c25(j: number): any {
           index: S.String,
           macAddress: S.String,
           subnetId: S.String,
-          primaryV4Address: S.optional(__S(804, __c25, 4)),
-          primaryV6Address: S.optional(__S(804, __c25, 4)),
+          primaryV4Address: S.optional(__S(932, __c29, 4)),
+          primaryV6Address: S.optional(__S(932, __c29, 4)),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 6:
-      return S.Array(__S(805, __c25, 5));
+      return S.Array(__S(933, __c29, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2448,84 +2641,19 @@ function __c25(j: number): any {
           name: S.String,
           statusMessage: S.String,
           zoneId: S.String,
-          networkInterfaces: __S(806, __c25, 6),
+          networkInterfaces: __S(934, __c29, 6),
           statusChangedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedInstance" });
     case 8:
-      return S.Array(__S(807, __c25, 7));
+      return S.Array(__S(935, __c29, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(808, __c25, 8),
+          instances: __S(936, __c29, 8),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/compute/v1/instanceGroups/{instanceGroupId}:logs",
-            code: 200,
-            server: "compute.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListLogRecordsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.optional(S.String),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "LogRecord" });
-    case 2:
-      return S.Array(__S(833, __c26, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logRecords: __S(834, __c26, 2),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListLogRecordsResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/compute/v1/instanceGroups/{instanceGroupId}/operations",
-            code: 200,
-            server: "compute.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "ListOperationsRequest" });
-    case 1:
-      return S.Array(__S(34, __c1, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          operations: __S(865, __c27, 1),
-          nextPageToken: S.String,
-        }),
-      ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

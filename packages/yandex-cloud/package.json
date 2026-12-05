@@ -33,6 +33,12 @@
       "worker": "./src/errors.ts",
       "default": "./lib/errors.js"
     },
+    "./AwsCompatible": {
+      "types": "./lib/aws-compatible.d.ts",
+      "bun": "./src/aws-compatible.ts",
+      "worker": "./src/aws-compatible.ts",
+      "default": "./lib/aws-compatible.js"
+    },
     "./Pagination": {
       "types": "./lib/pagination.d.ts",
       "bun": "./src/pagination.ts",
@@ -81,7 +87,8 @@
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-yandex-cloud"
   },
   "dependencies": {
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/s3": "workspace:*"
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
@@ -91,7 +98,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-30",
+    "generatedAt": "2026-12-04",
     "specUpdatedAt": "2026-11-30"
   }
 }

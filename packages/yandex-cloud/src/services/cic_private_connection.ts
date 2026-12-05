@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -119,9 +120,10 @@ export interface DeletePrivateConnectionResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export interface GetPrivateConnectionRequest {
-  /** ID of the PrivateConnection resource to return. To get the privateConnection ID use a [PrivateConnectionService.List] request. */
-  privateConnectionId: string;
+export type StringList = Array<string>;
+export interface GetBatchRequest {
+  /** List of IDs of the PrivateConnection resources to return. */
+  privateConnectionIds?: StringList | undefined;
 }
 export interface Peering {
   /** PeeringSubnet. It's an ip with format ipPrefix/length where address part of ipPrefix is 0. */
@@ -143,6 +145,40 @@ export type PrivateConnectionStatus =
   | "UPDATING"
   | "DELETING"
   | "ACTIVE";
+/** A PrivateConnection resource. */
+export interface PrivateConnection {
+  /** ID of the privateConnection. */
+  id: string;
+  /** Name of the privateConnection. The name must be unique within the folder. Value must match the regular expression `\|[a-zA-Z]([-_a-zA-Z0-9]{0,61}[a-zA-Z0-9])?`. */
+  name: string;
+  /** Description of the privateConnection. 0-256 characters long. */
+  description: string;
+  /** ID of the folder that the privateConnection belongs to. */
+  folderId: string;
+  /** ID of the trunk_connection that the privateConnection belongs to. */
+  trunkConnectionId: string;
+  /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
+  vlanId?: string | undefined;
+  /** IPv4 peering config of connection */
+  ipv4Peering?: Peering | undefined;
+  /** IPv4 StaticRoute config of connection */
+  ipv4StaticRoutes: PrivateConnectionStaticRouteList;
+  /** Resource labels, `key:value` pairs. No more than 64 per resource. The maximum string length in characters for each value is 63. Each value must match the regular expression `[-_0-9a-z]*`. The string length in characters for each key must be 1-63. Each key must match the regular expression `[a-z][-_0-9a-z]*`. */
+  labels: StringMap;
+  /** Status of the privateConnection. */
+  status: PrivateConnectionStatus;
+  /** Creation timestamp in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  createdAt?: string | undefined;
+}
+export type PrivateConnectionList = Array<PrivateConnection>;
+export interface GetBatchResponse {
+  /** List of PrivateConnections */
+  privateConnections: PrivateConnectionList;
+}
+export interface GetPrivateConnectionRequest {
+  /** ID of the PrivateConnection resource to return. To get the privateConnection ID use a [PrivateConnectionService.List] request. */
+  privateConnectionId: string;
+}
 export interface GetPrivateConnectionResponse {
   /** ID of the privateConnection. */
   id: string;
@@ -213,32 +249,6 @@ export interface ListPrivateConnectionsRequest {
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Subnet.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
   filter?: string | undefined;
 }
-/** A PrivateConnection resource. */
-export interface PrivateConnection {
-  /** ID of the privateConnection. */
-  id: string;
-  /** Name of the privateConnection. The name must be unique within the folder. Value must match the regular expression `\|[a-zA-Z]([-_a-zA-Z0-9]{0,61}[a-zA-Z0-9])?`. */
-  name: string;
-  /** Description of the privateConnection. 0-256 characters long. */
-  description: string;
-  /** ID of the folder that the privateConnection belongs to. */
-  folderId: string;
-  /** ID of the trunk_connection that the privateConnection belongs to. */
-  trunkConnectionId: string;
-  /** VLAN_ID that the privateConnection uses in multiplexing. Not used in connections over partners-II Value range: [1, 4095] */
-  vlanId?: string | undefined;
-  /** IPv4 peering config of connection */
-  ipv4Peering?: Peering | undefined;
-  /** IPv4 StaticRoute config of connection */
-  ipv4StaticRoutes: PrivateConnectionStaticRouteList;
-  /** Resource labels, `key:value` pairs. No more than 64 per resource. The maximum string length in characters for each value is 63. Each value must match the regular expression `[-_0-9a-z]*`. The string length in characters for each key must be 1-63. Each key must match the regular expression `[a-z][-_0-9a-z]*`. */
-  labels: StringMap;
-  /** Status of the privateConnection. */
-  status: PrivateConnectionStatus;
-  /** Creation timestamp in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  createdAt?: string | undefined;
-}
-export type PrivateConnectionList = Array<PrivateConnection>;
 export interface ListPrivateConnectionsResponse {
   /** List of PrivateConnection resources. */
   privateConnections: PrivateConnectionList;
@@ -399,6 +409,24 @@ export const deletePrivateConnection: API.OperationMethod<
   span: "DeletePrivateConnection",
 }));
 
+export type GetBatchError = YandexCloudOpError;
+/** Get list of PrivateConnections by their IDs */
+export const getBatch: API.OperationMethod<
+  GetBatchRequest,
+  GetBatchResponse,
+  GetBatchError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(25, __c6, 1) as any as S.Schema<GetBatchRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<GetBatchResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBatch",
+}));
+
 export type GetPrivateConnectionError = YandexCloudOpError;
 /** Returns the specified PrivateConnection resource. To get the list of available PrivateConnection resources, make a [List] request. */
 export const getPrivateConnection: API.OperationMethod<
@@ -407,7 +435,7 @@ export const getPrivateConnection: API.OperationMethod<
   GetPrivateConnectionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetPrivateConnectionRequest>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetPrivateConnectionRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<GetPrivateConnectionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -427,8 +455,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(40, __c10, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(42, __c10, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -455,8 +483,8 @@ export const listPrivateConnections: API.PaginatedOperationMethod<
   PrivateConnection
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListPrivateConnectionsRequest>,
-    output: __S(38, __c9, 2) as any as S.Schema<ListPrivateConnectionsResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<ListPrivateConnectionsRequest>,
+    output: __S(45, __c11, 1) as any as S.Schema<ListPrivateConnectionsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -481,7 +509,7 @@ export const movePrivateConnection: API.OperationMethod<
   MovePrivateConnectionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<MovePrivateConnectionRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<MovePrivateConnectionRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<MovePrivateConnectionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -499,7 +527,7 @@ export const removeStaticRoute: API.OperationMethod<
   RemoveStaticRouteError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<RemoveStaticRouteRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<RemoveStaticRouteRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<RemoveStaticRouteResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -517,7 +545,7 @@ export const updatePrivateConnection: API.OperationMethod<
   UpdatePrivateConnectionError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<UpdatePrivateConnectionRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<UpdatePrivateConnectionRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdatePrivateConnectionResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -535,7 +563,7 @@ export const upsertStaticRoute: API.OperationMethod<
   UpsertStaticRouteError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UpsertStaticRouteRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<UpsertStaticRouteRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpsertStaticRouteResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -650,18 +678,26 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          privateConnectionId: S.String.pipe(T.Label()),
+          privateConnectionIds: S.optional(__S(24, __c6, 0)),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/cic/v1/privateConnections/{privateConnectionId}",
+            method: "POST",
+            uri: "/yandex.cloud.cic.v1.PrivateConnectionService/BatchGet",
             code: 200,
             server: "cic.api.cloud.yandex.net",
           }),
         ),
-      ).annotate({ identifier: "GetPrivateConnectionRequest" });
+      ).annotate({ identifier: "GetBatchRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          privateConnections: __S(32, __c8, 0),
+        }),
+      ).annotate({ identifier: "GetBatchResponse" });
   }
 }
 function __c7(j: number): any {
@@ -692,10 +728,33 @@ function __c7(j: number): any {
           status: S.String,
           createdAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GetPrivateConnectionResponse" });
+      ).annotate({ identifier: "PrivateConnection" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(29, __c7, 1));
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          privateConnectionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/cic/v1/privateConnections/{privateConnectionId}",
+            code: 200,
+            server: "cic.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "GetPrivateConnectionRequest" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -717,13 +776,13 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(33, __c8, 1),
+          operations: __S(41, __c10, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -742,17 +801,15 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListPrivateConnectionsRequest" });
     case 1:
-      return S.Array(__S(29, __c7, 1));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          privateConnections: __S(37, __c9, 1),
+          privateConnections: __S(32, __c8, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListPrivateConnectionsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -770,7 +827,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "MovePrivateConnectionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -788,7 +845,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RemoveStaticRouteRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -813,7 +870,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdatePrivateConnectionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

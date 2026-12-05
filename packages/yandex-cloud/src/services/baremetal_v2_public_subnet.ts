@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -279,6 +280,32 @@ export interface ListPublicSubnetsResponse {
   /** Token for getting the next page of the list. If the number of results is greater than [ListPublicSubnetsRequest.page_size], use `next_page_token` as the value for the [ListPublicSubnetsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
 }
+export interface UpdatePublicSubnetRequest {
+  /** The PublicSubnet object to be updated. */
+  publicSubnet?: PublicSubnet | undefined;
+  /** Field mask that specifies which fields of the PublicSubnet resource are going to be updated. */
+  updateMask?: string | undefined;
+}
+export interface UpdatePublicSubnetResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type CreatePublicSubnetError = YandexCloudOpError;
 /** Creates a public subnet in the specified folder. (-- api-linter: yc::1702::method-no-resource=disabled --) */
 export const createPublicSubnet: API.OperationMethod<
@@ -388,6 +415,24 @@ export const listPublicSubnets: API.PaginatedOperationMethod<
   }),
   paginateCursor,
 ) as any;
+
+export type UpdatePublicSubnetError = YandexCloudOpError;
+/** Updates the specified public subnet. (-- api-linter: yc::1702::method-no-resource=disabled --) */
+export const updatePublicSubnet: API.OperationMethod<
+  UpdatePublicSubnetRequest,
+  UpdatePublicSubnetResponse,
+  UpdatePublicSubnetError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<UpdatePublicSubnetRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdatePublicSubnetResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePublicSubnet",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -629,6 +674,24 @@ function __c7(j: number): any {
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListPublicSubnetsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicSubnet: S.optional(__S(24, __c3, 0)),
+          updateMask: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.baremetal.v2.PublicSubnetService/UpdatePublicSubnet",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePublicSubnetRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

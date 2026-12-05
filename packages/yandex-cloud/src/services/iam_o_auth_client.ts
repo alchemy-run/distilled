@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -150,6 +151,25 @@ export interface ListOAuthClientsResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListOAuthClientsRequest.page_size], use the [next_page_token] as the value for the [ListOAuthClientsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
+export interface ListProfilesRequest {}
+/** Profile defines a set of allowed settings that can be applied to an OAuthClient (see [CreateOAuthClientRequest.profile_id]). */
+export interface Profile {
+  /** ID of the profile. */
+  id: string;
+  /** Authentication methods that are allowed to be set on the oauth client. */
+  authenticationMethodsAllowedValues: StringList;
+  /** Suggested default authentication methods for oauth clients bound to this profile. */
+  authenticationMethodsDefaultValues: StringList;
+  /** If true, the [OAuthClient.pkce_required] flag cannot be changed and is fixed to [pkce_required_default_value]. */
+  pkceRequiredReadonly: boolean;
+  /** Default value of the [OAuthClient.pkce_required] flag for oauth clients bound to this profile. */
+  pkceRequiredDefaultValue: boolean;
+}
+export type ProfileList = Array<Profile>;
+export interface ListProfilesResponse {
+  /** List of profiles that define sets of allowed settings for oauth clients. */
+  profiles: ProfileList;
+}
 export interface UpdateOAuthClientRequest {
   /** ID of the OAuthClient resource to update. To get the oauth client ID, use a [OAuthClientService.List] request. */
   oauthClientId: string;
@@ -270,6 +290,24 @@ export const listOAuthClients: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListProfilesError = YandexCloudOpError;
+/** Retrieves the list of profiles that define sets of allowed settings for oauth clients. */
+export const listProfiles: API.OperationMethod<
+  ListProfilesRequest,
+  ListProfilesResponse,
+  ListProfilesError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<ListProfilesRequest>,
+  output: __S(27, __c6, 3) as any as S.Schema<ListProfilesResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListProfiles",
+}));
+
 export type UpdateOAuthClientError = YandexCloudOpError;
 /** Updates the specified oauth client. */
 export const updateOAuthClient: API.OperationMethod<
@@ -278,7 +316,7 @@ export const updateOAuthClient: API.OperationMethod<
   UpdateOAuthClientError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateOAuthClientRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateOAuthClientRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<UpdateOAuthClientResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -432,6 +470,39 @@ function __c5(j: number): any {
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.iam.v1.OAuthClientService/ListProfiles",
+            code: 200,
+            server: "iam.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListProfilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          authenticationMethodsAllowedValues: __S(8, __c2, 0),
+          authenticationMethodsDefaultValues: __S(8, __c2, 0),
+          pkceRequiredReadonly: S.Boolean,
+          pkceRequiredDefaultValue: S.Boolean,
+        }),
+      ).annotate({ identifier: "Profile" });
+    case 2:
+      return S.Array(__S(25, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          profiles: __S(26, __c6, 2),
+        }),
+      ).annotate({ identifier: "ListProfilesResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

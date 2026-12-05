@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -312,6 +313,67 @@ export interface ListOperationsResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger than [ListDiskOperationsRequest.page_size], use the [next_page_token] as the value for the [ListDiskOperationsRequest.page_token] query parameter in the next list request. Each subsequent list request will have its own [next_page_token] to continue paging through the results. */
   nextPageToken: string;
 }
+export interface ListSnapshotSchedulesRequest {
+  /** ID of the disk to list snapshot schedules for. */
+  diskId?: string | undefined;
+  /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDiskSnapshotSchedulesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
+  pageSize?: string | undefined;
+  /** Page token. To get the next page of results, set `page_token` to the [ListDiskSnapshotSchedulesResponse.next_page_token] returned by a previous list request. */
+  pageToken?: string | undefined;
+}
+export type SnapshotScheduleStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "INACTIVE"
+  | "DELETING"
+  | "UPDATING";
+/** A resource for frequency settings of a snapshot schedule. */
+export interface SchedulePolicy {
+  /** Timestamp for creating the first snapshot. */
+  startAt?: string | undefined;
+  /** Cron expression for the snapshot schedule (UTC+0). The expression must consist of five fields (`Minutes Hours Day-of-month Month Day-of-week`) or be one of nonstandard predefined expressions (e.g. `@hourly`). For details about the format, see [documentation](/docs/compute/concepts/snapshot-schedule#cron) */
+  expression: string;
+}
+/** A resource for attributes of snapshots created by the snapshot schedule. */
+export interface SnapshotSpec {
+  /** Description of the created snapshot. */
+  description: string;
+  /** Snapshot labels as `key:value` pairs. */
+  labels: StringMap;
+}
+/** A snapshot schedule. For details about the concept, see [documentation](/docs/compute/concepts/snapshot-schedule). */
+export interface SnapshotSchedule {
+  /** ID of the snapshot schedule. */
+  id: string;
+  /** ID of the folder that the snapshot schedule belongs to. */
+  folderId: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** Name of the snapshot schedule. The name is unique within the folder. */
+  name: string;
+  /** Description of the snapshot schedule. */
+  description: string;
+  /** Snapshot schedule labels as `key:value` pairs. */
+  labels: StringMap;
+  /** Status of the snapshot schedule. */
+  status: SnapshotScheduleStatus;
+  /** Frequency settings of the snapshot schedule. */
+  schedulePolicy?: SchedulePolicy | undefined;
+  /** Retention period of the snapshot schedule. Once a snapshot created by the schedule reaches this age, it is automatically deleted. */
+  retentionPeriod?: string | undefined;
+  /** Retention count of the snapshot schedule. Once the number of snapshots created by the schedule exceeds this number, the oldest ones are automatically deleted. E.g. if the number is 5, the first snapshot is deleted after the sixth one is created, the second is deleted after the seventh one is created, and so on. */
+  snapshotCount?: string | undefined;
+  /** Attributes of snapshots created by the snapshot schedule. */
+  snapshotSpec?: SnapshotSpec | undefined;
+}
+export type SnapshotScheduleList = Array<SnapshotSchedule>;
+export interface ListSnapshotSchedulesResponse {
+  /** List of snapshot schedules the specified disk is attached to. */
+  snapshotSchedules: SnapshotScheduleList;
+  /** Token for getting the next page of the list. If the number of results is greater than the specified [ListDiskSnapshotSchedulesRequest.page_size], use `next_page_token` as the value for the [ListDiskSnapshotSchedulesRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
+  nextPageToken: string;
+}
 export interface MoveDiskRequest {
   /** ID of the disk to move. To get the disk ID, make a [DiskService.List] request. The length must be less than or equal to 50. This field is required. */
   diskId: string;
@@ -471,7 +533,7 @@ export const createDisk: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDiskRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<CreateDiskResponse>,
+  output: __S(10, __c1, 2) as any as S.Schema<CreateDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -488,8 +550,8 @@ export const deleteDisk: API.OperationMethod<
   DeleteDiskError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteDiskRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<DeleteDiskResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteDiskRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<DeleteDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -506,8 +568,8 @@ export const getDisk: API.OperationMethod<
   GetDiskError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetDiskRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<GetDiskResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetDiskRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<GetDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -526,8 +588,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(37, __c9, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(81, __c10, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -554,8 +616,8 @@ export const listDisks: API.PaginatedOperationMethod<
   Disk
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c12, 0) as any as S.Schema<ListDisksRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<ListDisksResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListDisksRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<ListDisksResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -582,8 +644,8 @@ export const listOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(54, __c13, 2) as any as S.Schema<ListOperationsResponse>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(114, __c14, 2) as any as S.Schema<ListOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -600,6 +662,34 @@ export const listOperations: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListSnapshotSchedulesError = YandexCloudOpError;
+/** Retrieves the list of snapshot schedules the specified disk is attached to. */
+export const listSnapshotSchedules: API.PaginatedOperationMethod<
+  ListSnapshotSchedulesRequest,
+  ListSnapshotSchedulesResponse,
+  ListSnapshotSchedulesError,
+  YandexCloudOpContext,
+  SnapshotSchedule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(120, __c15, 0) as any as S.Schema<ListSnapshotSchedulesRequest>,
+    output: __S(125, __c15, 5) as any as S.Schema<ListSnapshotSchedulesResponse>,
+    errors: [],
+    serviceErrors: YandexCloudServiceErrors,
+    protocol: YandexCloudGrpcProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSnapshotSchedules",
+    pagination: {
+      mode: "cursor",
+      inputToken: "pageToken",
+      outputToken: "nextPageToken",
+      items: "snapshotSchedules",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type MoveDiskError = YandexCloudOpError;
 /** Moves the specified disk to another folder of the same cloud. */
 export const moveDisk: API.OperationMethod<
@@ -608,8 +698,8 @@ export const moveDisk: API.OperationMethod<
   MoveDiskError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<MoveDiskRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<MoveDiskResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<MoveDiskRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<MoveDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -626,8 +716,8 @@ export const relocateDisk: API.OperationMethod<
   RelocateDiskError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<RelocateDiskRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<RelocateDiskResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<RelocateDiskRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<RelocateDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -644,8 +734,8 @@ export const setAccessBindings: API.OperationMethod<
   SetAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<SetAccessBindingsRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<SetAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<SetAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -662,8 +752,8 @@ export const updateAccessBindings: API.OperationMethod<
   UpdateAccessBindingsError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c17, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
+  input: __S(50, __c6, 2) as any as S.Schema<UpdateAccessBindingsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdateAccessBindingsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -680,8 +770,8 @@ export const updateDisk: API.OperationMethod<
   UpdateDiskError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateDiskRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<UpdateDiskResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateDiskRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<UpdateDiskResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -699,16 +789,16 @@ function __c0(j: number): any {
           folderId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(12, __c3, 0)),
+          labels: S.optional(__S(24, __c3, 0)),
           typeId: S.optional(S.String),
           zoneId: S.optional(S.String),
           size: S.optional(S.String),
           blockSize: S.optional(S.String),
           imageId: S.optional(S.String),
           snapshotId: S.optional(S.String),
-          diskPlacementPolicy: S.optional(__S(16, __c4, 0)),
-          snapshotScheduleIds: S.optional(__S(8, __c2, 0)),
-          hardwareGeneration: S.optional(__S(11, __c2, 3)),
+          diskPlacementPolicy: S.optional(__S(32, __c4, 0)),
+          snapshotScheduleIds: S.optional(__S(16, __c2, 0)),
+          hardwareGeneration: S.optional(__S(19, __c2, 3)),
           kmsKeyId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -730,7 +820,7 @@ function __c1(j: number): any {
         S.Struct({
           code: S.Number,
           message: S.String,
-          details: __S(4, __c1, 0),
+          details: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
@@ -743,7 +833,7 @@ function __c1(j: number): any {
           modifiedAt: S.optional(S.String),
           done: S.Boolean,
           metadata: S.optional(S.Unknown),
-          error: S.optional(__S(5, __c1, 1)),
+          error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateDiskResponse" });
@@ -769,8 +859,8 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          legacyFeatures: S.optional(__S(9, __c2, 1)),
-          generation2Features: S.optional(__S(10, __c2, 2)),
+          legacyFeatures: S.optional(__S(17, __c2, 1)),
+          generation2Features: S.optional(__S(18, __c2, 2)),
         }),
       ).annotate({ identifier: "HardwareGeneration" });
   }
@@ -814,13 +904,40 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          action: S.optional(S.String),
+          accessBinding: S.optional(__S(97, __c12, 1)),
+        }),
+      ).annotate({ identifier: "AccessBindingDelta" });
+    case 1:
+      return S.Array(__S(48, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceId: S.String.pipe(T.Label()),
+          accessBindingDeltas: S.optional(__S(49, __c6, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/compute/v1/disks/{resourceId}:updateAccessBindings",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           diskId: S.String.pipe(T.Label()),
           updateMask: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          labels: S.optional(__S(12, __c3, 0)),
+          labels: S.optional(__S(24, __c3, 0)),
           size: S.optional(S.String),
-          diskPlacementPolicy: S.optional(__S(16, __c4, 0)),
+          diskPlacementPolicy: S.optional(__S(32, __c4, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -832,7 +949,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateDiskRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -849,7 +966,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetDiskRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -866,24 +983,24 @@ function __c8(j: number): any {
           createdAt: S.optional(S.String),
           name: S.String,
           description: S.String,
-          labels: __S(12, __c3, 0),
+          labels: __S(24, __c3, 0),
           typeId: S.String,
           zoneId: S.String,
           size: S.String,
           blockSize: S.String,
-          productIds: __S(8, __c2, 0),
+          productIds: __S(16, __c2, 0),
           status: S.String,
           sourceImageId: S.optional(S.String),
           sourceSnapshotId: S.optional(S.String),
-          instanceIds: __S(8, __c2, 0),
-          diskPlacementPolicy: S.optional(__S(16, __c4, 0)),
-          hardwareGeneration: S.optional(__S(11, __c2, 3)),
-          kmsKey: S.optional(__S(32, __c8, 0)),
+          instanceIds: __S(16, __c2, 0),
+          diskPlacementPolicy: S.optional(__S(32, __c4, 0)),
+          hardwareGeneration: S.optional(__S(19, __c2, 3)),
+          kmsKey: S.optional(__S(72, __c9, 0)),
         }),
       ).annotate({ identifier: "GetDiskResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -903,19 +1020,19 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(40, __c10, 0),
+          accessBindings: __S(88, __c11, 0),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(97, __c12, 1));
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -928,13 +1045,13 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String),
-          subject: S.optional(__S(44, __c11, 0)),
+          subject: S.optional(__S(96, __c12, 0)),
           celExpression: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -954,17 +1071,17 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListDisksRequest" });
     case 1:
-      return S.Array(__S(33, __c8, 1));
+      return S.Array(__S(73, __c9, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          disks: __S(49, __c12, 1),
+          disks: __S(105, __c13, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListDisksResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -982,17 +1099,75 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(6, __c1, 2));
+      return S.Array(__S(10, __c1, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(53, __c13, 1),
+          operations: __S(113, __c14, 1),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          diskId: S.optional(S.String),
+          pageSize: S.optional(S.String),
+          pageToken: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.compute.v1.DiskService/ListSnapshotSchedules",
+            code: 200,
+            server: "compute.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "ListSnapshotSchedulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startAt: S.optional(S.String),
+          expression: S.String,
+        }),
+      ).annotate({ identifier: "SchedulePolicy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          labels: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "SnapshotSpec" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          folderId: S.String,
+          createdAt: S.optional(S.String),
+          name: S.String,
+          description: S.String,
+          labels: __S(24, __c3, 0),
+          status: S.String,
+          schedulePolicy: S.optional(__S(121, __c15, 1)),
+          retentionPeriod: S.optional(S.String),
+          snapshotCount: S.optional(S.String),
+          snapshotSpec: S.optional(__S(122, __c15, 2)),
+        }),
+      ).annotate({ identifier: "SnapshotSchedule" });
+    case 4:
+      return S.Array(__S(123, __c15, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotSchedules: __S(124, __c15, 4),
+          nextPageToken: S.String,
+        }),
+      ).annotate({ identifier: "ListSnapshotSchedulesResponse" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1010,14 +1185,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "MoveDiskRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           diskId: S.String.pipe(T.Label()),
           destinationZoneId: S.optional(S.String),
-          diskPlacementPolicy: S.optional(__S(16, __c4, 0)),
+          diskPlacementPolicy: S.optional(__S(32, __c4, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1029,13 +1204,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RelocateDiskRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(40, __c10, 0)),
+          accessBindings: S.optional(__S(88, __c11, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1045,33 +1220,6 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SetAccessBindingsRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          accessBinding: S.optional(__S(45, __c11, 1)),
-        }),
-      ).annotate({ identifier: "AccessBindingDelta" });
-    case 1:
-      return S.Array(__S(68, __c17, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resourceId: S.String.pipe(T.Label()),
-          accessBindingDeltas: S.optional(__S(69, __c17, 1)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/compute/v1/disks/{resourceId}:updateAccessBindings",
-            code: 200,
-            server: "compute.api.cloud.yandex.net",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAccessBindingsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

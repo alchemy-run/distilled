@@ -7876,6 +7876,7 @@ export type DeleteObjectError =
   | NoSuchBucket
   | NoSuchKey
   | PermanentRedirect
+  | PreconditionFailed
   | InvalidAccessKeyId
   | CommonErrors;
 /**
@@ -7976,7 +7977,14 @@ export const deleteObject: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<DeleteObjectRequest>,
   output: __S(3585, __c112, 1) as any as S.Schema<DeleteObjectOutput>,
-  errors: [RequestLimitExceeded, SlowDown, NoSuchBucket, NoSuchKey, PermanentRedirect],
+  errors: [
+    RequestLimitExceeded,
+    SlowDown,
+    NoSuchBucket,
+    NoSuchKey,
+    PermanentRedirect,
+    PreconditionFailed,
+  ],
   serviceErrors: awsServiceErrorsWith(InvalidAccessKeyId),
   protocol: AwsProtocol,
   retry: Retry,
