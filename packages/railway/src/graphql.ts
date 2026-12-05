@@ -329,12 +329,12 @@ export type AccessGroupSource = "MANUAL";
 export type ActiveFeatureFlag =
   | "AGENT_BYOK"
   | "AGENT_BYOK_FIREWORKS"
+  | "AGENT_FORKS_V2"
   | "CLEARANCE"
   | "CLOUD_AGENT_BUILDER"
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
-  | "LOCAL_AGENT_EXPRESS"
   | "MAGIC_CONFIG"
   | "PRIORITY_BOARDING"
   | "RAILQL"
@@ -417,6 +417,7 @@ export type ActivePlatformFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
+  | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
   | "VM_ROLLOUT_EVACUATE"
@@ -426,10 +427,10 @@ export type ActivePlatformFlag =
   | "X_AGENT_BUILDS";
 
 export type ActiveProjectFeatureFlag =
+  | "HA_ETCD_ROOT_PASSWORD"
   | "LEGACY_CONFIG_AS_CODE"
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
-  | "RESTORE_BACKUP_INTO_NEW_SERVICE"
   | "TRACING_AUTO_INSTRUMENTATION"
   | "VERIFIERS"
   | "VM_CONFORMANCE_PROJECT"
@@ -593,7 +594,8 @@ export type DeploymentInstanceStatus =
   | "RESTARTING"
   | "RUNNING"
   | "SKIPPED"
-  | "STOPPED";
+  | "STOPPED"
+  | "UNRESPONSIVE";
 
 export type DeploymentStatus =
   | "BUILDING"
@@ -813,6 +815,7 @@ export type PlatformFeatureFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
+  | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
   | "VM_ROLLOUT_EVACUATE"
@@ -1156,6 +1159,7 @@ export interface CloudAgentExperienceReportInput {
   readonly flowId: string;
   readonly outcome: string;
   readonly phases: unknown;
+  readonly visible?: boolean | null | undefined;
   readonly woke: boolean;
 }
 
@@ -1462,12 +1466,12 @@ export interface FeatureFlagToggleInput {
   readonly flag:
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
+    | "AGENT_FORKS_V2"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
     | "PRIORITY_BOARDING"
     | "RAILQL"
@@ -1648,10 +1652,10 @@ export interface ProjectCreateRepo {
 
 export interface ProjectFeatureFlagToggleInput {
   readonly flag:
+    | "HA_ETCD_ROOT_PASSWORD"
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
-    | "RESTORE_BACKUP_INTO_NEW_SERVICE"
     | "TRACING_AUTO_INSTRUMENTATION"
     | "VERIFIERS"
     | "VM_CONFORMANCE_PROJECT"
@@ -2113,6 +2117,7 @@ export interface TemplateDeployV2Input {
   readonly projectId?: string | null | undefined;
   readonly serializedConfig: unknown;
   readonly stageOnly?: boolean | null | undefined;
+  readonly templateCode?: string | null | undefined;
   readonly templateId: string;
   readonly workspaceId?: string | null | undefined;
 }
@@ -3119,6 +3124,7 @@ export interface DeploymentCreator {
 
 export interface DeploymentDeploymentInstance {
   readonly id: string;
+  readonly region: string | null;
   readonly status:
     | "CRASHED"
     | "CREATED"
@@ -3129,7 +3135,8 @@ export interface DeploymentDeploymentInstance {
     | "RESTARTING"
     | "RUNNING"
     | "SKIPPED"
-    | "STOPPED";
+    | "STOPPED"
+    | "UNRESPONSIVE";
 }
 
 export interface DeploymentEvent {
@@ -3178,7 +3185,8 @@ export interface DeploymentInstanceExecution {
     | "RESTARTING"
     | "RUNNING"
     | "SKIPPED"
-    | "STOPPED";
+    | "STOPPED"
+    | "UNRESPONSIVE";
   readonly statusReason: string | null;
   readonly trigger: "MANUAL" | "SCHEDULED" | null;
   readonly updatedAt: string;
@@ -4200,6 +4208,7 @@ export interface PlatformFeatureFlagStatus {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
+    | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
     | "VM_ROLLOUT_EVACUATE"
@@ -4371,10 +4380,10 @@ export interface Project {
   readonly environments: ReadonlyArray<Environment>;
   readonly expiredAt: string | null;
   readonly featureFlags: ReadonlyArray<
+    | "HA_ETCD_ROOT_PASSWORD"
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
-    | "RESTORE_BACKUP_INTO_NEW_SERVICE"
     | "TRACING_AUTO_INSTRUMENTATION"
     | "VERIFIERS"
     | "VM_CONFORMANCE_PROJECT"
@@ -5621,12 +5630,12 @@ export interface TeamMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
+    | "AGENT_FORKS_V2"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
     | "PRIORITY_BOARDING"
     | "RAILQL"
@@ -5872,12 +5881,12 @@ export interface User {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
+    | "AGENT_FORKS_V2"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
     | "PRIORITY_BOARDING"
     | "RAILQL"
@@ -5971,6 +5980,7 @@ export interface User {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
+    | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
     | "VM_ROLLOUT_EVACUATE"
@@ -6277,12 +6287,12 @@ export interface WorkspaceMember {
   readonly featureFlags: ReadonlyArray<
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
+    | "AGENT_FORKS_V2"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
-    | "LOCAL_AGENT_EXPRESS"
     | "MAGIC_CONFIG"
     | "PRIORITY_BOARDING"
     | "RAILQL"
@@ -9584,6 +9594,7 @@ const DeploymentCreatorFields: TypeMeta["fields"] = {
 
 const DeploymentDeploymentInstanceFields: TypeMeta["fields"] = {
   id: scalarField("id"),
+  region: scalarField("region"),
   status: scalarField("status"),
 };
 

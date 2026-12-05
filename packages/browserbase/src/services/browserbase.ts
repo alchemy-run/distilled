@@ -815,7 +815,7 @@ export type CreateWebhookResponseEventTypesItem =
   | "functions.invocations.completed"
   | "functions.invocations.failed"
   | "sessions.navigations.blocked";
-/** Event types this webhook subscribes to. Unknown types are rejected. */
+/** Event types this webhook subscribes to. */
 export type CreateWebhookResponseEventTypesList = Array<CreateWebhookResponseEventTypesItem>;
 export interface CreateWebhookResponse {
   /** Unique identifier for the webhook. */
@@ -824,7 +824,7 @@ export interface CreateWebhookResponse {
   projectId: string;
   /** HTTPS URL that event deliveries are POSTed to. Must be publicly reachable. */
   endpoint: string;
-  /** Event types this webhook subscribes to. Unknown types are rejected. */
+  /** Event types this webhook subscribes to. */
   eventTypes: CreateWebhookResponseEventTypesList;
   createdAt: string;
   updatedAt: string;
@@ -1293,7 +1293,7 @@ export type WebhookEventTypesItem =
   | "functions.invocations.completed"
   | "functions.invocations.failed"
   | "sessions.navigations.blocked";
-/** Event types this webhook subscribes to. Unknown types are rejected. */
+/** Event types this webhook subscribes to. */
 export type WebhookEventTypesList = Array<WebhookEventTypesItem>;
 /** A delivery endpoint for a project. Browserbase POSTs a signed event to it whenever one of its subscribed event types occurs. The signing secret is returned only when it is created or rotated. */
 export interface Webhook {
@@ -1303,7 +1303,7 @@ export interface Webhook {
   projectId: string;
   /** HTTPS URL that event deliveries are POSTed to. Must be publicly reachable. */
   endpoint: string;
-  /** Event types this webhook subscribes to. Unknown types are rejected. */
+  /** Event types this webhook subscribes to. */
   eventTypes: WebhookEventTypesList;
   createdAt: string;
   updatedAt: string;

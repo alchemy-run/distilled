@@ -257,7 +257,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateShipmentError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create Shipment Attaches a carrier tracking number to a payment and begins tracking it. */
+/** Create Shipment Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number. */
 export const createShipment: API.OperationMethod<
   CreateShipmentRequest,
   Shipment,
@@ -341,7 +341,7 @@ export const lookupShipment: API.OperationMethod<
 }));
 
 export type UpdateShipmentError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Shipment Updates a shipment's tracking number and re-tracks it with the carrier. */
+/** Update Shipment Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number. */
 export const updateShipment: API.OperationMethod<
   UpdateShipmentRequest,
   Shipment,

@@ -181,6 +181,26 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.amazonaws.rds#InvalidBranchName",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "aws.codegen#synthetic": {
+            "from": "InvalidParameterValue",
+            "message": {
+              "includes": "for BranchName isn't valid"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.amazonaws.rds#BranchNotFoundFault/traits/distilled.errors#categories",
       "value": ["NotFoundError"]
     },
@@ -217,6 +237,11 @@
     {
       "op": "add",
       "path": "/shapes/com.amazonaws.rds#BranchSourceDataApiEnabled/traits/distilled.errors#categories",
+      "value": ["BadRequestError"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.rds#InvalidBranchName/traits/distilled.errors#categories",
       "value": ["BadRequestError"]
     }
   ]
