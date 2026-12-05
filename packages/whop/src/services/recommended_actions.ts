@@ -104,41 +104,20 @@ export interface RecommendedActionChangedResource {
   /** Type of the resource. New types can be added, so skip an entry whose `resource_type` you do not know. */
   resource_type: RecommendedActionChangedResourceResourceType;
 }
-export type RecommendedActionWebsiteChangePreviewChangedResourcesList =
+export type RecommendedActionWebsitePreviewChangedResourcesList =
   Array<RecommendedActionChangedResource>;
-export type RecommendedActionWebsiteChangePreviewPagePathsList = Array<string>;
-/** Always `website_change`. Running the action publishes the drafted build to every visitor. */
-export type RecommendedActionWebsiteChangePreviewType = "website_change";
-export interface RecommendedActionWebsiteChangePreview {
+export type RecommendedActionWebsitePreviewPagePathsList = Array<string>;
+export interface RecommendedActionWebsitePreview {
   /** App ID of the website, prefixed `app_`. */
   app_id: string;
   /** App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build. */
   base_build_id: string | null;
-  changed_resources: RecommendedActionWebsiteChangePreviewChangedResourcesList;
+  changed_resources: RecommendedActionWebsitePreviewChangedResourcesList;
   /** App build ID of the drafted build, prefixed `apbu_`. */
   draft_build_id: string;
-  page_paths: RecommendedActionWebsiteChangePreviewPagePathsList;
-  /** Always `website_change`. Running the action publishes the drafted build to every visitor. */
-  type: RecommendedActionWebsiteChangePreviewType;
-}
-export type RecommendedActionWebsiteAbTestPreviewChangedResourcesList =
-  Array<RecommendedActionChangedResource>;
-export type RecommendedActionWebsiteAbTestPreviewPagePathsList = Array<string>;
-/** Always `website_ab_test`. Running the action tests the drafted build against the live build. */
-export type RecommendedActionWebsiteAbTestPreviewType = "website_ab_test";
-export interface RecommendedActionWebsiteAbTestPreview {
-  /** App ID of the website, prefixed `app_`. */
-  app_id: string;
-  /** App build ID of the live build the draft is tested against, prefixed `apbu_`. */
-  base_build_id: string;
-  changed_resources: RecommendedActionWebsiteAbTestPreviewChangedResourcesList;
-  /** App build ID of the drafted build, prefixed `apbu_`. */
-  draft_build_id: string;
-  page_paths: RecommendedActionWebsiteAbTestPreviewPagePathsList;
-  /** Percentage of visitors who see the drafted build during the test, such as `50`. */
-  traffic_percent: number;
-  /** Always `website_ab_test`. Running the action tests the drafted build against the live build. */
-  type: RecommendedActionWebsiteAbTestPreviewType;
+  page_paths: RecommendedActionWebsitePreviewPagePathsList;
+  /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
+  traffic_percent: number | null;
 }
 /** The corner style the seller chose. */
 export type CheckoutSessionBrandingBorderStyle = "rounded" | "pill" | "rectangular";
@@ -182,8 +161,6 @@ export interface RecommendedActionCheckoutPreviewSide {
   /** The configuration governing the checkout's payment methods, resolved plan first, then account. Apply it over the payment method types catalogue for the offerable set. `null` means platform defaults apply. */
   payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
 }
-/** Always `checkout_change`. Running the action tests the checkout with the change against the checkout as it stands. */
-export type RecommendedActionCheckoutChangePreviewType = "checkout_change";
 export interface RecommendedActionCheckoutChangePreview {
   /** The checkout as it stands. */
   control: RecommendedActionCheckoutPreviewSide;
@@ -191,13 +168,10 @@ export interface RecommendedActionCheckoutChangePreview {
   plan_id: string;
   /** The checkout with the change. */
   treatment: RecommendedActionCheckoutPreviewSide;
-  /** Always `checkout_change`. Running the action tests the checkout with the change against the checkout as it stands. */
-  type: RecommendedActionCheckoutChangePreviewType;
 }
-/** The change a recommended action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. */
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
-  | RecommendedActionWebsiteChangePreview
-  | RecommendedActionWebsiteAbTestPreview
+  | RecommendedActionWebsitePreview
   | RecommendedActionCheckoutChangePreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
@@ -291,6 +265,15 @@ export interface ExecuteRecommendedActionRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+export interface GenerateRecommendedActionsRequest {
+  /** The account to generate new actions for, prefixed `biz_`. */
+  account_id: string;
+  /** Why the account wants new actions, at most 500 characters. The new ones are generated considering it. */
+  prompt?: string | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+export interface GenerateRecommendedActionsResponse {}
 export interface GetRecommendedActionRequest {
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
@@ -417,6 +400,24 @@ export const executeRecommendedAction: API.OperationMethod<
   span: "ExecuteRecommendedAction",
 }));
 
+export type GenerateRecommendedActionsError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Generate Recommended Actions Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action. */
+export const generateRecommendedActions: API.OperationMethod<
+  GenerateRecommendedActionsRequest,
+  GenerateRecommendedActionsResponse,
+  GenerateRecommendedActionsError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<GenerateRecommendedActionsRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GenerateRecommendedActionsResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GenerateRecommendedActions",
+}));
+
 export type GetRecommendedActionError = Forbidden | NotFound | WhopOpError;
 /** Retrieve Recommended Action Retrieves one recommended action. */
 export const getRecommendedAction: API.OperationMethod<
@@ -425,7 +426,7 @@ export const getRecommendedAction: API.OperationMethod<
   GetRecommendedActionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetRecommendedActionRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -445,8 +446,8 @@ export const listRecommendedActions: API.PaginatedOperationMethod<
   RecommendedAction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(41, __c5, 1) as any as S.Schema<ListRecommendedActionsRequest>,
-    output: __S(44, __c5, 4) as any as S.Schema<ListRecommendedActionsResponse>,
+    input: __S(49, __c6, 1) as any as S.Schema<ListRecommendedActionsRequest>,
+    output: __S(52, __c6, 4) as any as S.Schema<ListRecommendedActionsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -478,7 +479,7 @@ export const updateRecommendedAction: API.OperationMethod<
   UpdateRecommendedActionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(51, __c6, 3) as any as S.Schema<UpdateRecommendedActionRequest>,
+  input: __S(59, __c7, 3) as any as S.Schema<UpdateRecommendedActionRequest>,
   output: __S(21, __c2, 5) as any as S.Schema<RecommendedAction>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -592,12 +593,30 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          account_id: S.String,
+          prompt: S.optional(S.String),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/recommended_actions/generate", code: 200 })),
+      ).annotate({ identifier: "GenerateRecommendedActionsRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "GenerateRecommendedActionsResponse",
+      });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/recommended_actions/{id}", code: 200 })),
       ).annotate({ identifier: "GetRecommendedActionRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -605,7 +624,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          statuses: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
@@ -628,13 +647,13 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          page_info: __S(43, __c5, 3),
+          data: __S(50, __c6, 2),
+          page_info: __S(51, __c6, 3),
         }),
       ).annotate({ identifier: "ListRecommendedActionsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -647,18 +666,18 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "UpdateRecommendedActionRequestWorkflowStepsItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(49, __c6, 1),
+          steps: __S(57, __c7, 1),
         }),
       ).annotate({ identifier: "UpdateRecommendedActionRequestWorkflow" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          workflow: __S(50, __c6, 2),
+          workflow: __S(58, __c7, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/recommended_actions/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRecommendedActionRequest" });
   }
