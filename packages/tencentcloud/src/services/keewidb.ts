@@ -692,6 +692,15 @@ export interface DestroyPrepaidInstanceResponse {
   DealName?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface DisableReplicaReadonlyRequest {
+  InstanceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DisableReplicaReadonlyResponse {
+  TaskId?: number | undefined;
+  RequestId?: string | undefined;
+}
 export interface DisassociateSecurityGroupsRequest {
   Product: string;
   SecurityGroupId: string;
@@ -700,6 +709,16 @@ export interface DisassociateSecurityGroupsRequest {
   region?: string | undefined;
 }
 export interface DisassociateSecurityGroupsResponse {
+  RequestId?: string | undefined;
+}
+export interface EnableReplicaReadonlyRequest {
+  InstanceId: string;
+  ReadonlyPolicy?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface EnableReplicaReadonlyResponse {
+  TaskId?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyAutoBackupConfigRequest {
@@ -944,7 +963,7 @@ export const createInstanceAccount: API.OperationMethod<
   CreateInstanceAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<CreateInstanceAccountRequest>,
+  input: __S(360, __c45, 0) as any as S.Schema<CreateInstanceAccountRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<CreateInstanceAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -961,8 +980,8 @@ export const createInstances: API.OperationMethod<
   CreateInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(354, __c44, 2) as any as S.Schema<CreateInstancesRequest>,
-  output: __S(355, __c44, 3) as any as S.Schema<CreateInstancesResponse>,
+  input: __S(370, __c46, 2) as any as S.Schema<CreateInstancesRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<CreateInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -978,7 +997,7 @@ export const deleteInstanceAccount: API.OperationMethod<
   DeleteInstanceAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DeleteInstanceAccountRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<DeleteInstanceAccountRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<DeleteInstanceAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -995,8 +1014,8 @@ export const describeAutoBackupConfig: API.OperationMethod<
   DescribeAutoBackupConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<DescribeAutoBackupConfigRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<DescribeAutoBackupConfigResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<DescribeAutoBackupConfigRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<DescribeAutoBackupConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1012,8 +1031,8 @@ export const describeConnectionConfig: API.OperationMethod<
   DescribeConnectionConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DescribeConnectionConfigRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<DescribeConnectionConfigResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<DescribeConnectionConfigRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<DescribeConnectionConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1345,6 +1364,23 @@ export const destroyPrepaidInstance: API.OperationMethod<
   span: "DestroyPrepaidInstance",
 }));
 
+export type DisableReplicaReadonlyError = TencentCloudOpError;
+export const disableReplicaReadonly: API.OperationMethod<
+  DisableReplicaReadonlyRequest,
+  DisableReplicaReadonlyResponse,
+  DisableReplicaReadonlyError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<DisableReplicaReadonlyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DisableReplicaReadonlyResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisableReplicaReadonly",
+}));
+
 export type DisassociateSecurityGroupsError = TencentCloudOpError;
 export const disassociateSecurityGroups: API.OperationMethod<
   DisassociateSecurityGroupsRequest,
@@ -1352,7 +1388,7 @@ export const disassociateSecurityGroups: API.OperationMethod<
   DisassociateSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DisassociateSecurityGroupsRequest>,
+  input: __S(240, __c30, 0) as any as S.Schema<DisassociateSecurityGroupsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DisassociateSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1362,6 +1398,23 @@ export const disassociateSecurityGroups: API.OperationMethod<
   span: "DisassociateSecurityGroups",
 }));
 
+export type EnableReplicaReadonlyError = TencentCloudOpError;
+export const enableReplicaReadonly: API.OperationMethod<
+  EnableReplicaReadonlyRequest,
+  EnableReplicaReadonlyResponse,
+  EnableReplicaReadonlyError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(248, __c31, 0) as any as S.Schema<EnableReplicaReadonlyRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<EnableReplicaReadonlyResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableReplicaReadonly",
+}));
+
 export type ModifyAutoBackupConfigError = TencentCloudOpError;
 export const modifyAutoBackupConfig: API.OperationMethod<
   ModifyAutoBackupConfigRequest,
@@ -1369,8 +1422,8 @@ export const modifyAutoBackupConfig: API.OperationMethod<
   ModifyAutoBackupConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<ModifyAutoBackupConfigRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<ModifyAutoBackupConfigResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<ModifyAutoBackupConfigRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<ModifyAutoBackupConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1386,7 +1439,7 @@ export const modifyConnectionConfig: API.OperationMethod<
   ModifyConnectionConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<ModifyConnectionConfigRequest>,
+  input: __S(264, __c33, 0) as any as S.Schema<ModifyConnectionConfigRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<ModifyConnectionConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1403,7 +1456,7 @@ export const modifyDBInstanceSecurityGroups: API.OperationMethod<
   ModifyDBInstanceSecurityGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsRequest>,
+  input: __S(272, __c34, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDBInstanceSecurityGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1420,7 +1473,7 @@ export const modifyInstance: API.OperationMethod<
   ModifyInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ModifyInstanceRequest>,
+  input: __S(280, __c35, 0) as any as S.Schema<ModifyInstanceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1437,7 +1490,7 @@ export const modifyInstanceAccount: API.OperationMethod<
   ModifyInstanceAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ModifyInstanceAccountRequest>,
+  input: __S(288, __c36, 0) as any as S.Schema<ModifyInstanceAccountRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<ModifyInstanceAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1454,8 +1507,8 @@ export const modifyInstanceParams: API.OperationMethod<
   ModifyInstanceParamsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(282, __c35, 2) as any as S.Schema<ModifyInstanceParamsRequest>,
-  output: __S(283, __c35, 3) as any as S.Schema<ModifyInstanceParamsResponse>,
+  input: __S(298, __c37, 2) as any as S.Schema<ModifyInstanceParamsRequest>,
+  output: __S(299, __c37, 3) as any as S.Schema<ModifyInstanceParamsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1471,8 +1524,8 @@ export const modifyMaintenanceWindow: API.OperationMethod<
   ModifyMaintenanceWindowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<ModifyMaintenanceWindowRequest>,
-  output: __S(289, __c36, 1) as any as S.Schema<ModifyMaintenanceWindowResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<ModifyMaintenanceWindowRequest>,
+  output: __S(305, __c38, 1) as any as S.Schema<ModifyMaintenanceWindowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1488,8 +1541,8 @@ export const modifyNetworkConfig: API.OperationMethod<
   ModifyNetworkConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<ModifyNetworkConfigRequest>,
-  output: __S(297, __c37, 1) as any as S.Schema<ModifyNetworkConfigResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<ModifyNetworkConfigRequest>,
+  output: __S(313, __c39, 1) as any as S.Schema<ModifyNetworkConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1505,7 +1558,7 @@ export const renewInstance: API.OperationMethod<
   RenewInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<RenewInstanceRequest>,
+  input: __S(328, __c41, 0) as any as S.Schema<RenewInstanceRequest>,
   output: __S(216, __c27, 0) as any as S.Schema<RenewInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1522,7 +1575,7 @@ export const resetPassword: API.OperationMethod<
   ResetPasswordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ResetPasswordRequest>,
+  input: __S(336, __c42, 0) as any as S.Schema<ResetPasswordRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<ResetPasswordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1539,7 +1592,7 @@ export const startUpInstance: API.OperationMethod<
   StartUpInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<StartUpInstanceRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<StartUpInstanceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<StartUpInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1556,7 +1609,7 @@ export const upgradeInstance: API.OperationMethod<
   UpgradeInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<UpgradeInstanceRequest>,
+  input: __S(352, __c44, 0) as any as S.Schema<UpgradeInstanceRequest>,
   output: __S(216, __c27, 0) as any as S.Schema<UpgradeInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2169,7 +2222,7 @@ function __c16(j: number): any {
           MonitorVersion: S.optional(S.String),
           ClientLimitMin: S.optional(S.Number),
           ClientLimitMax: S.optional(S.Number),
-          NodeSet: S.optional(__S(361, __c45, 1)),
+          NodeSet: S.optional(__S(377, __c47, 1)),
           Region: S.optional(S.String),
           MachineMemory: S.optional(S.Number),
           DiskShardSize: S.optional(S.Number),
@@ -2508,18 +2561,12 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Product: S.String,
-          SecurityGroupId: S.String,
-          InstanceIds: __S(16, __c2, 0),
+          InstanceId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
-          T.Action({
-            service: "keewidb",
-            version: "2022-03-08",
-            action: "DisassociateSecurityGroups",
-          }),
+          T.Action({ service: "keewidb", version: "2022-03-08", action: "DisableReplicaReadonly" }),
         ),
-      ).annotate({ identifier: "DisassociateSecurityGroupsRequest" });
+      ).annotate({ identifier: "DisableReplicaReadonlyRequest" });
   }
 }
 function __c29(j: number): any {
@@ -2535,6 +2582,39 @@ function __c29(j: number): any {
   }
 }
 function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Product: S.String,
+          SecurityGroupId: S.String,
+          InstanceIds: __S(16, __c2, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "keewidb",
+            version: "2022-03-08",
+            action: "DisassociateSecurityGroups",
+          }),
+        ),
+      ).annotate({ identifier: "DisassociateSecurityGroupsRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          ReadonlyPolicy: S.optional(__S(16, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "keewidb", version: "2022-03-08", action: "EnableReplicaReadonly" }),
+        ),
+      ).annotate({ identifier: "EnableReplicaReadonlyRequest" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2559,7 +2639,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ModifyAutoBackupConfigResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2573,7 +2653,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ModifyConnectionConfigRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2592,7 +2672,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ModifyDBInstanceSecurityGroupsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2607,7 +2687,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ModifyInstanceRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2625,7 +2705,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyInstanceAccountRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2635,12 +2715,12 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "InstanceParam" });
     case 1:
-      return S.Array(__S(280, __c35, 0));
+      return S.Array(__S(296, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          InstanceParams: __S(281, __c35, 1),
+          InstanceParams: __S(297, __c37, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "keewidb", version: "2022-03-08", action: "ModifyInstanceParams" }),
@@ -2656,7 +2736,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ModifyInstanceParamsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2682,7 +2762,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ModifyMaintenanceWindowResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2711,31 +2791,6 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ModifyNetworkConfigResponse" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          Period: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "RenewInstance" })),
-      ).annotate({ identifier: "RenewInstanceRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          NoAuth: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "ResetPassword" })),
-      ).annotate({ identifier: "ResetPasswordRequest" });
-  }
-}
 function __c40(j: number): any {
   switch (j) {
     case 0:
@@ -2757,12 +2812,37 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
+          Period: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "RenewInstance" })),
+      ).annotate({ identifier: "RenewInstanceRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          NoAuth: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "ResetPassword" })),
+      ).annotate({ identifier: "ResetPasswordRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "StartUpInstance" })),
       ).annotate({ identifier: "StartUpInstanceRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2774,13 +2854,13 @@ function __c42(j: number): any {
           ShardNum: S.optional(S.Number),
           DiskSize: S.optional(S.Number),
           ReplicasNum: S.optional(S.Number),
-          NodeSet: S.optional(__S(361, __c45, 1)),
+          NodeSet: S.optional(__S(377, __c47, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "keewidb", version: "2022-03-08", action: "UpgradeInstance" })),
       ).annotate({ identifier: "UpgradeInstanceRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2798,7 +2878,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateInstanceAccountRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2808,7 +2888,7 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "ResourceTag" });
     case 1:
-      return S.Array(__S(352, __c44, 0));
+      return S.Array(__S(368, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2829,8 +2909,8 @@ function __c44(j: number): any {
           VPort: S.optional(S.Number),
           AutoRenew: S.optional(S.Number),
           SecurityGroupIdList: S.optional(__S(16, __c2, 0)),
-          NodeSet: S.optional(__S(361, __c45, 1)),
-          ResourceTags: S.optional(__S(353, __c44, 1)),
+          NodeSet: S.optional(__S(377, __c47, 1)),
+          ResourceTags: S.optional(__S(369, __c46, 1)),
           MemSize: S.optional(S.Number),
           DiskSize: S.optional(S.Number),
           MachineCpu: S.optional(S.Number),
@@ -2849,7 +2929,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateInstancesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2861,10 +2941,10 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "NodeInfo" });
     case 1:
-      return S.Array(__S(360, __c45, 0));
+      return S.Array(__S(376, __c47, 0));
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2878,7 +2958,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteInstanceAccountRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2905,7 +2985,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DescribeAutoBackupConfigResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -88,13 +88,13 @@ export interface ReadRequest {
   tail_offset?: number | undefined;
   /** Start reading from the tail if the requested position is beyond it (`seq_num > tail.seq_num` or `timestamp > tail.timestamp`). Without `clamp`, such a request returns `416 Range Not Satisfiable`. */
   clamp?: boolean | undefined;
-  /** Record count limit. Non-streaming reads are capped by the default limit of 1000 records. */
+  /** Record count limit. Single-batch reads are capped at 1000 records. */
   count?: number | undefined;
-  /** Metered bytes limit. Non-streaming reads are capped by the default limit of 1 MiB. */
+  /** Metered bytes limit. Single-batch reads are capped at 1 MiB. */
   bytes?: number | undefined;
   /** Exclusive timestamp to read until. Since record timestamps never decrease, a read at the tail stops without waiting once `tail.timestamp >= until`. */
   until?: number | undefined;
-  /** Duration in seconds to wait for new records. The default duration is 0 if there is a bound on `count`, `bytes`, or `until`, and otherwise infinite. Non-streaming reads are always bounded on `count` and `bytes`, so you can achieve long poll semantics by specifying a non-zero duration up to 60 seconds. In the context of an SSE or S2S streaming read, the duration will bound how much time can elapse between records throughout the lifetime of the session. When `wait` is 0 (explicitly or by default), a unary read that reaches the tail with no records returns `416` unless stopped first by `count`, `bytes`, or `until`. When a streaming read ends cleanly at the tail without exhausting `count` or `bytes`, its final message carries `tail` (see `ReadBatch.tail`). */
+  /** Duration in seconds to wait for new records at the tail. Defaults to 0 when bounded by `count`, `bytes`, or `until`, and infinite otherwise. Single-batch reads are always bounded by `count` and `bytes`, and support long polling with `wait` up to 60 seconds. Read sessions (SSE or S2S) apply `wait` as the maximum idle time between records across the session. */
   wait?: number | undefined;
   /** Defines the interpretation of record data (header name, header value, and body) with the JSON content type. Use `raw` (default) for efficient transmission and storage of Unicode data -- storage will be in UTF-8. Use `base64` for safe transmission with efficient storage of binary data. */
   s2Format?: Format | (string & {}) | undefined;
@@ -116,10 +116,10 @@ export interface SequencedRecord {
   /** Timestamp for this record. */
   timestamp: number;
 }
-/** Records that are durably sequenced on the stream, retrieved based on the requested criteria. This can only be empty in response to a unary read (i.e. not SSE), if the request cannot be satisfied without violating an explicit bound (`count`, `bytes`, `until`, or `wait`). */
+/** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `count`, `bytes`, or `until` bound. */
 export type ReadBatchRecordsList = Array<SequencedRecord>;
 export interface ReadBatch {
-  /** Records that are durably sequenced on the stream, retrieved based on the requested criteria. This can only be empty in response to a unary read (i.e. not SSE), if the request cannot be satisfied without violating an explicit bound (`count`, `bytes`, `until`, or `wait`). */
+  /** Records that are durably sequenced on the stream, retrieved based on the requested criteria. Never empty on an SSE `batch` event. On a single-batch read, empty when no records match before reaching the tail (including after `wait` elapses) or hitting a `count`, `bytes`, or `until` bound. */
   records: ReadBatchRecordsList;
   tail?: StreamPosition | null | undefined;
 }

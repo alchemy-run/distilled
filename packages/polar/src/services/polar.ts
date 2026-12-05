@@ -77,6 +77,7 @@ export class Conflict
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -103,6 +104,7 @@ export class Conflict
     | DisputeNotOpenError
     | AmbiguousExternalMeterID
     | OrganizationDomainAlreadyExists
+    | OrganizationDomainRequiredBySSO
     | OrganizationDomainVerifiedElsewhere
     | Error409Body5
     | ProductNotDeletable
@@ -3679,12 +3681,15 @@ export type CustomerMetersCreditsRequestBody =
 export interface CustomerMetersCreditsRequest {
   body: CustomerMetersCreditsRequestBody;
 }
-export type MeterCreditedMetadataReason = "benefit" | "manual";
+export type MeterCreditedMetadataReason = "benefit" | "manual" | "meter_version_change";
 export interface MeterCreditedMetadata {
   meter_id: string;
   units: number;
   rollover: boolean;
   reason?: MeterCreditedMetadataReason | undefined;
+  from_meter_id?: string | undefined;
+  subscription_id?: string | undefined;
+  catalog_migration_id?: string | undefined;
 }
 /** An event created by Polar when credits are added to a customer meter. */
 export interface MeterCreditEvent {
@@ -7188,6 +7193,7 @@ export interface EventsGetRequest {
 }
 export interface MeterResetMetadata {
   meter_id: string;
+  to_meter_id?: string | undefined;
 }
 /** An event created by Polar when a customer meter is reset. */
 export interface MeterResetEvent {
@@ -8262,10 +8268,20 @@ export interface LLMMetadata {
   response?: string | null | undefined;
   /** The number of LLM input tokens used for the event. */
   input_tokens: number;
+  /** The number of LLM input tokens neither read from nor written to the cache. `input_tokens` is the sum of `uncached_input_tokens`, `cache_read_input_tokens` and `cache_write_input_tokens`. */
+  uncached_input_tokens?: number | undefined;
+  /** The number of LLM input tokens read from the cache. Part of `input_tokens`. Replaces the deprecated `cached_input_tokens`. */
+  cache_read_input_tokens?: number | undefined;
+  /** The number of LLM input tokens written to the cache, with any retention. Part of `input_tokens`. */
+  cache_write_input_tokens?: number | undefined;
+  /** The part of `cache_write_input_tokens` written to the cache with a 1-hour retention. */
+  cache_write_1h_input_tokens?: number | undefined;
   /** The number of LLM cached tokens that were used for the event. */
   cached_input_tokens?: number | undefined;
   /** The number of LLM output tokens used for the event. */
   output_tokens: number;
+  /** The number of LLM reasoning (thinking) tokens used for the event. Part of `output_tokens`. */
+  reasoning_output_tokens?: number | undefined;
   /** The total number of LLM tokens used for the event. */
   total_tokens: number;
 }
@@ -12099,6 +12115,8 @@ export interface OrganizationFeatureSettings {
   config_as_code_enabled?: boolean | undefined;
   /** If this organization's metered usage is billed from the reducer instead of the legacy billing entries. */
   reducer_billing_enabled?: boolean | undefined;
+  /** If this organization can use unique aggregation meters with reducer billing. */
+  reducer_unique_meters_enabled?: boolean | undefined;
 }
 /** `auto_accept_below_amount` is in Polar's settlement currency (USD). */
 export interface OrganizationDisputeSettings {
@@ -12758,6 +12776,8 @@ export interface CardPaymentMetadata {
   brand: string;
   /** The last 4 digits of the card number. */
   last4: string;
+  /** The digital wallet the card was paid through, if any, e.g. Apple Pay or Google Pay. */
+  wallet: string | null;
 }
 /** Schema of a payment with a card payment method. */
 export interface CardPayment {
@@ -14083,6 +14103,7 @@ export type Error409Body2 = PaymentError | PaymentError;
 export type DisputeNotOpenError = PaymentError;
 export type AmbiguousExternalMeterID = PaymentError;
 export type OrganizationDomainAlreadyExists = PaymentError;
+export type OrganizationDomainRequiredBySSO = PaymentError;
 export type OrganizationDomainVerifiedElsewhere = PaymentError;
 export type SSOEnforcementRequiresConnection = PaymentError;
 export type SSORequiresVerifiedDomain = PaymentError;
@@ -17440,6 +17461,7 @@ export const organizationDomainsCreate: API.OperationMethod<
 export type OrganizationDomainsDeleteError =
   | Forbidden
   | NotFound
+  | Conflict
   | UnprocessableEntity
   | PolarOpError;
 /** Delete Organization Domain Remove a domain from an organization. Apple Pay and Google Pay stop on its hosts. The domain stays in the embed hosts. **Scopes**: `organizations:write` */
@@ -17451,7 +17473,7 @@ export const organizationDomainsDelete: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(680, __c85, 0) as any as S.Schema<OrganizationDomainsDeleteRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<OrganizationDomainsDeleteResponse>,
-  errors: [Forbidden, NotFound, UnprocessableEntity],
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
   retry: Retry.Retry,
@@ -20222,6 +20244,7 @@ function __c91(j: number): any {
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
           reducer_billing_enabled: S.optional(S.Boolean),
+          reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
     case 5:
@@ -21540,6 +21563,9 @@ function __c146(j: number): any {
           units: S.Number,
           rollover: S.Boolean,
           reason: S.optional(S.String),
+          from_meter_id: S.optional(S.String),
+          subscription_id: S.optional(S.String),
+          catalog_migration_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeterCreditedMetadata" });
     case 1:

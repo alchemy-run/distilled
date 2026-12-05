@@ -2220,17 +2220,17 @@ export type BucketsSippyUpdateRequestSourceR2EnableSippyAwsProvider = "aws";
 export interface BucketsSippyUpdateRequestSourceR2EnableSippyAws {
   /** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). */
   accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  /** Name of the AWS S3 bucket. */
+  /** Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods. */
   bucket?: string | undefined;
   provider?: BucketsSippyUpdateRequestSourceR2EnableSippyAwsProvider | (string & {}) | undefined;
-  /** AWS region containing the source S3 bucket. */
+  /** AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`). */
   region?: string | undefined;
   /** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). */
   secretAccessKey?: string | Redacted.Redacted<string> | undefined;
 }
 export type BucketsSippyUpdateRequestSourceR2EnableSippyGcsProvider = "gcs";
 export interface BucketsSippyUpdateRequestSourceR2EnableSippyGcs {
-  /** Name of the GCS bucket. */
+  /** Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters. */
   bucket?: string | undefined;
   /** Client email of an IAM credential (ideally scoped to a single GCS bucket). */
   clientEmail?: string | undefined;
@@ -2242,7 +2242,7 @@ export type BucketsSippyUpdateRequestSourceR2EnableSippyS3Provider = "s3";
 export interface BucketsSippyUpdateRequestSourceR2EnableSippyS3 {
   /** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). */
   accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  /** URL to the S3-compatible API of the bucket. */
+  /** URL to the S3-compatible API of the bucket. Must be an `https://` URL. It must not contain credentials, a query string or a fragment, and its hostname must not be an R2 or Cloudflare-internal host, `localhost`, a `.local`/`.localdomain`/`.internal`/`.arpa` name, a single-label name, or a private, loopback, link-local or reserved IP address literal. A URL containing `cloudflarestorage.com` anywhere is also rejected. Hostnames are not resolved during validation. Redirects from the source are only followed to URLs that meet the same rules. */
   bucketUrl?: string | undefined;
   provider?: BucketsSippyUpdateRequestSourceR2EnableSippyS3Provider | (string & {}) | undefined;
   /** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). */
@@ -2252,9 +2252,9 @@ export type BucketsSippyUpdateRequestSourceR2EnableSippyAzureProvider = "azure";
 export interface BucketsSippyUpdateRequestSourceR2EnableSippyAzure {
   /** Access key for the Azure Storage account. Mutually exclusive with sasToken. */
   accountKey?: string | Redacted.Redacted<string> | undefined;
-  /** Name of the Azure Storage account. */
+  /** Name of the Azure Storage account. 3-24 lowercase letters and digits. */
   accountName?: string | undefined;
-  /** Name of the Azure Blob Storage container. */
+  /** Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`. */
   container?: string | undefined;
   provider?: BucketsSippyUpdateRequestSourceR2EnableSippyAzureProvider | (string & {}) | undefined;
   /** Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey. */

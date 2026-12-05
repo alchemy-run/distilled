@@ -70,13 +70,14 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** Whether to create a new team under the organization (\"create\") or link an existing one (\"link\"). */
+/** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
 export type AddOrganizationTeamRequestMode = "create" | "link";
+/** The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. */
 export type AddOrganizationTeamRequestBillingPlan = "enterprise" | "platform";
 export interface AddOrganizationTeamRequest {
   /** The ID of the organization to create or add a team under. */
   organizationId: string;
-  /** Whether to create a new team under the organization (\"create\") or link an existing one (\"link\"). */
+  /** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
   mode: AddOrganizationTeamRequestMode | (string & {});
   /** The ID of an existing team to add to the organization (link mode). */
   teamId?: string | undefined;
@@ -84,6 +85,7 @@ export interface AddOrganizationTeamRequest {
   slug?: string | undefined;
   /** The display name for a new team. Required in create mode; rejected in link mode. */
   name?: string | undefined;
+  /** The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. */
   billingPlan?: AddOrganizationTeamRequestBillingPlan | (string & {}) | undefined;
 }
 /** The child team's billing profile within the organization. Optional: links created before this attribute existed have no stored value. */
@@ -128,7 +130,7 @@ export interface Organization {
 export interface DeleteOrganizationDsyncGroupRequest {
   organizationId: string;
   groupId: string;
-  /** Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it. */
+  /** Delete even if it would leave the root team without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -326,6 +328,7 @@ export interface PutOrganizationDsyncGroupRequestAssignmentsTeamsValue {
 export type PutOrganizationDsyncGroupRequestAssignmentsTeamsMap = {
   [key: string]: PutOrganizationDsyncGroupRequestAssignmentsTeamsValue | undefined;
 };
+/** The group's configuration. Empty assignments record an explicit decision to grant the group no access. */
 export interface PutOrganizationDsyncGroupRequestAssignments {
   organizationPermissions?:
     | PutOrganizationDsyncGroupRequestAssignmentsOrganizationPermissionsList
@@ -342,8 +345,9 @@ export interface PutOrganizationDsyncGroupRequest {
   slug?: string | undefined;
   ifMatch?: string | undefined;
   ifNoneMatch?: string | undefined;
+  /** The group's configuration. Empty assignments record an explicit decision to grant the group no access. */
   assignments: PutOrganizationDsyncGroupRequestAssignments;
-  /** Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it. */
+  /** Save even if the change would leave the root team without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
 }
 /** Whether the Organization's Directory Sync or the team's own directory governs the team's memberships. */
@@ -356,7 +360,7 @@ export interface PutOrganizationTeamDsyncRequest {
   teamId?: string | undefined;
   /** Whether the Organization's Directory Sync or the team's own directory governs the team's memberships. */
   dsyncMode: PutOrganizationTeamDsyncRequestDsyncMode | (string & {});
-  /** Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it. */
+  /** Change the root team's mode even if it would leave it without an owner or an Organization Admin. */
   overrideLockout?: boolean | undefined;
 }
 export type PutOrganizationTeamDsyncResponseDsyncMode = "organization" | "team";
@@ -368,7 +372,7 @@ export interface PutOrganizationTeamDsyncResponse {
 export interface RemoveOrganizationTeamRequest {
   /** The ID of the organization. */
   organizationId: string;
-  /** The ID of the team to remove. */
+  /** The ID of the team to delete. */
   targetTeamId: string;
 }
 export interface RemoveOrganizationTeamResponse {
@@ -386,7 +390,7 @@ export interface UpdateOrganizationRequest {
   slug?: string | undefined;
 }
 export type AddOrganizationTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` -- a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** Create or Add Team to Organization Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const addOrganizationTeam: API.OperationMethod<
   AddOrganizationTeamRequest,
   OrganizationTeam,
@@ -427,7 +431,7 @@ export type DeleteOrganizationDsyncGroupError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Delete Organization Directory Sync Group Configuration Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Delete Organization Directory Sync Group Configuration Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const deleteOrganizationDsyncGroup: API.OperationMethod<
   DeleteOrganizationDsyncGroupRequest,
   DeleteOrganizationDsyncGroupResponse,
@@ -540,7 +544,7 @@ export type PutOrganizationDsyncGroupError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Create or Replace Organization Directory Sync Group Configuration Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Create or Replace Organization Directory Sync Group Configuration Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const putOrganizationDsyncGroup: API.OperationMethod<
   PutOrganizationDsyncGroupRequest,
   OrganizationDirectorySyncGroup,
@@ -563,7 +567,7 @@ export type PutOrganizationTeamDsyncError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set. */
+/** Update Organization Team Directory Sync Mode Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. */
 export const putOrganizationTeamDsync: API.OperationMethod<
   PutOrganizationTeamDsyncRequest,
   PutOrganizationTeamDsyncResponse,
@@ -586,7 +590,7 @@ export type RemoveOrganizationTeamError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Delete Team from Organization Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** Delete Team from Organization Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const removeOrganizationTeam: API.OperationMethod<
   RemoveOrganizationTeamRequest,
   RemoveOrganizationTeamResponse,

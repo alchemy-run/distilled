@@ -7668,7 +7668,7 @@ export interface PrometheusQueryExemplars1Response {
   data: PrometheusQueryExemplars1ResponseDataList;
 }
 export interface PrometheusQueryExemplars2Request {
-  /** An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. */
+  /** An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`. A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream. Privileges must cover those exemplars streams as well. */
   index: string;
   /** The PromQL expression that selects the series. */
   query: string;
@@ -7689,7 +7689,7 @@ export interface PrometheusQueryExemplars2Response {
   data: PrometheusQueryExemplars2ResponseDataList;
 }
 export interface PrometheusQueryExemplars3Request {
-  /** An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. */
+  /** An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`. A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream. Privileges must cover those exemplars streams as well. */
   index: string;
   /** The PromQL expression that selects the series. */
   query: string;
@@ -8611,6 +8611,8 @@ export interface TypesAnalysisFingerprintAnalyzer {
   stopwords?: TypesAnalysisStopWords | undefined;
   /** The path to a file containing stop words. */
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisKeywordAnalyzerType = "keyword";
 export interface TypesAnalysisKeywordAnalyzer {
@@ -8641,6 +8643,8 @@ export interface TypesAnalysisPatternAnalyzer {
   stopwords?: TypesAnalysisStopWords | undefined;
   /** The path to a file containing stop words. */
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisSimpleAnalyzerType = "simple";
 export interface TypesAnalysisSimpleAnalyzer {
@@ -8656,6 +8660,8 @@ export interface TypesAnalysisStandardAnalyzer {
   stopwords?: TypesAnalysisStopWords | undefined;
   /** The path to a file containing stop words. */
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisStopAnalyzerType = "stop";
 export interface TypesAnalysisStopAnalyzer {
@@ -8665,6 +8671,8 @@ export interface TypesAnalysisStopAnalyzer {
   stopwords?: TypesAnalysisStopWords | undefined;
   /** The path to a file containing stop words. */
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisWhitespaceAnalyzerType = "whitespace";
 export interface TypesAnalysisWhitespaceAnalyzer {
@@ -8685,11 +8693,23 @@ export interface TypesAnalysisPolishAnalyzer {
   type: TypesAnalysisPolishAnalyzerType;
 }
 export type TypesAnalysisKuromojiAnalyzerType = "kuromoji";
+/** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
+export type TypesAnalysisKuromojiAnalyzerUserDictionaryRulesList = Array<string>;
 export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
 export interface TypesAnalysisKuromojiAnalyzer {
   type: TypesAnalysisKuromojiAnalyzerType;
+  /** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
+  user_dictionary_rules?: TypesAnalysisKuromojiAnalyzerUserDictionaryRulesList | undefined;
+  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
+  lenient?: boolean | undefined;
   mode?: TypesAnalysisKuromojiTokenizationMode | (string & {}) | undefined;
   user_dictionary?: string | undefined;
+  /** A predefined stop words list like `_english_`, or an array of stop words. Defaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`. The `_japanese_` list is only available on the `ja_stop` token filter. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisSmartcnAnalyzerType = "smartcn";
 /** An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin. It uses probabilistic knowledge to find the optimal word segmentation. The analyzer is not configurable. */
@@ -8730,6 +8750,8 @@ export interface TypesAnalysisSnowballAnalyzer {
   version?: string | undefined;
   language: TypesAnalysisSnowballLanguage | (string & {});
   stopwords?: TypesAnalysisStopWords | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisArabicAnalyzerType = "arabic";
 export type TypesAnalysisArabicAnalyzerStemExclusionList = Array<string>;
@@ -8737,6 +8759,8 @@ export interface TypesAnalysisArabicAnalyzer {
   type: TypesAnalysisArabicAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisArabicAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisArmenianAnalyzerType = "armenian";
@@ -8745,6 +8769,8 @@ export interface TypesAnalysisArmenianAnalyzer {
   type: TypesAnalysisArmenianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisArmenianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisBasqueAnalyzerType = "basque";
@@ -8753,6 +8779,8 @@ export interface TypesAnalysisBasqueAnalyzer {
   type: TypesAnalysisBasqueAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisBasqueAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisBengaliAnalyzerType = "bengali";
@@ -8761,6 +8789,8 @@ export interface TypesAnalysisBengaliAnalyzer {
   type: TypesAnalysisBengaliAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisBengaliAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisBrazilianAnalyzerType = "brazilian";
@@ -8768,6 +8798,8 @@ export interface TypesAnalysisBrazilianAnalyzer {
   type: TypesAnalysisBrazilianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisBulgarianAnalyzerType = "bulgarian";
 export type TypesAnalysisBulgarianAnalyzerStemExclusionList = Array<string>;
@@ -8775,6 +8807,8 @@ export interface TypesAnalysisBulgarianAnalyzer {
   type: TypesAnalysisBulgarianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisBulgarianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisCatalanAnalyzerType = "catalan";
@@ -8783,12 +8817,17 @@ export interface TypesAnalysisCatalanAnalyzer {
   type: TypesAnalysisCatalanAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisCatalanAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisChineseAnalyzerType = "chinese";
+/** A legacy analyzer that Elasticsearch keeps for backward compatibility. It behaves like the `standard` analyzer with English stop words and ignores its settings. */
 export interface TypesAnalysisChineseAnalyzer {
   type: TypesAnalysisChineseAnalyzerType;
+  /** Ignored by Elasticsearch. The analyzer always uses the English stop words. */
   stopwords?: TypesAnalysisStopWords | undefined;
+  /** Ignored by Elasticsearch. The analyzer always uses the English stop words. */
   stopwords_path?: string | undefined;
 }
 export type TypesAnalysisCjkAnalyzerType = "cjk";
@@ -8796,6 +8835,8 @@ export interface TypesAnalysisCjkAnalyzer {
   type: TypesAnalysisCjkAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisCzechAnalyzerType = "czech";
 export type TypesAnalysisCzechAnalyzerStemExclusionList = Array<string>;
@@ -8803,6 +8844,8 @@ export interface TypesAnalysisCzechAnalyzer {
   type: TypesAnalysisCzechAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisCzechAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisDanishAnalyzerType = "danish";
@@ -8810,6 +8853,8 @@ export interface TypesAnalysisDanishAnalyzer {
   type: TypesAnalysisDanishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisDutchAnalyzerType = "dutch";
 export type TypesAnalysisDutchAnalyzerStemExclusionList = Array<string>;
@@ -8817,6 +8862,8 @@ export interface TypesAnalysisDutchAnalyzer {
   type: TypesAnalysisDutchAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisDutchAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisEnglishAnalyzerType = "english";
@@ -8825,6 +8872,8 @@ export interface TypesAnalysisEnglishAnalyzer {
   type: TypesAnalysisEnglishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisEnglishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisEstonianAnalyzerType = "estonian";
@@ -8832,6 +8881,8 @@ export interface TypesAnalysisEstonianAnalyzer {
   type: TypesAnalysisEstonianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisFinnishAnalyzerType = "finnish";
 export type TypesAnalysisFinnishAnalyzerStemExclusionList = Array<string>;
@@ -8839,6 +8890,8 @@ export interface TypesAnalysisFinnishAnalyzer {
   type: TypesAnalysisFinnishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisFinnishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisFrenchAnalyzerType = "french";
@@ -8847,6 +8900,8 @@ export interface TypesAnalysisFrenchAnalyzer {
   type: TypesAnalysisFrenchAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisFrenchAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisGalicianAnalyzerType = "galician";
@@ -8855,6 +8910,8 @@ export interface TypesAnalysisGalicianAnalyzer {
   type: TypesAnalysisGalicianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisGalicianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisGermanAnalyzerType = "german";
@@ -8863,6 +8920,8 @@ export interface TypesAnalysisGermanAnalyzer {
   type: TypesAnalysisGermanAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisGermanAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisGreekAnalyzerType = "greek";
@@ -8870,6 +8929,8 @@ export interface TypesAnalysisGreekAnalyzer {
   type: TypesAnalysisGreekAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisHindiAnalyzerType = "hindi";
 export type TypesAnalysisHindiAnalyzerStemExclusionList = Array<string>;
@@ -8877,6 +8938,8 @@ export interface TypesAnalysisHindiAnalyzer {
   type: TypesAnalysisHindiAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisHindiAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisHungarianAnalyzerType = "hungarian";
@@ -8885,6 +8948,8 @@ export interface TypesAnalysisHungarianAnalyzer {
   type: TypesAnalysisHungarianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisHungarianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisIndonesianAnalyzerType = "indonesian";
@@ -8893,6 +8958,8 @@ export interface TypesAnalysisIndonesianAnalyzer {
   type: TypesAnalysisIndonesianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisIndonesianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisIrishAnalyzerType = "irish";
@@ -8901,6 +8968,8 @@ export interface TypesAnalysisIrishAnalyzer {
   type: TypesAnalysisIrishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisIrishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisItalianAnalyzerType = "italian";
@@ -8909,6 +8978,8 @@ export interface TypesAnalysisItalianAnalyzer {
   type: TypesAnalysisItalianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisItalianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisLatvianAnalyzerType = "latvian";
@@ -8917,6 +8988,8 @@ export interface TypesAnalysisLatvianAnalyzer {
   type: TypesAnalysisLatvianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisLatvianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisLithuanianAnalyzerType = "lithuanian";
@@ -8925,6 +8998,8 @@ export interface TypesAnalysisLithuanianAnalyzer {
   type: TypesAnalysisLithuanianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisLithuanianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisNorwegianAnalyzerType = "norwegian";
@@ -8933,6 +9008,8 @@ export interface TypesAnalysisNorwegianAnalyzer {
   type: TypesAnalysisNorwegianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisNorwegianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisPersianAnalyzerType = "persian";
@@ -8940,6 +9017,8 @@ export interface TypesAnalysisPersianAnalyzer {
   type: TypesAnalysisPersianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
 }
 export type TypesAnalysisPortugueseAnalyzerType = "portuguese";
 export type TypesAnalysisPortugueseAnalyzerStemExclusionList = Array<string>;
@@ -8947,6 +9026,8 @@ export interface TypesAnalysisPortugueseAnalyzer {
   type: TypesAnalysisPortugueseAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisPortugueseAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisRomanianAnalyzerType = "romanian";
@@ -8955,6 +9036,8 @@ export interface TypesAnalysisRomanianAnalyzer {
   type: TypesAnalysisRomanianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisRomanianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisRussianAnalyzerType = "russian";
@@ -8963,6 +9046,8 @@ export interface TypesAnalysisRussianAnalyzer {
   type: TypesAnalysisRussianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisRussianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisSerbianAnalyzerType = "serbian";
@@ -8971,6 +9056,8 @@ export interface TypesAnalysisSerbianAnalyzer {
   type: TypesAnalysisSerbianAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisSerbianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisSoraniAnalyzerType = "sorani";
@@ -8979,6 +9066,8 @@ export interface TypesAnalysisSoraniAnalyzer {
   type: TypesAnalysisSoraniAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisSoraniAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisSpanishAnalyzerType = "spanish";
@@ -8987,6 +9076,8 @@ export interface TypesAnalysisSpanishAnalyzer {
   type: TypesAnalysisSpanishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisSpanishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisSwedishAnalyzerType = "swedish";
@@ -8995,6 +9086,8 @@ export interface TypesAnalysisSwedishAnalyzer {
   type: TypesAnalysisSwedishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisSwedishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisTurkishAnalyzerType = "turkish";
@@ -9003,6 +9096,8 @@ export interface TypesAnalysisTurkishAnalyzer {
   type: TypesAnalysisTurkishAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
   stem_exclusion?: TypesAnalysisTurkishAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisThaiAnalyzerType = "thai";
@@ -9010,6 +9105,23 @@ export interface TypesAnalysisThaiAnalyzer {
   type: TypesAnalysisThaiAnalyzerType;
   stopwords?: TypesAnalysisStopWords | undefined;
   stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
+}
+export type TypesAnalysisUkrainianAnalyzerType = "ukrainian";
+/** Words that aren't stemmed. */
+export type TypesAnalysisUkrainianAnalyzerStemExclusionList = Array<string>;
+/** An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin. */
+export interface TypesAnalysisUkrainianAnalyzer {
+  type: TypesAnalysisUkrainianAnalyzerType;
+  /** A predefined stop words list like `_english_`, or an array of stop words. Defaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  stopwords_case?: boolean | undefined;
+  /** Words that aren't stemmed. */
+  stem_exclusion?: TypesAnalysisUkrainianAnalyzerStemExclusionList | undefined;
 }
 export type TypesAnalysisAnalyzer =
   | TypesAnalysisCustomAnalyzer
@@ -9062,7 +9174,8 @@ export type TypesAnalysisAnalyzer =
   | TypesAnalysisSpanishAnalyzer
   | TypesAnalysisSwedishAnalyzer
   | TypesAnalysisTurkishAnalyzer
-  | TypesAnalysisThaiAnalyzer;
+  | TypesAnalysisThaiAnalyzer
+  | TypesAnalysisUkrainianAnalyzer;
 export type IndicesTypesIndexSettingsAnalysisAnalyzerMap = {
   [key: string]: TypesAnalysisAnalyzer | undefined;
 };
@@ -9171,13 +9284,16 @@ export interface TypesAnalysisClassicTokenFilter {
   type: TypesAnalysisClassicTokenFilterType;
 }
 export type TypesAnalysisCommonGramsTokenFilterType = "common_grams";
-/** A list of tokens. The filter generates bigrams for these tokens. Either this or the `common_words_path` parameter is required. */
-export type TypesAnalysisCommonGramsTokenFilterCommonWordsList = Array<string>;
+export type TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List = Array<string>;
+/** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+export type TypesAnalysisCommonGramsTokenFilterCommonWords =
+  | string
+  | TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List;
 export interface TypesAnalysisCommonGramsTokenFilter {
   version?: string | undefined;
   type: TypesAnalysisCommonGramsTokenFilterType;
-  /** A list of tokens. The filter generates bigrams for these tokens. Either this or the `common_words_path` parameter is required. */
-  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWordsList | undefined;
+  /** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWords | undefined;
   /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required. */
   common_words_path?: string | undefined;
   /** If `true`, matches for common words matching are case-insensitive. Defaults to `false`. */
@@ -9236,13 +9352,16 @@ export interface TypesAnalysisEdgeNGramTokenFilter {
   preserve_original?: SpecUtilsStringifiedboolean | undefined;
 }
 export type TypesAnalysisElisionTokenFilterType = "elision";
-/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-export type TypesAnalysisElisionTokenFilterArticlesList = Array<string>;
+export type TypesAnalysisElisionTokenFilterArticlesCase1List = Array<string>;
+/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+export type TypesAnalysisElisionTokenFilterArticles =
+  | string
+  | TypesAnalysisElisionTokenFilterArticlesCase1List;
 export interface TypesAnalysisElisionTokenFilter {
   version?: string | undefined;
   type: TypesAnalysisElisionTokenFilterType;
-  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-  articles?: TypesAnalysisElisionTokenFilterArticlesList | undefined;
+  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+  articles?: TypesAnalysisElisionTokenFilterArticles | undefined;
   /** Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified. */
   articles_path?: string | undefined;
   /** If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`. */
@@ -10145,6 +10264,8 @@ export interface TypesAnalysisKuromojiTokenizer {
   user_dictionary?: string | undefined;
   user_dictionary_rules?: TypesAnalysisKuromojiTokenizerUserDictionaryRulesList | undefined;
   discard_compound_token?: boolean | undefined;
+  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
+  lenient?: boolean | undefined;
 }
 export type TypesAnalysisNoriTokenizerType = "nori_tokenizer";
 export type TypesAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;

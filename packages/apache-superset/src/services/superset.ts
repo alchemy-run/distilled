@@ -58,7 +58,7 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(82, __c5, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(84, __c5, 4)),
           /*@__PURE__*/ S.suspend(() => __S(85, __c5, 5)),
           /*@__PURE__*/ S.suspend(() => __S(86, __c5, 6)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -601,6 +601,8 @@ export interface ChartDataQueryObject {
   is_rowcount?: boolean | null | undefined;
   /** Is the `query_object` a timeseries. */
   is_timeseries?: boolean | null | undefined;
+  /** Return the sum of each metric over the first `row_limit` rows of the query. Used as the denominator of percentages over the row limit when the chart is paged; see the `window_row_limit` option of the `contribution` post-processing operation. */
+  is_window_totals?: boolean | null | undefined;
   /** Aggregate expressions. Metrics can be passed as both references to datasource metrics (strings), or ad-hoc metricswhich are defined only within the query object. See `ChartDataAdhocMetricSchema` for the structure of ad-hoc metrics. */
   metrics?: ChartDataQueryObjectMetricsList | null | undefined;
   /** Reverse order. Default: `false` */
@@ -648,6 +650,8 @@ export type CreateChartDataRequestResultType =
   | "post_processed"
   | "drill_detail";
 export interface CreateChartDataRequest {
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** Opt this request into asynchronous execution on the Global Task Framework (requires the GLOBAL_ASYNC_QUERIES feature flag). When true the response is HTTP 202 with the query task ids to poll; when absent or false the query runs synchronously (HTTP 200). Default: `false`. */
   async_mode?: boolean | null | undefined;
   /** Client-generated id identifying this chart query run. When the database supports query cancellation, it lets the client stop the running query via POST /api/v1/chart/data/stop. Scoped to the requesting user, so it can never address another user's query. */
@@ -3188,6 +3192,7 @@ export interface DeleteRowlevelsecurityResponse {
   message?: string | undefined;
 }
 export interface DeleteRowlevelsecurityByPkRequest {
+  /** The rule id */
   pk: number;
 }
 export interface DeleteRowlevelsecurityByPkResponse {
@@ -3396,6 +3401,8 @@ export type ExportDashboardXlsxRequestMode = "data" | "images";
 export interface ExportDashboardXlsxRequest {
   /** The dashboard id */
   pk: number;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** Live dashboard filter state keyed by native filter id, each carrying an extraFormData object. */
   active_data_mask?: ExportDashboardXlsxRequestActiveDataMaskMap | undefined;
   /** Export mode: 'data' streams each chart's tabular result (default); 'images' embeds non-table charts as rendered images and keeps table charts tabular. */
@@ -3403,6 +3410,8 @@ export interface ExportDashboardXlsxRequest {
 }
 export interface ExportDashboardXlsxResponse {}
 export interface ExportSqllabStreamingRequest {
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
   /** The SQL query result identifier */
   client_id?: string | undefined;
   /** Optional expected row count for progress tracking */
@@ -5926,17 +5935,17 @@ export interface GetSecurityUserRequest {
 export type GetSecurityUserResponseDescriptionColumns =
   GetAnnotationLayerResponseDescriptionColumns;
 export type GetSecurityUserResponseLabelColumns = GetAnnotationLayerResponseLabelColumns;
-export type SupersetUserApiGetUser1 = LogRestApiPost;
-export type SupersetUserApiGetUser = LogRestApiPost;
+export type SupersetUserApiGetUser1 = WidgetRestApiGetUser1;
+export type SupersetUserApiGetUser = WidgetRestApiGetUser1;
 export type SupersetUserApiGetGroup = SubjectRestApiGetGroup;
 export type SupersetUserApiGetGroupsList = Array<SubjectRestApiGetGroup>;
 export type SupersetUserApiGetRole = SupersetGroupApiGetRole;
 export type SupersetUserApiGetRolesList = Array<SupersetGroupApiGetRole>;
 export interface SupersetUserApiGet {
   active?: boolean | null | undefined;
-  changed_by?: LogRestApiPost | undefined;
+  changed_by?: WidgetRestApiGetUser1 | undefined;
   changed_on?: string | null | undefined;
-  created_by?: LogRestApiPost | undefined;
+  created_by?: WidgetRestApiGetUser1 | undefined;
   created_on?: string | null | undefined;
   email: string;
   fail_login_count?: number | null | undefined;
@@ -6035,17 +6044,17 @@ export type GetSecurityUsersResponseLabelColumns = GetAnnotationLayerResponseLab
 export type GetSecurityUsersResponseListColumnsList = Array<string>;
 /** A list of allowed columns to sort */
 export type GetSecurityUsersResponseOrderColumnsList = Array<string>;
-export type SupersetUserApiGetListUser1 = LogRestApiPost;
-export type SupersetUserApiGetListUser = LogRestApiPost;
+export type SupersetUserApiGetListUser1 = WidgetRestApiGetUser1;
+export type SupersetUserApiGetListUser = WidgetRestApiGetUser1;
 export type SupersetUserApiGetListGroup = SubjectRestApiGetGroup;
 export type SupersetUserApiGetListGroupsList = Array<SubjectRestApiGetGroup>;
 export type SupersetUserApiGetListRole = SupersetGroupApiGetRole;
 export type SupersetUserApiGetListRolesList = Array<SupersetGroupApiGetRole>;
 export interface SupersetUserApiGetList {
   active?: boolean | null | undefined;
-  changed_by?: LogRestApiPost | undefined;
+  changed_by?: WidgetRestApiGetUser1 | undefined;
   changed_on?: string | null | undefined;
-  created_by?: LogRestApiPost | undefined;
+  created_by?: WidgetRestApiGetUser1 | undefined;
   created_on?: string | null | undefined;
   email: string;
   fail_login_count?: number | null | undefined;
@@ -6095,6 +6104,8 @@ export interface GetSemanticViewStructureResponse {}
 export interface GetSqllabExportRequest {
   /** The SQL query result identifier */
   client_id: number;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
 }
 export interface GetSqllabExportResponse {}
 export interface GetSqllabPermalinkRequest {
@@ -6814,6 +6825,8 @@ export interface ListChartDataRequest {
   force?: boolean | undefined;
   /** Dashboard ID whose filter defaults should be applied to the chart's query context. The chart must belong to the specified dashboard. Only in scope filters with static default values are applied; filters that require a database query (I.E. defaultToFirstItem) or have no default are reported in the dashboard_filters response metadata. */
   filters_dashboard_id?: number | undefined;
+  /** Why the data is being downloaded. Required when the REQUIRE_DOWNLOAD_REASON setting is enabled; recorded in the event log. */
+  download_reason?: string | undefined;
 }
 export interface ListChartDeckLayersRequest {
   /** The id of the Multiple Layers container chart */
@@ -6990,7 +7003,7 @@ export interface ListDashboardDatasetsRequest {
 export type DashboardDatasetSchemaChartDisplayLabelsValueMap = {
   [key: string]: string | undefined;
 };
-/** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included; omitted for semantic views, when there are none, or when the caller has datasource access and already receives verbose_map. */
+/** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included. Semantic views get them only for embedded guests. Omitted when there are none, or when the caller has datasource access and already receives verbose_map. */
 export type DashboardDatasetSchemaChartDisplayLabelsMap = {
   [key: string]: DashboardDatasetSchemaChartDisplayLabelsValueMap | undefined;
 };
@@ -7025,7 +7038,7 @@ export type DashboardDatasetSchemaVerboseMapMap = { [key: string]: string | unde
 export interface DashboardDatasetSchema {
   always_filter_main_dttm?: boolean | undefined;
   cache_timeout?: number | undefined;
-  /** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included; omitted for semantic views, when there are none, or when the caller has datasource access and already receives verbose_map. */
+  /** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included. Semantic views get them only for embedded guests. Omitted when there are none, or when the caller has datasource access and already receives verbose_map. */
   chart_display_labels?: DashboardDatasetSchemaChartDisplayLabelsMap | undefined;
   column_formats?: unknown | undefined;
   column_names?: DashboardDatasetSchemaColumnNamesList | undefined;
@@ -11333,22 +11346,6 @@ export interface Error400Body3 {
 export interface Error400Body2 {
   message?: unknown | undefined;
 }
-export type Error409BodyDependentsItemType = "chart" | "dashboard" | "alert" | "report";
-export interface Error409BodyDependentsItem {
-  archived: boolean;
-  id: number;
-  name: string;
-  type: Error409BodyDependentsItemType;
-}
-export type Error409BodyDependentsList = Array<Error409BodyDependentsItem>;
-export interface Error409Body2 {
-  /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
-  archived_count: number;
-  dependents: Error409BodyDependentsList;
-  inaccessible_count: number;
-  message: string;
-  total: number;
-}
 /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
 export type Error409BodyBlockedViewIdsList = Array<number>;
 export type Error409BodyBlockedViewsItemDependentsItemType =
@@ -11373,6 +11370,26 @@ export interface Error409BodyBlockedViewsItem {
 }
 /** Caller-visible dependency details for each blocked view. */
 export type Error409BodyBlockedViewsList = Array<Error409BodyBlockedViewsItem>;
+export type Error409BodyDependentsItemType = "chart" | "dashboard" | "alert" | "report";
+export interface Error409BodyDependentsItem {
+  archived: boolean;
+  id: number;
+  name: string;
+  type: Error409BodyDependentsItemType;
+}
+export type Error409BodyDependentsList = Array<Error409BodyDependentsItem>;
+export interface Error409Body2 {
+  /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
+  archived_count: number;
+  /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
+  blocked_view_ids?: Error409BodyBlockedViewIdsList | undefined;
+  /** Caller-visible dependency details for each blocked view. */
+  blocked_views?: Error409BodyBlockedViewsList | undefined;
+  dependents: Error409BodyDependentsList;
+  inaccessible_count: number;
+  message: string;
+  total: number;
+}
 export type Error409BodyDependentsItemType2 = "chart" | "dashboard" | "alert" | "report";
 export interface Error409BodyDependentsItem2 {
   archived: boolean;
@@ -11384,10 +11401,6 @@ export type Error409BodyDependentsList2 = Array<Error409BodyDependentsItem2>;
 export interface Error409Body3 {
   /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
   archived_count: number;
-  /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
-  blocked_view_ids?: Error409BodyBlockedViewIdsList | undefined;
-  /** Caller-visible dependency details for each blocked view. */
-  blocked_views?: Error409BodyBlockedViewsList | undefined;
   dependents: Error409BodyDependentsList2;
   inaccessible_count: number;
   message: string;
@@ -12968,6 +12981,7 @@ export const deleteRowlevelsecurity: API.OperationMethod<
 }));
 
 export type DeleteRowlevelsecurityByPkError =
+  | Forbidden
   | NotFound
   | UnprocessableEntity
   | ApacheSupersetOpError;
@@ -12980,7 +12994,7 @@ export const deleteRowlevelsecurityByPk: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6896, __c431, 0) as any as S.Schema<DeleteRowlevelsecurityByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteRowlevelsecurityByPkResponse>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -13152,7 +13166,6 @@ export const deleteSecurityUserSessions: API.OperationMethod<
 export type DeleteSemanticLayerError =
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | ApacheSupersetOpError;
 /** Delete a semantic layer */
@@ -13164,7 +13177,7 @@ export const deleteSemanticLayer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7072, __c442, 0) as any as S.Schema<DeleteSemanticLayerRequest>,
   output: __S(6448, __c403, 0) as any as S.Schema<DeleteSemanticLayerResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -14625,7 +14638,7 @@ export const getDatasetVersion: API.OperationMethod<
   span: "GetDatasetVersion",
 }));
 
-export type GetDatasourceError = Forbidden | ApacheSupersetOpError;
+export type GetDatasourceError = BadRequest | Forbidden | ApacheSupersetOpError;
 /** List datasets and semantic views combined */
 export const getDatasource: API.OperationMethod<
   GetDatasourceRequest,
@@ -14635,7 +14648,7 @@ export const getDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1744, __c109, 0) as any as S.Schema<GetDatasourceRequest>,
   output: __S(6448, __c403, 0) as any as S.Schema<GetDatasourceResponse>,
-  errors: [Forbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -18570,20 +18583,10 @@ function __c5(j: number): any {
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "Error409BodyDependentsItem" });
+      ).annotate({ identifier: "Error409BodyBlockedViewsItemDependentsItem" });
     case 1:
       return S.Array(__S(80, __c5, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          archived_count: S.Number,
-          dependents: __S(81, __c5, 1),
-          inaccessible_count: S.Number,
-          message: S.String,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "Error409Body2" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           archived_count: S.Number,
@@ -18593,14 +18596,24 @@ function __c5(j: number): any {
           total: S.Number,
         }),
       ).annotate({ identifier: "Error409BodyBlockedViewsItem" });
+    case 3:
+      return S.Array(__S(82, __c5, 2));
     case 4:
-      return S.Array(__S(83, __c5, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           archived_count: S.Number,
           blocked_view_ids: S.optional(__S(48, __c3, 0)),
-          blocked_views: S.optional(__S(84, __c5, 4)),
+          blocked_views: S.optional(__S(83, __c5, 3)),
+          dependents: __S(81, __c5, 1),
+          inaccessible_count: S.Number,
+          message: S.String,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "Error409Body2" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          archived_count: S.Number,
           dependents: __S(81, __c5, 1),
           inaccessible_count: S.Number,
           message: S.String,
@@ -18872,6 +18885,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pk: S.Number.pipe(T.Label()),
+          download_reason: S.optional(S.String.pipe(T.Query())),
           active_data_mask: S.optional(__S(2672, __c167, 0)),
           mode: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/export_xlsx/", code: 200 })),
@@ -18883,6 +18897,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          download_reason: S.optional(S.String.pipe(T.Query())),
           client_id: S.optional(S.String),
           expected_rows: S.optional(S.Number),
           filename: S.optional(S.String),
@@ -20821,6 +20836,7 @@ function __c100(j: number): any {
           having: S.optional(S.NullOr(S.String)),
           is_rowcount: S.optional(S.NullOr(S.Boolean)),
           is_timeseries: S.optional(S.NullOr(S.Boolean)),
+          is_window_totals: S.optional(S.NullOr(S.Boolean)),
           metrics: S.optional(S.NullOr(__S(6128, __c383, 0))),
           order_desc: S.optional(S.NullOr(S.Boolean)),
           orderby: S.optional(S.NullOr(__S(6128, __c383, 0))),
@@ -20846,6 +20862,7 @@ function __c100(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          download_reason: S.optional(S.String.pipe(T.Query())),
           async_mode: S.optional(S.NullOr(S.Boolean)),
           client_id: S.optional(S.NullOr(S.String)),
           custom_cache_timeout: S.optional(S.NullOr(S.Number)),
@@ -22455,9 +22472,9 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          changed_by: S.optional(__S(5040, __c315, 0)),
+          changed_by: S.optional(__S(6320, __c395, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(__S(5040, __c315, 0)),
+          created_by: S.optional(__S(6320, __c395, 0)),
           created_on: S.optional(S.NullOr(S.String)),
           email: S.String,
           fail_login_count: S.optional(S.NullOr(S.Number)),
@@ -22654,6 +22671,7 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           client_id: S.Number.pipe(T.Label()),
+          download_reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/sqllab/export/{client_id}/", code: 200 })),
       ).annotate({ identifier: "GetSqllabExportRequest" });
   }
@@ -23488,6 +23506,7 @@ function __c224(j: number): any {
           type: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           filters_dashboard_id: S.optional(S.Number.pipe(T.Query())),
+          download_reason: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/chart/{pk}/data/", code: 200 })),
       ).annotate({ identifier: "ListChartDataRequest" });
   }

@@ -166,7 +166,7 @@ export interface SlackAppChannelSettings {
   default_integration_id: number | null;
   /** Repository, as owner/name, that tasks started in this channel use. Null inherits. */
   default_repository: string | null;
-  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. `ask` and `never` make each person's mode stricter. `auto` applies only to people who never picked a mode. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
+  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. Any other value replaces each person's mode. Only project admins can change it. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
   untagged_question_mode: SlackChannelQuestionModeEnum | null;
   /** Instructions that the agent gets with every task started in this channel. Null when none are set. */
   task_instructions: string | null;
@@ -207,7 +207,7 @@ export interface UpdateSlackAppSettingsChannelRequest {
   default_integration_id: number | null;
   /** Repository as owner/name. Null inherits. */
   default_repository: string | null;
-  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. `ask` and `never` make each person's mode stricter. `auto` applies only to people who never picked a mode. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
+  /** What PostHog does with top-level questions in this channel that do not tag it. Null uses each person's mode. Any other value replaces each person's mode. Only project admins can change it. * `auto` - Answers automatically * `ask` - Asks before answering * `never` - Only answers @-mentions */
   untagged_question_mode: SlackChannelQuestionModeEnum | (string & {}) | null;
   /** Instructions that the agent gets with every task started in this channel, such as where the code lives or how to format answers. They do not override the request or each person's own instructions. Null or blank removes them. */
   task_instructions?: string | null | undefined;

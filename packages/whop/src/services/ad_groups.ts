@@ -114,54 +114,54 @@ export interface CreateAdGroupRequestDeliveryScheduleFridayItem {
   /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
   start: string;
 }
-/** Windows the ad group delivers in on Friday. */
+/** Windows the ad group runs in on Friday. */
 export type CreateAdGroupRequestDeliveryScheduleFridayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleMondayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Monday. */
+/** Windows the ad group runs in on Monday. */
 export type CreateAdGroupRequestDeliveryScheduleMondayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleSaturdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Saturday. */
+/** Windows the ad group runs in on Saturday. */
 export type CreateAdGroupRequestDeliveryScheduleSaturdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleSundayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Sunday. */
+/** Windows the ad group runs in on Sunday. */
 export type CreateAdGroupRequestDeliveryScheduleSundayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleThursdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Thursday. */
+/** Windows the ad group runs in on Thursday. */
 export type CreateAdGroupRequestDeliveryScheduleThursdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleTuesdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Tuesday. */
+/** Windows the ad group runs in on Tuesday. */
 export type CreateAdGroupRequestDeliveryScheduleTuesdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type CreateAdGroupRequestDeliveryScheduleWednesdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Wednesday. */
+/** Windows the ad group runs in on Wednesday. */
 export type CreateAdGroupRequestDeliveryScheduleWednesdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
-/** Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+/** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
 export interface CreateAdGroupRequestDeliverySchedule {
-  /** Windows the ad group delivers in on Friday. */
+  /** Windows the ad group runs in on Friday. */
   friday?: CreateAdGroupRequestDeliveryScheduleFridayList | undefined;
-  /** Windows the ad group delivers in on Monday. */
+  /** Windows the ad group runs in on Monday. */
   monday?: CreateAdGroupRequestDeliveryScheduleMondayList | undefined;
-  /** Windows the ad group delivers in on Saturday. */
+  /** Windows the ad group runs in on Saturday. */
   saturday?: CreateAdGroupRequestDeliveryScheduleSaturdayList | undefined;
-  /** Windows the ad group delivers in on Sunday. */
+  /** Windows the ad group runs in on Sunday. */
   sunday?: CreateAdGroupRequestDeliveryScheduleSundayList | undefined;
-  /** Windows the ad group delivers in on Thursday. */
+  /** Windows the ad group runs in on Thursday. */
   thursday?: CreateAdGroupRequestDeliveryScheduleThursdayList | undefined;
-  /** Windows the ad group delivers in on Tuesday. */
+  /** Windows the ad group runs in on Tuesday. */
   tuesday?: CreateAdGroupRequestDeliveryScheduleTuesdayList | undefined;
-  /** Windows the ad group delivers in on Wednesday. */
+  /** Windows the ad group runs in on Wednesday. */
   wednesday?: CreateAdGroupRequestDeliveryScheduleWednesdayList | undefined;
 }
 /** Gender to target. */
@@ -214,7 +214,7 @@ export type CreateAdGroupRequestKeywordsList = Array<CreateAdGroupRequestKeyword
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type CreateAdGroupRequestLanguagesList = Array<string>;
 /** The object that shows the ad group's ads. Required in a `physical` campaign. */
-export type CreateAdGroupRequestMedium = "blimp" | "billboard";
+export type CreateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 export interface AdGroupGeoLocationsBodyCitiesItem {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -295,7 +295,7 @@ export interface CreateAdGroupRequest {
   /** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
   budget_type?: CreateAdGroupRequestBudgetType | (string & {}) | undefined;
   conversion_event?: ConversionEvent | null | undefined;
-  /** Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+  /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
   delivery_schedule?: CreateAdGroupRequestDeliverySchedule | null | undefined;
   /** Age, gender, and automatic-audience targeting. */
   demographics?: AdGroupDemographicsBody | undefined;
@@ -337,7 +337,7 @@ export type AdGroupBidType = "minimum_cost" | "average_target" | "maximum_target
 /** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). A `lifetime` ad group also needs `ends_at`, at least 24 hours after it starts. */
 export type AdGroupBudgetType = "daily" | "lifetime";
 export interface AdGroupDeliveryWindow {
-  /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`; a window past midnight is split across two days. */
+  /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. A window past midnight is split across two days. */
   end: string;
   /** When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`. */
   start: string;
@@ -369,6 +369,7 @@ export type AdGroupDeliveryStatus =
   | "issues"
   | "scheduled"
   | "completed"
+  | "off_schedule"
   | "learning"
   | "active";
 /** Gender targeted. */
@@ -439,7 +440,7 @@ export interface AdGroupLearningProgress {
   progress_percent: number;
 }
 /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
-export type AdGroupMedium = "blimp" | "billboard";
+export type AdGroupMedium = "billboard" | "screen" | "poster" | "bus" | "truck" | "blimp";
 export interface AdGroupCity {
   /** The city's key: its US state or country, then its name, such as `US-TX:Austin`. An older ad group can hold a numeric key, which stays valid. */
   key: string;
@@ -561,7 +562,7 @@ export interface AdGroup {
   custom_event_counts: unknown;
   /** Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0. */
   custom_event_values: unknown;
-  /** Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+  /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour. */
   delivery_schedule: AdGroupDeliverySchedule | null;
   /** Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
   delivery_status: AdGroupDeliveryStatus;
@@ -592,6 +593,8 @@ export interface AdGroup {
   link_clicks: number;
   /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
   medium: AdGroupMedium | null;
+  /** When the ad group next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the ad group. `null` when it has no schedule. */
+  next_schedule_change_at: string | null;
   /** USD value of pixel-attributed purchases. */
   purchase_value: number;
   /** Whop pixel-attributed purchases, last-click. */
@@ -759,54 +762,54 @@ export type UpdateAdGroupRequestBidType = "minimum_cost" | "average_target" | "m
 export type UpdateAdGroupRequestBudgetType = "daily" | "lifetime";
 export type UpdateAdGroupRequestDeliveryScheduleFridayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Friday. */
+/** Windows the ad group runs in on Friday. */
 export type UpdateAdGroupRequestDeliveryScheduleFridayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleMondayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Monday. */
+/** Windows the ad group runs in on Monday. */
 export type UpdateAdGroupRequestDeliveryScheduleMondayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleSaturdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Saturday. */
+/** Windows the ad group runs in on Saturday. */
 export type UpdateAdGroupRequestDeliveryScheduleSaturdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleSundayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Sunday. */
+/** Windows the ad group runs in on Sunday. */
 export type UpdateAdGroupRequestDeliveryScheduleSundayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleThursdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Thursday. */
+/** Windows the ad group runs in on Thursday. */
 export type UpdateAdGroupRequestDeliveryScheduleThursdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleTuesdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Tuesday. */
+/** Windows the ad group runs in on Tuesday. */
 export type UpdateAdGroupRequestDeliveryScheduleTuesdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
 export type UpdateAdGroupRequestDeliveryScheduleWednesdayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
-/** Windows the ad group delivers in on Wednesday. */
+/** Windows the ad group runs in on Wednesday. */
 export type UpdateAdGroupRequestDeliveryScheduleWednesdayList =
   Array<CreateAdGroupRequestDeliveryScheduleFridayItem>;
-/** Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+/** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
 export interface UpdateAdGroupRequestDeliverySchedule {
-  /** Windows the ad group delivers in on Friday. */
+  /** Windows the ad group runs in on Friday. */
   friday?: UpdateAdGroupRequestDeliveryScheduleFridayList | undefined;
-  /** Windows the ad group delivers in on Monday. */
+  /** Windows the ad group runs in on Monday. */
   monday?: UpdateAdGroupRequestDeliveryScheduleMondayList | undefined;
-  /** Windows the ad group delivers in on Saturday. */
+  /** Windows the ad group runs in on Saturday. */
   saturday?: UpdateAdGroupRequestDeliveryScheduleSaturdayList | undefined;
-  /** Windows the ad group delivers in on Sunday. */
+  /** Windows the ad group runs in on Sunday. */
   sunday?: UpdateAdGroupRequestDeliveryScheduleSundayList | undefined;
-  /** Windows the ad group delivers in on Thursday. */
+  /** Windows the ad group runs in on Thursday. */
   thursday?: UpdateAdGroupRequestDeliveryScheduleThursdayList | undefined;
-  /** Windows the ad group delivers in on Tuesday. */
+  /** Windows the ad group runs in on Tuesday. */
   tuesday?: UpdateAdGroupRequestDeliveryScheduleTuesdayList | undefined;
-  /** Windows the ad group delivers in on Wednesday. */
+  /** Windows the ad group runs in on Wednesday. */
   wednesday?: UpdateAdGroupRequestDeliveryScheduleWednesdayList | undefined;
 }
 /** How closely a search has to match: `broad` also reaches related searches, `phrase` needs the meaning of the phrase, and `exact` needs the same meaning as the term. Defaults to `broad`. */
@@ -824,7 +827,7 @@ export type UpdateAdGroupRequestKeywordsList = Array<UpdateAdGroupRequestKeyword
 /** Languages to target, as ISO 639 codes such as `en` or `es`. Empty or omitted targets all languages. */
 export type UpdateAdGroupRequestLanguagesList = Array<string>;
 /** The object that shows the ad group's ads. Required in a `physical` campaign. */
-export type UpdateAdGroupRequestMedium = "blimp" | "billboard";
+export type UpdateAdGroupRequestMedium = "billboard" | "screen" | "poster" | "bus" | "truck";
 /** Initial status (default: `active`). */
 export type UpdateAdGroupRequestStatus = "active" | "paused";
 export interface UpdateAdGroupRequest {
@@ -841,7 +844,7 @@ export interface UpdateAdGroupRequest {
   /** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
   budget_type?: UpdateAdGroupRequestBudgetType | (string & {}) | undefined;
   conversion_event?: ConversionEvent | null | undefined;
-  /** Hours the ad group delivers in each week, keyed by day. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't deliver. The schedule is replaced as a whole. `null` delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it. */
+  /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
   delivery_schedule?: UpdateAdGroupRequestDeliverySchedule | null | undefined;
   /** Age, gender, and automatic-audience targeting. */
   demographics?: AdGroupDemographicsBody | undefined;
@@ -980,7 +983,7 @@ export const listAdGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseAdGroupError = Conflict | WhopOpError;
-/** Pause an Ad Group Pauses delivery of an ad group. */
+/** Pause an Ad Group Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused. */
 export const pauseAdGroup: API.OperationMethod<
   PauseAdGroupRequest,
   AdGroup,
@@ -998,7 +1001,7 @@ export const pauseAdGroup: API.OperationMethod<
 }));
 
 export type UnpauseAdGroupError = Conflict | WhopOpError;
-/** Unpause an Ad Group Resumes delivery of a paused ad group. */
+/** Unpause an Ad Group Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAdGroup: API.OperationMethod<
   UnpauseAdGroupRequest,
   AdGroup,
@@ -1369,6 +1372,7 @@ function __c4(j: number): any {
           learning_progress: S.NullOr(__S(145, __c4, 17)),
           link_clicks: S.Number,
           medium: S.NullOr(S.String),
+          next_schedule_change_at: S.NullOr(S.String),
           purchase_value: S.Number,
           purchases: S.Number,
           reach: S.Number,

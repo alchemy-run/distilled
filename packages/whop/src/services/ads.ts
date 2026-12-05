@@ -201,6 +201,7 @@ export type AdDeliveryStatus =
   | "revise_content"
   | "issues"
   | "scheduled"
+  | "off_schedule"
   | "learning"
   | "active";
 export interface AdText {
@@ -800,7 +801,7 @@ export const createAd: API.OperationMethod<CreateAdRequest, Ad, CreateAdError, W
   }));
 
 export type CreateAdStatsError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Create ad stats Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started; they replace what the ad held for that hour, and its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid exactly as sent, with no markup added, so send it with the runner's markup already applied. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404. */
+/** Create ad stats Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404. */
 export const createAdStats: API.OperationMethod<
   CreateAdStatsRequest,
   AdStat,
@@ -898,7 +899,7 @@ export const listAds: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseAdError = Conflict | WhopOpError;
-/** Pause an Ad Pauses an active ad. */
+/** Pause an Ad Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused. */
 export const pauseAd: API.OperationMethod<PauseAdRequest, Ad, PauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(32, __c2, 0) as any as S.Schema<PauseAdRequest>,
@@ -930,7 +931,7 @@ export const reportAdIssues: API.OperationMethod<
 }));
 
 export type UnpauseAdError = Conflict | WhopOpError;
-/** Unpause an Ad Resumes a paused ad. */
+/** Unpause an Ad Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAd: API.OperationMethod<UnpauseAdRequest, Ad, UnpauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(64, __c4, 0) as any as S.Schema<UnpauseAdRequest>,

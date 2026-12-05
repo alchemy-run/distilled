@@ -424,7 +424,7 @@ export interface ExternalAccountWithVerification {
   label?: string | null | undefined;
   /** Unix timestamp of creation */
   created_at: number;
-  /** Unix timestamp of creation */
+  /** Unix timestamp of last update. */
   updated_at: number;
   verification: ExternalAccountWithVerificationVerification | null;
   [key: string]: unknown;
@@ -641,6 +641,8 @@ export interface User {
   legal_accepted_at: number | null;
   /** When set to `true`, the user will bypass Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. It is the account you give App Store and Google Play reviewers. */
+  app_review_account?: boolean | undefined;
   /** All loaded directory links. Omitted when links were not loaded; an empty array means the user has no directory links. */
   directories?: UserDirectoriesList | undefined;
   /** The most recently updated directory link. Use directories for all links. */
@@ -1005,6 +1007,8 @@ export interface CreateInstanceUserRequest {
   created_at?: string | null | undefined;
   /** When set to `true`, the user bypasses Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | null | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | null | undefined;
   /** When set to `true`, the user is created already banned and cannot sign in. Requires the same plan support as the ban user endpoint. */
   banned?: boolean | null | undefined;
   /** When set to `true`, the user is created already locked. Requires the user lockout feature to be enabled on the instance. */
@@ -1494,6 +1498,12 @@ export interface PlatformOAuthApplicationSettings {
   aud_claim_refresh_backfill_enabled: boolean;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required: boolean;
+  /** Seconds after a refresh during which the refresh token it replaced is accepted once more, so a client that never received the response can retry. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 means refresh tokens are strictly single use. */
+  refresh_token_rotation_grace_period: number;
+  /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
+  revoke_oauth_grants_on_session_end: boolean;
+  /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
+  revoke_oauth_grants_on_password_change: boolean;
   /** Whether the instance advertises and admits Client ID Metadata Document clients. Unknown CIMD clients are refused while this is false. */
   client_id_metadata_documents_advertised: boolean;
   /** When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain admitted. */
@@ -2002,7 +2012,9 @@ export interface Organizations {
   /** Total number of organizations */
   total_count: number;
 }
+export type ListInstanceUsersRequestMetadataList = Array<string>;
 export type ListInstanceUsersRequestPagination = "offset" | "cursor";
+export type ListInstanceUsersRequestRemainingCount = "100" | "1000" | "10000" | "exact";
 export interface ListInstanceUsersRequest {
   /** Application ID. */
   applicationID: string;
@@ -2010,16 +2022,22 @@ export interface ListInstanceUsersRequest {
   envOrInsID: string;
   /** A search query to filter users. Searches across email addresses, phone numbers, usernames, web3 wallets, user IDs, first names, and last names. */
   query?: string | undefined;
+  /** Returns users matching every one of the given metadata filters. Repeat it once per filter; each value is a JSON object with these fields: - `scope` (required): `public`, `private` or `unsafe`, the metadata to match against. - `key` (required): a dot-separated path into the metadata, e.g. `settings.theme`. Escape a literal dot in a key as `\.`. - `match` (required): `exists` matches users holding the key, whether it holds a value or nested keys. `equals` matches the whole value, case-insensitively. - `value`: required for `equals`; not allowed for `exists`. - `negate`: `true` returns the users the filter does not match instead. Other fields are rejected. Requires user search to be enabled on the instance; otherwise the request is refused with a 403. Without `pagination=cursor`, `offset` plus `limit` cannot exceed 1000. Results are eventually consistent. A user created, updated or deleted a short time ago may not yet be reflected in which users are returned, in their order, or in `total_count`. To read a user right after writing it, fetch it by ID. */
+  metadata?: ListInstanceUsersRequestMetadataList | undefined;
   /** Field to order results by. Prefix with `+` for ascending or `-` for descending order. Valid fields: `created_at`, `updated_at`, `last_sign_in_at`, `last_active_at`, `email_address`, `first_name`, `last_name`, `username`, `phone_number`, `web3_wallet`. */
   order_by?: string | undefined;
   /** Number of results to return per page (1-500, default 10). */
   limit?: number | undefined;
   /** Number of results to skip for pagination. */
   offset?: number | undefined;
-  /** How to paginate the results. `offset`, the default when omitted, pages with `limit` and `offset` and returns `data` and `total_count`. `cursor` pages by cursor: pass the previous response's `cursor.starting_after` back as `starting_after`, and stop when `cursor.has_next_page` is `false`. The response is `data` and `cursor`, with no `total_count`. A cursor page costs the same no matter how far into the list it sits, while a large `offset` has to walk and discard every row before it, so use `cursor` to walk more than a few pages. */
+  /** How to paginate the results. `offset`, the default when omitted, pages with `limit` and `offset` and returns `data` and `total_count`. `cursor` pages by cursor, with any `order_by` and any filter. The response is `data` and `cursor`, with no `total_count`. Pass the response's `cursor.starting_after` back as `starting_after` for the next page, or its `cursor.ending_before` back as `ending_before` for the previous one, keeping every other parameter identical. Stop when `cursor.has_next_page` is `false`. A cursor page costs the same no matter how far into the list it sits, while a large `offset` has to walk and discard every row before it, so use `cursor` to walk more than a few pages. Results in this mode are eventually consistent. A user created, updated or deleted a short time ago may not yet be reflected in which users are returned, in their order, or in any count. To read a user right after writing it, fetch it by ID. Requires user search to be enabled on the instance; otherwise the request is refused with a 403. */
   pagination?: ListInstanceUsersRequestPagination | (string & {}) | undefined;
-  /** With `pagination=cursor`, the `cursor.starting_after` of the previous page. Returns the users that follow it. Omit it for the first page. Rejected with a 422 without `pagination=cursor`. **Cursor pagination requires ordering by `created_at`**: `order_by` omitted, or set to `created_at`, `+created_at` or `-created_at`. Any other `order_by` value is rejected with a 422, because the other orderings sort by a value that is neither unique per user nor immutable, so a cursor over them would skip or repeat users. A non-zero `offset` is also rejected. Keep every other parameter identical across requests. */
+  /** With `pagination=cursor`, the `cursor.starting_after` of the previous page. Returns the users that follow it. Omit it for the first page. Rejected with a 422 without `pagination=cursor`. The cursor is an opaque value, not a user ID. A user ID, or a cursor from a different `order_by`, is rejected with a 422, as is a non-zero `offset`. */
   starting_after?: string | undefined;
+  /** With `pagination=cursor`, the `cursor.ending_before` of a previous response. Returns the page before it, in the same order. Cannot be combined with `starting_after`, and a cursor from a different `order_by` is rejected with a 422. A previous page can hold fewer than `limit` users even when more precede it. */
+  ending_before?: string | undefined;
+  /** With `pagination=cursor`, also counts the users from the start of this page onward, this page included. On the first page that is every user the request matches. A number counts up to that many. The response's `cursor` then carries one of two fields: `remaining_count_exact` when there are fewer users than the number given, and otherwise `remaining_count_at_least`, set to that number. Larger numbers make the request slower. `exact` counts them all, with no ceiling, and the `cursor` carries `remaining_count_exact`. The count takes longer the more users match, and a request whose count does not finish in time is rejected with a 422 `users_exact_count_timed_out`; retry it with a number, or without this parameter. The count is computed separately from the page and is subject to the same delay. Treat it as a close estimate: it can differ slightly from the number of users that paging through the results returns. */
+  remaining_count?: ListInstanceUsersRequestRemainingCount | (string & {}) | undefined;
 }
 /** The list of users. */
 export type PlatformListInstanceUsersResponseDataList = Array<User>;
@@ -2036,10 +2054,14 @@ export type PlatformListInstanceUsersCursorResponseDataList = Array<User>;
 export interface PlatformListInstanceUsersCursorResponseCursor {
   /** Cursor to fetch the next page of results. Pass it back as `starting_after` on the next request. `null` on the last page. */
   starting_after: string | null;
-  /** Always `null`; this list pages forward only. */
+  /** Cursor to fetch the previous page of results. Pass it back as `ending_before` on the next request. `null` on the first page. */
   ending_before: string | null;
   /** Whether more results can be fetched using the `starting_after` cursor. */
   has_next_page: boolean;
+  /** The number of users from the start of this page onward, this page included. Present when `remaining_count` was `exact`, or was a number and there are fewer users than it. */
+  remaining_count_exact?: number | undefined;
+  /** A lower bound on the number of users from the start of this page onward, this page included. Present when `remaining_count` was a number and the count stopped at it. */
+  remaining_count_at_least?: number | undefined;
 }
 /** A page of users for an application instance, returned with `pagination=cursor`. */
 export interface PlatformListInstanceUsersCursorResponse {
@@ -2312,6 +2334,8 @@ export interface UpdateInstanceUserRequest {
   locale?: string | undefined;
   /** Whether to bypass client trust checks for this user. */
   bypass_client_trust?: boolean | undefined;
+  /** Whether the user is the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a user who already has a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | undefined;
 }
 export interface UpdateJWTTemplateRequest {
   /** Application ID. */
@@ -2371,6 +2395,12 @@ export interface UpdateOAuthApplicationSettingsRequest {
   aud_claim_refresh_backfill_enabled?: boolean | null | undefined;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required?: boolean | null | undefined;
+  /** Seconds after a refresh during which the refresh token it replaced is accepted once more, so a client that never received the response can retry. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. */
+  refresh_token_rotation_grace_period?: number | undefined;
+  /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
+  revoke_oauth_grants_on_session_end?: boolean | null | undefined;
+  /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
+  revoke_oauth_grants_on_password_change?: boolean | null | undefined;
   /** Whether the instance advertises and admits Client ID Metadata Document clients. */
   client_id_metadata_documents_advertised?: boolean | null | undefined;
   /** When true, new unknown CIMD clients are rejected. */
@@ -3508,7 +3538,7 @@ export type ListInstanceUsersError =
   | UnprocessableEntity
   | ResourceNotFound
   | ClerkOpError;
-/** List instance users List all users for an application instance. The `envOrInsID` parameter can be either an environment type (e.g., "development", "production") or an instance ID. Use the `query` parameter to filter users by searching across email addresses, phone numbers, usernames, web3 wallets, user IDs, first names, and last names. Use the `order_by` parameter to sort the results. Prefix with `+` for ascending or `-` for descending order. Valid fields: `created_at`, `updated_at`, `last_sign_in_at`, `last_active_at`, `email_address`, `first_name`, `last_name`, `username`, `phone_number`, `web3_wallet`. Default is `-created_at` (most recent first). To walk more than a few pages, use `pagination=cursor` rather than `offset`: a large `offset` gets progressively slower and eventually times out. Cursor pagination requires the `created_at` ordering, which is the default. Requires the `users:read` scope. */
+/** List instance users List all users for an application instance. The `envOrInsID` parameter can be either an environment type (e.g., "development", "production") or an instance ID. Use the `query` parameter to filter users by searching across email addresses, phone numbers, usernames, web3 wallets, user IDs, first names, and last names. Use the `order_by` parameter to sort the results. Prefix with `+` for ascending or `-` for descending order. Valid fields: `created_at`, `updated_at`, `last_sign_in_at`, `last_active_at`, `email_address`, `first_name`, `last_name`, `username`, `phone_number`, `web3_wallet`. Default is `-created_at` (most recent first). To walk more than a few pages, use `pagination=cursor` rather than `offset`: a large `offset` gets progressively slower and eventually times out. Cursor pagination works with any `order_by` and any filter, and requires user search to be enabled on the instance. Requires the `users:read` scope. */
 export const listInstanceUsers: API.OperationMethod<
   ListInstanceUsersRequest,
   ListInstanceUsersResponse,
@@ -3895,7 +3925,7 @@ export type UpdateInstanceUserError =
   | UnprocessableEntity
   | ResourceNotFound
   | ClerkOpError;
-/** Update an instance user Updates identity and client trust settings using Backend API validation and user.updated events. Only first_name, last_name, username, external_id, locale, timezone and bypass_client_trust are accepted. Null clears nullable name, username, external ID and timezone fields. Omitted fields are unchanged. Passwords, password digests, TOTP secrets, backup codes, metadata and all other fields are rejected. The envOrInsID selector accepts an environment type or instance ID. Pending-deletion applications and deleted instances cannot be updated. Requires the `users:manage` scope. */
+/** Update an instance user Updates identity and client trust settings using Backend API validation and user.updated events. Only first_name, last_name, username, external_id, locale, timezone, bypass_client_trust and app_review_account are accepted. Null clears nullable name, username, external ID and timezone fields. Omitted fields are unchanged. Passwords, password digests, TOTP secrets, backup codes, metadata and all other fields are rejected. The envOrInsID selector accepts an environment type or instance ID. Pending-deletion applications and deleted instances cannot be updated. Requires the `users:manage` scope. */
 export const updateInstanceUser: API.OperationMethod<
   UpdateInstanceUserRequest,
   User,
@@ -4375,6 +4405,7 @@ function __c12(j: number): any {
           create_organizations_limit: S.optional(S.NullOr(S.Number)),
           created_at: S.optional(S.NullOr(S.String)),
           bypass_client_trust: S.optional(S.NullOr(S.Boolean)),
+          app_review_account: S.optional(S.NullOr(S.Boolean)),
           banned: S.optional(S.NullOr(S.Boolean)),
           locked: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
@@ -5122,6 +5153,9 @@ function __c49(j: number): any {
           aud_claim_enabled: S.Boolean,
           aud_claim_refresh_backfill_enabled: S.Boolean,
           pkce_required: S.Boolean,
+          refresh_token_rotation_grace_period: S.Number,
+          revoke_oauth_grants_on_session_end: S.Boolean,
+          revoke_oauth_grants_on_password_change: S.Boolean,
           client_id_metadata_documents_advertised: S.Boolean,
           client_id_metadata_documents_only_allow_pre_registered_clients: S.Boolean,
           client_id_metadata_documents_block_implicitly_allowed_clients: S.Boolean,
@@ -5577,11 +5611,14 @@ function __c64(j: number): any {
           applicationID: S.String.pipe(T.Label()),
           envOrInsID: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
+          metadata: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           pagination: S.optional(S.String.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          remaining_count: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6256,6 +6293,7 @@ function __c84(j: number): any {
           last_active_at: S.NullOr(S.Number),
           legal_accepted_at: S.NullOr(S.Number),
           bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
           directories: S.optional(__S(2709, __c84, 21)),
           directory: S.optional(__S(2708, __c84, 20)),
           scim: S.optional(S.NullOr(__S(2708, __c84, 20))),
@@ -6309,6 +6347,7 @@ function __c87(j: number): any {
           timezone: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.String),
           bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6377,6 +6416,9 @@ function __c90(j: number): any {
           aud_claim_enabled: S.optional(S.NullOr(S.Boolean)),
           aud_claim_refresh_backfill_enabled: S.optional(S.NullOr(S.Boolean)),
           pkce_required: S.optional(S.NullOr(S.Boolean)),
+          refresh_token_rotation_grace_period: S.optional(S.Number),
+          revoke_oauth_grants_on_session_end: S.optional(S.NullOr(S.Boolean)),
+          revoke_oauth_grants_on_password_change: S.optional(S.NullOr(S.Boolean)),
           client_id_metadata_documents_advertised: S.optional(S.NullOr(S.Boolean)),
           client_id_metadata_documents_only_allow_pre_registered_clients: S.optional(
             S.NullOr(S.Boolean),

@@ -623,6 +623,7 @@ export type WebhookEventType =
   | "PIX Expiration"
   | "Payment Authorized"
   | "Payment Expiration"
+  | "Payment Reversed"
   | "Settled"
   | "Wire Initiated"
   | "USDC Payment Received"

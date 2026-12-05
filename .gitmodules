@@ -388,11 +388,6 @@
 	url = https://github.com/distilled-mirror/spec-mirror-growthbook.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/google-workspace/specs/spec-mirror-google-workspace"]
-	path = packages/google-workspace/specs/spec-mirror-google-workspace
-	url = https://github.com/distilled-mirror/spec-mirror-google-workspace.git
-	ignore = dirty
-	shallow = true
 [submodule "packages/forgejo/specs/spec-mirror-forgejo"]
 	path = packages/forgejo/specs/spec-mirror-forgejo
 	url = https://github.com/distilled-mirror/spec-mirror-forgejo.git
@@ -696,5 +691,60 @@ shallow = true
 [submodule "packages/n8n/specs/spec-mirror-n8n"]
 	path = packages/n8n/specs/spec-mirror-n8n
 	url = https://github.com/distilled-mirror/spec-mirror-n8n.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/verified/specs/spec-mirror-verified"]
+	path = packages/verified/specs/spec-mirror-verified
+	url = https://github.com/distilled-mirror/spec-mirror-verified.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/viber/specs/spec-mirror-viber"]
+	path = packages/viber/specs/spec-mirror-viber
+	url = https://github.com/distilled-mirror/spec-mirror-viber.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/snapchat/specs/spec-mirror-snapchat"]
+	path = packages/snapchat/specs/spec-mirror-snapchat
+	url = https://github.com/distilled-mirror/spec-mirror-snapchat.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/mastodon/specs/spec-mirror-mastodon"]
+	path = packages/mastodon/specs/spec-mirror-mastodon
+	url = https://github.com/distilled-mirror/spec-mirror-mastodon.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/limrun/specs/spec-mirror-limrun"]
+	path = packages/limrun/specs/spec-mirror-limrun
+	url = https://github.com/distilled-mirror/spec-mirror-limrun.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/executor/specs/spec-mirror-executor"]
+	path = packages/executor/specs/spec-mirror-executor
+	url = https://github.com/distilled-mirror/spec-mirror-executor.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/clawhub/specs/spec-mirror-clawhub"]
+	path = packages/clawhub/specs/spec-mirror-clawhub
+	url = https://github.com/distilled-mirror/spec-mirror-clawhub.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/shotstack/specs/spec-mirror-shotstack"]
+	path = packages/shotstack/specs/spec-mirror-shotstack
+	url = https://github.com/distilled-mirror/spec-mirror-shotstack.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/dev-to/specs/spec-mirror-dev-to"]
+	path = packages/dev-to/specs/spec-mirror-dev-to
+	url = https://github.com/distilled-mirror/spec-mirror-dev-to.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/reddit-ads/specs/spec-mirror-reddit-ads"]
+	path = packages/reddit-ads/specs/spec-mirror-reddit-ads
+	url = https://github.com/distilled-mirror/spec-mirror-reddit-ads.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/hashnode/specs/spec-mirror-hashnode"]
+	path = packages/hashnode/specs/spec-mirror-hashnode
+	url = https://github.com/distilled-mirror/spec-mirror-hashnode.git
 	ignore = dirty
 	shallow = true

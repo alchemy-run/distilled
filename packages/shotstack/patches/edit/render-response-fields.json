@@ -1,0 +1,25 @@
+{
+  "description": "GET /render/{id} (getRender) returns `billable` and `totalRenderTime` inside `response` once a render completes: a live call on 2026-12-04 returned `\"duration\": 1, \"billable\": 1, \"renderTime\": 209.11, \"totalRenderTime\": 2210` for a completed sandbox render, neither of which is declared on RenderResponseData.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.edit#RenderResponseData/members/billable",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The billable duration of the rendered asset in seconds."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.shotstack.edit#RenderResponseData/members/totalRenderTime",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": {
+          "smithy.api#documentation": "The total time taken from queueing to completion in milliseconds."
+        }
+      }
+    }
+  ]
+}

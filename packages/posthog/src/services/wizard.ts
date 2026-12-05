@@ -89,6 +89,129 @@ export class NotFound
   declare readonly body?: WizardRunError | string;
 }
 
+export interface WizardScanSignal {
+  /** Where the wizard found the tool, such as `npm`, `pypi`, `env_key` or `script_host`. */
+  source: string;
+  /** The package name, `.env` key name or script host that matched. Never a `.env` value. */
+  name: string;
+  /** Path of the file the signal came from, relative to the scanned directory. */
+  file?: string | null | undefined;
+}
+/** The signals that matched this tool. */
+export type WizardScanToolSignalsList = Array<WizardScanSignal>;
+export interface WizardScanTool {
+  /** The tool's kind in the wizard tool catalog, such as `Stripe` or `Amplitude`. */
+  kind: string;
+  /** The signals that matched this tool. */
+  signals: WizardScanToolSignalsList;
+  /** Path of the app that uses the tool, from the workspace root. `.` is that root. */
+  app?: string | null | undefined;
+}
+/** Every tool the scan found. An empty list is a scan that found nothing. */
+export type CreateWizardDiscoveryRequestToolsList = Array<WizardScanTool>;
+/** * `monorepo` - monorepo * `single` - single */
+export type WizardRepoTypeEnum = "monorepo" | "single";
+/** The settled value of each trait, an attribute of the app such as `framework`, keyed by trait name. */
+export type WizardDiscoveredAppTraitsMap = { [key: string]: unknown | undefined };
+/** * `static` - static * `decisions` - decisions * `agentic` - agentic * `person` - person */
+export type WizardAppTraitSourceEnum = "static" | "decisions" | "agentic" | "person";
+export interface WizardAppTraitSourceAnswer {
+  /** The trait source: static rules, the Decisions model, an agent, or a person. * `static` - static * `decisions` - decisions * `agentic` - agentic * `person` - person */
+  source: WizardAppTraitSourceEnum | (string & {});
+  /** The value this source gave the trait. */
+  value: unknown;
+  /** How sure a model source is of its answer, from 0 to 1. Null for the other sources. */
+  confidence?: number | null | undefined;
+}
+export type WizardDiscoveredAppSourcesValueList = Array<WizardAppTraitSourceAnswer>;
+/** The value each trait source gave, keyed by trait name. */
+export type WizardDiscoveredAppSourcesMap = {
+  [key: string]: WizardDiscoveredAppSourcesValueList | undefined;
+};
+/** Names of the traits whose sources disagree. */
+export type WizardDiscoveredAppUnsettledList = Array<string>;
+export interface WizardDiscoveredApp {
+  /** Path of the app from the repository root, such as `apps/web`. `.` is that root. */
+  path: string;
+  /** The settled value of each trait, an attribute of the app such as `framework`, keyed by trait name. */
+  traits: WizardDiscoveredAppTraitsMap;
+  /** The value each trait source gave, keyed by trait name. */
+  sources: WizardDiscoveredAppSourcesMap;
+  /** Names of the traits whose sources disagree. */
+  unsettled: WizardDiscoveredAppUnsettledList;
+}
+/** The apps the setup agent found, with their traits. */
+export type WizardAppDiscoveryAppsList = Array<WizardDiscoveredApp>;
+export interface WizardAppOption {
+  /** Path of the app from the repository root, such as `apps/web`. `.` is that root. */
+  path: string;
+  /** The framework the setup agent detected in the app, such as `nextjs`. Null when it found none. */
+  framework?: string | null | undefined;
+  /** Display name of the framework, such as `Next.js`. */
+  framework_name?: string | null | undefined;
+  /** Whether the program can run in this app. */
+  eligible: boolean;
+  /** Why the program cannot run in this app, such as `has-posthog` or `library`. Null for an eligible app. */
+  exclusion_reason?: string | null | undefined;
+  /** Whether a source named this app the repository's main app. */
+  is_main_app: boolean;
+}
+/** The options: each app as this program sees it, eligible or not. */
+export type WizardAppDiscoverySelectionAppsList = Array<WizardAppOption>;
+/** * `person` - person * `caller` - caller * `default` - default */
+export type WizardAppPickedByEnum = "person" | "caller" | "default";
+export interface WizardAppDiscoverySelection {
+  /** The program whose app selection this is, such as `posthog-integration`. */
+  program_id: string;
+  /** The options: each app as this program sees it, eligible or not. */
+  apps: WizardAppDiscoverySelectionAppsList;
+  /** Path of the app the run takes when nobody picks another. */
+  default_app: string;
+  /** Path of the app the run works in. */
+  selected_app: string;
+  /** Who picked the app: `person` in the terminal, `caller` with a flag, or `default` when nobody picked. * `person` - person * `caller` - caller * `default` - default */
+  picked_by: WizardAppPickedByEnum | (string & {});
+}
+export interface WizardAppDiscovery {
+  /** Whether the repository holds several apps or one. * `monorepo` - monorepo * `single` - single */
+  repo_type: WizardRepoTypeEnum | (string & {});
+  /** The workspace tool of a monorepo, such as `turbo` or `pnpm`. Null when there is none. */
+  workspace_tool?: string | null | undefined;
+  /** False when the setup agent could not look at the whole repository, so apps can be missing. */
+  complete: boolean;
+  /** How many apps the setup agent found. This can be more than the number of apps listed. */
+  app_count: number;
+  /** The apps the setup agent found, with their traits. */
+  apps: WizardAppDiscoveryAppsList;
+  /** The selection: the options, the default and the app picked. Null for a program that picks no app. */
+  selection?: WizardAppDiscoverySelection | null | undefined;
+}
+export interface CreateWizardDiscoveryRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The wizard run that made the scan. */
+  session_id: string;
+  /** The wizard program that scanned, such as `posthog-integration` or `warehouse-source`. */
+  program: string;
+  /** Version of the wizard that made the scan. */
+  wizard_version: string;
+  /** sha256 hex digest that identifies the scanned repository without naming it. */
+  workspace_fingerprint: string;
+  /** When the wizard scanned the codebase. */
+  scanned_at: string;
+  /** Every tool the scan found. An empty list is a scan that found nothing. */
+  tools: CreateWizardDiscoveryRequestToolsList;
+  /** False when the scan could not read the whole workspace. Tools it did not find are then kept. */
+  complete?: boolean | undefined;
+  /** The apps the scan found, their traits, and the app the run works in. */
+  discovery?: WizardAppDiscovery | null | undefined;
+}
+export interface WizardScanResult {
+  /** ID of the stored scan. */
+  id: string;
+  /** False when this session had already reported its scan, so nothing changed. */
+  created: boolean;
+}
 export interface CreateWizardInstallRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -174,13 +297,54 @@ export interface WizardProgram {
   /** Environments where the program can run. */
   supported_environments: WizardProgramSupportedEnvironmentsList;
 }
-/** * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
+/** * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `selecting_app` - selecting_app * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
 export type WizardRunStageEnum =
   | "dispatching"
   | "provisioning"
   | "preparing_workspace"
+  | "selecting_app"
   | "executing_wizard"
   | "creating_artifacts";
+export interface WizardRunAppOption {
+  /** Path of the app from the repository root, such as `apps/web`. `.` is that root. */
+  path: string;
+  /** Framework the setup agent detected, or null. */
+  framework: string | null;
+  /** Display name of that framework, or null. */
+  framework_name: string | null;
+  /** Whether the program can run in this app. */
+  eligible: boolean;
+  /** Whether a person can pick this app although the program is not known to run in it. */
+  pickable: boolean;
+  /** Why the app is not eligible, as a code. Null when eligible. */
+  exclusion_reason: string | null;
+  /** Why the app is not eligible, in words. Null when eligible. */
+  exclusion_label: string | null;
+  /** Whether the setup agent ranked this app as the main app. */
+  is_main_app: boolean;
+  /** Whether the run started in this app. For a cloud run it is the repository root. */
+  is_run_app: boolean;
+}
+/** The options: each app the setup agent found, as this program sees it. At most 25. */
+export type WizardRunAppSelectionAppsList = Array<WizardRunAppOption>;
+export interface WizardRunAppSelection {
+  /** Program the options were worked out for. */
+  program_id: string;
+  /** The options: each app the setup agent found, as this program sees it. At most 25. */
+  apps: WizardRunAppSelectionAppsList;
+  /** App the run takes when nobody picks one. */
+  default_app: string | null;
+  /** App the run works in. Null until that is settled. */
+  selected_app: string | null;
+  /** Who picked the app: `person` in PostHog, or `default` when nobody picked. A cloud run never records `caller`. * `person` - person * `caller` - caller * `default` - default */
+  picked_by: WizardAppPickedByEnum | null;
+  /** When the run stops waiting for a pick. Null when the run is not waiting. */
+  expires_at: string | null;
+  /** Why the run has nothing to set up, as a code. Null when the run has an app. */
+  nothing_to_set_up_reason: string | null;
+  /** Why the run has nothing to set up, in words. Null when the run has an app. */
+  nothing_to_set_up_message: string | null;
+}
 export interface WizardRun {
   /** Unique ID of the Wizard run. */
   id: string;
@@ -202,7 +366,7 @@ export interface WizardRun {
   error_code: string | null;
   /** Safe failure explanation, or null if the run has not failed. */
   error_message: string | null;
-  /** Current cloud worker stage, or null outside active cloud execution. * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
+  /** Current cloud worker stage, or null outside active cloud execution. * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `selecting_app` - selecting_app * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
   stage: WizardRunStageEnum | null;
   /** When the Wizard run was created. */
   created_at: string;
@@ -214,48 +378,15 @@ export interface WizardRun {
   finished_at: string | null;
   /** Cloud execution deadline, or null for local runs. */
   deadline_at: string | null;
+  /** The selection: the options the run's creator can pick from, the default, and the app picked. Null when the run asks nothing. */
+  app_selection: WizardRunAppSelection | null;
 }
-export interface WizardScanSignal {
-  /** Where the wizard found the tool, such as `npm`, `pypi`, `env_key` or `script_host`. */
-  source: string;
-  /** The package name, `.env` key name or script host that matched. Never a `.env` value. */
-  name: string;
-  /** Path of the file the signal came from, relative to the scanned directory. */
-  file?: string | null | undefined;
-}
-/** The signals that matched this tool. */
-export type WizardScanToolSignalsList = Array<WizardScanSignal>;
-export interface WizardScanTool {
-  /** The tool's kind in the wizard tool catalog, such as `Stripe` or `Amplitude`. */
-  kind: string;
-  /** The signals that matched this tool. */
-  signals: WizardScanToolSignalsList;
-}
-/** Every tool the scan found. An empty list is a scan that found nothing. */
-export type CreateWizardScanRequestToolsList = Array<WizardScanTool>;
-export interface CreateWizardScanRequest {
+export interface CreateWizardRunsAppSelectionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The wizard run that made the scan. */
-  session_id: string;
-  /** The wizard program that scanned, such as `posthog-integration` or `warehouse-source`. */
-  program: string;
-  /** Version of the wizard that made the scan. */
-  wizard_version: string;
-  /** sha256 hex digest that identifies the scanned repository without naming it. */
-  workspace_fingerprint: string;
-  /** When the wizard scanned the codebase. */
-  scanned_at: string;
-  /** Every tool the scan found. An empty list is a scan that found nothing. */
-  tools: CreateWizardScanRequestToolsList;
-  /** False when the scan could not read the whole workspace. Tools it did not find are then kept. */
-  complete?: boolean | undefined;
-}
-export interface WizardScanResult {
-  /** ID of the stored scan. */
-  id: string;
-  /** False when this session had already reported its scan, so nothing changed. */
-  created: boolean;
+  run_id: string;
+  /** Path of the app to work in, as one of the selection's options gives it. */
+  app_path: string;
 }
 /** The question text shown to the user. Always empty for sensitive questions. */
 export type PendingInputPromptsList = Array<string>;
@@ -343,6 +474,25 @@ export interface WizardSessionDTO {
   updated_at: string;
   is_stale: boolean;
 }
+export interface GetWizardDiscoveryDetectedSourceRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Only return sources a scan found at or after this time, such as the start of a wizard run. */
+  seen_since?: string | undefined;
+}
+export interface WizardDetectedWarehouseSource {
+  /** The tool's kind in the wizard tool catalog, such as `Stripe`. */
+  kind: string;
+  /** The data warehouse source type that imports this tool's data, such as `Stripe` or `Postgres`. */
+  warehouse_source_type: string;
+  /** When a wizard scan first found the tool. */
+  first_seen_at: string;
+  /** When a wizard scan last found the tool. */
+  last_seen_at: string;
+}
+export type GetWizardDiscoveryDetectedSourceResponseBodyList = Array<WizardDetectedWarehouseSource>;
+export type GetWizardDiscoveryDetectedSourceResponse =
+  GetWizardDiscoveryDetectedSourceResponseBodyList;
 export interface GetWizardInstallRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -361,7 +511,7 @@ export type WizardInstallStatusTasksList = Array<WizardInstallTask>;
 export interface WizardInstallStatus {
   /** Lifecycle status of the setup run. created and running mean it is still in progress. * `created` - created * `running` - running * `completed` - completed * `failed` - failed * `cancelled` - cancelled */
   status: WizardRunStatusEnum;
-  /** Step the setup run is on while it is in progress, or null otherwise. * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
+  /** Step the setup run is on while it is in progress, or null otherwise. * `dispatching` - dispatching * `provisioning` - provisioning * `preparing_workspace` - preparing_workspace * `selecting_app` - selecting_app * `executing_wizard` - executing_wizard * `creating_artifacts` - creating_artifacts */
   stage: WizardRunStageEnum | null;
   /** Machine-readable failure reason, or null if the run has not failed. */
   error_code: string | null;
@@ -419,24 +569,6 @@ export interface WizardRunTaskList {
   /** Complete task list in snapshot order. */
   tasks: WizardRunTaskListTasksList;
 }
-export interface GetWizardScansDetectedSourceRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** Only return sources a scan found at or after this time, such as the start of a wizard run. */
-  seen_since?: string | undefined;
-}
-export interface WizardDetectedWarehouseSource {
-  /** The tool's kind in the wizard tool catalog, such as `Stripe`. */
-  kind: string;
-  /** The data warehouse source type that imports this tool's data, such as `Stripe` or `Postgres`. */
-  warehouse_source_type: string;
-  /** When a wizard scan first found the tool. */
-  first_seen_at: string;
-  /** When a wizard scan last found the tool. */
-  last_seen_at: string;
-}
-export type GetWizardScansDetectedSourceResponseBodyList = Array<WizardDetectedWarehouseSource>;
-export type GetWizardScansDetectedSourceResponse = GetWizardScansDetectedSourceResponseBodyList;
 export interface GetWizardSessionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -567,7 +699,91 @@ export interface WizardRunPullRequestArtifact {
   /** Time when the pull request was closed or merged. Null while it is open. */
   closed_at: string | null;
 }
-export type WizardRunArtifact = WizardRunGitDiffArtifact | WizardRunPullRequestArtifact;
+/** * `notebook` - Notebook */
+export type WizardNotebookArtifactTypeEnum = "notebook";
+/** IDs of the dashboards the run created in the project. */
+export type WizardRunNotebookArtifactDashboardIdsList = Array<number>;
+/** IDs of the insights the run created in the project. */
+export type WizardRunNotebookArtifactInsightIdsList = Array<number>;
+export interface WizardRunNotebookArtifact {
+  /** Unique ID of the run artifact. */
+  id: string;
+  /** Project that owns the run artifact. */
+  team_id: number;
+  /** Wizard run that produced the artifact. */
+  run_id: string;
+  /** Format of the changes produced by the run. * `notebook` - Notebook */
+  artifact_type: WizardNotebookArtifactTypeEnum;
+  /** Short ID of the notebook the run created. */
+  short_id: string;
+  /** IDs of the dashboards the run created in the project. */
+  dashboard_ids: WizardRunNotebookArtifactDashboardIdsList;
+  /** IDs of the insights the run created in the project. */
+  insight_ids: WizardRunNotebookArtifactInsightIdsList;
+  /** Time when the artifact was stored. */
+  created_at: string;
+}
+/** * `spend_projection` - Spend projection */
+export type WizardSpendProjectionArtifactTypeEnum = "spend_projection";
+export interface WizardSpendRange {
+  /** Lower end of the range. */
+  low: number;
+  /** Upper end of the range. */
+  high: number;
+}
+export interface WizardSpendProjectionItem {
+  /** Stable ID of the recommendation within the run. */
+  id: string;
+  /** What to change, in one line. */
+  title: string;
+  /** Billed product or add-on the change reduces. */
+  billing_type: string;
+  /** Billable unit of the volume, such as events. */
+  unit: string;
+  /** Measured monthly volume before the change. */
+  volume_before: number;
+  /** Expected monthly volume after the change. */
+  volume_after: WizardSpendRange;
+  /** Monthly saving in USD, priced from the organization's billing tiers. */
+  saving_monthly: WizardSpendRange;
+  /** The measurement the saving is based on. */
+  evidence: string;
+  /** What the customer gives up with the change. */
+  tradeoff: string;
+  /** Kind of work the change takes. One of `code`, `setting` or `billing`. */
+  effort: string;
+  /** Where the change is made. `pr` for the pull request, `notebook` for the notebook. */
+  fixed_in: string;
+}
+/** Recommendations ordered by saving, largest first. */
+export type WizardRunSpendProjectionArtifactItemsList = Array<WizardSpendProjectionItem>;
+export interface WizardRunSpendProjectionArtifact {
+  /** Unique ID of the run artifact. */
+  id: string;
+  /** Project that owns the run artifact. */
+  team_id: number;
+  /** Wizard run that produced the artifact. */
+  run_id: string;
+  /** Format of the changes produced by the run. * `spend_projection` - Spend projection */
+  artifact_type: WizardSpendProjectionArtifactTypeEnum;
+  /** Currency of every amount. Always USD. */
+  currency: string;
+  /** Projected monthly bill of the organization before the changes. */
+  baseline_monthly: number;
+  /** Projected monthly saving if every recommendation ships. */
+  saving_monthly: WizardSpendRange;
+  /** Recommendations ordered by saving, largest first. */
+  items: WizardRunSpendProjectionArtifactItemsList;
+  /** Time when the savings were priced. */
+  priced_at: string;
+  /** Time when the artifact was stored. */
+  created_at: string;
+}
+export type WizardRunArtifact =
+  | WizardRunGitDiffArtifact
+  | WizardRunPullRequestArtifact
+  | WizardRunNotebookArtifact
+  | WizardRunSpendProjectionArtifact;
 export type PaginatedWizardRunArtifactListResultsList = Array<WizardRunArtifact>;
 export interface PaginatedWizardRunArtifactList {
   count: number;
@@ -691,6 +907,24 @@ export interface WizardRunError {
   /** Request field associated with the error, when available. */
   attr: string | null;
 }
+export type CreateWizardDiscoveryError = PosthogOpError;
+/** Record the tools and apps a wizard scan found in a codebase */
+export const createWizardDiscovery: API.OperationMethod<
+  CreateWizardDiscoveryRequest,
+  WizardScanResult,
+  CreateWizardDiscoveryError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(301, __c18, 13) as any as S.Schema<CreateWizardDiscoveryRequest>,
+  output: __S(302, __c18, 14) as any as S.Schema<WizardScanResult>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWizardDiscovery",
+}));
+
 export type CreateWizardInstallError =
   | BadRequest
   | Forbidden
@@ -704,8 +938,8 @@ export const createWizardInstall: API.OperationMethod<
   CreateWizardInstallError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateWizardInstallRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<WizardInstallStart>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateWizardInstallRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<WizardInstallStart>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -722,8 +956,8 @@ export const createWizardRun: API.OperationMethod<
   CreateWizardRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateWizardRunRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<WizardRun>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateWizardRunRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<WizardRun>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -732,22 +966,27 @@ export const createWizardRun: API.OperationMethod<
   span: "CreateWizardRun",
 }));
 
-export type CreateWizardScanError = PosthogOpError;
-/** Record the tools a wizard scan found in a codebase */
-export const createWizardScan: API.OperationMethod<
-  CreateWizardScanRequest,
-  WizardScanResult,
-  CreateWizardScanError,
+export type CreateWizardRunsAppSelectionError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Pick the app a cloud Wizard run works in, while the run waits for that pick. */
+export const createWizardRunsAppSelection: API.OperationMethod<
+  CreateWizardRunsAppSelectionRequest,
+  WizardRun,
+  CreateWizardRunsAppSelectionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c21, 4) as any as S.Schema<CreateWizardScanRequest>,
-  output: __S(173, __c21, 5) as any as S.Schema<WizardScanResult>,
-  errors: [],
+  input: __S(400, __c25, 0) as any as S.Schema<CreateWizardRunsAppSelectionRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<WizardRun>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateWizardScan",
+  span: "CreateWizardRunsAppSelection",
 }));
 
 export type CreateWizardSessionError = Forbidden | PosthogOpError;
@@ -758,14 +997,32 @@ export const createWizardSession: API.OperationMethod<
   CreateWizardSessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateWizardSessionRequest>,
-  output: __S(189, __c23, 5) as any as S.Schema<WizardSessionDTO>,
+  input: __S(416, __c26, 0) as any as S.Schema<CreateWizardSessionRequest>,
+  output: __S(436, __c27, 4) as any as S.Schema<WizardSessionDTO>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWizardSession",
+}));
+
+export type GetWizardDiscoveryDetectedSourceError = PosthogOpError;
+/** List the data warehouse sources wizard scans found in this project's codebases */
+export const getWizardDiscoveryDetectedSource: API.OperationMethod<
+  GetWizardDiscoveryDetectedSourceRequest,
+  GetWizardDiscoveryDetectedSourceResponse,
+  GetWizardDiscoveryDetectedSourceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c28, 0) as any as S.Schema<GetWizardDiscoveryDetectedSourceRequest>,
+  output: __S(451, __c28, 3) as any as S.Schema<GetWizardDiscoveryDetectedSourceResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWizardDiscoveryDetectedSource",
 }));
 
 export type GetWizardInstallError = NotFound | PosthogOpError;
@@ -776,8 +1033,8 @@ export const getWizardInstall: API.OperationMethod<
   GetWizardInstallError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetWizardInstallRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<WizardInstallStatus>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetWizardInstallRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<WizardInstallStatus>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -794,8 +1051,8 @@ export const getWizardRun: API.OperationMethod<
   GetWizardRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetWizardRunRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<WizardRun>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetWizardRunRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<WizardRun>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -812,8 +1069,8 @@ export const getWizardRunsArtifactsContent: API.OperationMethod<
   GetWizardRunsArtifactsContentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetWizardRunsArtifactsContentRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetWizardRunsArtifactsContentResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetWizardRunsArtifactsContentRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetWizardRunsArtifactsContentResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -830,8 +1087,8 @@ export const getWizardRunsStream: API.OperationMethod<
   GetWizardRunsStreamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetWizardRunsStreamRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetWizardRunsStreamResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetWizardRunsStreamRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetWizardRunsStreamResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -848,32 +1105,14 @@ export const getWizardRunsTask: API.OperationMethod<
   GetWizardRunsTaskError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetWizardRunsTaskRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<WizardRunTaskList>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetWizardRunsTaskRequest>,
+  output: __S(115, __c7, 3) as any as S.Schema<WizardRunTaskList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWizardRunsTask",
-}));
-
-export type GetWizardScansDetectedSourceError = PosthogOpError;
-/** List the data warehouse sources wizard scans found in this project's codebases */
-export const getWizardScansDetectedSource: API.OperationMethod<
-  GetWizardScansDetectedSourceRequest,
-  GetWizardScansDetectedSourceResponse,
-  GetWizardScansDetectedSourceError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetWizardScansDetectedSourceRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<GetWizardScansDetectedSourceResponse>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetWizardScansDetectedSource",
 }));
 
 export type GetWizardSessionError = NotFound | PosthogOpError;
@@ -884,8 +1123,8 @@ export const getWizardSession: API.OperationMethod<
   GetWizardSessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetWizardSessionRequest>,
-  output: __S(189, __c23, 5) as any as S.Schema<WizardSessionDTO>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetWizardSessionRequest>,
+  output: __S(436, __c27, 4) as any as S.Schema<WizardSessionDTO>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -902,8 +1141,8 @@ export const getWizardSessionsLatest: API.OperationMethod<
   GetWizardSessionsLatestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetWizardSessionsLatestRequest>,
-  output: __S(189, __c23, 5) as any as S.Schema<WizardSessionDTO>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetWizardSessionsLatestRequest>,
+  output: __S(436, __c27, 4) as any as S.Schema<WizardSessionDTO>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -920,8 +1159,8 @@ export const getWizardSessionsStream: API.OperationMethod<
   GetWizardSessionsStreamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetWizardSessionsStreamRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GetWizardSessionsStreamResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetWizardSessionsStreamRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetWizardSessionsStreamResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -938,8 +1177,8 @@ export const listWizardRegistry: API.OperationMethod<
   ListWizardRegistryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListWizardRegistryRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<PaginatedWizardProgramList>,
+  input: __S(176, __c11, 0) as any as S.Schema<ListWizardRegistryRequest>,
+  output: __S(178, __c11, 2) as any as S.Schema<PaginatedWizardProgramList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -956,8 +1195,8 @@ export const listWizardRuns: API.OperationMethod<
   ListWizardRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListWizardRunsRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<PaginatedWizardRunList>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListWizardRunsRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<PaginatedWizardRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -974,8 +1213,8 @@ export const listWizardRunsArtifacts: API.OperationMethod<
   ListWizardRunsArtifactsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListWizardRunsArtifactsRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<PaginatedWizardRunArtifactList>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListWizardRunsArtifactsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<PaginatedWizardRunArtifactList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -992,8 +1231,8 @@ export const listWizardSessions: API.OperationMethod<
   ListWizardSessionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListWizardSessionsRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<PaginatedWizardSessionDTOList>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListWizardSessionsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<PaginatedWizardSessionDTOList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1010,8 +1249,8 @@ export const listWizardToolCatalog: API.OperationMethod<
   ListWizardToolCatalogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListWizardToolCatalogRequest>,
-  output: __S(109, __c13, 5) as any as S.Schema<WizardToolCatalog>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListWizardToolCatalogRequest>,
+  output: __S(245, __c15, 5) as any as S.Schema<WizardToolCatalog>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1033,8 +1272,8 @@ export const updateWizardRunsPartial: API.OperationMethod<
   UpdateWizardRunsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateWizardRunsPartialRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<WizardRun>,
+  input: __S(256, __c16, 0) as any as S.Schema<UpdateWizardRunsPartialRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<WizardRun>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1051,8 +1290,8 @@ export const updateWizardRunsTask: API.OperationMethod<
   UpdateWizardRunsTaskError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateWizardRunsTaskRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<UpdateWizardRunsTaskResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<UpdateWizardRunsTaskRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<UpdateWizardRunsTaskResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1082,6 +1321,65 @@ function __c1(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           run_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/wizard/installs/{run_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetWizardInstallRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          stage: S.NullOr(S.String),
+          error_code: S.NullOr(S.String),
+          error_message: S.NullOr(S.String),
+          pull_request_url: S.NullOr(S.String),
+          tasks: __S(33, __c2, 1),
+          next_step: S.String,
+        }),
+      ).annotate({ identifier: "WizardInstallStatus" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "WizardInstallTask" });
+    case 1:
+      return S.Array(__S(32, __c2, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          run_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/wizard/runs/{run_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetWizardRunRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          run_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1093,7 +1391,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetWizardRunsArtifactsContentRequest" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1101,7 +1399,7 @@ function __c2(j: number): any {
       });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1118,7 +1416,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetWizardRunsStreamRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1146,48 +1444,16 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "WizardRunTask" });
     case 2:
-      return S.Array(__S(33, __c4, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(34, __c4, 2),
+          tasks: __S(114, __c7, 2),
         }),
       ).annotate({ identifier: "WizardRunTaskList" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          seen_since: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/wizard/scans/detected_sources/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetWizardScansDetectedSourceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          warehouse_source_type: S.String,
-          first_seen_at: S.String,
-          last_seen_at: S.String,
-        }),
-      ).annotate({ identifier: "WizardDetectedWarehouseSource" });
-    case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
-      return S.suspend(() => __S(42, __c5, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetWizardScansDetectedSourceResponse",
-      });
-  }
-}
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1204,7 +1470,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetWizardSessionRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1222,7 +1488,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetWizardSessionsLatestRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1240,7 +1506,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetWizardSessionsStreamRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1253,19 +1519,19 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListWizardRegistryRequest" });
     case 1:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(369, __c23, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(73, __c9, 1),
+          results: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "PaginatedWizardProgramList" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1275,25 +1541,25 @@ function __c10(j: number): any {
           created_by_id: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          status: S.optional(__S(152, __c19, 0).pipe(T.Query())),
+          status: S.optional(__S(368, __c23, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/wizard/runs/", code: 200 }),
         ),
       ).annotate({ identifier: "ListWizardRunsRequest" });
     case 1:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(388, __c24, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(81, __c10, 1),
+          results: __S(193, __c12, 1),
         }),
       ).annotate({ identifier: "PaginatedWizardRunList" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1318,12 +1584,12 @@ function __c11(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(89, __c11, 1),
+          results: __S(209, __c13, 1),
         }),
       ).annotate({ identifier: "PaginatedWizardRunArtifactList" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1338,32 +1604,32 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListWizardSessionsRequest" });
     case 1:
-      return S.Array(__S(189, __c23, 5));
+      return S.Array(__S(436, __c27, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(97, __c12, 1),
+          results: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "PaginatedWizardSessionDTOList" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/wizard/tool_catalog/", code: 200 })),
       ).annotate({ identifier: "ListWizardToolCatalogRequest" });
     case 1:
-      return S.Record(S.String, __S(144, __c18, 0));
+      return S.Record(S.String, __S(304, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          env_key_patterns: __S(144, __c18, 0),
-          script_hosts: __S(144, __c18, 0),
-          packages: __S(105, __c13, 1),
+          env_key_patterns: __S(304, __c19, 0),
+          script_hosts: __S(304, __c19, 0),
+          packages: __S(241, __c15, 1),
         }),
       ).annotate({ identifier: "WizardCatalogToolSignals" });
     case 3:
@@ -1374,23 +1640,23 @@ function __c13(j: number): any {
           warehouse_source_type: S.NullOr(S.String),
           warehouse_destination_type: S.NullOr(S.String),
           wizard_setup_mode: S.NullOr(S.String),
-          alternative_to: __S(144, __c18, 0),
-          superseded_by: __S(144, __c18, 0),
-          signals: __S(106, __c13, 2),
+          alternative_to: __S(304, __c19, 0),
+          superseded_by: __S(304, __c19, 0),
+          signals: __S(242, __c15, 2),
         }),
       ).annotate({ identifier: "WizardCatalogTool" });
     case 4:
-      return S.Array(__S(107, __c13, 3));
+      return S.Array(__S(243, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           schema_version: S.Number,
-          tools: __S(108, __c13, 4),
+          tools: __S(244, __c15, 4),
         }),
       ).annotate({ identifier: "WizardToolCatalog" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1409,14 +1675,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateWizardRunsPartialRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           run_id: S.String.pipe(T.Label()),
-          tasks: __S(201, __c25, 1),
+          tasks: __S(33, __c2, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -1427,7 +1693,127 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateWizardRunsTaskRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          name: S.String,
+          file: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WizardScanSignal" });
+    case 1:
+      return S.Array(__S(288, __c18, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          signals: __S(289, __c18, 1),
+          app: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WizardScanTool" });
+    case 3:
+      return S.Array(__S(290, __c18, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          value: S.Unknown,
+          confidence: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "WizardAppTraitSourceAnswer" });
+    case 5:
+      return S.Array(__S(292, __c18, 4));
+    case 6:
+      return S.Record(S.String, __S(293, __c18, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          traits: __S(320, __c20, 0),
+          sources: __S(294, __c18, 6),
+          unsettled: __S(304, __c19, 0),
+        }),
+      ).annotate({ identifier: "WizardDiscoveredApp" });
+    case 8:
+      return S.Array(__S(295, __c18, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          framework: S.optional(S.NullOr(S.String)),
+          framework_name: S.optional(S.NullOr(S.String)),
+          eligible: S.Boolean,
+          exclusion_reason: S.optional(S.NullOr(S.String)),
+          is_main_app: S.Boolean,
+        }),
+      ).annotate({ identifier: "WizardAppOption" });
+    case 10:
+      return S.Array(__S(297, __c18, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          program_id: S.String,
+          apps: __S(298, __c18, 10),
+          default_app: S.String,
+          selected_app: S.String,
+          picked_by: S.String,
+        }),
+      ).annotate({ identifier: "WizardAppDiscoverySelection" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          repo_type: S.String,
+          workspace_tool: S.optional(S.NullOr(S.String)),
+          complete: S.Boolean,
+          app_count: S.Number,
+          apps: __S(296, __c18, 8),
+          selection: S.optional(S.NullOr(__S(299, __c18, 11))),
+        }),
+      ).annotate({ identifier: "WizardAppDiscovery" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          session_id: S.String,
+          program: S.String,
+          wizard_version: S.String,
+          workspace_fingerprint: S.String,
+          scanned_at: S.String,
+          tools: __S(291, __c18, 3),
+          complete: S.optional(S.Boolean),
+          discovery: S.optional(S.NullOr(__S(300, __c18, 12))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/wizard/discovery/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateWizardDiscoveryRequest" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          created: S.Boolean,
+        }),
+      ).annotate({ identifier: "WizardScanResult" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1450,7 +1836,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "WizardInstallStart" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1467,13 +1853,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateWizardRunRequest" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1484,15 +1864,15 @@ function __c19(j: number): any {
           name: S.String,
           description: S.String,
           wizard_version: S.String,
-          command: __S(144, __c18, 0),
-          tags: __S(144, __c18, 0),
-          required_programs: __S(144, __c18, 0),
-          supported_environments: __S(152, __c19, 0),
+          command: __S(304, __c19, 0),
+          tags: __S(304, __c19, 0),
+          required_programs: __S(304, __c19, 0),
+          supported_environments: __S(368, __c23, 0),
         }),
       ).annotate({ identifier: "WizardProgram" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1506,13 +1886,42 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          path: S.String,
+          framework: S.NullOr(S.String),
+          framework_name: S.NullOr(S.String),
+          eligible: S.Boolean,
+          pickable: S.Boolean,
+          exclusion_reason: S.NullOr(S.String),
+          exclusion_label: S.NullOr(S.String),
+          is_main_app: S.Boolean,
+          is_run_app: S.Boolean,
+        }),
+      ).annotate({ identifier: "WizardRunAppOption" });
+    case 2:
+      return S.Array(__S(385, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          program_id: S.String,
+          apps: __S(386, __c24, 2),
+          default_app: S.NullOr(S.String),
+          selected_app: S.NullOr(S.String),
+          picked_by: S.NullOr(S.String),
+          expires_at: S.NullOr(S.String),
+          nothing_to_set_up_reason: S.NullOr(S.String),
+          nothing_to_set_up_message: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "WizardRunAppSelection" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           team_id: S.Number,
           created_by_id: S.NullOr(S.Number),
-          created_by: S.NullOr(__S(160, __c20, 0)),
+          created_by: S.NullOr(__S(384, __c24, 0)),
           environment: S.String,
           workspace: S.Unknown,
-          program: __S(153, __c19, 1),
+          program: __S(369, __c23, 1),
           status: S.String,
           error_code: S.NullOr(S.String),
           error_message: S.NullOr(S.String),
@@ -1522,78 +1931,52 @@ function __c20(j: number): any {
           started_at: S.NullOr(S.String),
           finished_at: S.NullOr(S.String),
           deadline_at: S.NullOr(S.String),
+          app_selection: S.NullOr(__S(387, __c24, 3)),
         }),
       ).annotate({ identifier: "WizardRun" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.String,
-          name: S.String,
-          file: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WizardScanSignal" });
-    case 1:
-      return S.Array(__S(168, __c21, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          signals: __S(169, __c21, 1),
-        }),
-      ).annotate({ identifier: "WizardScanTool" });
-    case 3:
-      return S.Array(__S(170, __c21, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           project_id: S.String.pipe(T.Label()),
-          session_id: S.String,
-          program: S.String,
-          wizard_version: S.String,
-          workspace_fingerprint: S.String,
-          scanned_at: S.String,
-          tools: __S(171, __c21, 3),
-          complete: S.optional(S.Boolean),
+          run_id: S.String.pipe(T.Label()),
+          app_path: S.String,
         }).pipe(
-          T.Http({ method: "POST", uri: "/api/projects/{project_id}/wizard/scans/", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/wizard/runs/{run_id}/app_selection/",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "CreateWizardScanRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          created: S.Boolean,
-        }),
-      ).annotate({ identifier: "WizardScanResult" });
+      ).annotate({ identifier: "CreateWizardRunsAppSelectionRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          pending_input: S.optional(S.NullOr(__S(184, __c23, 0))),
+          pending_input: S.optional(S.NullOr(__S(432, __c27, 0))),
           handoff_text: S.optional(S.NullOr(S.String)),
           session_id: S.String,
           workflow_id: S.String,
           skill_id: S.String,
           started_at: S.String,
           run_phase: S.String,
-          tasks: __S(186, __c23, 2),
-          event_plan: S.optional(S.NullOr(__S(187, __c23, 3))),
-          error: S.optional(S.NullOr(__S(187, __c23, 3))),
+          tasks: __S(434, __c27, 2),
+          event_plan: S.optional(S.NullOr(__S(320, __c20, 0))),
+          error: S.optional(S.NullOr(__S(320, __c20, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/projects/{project_id}/wizard/sessions/", code: 200 }),
         ),
       ).annotate({ identifier: "CreateWizardSessionRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1602,7 +1985,7 @@ function __c23(j: number): any {
           asked_at: S.optional(S.String),
           question_count: S.optional(S.Number),
           sensitive: S.optional(S.Boolean),
-          prompts: S.optional(__S(144, __c18, 0)),
+          prompts: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "PendingInput" });
     case 1:
@@ -1614,10 +1997,8 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "WizardTaskDTO" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
-      return S.Record(S.String, S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -1625,21 +2006,21 @@ function __c23(j: number): any {
           email: S.String,
         }),
       ).annotate({ identifier: "WizardSessionUserDTO" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          pending_input: S.NullOr(__S(184, __c23, 0)),
+          pending_input: S.NullOr(__S(432, __c27, 0)),
           session_id: S.String,
           team_id: S.Number,
           workflow_id: S.String,
           skill_id: S.String,
           started_at: S.String,
           run_phase: S.String,
-          tasks: __S(186, __c23, 2),
-          event_plan: S.NullOr(__S(187, __c23, 3)),
-          error: S.NullOr(__S(187, __c23, 3)),
+          tasks: __S(434, __c27, 2),
+          event_plan: S.NullOr(__S(320, __c20, 0)),
+          error: S.NullOr(__S(320, __c20, 0)),
           handoff_text: S.NullOr(S.String),
-          created_by: S.NullOr(__S(188, __c23, 4)),
+          created_by: S.NullOr(__S(435, __c27, 3)),
           created_at: S.String,
           updated_at: S.String,
           is_stale: S.Boolean,
@@ -1647,63 +2028,36 @@ function __c23(j: number): any {
       ).annotate({ identifier: "WizardSessionDTO" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          run_id: S.String.pipe(T.Label()),
+          seen_since: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/projects/{project_id}/wizard/installs/{run_id}/",
+            uri: "/api/projects/{project_id}/wizard/discovery/detected_sources/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetWizardInstallRequest" });
+      ).annotate({ identifier: "GetWizardDiscoveryDetectedSourceRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.String,
-          stage: S.NullOr(S.String),
-          error_code: S.NullOr(S.String),
-          error_message: S.NullOr(S.String),
-          pull_request_url: S.NullOr(S.String),
-          tasks: __S(201, __c25, 1),
-          next_step: S.String,
+          kind: S.String,
+          warehouse_source_type: S.String,
+          first_seen_at: S.String,
+          last_seen_at: S.String,
         }),
-      ).annotate({ identifier: "WizardInstallStatus" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "WizardInstallTask" });
-    case 1:
-      return S.Array(__S(200, __c25, 0));
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          run_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/wizard/runs/{run_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetWizardRunRequest" });
+      ).annotate({ identifier: "WizardDetectedWarehouseSource" });
+    case 2:
+      return S.Array(__S(449, __c28, 1));
+    case 3:
+      return S.suspend(() => __S(450, __c28, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetWizardDiscoveryDetectedSourceResponse",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

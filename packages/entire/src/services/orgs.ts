@@ -302,6 +302,8 @@ export type OrgPersonGrantsList = Array<OrgPersonGrant>;
 export interface OrgPersonMembership {
   createdAt: string;
   id: string;
+  /** The organization's identity provider owns this membership. Removing it answers 409 with problem type org-member/idp-managed. */
+  idp_managed?: boolean | undefined;
   role: string;
   status: string;
   [key: string]: unknown;
@@ -536,11 +538,13 @@ export interface ListTeamsOutputBody {
   [key: string]: unknown;
 }
 export interface PreviewInvitationRequest {
+  include_expired?: boolean | undefined;
   token: string | Redacted.Redacted<string>;
 }
 export type PreviewInvitationResponseRole = "owner" | "admin" | "member" | "reader" | "writer";
 export type PreviewInvitationResponseScope = "org" | "project" | "repo";
 export interface PreviewInvitationResponse {
+  expired?: boolean | undefined;
   /** The inviter's avatar URL. Absent when unseeded. */
   inviterAvatarUrl?: string | undefined;
   /** The inviter's Display Name. Absent when unseeded. */
@@ -1016,7 +1020,7 @@ export const previewInvitation: API.OperationMethod<
 }));
 
 export type RemoveOrgMemberError = EntireOpError;
-/** Remove a member from an organization */
+/** Remove a member from an organization A member that the organization's identity provider manages cannot be removed here: the removal answers 409 with type https://entire.com/errors/org-member/idp-managed. */
 export const removeOrgMember: API.OperationMethod<
   RemoveOrgMemberRequest,
   RemoveOrgMemberResponse,
@@ -1034,7 +1038,7 @@ export const removeOrgMember: API.OperationMethod<
 }));
 
 export type RemoveOrgMemberByMembershipIDError = EntireOpError;
-/** Remove an organization member by membership ID */
+/** Remove an organization member by membership ID A member that the organization's identity provider manages cannot be removed here: the removal answers 409 with type https://entire.com/errors/org-member/idp-managed. */
 export const removeOrgMemberByMembershipID: API.OperationMethod<
   RemoveOrgMemberByMembershipIDRequest,
   RemoveOrgMemberByMembershipIDResponse,
@@ -1088,7 +1092,7 @@ export const revokeOrgInvitation: API.OperationMethod<
 }));
 
 export type UpdateOrgMemberRoleError = EntireOpError;
-/** Update an organization member's role */
+/** Update an organization member's role The organization's identity provider sets the member or admin role of a member it manages. A change between member and admin answers 409 with type https://entire.com/errors/org-member/idp-managed. A change to or from owner succeeds. */
 export const updateOrgMemberRole: API.OperationMethod<
   UpdateOrgMemberRoleRequest,
   Membership,
@@ -1269,6 +1273,7 @@ function __c5(j: number): any {
           S.Struct({
             createdAt: S.String,
             id: S.String,
+            idp_managed: S.optional(S.Boolean),
             role: S.String,
             status: S.String,
           }),
@@ -1575,12 +1580,14 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          include_expired: S.optional(S.Boolean.pipe(T.Query())),
           token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/invitations/preview", code: 200 })),
       ).annotate({ identifier: "PreviewInvitationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          expired: S.optional(S.Boolean),
           inviterAvatarUrl: S.optional(S.String),
           inviterDisplayName: S.optional(S.String),
           inviterHandle: S.String,

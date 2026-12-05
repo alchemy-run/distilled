@@ -64,10 +64,10 @@ export interface GetAccountsLimitsRequest {
 export type ProductLimitScopeEnum = "SCOPE_UNSPECIFIED" | "ADS_NON_EEA" | "ADS_EEA";
 /** The limit for products. */
 export interface ProductLimit {
-  /** Required. The maximum number of products that are allowed in the account in the given scope. */
-  limit?: string | undefined;
   /** Required. The scope of the product limit. */
   scope?: ProductLimitScopeEnum | undefined;
+  /** Required. The maximum number of products that are allowed in the account in the given scope. */
+  limit?: string | undefined;
 }
 /** A limit of a certain type that is applied to an account. For more information, see [Quotas and limits overview](https://developers.google.com/merchant/api/guides/quotas-limits/overview) and [Merchant Center limits](https://developers.google.com/merchant/api/guides/quotas-limits/limits). */
 export interface AccountLimit {
@@ -77,14 +77,14 @@ export interface AccountLimit {
   name?: string | undefined;
 }
 export interface ListAccountsLimitsRequest {
+  /** Optional. A page token, received from a previous `ListAccountLimits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountLimits` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent account. Format: `accounts/{account}` */
   parent: string;
   /** Optional. The maximum number of limits to return. The service may return fewer than this value. If unspecified, at most 100 limits will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
   /** Required. A filter on the limit `type` is required, for example, `type = "products"`. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous `ListAccountLimits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountLimits` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type AccountLimitList = Array<AccountLimit>;
 /** Response message for the `ListAccountLimits` method. */
@@ -95,21 +95,21 @@ export interface ListAccountLimitsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsQuotasRequest {
-  /** Required. The merchant account who owns the collection of method quotas Format: accounts/{account} */
-  parent: string;
   /** Optional. The maximum number of quotas to return in the response, used for paging. Defaults to 500; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The merchant account who owns the collection of method quotas Format: accounts/{account} */
+  parent: string;
   /** Optional. Token (if provided) to retrieve the subsequent page. All other parameters must match the original call that provided the page token. */
   pageToken?: string | undefined;
 }
 /** The method details per method in the Merchant API. */
 export interface MethodDetails {
-  /** Output only. The path for the method such as `products/v1/productInputs.insert` */
-  path?: string | undefined;
   /** Output only. The API version that the method belongs to. */
   version?: string | undefined;
   /** Output only. The name of the method for example `products.list`. */
   method?: string | undefined;
+  /** Output only. The path for the method such as `products/v1/productInputs.insert` */
+  path?: string | undefined;
   /** Output only. The sub-API that the method belongs to. */
   subapi?: string | undefined;
 }
@@ -120,10 +120,10 @@ export interface QuotaGroup {
   methodDetails?: MethodDetailsList | undefined;
   /** Output only. The maximum number of calls allowed per day for the group. */
   quotaLimit?: string | undefined;
-  /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Note: There is no guarantee on the format of {group} */
-  name?: string | undefined;
   /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
   quotaUsage?: string | undefined;
+  /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Note: There is no guarantee on the format of {group} */
+  name?: string | undefined;
   /** Output only. The maximum number of calls allowed per minute for the group. */
   quotaMinuteLimit?: string | undefined;
 }
@@ -215,8 +215,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String),
           scope: S.optional(S.String),
+          limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductLimit" });
     case 1:
@@ -233,10 +233,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -261,8 +261,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -275,9 +275,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           version: S.optional(S.String),
           method: S.optional(S.String),
+          path: S.optional(S.String),
           subapi: S.optional(S.String),
         }),
       ).annotate({ identifier: "MethodDetails" });
@@ -288,8 +288,8 @@ function __c3(j: number): any {
         S.Struct({
           methodDetails: S.optional(__S(26, __c3, 2)),
           quotaLimit: S.optional(S.String),
-          name: S.optional(S.String),
           quotaUsage: S.optional(S.String),
+          name: S.optional(S.String),
           quotaMinuteLimit: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuotaGroup" });

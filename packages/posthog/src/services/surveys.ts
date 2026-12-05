@@ -1020,6 +1020,13 @@ export interface GetSurveysSiteSnapshotRequest {
 }
 /** * `unavailable` - unavailable * `rendering` - rendering * `ready` - ready */
 export type SnapshotStatusEnum = "unavailable" | "rendering" | "ready";
+/** * `replay_off` - replay_off * `page_urls_restricted` - page_urls_restricted * `rate_limited` - rate_limited * `no_recording` - no_recording * `render_failed` - render_failed */
+export type SnapshotUnavailableReasonEnum =
+  | "replay_off"
+  | "page_urls_restricted"
+  | "rate_limited"
+  | "no_recording"
+  | "render_failed";
 export interface SiteStyle {
   /** Hex color of the page surface behind its main content. */
   background_color: string;
@@ -1033,8 +1040,10 @@ export interface SiteStyle {
   button_border_radius: number | null;
 }
 export interface SiteSnapshot {
-  /** `ready` when the snapshot image can be loaded, `rendering` while it is being created, `unavailable` when no recent session recording matches the survey or the user cannot view recordings. * `unavailable` - unavailable * `rendering` - rendering * `ready` - ready */
+  /** `ready` when the snapshot image can be loaded, `rendering` while it is being created, `unavailable` when no snapshot can be shown. `unavailable_reason` says why. * `unavailable` - unavailable * `rendering` - rendering * `ready` - ready */
   status: SnapshotStatusEnum;
+  /** Why the status is `unavailable`, null otherwise. `replay_off`: the project does not record sessions. `page_urls_restricted`: the user cannot see page URLs. `rate_limited`: the project started too many snapshots this hour. `no_recording`: no desktop visit with a recording, on any page, in the last 4 weeks, or the user cannot view the newest matching recording. `render_failed`: the snapshot image could not be created. * `replay_off` - replay_off * `page_urls_restricted` - page_urls_restricted * `rate_limited` - rate_limited * `no_recording` - no_recording * `render_failed` - render_failed */
+  unavailable_reason: SnapshotUnavailableReasonEnum | null;
   /** ID of the exported image. Load it from the exports content endpoint once the status is `ready`. */
   exported_asset_id: number | null;
   /** URL of the page the snapshot shows. Null when the status is `unavailable`. */
@@ -2109,6 +2118,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
+          unavailable_reason: S.NullOr(S.String),
           exported_asset_id: S.NullOr(S.Number),
           page_url: S.NullOr(S.String),
           viewport_width: S.NullOr(S.Number),

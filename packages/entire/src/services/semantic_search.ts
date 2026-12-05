@@ -33,10 +33,15 @@ export type SearchSemanticRequestRepoList = Array<string>;
 export type SearchSemanticRequestDate = "week" | "month";
 export type SearchSemanticRequestMode = "hybrid" | "keyword";
 export type SearchSemanticRequestFilterType = "checkpoints" | "commits" | "sessions";
+export type SearchSemanticRequestFilePathList = Array<string>;
+export type SearchSemanticRequestTrailStatusItem = "open" | "closed";
+export type SearchSemanticRequestTrailStatusList = Array<
+  SearchSemanticRequestTrailStatusItem | (string & {})
+>;
 export interface SearchSemanticRequest {
-  /** Search query (max 500 characters) */
+  /** Search query (max 500 characters). A commit SHA or checkpoint id in the query is looked up exactly and pinned to the top; with trails requested, so is a Trail or Change ID (a ULID), under the trail filters. A project Trail number such as `#166` is matched as text. */
   q: string;
-  /** Comma-separated entity types to search. Any of: repos, checkpoints, commits, prs, sessions. Defaults to all types when omitted. */
+  /** Comma-separated entity types to search. Any of: repos, checkpoints, commits, prs, sessions. Defaults to all of those when omitted. Experimental: where trail search is enabled, `trails` is also accepted. It is never part of the default set; naming it is the opt-in. Where it is not enabled, `trails` is ignored like any unknown type. */
   types?: string | undefined;
   /** Restrict results to specific repositories by repo ULID (case-insensitive; normalized to canonical uppercase). Repeatable; duplicate values are ignored. Omitted = all accessible repos. Full names (values containing '/'), blank values, more than 100 values, or values over 250 characters are rejected with 400. An explicit value may name any repo the caller can pull -- including a public repo outside their affiliations (ENT-3635); values naming no such repo are dropped, and a filter matching none overall is rejected with 404. Unfiltered searches never cover unaffiliated public repos. */
   repo?: SearchSemanticRequestRepoList | undefined;
@@ -54,8 +59,12 @@ export interface SearchSemanticRequest {
   limit?: number | undefined;
   /** 1-based page number. Only honored with filter_type; ignored on the per-type-capped path (ENT-1363). */
   page?: number | undefined;
+  /** Experimental, trails only (requires types to include trails, else 400). Repeatable; a trail matches when it touched any of them. A plain path matches exactly, a trailing "/" matches everything under that directory, and a value containing * ? [ or { is a glob, in which * also matches across "/" (so *.go matches Go files at any depth). Relative to the repo root; ".." is rejected. */
+  file_path?: SearchSemanticRequestFilePathList | undefined;
+  /** Experimental, trails only. Repeatable filter on the parent Trail's status, not its Changes'. A Change with no parent Trail never matches. Each Change's own status is in changes[].status. */
+  trail_status?: SearchSemanticRequestTrailStatusList | undefined;
 }
-export type SearchResultType = "repo" | "checkpoint" | "commit" | "pr" | "session";
+export type SearchResultType = "repo" | "checkpoint" | "commit" | "pr" | "session" | "trail";
 /** Forge namespace the repo lives in. Clients route and render by it; an entire-native row addressed as GitHub resolves names against the wrong forge. Rollout: servers predating this field omit it -- clients must treat an absent or empty value as "github". */
 export type RepoResultProvider = "github" | "entire";
 export interface RepoResult {
@@ -158,18 +167,43 @@ export interface SessionResult {
   /** Public visibility, overlaid at query time. */
   isPublic?: boolean | null | undefined;
 }
-export type SearchResultData =
-  | RepoResult
-  | CheckpointResult
-  | CommitResult
-  | PRResult
-  | SessionResult;
-/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA) and pinned to the top, rather than ranked by relevance. */
+/** The Trail's own status, which trail_status filters on. Absent only for a Change indexed before it was recorded, when the live read did not carry it either. */
+export type TrailResultProjectTrailStatus = "open" | "closed";
+export interface TrailResultProjectTrail {
+  id: string;
+  number: number;
+  /** The Trail's own status, which trail_status filters on. Absent only for a Change indexed before it was recorded, when the live read did not carry it either. */
+  status?: TrailResultProjectTrailStatus | undefined;
+  title: string;
+  /** The Trail body, cut to at most 16,384 characters. */
+  body: string;
+  /** True when body was cut. */
+  bodyTruncated: boolean;
+}
+/** The Change's own status. Not filterable; trail_status is the Trail's. */
+export type TrailChangeStatus = "draft" | "open" | "closed" | "merged";
+export interface TrailChangeAuthor {
+  accountId?: string | undefined;
+  login?: string | undefined;
+}
+export type TrailChangeProvider = "github" | "entire";
+export type TrailChangeFilesTouchedList = Array<string>;
+export type TrailChangeCommitShasList = Array<string>;
+export type TrailChangeCheckpointIdsList = Array<string>;
+export type TrailChangeMatchedSectionsItemSection = "body" | "discussion";
+export interface TrailChangeMatchedSectionsItem {
+  section: TrailChangeMatchedSectionsItemSection;
+  /** Matched text from the parent Trail, or from the Change's own title when it has no parent. */
+  snippet: string;
+  score: number;
+}
+export type TrailChangeMatchedSectionsList = Array<TrailChangeMatchedSectionsItem>;
+/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
 export type SearchMetaMatchType = "keyword" | "semantic" | "both" | "exact";
 /** Session results only: which evidence matched -- the session's AI/custom title (its session_title doc), its transcript (checkpoint chunks), or both. The server already orders title-matched sessions above transcript-only ones; clients render labels off this field without heuristics. */
 export type SearchMetaMatchedIn = "title" | "transcript" | "both";
 export interface SearchMeta {
-  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA) and pinned to the top, rather than ranked by relevance. */
+  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
   matchType: SearchMetaMatchType;
   /** Retrieval score, normalized so higher is always better. NOT the field results are ordered by -- when rerankScore is present the cross-encoder decided the order, and sorting by score undoes it. Results are already returned in rank order. */
   score: number;
@@ -189,6 +223,47 @@ export interface SearchMeta {
   /** Session results only: which evidence matched -- the session's AI/custom title (its session_title doc), its transcript (checkpoint chunks), or both. The server already orders title-matched sessions above transcript-only ones; clients render labels off this field without heuristics. */
   matchedIn?: SearchMetaMatchedIn | undefined;
 }
+export interface TrailChange {
+  id: string;
+  number: number;
+  title: string;
+  /** Web page for the Change; empty when the deployment has none. */
+  htmlUrl: string;
+  /** The Change's own status. Not filterable; trail_status is the Trail's. */
+  status: TrailChangeStatus;
+  branch?: string | undefined;
+  base?: string | undefined;
+  headSha?: string | undefined;
+  mergedAt?: string | null | undefined;
+  author: TrailChangeAuthor;
+  org?: string | undefined;
+  repo: string;
+  provider?: TrailChangeProvider | undefined;
+  repoId?: string | undefined;
+  createdAt?: string | undefined;
+  filesTouched?: TrailChangeFilesTouchedList | undefined;
+  filesTouchedComplete?: boolean | undefined;
+  commitShas?: TrailChangeCommitShasList | undefined;
+  checkpointIds?: TrailChangeCheckpointIdsList | undefined;
+  linksComplete?: boolean | undefined;
+  matchedSections: TrailChangeMatchedSectionsList;
+  searchMeta: SearchMeta;
+}
+export type TrailResultChangesList = Array<TrailChange>;
+/** Experimental. One Trail with its matched Changes, best first, or a single Change with no parent Trail (projectTrail null). Commits and sessions a Trail links to stay top-level results; a Change lists them only as ids. Every Change is confirmed with entire-api as the caller before it is served. A Change is left out when the caller cannot see it, or cannot see through its repo the parent Trail it was indexed under, because it matched on that parent's text. */
+export interface TrailResult {
+  projectTrail: TrailResultProjectTrail | null;
+  changes: TrailResultChangesList;
+  /** False when unmatched sibling Changes are not listed. */
+  changesComplete: boolean;
+}
+export type SearchResultData =
+  | RepoResult
+  | CheckpointResult
+  | CommitResult
+  | PRResult
+  | SessionResult
+  | TrailResult;
 export interface SearchResult {
   type: SearchResultType;
   data: SearchResultData;
@@ -212,6 +287,8 @@ export interface SearchTypeTruncated {
   commits?: boolean | undefined;
   prs?: boolean | undefined;
   sessions?: boolean | undefined;
+  /** Omitted when false. */
+  trails?: boolean | undefined;
 }
 /** True per-type match counts from a deterministic keyword + structured-filter count pass against the index, independent of ranking, Cohere reranking, and tier truncation -- NOT a tally of the returned result window. commits and prs are exact document Counts (one document per entity); checkpoints and sessions are distinct-entity counts from a bounded enumeration (see counts_lower_bound); repos is the keyword-matched repo set. repos/checkpoints/commits/prs are repo-bound, and each repo has exactly one home cell (ENT-1114 one-canonical-cell guarantee), so a gateway may sum those per-cell counts across cells. sessions are the exception: a session can be cross-linked to repos in different cells, so it is deduped within a cell but summing sessions across cells may over-count a cross-cell session (bounded, and no worse than the previous per-cell behavior). */
 export interface SearchTypeCounts {
@@ -220,6 +297,8 @@ export interface SearchTypeCounts {
   commits?: number | undefined;
   prs?: number | undefined;
   sessions?: number | undefined;
+  /** Distinct Trails among the ranked results the caller is confirmed to see (a Change with no parent Trail counts as one). Always a lower bound: Trails are never counted from the index, because that would count Changes the caller cannot see. Present only when trails were requested. */
+  trails?: number | undefined;
 }
 /** Per-facet flag marking whether the matching value in counts is a lower bound (true -> render "N+") rather than an exact total. A facet is a lower bound when its count could not be fully accounted for: a namespace errored or timed out, the per-namespace enumeration budget was exhausted with matches remaining, or (repos) the keyword match hit its per-type cap. The zero value (false) means exact, so an absent flag defaults to exact. Composable across cells: OR the flag per facet, so any cell reporting a lower bound makes the merged facet a lower bound. */
 export type SearchTypeCountsLowerBound = SearchTypeTruncated;
@@ -238,6 +317,8 @@ export interface FanoutStats {
 }
 /** Resolved placement ULIDs of the repos counted in `fanout.missing` (matching `accessible_repos[].repo_id`; a filter value that is a row alias echoes its home placement), so a client can tell the user which repo is still being indexed instead of showing a generic empty state (ENT-3634). Deliberately top-level, not inside `fanout`, whose values are numeric counters that clients merge by summation. Populated only when the request supplied a repo filter; omitted on unscoped searches, where hundreds of accessible repos may be unindexed. Missing repos still do not set `partial`. */
 export type EntireSearchSearchResponseMissingReposList = Array<string>;
+/** Present when trails were requested. "page" means Changes are grouped under their Trail within the returned page only. */
+export type EntireSearchSearchResponseGrouping = "page";
 /** Forge namespace the repo lives in, matching the provider stamped on result rows. Rollout: servers predating this field omit it -- clients must treat an absent or empty value as "github". */
 export type AccessibleRepoProvider = "github" | "entire";
 export interface AccessibleRepo {
@@ -263,11 +344,13 @@ export interface EntireSearchSearchResponse {
   /** Per-type tally of the RETURNED (post-fold, post-cap) result list -- "exact for what you can see", distinct from `counts` (corpus match counts, independent of ranking/truncation). Present only on the server-side session-fold path (ENT-1595); omitted otherwise, so a client that ignores it is unaffected. */
   returned_counts?: SearchTypeCounts | undefined;
   counts_lower_bound?: SearchTypeTruncated | undefined;
-  /** True when the fan-out could not query every accessible namespace (some repos errored or timed out), so results may be incomplete. Omitted when the search was complete. A missing (404) namespace -- a new or never-indexed repo -- does not set this. */
+  /** True when the fan-out could not query every accessible namespace (some repos errored or timed out), or when trail results from some repos could not be confirmed (an entire-api failure, or more repos or Changes than one search confirms) and were left out, so results may be incomplete. Omitted when the search was complete. A missing (404) namespace -- a new or never-indexed repo -- does not set this. */
   partial?: boolean | undefined;
   fanout?: FanoutStats | undefined;
   /** Resolved placement ULIDs of the repos counted in `fanout.missing` (matching `accessible_repos[].repo_id`; a filter value that is a row alias echoes its home placement), so a client can tell the user which repo is still being indexed instead of showing a generic empty state (ENT-3634). Deliberately top-level, not inside `fanout`, whose values are numeric counters that clients merge by summation. Populated only when the request supplied a repo filter; omitted on unscoped searches, where hundreds of accessible repos may be unindexed. Missing repos still do not set `partial`. */
   missing_repos?: EntireSearchSearchResponseMissingReposList | undefined;
+  /** Present when trails were requested. "page" means Changes are grouped under their Trail within the returned page only. */
+  grouping?: EntireSearchSearchResponseGrouping | undefined;
   /** The caller's broad search scope in this cell -- every repo an unfiltered search would cover, independent of any repo filter on this request (ENT-1158; parity with peregrine's accessible_repos on code search). Lets the repo-filter UI offer the authoritative searchable set instead of deriving options from filter-narrowed results. Sorted by repo full name. Omitted when empty. */
   accessible_repos?: EntireSearchSearchResponseAccessibleReposList | undefined;
 }
@@ -297,8 +380,8 @@ export const searchSemantic: API.OperationMethod<
   SearchSemanticError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c1, 1) as any as S.Schema<SearchSemanticRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<EntireSearchSearchResponse>,
+  input: __S(18, __c1, 2) as any as S.Schema<SearchSemanticRequest>,
+  output: __S(28, __c1, 12) as any as S.Schema<EntireSearchSearchResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -331,6 +414,8 @@ function __c1(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           q: S.String.pipe(T.Query()),
@@ -343,11 +428,13 @@ function __c1(j: number): any {
           filter_type: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
+          file_path: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          trail_status: S.optional(__S(17, __c1, 1).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/semantic-search/search/v1/search", code: 200 }),
         ),
       ).annotate({ identifier: "SearchSemanticRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           matchType: S.String,
@@ -363,17 +450,17 @@ function __c1(j: number): any {
           matchedIn: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchMeta" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           data: S.Unknown,
-          searchMeta: __S(18, __c1, 2),
+          searchMeta: __S(19, __c1, 3),
         }),
       ).annotate({ identifier: "SearchResult" });
-    case 4:
-      return S.Array(__S(19, __c1, 3));
     case 5:
+      return S.Array(__S(20, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           total_ms: S.Number,
@@ -386,7 +473,7 @@ function __c1(j: number): any {
           session_names_ms: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SearchTiming" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           repos: S.optional(S.Boolean),
@@ -394,9 +481,10 @@ function __c1(j: number): any {
           commits: S.optional(S.Boolean),
           prs: S.optional(S.Boolean),
           sessions: S.optional(S.Boolean),
+          trails: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SearchTypeTruncated" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           repos: S.optional(S.Number),
@@ -404,9 +492,10 @@ function __c1(j: number): any {
           commits: S.optional(S.Number),
           prs: S.optional(S.Number),
           sessions: S.optional(S.Number),
+          trails: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchTypeCounts" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           attempted: S.Number,
@@ -416,7 +505,7 @@ function __c1(j: number): any {
           timeout: S.Number,
         }),
       ).annotate({ identifier: "FanoutStats" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           repo: S.String,
@@ -424,25 +513,26 @@ function __c1(j: number): any {
           provider: S.String,
         }),
       ).annotate({ identifier: "AccessibleRepo" });
-    case 10:
-      return S.Array(__S(25, __c1, 9));
     case 11:
+      return S.Array(__S(26, __c1, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          results: __S(20, __c1, 4),
+          results: __S(21, __c1, 5),
           total: S.Number,
           page: S.Number,
-          timing: __S(21, __c1, 5),
+          timing: __S(22, __c1, 6),
           reranked: S.optional(S.Boolean),
           truncated: S.optional(S.Boolean),
-          truncated_types: S.optional(__S(22, __c1, 6)),
-          counts: S.optional(__S(23, __c1, 7)),
-          returned_counts: S.optional(__S(23, __c1, 7)),
-          counts_lower_bound: S.optional(__S(22, __c1, 6)),
+          truncated_types: S.optional(__S(23, __c1, 7)),
+          counts: S.optional(__S(24, __c1, 8)),
+          returned_counts: S.optional(__S(24, __c1, 8)),
+          counts_lower_bound: S.optional(__S(23, __c1, 7)),
           partial: S.optional(S.Boolean),
-          fanout: S.optional(__S(24, __c1, 8)),
+          fanout: S.optional(__S(25, __c1, 9)),
           missing_repos: S.optional(__S(16, __c1, 0)),
-          accessible_repos: S.optional(__S(26, __c1, 10)),
+          grouping: S.optional(S.String),
+          accessible_repos: S.optional(__S(27, __c1, 11)),
         }),
       ).annotate({ identifier: "EntireSearchSearchResponse" });
   }

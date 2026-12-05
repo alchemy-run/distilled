@@ -46,21 +46,31 @@ export interface AuthorizeOAuthConnectionRequest {
   redirect_uri?: string | undefined;
   /** Optional state value. If omitted, Sprites generates one that ties the callback to the organization. */
   state?: string | undefined;
+  /** Base URL of a self-hosted provider, such as a Discourse forum */
+  site_url?: string | undefined;
+  /** Application name shown during consent, for providers that ask for one */
+  application_name?: string | undefined;
+  /** Where the provider sends the browser after consent, for providers that support it */
+  auth_redirect?: string | undefined;
+  /** User to associate with the connector */
+  user_id?: string | undefined;
 }
 /** OAuth authorization response */
 export interface OAuthAuthorizeResponse {
   /** Provider URL where the user grants access. */
   authorize_url: string;
+  /** When the authorization URL expires, for providers whose URLs do */
+  expires_at?: string | undefined;
   /** State value that must be sent back to the callback. */
   state: string;
 }
 export interface ChangeFileModeRequest {
   name: string;
-  asRoot: boolean;
+  asRoot?: boolean | undefined;
   mode: string;
   path: string;
-  recursive: boolean;
-  workingDir: string;
+  recursive?: boolean | undefined;
+  workingDir?: string | undefined;
 }
 export interface ChmodResult {
   mode: string;
@@ -71,14 +81,18 @@ export interface ChmodResponse {
   affected: ChmodResponseAffectedList;
   count: number;
 }
+/** A numeric ID, or a name or numeric ID as a string */
+export type ChownId = number | string;
 export interface ChangeFileOwnerRequest {
   name: string;
-  asRoot: boolean;
-  gid: unknown;
+  asRoot?: boolean | undefined;
+  /** A group ID or group name */
+  gid?: ChownId | undefined;
   path: string;
-  recursive: boolean;
-  uid: unknown;
-  workingDir: string;
+  recursive?: boolean | undefined;
+  /** A user ID or user name */
+  uid?: ChownId | undefined;
+  workingDir?: string | undefined;
 }
 export interface ChownResult {
   gid: number;
@@ -92,12 +106,12 @@ export interface ChownResponse {
 }
 export interface CopyFileRequest {
   name: string;
-  asRoot: boolean;
+  asRoot?: boolean | undefined;
   dest: string;
-  preserveAttrs: boolean;
-  recursive: boolean;
+  preserveAttrs?: boolean | undefined;
+  recursive?: boolean | undefined;
   source: string;
-  workingDir: string;
+  workingDir?: string | undefined;
 }
 export interface CopyResult {
   dest: string;
@@ -121,6 +135,7 @@ export interface StreamEvent {
 }
 export type CreateCheckpointResponseBodyList = Array<StreamEvent>;
 export type CreateCheckpointResponse = CreateCheckpointResponseBodyList;
+export type CustomApiAuthMethod = "header" | "url_path" | "query_param" | "custom_header";
 /** Provider API paths the connector may call. Supports exact paths and trailing `*` prefix wildcards. */
 export type AccessPolicyAllowedEndpointsList = Array<string>;
 /** Provider API paths the connector may not call, matched without regard to case. Block rules are checked before allow rules. */
@@ -140,18 +155,40 @@ export interface AccessPolicy {
   /** Labels the calling sprite must have. All listed labels are required. */
   sprite_labels?: AccessPolicySpriteLabelsList | undefined;
 }
-export interface CreateOAuthApiKeyConnectionRequest {
+export interface CreateCustomApiConnectorRequest {
+  /** Connector name. This is the connector's unique identity within the organization: creating a second custom API connector with the same name updates the existing connector in place rather than creating another one. */
+  name?: string | undefined;
+  /** Base URL of the provider API. Gateway paths are appended to it when a sprite calls the connector. */
+  base_api_url?: string | undefined;
+  /** Credential sent to the provider. Stored encrypted and never returned by the API. */
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  /** Where the credential is placed on provider requests. `header` sends an `Authorization` header prefixed by `auth_header_prefix`; `url_path` substitutes it into `auth_url_path_template`; `query_param` adds it as the `auth_query_param_name` query parameter; `custom_header` sends it as the `auth_custom_header_name` header. Defaults to `header`. */
+  auth_method?: CustomApiAuthMethod | (string & {}) | undefined;
+  /** Prefix for the `Authorization` header value when `auth_method` is `header`. Defaults to `Bearer`. An empty string sends the bare credential. */
+  auth_header_prefix?: string | undefined;
+  /** Path segment inserted between `base_api_url` and the requested path when `auth_method` is `url_path`. `{token}` is replaced with the credential. */
+  auth_url_path_template?: string | undefined;
+  /** Query parameter that carries the credential when `auth_method` is `query_param`. Defaults to `api_key`. */
+  auth_query_param_name?: string | undefined;
+  /** Header that carries the credential when `auth_method` is `custom_header`. Defaults to `X-Api-Key`. Reserved hop-by-hop and identity headers are rejected. */
+  auth_custom_header_name?: string | undefined;
+  /** URL the connector test fetches with the credential attached. For `auth_method` `url_path` give a path relative to `base_api_url` (such as `/me`), because the test joins `base_api_url`, the token path and this value; for every other method give an absolute URL. Stored for later tests; creating a connector does not run the test. */
+  test_url?: string | undefined;
+  /** Free-form description shown in the dashboard. */
+  description?: string | undefined;
+  /** Optional refresh token stored alongside the credential. Stored encrypted and never returned. */
+  refresh_token?: string | Redacted.Redacted<string> | undefined;
   /** Initial access policy. Empty or missing policies deny sprite use until updated. */
   access_policy?: AccessPolicy | undefined;
-  /** Provider API key. Stored encrypted and never returned by the API. */
-  api_key: string | Redacted.Redacted<string>;
-  /** Required for Upstash Redis: immutable HTTPS database REST URL. Not used by fixed-host providers. */
-  base_api_url?: string | undefined;
-  /** API-key provider. */
-  provider: string;
 }
-/** How the connector was created. */
-export type ConnectionConnectionType = "oauth" | "api_key" | "provisioned" | "internal";
+export type ConnectionType =
+  | "oauth"
+  | "api_key"
+  | "provisioned"
+  | "internal"
+  | "object_store"
+  | "platform"
+  | "network";
 /** Connector provider note */
 export interface ProviderNote {
   /** Note body. Backticks mark inline code. */
@@ -164,107 +201,133 @@ export type ConnectionNotesList = Array<ProviderNote>;
 /** Connector */
 export interface Connection {
   /** Policy controlling which sprites and provider endpoints may use this connector. */
-  access_policy?: AccessPolicy | undefined;
+  access_policy: AccessPolicy;
   /** How the connector was created. */
-  connection_type?: ConnectionConnectionType | undefined;
+  connection_type: ConnectionType;
   /** Connector ID used in gateway URLs. */
   id: string;
   /** When the connector was created. */
-  inserted_at?: string | undefined;
+  inserted_at: string;
   /** Provider notes about this connection, derived from its saved settings. */
   notes?: ConnectionNotesList | undefined;
   /** Provider key. See https://fly.io/sprites/ecosystem/ for current connectors. */
   provider: string;
   /** Provider account, workspace, or key identifier. */
-  provider_account_id: string;
+  provider_account_id: string | null;
   /** Human-readable provider account name. */
-  provider_account_name?: string | undefined;
+  provider_account_name: string | null;
   /** Provider-specific metadata such as workspace URLs, custom API base URLs, or icon references. */
-  provider_info?: unknown | undefined;
+  provider_info: unknown;
   /** Comma-separated OAuth scopes granted to the connector. */
-  scopes?: string | undefined;
+  scopes: string | null;
+  /** Number of the organization's sprites the access policy admits. Present in lists. */
+  sprite_count?: number | undefined;
   /** When the stored token expires, if the provider issues expiring tokens. */
-  token_expires_at?: string | undefined;
+  token_expires_at: string | null;
   /** When the connector was last updated. */
-  updated_at?: string | undefined;
+  updated_at: string;
   /** Provider-specific curl snippet showing how to call the connector through the gateway. The host is the deployment's connector gateway origin, which defaults to the API host. */
   usage_snippet?: string | undefined;
   /** Sprites user ID that created or owns the connector. */
-  user_id?: string | undefined;
+  user_id: string | null;
 }
 /** Connector response */
 export interface ConnectionResponse {
   /** Sanitized connector. Secrets and encrypted token fields are never returned. */
   connection: Connection;
 }
-/** Authentication type (default: sprite) */
-export type UrlSettingsRequestAuth = "sprite" | "public";
-/** URL settings request */
+export interface CreateOAuthApiKeyConnectionRequest {
+  /** API-key provider. */
+  provider?: string | undefined;
+  /** Provider API key. For Amazon Bedrock, supply a long-term API key. Stored encrypted and never returned by the API. */
+  api_key?: string | Redacted.Redacted<string> | undefined;
+  /** Required for Upstash Redis: immutable HTTPS database REST URL. Not used by fixed-host providers. */
+  base_api_url?: string | undefined;
+  /** AWS region for Amazon Bedrock. Defaults to us-west-2 and stays fixed when the key is replaced. */
+  region?: string | undefined;
+  /** Initial access policy. Empty or missing policies deny sprite use until updated. */
+  access_policy?: AccessPolicy | undefined;
+}
+export type UrlAuth = "sprite" | "public";
+export type UrlPrivateAccess = "admins" | "organization";
+/** URL settings request. An empty object resets the settings to their defaults. */
 export interface UrlSettingsRequest {
   /** Authentication type (default: sprite) */
-  auth?: UrlSettingsRequestAuth | (string & {}) | undefined;
+  auth?: UrlAuth | (string & {}) | undefined;
+  /** Who may access a sprite-authenticated URL (default: admins) */
+  private_access?: UrlPrivateAccess | (string & {}) | undefined;
 }
-export type SpritesCreatePostRequestLabelsList = Array<string>;
+/** Labels to assign to the sprite */
+export type CreateSpriteRequestLabelsList = Array<string>;
+export type SpriteRuntime = "default" | "dev" | "dedicated";
 export interface CreateSpriteRequest {
   /** Unique name for the sprite within the organization */
-  name: string;
+  name?: string | undefined;
   /** URL access configuration */
   url_settings?: UrlSettingsRequest | undefined;
-  /** Labels stamped on the sprite */
-  labels?: SpritesCreatePostRequestLabelsList | undefined;
+  /** Labels to assign to the sprite */
+  labels?: CreateSpriteRequestLabelsList | undefined;
+  /** Whether to start the sprite once it is created (default: true) */
+  start?: boolean | undefined;
+  /** Wait for capacity instead of failing when none is available (default: false) */
+  wait_for_capacity?: boolean | undefined;
+  /** Runtime to create the sprite on (default: `default`) */
+  runtime?: SpriteRuntime | (string & {}) | undefined;
 }
+export type SpriteBackend = "sprites_1" | "sprites_2";
 /** Labels assigned to the sprite. Omitted when empty. */
 export type SpriteResponseLabelsList = Array<string>;
-/** Runtime status */
-export type SpriteResponseStatus = "cold" | "warm" | "running";
-/** Authentication type */
-export type UrlSettingsAuth = "sprite" | "public";
-/** Who may access a sprite-authenticated URL. */
-export type UrlSettingsPrivateAccess = "admins" | "organization";
+export type SpriteRunningStatus = "cold" | "warm" | "running" | "suspended" | "deleting" | "error";
 /** URL access settings */
 export interface UrlSettings {
   /** Authentication type */
-  auth: UrlSettingsAuth;
-  /** Who may access a sprite-authenticated URL. */
-  private_access?: UrlSettingsPrivateAccess | undefined;
+  auth: UrlAuth;
+  /** Who may access a sprite-authenticated URL. Present when `auth` is `sprite`. */
+  private_access?: UrlPrivateAccess | undefined;
 }
 /** Sprite resource */
 export interface SpriteResponse {
+  /** Which Sprites generation runs the sprite: `sprites_1` or `sprites_2`. Present on `/v1/sprites` list, get, create, and JSON update responses; null only for a backend this API does not name yet. */
+  backend?: SpriteBackend | null | undefined;
   /** Creation timestamp (ISO 8601) */
   created_at: string;
+  /** The same sprite again. Present only when getting a single sprite. */
+  data?: SpriteResponse | undefined;
   /** Version of the sprite environment image. */
-  environment_version?: string | null | undefined;
+  environment_version: string | null;
   /** Unique sprite identifier */
   id: string;
   /** Labels assigned to the sprite. Omitted when empty. */
   labels?: SpriteResponseLabelsList | undefined;
   /** When the sprite was last observed running (ISO 8601), null if not tracked */
-  last_running_at?: string | null | undefined;
+  last_running_at: string | null;
   /** When the sprite was last observed warming (ISO 8601), null if not tracked */
-  last_warming_at?: string | null | undefined;
-  /** Sprite name within the organization */
+  last_warming_at: string | null;
+  /** Sprite name within the organization. */
   name: string;
   /** Organization slug */
   organization: string;
-  /** Compute-provider sprites only: registered services by name. In single-sprite responses, each service with an endpoint also says where it is reached, decided when the request is handled; lists omit these fields. `public_url` (HTTP only) is the service's own public address. `exposure` is `public` when that URL answers anonymously, because a service grant admits the `sprite_public_internet` source; `authenticated` when it needs sprite URL auth; `internal` for TCP, which has no public URL. `internal_url` is how other sprites in the organization call it, subject to a service grant. `grants` lists the service grants that reach it. */
-  services?: unknown | undefined;
   /** Runtime status */
-  status: SpriteResponseStatus;
+  status: SpriteRunningStatus;
   /** Last update timestamp (ISO 8601) */
   updated_at: string;
   /** Sprite HTTP endpoint URL */
-  url: string;
+  url: string | null;
   /** URL access configuration */
-  url_settings?: UrlSettings | null | undefined;
+  url_settings: UrlSettings;
   /** Version configured for or currently running on the sprite. */
-  version?: string | null | undefined;
+  version: string | null;
 }
 export interface DeleteFileRequest {
   name: string;
-  asRoot: boolean;
-  path: string;
-  recursive: boolean;
-  workingDir: string;
+  /** Path or glob to delete, when the request has no JSON body */
+  path?: string | undefined;
+  /** Working directory for resolving relative paths (default: `/home/sprite`) */
+  workingDir?: string | undefined;
+  /** Delete directories and their contents (default: false) */
+  recursive?: boolean | undefined;
+  /** Delete as root instead of the sprite user (default: false) */
+  asRoot?: boolean | undefined;
 }
 export type DeleteResponseDeletedList = Array<string>;
 export interface DeleteResponse {
@@ -287,18 +350,20 @@ export interface DeleteSpriteRequest {
   name: string;
 }
 export interface DeleteSpriteResponse {}
-export type SpriteEnvExecuteCommandRequestCmdList = Array<string>;
-export type SpriteEnvExecuteCommandRequestEnvList = Array<string>;
+/** Command and arguments, one per repetition (default: the `path` executable, or `bash`) */
+export type ExecCommandRequestCmdList = Array<string>;
+/** Environment variables in `KEY=VALUE` format, one per repetition */
+export type ExecCommandRequestEnvList = Array<string>;
 export interface ExecCommandRequest {
   name: string;
-  /** Command to execute (can be repeated for command + args) */
-  cmd: SpriteEnvExecuteCommandRequestCmdList;
+  /** Command and arguments, one per repetition (default: the `path` executable, or `bash`) */
+  cmd?: ExecCommandRequestCmdList | undefined;
   /** Explicit path to executable (defaults to first `cmd` value or `bash`) */
   path?: string | undefined;
   /** Enable stdin from request body (default: `false`) */
   stdin?: boolean | undefined;
-  /** Environment variables in `KEY=VALUE` format (can be repeated) */
-  env?: SpriteEnvExecuteCommandRequestEnvList | undefined;
+  /** Environment variables in `KEY=VALUE` format, one per repetition */
+  env?: ExecCommandRequestEnvList | undefined;
   /** Working directory for the command */
   dir?: string | undefined;
   body?: RawBody | undefined;
@@ -312,19 +377,25 @@ export interface GetCheckpointRequest {
   name: string;
   checkpoint_id: string;
 }
+/** Versions this checkpoint descends from. Present when getting one checkpoint. */
+export type CheckpointInfoHistoryList = Array<string>;
 export interface CheckpointInfo {
   /** User-provided description */
   comment?: string | undefined;
   /** When the checkpoint was created */
   create_time: string;
-  /** Health status (empty = healthy, "mount_failed" = unhealthy) */
+  /** Health status (empty = healthy, "mount_failed" = unhealthy). Present in lists. */
   health?: string | undefined;
-  /** Checkpoint identifier (e.g., `v7`) */
+  /** Versions this checkpoint descends from. Present when getting one checkpoint. */
+  history?: CheckpointInfoHistoryList | undefined;
+  /** Checkpoint identifier */
   id: string;
+  /** Whether the checkpoint was taken automatically */
+  is_auto: boolean;
   /** Parent checkpoint ID */
   source_id?: string | undefined;
 }
-export interface GetConnectionUsageBalanceRequest {
+export interface GetConnectorBalanceRequest {
   id: string;
 }
 /** Managed connector balance */
@@ -345,7 +416,7 @@ export interface ConnectionBalanceResponse {
   /** Balance as reported by the provider. */
   balance: ConnectionBalance;
 }
-export interface GetConnectionUsageUsageRequest {
+export interface GetConnectorUsageRequest {
   id: string;
 }
 /** Usage series point */
@@ -398,7 +469,7 @@ export interface GetNetworkPolicyRequest {
 export interface NetworkPolicyRule {
   /** `allow` or `deny` */
   action?: string | undefined;
-  /** Domain pattern (e.g., `*.github.com`) */
+  /** Domain pattern */
   domain?: string | undefined;
   /** Include rules from preset */
   include?: string | undefined;
@@ -430,11 +501,11 @@ export interface GetResourcesPolicyRequest {
 }
 export interface ResourcesPolicyMemory {
   /** Enable dynamic memory autoscaling (default: false) */
-  autoscale?: boolean | null | undefined;
+  autoscale?: boolean | undefined;
   limit_mb: number;
 }
 export interface ResourcesPolicyDoc {
-  memory?: ResourcesPolicyMemory | null | undefined;
+  memory?: ResourcesPolicyMemory | undefined;
 }
 export interface GetServiceRequest {
   name: string;
@@ -442,33 +513,44 @@ export interface GetServiceRequest {
 }
 /** Command arguments */
 export type ServiceResponseArgsList = Array<string>;
+/** Environment variables added to the base service environment */
+export type ServiceResponseEnvMap = { [key: string]: string | undefined };
 /** Service dependencies */
 export type ServiceResponseNeedsList = Array<string>;
+export type ServiceStatus = "stopped" | "starting" | "running" | "stopping" | "failed";
 export interface ServiceState {
   /** Error message if failed */
   error?: string | undefined;
   /** Service name */
   name: string;
+  /** When the next automatic restart is scheduled */
+  next_restart_at: string;
   /** Process ID when running */
   pid?: number | undefined;
+  /** Consecutive restart attempts */
+  restart_count?: number | undefined;
   /** ISO 8601 timestamp */
-  started_at?: string | undefined;
+  started_at: string;
   /** `stopped`, `starting`, `running`, `stopping`, or `failed` */
-  status: string;
+  status: ServiceStatus;
 }
 export interface ServiceResponse {
   /** Command arguments */
-  args: ServiceResponseArgsList;
+  args: ServiceResponseArgsList | null;
   /** Command to execute */
   cmd: string;
+  /** Working directory for the service */
+  dir?: string | undefined;
+  /** Environment variables added to the base service environment */
+  env?: ServiceResponseEnvMap | undefined;
   /** HTTP port for proxy routing */
-  http_port?: number | null | undefined;
+  http_port?: number | undefined;
   /** Service name */
   name: string;
   /** Service dependencies */
-  needs: ServiceResponseNeedsList;
+  needs: ServiceResponseNeedsList | null;
   /** Current runtime state */
-  state?: ServiceState | null | undefined;
+  state?: ServiceState | undefined;
 }
 export interface GetServiceLogsRequest {
   name: string;
@@ -476,23 +558,20 @@ export interface GetServiceLogsRequest {
   /** Number of lines to return from log buffer (default: all) */
   lines?: number | undefined;
   /** Time to follow new logs (default: `0`, no follow) */
-  duration?: number | undefined;
+  duration?: string | undefined;
 }
 export interface GetServiceLogsResponse {}
 export interface GetSpriteRequest {
   name: string;
 }
-export interface GetUsageIndexRequest {
+export interface GetSpriteUsageRequest {
+  sprite: string;
   /** Inclusive start time in ISO8601 format. */
   start: string;
   /** Exclusive end time in ISO8601 format. Defaults to now. */
   end?: string | undefined;
   /** Bucket duration, such as 1h, or auto. Minimum 1s. Omit for a single total. */
   interval?: string | undefined;
-  /** Set to sprite for a per-sprite breakdown. Defaults to organization totals. */
-  group_by?: string | undefined;
-  /** Limit totals or the sprite breakdown to this cluster. Omit for all clusters. */
-  cluster_id?: string | undefined;
 }
 /** Recorded provider usage in one time bucket */
 export interface UsageBucket {
@@ -504,13 +583,17 @@ export interface UsageBucket {
   hot_storage_byte_sec: number;
   /** Latest observation in the bucket, or null if none exists. */
   last_recorded_at: string | null;
+  /** Bytes sent by the Sprite over its forwarded IP traffic and platform tunnels, excluding managed storage. */
+  network_egress_bytes: number;
+  /** Bytes received by the Sprite over its forwarded IP traffic and platform tunnels, excluding managed storage. */
+  network_ingress_bytes: number;
   /** Reserved memory usage in byte-seconds: configured GiB converted to bytes while running, or for a Sprite running with dynamic memory the memory its host measures it holding. */
   reserved_memory_byte_sec: number;
-  /** Cluster/name, present for single-sprite queries and sprite breakdowns. */
+  /** Sprite reference, present for single-sprite queries and sprite breakdowns. */
   sprite_ref?: string | undefined;
   /** Inclusive bucket start in UTC. */
   start: string;
-  /** Estimated retained bytes multiplied by seconds. Each Sprite contributes its own committed FlyFS objects and stored hibernation image. Cluster and organization totals sum their Sprites. */
+  /** Estimated retained bytes multiplied by seconds. Each Sprite contributes its own committed FlyFS objects and stored hibernation image. Organization totals sum their Sprites. */
   storage_byte_sec: number;
   /** Metered S3 DELETE and multi-object delete requests. A batch counts once. */
   storage_delete_requests: number;
@@ -524,7 +607,7 @@ export interface UsageBucket {
   storage_request_attempts: number;
   /** Metered S3 PUT, COPY and LIST requests in the bucket. */
   storage_write_requests: number;
-  /** Stored hibernation image byte-seconds for this Sprite or the sum across the selected cluster or organization. FlyFS images already contribute to storage_byte_sec. Null when observations do not cover the entire bucket. */
+  /** Stored hibernation image byte-seconds for this Sprite or the sum across the organization. FlyFS images already contribute to storage_byte_sec. Null when observations do not cover the entire bucket. */
   suspend_storage_byte_sec: number | null;
 }
 /** Available usage ordered by start time and sprite. Missing records contribute zero to these sums. Check partial before treating them as complete totals. */
@@ -542,46 +625,49 @@ export interface UsageResponse {
   /** Available usage ordered by start time and sprite. Missing records contribute zero to these sums. Check partial before treating them as complete totals. */
   usage: UsageResponseUsageList;
 }
-export interface GetUsageSpriteRequest {
-  /** Start time in ISO8601 format. */
+export interface GetUsageRequest {
+  /** Inclusive start time in ISO8601 format. */
   start: string;
-  /** End time in ISO8601 format. Defaults to now. */
+  /** Exclusive end time in ISO8601 format. Defaults to now. */
   end?: string | undefined;
-  /** Limit sprite references to this cluster. Omit for all clusters. */
-  cluster_id?: string | undefined;
-}
-/** Sorted cluster/name references with recorded usage in the period, including deleted sprites. */
-export type UsageSpritesResponseSpriteRefsList = Array<string>;
-/** Sprites with retained usage observations */
-export interface UsageSpritesResponse {
-  /** Requested end in UTC. */
-  end: string;
-  /** Sorted cluster/name references with recorded usage in the period, including deleted sprites. */
-  sprite_refs: UsageSpritesResponseSpriteRefsList;
-  /** Requested start in UTC. */
-  start: string;
+  /** Bucket duration, such as 1h, or auto. Minimum 1s. Omit for a single total. */
+  interval?: string | undefined;
+  /** Set to sprite for a per-sprite breakdown. Defaults to organization totals. */
+  group_by?: string | undefined;
 }
 export interface KillExecSessionRequest {
   name: string;
   session_id: string;
   /** Signal to send (default: `SIGTERM`) */
   signal?: string | undefined;
-  /** Timeout waiting for process to exit (default: `10s`) */
-  timeout?: number | undefined;
+  /** How long to wait for the process to exit before killing it, as a duration (default: `10s`) */
+  timeout?: string | undefined;
 }
 export interface KillExecSessionResponse {}
 export interface ListCheckpointsRequest {
   name: string;
+  /** Include automatic checkpoints (default: false) */
+  includeAuto?: boolean | undefined;
+  /** Include unhealthy checkpoints (default: false) */
+  includeUnhealthy?: boolean | undefined;
+  /** List the checkpoints whose history contains this version, as plain text, instead */
+  history?: string | undefined;
 }
-export type ListCheckpointsResponseBodyList = Array<CheckpointInfo>;
-export type ListCheckpointsResponse = ListCheckpointsResponseBodyList;
+/** Checkpoints, newest first, or null when there are none */
+export type CheckpointList = Array<CheckpointInfo>;
+export type ListCheckpointsResponse = CheckpointList | null;
 export interface ListDirectoryRequest {
   name: string;
-  /** Path to the directory to list */
-  path: string;
-  /** Working directory for resolving relative paths */
-  workingDir: string;
+  /** Directory or glob to list (default: the working directory) */
+  path?: string | undefined;
+  /** Working directory for resolving relative paths (default: `/home/sprite`) */
+  workingDir?: string | undefined;
+  /** Glob to filter a glob listing's entries by name */
+  pattern?: string | undefined;
+  /** List a glob's matching directories recursively (default: false) */
+  recursive?: boolean | undefined;
 }
+export type EntryType = "file" | "directory";
 export interface Entry {
   isDir: boolean;
   modTime: string;
@@ -589,12 +675,14 @@ export interface Entry {
   name: string;
   path: string;
   size: number;
-  type: string;
+  type: EntryType;
 }
+/** The entries, or null when a glob matches nothing */
 export type ListResponseEntriesList = Array<Entry>;
 export interface ListResponse {
   count: number;
-  entries: ListResponseEntriesList;
+  /** The entries, or null when a glob matches nothing */
+  entries: ListResponseEntriesList | null;
   path: string;
 }
 export interface ListExecSessionsRequest {
@@ -612,7 +700,7 @@ export interface ExecSession {
   /** Whether the session has recent output or attached clients */
   is_active: boolean;
   /** Time of the most recent output */
-  last_activity?: string | null | undefined;
+  last_activity?: string | undefined;
   /** Whether the session has a TTY */
   tty: boolean;
   /** Working directory */
@@ -642,8 +730,8 @@ export interface ConnectionListResponse {
 export interface ListServicesRequest {
   name: string;
 }
-export type ListServicesResponseBodyList = Array<ServiceResponse>;
-export type ListServicesResponse = ListServicesResponseBodyList;
+export type ServiceList = Array<ServiceResponse>;
+export type ListServicesResponse = ServiceList;
 export interface ListSpritesRequest {
   /** Filter sprites by name prefix */
   prefix?: string | undefined;
@@ -651,164 +739,106 @@ export interface ListSpritesRequest {
   max_results?: number | undefined;
   /** Token from previous response for pagination */
   continuation_token?: string | undefined;
+  /** The same as `max_results` */
+  page_size?: number | undefined;
+}
+/** The same list as `sprites` */
+export type SpriteListResponseDataList = Array<SpriteResponse>;
+/** The organization's slug and sprite limits */
+export interface SpriteListOrg {
+  name: string | null;
+  running_limit: number | null;
+  warm_limit: number | null;
+}
+export interface SpriteListPagination {
+  next_page_token: string | null;
+  page_size: number;
 }
 /** List of sprite resources */
 export type SpriteListResponseSpritesList = Array<SpriteResponse>;
 /** Paginated sprite list */
 export interface SpriteListResponse {
-  /** Number of returned sprites currently cold. */
+  /** Number of returned sprites in any other state. */
   cold: number;
+  /** The same list as `sprites` */
+  data: SpriteListResponseDataList;
   /** Whether more results are available */
   has_more: boolean;
   /** Organization slug. */
-  name: string;
-  /** Token for fetching the next page of results */
-  next_continuation_token?: string | null | undefined;
+  name: string | null;
+  /** Token for fetching the next page of results, or null on the last page */
+  next_continuation_token: string | null;
+  org: SpriteListOrg;
+  pagination: SpriteListPagination;
   /** Number of returned sprites currently running. */
   running: number;
   /** Organization-wide active sprite limit. */
-  running_limit?: number | undefined;
+  running_limit: number | null;
   /** List of sprite resources */
   sprites: SpriteListResponseSpritesList;
+  /** Number of returned sprites currently suspended. */
+  suspended: number;
   /** Number of returned sprites currently warm. */
   warm: number;
   /** Organization-wide warm sprite limit. */
-  warm_limit?: number | undefined;
+  warm_limit: number | null;
+}
+export interface ListUsageSpritesRequest {
+  /** Start time in ISO8601 format. */
+  start: string;
+  /** End time in ISO8601 format. Defaults to now. */
+  end?: string | undefined;
+}
+/** Sorted Sprite references with recorded usage in the period, including deleted sprites. */
+export type UsageSpritesResponseSpriteRefsList = Array<string>;
+/** Sprites with retained usage observations */
+export interface UsageSpritesResponse {
+  /** Requested end in UTC. */
+  end: string;
+  /** Sorted Sprite references with recorded usage in the period, including deleted sprites. */
+  sprite_refs: UsageSpritesResponseSpriteRefsList;
+  /** Requested start in UTC. */
+  start: string;
 }
 export interface OauthConnectionCallbackRequest {
   provider: string;
-  /** Initial access policy. Empty or missing policies deny sprite use until updated. */
-  access_policy?: AccessPolicy | undefined;
   /** Authorization code returned by the provider. */
-  code: string;
+  code?: string | undefined;
+  /** The credential, for providers whose flow does not hand back a `code`. One of `code`, `credential` or `payload` is required. */
+  credential?: string | Redacted.Redacted<string> | undefined;
+  /** The provider's payload, for providers that hand back one instead of a `code` */
+  payload?: string | undefined;
   /** Redirect URI used to create the authorization URL. */
   redirect_uri?: string | undefined;
   /** State value from the authorize response. */
   state?: string | undefined;
-}
-/** Where the credential is placed on provider requests. `header` sends an `Authorization` header prefixed by `auth_header_prefix`; `url_path` substitutes it into `auth_url_path_template`; `query_param` adds it as the `auth_query_param_name` query parameter; `custom_header` sends it as the `auth_custom_header_name` header. Defaults to `header`. */
-export type OAuthConnectionsCreateCustomApiPostRequestAuthMethod =
-  | "header"
-  | "url_path"
-  | "query_param"
-  | "custom_header";
-export interface OAuthConnectionsCreateCustomApiPostRequest {
   /** Initial access policy. Empty or missing policies deny sprite use until updated. */
   access_policy?: AccessPolicy | undefined;
-  /** Credential sent to the provider. Stored encrypted and never returned by the API. */
-  access_token: string | Redacted.Redacted<string>;
-  /** Header that carries the credential when `auth_method` is `custom_header`. Defaults to `X-Api-Key`. Reserved hop-by-hop and identity headers are rejected. */
-  auth_custom_header_name?: string | undefined;
-  /** Prefix for the `Authorization` header value when `auth_method` is `header`. Defaults to `Bearer`. An empty string sends the bare credential. */
-  auth_header_prefix?: string | undefined;
-  /** Where the credential is placed on provider requests. `header` sends an `Authorization` header prefixed by `auth_header_prefix`; `url_path` substitutes it into `auth_url_path_template`; `query_param` adds it as the `auth_query_param_name` query parameter; `custom_header` sends it as the `auth_custom_header_name` header. Defaults to `header`. */
-  auth_method?: OAuthConnectionsCreateCustomApiPostRequestAuthMethod | (string & {}) | undefined;
-  /** Query parameter that carries the credential when `auth_method` is `query_param`. Defaults to `api_key`. */
-  auth_query_param_name?: string | undefined;
-  /** Path segment inserted between `base_api_url` and the requested path when `auth_method` is `url_path`. `{token}` is replaced with the credential. */
-  auth_url_path_template?: string | undefined;
-  /** Base URL of the provider API. Gateway paths are appended to it when a sprite calls the connector. */
-  base_api_url: string;
-  /** Free-form description shown in the dashboard. */
-  description?: string | undefined;
-  /** Connector name. This is the connector's unique identity within the organization: creating a second custom API connector with the same name updates the existing connector in place rather than creating another one. */
-  name: string;
-  /** Optional refresh token stored alongside the credential. Stored encrypted and never returned. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
-  /** URL the connector test fetches with the credential attached. For `auth_method` `url_path` give a path relative to `base_api_url` (such as `/me`), because the test joins `base_api_url`, the token path and this value; for every other method give an absolute URL. Stored for later tests; creating a connector does not run the test. */
-  test_url?: string | undefined;
-}
-/** Where the credential is placed on provider requests. See the create request for each method. */
-export type OAuthConnectionsUpdateCustomApiPutRequestAuthMethod =
-  | "header"
-  | "url_path"
-  | "query_param"
-  | "custom_header";
-export interface OAuthConnectionsUpdateCustomApiPutRequest {
-  id: string;
-  /** Replacement credential. Omitted or blank values keep the stored credential and leave `refresh_token` untouched; they are rejected with 422 when `base_api_url` or `test_url` moves to an origin the stored credential was not entered for. Stored encrypted and never returned. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
-  /** Header name for `auth_method` `custom_header`. Reserved headers are rejected. */
-  auth_custom_header_name?: string | undefined;
-  /** Prefix for the `Authorization` header value when `auth_method` is `header`. */
-  auth_header_prefix?: string | undefined;
-  /** Where the credential is placed on provider requests. See the create request for each method. */
-  auth_method?: OAuthConnectionsUpdateCustomApiPutRequestAuthMethod | (string & {}) | undefined;
-  /** Query parameter name for `auth_method` `query_param`. */
-  auth_query_param_name?: string | undefined;
-  /** Path template for `auth_method` `url_path`. `{token}` is replaced with the credential. */
-  auth_url_path_template?: string | undefined;
-  /** Base URL of the provider API. */
-  base_api_url?: string | undefined;
-  /** Free-form description shown in the dashboard. */
-  description?: string | undefined;
-  /** New connector name. The name is the connector's identity within the organization, so it must not collide with another custom API connector. */
-  name?: string | undefined;
-  /** Replacement refresh token, applied only together with a non-empty `access_token`; sent on its own it changes nothing. Omit it to keep the stored refresh token, except when the update moves the connector to a new origin: then the stored refresh token is dropped. An empty string sent with a new `access_token` stores an empty refresh token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
-  /** URL the connector test fetches. A path relative to `base_api_url` (such as `/me`) for `auth_method` `url_path`; an absolute URL for every other method. */
-  test_url?: string | undefined;
+  /** User to associate with the connector, when the provider does not name one */
+  user_id?: string | undefined;
 }
 export interface PatchOAuthConnectionRequest {
   id: string;
   /** Replacement access policy. */
-  access_policy: AccessPolicy;
-}
-/** Where the credential is placed. See the create request for each method. Defaults to `header`. */
-export type PostOAuthConnectionsTestCustomApiRequestAuthMethod =
-  | "header"
-  | "url_path"
-  | "query_param"
-  | "custom_header";
-export interface PostOAuthConnectionsTestCustomApiRequest {
-  /** Credential to test. Required unless `connection_id` supplies the stored one, which it does only for a request to the connector's stored origins. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
-  /** Header name for `auth_method` `custom_header`. */
-  auth_custom_header_name?: string | undefined;
-  /** Prefix for the `Authorization` header value when `auth_method` is `header`. */
-  auth_header_prefix?: string | undefined;
-  /** Where the credential is placed. See the create request for each method. Defaults to `header`. */
-  auth_method?: PostOAuthConnectionsTestCustomApiRequestAuthMethod | (string & {}) | undefined;
-  /** Query parameter name for `auth_method` `query_param`. */
-  auth_query_param_name?: string | undefined;
-  /** Path template for `auth_method` `url_path`. */
-  auth_url_path_template?: string | undefined;
-  /** Base URL of the provider API. Used to build the request when `auth_method` is `url_path`. */
-  base_api_url?: string | undefined;
-  /** Existing custom API connector to test. When set, omitted or blank fields fall back to the connector's stored credential and settings, so a stored connector can be re-tested without resending its token. The stored credential is only sent to the connector's stored `base_api_url` or `test_url` origin (scheme, host and port); testing against any other origin needs `access_token`. */
-  connection_id?: string | undefined;
-  /** URL fetched with the credential attached. For `auth_method` `url_path` give a path relative to `base_api_url` (such as `/me`); the request joins `base_api_url`, the token path and this value, so an absolute URL here would be appended to the base URL. For every other method give an absolute URL. Required unless `connection_id` supplies a stored test URL. URLs that resolve to internal addresses are rejected. */
-  test_url?: string | undefined;
-}
-/** `ok` when the test URL answered with a 2xx status. Credential and validation failures are reported as `error` inside a 200 response. */
-export type CustomApiTestResultStatus = "ok" | "error";
-/** Custom API connector test result */
-export interface CustomApiTestResult {
-  /** Round-trip time of the test request. Null when no request was sent. */
-  latency_ms?: number | null | undefined;
-  /** Human-readable outcome, such as the HTTP status the provider returned. */
-  message: string;
-  /** `ok` when the test URL answered with a 2xx status. Credential and validation failures are reported as `error` inside a 200 response. */
-  status: CustomApiTestResultStatus;
-}
-/** Custom API connector test response */
-export interface CustomApiTestResponse {
-  /** Test outcome. */
-  result: CustomApiTestResult;
+  access_policy?: AccessPolicy | undefined;
 }
 export interface ProvisionOAuthConnectionRequest {
   /** Provider to provision. */
-  provider: string;
+  provider?: string | undefined;
 }
 /** Command arguments */
 export type PutServiceRequestArgsList = Array<string>;
+/** Environment variables to add to the base service environment */
+export type PutServiceRequestEnvMap = { [key: string]: string | undefined };
 /** Service dependencies (started first) */
 export type PutServiceRequestNeedsList = Array<string>;
 export interface PutServiceRequest {
   name: string;
   service_name: string;
+  /** The same as `duration` */
+  timeout?: string | undefined;
   /** Time to monitor logs after starting (default: `5s`) */
-  duration?: number | undefined;
+  duration?: string | undefined;
   /** Command arguments */
   args?: PutServiceRequestArgsList | undefined;
   /** Command to execute */
@@ -816,26 +846,31 @@ export interface PutServiceRequest {
   /** Working directory for the service */
   dir?: string | undefined;
   /** Environment variables to add to the base service environment */
-  env?: unknown | undefined;
+  env?: PutServiceRequestEnvMap | undefined;
   /** HTTP port for proxy routing */
-  http_port?: number | null | undefined;
+  http_port?: number | undefined;
   /** Service dependencies (started first) */
   needs?: PutServiceRequestNeedsList | undefined;
+}
+/** The service already runs this command; nothing was changed */
+export interface ServiceAlreadyRunning {
+  message: string;
+  name: string;
 }
 export interface ReadFileRequest {
   name: string;
   /** Path to the file to read */
   path: string;
-  /** Working directory for resolving relative paths */
-  workingDir: string;
+  /** Working directory for resolving relative paths (default: `/home/sprite`) */
+  workingDir?: string | undefined;
 }
 export interface ReadFileResponse {}
 export interface RenameFileRequest {
   name: string;
-  asRoot: boolean;
+  asRoot?: boolean | undefined;
   dest: string;
   source: string;
-  workingDir: string;
+  workingDir?: string | undefined;
 }
 export interface RenameResponse {
   dest: string;
@@ -845,7 +880,7 @@ export interface RestartServiceRequest {
   name: string;
   service_name: string;
   /** Time to monitor logs after starting (default: `5s`) */
-  duration?: number | undefined;
+  duration?: string | undefined;
 }
 export interface RestartServiceResponse {}
 export interface RestoreCheckpointRequest {
@@ -876,54 +911,109 @@ export interface SetPrivilegesPolicyRequest {
 export interface SetPrivilegesPolicyResponse {}
 export interface SetResourcesPolicyRequest {
   name: string;
-  memory?: ResourcesPolicyMemory | null | undefined;
+  memory?: ResourcesPolicyMemory | undefined;
 }
 export interface SetResourcesPolicyResponse {}
 export interface StartServiceRequest {
   name: string;
   service_name: string;
   /** Time to monitor logs after starting (default: `5s`) */
-  duration?: number | undefined;
+  duration?: string | undefined;
 }
 export interface StartServiceResponse {}
 export interface StopServiceRequest {
   name: string;
   service_name: string;
   /** Timeout waiting for service to stop (default: `10s`) */
-  timeout?: number | undefined;
+  timeout?: string | undefined;
 }
 export interface StopServiceResponse {}
+export interface TestCustomApiConnectorRequest {
+  /** Existing custom API connector to test. When set, omitted or blank fields fall back to the connector's stored credential and settings, so a stored connector can be re-tested without resending its token. The stored credential is only sent to the connector's stored `base_api_url` or `test_url` origin (scheme, host and port); testing against any other origin needs `access_token`. */
+  connection_id?: string | undefined;
+  /** Credential to test. Required unless `connection_id` supplies the stored one, which it does only for a request to the connector's stored origins. */
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  /** URL fetched with the credential attached. For `auth_method` `url_path` give a path relative to `base_api_url` (such as `/me`); the request joins `base_api_url`, the token path and this value, so an absolute URL here would be appended to the base URL. For every other method give an absolute URL. Required unless `connection_id` supplies a stored test URL. URLs that resolve to internal addresses are rejected. */
+  test_url?: string | undefined;
+  /** Base URL of the provider API. Used to build the request when `auth_method` is `url_path`. */
+  base_api_url?: string | undefined;
+  /** Where the credential is placed. See the create request for each method. Defaults to `header`. */
+  auth_method?: CustomApiAuthMethod | (string & {}) | undefined;
+  /** Prefix for the `Authorization` header value when `auth_method` is `header`. */
+  auth_header_prefix?: string | undefined;
+  /** Path template for `auth_method` `url_path`. */
+  auth_url_path_template?: string | undefined;
+  /** Query parameter name for `auth_method` `query_param`. */
+  auth_query_param_name?: string | undefined;
+  /** Header name for `auth_method` `custom_header`. */
+  auth_custom_header_name?: string | undefined;
+}
+export type CustomApiTestStatus = "ok" | "error";
+/** Custom API connector test result */
+export interface CustomApiTestResult {
+  /** Round-trip time of the test request. Null when no request was sent. */
+  latency_ms?: number | null | undefined;
+  /** Human-readable outcome, such as the HTTP status the provider returned. */
+  message: string;
+  /** `ok` when the test URL answered with a 2xx status. Credential and validation failures are reported as `error` inside a 200 response. */
+  status: CustomApiTestStatus;
+}
+/** Custom API connector test response */
+export interface CustomApiTestResponse {
+  /** Test outcome. */
+  result: CustomApiTestResult;
+}
+export interface UpdateCustomApiConnectorRequest {
+  id: string;
+  /** New connector name. The name is the connector's identity within the organization, so it must not collide with another custom API connector. */
+  name?: string | undefined;
+  /** Base URL of the provider API. */
+  base_api_url?: string | undefined;
+  /** Replacement credential. Omitted or blank values keep the stored credential and leave `refresh_token` untouched; they are rejected with 422 when `base_api_url` or `test_url` moves to an origin the stored credential was not entered for. Stored encrypted and never returned. */
+  access_token?: string | Redacted.Redacted<string> | undefined;
+  /** Replacement refresh token, applied only together with a non-empty `access_token`; sent on its own it changes nothing. Omit it to keep the stored refresh token, except when the update moves the connector to a new origin: then the stored refresh token is dropped. An empty string sent with a new `access_token` stores an empty refresh token. */
+  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  /** Where the credential is placed on provider requests. See the create request for each method. */
+  auth_method?: CustomApiAuthMethod | (string & {}) | undefined;
+  /** Prefix for the `Authorization` header value when `auth_method` is `header`. */
+  auth_header_prefix?: string | undefined;
+  /** Path template for `auth_method` `url_path`. `{token}` is replaced with the credential. */
+  auth_url_path_template?: string | undefined;
+  /** Query parameter name for `auth_method` `query_param`. */
+  auth_query_param_name?: string | undefined;
+  /** Header name for `auth_method` `custom_header`. Reserved headers are rejected. */
+  auth_custom_header_name?: string | undefined;
+  /** URL the connector test fetches. A path relative to `base_api_url` (such as `/me`) for `auth_method` `url_path`; an absolute URL for every other method. */
+  test_url?: string | undefined;
+  /** Free-form description shown in the dashboard. */
+  description?: string | undefined;
+}
 export interface UpdateOAuthConnectionRequest {
   id: string;
   /** Replacement access policy. */
-  access_policy: AccessPolicy;
+  access_policy?: AccessPolicy | undefined;
 }
+/** Labels replacing the sprite's labels */
+export type UpdateSpriteRequestLabelsList = Array<string>;
 export interface UpdateSpriteRequest {
   name: string;
   /** URL access configuration to update */
-  url_settings: UrlSettingsRequest;
-}
-export interface UsageShowGetRequest {
-  sprite: string;
-  /** Inclusive start time in ISO8601 format. */
-  start: string;
-  /** Exclusive end time in ISO8601 format. Defaults to now. */
-  end?: string | undefined;
-  /** Bucket duration, such as 1h, or auto. Minimum 1s. Omit for a single total. */
-  interval?: string | undefined;
-  /** Sprite's cluster. Defaults to default. */
-  cluster_id?: string | undefined;
+  url_settings?: UrlSettingsRequest | undefined;
+  /** Labels replacing the sprite's labels */
+  labels?: UpdateSpriteRequestLabelsList | undefined;
 }
 export interface WriteFileRequest {
   name: string;
   /** Path to the file to write */
   path: string;
-  /** Working directory for resolving relative paths */
-  workingDir: string;
+  /** Working directory for resolving relative paths (default: `/home/sprite`) */
+  workingDir?: string | undefined;
   /** File permissions in octal (e.g., '0644') */
   mode?: string | undefined;
-  /** Create parent directories if they don't exist */
-  mkdir?: boolean | undefined;
+  /** Create parent directories if they don't exist (default: true) */
+  mkdirParents?: boolean | undefined;
+  /** Write as root instead of the sprite user (default: false) */
+  asRoot?: boolean | undefined;
   body: RawBody;
 }
 export interface WriteResponse {
@@ -931,7 +1021,43 @@ export interface WriteResponse {
   path: string;
   size: number;
 }
-export type AuthorizeOAuthConnectionError = BadRequest | SpritesNotEnabled | SpritesOpError;
+/** An error described by a message */
+export interface MessageError {
+  /** A machine-readable error code, for some errors */
+  code?: string | undefined;
+  /** What went wrong */
+  error: string;
+  /** More about the error, for some errors */
+  message?: string | undefined;
+  /** Whether retrying the same request may succeed, for some errors */
+  retryable?: boolean | undefined;
+}
+/** A filesystem error */
+export interface FsError {
+  /** An errno-style code, such as `ENOENT` */
+  code?: string | undefined;
+  error: string;
+  path?: string | undefined;
+}
+export type Error400Body2 = FsError | MessageError;
+export type ChangesetErrorErrorsValueList = Array<string>;
+export type ChangesetErrorErrorsMap = { [key: string]: ChangesetErrorErrorsValueList | undefined };
+/** Validation errors by field */
+export interface ChangesetError {
+  errors: ChangesetErrorErrorsMap;
+}
+export type ErrorListErrorsList = Array<string>;
+/** Validation errors */
+export interface ErrorList {
+  errors: ErrorListErrorsList;
+}
+export type Error400Body = MessageError | ChangesetError | ErrorList;
+export type AuthorizeOAuthConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
 /** Authorize an OAuth connector Create an OAuth authorization URL for a provider. Use this to start a browser-based consent flow. */
 export const authorizeOAuthConnection: API.OperationMethod<
   AuthorizeOAuthConnectionRequest,
@@ -941,7 +1067,7 @@ export const authorizeOAuthConnection: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AuthorizeOAuthConnectionRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<OAuthAuthorizeResponse>,
-  errors: [BadRequest, SpritesNotEnabled],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -949,7 +1075,12 @@ export const authorizeOAuthConnection: API.OperationMethod<
   span: "AuthorizeOAuthConnection",
 }));
 
-export type ChangeFileModeError = BadRequest | NotFound | SpritesOpError;
+export type ChangeFileModeError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Change File Mode Change file or directory permissions. */
 export const changeFileMode: API.OperationMethod<
   ChangeFileModeRequest,
@@ -959,7 +1090,7 @@ export const changeFileMode: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ChangeFileModeRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<ChmodResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -967,7 +1098,12 @@ export const changeFileMode: API.OperationMethod<
   span: "ChangeFileMode",
 }));
 
-export type ChangeFileOwnerError = BadRequest | NotFound | SpritesOpError;
+export type ChangeFileOwnerError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Change File Owner Change file or directory ownership. */
 export const changeFileOwner: API.OperationMethod<
   ChangeFileOwnerRequest,
@@ -975,9 +1111,9 @@ export const changeFileOwner: API.OperationMethod<
   ChangeFileOwnerError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ChangeFileOwnerRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<ChownResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(113, __c14, 1) as any as S.Schema<ChangeFileOwnerRequest>,
+  output: __S(116, __c14, 4) as any as S.Schema<ChownResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -985,7 +1121,7 @@ export const changeFileOwner: API.OperationMethod<
   span: "ChangeFileOwner",
 }));
 
-export type CopyFileError = BadRequest | NotFound | SpritesOpError;
+export type CopyFileError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
 /** Copy File or Directory Copy a file or directory. */
 export const copyFile: API.OperationMethod<
   CopyFileRequest,
@@ -993,9 +1129,9 @@ export const copyFile: API.OperationMethod<
   CopyFileError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CopyFileRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<CopyResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(232, __c29, 0) as any as S.Schema<CopyFileRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<CopyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1003,7 +1139,12 @@ export const copyFile: API.OperationMethod<
   span: "CopyFile",
 }));
 
-export type CreateCheckpointError = NotFound | SpritesOpError;
+export type CreateCheckpointError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Create Checkpoint Create a new checkpoint of the current sprite state. Returns streaming NDJSON progress. */
 export const createCheckpoint: API.OperationMethod<
   CreateCheckpointRequest,
@@ -1011,9 +1152,9 @@ export const createCheckpoint: API.OperationMethod<
   CreateCheckpointError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CreateCheckpointRequest>,
-  output: __S(330, __c41, 2) as any as S.Schema<CreateCheckpointResponse>,
-  errors: [NotFound],
+  input: __S(328, __c41, 0) as any as S.Schema<CreateCheckpointRequest>,
+  output: __S(338, __c42, 2) as any as S.Schema<CreateCheckpointResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1021,7 +1162,35 @@ export const createCheckpoint: API.OperationMethod<
   span: "CreateCheckpoint",
 }));
 
-export type CreateOAuthApiKeyConnectionError = BadRequest | SpritesNotEnabled | SpritesOpError;
+export type CreateCustomApiConnectorError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
+/** Create a custom API connector Create a connector for any token-authenticated HTTP API. The connector's `name` is its identity within the organization: creating another custom API connector with the same name updates that connector in place instead of adding a second one. Creating does not test the credential; use the test endpoint for that. Requires full access. */
+export const createCustomApiConnector: API.OperationMethod<
+  CreateCustomApiConnectorRequest,
+  ConnectionResponse,
+  CreateCustomApiConnectorError,
+  SpritesOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(424, __c53, 0) as any as S.Schema<CreateCustomApiConnectorRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
+  serviceErrors: FlyIoServiceErrors,
+  protocol: SpritesProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCustomApiConnector",
+}));
+
+export type CreateOAuthApiKeyConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
 /** Create an API-key connector Create a connector from a user-provided API key for providers that support key validation. */
 export const createOAuthApiKeyConnection: API.OperationMethod<
   CreateOAuthApiKeyConnectionRequest,
@@ -1029,9 +1198,9 @@ export const createOAuthApiKeyConnection: API.OperationMethod<
   CreateOAuthApiKeyConnectionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<CreateOAuthApiKeyConnectionRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled],
+  input: __S(472, __c59, 0) as any as S.Schema<CreateOAuthApiKeyConnectionRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1039,7 +1208,12 @@ export const createOAuthApiKeyConnection: API.OperationMethod<
   span: "CreateOAuthApiKeyConnection",
 }));
 
-export type CreateSpriteError = BadRequest | SpritesNotEnabled | Conflict | SpritesOpError;
+export type CreateSpriteError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | Conflict
+  | SpritesOpError;
 /** Create a sprite Create a new sprite with a unique name in your organization */
 export const createSprite: API.OperationMethod<
   CreateSpriteRequest,
@@ -1047,9 +1221,9 @@ export const createSprite: API.OperationMethod<
   CreateSpriteError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<CreateSpriteRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<SpriteResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Conflict],
+  input: __S(480, __c60, 0) as any as S.Schema<CreateSpriteRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<SpriteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1057,7 +1231,12 @@ export const createSprite: API.OperationMethod<
   span: "CreateSprite",
 }));
 
-export type DeleteFileError = BadRequest | NotFound | SpritesOpError;
+export type DeleteFileError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Delete File or Directory Delete a file or directory. */
 export const deleteFile: API.OperationMethod<
   DeleteFileRequest,
@@ -1065,9 +1244,9 @@ export const deleteFile: API.OperationMethod<
   DeleteFileError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<DeleteFileRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<DeleteResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(504, __c63, 0) as any as S.Schema<DeleteFileRequest>,
+  output: __S(505, __c63, 1) as any as S.Schema<DeleteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1075,7 +1254,12 @@ export const deleteFile: API.OperationMethod<
   span: "DeleteFile",
 }));
 
-export type DeleteOAuthConnectionError = SpritesNotEnabled | NotFound | SpritesOpError;
+export type DeleteOAuthConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Delete a connector Delete a connector and its encrypted credentials. */
 export const deleteOAuthConnection: API.OperationMethod<
   DeleteOAuthConnectionRequest,
@@ -1083,9 +1267,9 @@ export const deleteOAuthConnection: API.OperationMethod<
   DeleteOAuthConnectionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<DeleteOAuthConnectionRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<DeleteOAuthConnectionResponse>,
-  errors: [SpritesNotEnabled, NotFound],
+  input: __S(512, __c64, 0) as any as S.Schema<DeleteOAuthConnectionRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<DeleteOAuthConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1093,7 +1277,12 @@ export const deleteOAuthConnection: API.OperationMethod<
   span: "DeleteOAuthConnection",
 }));
 
-export type DeletePrivilegesPolicyError = BadRequest | NotFound | SpritesOpError;
+export type DeletePrivilegesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Delete Privileges Policy Remove privileges policy to revert to default (unrestricted) behavior. */
 export const deletePrivilegesPolicy: API.OperationMethod<
   DeletePrivilegesPolicyRequest,
@@ -1101,9 +1290,9 @@ export const deletePrivilegesPolicy: API.OperationMethod<
   DeletePrivilegesPolicyError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<DeletePrivilegesPolicyRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<DeletePrivilegesPolicyResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(16, __c2, 0) as any as S.Schema<DeletePrivilegesPolicyRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<DeletePrivilegesPolicyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1111,7 +1300,12 @@ export const deletePrivilegesPolicy: API.OperationMethod<
   span: "DeletePrivilegesPolicy",
 }));
 
-export type DeleteResourcesPolicyError = BadRequest | NotFound | SpritesOpError;
+export type DeleteResourcesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Delete Resources Policy Remove resources policy to revert to default behavior. */
 export const deleteResourcesPolicy: API.OperationMethod<
   DeleteResourcesPolicyRequest,
@@ -1119,9 +1313,9 @@ export const deleteResourcesPolicy: API.OperationMethod<
   DeleteResourcesPolicyError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteResourcesPolicyRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<DeleteResourcesPolicyResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteResourcesPolicyRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<DeleteResourcesPolicyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1129,7 +1323,12 @@ export const deleteResourcesPolicy: API.OperationMethod<
   span: "DeleteResourcesPolicy",
 }));
 
-export type DeleteSpriteError = SpritesNotEnabled | NotFound | SpritesOpError;
+export type DeleteSpriteError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Delete a sprite Delete a sprite and all associated resources */
 export const deleteSprite: API.OperationMethod<
   DeleteSpriteRequest,
@@ -1137,9 +1336,9 @@ export const deleteSprite: API.OperationMethod<
   DeleteSpriteError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteSpriteRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<DeleteSpriteResponse>,
-  errors: [SpritesNotEnabled, NotFound],
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteSpriteRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<DeleteSpriteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1147,7 +1346,12 @@ export const deleteSprite: API.OperationMethod<
   span: "DeleteSprite",
 }));
 
-export type ExecCommandError = BadRequest | NotFound | SpritesOpError;
+export type ExecCommandError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Execute Command Execute a command via simple HTTP POST (non-TTY only). Simpler alternative for exec for environments that can't handle websockets. */
 export const execCommand: API.OperationMethod<
   ExecCommandRequest,
@@ -1155,9 +1359,9 @@ export const execCommand: API.OperationMethod<
   ExecCommandError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ExecCommandRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<ExecResult>,
-  errors: [BadRequest, NotFound],
+  input: __S(40, __c5, 0) as any as S.Schema<ExecCommandRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<ExecResult>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1165,7 +1369,12 @@ export const execCommand: API.OperationMethod<
   span: "ExecCommand",
 }));
 
-export type GetCheckpointError = NotFound | SpritesOpError;
+export type GetCheckpointError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Checkpoint Get details of a specific checkpoint. */
 export const getCheckpoint: API.OperationMethod<
   GetCheckpointRequest,
@@ -1173,9 +1382,9 @@ export const getCheckpoint: API.OperationMethod<
   GetCheckpointError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetCheckpointRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<CheckpointInfo>,
-  errors: [NotFound],
+  input: __S(48, __c6, 0) as any as S.Schema<GetCheckpointRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<CheckpointInfo>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1183,51 +1392,58 @@ export const getCheckpoint: API.OperationMethod<
   span: "GetCheckpoint",
 }));
 
-export type GetConnectionUsageBalanceError =
+export type GetConnectorBalanceError =
+  | BadRequest
   | SpritesNotEnabled
   | Forbidden
   | NotFound
   | SpritesOpError;
 /** Get a managed connector's balance Read the provider's authoritative balance for a managed OpenRouter connector. Only connectors created with the provision endpoint have a balance; bring-your-own-key and OAuth connectors answer 404. Requires an unrestricted token, because the balance is organization-wide financial state. */
-export const getConnectionUsageBalance: API.OperationMethod<
-  GetConnectionUsageBalanceRequest,
+export const getConnectorBalance: API.OperationMethod<
+  GetConnectorBalanceRequest,
   ConnectionBalanceResponse,
-  GetConnectionUsageBalanceError,
+  GetConnectorBalanceError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetConnectionUsageBalanceRequest>,
-  output: __S(58, __c7, 2) as any as S.Schema<ConnectionBalanceResponse>,
-  errors: [SpritesNotEnabled, Forbidden, NotFound],
+  input: __S(64, __c8, 0) as any as S.Schema<GetConnectorBalanceRequest>,
+  output: __S(66, __c8, 2) as any as S.Schema<ConnectionBalanceResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetConnectionUsageBalance",
+  span: "GetConnectorBalance",
 }));
 
-export type GetConnectionUsageUsageError =
+export type GetConnectorUsageError =
+  | BadRequest
   | SpritesNotEnabled
   | Forbidden
   | NotFound
   | SpritesOpError;
 /** Get a connector's usage Read gateway spend telemetry for a connector for the current day, week and month to date, with per-model attribution for the month. Windows are calendar periods in UTC: since midnight today, since Monday 00:00 of this week and since the first of the month, not rolling 24-hour, 7-day or 30-day windows. Only provisioned and platform connectors emit gateway metrics; other connectors answer 404. Results are cached for 60 seconds and lag ingestion, so they may differ from the provider's balance. Requires an unrestricted token. */
-export const getConnectionUsageUsage: API.OperationMethod<
-  GetConnectionUsageUsageRequest,
+export const getConnectorUsage: API.OperationMethod<
+  GetConnectorUsageRequest,
   ConnectionUsageResponse,
-  GetConnectionUsageUsageError,
+  GetConnectorUsageError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetConnectionUsageUsageRequest>,
-  output: __S(70, __c8, 6) as any as S.Schema<ConnectionUsageResponse>,
-  errors: [SpritesNotEnabled, Forbidden, NotFound],
+  input: __S(72, __c9, 0) as any as S.Schema<GetConnectorUsageRequest>,
+  output: __S(78, __c9, 6) as any as S.Schema<ConnectionUsageResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetConnectionUsageUsage",
+  span: "GetConnectorUsage",
 }));
 
-export type GetNetworkPolicyError = NotFound | SpritesOpError;
+export type GetNetworkPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Network Policy Get the current network policy configuration. */
 export const getNetworkPolicy: API.OperationMethod<
   GetNetworkPolicyRequest,
@@ -1235,9 +1451,9 @@ export const getNetworkPolicy: API.OperationMethod<
   GetNetworkPolicyError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetNetworkPolicyRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<NetworkPolicyRequest>,
-  errors: [NotFound],
+  input: __S(80, __c10, 0) as any as S.Schema<GetNetworkPolicyRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<NetworkPolicyRequest>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1245,7 +1461,12 @@ export const getNetworkPolicy: API.OperationMethod<
   span: "GetNetworkPolicy",
 }));
 
-export type GetOAuthConnectionError = SpritesNotEnabled | NotFound | SpritesOpError;
+export type GetOAuthConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get a connector Get a single connector by ID. */
 export const getOAuthConnection: API.OperationMethod<
   GetOAuthConnectionRequest,
@@ -1253,9 +1474,9 @@ export const getOAuthConnection: API.OperationMethod<
   GetOAuthConnectionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetOAuthConnectionRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [SpritesNotEnabled, NotFound],
+  input: __S(96, __c12, 0) as any as S.Schema<GetOAuthConnectionRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1263,7 +1484,12 @@ export const getOAuthConnection: API.OperationMethod<
   span: "GetOAuthConnection",
 }));
 
-export type GetPrivilegesPolicyError = NotFound | SpritesOpError;
+export type GetPrivilegesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Privileges Policy Get the current privileges policy configuration (capability and device restrictions). */
 export const getPrivilegesPolicy: API.OperationMethod<
   GetPrivilegesPolicyRequest,
@@ -1271,9 +1497,9 @@ export const getPrivilegesPolicy: API.OperationMethod<
   GetPrivilegesPolicyError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetPrivilegesPolicyRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<PrivilegesPolicyDoc>,
-  errors: [NotFound],
+  input: __S(104, __c13, 0) as any as S.Schema<GetPrivilegesPolicyRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<PrivilegesPolicyDoc>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1281,7 +1507,12 @@ export const getPrivilegesPolicy: API.OperationMethod<
   span: "GetPrivilegesPolicy",
 }));
 
-export type GetResourcesPolicyError = NotFound | SpritesOpError;
+export type GetResourcesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Resources Policy Get the current resources policy configuration (memory limits). */
 export const getResourcesPolicy: API.OperationMethod<
   GetResourcesPolicyRequest,
@@ -1289,9 +1520,9 @@ export const getResourcesPolicy: API.OperationMethod<
   GetResourcesPolicyError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetResourcesPolicyRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<ResourcesPolicyDoc>,
-  errors: [NotFound],
+  input: __S(120, __c15, 0) as any as S.Schema<GetResourcesPolicyRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<ResourcesPolicyDoc>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1299,7 +1530,12 @@ export const getResourcesPolicy: API.OperationMethod<
   span: "GetResourcesPolicy",
 }));
 
-export type GetServiceError = NotFound | SpritesOpError;
+export type GetServiceError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Service Get details of a specific service. */
 export const getService: API.OperationMethod<
   GetServiceRequest,
@@ -1307,9 +1543,9 @@ export const getService: API.OperationMethod<
   GetServiceError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetServiceRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<ServiceResponse>,
-  errors: [NotFound],
+  input: __S(136, __c17, 0) as any as S.Schema<GetServiceRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<ServiceResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1317,7 +1553,12 @@ export const getService: API.OperationMethod<
   span: "GetService",
 }));
 
-export type GetServiceLogsError = NotFound | SpritesOpError;
+export type GetServiceLogsError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Get Service Logs Stream logs for a service. */
 export const getServiceLogs: API.OperationMethod<
   GetServiceLogsRequest,
@@ -1325,9 +1566,9 @@ export const getServiceLogs: API.OperationMethod<
   GetServiceLogsError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetServiceLogsRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<GetServiceLogsResponse>,
-  errors: [NotFound],
+  input: __S(160, __c20, 0) as any as S.Schema<GetServiceLogsRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<GetServiceLogsResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1335,7 +1576,7 @@ export const getServiceLogs: API.OperationMethod<
   span: "GetServiceLogs",
 }));
 
-export type GetSpriteError = SpritesNotEnabled | NotFound | SpritesOpError;
+export type GetSpriteError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
 /** Get a sprite Get details for a specific sprite */
 export const getSprite: API.OperationMethod<
   GetSpriteRequest,
@@ -1343,9 +1584,9 @@ export const getSprite: API.OperationMethod<
   GetSpriteError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetSpriteRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<SpriteResponse>,
-  errors: [SpritesNotEnabled, NotFound],
+  input: __S(168, __c21, 0) as any as S.Schema<GetSpriteRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<SpriteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1353,53 +1594,59 @@ export const getSprite: API.OperationMethod<
   span: "GetSprite",
 }));
 
-export type GetUsageIndexError =
+export type GetSpriteUsageError =
   | BadRequest
   | SpritesNotEnabled
   | Forbidden
+  | NotFound
   | UnprocessableEntity
   | SpritesOpError;
-/** Read organization usage CPU and reserved-memory usage for your organization. Optionally filter by cluster_id. Use group_by=sprite for a per-sprite breakdown. */
-export const getUsageIndex: API.OperationMethod<
-  GetUsageIndexRequest,
+/** Read sprite usage CPU and reserved-memory usage for a sprite. Includes deleted sprites with retained usage. */
+export const getSpriteUsage: API.OperationMethod<
+  GetSpriteUsageRequest,
   UsageResponse,
-  GetUsageIndexError,
+  GetSpriteUsageError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetUsageIndexRequest>,
-  output: __S(170, __c21, 2) as any as S.Schema<UsageResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
+  input: __S(176, __c22, 0) as any as S.Schema<GetSpriteUsageRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<UsageResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUsageIndex",
+  span: "GetSpriteUsage",
 }));
 
-export type GetUsageSpriteError =
+export type GetUsageError =
   | BadRequest
   | SpritesNotEnabled
   | Forbidden
   | UnprocessableEntity
   | SpritesOpError;
-/** List sprites with recorded usage List sprites with recorded usage in the requested period, including deleted sprites. Optionally filter by cluster_id. */
-export const getUsageSprite: API.OperationMethod<
-  GetUsageSpriteRequest,
-  UsageSpritesResponse,
-  GetUsageSpriteError,
+/** Read organization usage CPU and reserved-memory usage for your organization. Use group_by=sprite for a per-sprite breakdown. */
+export const getUsage: API.OperationMethod<
+  GetUsageRequest,
+  UsageResponse,
+  GetUsageError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetUsageSpriteRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<UsageSpritesResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetUsageRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<UsageResponse>,
   errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUsageSprite",
+  span: "GetUsage",
 }));
 
-export type KillExecSessionError = NotFound | SpritesOpError;
+export type KillExecSessionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Kill Exec Session Kill an exec session by session ID. Returns streaming NDJSON with kill progress. */
 export const killExecSession: API.OperationMethod<
   KillExecSessionRequest,
@@ -1407,9 +1654,9 @@ export const killExecSession: API.OperationMethod<
   KillExecSessionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<KillExecSessionRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<KillExecSessionResponse>,
-  errors: [NotFound],
+  input: __S(200, __c25, 0) as any as S.Schema<KillExecSessionRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<KillExecSessionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1417,7 +1664,12 @@ export const killExecSession: API.OperationMethod<
   span: "KillExecSession",
 }));
 
-export type ListCheckpointsError = NotFound | SpritesOpError;
+export type ListCheckpointsError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** List Checkpoints List all checkpoints. */
 export const listCheckpoints: API.OperationMethod<
   ListCheckpointsRequest,
@@ -1425,9 +1677,9 @@ export const listCheckpoints: API.OperationMethod<
   ListCheckpointsError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ListCheckpointsRequest>,
-  output: __S(194, __c24, 2) as any as S.Schema<ListCheckpointsResponse>,
-  errors: [NotFound],
+  input: __S(208, __c26, 0) as any as S.Schema<ListCheckpointsRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<ListCheckpointsResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1435,7 +1687,12 @@ export const listCheckpoints: API.OperationMethod<
   span: "ListCheckpoints",
 }));
 
-export type ListDirectoryError = NotFound | SpritesOpError;
+export type ListDirectoryError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** List Directory List directory contents. */
 export const listDirectory: API.OperationMethod<
   ListDirectoryRequest,
@@ -1443,9 +1700,9 @@ export const listDirectory: API.OperationMethod<
   ListDirectoryError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ListDirectoryRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<ListResponse>,
-  errors: [NotFound],
+  input: __S(216, __c27, 0) as any as S.Schema<ListDirectoryRequest>,
+  output: __S(219, __c27, 3) as any as S.Schema<ListResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1453,7 +1710,12 @@ export const listDirectory: API.OperationMethod<
   span: "ListDirectory",
 }));
 
-export type ListExecSessionsError = NotFound | SpritesOpError;
+export type ListExecSessionsError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** List Exec Sessions List active exec sessions. */
 export const listExecSessions: API.OperationMethod<
   ListExecSessionsRequest,
@@ -1461,9 +1723,9 @@ export const listExecSessions: API.OperationMethod<
   ListExecSessionsError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<ListExecSessionsRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<ExecSessionListResponse>,
-  errors: [NotFound],
+  input: __S(224, __c28, 0) as any as S.Schema<ListExecSessionsRequest>,
+  output: __S(227, __c28, 3) as any as S.Schema<ExecSessionListResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1471,7 +1733,7 @@ export const listExecSessions: API.OperationMethod<
   span: "ListExecSessions",
 }));
 
-export type ListOAuthConnectionsError = SpritesNotEnabled | SpritesOpError;
+export type ListOAuthConnectionsError = SpritesNotEnabled | Forbidden | SpritesOpError;
 /** List connectors List connectors configured for the authenticated organization. */
 export const listOAuthConnections: API.OperationMethod<
   ListOAuthConnectionsRequest,
@@ -1479,9 +1741,9 @@ export const listOAuthConnections: API.OperationMethod<
   ListOAuthConnectionsError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<ListOAuthConnectionsRequest>,
-  output: __S(218, __c27, 2) as any as S.Schema<ConnectionListResponse>,
-  errors: [SpritesNotEnabled],
+  input: __S(248, __c31, 0) as any as S.Schema<ListOAuthConnectionsRequest>,
+  output: __S(250, __c31, 2) as any as S.Schema<ConnectionListResponse>,
+  errors: [SpritesNotEnabled, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1489,7 +1751,12 @@ export const listOAuthConnections: API.OperationMethod<
   span: "ListOAuthConnections",
 }));
 
-export type ListServicesError = NotFound | SpritesOpError;
+export type ListServicesError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** List Services List all configured services and their current state. */
 export const listServices: API.OperationMethod<
   ListServicesRequest,
@@ -1497,9 +1764,9 @@ export const listServices: API.OperationMethod<
   ListServicesError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<ListServicesResponse>,
-  errors: [NotFound],
+  input: __S(256, __c32, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(258, __c32, 2) as any as S.Schema<ListServicesResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1507,7 +1774,7 @@ export const listServices: API.OperationMethod<
   span: "ListServices",
 }));
 
-export type ListSpritesError = SpritesNotEnabled | SpritesOpError;
+export type ListSpritesError = SpritesNotEnabled | Forbidden | SpritesOpError;
 /** List sprites List all sprites for the authenticated organization */
 export const listSprites: API.PaginatedOperationMethod<
   ListSpritesRequest,
@@ -1517,9 +1784,9 @@ export const listSprites: API.PaginatedOperationMethod<
   SpriteResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(248, __c31, 0) as any as S.Schema<ListSpritesRequest>,
-    output: __S(250, __c31, 2) as any as S.Schema<SpriteListResponse>,
-    errors: [SpritesNotEnabled],
+    input: __S(264, __c33, 0) as any as S.Schema<ListSpritesRequest>,
+    output: __S(268, __c33, 4) as any as S.Schema<SpriteListResponse>,
+    errors: [SpritesNotEnabled, Forbidden],
     serviceErrors: FlyIoServiceErrors,
     protocol: SpritesProtocol,
     retry: Retry.Retry,
@@ -1536,7 +1803,35 @@ export const listSprites: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type OauthConnectionCallbackError = BadRequest | SpritesNotEnabled | SpritesOpError;
+export type ListUsageSpritesError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
+/** List sprites with recorded usage List sprites with recorded usage in the requested period, including deleted sprites. */
+export const listUsageSprites: API.OperationMethod<
+  ListUsageSpritesRequest,
+  UsageSpritesResponse,
+  ListUsageSpritesError,
+  SpritesOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c34, 0) as any as S.Schema<ListUsageSpritesRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<UsageSpritesResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
+  serviceErrors: FlyIoServiceErrors,
+  protocol: SpritesProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListUsageSprites",
+}));
+
+export type OauthConnectionCallbackError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
 /** Complete OAuth authorization Exchange an OAuth authorization code for an encrypted connector. */
 export const oauthConnectionCallback: API.OperationMethod<
   OauthConnectionCallbackRequest,
@@ -1544,9 +1839,9 @@ export const oauthConnectionCallback: API.OperationMethod<
   OauthConnectionCallbackError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<OauthConnectionCallbackRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled],
+  input: __S(280, __c35, 0) as any as S.Schema<OauthConnectionCallbackRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1554,54 +1849,13 @@ export const oauthConnectionCallback: API.OperationMethod<
   span: "OauthConnectionCallback",
 }));
 
-export type OAuthConnectionsCreateCustomApiPostError =
-  | BadRequest
-  | SpritesNotEnabled
-  | Forbidden
-  | UnprocessableEntity
-  | SpritesOpError;
-/** Create a custom API connector Create a connector for any token-authenticated HTTP API. The connector's `name` is its identity within the organization: creating another custom API connector with the same name updates that connector in place instead of adding a second one. Creating does not test the credential; use the test endpoint for that. Requires full access. */
-export const oAuthConnectionsCreateCustomApiPost: API.OperationMethod<
-  OAuthConnectionsCreateCustomApiPostRequest,
-  ConnectionResponse,
-  OAuthConnectionsCreateCustomApiPostError,
-  SpritesOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<OAuthConnectionsCreateCustomApiPostRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
-  serviceErrors: FlyIoServiceErrors,
-  protocol: SpritesProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "OAuthConnectionsCreateCustomApiPost",
-}));
-
-export type OAuthConnectionsUpdateCustomApiPutError =
+export type PatchOAuthConnectionError =
   | BadRequest
   | SpritesNotEnabled
   | Forbidden
   | NotFound
   | UnprocessableEntity
   | SpritesOpError;
-/** Update a custom API connector Update a custom API connector. Every field is optional; omitted fields keep their stored value, and a blank `access_token` keeps the stored credential. Moving `base_api_url` or `test_url` to a new origin (scheme, host or port) requires a new `access_token` in the same request and replaces the stored refresh token with the request's `refresh_token`, if any. Only custom API connectors can be updated here; other providers answer 404. Requires full access. */
-export const oAuthConnectionsUpdateCustomApiPut: API.OperationMethod<
-  OAuthConnectionsUpdateCustomApiPutRequest,
-  ConnectionResponse,
-  OAuthConnectionsUpdateCustomApiPutError,
-  SpritesOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<OAuthConnectionsUpdateCustomApiPutRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
-  serviceErrors: FlyIoServiceErrors,
-  protocol: SpritesProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "OAuthConnectionsUpdateCustomApiPut",
-}));
-
-export type PatchOAuthConnectionError = BadRequest | SpritesNotEnabled | NotFound | SpritesOpError;
 /** Update a connector Update a connector access policy. */
 export const patchOAuthConnection: API.OperationMethod<
   PatchOAuthConnectionRequest,
@@ -1609,9 +1863,9 @@ export const patchOAuthConnection: API.OperationMethod<
   PatchOAuthConnectionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<PatchOAuthConnectionRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled, NotFound],
+  input: __S(288, __c36, 0) as any as S.Schema<PatchOAuthConnectionRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1619,25 +1873,12 @@ export const patchOAuthConnection: API.OperationMethod<
   span: "PatchOAuthConnection",
 }));
 
-export type PostOAuthConnectionsTestCustomApiError = SpritesNotEnabled | Forbidden | SpritesOpError;
-/** Test a custom API connector Send one request to a custom API's test URL with the credential attached, without storing anything. Pass `connection_id` to test a stored connector, filling in only the fields you want to override. The stored credential is only sent to the connector's stored `base_api_url` or `test_url` origin (scheme, host and port); to test against any other origin, send the `access_token` again. The outcome is in the 200 body: credential failures are `status: error`, not an HTTP error. Requires full access. */
-export const postOAuthConnectionsTestCustomApi: API.OperationMethod<
-  PostOAuthConnectionsTestCustomApiRequest,
-  CustomApiTestResponse,
-  PostOAuthConnectionsTestCustomApiError,
-  SpritesOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<PostOAuthConnectionsTestCustomApiRequest>,
-  output: __S(290, __c36, 2) as any as S.Schema<CustomApiTestResponse>,
-  errors: [SpritesNotEnabled, Forbidden],
-  serviceErrors: FlyIoServiceErrors,
-  protocol: SpritesProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PostOAuthConnectionsTestCustomApi",
-}));
-
-export type ProvisionOAuthConnectionError = BadRequest | SpritesNotEnabled | SpritesOpError;
+export type ProvisionOAuthConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | UnprocessableEntity
+  | SpritesOpError;
 /** Provision a connector Provision a system-managed connector for providers that support platform-managed keys. */
 export const provisionOAuthConnection: API.OperationMethod<
   ProvisionOAuthConnectionRequest,
@@ -1646,8 +1887,8 @@ export const provisionOAuthConnection: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(296, __c37, 0) as any as S.Schema<ProvisionOAuthConnectionRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled],
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1655,17 +1896,23 @@ export const provisionOAuthConnection: API.OperationMethod<
   span: "ProvisionOAuthConnection",
 }));
 
-export type PutServiceError = BadRequest | NotFound | SpritesOpError;
-/** Create Service Create or update a service definition. */
+export type PutServiceError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | Conflict
+  | SpritesOpError;
+/** Create Service Create a service and start it. Returns streaming NDJSON with its start, or JSON when the service already runs the same command. */
 export const putService: API.OperationMethod<
   PutServiceRequest,
-  ServiceResponse,
+  ServiceAlreadyRunning,
   PutServiceError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c38, 0) as any as S.Schema<PutServiceRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<ServiceResponse>,
-  errors: [BadRequest, NotFound],
+  output: __S(305, __c38, 1) as any as S.Schema<ServiceAlreadyRunning>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1673,7 +1920,7 @@ export const putService: API.OperationMethod<
   span: "PutService",
 }));
 
-export type ReadFileError = NotFound | SpritesOpError;
+export type ReadFileError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
 /** Read File Read file contents from the sprite filesystem. Returns raw file bytes. */
 export const readFile: API.OperationMethod<
   ReadFileRequest,
@@ -1682,8 +1929,8 @@ export const readFile: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(312, __c39, 0) as any as S.Schema<ReadFileRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<ReadFileResponse>,
-  errors: [NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<ReadFileResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1691,7 +1938,12 @@ export const readFile: API.OperationMethod<
   span: "ReadFile",
 }));
 
-export type RenameFileError = BadRequest | NotFound | SpritesOpError;
+export type RenameFileError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Rename File or Directory Rename or move a file or directory. */
 export const renameFile: API.OperationMethod<
   RenameFileRequest,
@@ -1699,9 +1951,9 @@ export const renameFile: API.OperationMethod<
   RenameFileError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<RenameFileRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<RenameResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(320, __c40, 0) as any as S.Schema<RenameFileRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<RenameResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1709,7 +1961,12 @@ export const renameFile: API.OperationMethod<
   span: "RenameFile",
 }));
 
-export type RestartServiceError = NotFound | SpritesOpError;
+export type RestartServiceError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Restart Service Restart a service (stop if running, then start). Returns streaming NDJSON with stop and start progress. */
 export const restartService: API.OperationMethod<
   RestartServiceRequest,
@@ -1718,8 +1975,8 @@ export const restartService: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(344, __c43, 0) as any as S.Schema<RestartServiceRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<RestartServiceResponse>,
-  errors: [NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<RestartServiceResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1727,7 +1984,12 @@ export const restartService: API.OperationMethod<
   span: "RestartService",
 }));
 
-export type RestoreCheckpointError = NotFound | SpritesOpError;
+export type RestoreCheckpointError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Restore Checkpoint Restore to a specific checkpoint. Returns streaming NDJSON progress. */
 export const restoreCheckpoint: API.OperationMethod<
   RestoreCheckpointRequest,
@@ -1736,8 +1998,8 @@ export const restoreCheckpoint: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c44, 0) as any as S.Schema<RestoreCheckpointRequest>,
-  output: __S(330, __c41, 2) as any as S.Schema<RestoreCheckpointResponse>,
-  errors: [NotFound],
+  output: __S(338, __c42, 2) as any as S.Schema<RestoreCheckpointResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1745,7 +2007,12 @@ export const restoreCheckpoint: API.OperationMethod<
   span: "RestoreCheckpoint",
 }));
 
-export type SetNetworkPolicyError = BadRequest | NotFound | SpritesOpError;
+export type SetNetworkPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Set Network Policy Update the network policy configuration. */
 export const setNetworkPolicy: API.OperationMethod<
   SetNetworkPolicyRequest,
@@ -1754,8 +2021,8 @@ export const setNetworkPolicy: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(360, __c45, 0) as any as S.Schema<SetNetworkPolicyRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<SetNetworkPolicyResponse>,
-  errors: [BadRequest, NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<SetNetworkPolicyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1763,7 +2030,12 @@ export const setNetworkPolicy: API.OperationMethod<
   span: "SetNetworkPolicy",
 }));
 
-export type SetPrivilegesPolicyError = BadRequest | NotFound | SpritesOpError;
+export type SetPrivilegesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Set Privileges Policy Update the privileges policy configuration to restrict capabilities or devices. */
 export const setPrivilegesPolicy: API.OperationMethod<
   SetPrivilegesPolicyRequest,
@@ -1772,8 +2044,8 @@ export const setPrivilegesPolicy: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c46, 0) as any as S.Schema<SetPrivilegesPolicyRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<SetPrivilegesPolicyResponse>,
-  errors: [BadRequest, NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<SetPrivilegesPolicyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1781,7 +2053,12 @@ export const setPrivilegesPolicy: API.OperationMethod<
   span: "SetPrivilegesPolicy",
 }));
 
-export type SetResourcesPolicyError = BadRequest | NotFound | SpritesOpError;
+export type SetResourcesPolicyError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Set Resources Policy Update the resources policy configuration to set memory limits. */
 export const setResourcesPolicy: API.OperationMethod<
   SetResourcesPolicyRequest,
@@ -1790,8 +2067,8 @@ export const setResourcesPolicy: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(376, __c47, 0) as any as S.Schema<SetResourcesPolicyRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<SetResourcesPolicyResponse>,
-  errors: [BadRequest, NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<SetResourcesPolicyResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1799,7 +2076,12 @@ export const setResourcesPolicy: API.OperationMethod<
   span: "SetResourcesPolicy",
 }));
 
-export type StartServiceError = NotFound | SpritesOpError;
+export type StartServiceError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Start Service Start a service. Returns streaming NDJSON with stdout/stderr. */
 export const startService: API.OperationMethod<
   StartServiceRequest,
@@ -1808,8 +2090,8 @@ export const startService: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c48, 0) as any as S.Schema<StartServiceRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<StartServiceResponse>,
-  errors: [NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<StartServiceResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1817,7 +2099,13 @@ export const startService: API.OperationMethod<
   span: "StartService",
 }));
 
-export type StopServiceError = NotFound | SpritesOpError;
+export type StopServiceError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | Conflict
+  | SpritesOpError;
 /** Stop Service Stop a running service. Returns streaming NDJSON with service stop progress. */
 export const stopService: API.OperationMethod<
   StopServiceRequest,
@@ -1826,8 +2114,8 @@ export const stopService: API.OperationMethod<
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(392, __c49, 0) as any as S.Schema<StopServiceRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<StopServiceResponse>,
-  errors: [NotFound],
+  output: __S(520, __c65, 0) as any as S.Schema<StopServiceResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1835,7 +2123,55 @@ export const stopService: API.OperationMethod<
   span: "StopService",
 }));
 
-export type UpdateOAuthConnectionError = BadRequest | SpritesNotEnabled | NotFound | SpritesOpError;
+export type TestCustomApiConnectorError = SpritesNotEnabled | Forbidden | SpritesOpError;
+/** Test a custom API connector Send one request to a custom API's test URL with the credential attached, without storing anything. Pass `connection_id` to test a stored connector, filling in only the fields you want to override. The stored credential is only sent to the connector's stored `base_api_url` or `test_url` origin (scheme, host and port); to test against any other origin, send the `access_token` again. The outcome is in the 200 body: credential failures are `status: error`, not an HTTP error. Requires full access. */
+export const testCustomApiConnector: API.OperationMethod<
+  TestCustomApiConnectorRequest,
+  CustomApiTestResponse,
+  TestCustomApiConnectorError,
+  SpritesOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c50, 0) as any as S.Schema<TestCustomApiConnectorRequest>,
+  output: __S(402, __c50, 2) as any as S.Schema<CustomApiTestResponse>,
+  errors: [SpritesNotEnabled, Forbidden],
+  serviceErrors: FlyIoServiceErrors,
+  protocol: SpritesProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TestCustomApiConnector",
+}));
+
+export type UpdateCustomApiConnectorError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | SpritesOpError;
+/** Update a custom API connector Update a custom API connector. Every field is optional; omitted fields keep their stored value, and a blank `access_token` keeps the stored credential. Moving `base_api_url` or `test_url` to a new origin (scheme, host or port) requires a new `access_token` in the same request and replaces the stored refresh token with the request's `refresh_token`, if any. Only custom API connectors can be updated here; other providers answer 404. Requires full access. */
+export const updateCustomApiConnector: API.OperationMethod<
+  UpdateCustomApiConnectorRequest,
+  ConnectionResponse,
+  UpdateCustomApiConnectorError,
+  SpritesOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(408, __c51, 0) as any as S.Schema<UpdateCustomApiConnectorRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: FlyIoServiceErrors,
+  protocol: SpritesProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCustomApiConnector",
+}));
+
+export type UpdateOAuthConnectionError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | SpritesOpError;
 /** Update a connector Update a connector access policy. */
 export const updateOAuthConnection: API.OperationMethod<
   UpdateOAuthConnectionRequest,
@@ -1843,9 +2179,9 @@ export const updateOAuthConnection: API.OperationMethod<
   UpdateOAuthConnectionError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<UpdateOAuthConnectionRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<ConnectionResponse>,
-  errors: [BadRequest, SpritesNotEnabled, NotFound],
+  input: __S(416, __c52, 0) as any as S.Schema<UpdateOAuthConnectionRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<ConnectionResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1853,7 +2189,12 @@ export const updateOAuthConnection: API.OperationMethod<
   span: "UpdateOAuthConnection",
 }));
 
-export type UpdateSpriteError = BadRequest | SpritesNotEnabled | NotFound | SpritesOpError;
+export type UpdateSpriteError =
+  | BadRequest
+  | SpritesNotEnabled
+  | Forbidden
+  | NotFound
+  | SpritesOpError;
 /** Update a sprite Update sprite settings such as URL authentication */
 export const updateSprite: API.OperationMethod<
   UpdateSpriteRequest,
@@ -1861,9 +2202,9 @@ export const updateSprite: API.OperationMethod<
   UpdateSpriteError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<UpdateSpriteRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<SpriteResponse>,
-  errors: [BadRequest, SpritesNotEnabled, NotFound],
+  input: __S(456, __c57, 0) as any as S.Schema<UpdateSpriteRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<SpriteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1871,31 +2212,7 @@ export const updateSprite: API.OperationMethod<
   span: "UpdateSprite",
 }));
 
-export type UsageShowGetError =
-  | BadRequest
-  | SpritesNotEnabled
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | SpritesOpError;
-/** Read sprite usage CPU and reserved-memory usage for a sprite. Includes deleted sprites with retained usage. */
-export const usageShowGet: API.OperationMethod<
-  UsageShowGetRequest,
-  UsageResponse,
-  UsageShowGetError,
-  SpritesOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UsageShowGetRequest>,
-  output: __S(170, __c21, 2) as any as S.Schema<UsageResponse>,
-  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound, UnprocessableEntity],
-  serviceErrors: FlyIoServiceErrors,
-  protocol: SpritesProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UsageShowGet",
-}));
-
-export type WriteFileError = BadRequest | NotFound | SpritesOpError;
+export type WriteFileError = BadRequest | SpritesNotEnabled | Forbidden | NotFound | SpritesOpError;
 /** Write File Write file contents to the sprite filesystem. Request body contains raw file bytes. */
 export const writeFile: API.OperationMethod<
   WriteFileRequest,
@@ -1903,9 +2220,9 @@ export const writeFile: API.OperationMethod<
   WriteFileError,
   SpritesOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<WriteFileRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<WriteResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(464, __c58, 0) as any as S.Schema<WriteFileRequest>,
+  output: __S(465, __c58, 1) as any as S.Schema<WriteResponse>,
+  errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesProtocol,
   retry: Retry.Retry,
@@ -1924,12 +2241,17 @@ function __c0(j: number): any {
           add_scopes: S.optional(S.String.pipe(T.Query())),
           redirect_uri: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
+          site_url: S.optional(S.String.pipe(T.Query())),
+          application_name: S.optional(S.String.pipe(T.Query())),
+          auth_redirect: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/oauth/{provider}/authorize", code: 200 })),
       ).annotate({ identifier: "AuthorizeOAuthConnectionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           authorize_url: S.String,
+          expires_at: S.optional(S.String),
           state: S.String,
         }),
       ).annotate({ identifier: "OAuthAuthorizeResponse" });
@@ -1941,11 +2263,11 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          asRoot: S.Boolean,
+          asRoot: S.optional(S.Boolean),
           mode: S.String,
           path: S.String,
-          recursive: S.Boolean,
-          workingDir: S.String,
+          recursive: S.optional(S.Boolean),
+          workingDir: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/chmod", code: 200 })),
       ).annotate({ identifier: "ChangeFileModeRequest" });
     case 1:
@@ -1972,11 +2294,21 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/sprites/{name}/policy/privileges", code: 200 })),
+      ).annotate({ identifier: "DeletePrivilegesPolicyRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/sprites/{name}/policy/resources", code: 200 })),
       ).annotate({ identifier: "DeleteResourcesPolicyRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1986,16 +2318,16 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteSpriteRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          cmd: __S(440, __c55, 0).pipe(T.Query()),
+          cmd: S.optional(__S(448, __c56, 0).pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           stdin: S.optional(S.Boolean.pipe(T.Query())),
-          env: S.optional(__S(440, __c55, 0).pipe(T.Query())),
+          env: S.optional(__S(448, __c56, 0).pipe(T.Query())),
           dir: S.optional(S.String.pipe(T.Query())),
           body: S.optional(RawBody.pipe(T.HttpBody())),
         }).pipe(
@@ -2017,7 +2349,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ExecResult" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2030,7 +2362,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetCheckpointRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2038,20 +2370,22 @@ function __c6(j: number): any {
           comment: S.optional(S.String),
           create_time: S.String,
           health: S.optional(S.String),
+          history: S.optional(__S(448, __c56, 0)),
           id: S.String,
+          is_auto: S.Boolean,
           source_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckpointInfo" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/oauth/connections/{id}/balance", code: 200 })),
-      ).annotate({ identifier: "GetConnectionUsageBalanceRequest" });
+      ).annotate({ identifier: "GetConnectorBalanceRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2065,19 +2399,19 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          balance: __S(57, __c7, 1),
+          balance: __S(65, __c8, 1),
         }),
       ).annotate({ identifier: "ConnectionBalanceResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/oauth/connections/{id}/usage", code: 200 })),
-      ).annotate({ identifier: "GetConnectionUsageUsageRequest" });
+      ).annotate({ identifier: "GetConnectorUsageRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2086,7 +2420,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UsagePoint" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2095,28 +2429,28 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UsageModelBreakdown" });
     case 4:
-      return S.Array(__S(67, __c8, 3));
+      return S.Array(__S(75, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daily_series: __S(66, __c8, 2),
+          daily_series: __S(74, __c9, 2),
           daily_usd: S.optional(S.NullOr(S.Number)),
-          model_breakdown: __S(68, __c8, 4),
-          monthly_series: __S(66, __c8, 2),
+          model_breakdown: __S(76, __c9, 4),
+          monthly_series: __S(74, __c9, 2),
           monthly_usd: S.optional(S.NullOr(S.Number)),
-          weekly_series: __S(66, __c8, 2),
+          weekly_series: __S(74, __c9, 2),
           weekly_usd: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ConnectionUsage" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          usage: __S(69, __c8, 5),
+          usage: __S(77, __c9, 5),
         }),
       ).annotate({ identifier: "ConnectionUsageResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2127,12 +2461,12 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(81, __c10, 1),
+          rules: __S(89, __c11, 1),
         }),
       ).annotate({ identifier: "NetworkPolicyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2143,10 +2477,10 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "NetworkPolicyRule" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2156,7 +2490,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetOAuthConnectionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,14 +2501,49 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(440, __c55, 0)),
+          devices: S.optional(__S(448, __c56, 0)),
           noNewPrivileges: S.optional(S.Boolean),
           profile: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivilegesPolicyDoc" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.String]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          asRoot: S.optional(S.Boolean),
+          gid: S.optional(__S(112, __c14, 0)),
+          path: S.String,
+          recursive: S.optional(S.Boolean),
+          uid: S.optional(__S(112, __c14, 0)),
+          workingDir: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/chown", code: 200 })),
+      ).annotate({ identifier: "ChangeFileOwnerRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          gid: S.Number,
+          path: S.String,
+          uid: S.Number,
+        }),
+      ).annotate({ identifier: "ChownResult" });
+    case 3:
+      return S.Array(__S(114, __c14, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          affected: __S(115, __c14, 3),
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "ChownResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2185,56 +2554,23 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.NullOr(__S(112, __c14, 0))),
+          memory: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "ResourcesPolicyDoc" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoscale: S.optional(S.NullOr(S.Boolean)),
+          autoscale: S.optional(S.Boolean),
           limit_mb: S.Number,
         }),
       ).annotate({ identifier: "ResourcesPolicyMemory" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          asRoot: S.Boolean,
-          gid: S.Unknown,
-          path: S.String,
-          recursive: S.Boolean,
-          uid: S.Unknown,
-          workingDir: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/chown", code: 200 })),
-      ).annotate({ identifier: "ChangeFileOwnerRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          gid: S.Number,
-          path: S.String,
-          uid: S.Number,
-        }),
-      ).annotate({ identifier: "ChownResult" });
-    case 2:
-      return S.Array(__S(121, __c15, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          affected: __S(122, __c15, 2),
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "ChownResponse" });
-  }
-}
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2247,32 +2583,42 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
           name: S.String,
+          next_restart_at: S.String,
           pid: S.optional(S.Number),
-          started_at: S.optional(S.String),
+          restart_count: S.optional(S.Number),
+          started_at: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "ServiceState" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          args: __S(440, __c55, 0),
+          args: S.NullOr(__S(448, __c56, 0)),
           cmd: S.String,
-          http_port: S.optional(S.NullOr(S.Number)),
+          dir: S.optional(S.String),
+          env: S.optional(__S(152, __c19, 0)),
+          http_port: S.optional(S.Number),
           name: S.String,
-          needs: __S(440, __c55, 0),
-          state: S.optional(S.NullOr(__S(136, __c17, 0))),
+          needs: S.NullOr(__S(448, __c56, 0)),
+          state: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "ServiceResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,14 +2626,14 @@ function __c18(j: number): any {
           name: S.String.pipe(T.Label()),
           service_name: S.String.pipe(T.Label()),
           lines: S.optional(S.Number.pipe(T.Query())),
-          duration: S.optional(S.Number.pipe(T.Query())),
+          duration: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sprites/{name}/services/{service_name}/logs", code: 200 }),
         ),
       ).annotate({ identifier: "GetServiceLogsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2297,21 +2643,20 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetSpriteRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sprite: S.String.pipe(T.Label()),
           start: S.String.pipe(T.Query()),
           end: S.optional(S.String.pipe(T.Query())),
           interval: S.optional(S.String.pipe(T.Query())),
-          group_by: S.optional(S.String.pipe(T.Query())),
-          cluster_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/usage", code: 200 })),
-      ).annotate({ identifier: "GetUsageIndexRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/usage/{sprite}", code: 200 })),
+      ).annotate({ identifier: "GetSpriteUsageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2320,6 +2665,8 @@ function __c21(j: number): any {
           end: S.String,
           hot_storage_byte_sec: S.Number,
           last_recorded_at: S.NullOr(S.String),
+          network_egress_bytes: S.Number,
+          network_ingress_bytes: S.Number,
           reserved_memory_byte_sec: S.Number,
           sprite_ref: S.optional(S.String),
           start: S.String,
@@ -2334,7 +2681,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UsageBucket" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(184, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2342,44 +2689,9 @@ function __c21(j: number): any {
           interval: S.NullOr(S.String),
           partial: S.Boolean,
           start: S.String,
-          usage: __S(169, __c21, 1),
+          usage: __S(185, __c23, 1),
         }),
       ).annotate({ identifier: "UsageResponse" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          start: S.String.pipe(T.Query()),
-          end: S.optional(S.String.pipe(T.Query())),
-          cluster_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/usage/filters/sprites", code: 200 })),
-      ).annotate({ identifier: "GetUsageSpriteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          end: S.String,
-          sprite_refs: __S(440, __c55, 0),
-          start: S.String,
-        }),
-      ).annotate({ identifier: "UsageSpritesResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          session_id: S.String.pipe(T.Label()),
-          signal: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/sprites/{name}/exec/{session_id}/kill", code: 200 }),
-        ),
-      ).annotate({ identifier: "KillExecSessionRequest" });
   }
 }
 function __c24(j: number): any {
@@ -2387,15 +2699,12 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/sprites/{name}/checkpoints", code: 200 })),
-      ).annotate({ identifier: "ListCheckpointsRequest" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.suspend(() => __S(193, __c24, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListCheckpointsResponse",
-      });
+          start: S.String.pipe(T.Query()),
+          end: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          group_by: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/usage", code: 200 })),
+      ).annotate({ identifier: "GetUsageRequest" });
   }
 }
 function __c25(j: number): any {
@@ -2404,8 +2713,44 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          path: S.String.pipe(T.Query()),
-          workingDir: S.String.pipe(T.Query()),
+          session_id: S.String.pipe(T.Label()),
+          signal: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/sprites/{name}/exec/{session_id}/kill", code: 200 }),
+        ),
+      ).annotate({ identifier: "KillExecSessionRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          includeAuto: S.optional(S.Boolean.pipe(T.Query())),
+          includeUnhealthy: S.optional(S.Boolean.pipe(T.Query())),
+          history: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sprites/{name}/checkpoints", code: 200 })),
+      ).annotate({ identifier: "ListCheckpointsRequest" });
+    case 1:
+      return S.Array(__S(56, __c7, 0));
+    case 2:
+      return S.suspend(() => S.NullOr(__S(209, __c26, 1)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListCheckpointsResponse",
+      });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
+          workingDir: S.optional(S.String.pipe(T.Query())),
+          pattern: S.optional(S.String.pipe(T.Query())),
+          recursive: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/sprites/{name}/fs/list", code: 200 })),
       ).annotate({ identifier: "ListDirectoryRequest" });
     case 1:
@@ -2421,18 +2766,18 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "Entry" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          entries: __S(202, __c25, 2),
+          entries: S.NullOr(__S(218, __c27, 2)),
           path: S.String,
         }),
       ).annotate({ identifier: "ListResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2448,68 +2793,50 @@ function __c26(j: number): any {
           created: S.String,
           id: S.String,
           is_active: S.Boolean,
-          last_activity: S.optional(S.NullOr(S.String)),
+          last_activity: S.optional(S.String),
           tty: S.Boolean,
           workdir: S.String,
         }),
       ).annotate({ identifier: "ExecSession" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           error: S.optional(S.String),
-          sessions: __S(210, __c26, 2),
+          sessions: __S(226, __c28, 2),
         }),
       ).annotate({ identifier: "ExecSessionListResponse" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/oauth/connections", code: 200 })),
-      ).annotate({ identifier: "ListOAuthConnectionsRequest" });
-    case 1:
-      return S.Array(__S(427, __c53, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          connections: __S(217, __c27, 1),
-        }),
-      ).annotate({ identifier: "ConnectionListResponse" });
-  }
-}
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          asRoot: S.Boolean,
+          asRoot: S.optional(S.Boolean),
           dest: S.String,
-          preserveAttrs: S.Boolean,
-          recursive: S.Boolean,
+          preserveAttrs: S.optional(S.Boolean),
+          recursive: S.optional(S.Boolean),
           source: S.String,
-          workingDir: S.String,
+          workingDir: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/copy", code: 200 })),
       ).annotate({ identifier: "CopyFileRequest" });
     case 1:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          copied: __S(225, __c28, 1),
+          copied: __S(233, __c29, 1),
           count: S.Number,
           totalBytes: S.Number,
         }),
       ).annotate({ identifier: "CopyResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2520,7 +2847,25 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CopyResult" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/oauth/connections", code: 200 })),
+      ).annotate({ identifier: "ListOAuthConnectionsRequest" });
+    case 1:
+      return S.Array(__S(435, __c54, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          connections: __S(249, __c31, 1),
+        }),
+      ).annotate({ identifier: "ConnectionListResponse" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2529,53 +2874,11 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/sprites/{name}/services", code: 200 })),
       ).annotate({ identifier: "ListServicesRequest" });
     case 1:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(145, __c18, 1));
     case 2:
-      return S.suspend(() => __S(241, __c30, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(257, __c32, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServicesResponse",
       });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prefix: S.optional(S.String.pipe(T.Query())),
-          max_results: S.optional(S.Number.pipe(T.Query())),
-          continuation_token: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sprites", code: 200 })),
-      ).annotate({ identifier: "ListSpritesRequest" });
-    case 1:
-      return S.Array(__S(473, __c59, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cold: S.Number,
-          has_more: S.Boolean,
-          name: S.String,
-          next_continuation_token: S.optional(S.NullOr(S.String)),
-          running: S.Number,
-          running_limit: S.optional(S.Number),
-          sprites: __S(249, __c31, 1),
-          warm: S.Number,
-          warm_limit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SpriteListResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String.pipe(T.Label()),
-          access_policy: S.optional(__S(424, __c53, 0)),
-          code: S.String,
-          redirect_uri: S.optional(S.String),
-          state: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/oauth/{provider}/callback", code: 200 })),
-      ).annotate({ identifier: "OauthConnectionCallbackRequest" });
   }
 }
 function __c33(j: number): any {
@@ -2583,20 +2886,47 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access_policy: S.optional(__S(424, __c53, 0)),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          auth_custom_header_name: S.optional(S.String),
-          auth_header_prefix: S.optional(S.String),
-          auth_method: S.optional(S.String),
-          auth_query_param_name: S.optional(S.String),
-          auth_url_path_template: S.optional(S.String),
-          base_api_url: S.String,
-          description: S.optional(S.String),
-          name: S.String,
-          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          test_url: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/custom_api", code: 200 })),
-      ).annotate({ identifier: "OAuthConnectionsCreateCustomApiPostRequest" });
+          prefix: S.optional(S.String.pipe(T.Query())),
+          max_results: S.optional(S.Number.pipe(T.Query())),
+          continuation_token: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sprites", code: 200 })),
+      ).annotate({ identifier: "ListSpritesRequest" });
+    case 1:
+      return S.Array(__S(489, __c61, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.NullOr(S.String),
+          running_limit: S.NullOr(S.Number),
+          warm_limit: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "SpriteListOrg" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          next_page_token: S.NullOr(S.String),
+          page_size: S.Number,
+        }),
+      ).annotate({ identifier: "SpriteListPagination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cold: S.Number,
+          data: __S(265, __c33, 1),
+          has_more: S.Boolean,
+          name: S.NullOr(S.String),
+          next_continuation_token: S.NullOr(S.String),
+          org: __S(266, __c33, 2),
+          pagination: __S(267, __c33, 3),
+          running: S.Number,
+          running_limit: S.NullOr(S.Number),
+          sprites: __S(265, __c33, 1),
+          suspended: S.Number,
+          warm: S.Number,
+          warm_limit: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "SpriteListResponse" });
   }
 }
 function __c34(j: number): any {
@@ -2604,20 +2934,18 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          auth_custom_header_name: S.optional(S.String),
-          auth_header_prefix: S.optional(S.String),
-          auth_method: S.optional(S.String),
-          auth_query_param_name: S.optional(S.String),
-          auth_url_path_template: S.optional(S.String),
-          base_api_url: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          test_url: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/oauth/connections/custom_api/{id}", code: 200 })),
-      ).annotate({ identifier: "OAuthConnectionsUpdateCustomApiPutRequest" });
+          start: S.String.pipe(T.Query()),
+          end: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/usage/filters/sprites", code: 200 })),
+      ).annotate({ identifier: "ListUsageSpritesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.String,
+          sprite_refs: __S(448, __c56, 0),
+          start: S.String,
+        }),
+      ).annotate({ identifier: "UsageSpritesResponse" });
   }
 }
 function __c35(j: number): any {
@@ -2625,10 +2953,16 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          access_policy: __S(424, __c53, 0),
-        }).pipe(T.Http({ method: "PATCH", uri: "/oauth/connections/{id}", code: 200 })),
-      ).annotate({ identifier: "PatchOAuthConnectionRequest" });
+          provider: S.String.pipe(T.Label()),
+          code: S.optional(S.String),
+          credential: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          payload: S.optional(S.String),
+          redirect_uri: S.optional(S.String),
+          state: S.optional(S.String),
+          access_policy: S.optional(__S(432, __c54, 0)),
+          user_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/{provider}/callback", code: 200 })),
+      ).annotate({ identifier: "OauthConnectionCallbackRequest" });
   }
 }
 function __c36(j: number): any {
@@ -2636,31 +2970,10 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          auth_custom_header_name: S.optional(S.String),
-          auth_header_prefix: S.optional(S.String),
-          auth_method: S.optional(S.String),
-          auth_query_param_name: S.optional(S.String),
-          auth_url_path_template: S.optional(S.String),
-          base_api_url: S.optional(S.String),
-          connection_id: S.optional(S.String),
-          test_url: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/custom_api/test", code: 200 })),
-      ).annotate({ identifier: "PostOAuthConnectionsTestCustomApiRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          latency_ms: S.optional(S.NullOr(S.Number)),
-          message: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CustomApiTestResult" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(289, __c36, 1),
-        }),
-      ).annotate({ identifier: "CustomApiTestResponse" });
+          id: S.String.pipe(T.Label()),
+          access_policy: S.optional(__S(432, __c54, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/oauth/connections/{id}", code: 200 })),
+      ).annotate({ identifier: "PatchOAuthConnectionRequest" });
   }
 }
 function __c37(j: number): any {
@@ -2668,7 +2981,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider: S.String,
+          provider: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/provision", code: 200 })),
       ).annotate({ identifier: "ProvisionOAuthConnectionRequest" });
   }
@@ -2680,17 +2993,25 @@ function __c38(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           service_name: S.String.pipe(T.Label()),
-          duration: S.optional(S.Number.pipe(T.Query())),
-          args: S.optional(__S(440, __c55, 0)),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          duration: S.optional(S.String.pipe(T.Query())),
+          args: S.optional(__S(448, __c56, 0)),
           cmd: S.String,
           dir: S.optional(S.String),
-          env: S.optional(S.Unknown),
-          http_port: S.optional(S.NullOr(S.Number)),
-          needs: S.optional(__S(440, __c55, 0)),
+          env: S.optional(__S(152, __c19, 0)),
+          http_port: S.optional(S.Number),
+          needs: S.optional(__S(448, __c56, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/sprites/{name}/services/{service_name}", code: 200 }),
         ),
       ).annotate({ identifier: "PutServiceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ServiceAlreadyRunning" });
   }
 }
 function __c39(j: number): any {
@@ -2700,7 +3021,7 @@ function __c39(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Query()),
-          workingDir: S.String.pipe(T.Query()),
+          workingDir: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/sprites/{name}/fs/read", code: 200 })),
       ).annotate({ identifier: "ReadFileRequest" });
   }
@@ -2711,12 +3032,26 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          asRoot: S.optional(S.Boolean),
+          dest: S.String,
+          source: S.String,
+          workingDir: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/rename", code: 200 })),
+      ).annotate({ identifier: "RenameFileRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/checkpoint", code: 200 })),
       ).annotate({ identifier: "CreateCheckpointRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2728,25 +3063,11 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "StreamEvent" });
     case 1:
-      return S.Array(__S(328, __c41, 0));
+      return S.Array(__S(336, __c42, 0));
     case 2:
-      return S.suspend(() => __S(329, __c41, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(337, __c42, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateCheckpointResponse",
       });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          asRoot: S.Boolean,
-          dest: S.String,
-          source: S.String,
-          workingDir: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/fs/rename", code: 200 })),
-      ).annotate({ identifier: "RenameFileRequest" });
   }
 }
 function __c43(j: number): any {
@@ -2756,7 +3077,7 @@ function __c43(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           service_name: S.String.pipe(T.Label()),
-          duration: S.optional(S.Number.pipe(T.Query())),
+          duration: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2790,7 +3111,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          rules: __S(81, __c10, 1),
+          rules: __S(89, __c11, 1),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/policy/network", code: 200 })),
       ).annotate({ identifier: "SetNetworkPolicyRequest" });
   }
@@ -2801,7 +3122,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          devices: S.optional(__S(440, __c55, 0)),
+          devices: S.optional(__S(448, __c56, 0)),
           noNewPrivileges: S.optional(S.Boolean),
           profile: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/policy/privileges", code: 200 })),
@@ -2814,7 +3135,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          memory: S.optional(S.NullOr(__S(112, __c14, 0))),
+          memory: S.optional(__S(128, __c16, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/sprites/{name}/policy/resources", code: 200 })),
       ).annotate({ identifier: "SetResourcesPolicyRequest" });
   }
@@ -2826,7 +3147,7 @@ function __c48(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           service_name: S.String.pipe(T.Label()),
-          duration: S.optional(S.Number.pipe(T.Query())),
+          duration: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2844,7 +3165,7 @@ function __c49(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           service_name: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Number.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2860,10 +3181,31 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          access_policy: __S(424, __c53, 0),
-        }).pipe(T.Http({ method: "PUT", uri: "/oauth/connections/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateOAuthConnectionRequest" });
+          connection_id: S.optional(S.String),
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          test_url: S.optional(S.String),
+          base_api_url: S.optional(S.String),
+          auth_method: S.optional(S.String),
+          auth_header_prefix: S.optional(S.String),
+          auth_url_path_template: S.optional(S.String),
+          auth_query_param_name: S.optional(S.String),
+          auth_custom_header_name: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/custom_api/test", code: 200 })),
+      ).annotate({ identifier: "TestCustomApiConnectorRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          latency_ms: S.optional(S.NullOr(S.Number)),
+          message: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CustomApiTestResult" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(401, __c50, 1),
+        }),
+      ).annotate({ identifier: "CustomApiTestResponse" });
   }
 }
 function __c51(j: number): any {
@@ -2871,10 +3213,20 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          url_settings: __S(480, __c60, 0),
-        }).pipe(T.Http({ method: "PUT", uri: "/sprites/{name}", code: 200 })),
-      ).annotate({ identifier: "UpdateSpriteRequest" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          base_api_url: S.optional(S.String),
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          auth_method: S.optional(S.String),
+          auth_header_prefix: S.optional(S.String),
+          auth_url_path_template: S.optional(S.String),
+          auth_query_param_name: S.optional(S.String),
+          auth_custom_header_name: S.optional(S.String),
+          test_url: S.optional(S.String),
+          description: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/oauth/connections/custom_api/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateCustomApiConnectorRequest" });
   }
 }
 function __c52(j: number): any {
@@ -2882,12 +3234,10 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access_policy: S.optional(__S(424, __c53, 0)),
-          api_key: S.String.pipe(T.SensitiveValue({})),
-          base_api_url: S.optional(S.String),
-          provider: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/api_key", code: 200 })),
-      ).annotate({ identifier: "CreateOAuthApiKeyConnectionRequest" });
+          id: S.String.pipe(T.Label()),
+          access_policy: S.optional(__S(432, __c54, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/oauth/connections/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateOAuthConnectionRequest" });
   }
 }
 function __c53(j: number): any {
@@ -2895,11 +3245,32 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          base_api_url: S.optional(S.String),
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          auth_method: S.optional(S.String),
+          auth_header_prefix: S.optional(S.String),
+          auth_url_path_template: S.optional(S.String),
+          auth_query_param_name: S.optional(S.String),
+          auth_custom_header_name: S.optional(S.String),
+          test_url: S.optional(S.String),
+          description: S.optional(S.String),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          access_policy: S.optional(__S(432, __c54, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/custom_api", code: 200 })),
+      ).annotate({ identifier: "CreateCustomApiConnectorRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           allow_all: S.optional(S.Boolean),
-          allowed_endpoints: S.optional(__S(440, __c55, 0)),
-          blocked_endpoints: S.optional(__S(440, __c55, 0)),
+          allowed_endpoints: S.optional(__S(448, __c56, 0)),
+          blocked_endpoints: S.optional(__S(448, __c56, 0)),
           name_prefix: S.optional(S.String),
-          sprite_labels: S.optional(__S(440, __c55, 0)),
+          sprite_labels: S.optional(__S(448, __c56, 0)),
         }),
       ).annotate({ identifier: "AccessPolicy" });
     case 1:
@@ -2910,56 +3281,43 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "ProviderNote" });
     case 2:
-      return S.Array(__S(425, __c53, 1));
+      return S.Array(__S(433, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          access_policy: S.optional(__S(424, __c53, 0)),
-          connection_type: S.optional(S.String),
+          access_policy: __S(432, __c54, 0),
+          connection_type: S.String,
           id: S.String,
-          inserted_at: S.optional(S.String),
-          notes: S.optional(__S(426, __c53, 2)),
+          inserted_at: S.String,
+          notes: S.optional(__S(434, __c54, 2)),
           provider: S.String,
-          provider_account_id: S.String,
-          provider_account_name: S.optional(S.String),
-          provider_info: S.optional(S.Unknown),
-          scopes: S.optional(S.String),
-          token_expires_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
+          provider_account_id: S.NullOr(S.String),
+          provider_account_name: S.NullOr(S.String),
+          provider_info: S.Unknown,
+          scopes: S.NullOr(S.String),
+          sprite_count: S.optional(S.Number),
+          token_expires_at: S.NullOr(S.String),
+          updated_at: S.String,
           usage_snippet: S.optional(S.String),
-          user_id: S.optional(S.String),
+          user_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Connection" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          connection: __S(427, __c53, 3),
-        }),
-      ).annotate({ identifier: "ConnectionResponse" });
   }
 }
 function __c55(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          connection: __S(435, __c54, 3),
+        }),
+      ).annotate({ identifier: "ConnectionResponse" });
   }
 }
 function __c56(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sprite: S.String.pipe(T.Label()),
-          start: S.String.pipe(T.Query()),
-          end: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          cluster_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/usage/{sprite}", code: 200 })),
-      ).annotate({ identifier: "UsageShowGetRequest" });
+      return S.Array(S.String);
   }
 }
 function __c57(j: number): any {
@@ -2968,10 +3326,23 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          url_settings: S.optional(__S(496, __c62, 0)),
+          labels: S.optional(__S(448, __c56, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/sprites/{name}", code: 200 })),
+      ).annotate({ identifier: "UpdateSpriteRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Query()),
-          workingDir: S.String.pipe(T.Query()),
+          workingDir: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
-          mkdir: S.optional(S.Boolean.pipe(T.Query())),
+          mkdirParents: S.optional(S.Boolean.pipe(T.Query())),
+          asRoot: S.optional(S.Boolean.pipe(T.Query())),
           body: RawBody.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
@@ -2992,19 +3363,36 @@ function __c57(j: number): any {
       ).annotate({ identifier: "WriteResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          url_settings: S.optional(__S(480, __c60, 0)),
-          labels: S.optional(__S(440, __c55, 0)),
+          provider: S.optional(S.String),
+          api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          base_api_url: S.optional(S.String),
+          region: S.optional(S.String),
+          access_policy: S.optional(__S(432, __c54, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/connections/api_key", code: 200 })),
+      ).annotate({ identifier: "CreateOAuthApiKeyConnectionRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          url_settings: S.optional(__S(496, __c62, 0)),
+          labels: S.optional(__S(448, __c56, 0)),
+          start: S.optional(S.Boolean),
+          wait_for_capacity: S.optional(S.Boolean),
+          runtime: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sprites", code: 200 })),
       ).annotate({ identifier: "CreateSpriteRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3016,56 +3404,58 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          backend: S.optional(S.NullOr(S.String)),
           created_at: S.String,
-          environment_version: S.optional(S.NullOr(S.String)),
+          data: S.optional(__S(489, __c61, 1)),
+          environment_version: S.NullOr(S.String),
           id: S.String,
-          labels: S.optional(__S(440, __c55, 0)),
-          last_running_at: S.optional(S.NullOr(S.String)),
-          last_warming_at: S.optional(S.NullOr(S.String)),
+          labels: S.optional(__S(448, __c56, 0)),
+          last_running_at: S.NullOr(S.String),
+          last_warming_at: S.NullOr(S.String),
           name: S.String,
           organization: S.String,
-          services: S.optional(S.Unknown),
           status: S.String,
           updated_at: S.String,
-          url: S.String,
-          url_settings: S.optional(S.NullOr(__S(472, __c59, 0))),
-          version: S.optional(S.NullOr(S.String)),
+          url: S.NullOr(S.String),
+          url_settings: __S(488, __c61, 0),
+          version: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SpriteResponse" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           auth: S.optional(S.String),
+          private_access: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlSettingsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          asRoot: S.Boolean,
-          path: S.String,
-          recursive: S.Boolean,
-          workingDir: S.String,
+          path: S.optional(S.String.pipe(T.Query())),
+          workingDir: S.optional(S.String.pipe(T.Query())),
+          recursive: S.optional(S.Boolean.pipe(T.Query())),
+          asRoot: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/sprites/{name}/fs/delete", code: 200 })),
       ).annotate({ identifier: "DeleteFileRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          deleted: __S(440, __c55, 0),
+          deleted: __S(448, __c56, 0),
         }),
       ).annotate({ identifier: "DeleteResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3075,22 +3465,12 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DeleteOAuthConnectionRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "DeleteOAuthConnectionResponse",
       });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/sprites/{name}/policy/privileges", code: 200 })),
-      ).annotate({ identifier: "DeletePrivilegesPolicyRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

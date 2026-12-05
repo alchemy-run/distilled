@@ -200,6 +200,8 @@ export type BillingStatus =
 
 /** Possible certificate validation error codes */
 export type CertificateValidationErrorCodeEnum =
+  | "RATE_LIMITED"
+  | "OWNERSHIP_TXT_MISMATCH"
   | "DNS_NOT_CONFIGURED"
   | "DNS_RECORD_MISMATCH"
   | "DNS_RECORD_PARTIAL_MATCH"
@@ -216,9 +218,7 @@ export type CertificateValidationErrorCodeEnum =
   | "DNS_TIMEOUT"
   | "IPV6_NOT_FOUND"
   | "TLS_HANDLER_MISSING"
-  | "CONFLICTING_PORT_443_SERVICES"
-  | "RATE_LIMITED"
-  | "OWNERSHIP_TXT_MISMATCH";
+  | "CONFLICTING_PORT_443_SERVICES";
 
 /** All available http checks verbs */
 export type CheckHTTPVerb = "GET" | "HEAD";
@@ -1138,6 +1138,8 @@ export interface AppCertificateEdge {
 
 export interface AppCertificateValidationError {
   readonly errorCode:
+    | "RATE_LIMITED"
+    | "OWNERSHIP_TXT_MISMATCH"
     | "DNS_NOT_CONFIGURED"
     | "DNS_RECORD_MISMATCH"
     | "DNS_RECORD_PARTIAL_MATCH"
@@ -1155,8 +1157,6 @@ export interface AppCertificateValidationError {
     | "IPV6_NOT_FOUND"
     | "TLS_HANDLER_MISSING"
     | "CONFLICTING_PORT_443_SERVICES"
-    | "RATE_LIMITED"
-    | "OWNERSHIP_TXT_MISMATCH"
     | null;
   readonly message: string;
   readonly remediation: string | null;

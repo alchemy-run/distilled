@@ -16,6 +16,15 @@ number.
    `packages/<pkg>/src/errors.ts`, as a class with a matcher and the evidence
    of rule 7. Example: a Clerk error code is a body matcher,
    `{ "status": 404, "body": { "/errors/0/code": "resource_not_found" } }`.
+   **A missing operation is a patch too.** If an SDK is generated from a
+   spec, add an endpoint the spec leaves out as a patch that adds the
+   operation and its shapes, so it is generated with the rest. Do not write
+   it by hand in a new `src/*.ts` module, even with core's `API.make*`
+   builders. Hand-written operations are only for SDKs that have no spec and
+   write every operation by hand. Example: Meta's `GET /search` and
+   `GET /ads_archive` go in `packages/meta-business/patches/`, like
+   `packages/doppler/patches/cli-auth.patch.json` adds the Doppler CLI login
+   operations.
 2. **Do not edit generated files.** `packages/*/src/services/` comes only from
    `pnpm generate`. Example: a `NotFound` added by hand to
    `services/turnstile.ts` is gone after the next generate.
@@ -47,7 +56,8 @@ number.
    merged PRs before you add a helper, trait, error class or schema walker.
    Example: secrets use `core/src/sensitive.ts`, response headers use
    `T.Header`, debug logs use `TelemetryDebug`, HMAC uses
-   `@distilled.cloud/core/crypto`.
+   `@distilled.cloud/core/crypto`, base64 uses
+   `@distilled.cloud/core/base64`.
 6. **Fix it where the problem lives.** A problem every SDK has goes in core. A
    rule of one provider stays in that provider. Example: an Azure path rule in
    core `invalidLabel` would refuse valid S3 keys such as `a//b`.
@@ -59,10 +69,13 @@ number.
    the provider's own published API description, pinned in its spec mirror.
    Example: do not hand-write a spec from docs pages, or generate from an
    unmirrored local or beta file.
-9. **No tests for patches or one-line fixes.** Core already tests error
-   matchers, nullability and sensitive marks. Ask first before you add a test
-   for new runtime behaviour. Example: delete a new
-   `packages/<pkg>/test/*.test.ts` that only checks a patch's generated shape.
+9. **No tests for single operations.** Do not add a test that checks one
+   operation's request, response or generated shape, and do not add tests for
+   patches or one-line fixes. Core already tests error matchers, nullability
+   and sensitive marks. Tests for shared behaviour are welcome: credentials,
+   credential providers, protocols, pagination, the generator. Example: delete
+   a new `packages/<pkg>/test/*.test.ts` that only checks a patch's generated
+   shape; keep a test that checks how a credentials layer refreshes a token.
 10. **One change per PR.** Do not carry another open PR's commits, and do not
     mix a spec fix with a runtime change. Example: patches plus a new
     credentials precedence are two PRs.

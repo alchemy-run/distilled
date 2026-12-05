@@ -354,6 +354,14 @@ export interface SecretScanningLocationActionsLog {
   start_column: number;
   /** The one-based column at which the secret ends within the end line of the raw job log. */
   end_column: number;
+  /** The head commit SHA captured for the workflow run, or null when unavailable. */
+  commit_sha?: string | null | undefined;
+  /** The ID of the workflow run containing the log, or null when unavailable. */
+  workflow_run_id?: number | null | undefined;
+  /** The ID of the job containing the log. */
+  job_id?: number | undefined;
+  /** The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable. */
+  html_url?: string | null | undefined;
 }
 /** Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion, pull request, or Actions job log. */
 export type NullableSecretScanningFirstDetectedLocation =

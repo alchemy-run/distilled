@@ -38,6 +38,7 @@ export {
 } from "./protocol.ts";
 export { paginateGraph } from "./pagination.ts";
 export * as Retry from "./retry.ts";
+export * as Upload from "./upload.ts";
 // Operations and their request/response types are importable straight off
 // the package root; the errors every operation can answer come from
 // ./errors.ts.

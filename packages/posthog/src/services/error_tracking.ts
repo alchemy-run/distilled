@@ -929,6 +929,37 @@ export interface ErrorTrackingTopFrame {
   /** Whether the frame is an application frame. */
   in_app?: boolean | undefined;
 }
+/** * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
+export type MissingSymbolsReasonEnum =
+  | "chunk_not_uploaded"
+  | "no_source_map_linked"
+  | "file_not_reachable"
+  | "invalid_source_map"
+  | "too_large_to_fetch"
+  | "bundle_not_injected"
+  | "mapping_not_uploaded"
+  | "dsym_not_uploaded"
+  | "debug_symbols_not_uploaded";
+/** * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
+export type SymbolsPlatformEnum = "javascript" | "java" | "native";
+export interface ErrorTrackingMissingSymbolsReason {
+  /** Why the frames miss symbols, as a code. Each code maps to one kind of setup gap. * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
+  reason: MissingSymbolsReasonEnum;
+  /** The platform of the frames. 'javascript' frames need source maps, 'java' (Android) frames need mapping files, and 'native' (iOS and native) frames need debug symbols. * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
+  platform: SymbolsPlatformEnum;
+  /** How many in-app frames miss symbols for this reason. */
+  frames: number;
+}
+/** Why the frames miss symbols, most frames first. */
+export type ErrorTrackingIssueMissingSymbolsReasonsList = Array<ErrorTrackingMissingSymbolsReason>;
+export interface ErrorTrackingIssueMissingSymbols {
+  /** How many in-app frames stay minified or unsymbolicated until the symbols are uploaded. */
+  frames: number;
+  /** How many in-app frames the stack traces of the event have. */
+  in_app_frames: number;
+  /** Why the frames miss symbols, most frames first. */
+  reasons: ErrorTrackingIssueMissingSymbolsReasonsList;
+}
 export interface ErrorTrackingLatestRelease {
   /** Release version. */
   version?: string | undefined;
@@ -1069,6 +1100,8 @@ export interface ErrorTrackingIssueDetail {
   function?: string | null | undefined;
   /** Top in_app application frame. */
   top_in_app_frame?: ErrorTrackingTopFrame | undefined;
+  /** In-app frames of the latest event in dateRange that stay minified or unsymbolicated until the project uploads source maps, mapping files or debug symbols. Absent when no in-app frame misses symbols. */
+  missing_symbols?: ErrorTrackingIssueMissingSymbols | undefined;
   /** Latest release metadata. */
   latest_release?: ErrorTrackingLatestRelease | undefined;
   /** Release metadata from the issue's first event, found near first_seen and not limited by dateRange. Compare it with latest_release to see which release introduced the issue. Absent when the first event has no release metadata. */
@@ -1440,6 +1473,8 @@ export type IssueTagColorEnum =
   | "red"
   | "pink"
   | "purple";
+/** * `property` - Properties match * `decision_model` - Decision model says yes */
+export type IssueTagRuleKindEnum = "property" | "decision_model";
 export type ErrorTrackingIssueTagRuleFilterGroupValuesList = Array<EventPropertyFilter>;
 export interface ErrorTrackingIssueTagRuleFilterGroup {
   type: FilterLogicalOperator | (string & {});
@@ -1463,8 +1498,12 @@ export interface CreateErrorTrackingTagRuleRequest {
   description?: string | undefined;
   /** Color of the tag, from a fixed set of named colors. Null shows the tag in a color picked from its label. Defaults to null. * `blue` - Blue * `teal` - Teal * `green` - Green * `yellow` - Yellow * `orange` - Orange * `red` - Red * `pink` - Pink * `purple` - Purple */
   color?: IssueTagColorEnum | (string & {}) | null | undefined;
-  /** Property-group filters on event properties. They are checked against the first event of each new issue, and once a day against the events of the past day. A rule that filters on `$exception_list` is checked against the first event only. At least one filter is required. Person, cohort, HogQL and other filter types are rejected. */
-  filters: ErrorTrackingIssueTagRuleFilters;
+  /** How the rule decides which issues get the tag. A `property` rule tags issues whose event properties match `filters`. A `decision_model` rule asks the decision model, an AI model that answers yes/no questions about an error. It reads the first exception of each new issue, and the issue gets the tag when its answer to `question` is yes. Existing issues are not checked. A rule keeps the kind it was created with. Defaults to `property`. * `property` - Properties match * `decision_model` - Decision model says yes */
+  kind?: IssueTagRuleKindEnum | (string & {}) | undefined;
+  /** Property-group filters on event properties, for a `property` rule. They are checked against the first event of each new issue, and once a day against the events of the past day. A rule that filters on `$exception_list` is checked against the first event only. At least one filter is required. Person, cohort, HogQL and other filter types are rejected. Required for a `property` rule. A `decision_model` rule does not take filters. */
+  filters?: ErrorTrackingIssueTagRuleFilters | undefined;
+  /** The yes/no question of a `decision_model` rule. Required for that kind. A `property` rule does not take a question. Ask what caused the error, for example "Did this error happen because a network request failed or timed out?". The decision model is rarely confident about how an error affects a person, so those questions tag few issues. The decision model reads the error type and message, the stack trace, the error level, the page URL without query parameters, the SDK, and whether the error was handled. It does not read custom properties or the person. To tag by those, use a `property` rule. When the decision model is not confident that the answer is yes, the issue gets no tag. */
+  question?: string | undefined;
   /** Position in the list of tag rules. Lower values come first. Defaults to 0. */
   order_key?: number | undefined;
 }
@@ -1489,9 +1528,13 @@ export interface ErrorTrackingIssueTagRule {
   description: string;
   /** Color of the tag, from a fixed set of named colors. Null shows the tag in a color picked from its label. * `blue` - Blue * `teal` - Teal * `green` - Green * `yellow` - Yellow * `orange` - Orange * `red` - Red * `pink` - Pink * `purple` - Purple */
   color: IssueTagColorEnum | null;
-  /** Property-group filters on event properties. They are checked against the first event of each new issue, and once a day against the events of the past day. A rule that filters on `$exception_list` is checked against the first event only. At least one filter is required. Person, cohort, HogQL and other filter types are rejected. */
+  /** How the rule decides which issues get the tag. A `property` rule tags issues whose event properties match `filters`. A `decision_model` rule asks the decision model, an AI model that answers yes/no questions about an error. It reads the first exception of each new issue, and the issue gets the tag when its answer to `question` is yes. Existing issues are not checked. A rule keeps the kind it was created with. * `property` - Properties match * `decision_model` - Decision model says yes */
+  kind: IssueTagRuleKindEnum;
+  /** The yes/no question that a `decision_model` rule asks the decision model about each new issue. Empty for a `property` rule. */
+  question: string;
+  /** Property-group filters on event properties, for a `property` rule. They are checked against the first event of each new issue, and once a day against the events of the past day. A rule that filters on `$exception_list` is checked against the first event only. At least one filter is required. Person, cohort, HogQL and other filter types are rejected. A `decision_model` rule has an empty filter group. */
   filters: ErrorTrackingIssueTagRuleFilters;
-  /** Starts at 1, and goes up by one each time the filters change. */
+  /** Starts at 1, and goes up by one each time the filters or the question change. */
   version: number;
   /** Position in the list of tag rules. Lower values come first. Every matching rule applies its tag, whatever its position. */
   order_key: number;
@@ -1798,6 +1841,8 @@ export interface ErrorTrackingSettings {
   ingestion_enabled?: boolean | undefined;
   /** Whether PostHog writes an AI summary of each new issue in this project. Each summary uses the organization's AI credits. Setting it to true fails until the organization approves AI data processing. Setting it to false always succeeds. */
   ai_issue_summaries_enabled?: boolean | undefined;
+  /** Days without a new exception before an active issue can resolve automatically. Issues with no exception recorded since receipt tracking began stay open. Null turns it off. */
+  auto_resolve_after_days?: number | null | undefined;
 }
 export interface ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1816,6 +1861,8 @@ export interface ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest {
   ingestion_enabled?: boolean | undefined;
   /** Whether PostHog writes an AI summary of each new issue in this project. Each summary uses the organization's AI credits. Setting it to true fails until the organization approves AI data processing. Setting it to false always succeeds. */
   ai_issue_summaries_enabled?: boolean | undefined;
+  /** Days without a new exception before an active issue can resolve automatically. Issues with no exception recorded since receipt tracking began stay open. Null turns it off. */
+  auto_resolve_after_days?: number | null | undefined;
 }
 export interface ErrorTrackingSeverityRulesDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2230,19 +2277,6 @@ export interface GetErrorTrackingRecommendationsSourceMapsExampleRequest {
   /** The platform to list examples for: 'javascript', 'java' (Android) or 'native' (iOS and native). * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
   platform: GetErrorTrackingRecommendationsSourceMapsExampleRequestPlatform | (string & {});
 }
-/** * `javascript` - JavaScript * `java` - Android * `native` - iOS and native */
-export type SymbolsPlatformEnum = "javascript" | "java" | "native";
-/** * `chunk_not_uploaded` - Source map not uploaded * `no_source_map_linked` - Script links no source map * `file_not_reachable` - Script or source map not reachable * `invalid_source_map` - Source map URL returns something else * `too_large_to_fetch` - Too large to fetch * `bundle_not_injected` - Bundle not processed by the PostHog CLI * `mapping_not_uploaded` - Mapping file not uploaded * `dsym_not_uploaded` - dSYM not uploaded * `debug_symbols_not_uploaded` - Debug symbols not uploaded */
-export type MissingSymbolsReasonEnum =
-  | "chunk_not_uploaded"
-  | "no_source_map_linked"
-  | "file_not_reachable"
-  | "invalid_source_map"
-  | "too_large_to_fetch"
-  | "bundle_not_injected"
-  | "mapping_not_uploaded"
-  | "dsym_not_uploaded"
-  | "debug_symbols_not_uploaded";
 export interface MissingSymbolsIssue {
   /** The issue ID. */
   id: string;
@@ -2642,9 +2676,16 @@ export interface ListErrorTrackingTagRulesRequest {
 }
 /** Tag rules in ascending order key. */
 export type ErrorTrackingIssueTagRuleListResponseResultsList = Array<ErrorTrackingIssueTagRule>;
+/** * `available` - Available * `ai_data_processing_not_approved` - AI data processing not approved * `unavailable` - Unavailable */
+export type DecisionModelRuleAvailabilityEnum =
+  | "available"
+  | "ai_data_processing_not_approved"
+  | "unavailable";
 export interface ErrorTrackingIssueTagRuleListResponse {
   /** Tag rules in ascending order key. */
   results: ErrorTrackingIssueTagRuleListResponseResultsList;
+  /** Whether the project can create `decision_model` rules. `available` means it can. `ai_data_processing_not_approved` means it can after an organization admin approves AI data processing in organization settings. `unavailable` means it cannot. * `available` - Available * `ai_data_processing_not_approved` - AI data processing not approved * `unavailable` - Unavailable */
+  decision_model_rule_availability: DecisionModelRuleAvailabilityEnum;
 }
 /** Issue lifecycle events that open a notification thread for an issue. */
 export type UpdateErrorTrackingAlertRequestTriggersList = Array<TriggersEnum | (string & {})>;
@@ -2950,8 +2991,10 @@ export interface UpdateErrorTrackingTagRuleRequest {
   description?: string | undefined;
   /** Replacement color. Null switches to a color picked from the label. Omit to keep the existing color. * `blue` - Blue * `teal` - Teal * `green` - Green * `yellow` - Yellow * `orange` - Orange * `red` - Red * `pink` - Pink * `purple` - Purple */
   color?: IssueTagColorEnum | (string & {}) | null | undefined;
-  /** Replacement event property filters, with at least one filter. Omit to keep the existing filters. New filters apply to new issues, and once a day to other issues that had a matching event in the past day. Existing tags stay when the new filters read the same properties. When they read different properties, the rule gets a new key and loses its tags. */
+  /** Replacement event property filters, with at least one filter. Omit to keep the existing filters. New filters apply to new issues, and once a day to other issues that had a matching event in the past day. Existing tags stay when the new filters read the same properties. When they read different properties, the rule gets a new key and loses its tags. A `decision_model` rule does not take filters. */
   filters?: ErrorTrackingIssueTagRuleFilters | undefined;
+  /** Replacement yes/no question for a `decision_model` rule. Omit to keep the existing question. A `property` rule does not take a question. A new question applies to new issues. Issues that already have the tag keep it, and the rule keeps its key. Ask what caused the error, for example "Did this error happen because a network request failed or timed out?". The decision model is rarely confident about how an error affects a person, so those questions tag few issues. The decision model reads the error type and message, the stack trace, the error level, the page URL without query parameters, the SDK, and whether the error was handled. It does not read custom properties or the person. To tag by those, use a `property` rule. When the decision model is not confident that the answer is yes, the issue gets no tag. */
+  question?: string | undefined;
 }
 export interface UpdateErrorTrackingTagRuleResponse {}
 export interface UpdateErrorTrackingTagRulesPartialRequest {
@@ -2964,8 +3007,10 @@ export interface UpdateErrorTrackingTagRulesPartialRequest {
   description?: string | undefined;
   /** Replacement color. Null switches to a color picked from the label. Omit to keep the existing color. * `blue` - Blue * `teal` - Teal * `green` - Green * `yellow` - Yellow * `orange` - Orange * `red` - Red * `pink` - Pink * `purple` - Purple */
   color?: IssueTagColorEnum | (string & {}) | null | undefined;
-  /** Replacement event property filters, with at least one filter. Omit to keep the existing filters. New filters apply to new issues, and once a day to other issues that had a matching event in the past day. Existing tags stay when the new filters read the same properties. When they read different properties, the rule gets a new key and loses its tags. */
+  /** Replacement event property filters, with at least one filter. Omit to keep the existing filters. New filters apply to new issues, and once a day to other issues that had a matching event in the past day. Existing tags stay when the new filters read the same properties. When they read different properties, the rule gets a new key and loses its tags. A `decision_model` rule does not take filters. */
   filters?: ErrorTrackingIssueTagRuleFilters | undefined;
+  /** Replacement yes/no question for a `decision_model` rule. Omit to keep the existing question. A `property` rule does not take a question. A new question applies to new issues. Issues that already have the tag keep it, and the rule keeps its key. Ask what caused the error, for example "Did this error happen because a network request failed or timed out?". The decision model is rarely confident about how an error affects a person, so those questions tag few issues. The decision model reads the error type and message, the stack trace, the error level, the page URL without query parameters, the SDK, and whether the error was handled. It does not read custom properties or the person. To tag by those, use a `property` rule. When the decision model is not confident that the answer is yes, the issue gets no tag. */
+  question?: string | undefined;
 }
 export interface UpdateErrorTrackingTagRulesPartialResponse {}
 /** Mapping from tag rule UUID to its new order key. */
@@ -3175,7 +3220,7 @@ export const createErrorTrackingQueryIssue: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c29, 0) as any as S.Schema<CreateErrorTrackingQueryIssueRequest>,
-  output: __S(474, __c29, 10) as any as S.Schema<ErrorTrackingIssueDetail>,
+  output: __S(477, __c29, 13) as any as S.Schema<ErrorTrackingIssueDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5559,6 +5604,7 @@ function __c23(j: number): any {
           description: S.optional(S.String),
           color: S.optional(S.NullOr(S.String)),
           filters: S.optional(__S(769, __c48, 1)),
+          question: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5580,6 +5626,7 @@ function __c24(j: number): any {
           description: S.optional(S.String),
           color: S.optional(S.NullOr(S.String)),
           filters: S.optional(__S(769, __c48, 1)),
+          question: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5716,6 +5763,24 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          reason: S.String,
+          platform: S.String,
+          frames: S.Number,
+        }),
+      ).annotate({ identifier: "ErrorTrackingMissingSymbolsReason" });
+    case 3:
+      return S.Array(__S(466, __c29, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          frames: S.Number,
+          in_app_frames: S.Number,
+          reasons: __S(467, __c29, 3),
+        }),
+      ).annotate({ identifier: "ErrorTrackingIssueMissingSymbols" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           version: S.optional(S.String),
           project: S.optional(S.String),
           timestamp: S.optional(S.String),
@@ -5724,7 +5789,7 @@ function __c29(j: number): any {
           repo_name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingLatestRelease" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           occurrences: S.optional(S.Number),
@@ -5732,7 +5797,7 @@ function __c29(j: number): any {
           sessions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ErrorTrackingImpact" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           direction: S.String,
@@ -5744,29 +5809,29 @@ function __c29(j: number): any {
           current_from: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTrend" });
-    case 5:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           value: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownValue" });
-    case 6:
-      return S.Array(__S(469, __c29, 5));
-    case 7:
+    case 9:
+      return S.Array(__S(472, __c29, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(470, __c29, 6)),
-          url: S.optional(__S(470, __c29, 6)),
-          screen: S.optional(__S(470, __c29, 6)),
-          browser: S.optional(__S(470, __c29, 6)),
-          os: S.optional(__S(470, __c29, 6)),
-          library: S.optional(__S(470, __c29, 6)),
-          library_version: S.optional(__S(470, __c29, 6)),
-          app_version: S.optional(__S(470, __c29, 6)),
+          path: S.optional(__S(473, __c29, 9)),
+          url: S.optional(__S(473, __c29, 9)),
+          screen: S.optional(__S(473, __c29, 9)),
+          browser: S.optional(__S(473, __c29, 9)),
+          os: S.optional(__S(473, __c29, 9)),
+          library: S.optional(__S(473, __c29, 9)),
+          library_version: S.optional(__S(473, __c29, 9)),
+          app_version: S.optional(__S(473, __c29, 9)),
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownTopValues" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           date_from: S.String,
@@ -5774,10 +5839,10 @@ function __c29(j: number): any {
           range_limited: S.Boolean,
           occurrences: S.Number,
           sample_session_ids: __S(224, __c14, 0),
-          top_values: __S(471, __c29, 7),
+          top_values: __S(474, __c29, 10),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueBreakdown" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           what_happened: S.String,
@@ -5787,7 +5852,7 @@ function __c29(j: number): any {
           generated_at: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueSummary" });
-    case 10:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5803,14 +5868,15 @@ function __c29(j: number): any {
           aggregations: S.optional(S.NullOr(__S(500, __c31, 4))),
           function: S.optional(S.NullOr(S.String)),
           top_in_app_frame: S.optional(__S(465, __c29, 1)),
-          latest_release: S.optional(__S(466, __c29, 2)),
-          first_release: S.optional(__S(466, __c29, 2)),
-          impact: S.optional(__S(467, __c29, 3)),
-          trend: S.optional(__S(468, __c29, 4)),
+          missing_symbols: S.optional(__S(468, __c29, 4)),
+          latest_release: S.optional(__S(469, __c29, 5)),
+          first_release: S.optional(__S(469, __c29, 5)),
+          impact: S.optional(__S(470, __c29, 6)),
+          trend: S.optional(__S(471, __c29, 7)),
           sparkline: S.optional(__S(497, __c31, 1)),
-          breakdown: S.optional(__S(472, __c29, 8)),
+          breakdown: S.optional(__S(475, __c29, 11)),
           external_issues: S.optional(__S(512, __c32, 0)),
-          summary: S.optional(__S(473, __c29, 9)),
+          summary: S.optional(__S(476, __c29, 12)),
           summary_status: S.String,
           summary_reason: S.optional(S.String),
         }),
@@ -6187,7 +6253,9 @@ function __c46(j: number): any {
           label: S.String,
           description: S.optional(S.String),
           color: S.optional(S.NullOr(S.String)),
-          filters: __S(769, __c48, 1),
+          kind: S.optional(S.String),
+          filters: S.optional(__S(769, __c48, 1)),
+          question: S.optional(S.String),
           order_key: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -6209,6 +6277,8 @@ function __c47(j: number): any {
           label: S.String,
           description: S.String,
           color: S.NullOr(S.String),
+          kind: S.String,
+          question: S.String,
           filters: __S(769, __c48, 1),
           version: S.Number,
           order_key: S.Number,
@@ -6635,6 +6705,7 @@ function __c68(j: number): any {
           per_issue_rate_limit_bucket_size_minutes: S.optional(S.NullOr(S.Number)),
           ingestion_enabled: S.optional(S.Boolean),
           ai_issue_summaries_enabled: S.optional(S.Boolean),
+          auto_resolve_after_days: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ErrorTrackingSettings" });
   }
@@ -6652,6 +6723,7 @@ function __c69(j: number): any {
           per_issue_rate_limit_bucket_size_minutes: S.optional(S.NullOr(S.Number)),
           ingestion_enabled: S.optional(S.Boolean),
           ai_issue_summaries_enabled: S.optional(S.Boolean),
+          auto_resolve_after_days: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -8369,6 +8441,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           results: __S(2353, __c147, 1),
+          decision_model_rule_availability: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagRuleListResponse" });
   }

@@ -959,7 +959,7 @@ export interface PostPublicMetrics {
   /** Number of replies to this Post. */
   reply_count: number;
   /** Number of times this Post has been reposted. */
-  repost_count: number;
+  retweet_count: number;
 }
 /** The kind of Post-to-Post reference. */
 export type PostReferencedPostsItemType = "retweeted" | "quoted" | "replied_to";
@@ -1019,7 +1019,7 @@ export interface Post {
   display_text_range?: PostDisplayTextRange | undefined;
   edit_controls?: PostEditControls | undefined;
   /** A list of Post IDs in this Post's edit history chain. */
-  edit_history_post_ids?: PostEditHistoryPostIdsList | undefined;
+  edit_history_tweet_ids?: PostEditHistoryPostIdsList | undefined;
   entities?: PostEntities | undefined;
   geo?: PostGeo | undefined;
   /** Unique identifier of this Post. */
@@ -1032,7 +1032,7 @@ export interface Post {
   media_metadata?: PostMediaMetadata | undefined;
   /** Nonpublic engagement metrics for the Post at the time of the request. */
   non_public_metrics?: unknown | undefined;
-  note_post?: PostNotePost | undefined;
+  note_tweet?: PostNotePost | undefined;
   note_request_suggestions?: PostNoteRequestSuggestions | undefined;
   /** Organic nonpublic engagement metrics for the Post at the time of the request. */
   organic_metrics?: unknown | undefined;
@@ -1043,7 +1043,7 @@ export interface Post {
   /** Promoted nonpublic engagement metrics for the Post at the time of the request. */
   promoted_metrics?: unknown | undefined;
   public_metrics?: PostPublicMetrics | undefined;
-  referenced_posts?: PostReferencedPosts | undefined;
+  referenced_tweets?: PostReferencedPosts | undefined;
   /** Shows who can reply to this Post. */
   reply_settings?: string | undefined;
   scopes?: PostScopes | undefined;
@@ -1181,7 +1181,7 @@ export interface UserPublicMetrics {
   /** Number of media items posted by this User. */
   media_count?: number | null | undefined;
   /** Number of Posts (including Reposts) created by this User. */
-  post_count: number;
+  tweet_count: number;
 }
 /** The subscription relationship between this User and you. */
 export interface UserSubscription {
@@ -1217,7 +1217,7 @@ export interface User {
   /** The location specified in the User's profile, if the User provided one. As this is a freeform value, it may not indicate a valid location. */
   location?: string | undefined;
   /** Unique identifier of this User's most recent Post. */
-  most_recent_post_id?: string | undefined;
+  most_recent_tweet_id?: string | undefined;
   /** The friendly name of this User, as shown on their profile. */
   name: string;
   /** Indicates if this User is an org-only bot, which only members of its developer account can add to group chats. Omitted when it can't be determined for you, so it is never reported as false in that case. A bot can read its own value with its own token. */
@@ -1225,7 +1225,7 @@ export interface User {
   /** Indicates if this User is a parody account. */
   parody?: boolean | undefined;
   /** Unique identifier of this User's pinned Post. */
-  pinned_post_id?: string | undefined;
+  pinned_tweet_id?: string | undefined;
   /** The URL to the profile banner for this User. */
   profile_banner_url?: string | undefined;
   /** The URL to the profile image for this User. */
@@ -1262,7 +1262,7 @@ export interface Expansions {
   media?: ExpansionsMediaList | undefined;
   places?: ExpansionsPlacesList | undefined;
   polls?: ExpansionsPollsList | undefined;
-  posts?: ExpansionsPostsList | undefined;
+  tweets?: ExpansionsPostsList | undefined;
   topics?: ExpansionsTopicsList | undefined;
   users?: ExpansionsUsersList | undefined;
 }
@@ -2964,7 +2964,7 @@ export interface CreatePostsRequest {
 export type CreatePostsResponseDataEditHistoryPostIdsList = Array<string>;
 export interface CreatePostsResponseData {
   /** Post IDs in this Post's edit history chain. */
-  edit_history_post_ids?: CreatePostsResponseDataEditHistoryPostIdsList | undefined;
+  edit_history_tweet_ids?: CreatePostsResponseDataEditHistoryPostIdsList | undefined;
   /** Unique identifier of the created Post. */
   id: string;
   /** The content of the created Post. */
@@ -4290,9 +4290,11 @@ export type GetBotsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4311,12 +4313,16 @@ export type GetBotsRequestUserFieldsItem =
   | "withheld";
 /** The fields available for a User object. */
 export type GetBotsRequestUserFieldsList = Array<GetBotsRequestUserFieldsItem | (string & {})>;
-export type GetBotsRequestExpansionsItem = "affiliation" | "most_recent_post_id" | "pinned_post_id";
+export type GetBotsRequestExpansionsItem =
+  | "affiliation"
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetBotsRequestExpansionsList = Array<GetBotsRequestExpansionsItem | (string & {})>;
 export type GetBotsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -4324,20 +4330,23 @@ export type GetBotsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -4353,7 +4362,7 @@ export interface GetBotsRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetBotsRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetBotsRequestPostFieldsList | undefined;
+  tweet_fields?: GetBotsRequestPostFieldsList | undefined;
 }
 export type GetBotsResponseDataList = Array<User>;
 export type GetBotsResponseErrorsList = Array<Problem>;
@@ -4470,9 +4479,11 @@ export type GetBroadcastChatRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4526,7 +4537,7 @@ export interface GetBroadcastChatResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetBroadcastChatResponse {
-  data: GetBroadcastChatResponseDataList;
+  data?: GetBroadcastChatResponseDataList | undefined;
   errors?: GetBroadcastChatResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -4554,9 +4565,11 @@ export type GetCallRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4631,9 +4644,11 @@ export type GetChatConversationRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4787,7 +4802,7 @@ export interface GetChatConversationEventsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetChatConversationEventsResponse {
-  data: GetChatConversationEventsResponseDataList;
+  data?: GetChatConversationEventsResponseDataList | undefined;
   errors?: GetChatConversationEventsResponseErrorsList | undefined;
   meta?: GetChatConversationEventsResponseMeta | undefined;
 }
@@ -4814,7 +4829,7 @@ export type GetChatConversationPinnedMessagesResponseDataList = Array<ChatPinned
 export type GetChatConversationPinnedMessagesResponseErrorsList = Array<Problem>;
 export type GetChatConversationPinnedMessagesResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetChatConversationPinnedMessagesResponse {
-  data: GetChatConversationPinnedMessagesResponseDataList;
+  data?: GetChatConversationPinnedMessagesResponseDataList | undefined;
   errors?: GetChatConversationPinnedMessagesResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -4861,9 +4876,11 @@ export type GetChatConversationsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4923,7 +4940,7 @@ export interface GetChatConversationsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetChatConversationsResponse {
-  data: GetChatConversationsResponseDataList;
+  data?: GetChatConversationsResponseDataList | undefined;
   errors?: GetChatConversationsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetChatConversationsResponseMeta | undefined;
@@ -4938,9 +4955,11 @@ export type GetChatGroupAdminRequestsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -4963,8 +4982,8 @@ export type GetChatGroupAdminRequestsRequestUserFieldsList = Array<
 >;
 export type GetChatGroupAdminRequestsRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetChatGroupAdminRequestsRequestExpansionsList = Array<
   GetChatGroupAdminRequestsRequestExpansionsItem | (string & {})
 >;
@@ -4972,6 +4991,7 @@ export type GetChatGroupAdminRequestsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -4979,20 +4999,23 @@ export type GetChatGroupAdminRequestsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -5014,7 +5037,7 @@ export interface GetChatGroupAdminRequestsRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetChatGroupAdminRequestsRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetChatGroupAdminRequestsRequestPostFieldsList | undefined;
+  tweet_fields?: GetChatGroupAdminRequestsRequestPostFieldsList | undefined;
 }
 export type GetChatGroupAdminRequestsResponseDataList = Array<User>;
 export type GetChatGroupAdminRequestsResponseErrorsList = Array<Problem>;
@@ -5026,7 +5049,7 @@ export interface GetChatGroupAdminRequestsResponseMeta {
   total_count?: number | undefined;
 }
 export interface GetChatGroupAdminRequestsResponse {
-  data: GetChatGroupAdminRequestsResponseDataList;
+  data?: GetChatGroupAdminRequestsResponseDataList | undefined;
   errors?: GetChatGroupAdminRequestsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetChatGroupAdminRequestsResponseMeta | undefined;
@@ -5169,7 +5192,7 @@ export type GetChatMessageRequestsResponseDataList = Array<ChatMessageRequest>;
 export type GetChatMessageRequestsResponseErrorsList = Array<Problem>;
 export type GetChatMessageRequestsResponseMeta = GetChatGroupAdminRequestsResponseMeta;
 export interface GetChatMessageRequestsResponse {
-  data: GetChatMessageRequestsResponseDataList;
+  data?: GetChatMessageRequestsResponseDataList | undefined;
   errors?: GetChatMessageRequestsResponseErrorsList | undefined;
   meta?: GetChatGroupAdminRequestsResponseMeta | undefined;
 }
@@ -5183,9 +5206,11 @@ export type GetChatModeratorsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -5208,8 +5233,8 @@ export type GetChatModeratorsRequestUserFieldsList = Array<
 >;
 export type GetChatModeratorsRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetChatModeratorsRequestExpansionsList = Array<
   GetChatModeratorsRequestExpansionsItem | (string & {})
 >;
@@ -5217,6 +5242,7 @@ export type GetChatModeratorsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -5224,20 +5250,23 @@ export type GetChatModeratorsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -5255,7 +5284,7 @@ export interface GetChatModeratorsRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetChatModeratorsRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetChatModeratorsRequestPostFieldsList | undefined;
+  tweet_fields?: GetChatModeratorsRequestPostFieldsList | undefined;
 }
 export type GetChatModeratorsResponseDataList = Array<User>;
 export type GetChatModeratorsResponseErrorsList = Array<Problem>;
@@ -5288,9 +5317,11 @@ export type GetChatMutedUsersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -5331,7 +5362,7 @@ export type GetChatMutedUsersResponseDataList = Array<BroadcastChatMute>;
 export type GetChatMutedUsersResponseErrorsList = Array<Problem>;
 export type GetChatMutedUsersResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetChatMutedUsersResponse {
-  data: GetChatMutedUsersResponseDataList;
+  data?: GetChatMutedUsersResponseDataList | undefined;
   errors?: GetChatMutedUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -5523,7 +5554,7 @@ export type GetConnectionHistoryResponseDataList = Array<Connection>;
 export type GetConnectionHistoryResponseErrorsList = Array<Problem>;
 export type GetConnectionHistoryResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetConnectionHistoryResponse {
-  data: GetConnectionHistoryResponseDataList;
+  data?: GetConnectionHistoryResponseDataList | undefined;
   errors?: GetConnectionHistoryResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -5555,6 +5586,7 @@ export type GetDirectMessagesEventsRequestDmEventFieldsItem =
   | "entities"
   | "event_type"
   | "id"
+  | "referenced_tweets"
   | "text";
 /** The fields available for a DmEvent object. */
 export type GetDirectMessagesEventsRequestDmEventFieldsList = Array<
@@ -5564,7 +5596,7 @@ export type GetDirectMessagesEventsRequestExpansionsItem =
   | "attachments.media_keys"
   | "attachments.media_keys"
   | "participant_ids"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "sender_id";
 export type GetDirectMessagesEventsRequestExpansionsList = Array<
   GetDirectMessagesEventsRequestExpansionsItem | (string & {})
@@ -5579,9 +5611,11 @@ export type GetDirectMessagesEventsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -5606,6 +5640,7 @@ export type GetDirectMessagesEventsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -5613,20 +5648,23 @@ export type GetDirectMessagesEventsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -5669,7 +5707,7 @@ export interface GetDirectMessagesEventsRequest {
   /** A comma separated list of User fields to display. */
   user_fields?: GetDirectMessagesEventsRequestUserFieldsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetDirectMessagesEventsRequestPostFieldsList | undefined;
+  tweet_fields?: GetDirectMessagesEventsRequestPostFieldsList | undefined;
   /** A comma separated list of Media fields to display. */
   media_fields?: GetDirectMessagesEventsRequestMediaFieldsList | undefined;
 }
@@ -5727,7 +5765,7 @@ export interface DmEvent {
   event_type?: string | undefined;
   id?: string | undefined;
   participant_ids?: DmEventParticipantIdsList | undefined;
-  referenced_posts?: DmEventReferencedPosts | undefined;
+  referenced_tweets?: DmEventReferencedPosts | undefined;
   sender_id?: string | undefined;
   text?: string | undefined;
 }
@@ -5742,7 +5780,7 @@ export interface GetDirectMessagesEventsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetDirectMessagesEventsResponse {
-  data: GetDirectMessagesEventsResponseDataList;
+  data?: GetDirectMessagesEventsResponseDataList | undefined;
   errors?: GetDirectMessagesEventsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -5761,6 +5799,7 @@ export type GetDirectMessagesEventsByConversationIdRequestDmEventFieldsItem =
   | "entities"
   | "event_type"
   | "id"
+  | "referenced_tweets"
   | "text";
 /** The fields available for a DmEvent object. */
 export type GetDirectMessagesEventsByConversationIdRequestDmEventFieldsList = Array<
@@ -5770,7 +5809,7 @@ export type GetDirectMessagesEventsByConversationIdRequestExpansionsItem =
   | "attachments.media_keys"
   | "attachments.media_keys"
   | "participant_ids"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "sender_id";
 export type GetDirectMessagesEventsByConversationIdRequestExpansionsList = Array<
   GetDirectMessagesEventsByConversationIdRequestExpansionsItem | (string & {})
@@ -5785,9 +5824,11 @@ export type GetDirectMessagesEventsByConversationIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -5812,6 +5853,7 @@ export type GetDirectMessagesEventsByConversationIdRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -5819,20 +5861,23 @@ export type GetDirectMessagesEventsByConversationIdRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -5876,7 +5921,7 @@ export interface GetDirectMessagesEventsByConversationIdRequest {
   /** A comma separated list of User fields to display. */
   user_fields?: GetDirectMessagesEventsByConversationIdRequestUserFieldsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetDirectMessagesEventsByConversationIdRequestPostFieldsList | undefined;
+  tweet_fields?: GetDirectMessagesEventsByConversationIdRequestPostFieldsList | undefined;
   /** A comma separated list of Media fields to display. */
   media_fields?: GetDirectMessagesEventsByConversationIdRequestMediaFieldsList | undefined;
 }
@@ -5885,7 +5930,7 @@ export type GetDirectMessagesEventsByConversationIdResponseErrorsList = Array<Pr
 export type GetDirectMessagesEventsByConversationIdResponseMeta =
   GetDirectMessagesEventsResponseMeta;
 export interface GetDirectMessagesEventsByConversationIdResponse {
-  data: GetDirectMessagesEventsByConversationIdResponseDataList;
+  data?: GetDirectMessagesEventsByConversationIdResponseDataList | undefined;
   errors?: GetDirectMessagesEventsByConversationIdResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -5897,6 +5942,7 @@ export type GetDirectMessagesEventsByIdRequestDmEventFieldsItem =
   | "entities"
   | "event_type"
   | "id"
+  | "referenced_tweets"
   | "text";
 /** The fields available for a DmEvent object. */
 export type GetDirectMessagesEventsByIdRequestDmEventFieldsList = Array<
@@ -5906,7 +5952,7 @@ export type GetDirectMessagesEventsByIdRequestExpansionsItem =
   | "attachments.media_keys"
   | "attachments.media_keys"
   | "participant_ids"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "sender_id";
 export type GetDirectMessagesEventsByIdRequestExpansionsList = Array<
   GetDirectMessagesEventsByIdRequestExpansionsItem | (string & {})
@@ -5921,9 +5967,11 @@ export type GetDirectMessagesEventsByIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -5948,6 +5996,7 @@ export type GetDirectMessagesEventsByIdRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -5955,20 +6004,23 @@ export type GetDirectMessagesEventsByIdRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -6008,7 +6060,7 @@ export interface GetDirectMessagesEventsByIdRequest {
   /** A comma separated list of User fields to display. */
   user_fields?: GetDirectMessagesEventsByIdRequestUserFieldsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetDirectMessagesEventsByIdRequestPostFieldsList | undefined;
+  tweet_fields?: GetDirectMessagesEventsByIdRequestPostFieldsList | undefined;
   /** A comma separated list of Media fields to display. */
   media_fields?: GetDirectMessagesEventsByIdRequestMediaFieldsList | undefined;
 }
@@ -6032,6 +6084,7 @@ export type GetDirectMessagesEventsByParticipantIdRequestDmEventFieldsItem =
   | "entities"
   | "event_type"
   | "id"
+  | "referenced_tweets"
   | "text";
 /** The fields available for a DmEvent object. */
 export type GetDirectMessagesEventsByParticipantIdRequestDmEventFieldsList = Array<
@@ -6041,7 +6094,7 @@ export type GetDirectMessagesEventsByParticipantIdRequestExpansionsItem =
   | "attachments.media_keys"
   | "attachments.media_keys"
   | "participant_ids"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "sender_id";
 export type GetDirectMessagesEventsByParticipantIdRequestExpansionsList = Array<
   GetDirectMessagesEventsByParticipantIdRequestExpansionsItem | (string & {})
@@ -6056,9 +6109,11 @@ export type GetDirectMessagesEventsByParticipantIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -6083,6 +6138,7 @@ export type GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -6090,20 +6146,23 @@ export type GetDirectMessagesEventsByParticipantIdRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -6147,7 +6206,7 @@ export interface GetDirectMessagesEventsByParticipantIdRequest {
   /** A comma separated list of User fields to display. */
   user_fields?: GetDirectMessagesEventsByParticipantIdRequestUserFieldsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetDirectMessagesEventsByParticipantIdRequestPostFieldsList | undefined;
+  tweet_fields?: GetDirectMessagesEventsByParticipantIdRequestPostFieldsList | undefined;
   /** A comma separated list of Media fields to display. */
   media_fields?: GetDirectMessagesEventsByParticipantIdRequestMediaFieldsList | undefined;
 }
@@ -6156,7 +6215,7 @@ export type GetDirectMessagesEventsByParticipantIdResponseErrorsList = Array<Pro
 export type GetDirectMessagesEventsByParticipantIdResponseMeta =
   GetDirectMessagesEventsResponseMeta;
 export interface GetDirectMessagesEventsByParticipantIdResponse {
-  data: GetDirectMessagesEventsByParticipantIdResponseDataList;
+  data?: GetDirectMessagesEventsByParticipantIdResponseDataList | undefined;
   errors?: GetDirectMessagesEventsByParticipantIdResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6187,9 +6246,11 @@ export type GetListsByIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -6245,9 +6306,11 @@ export type GetListsFollowersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -6270,8 +6333,8 @@ export type GetListsFollowersRequestUserFieldsList = Array<
 >;
 export type GetListsFollowersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetListsFollowersRequestExpansionsList = Array<
   GetListsFollowersRequestExpansionsItem | (string & {})
 >;
@@ -6279,6 +6342,7 @@ export type GetListsFollowersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -6286,20 +6350,23 @@ export type GetListsFollowersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -6321,13 +6388,13 @@ export interface GetListsFollowersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetListsFollowersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetListsFollowersRequestPostFieldsList | undefined;
+  tweet_fields?: GetListsFollowersRequestPostFieldsList | undefined;
 }
 export type GetListsFollowersResponseDataList = Array<User>;
 export type GetListsFollowersResponseErrorsList = Array<Problem>;
 export type GetListsFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsFollowersResponse {
-  data: GetListsFollowersResponseDataList;
+  data?: GetListsFollowersResponseDataList | undefined;
   errors?: GetListsFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6342,9 +6409,11 @@ export type GetListsMembersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -6367,8 +6436,8 @@ export type GetListsMembersRequestUserFieldsList = Array<
 >;
 export type GetListsMembersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetListsMembersRequestExpansionsList = Array<
   GetListsMembersRequestExpansionsItem | (string & {})
 >;
@@ -6376,6 +6445,7 @@ export type GetListsMembersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -6383,20 +6453,23 @@ export type GetListsMembersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -6418,13 +6491,13 @@ export interface GetListsMembersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetListsMembersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetListsMembersRequestPostFieldsList | undefined;
+  tweet_fields?: GetListsMembersRequestPostFieldsList | undefined;
 }
 export type GetListsMembersResponseDataList = Array<User>;
 export type GetListsMembersResponseErrorsList = Array<Problem>;
 export type GetListsMembersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsMembersResponse {
-  data: GetListsMembersResponseDataList;
+  data?: GetListsMembersResponseDataList | undefined;
   errors?: GetListsMembersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6433,6 +6506,7 @@ export type GetListsPostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -6440,20 +6514,23 @@ export type GetListsPostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -6472,11 +6549,11 @@ export type GetListsPostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetListsPostsRequestExpansionsList = Array<
   GetListsPostsRequestExpansionsItem | (string & {})
@@ -6491,9 +6568,11 @@ export type GetListsPostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -6562,7 +6641,7 @@ export interface GetListsPostsRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetListsPostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetListsPostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetListsPostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -6578,7 +6657,7 @@ export type GetListsPostsResponseDataList = Array<Post>;
 export type GetListsPostsResponseErrorsList = Array<Problem>;
 export type GetListsPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetListsPostsResponse {
-  data: GetListsPostsResponseDataList;
+  data?: GetListsPostsResponseDataList | undefined;
   errors?: GetListsPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -6920,7 +6999,7 @@ export type GetPostDraftsResponseDataList = Array<GetPostDraftsResponseData>;
 export type GetPostDraftsResponseErrorsList = Array<Problem>;
 export type GetPostDraftsResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetPostDraftsResponse {
-  data: GetPostDraftsResponseDataList;
+  data?: GetPostDraftsResponseDataList | undefined;
   errors?: GetPostDraftsResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -7028,6 +7107,7 @@ export type GetPostsByIdRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7035,20 +7115,23 @@ export type GetPostsByIdRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7067,11 +7150,11 @@ export type GetPostsByIdRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetPostsByIdRequestExpansionsList = Array<
   GetPostsByIdRequestExpansionsItem | (string & {})
@@ -7086,9 +7169,11 @@ export type GetPostsByIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7154,7 +7239,7 @@ export type GetPostsByIdRequestPlaceFieldsList = Array<
 export interface GetPostsByIdRequest {
   id: string;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsByIdRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsByIdRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsByIdRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -7177,6 +7262,7 @@ export type GetPostsByIdsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7184,20 +7270,23 @@ export type GetPostsByIdsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7216,11 +7305,11 @@ export type GetPostsByIdsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetPostsByIdsRequestExpansionsList = Array<
   GetPostsByIdsRequestExpansionsItem | (string & {})
@@ -7235,9 +7324,11 @@ export type GetPostsByIdsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7303,7 +7394,7 @@ export type GetPostsByIdsRequestPlaceFieldsList = Array<
 export interface GetPostsByIdsRequest {
   ids: GetPostsByIdsRequestIdsList;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsByIdsRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsByIdsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsByIdsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -7342,7 +7433,7 @@ export interface GetPostsCountsAllResponseData {
   /** End of the count bucket (exclusive), RFC 3339. */
   end: string;
   /** Number of Posts in the bucket. */
-  post_count: number;
+  tweet_count: number;
   /** Start of the count bucket (inclusive), RFC 3339. */
   start: string;
 }
@@ -7351,10 +7442,10 @@ export type GetPostsCountsAllResponseErrorsList = Array<Problem>;
 export interface GetPostsCountsAllResponseMeta {
   /** Pagination token for the next page of results. */
   next_token?: string | undefined;
-  total_post_count?: number | undefined;
+  total_tweet_count?: number | undefined;
 }
 export interface GetPostsCountsAllResponse {
-  data: GetPostsCountsAllResponseDataList;
+  data?: GetPostsCountsAllResponseDataList | undefined;
   errors?: GetPostsCountsAllResponseErrorsList | undefined;
   meta?: GetPostsCountsAllResponseMeta | undefined;
 }
@@ -7378,7 +7469,7 @@ export type GetPostsCountsRecentResponseDataList = Array<GetPostsCountsAllRespon
 export type GetPostsCountsRecentResponseErrorsList = Array<Problem>;
 export type GetPostsCountsRecentResponseMeta = GetPostsCountsAllResponseMeta;
 export interface GetPostsCountsRecentResponse {
-  data: GetPostsCountsRecentResponseDataList;
+  data?: GetPostsCountsRecentResponseDataList | undefined;
   errors?: GetPostsCountsRecentResponseErrorsList | undefined;
   meta?: GetPostsCountsAllResponseMeta | undefined;
 }
@@ -7392,9 +7483,11 @@ export type GetPostsLikingUsersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7417,8 +7510,8 @@ export type GetPostsLikingUsersRequestUserFieldsList = Array<
 >;
 export type GetPostsLikingUsersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetPostsLikingUsersRequestExpansionsList = Array<
   GetPostsLikingUsersRequestExpansionsItem | (string & {})
 >;
@@ -7426,6 +7519,7 @@ export type GetPostsLikingUsersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7433,20 +7527,23 @@ export type GetPostsLikingUsersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7468,13 +7565,13 @@ export interface GetPostsLikingUsersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsLikingUsersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsLikingUsersRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsLikingUsersRequestPostFieldsList | undefined;
 }
 export type GetPostsLikingUsersResponseDataList = Array<User>;
 export type GetPostsLikingUsersResponseErrorsList = Array<Problem>;
 export type GetPostsLikingUsersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsLikingUsersResponse {
-  data: GetPostsLikingUsersResponseDataList;
+  data?: GetPostsLikingUsersResponseDataList | undefined;
   errors?: GetPostsLikingUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7487,6 +7584,7 @@ export type GetPostsQuotedPostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7494,20 +7592,23 @@ export type GetPostsQuotedPostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7526,11 +7627,11 @@ export type GetPostsQuotedPostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetPostsQuotedPostsRequestExpansionsList = Array<
   GetPostsQuotedPostsRequestExpansionsItem | (string & {})
@@ -7545,9 +7646,11 @@ export type GetPostsQuotedPostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7617,7 +7720,7 @@ export interface GetPostsQuotedPostsRequest {
   pagination_token?: string | undefined;
   exclude?: GetPostsQuotedPostsRequestExcludeList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsQuotedPostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsQuotedPostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsQuotedPostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -7633,7 +7736,7 @@ export type GetPostsQuotedPostsResponseDataList = Array<Post>;
 export type GetPostsQuotedPostsResponseErrorsList = Array<Problem>;
 export type GetPostsQuotedPostsResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetPostsQuotedPostsResponse {
-  data: GetPostsQuotedPostsResponseDataList;
+  data?: GetPostsQuotedPostsResponseDataList | undefined;
   errors?: GetPostsQuotedPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -7648,9 +7751,11 @@ export type GetPostsRepostedByRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7673,8 +7778,8 @@ export type GetPostsRepostedByRequestUserFieldsList = Array<
 >;
 export type GetPostsRepostedByRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetPostsRepostedByRequestExpansionsList = Array<
   GetPostsRepostedByRequestExpansionsItem | (string & {})
 >;
@@ -7682,6 +7787,7 @@ export type GetPostsRepostedByRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7689,20 +7795,23 @@ export type GetPostsRepostedByRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7724,13 +7833,13 @@ export interface GetPostsRepostedByRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsRepostedByRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsRepostedByRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsRepostedByRequestPostFieldsList | undefined;
 }
 export type GetPostsRepostedByResponseDataList = Array<User>;
 export type GetPostsRepostedByResponseErrorsList = Array<Problem>;
 export type GetPostsRepostedByResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsRepostedByResponse {
-  data: GetPostsRepostedByResponseDataList;
+  data?: GetPostsRepostedByResponseDataList | undefined;
   errors?: GetPostsRepostedByResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7739,6 +7848,7 @@ export type GetPostsRepostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -7746,20 +7856,23 @@ export type GetPostsRepostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -7778,11 +7891,11 @@ export type GetPostsRepostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetPostsRepostsRequestExpansionsList = Array<
   GetPostsRepostsRequestExpansionsItem | (string & {})
@@ -7797,9 +7910,11 @@ export type GetPostsRepostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -7868,7 +7983,7 @@ export interface GetPostsRepostsRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetPostsRepostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetPostsRepostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetPostsRepostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -7884,7 +7999,7 @@ export type GetPostsRepostsResponseDataList = Array<Post>;
 export type GetPostsRepostsResponseErrorsList = Array<Problem>;
 export type GetPostsRepostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetPostsRepostsResponse {
-  data: GetPostsRepostsResponseDataList;
+  data?: GetPostsRepostsResponseDataList | undefined;
   errors?: GetPostsRepostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -7946,7 +8061,7 @@ export type GetRulesResponseDataList = Array<GetRulesResponseData>;
 export type GetRulesResponseErrorsList = Array<Problem>;
 export type GetRulesResponseMeta = GetBroadcastChatResponseMeta;
 export interface GetRulesResponse {
-  data: GetRulesResponseDataList;
+  data?: GetRulesResponseDataList | undefined;
   errors?: GetRulesResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -8003,9 +8118,11 @@ export type GetScheduledCallRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8131,9 +8248,11 @@ export type GetSpacesBuyersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8156,8 +8275,8 @@ export type GetSpacesBuyersRequestUserFieldsList = Array<
 >;
 export type GetSpacesBuyersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetSpacesBuyersRequestExpansionsList = Array<
   GetSpacesBuyersRequestExpansionsItem | (string & {})
 >;
@@ -8165,6 +8284,7 @@ export type GetSpacesBuyersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -8172,20 +8292,23 @@ export type GetSpacesBuyersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -8207,13 +8330,13 @@ export interface GetSpacesBuyersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetSpacesBuyersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetSpacesBuyersRequestPostFieldsList | undefined;
+  tweet_fields?: GetSpacesBuyersRequestPostFieldsList | undefined;
 }
 export type GetSpacesBuyersResponseDataList = Array<User>;
 export type GetSpacesBuyersResponseErrorsList = Array<Problem>;
 export type GetSpacesBuyersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetSpacesBuyersResponse {
-  data: GetSpacesBuyersResponseDataList;
+  data?: GetSpacesBuyersResponseDataList | undefined;
   errors?: GetSpacesBuyersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -8255,9 +8378,11 @@ export type GetSpacesByCreatorIdsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8366,9 +8491,11 @@ export type GetSpacesByIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8448,9 +8575,11 @@ export type GetSpacesByIdsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8498,6 +8627,7 @@ export type GetSpacesPostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -8505,20 +8635,23 @@ export type GetSpacesPostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -8537,11 +8670,11 @@ export type GetSpacesPostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetSpacesPostsRequestExpansionsList = Array<
   GetSpacesPostsRequestExpansionsItem | (string & {})
@@ -8556,9 +8689,11 @@ export type GetSpacesPostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8627,7 +8762,7 @@ export interface GetSpacesPostsRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetSpacesPostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetSpacesPostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetSpacesPostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -8643,7 +8778,7 @@ export type GetSpacesPostsResponseDataList = Array<Post>;
 export type GetSpacesPostsResponseErrorsList = Array<Problem>;
 export type GetSpacesPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetSpacesPostsResponse {
-  data: GetSpacesPostsResponseDataList;
+  data?: GetSpacesPostsResponseDataList | undefined;
   errors?: GetSpacesPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -8841,9 +8976,11 @@ export type GetUsersAffiliatesRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8866,8 +9003,8 @@ export type GetUsersAffiliatesRequestUserFieldsList = Array<
 >;
 export type GetUsersAffiliatesRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersAffiliatesRequestExpansionsList = Array<
   GetUsersAffiliatesRequestExpansionsItem | (string & {})
 >;
@@ -8875,6 +9012,7 @@ export type GetUsersAffiliatesRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -8882,20 +9020,23 @@ export type GetUsersAffiliatesRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -8917,13 +9058,13 @@ export interface GetUsersAffiliatesRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersAffiliatesRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersAffiliatesRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersAffiliatesRequestPostFieldsList | undefined;
 }
 export type GetUsersAffiliatesResponseDataList = Array<User>;
 export type GetUsersAffiliatesResponseErrorsList = Array<Problem>;
 export type GetUsersAffiliatesResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersAffiliatesResponse {
-  data: GetUsersAffiliatesResponseDataList;
+  data?: GetUsersAffiliatesResponseDataList | undefined;
   errors?: GetUsersAffiliatesResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -8938,9 +9079,11 @@ export type GetUsersBlockingRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -8963,8 +9106,8 @@ export type GetUsersBlockingRequestUserFieldsList = Array<
 >;
 export type GetUsersBlockingRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersBlockingRequestExpansionsList = Array<
   GetUsersBlockingRequestExpansionsItem | (string & {})
 >;
@@ -8972,6 +9115,7 @@ export type GetUsersBlockingRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -8979,20 +9123,23 @@ export type GetUsersBlockingRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9013,13 +9160,13 @@ export interface GetUsersBlockingRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersBlockingRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersBlockingRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersBlockingRequestPostFieldsList | undefined;
 }
 export type GetUsersBlockingResponseDataList = Array<User>;
 export type GetUsersBlockingResponseErrorsList = Array<Problem>;
 export type GetUsersBlockingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersBlockingResponse {
-  data: GetUsersBlockingResponseDataList;
+  data?: GetUsersBlockingResponseDataList | undefined;
   errors?: GetUsersBlockingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9047,6 +9194,7 @@ export type GetUsersBookmarksRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9054,20 +9202,23 @@ export type GetUsersBookmarksRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9086,11 +9237,11 @@ export type GetUsersBookmarksRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersBookmarksRequestExpansionsList = Array<
   GetUsersBookmarksRequestExpansionsItem | (string & {})
@@ -9105,9 +9256,11 @@ export type GetUsersBookmarksRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9177,7 +9330,7 @@ export interface GetUsersBookmarksRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersBookmarksRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersBookmarksRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersBookmarksRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -9193,7 +9346,7 @@ export type GetUsersBookmarksResponseDataList = Array<Post>;
 export type GetUsersBookmarksResponseErrorsList = Array<Problem>;
 export type GetUsersBookmarksResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersBookmarksResponse {
-  data: GetUsersBookmarksResponseDataList;
+  data?: GetUsersBookmarksResponseDataList | undefined;
   errors?: GetUsersBookmarksResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9228,9 +9381,11 @@ export type GetUsersByIdRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9253,8 +9408,8 @@ export type GetUsersByIdRequestUserFieldsList = Array<
 >;
 export type GetUsersByIdRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersByIdRequestExpansionsList = Array<
   GetUsersByIdRequestExpansionsItem | (string & {})
 >;
@@ -9262,6 +9417,7 @@ export type GetUsersByIdRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9269,20 +9425,23 @@ export type GetUsersByIdRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9301,7 +9460,7 @@ export interface GetUsersByIdRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersByIdRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersByIdRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersByIdRequestPostFieldsList | undefined;
 }
 export type GetUsersByIdResponseErrorsList = Array<Problem>;
 export interface GetUsersByIdResponse {
@@ -9320,9 +9479,11 @@ export type GetUsersByIdsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9345,8 +9506,8 @@ export type GetUsersByIdsRequestUserFieldsList = Array<
 >;
 export type GetUsersByIdsRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersByIdsRequestExpansionsList = Array<
   GetUsersByIdsRequestExpansionsItem | (string & {})
 >;
@@ -9354,6 +9515,7 @@ export type GetUsersByIdsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9361,20 +9523,23 @@ export type GetUsersByIdsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9393,7 +9558,7 @@ export interface GetUsersByIdsRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersByIdsRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersByIdsRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersByIdsRequestPostFieldsList | undefined;
 }
 export type GetUsersByIdsResponseDataList = Array<User>;
 export type GetUsersByIdsResponseErrorsList = Array<Problem>;
@@ -9412,9 +9577,11 @@ export type GetUsersByUsernameRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9437,8 +9604,8 @@ export type GetUsersByUsernameRequestUserFieldsList = Array<
 >;
 export type GetUsersByUsernameRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersByUsernameRequestExpansionsList = Array<
   GetUsersByUsernameRequestExpansionsItem | (string & {})
 >;
@@ -9446,6 +9613,7 @@ export type GetUsersByUsernameRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9453,20 +9621,23 @@ export type GetUsersByUsernameRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9485,7 +9656,7 @@ export interface GetUsersByUsernameRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersByUsernameRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersByUsernameRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersByUsernameRequestPostFieldsList | undefined;
 }
 export type GetUsersByUsernameResponseErrorsList = Array<Problem>;
 export interface GetUsersByUsernameResponse {
@@ -9504,9 +9675,11 @@ export type GetUsersByUsernamesRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9529,8 +9702,8 @@ export type GetUsersByUsernamesRequestUserFieldsList = Array<
 >;
 export type GetUsersByUsernamesRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersByUsernamesRequestExpansionsList = Array<
   GetUsersByUsernamesRequestExpansionsItem | (string & {})
 >;
@@ -9538,6 +9711,7 @@ export type GetUsersByUsernamesRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9545,20 +9719,23 @@ export type GetUsersByUsernamesRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9577,7 +9754,7 @@ export interface GetUsersByUsernamesRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersByUsernamesRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersByUsernamesRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersByUsernamesRequestPostFieldsList | undefined;
 }
 export type GetUsersByUsernamesResponseDataList = Array<User>;
 export type GetUsersByUsernamesResponseErrorsList = Array<Problem>;
@@ -9612,9 +9789,11 @@ export type GetUsersFollowedListsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9651,7 +9830,7 @@ export type GetUsersFollowedListsResponseDataList = Array<List>;
 export type GetUsersFollowedListsResponseErrorsList = Array<Problem>;
 export type GetUsersFollowedListsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowedListsResponse {
-  data: GetUsersFollowedListsResponseDataList;
+  data?: GetUsersFollowedListsResponseDataList | undefined;
   errors?: GetUsersFollowedListsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9666,9 +9845,11 @@ export type GetUsersFollowersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9691,8 +9872,8 @@ export type GetUsersFollowersRequestUserFieldsList = Array<
 >;
 export type GetUsersFollowersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersFollowersRequestExpansionsList = Array<
   GetUsersFollowersRequestExpansionsItem | (string & {})
 >;
@@ -9700,6 +9881,7 @@ export type GetUsersFollowersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9707,20 +9889,23 @@ export type GetUsersFollowersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9743,13 +9928,13 @@ export interface GetUsersFollowersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersFollowersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersFollowersRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersFollowersRequestPostFieldsList | undefined;
 }
 export type GetUsersFollowersResponseDataList = Array<User>;
 export type GetUsersFollowersResponseErrorsList = Array<Problem>;
 export type GetUsersFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowersResponse {
-  data: GetUsersFollowersResponseDataList;
+  data?: GetUsersFollowersResponseDataList | undefined;
   errors?: GetUsersFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9764,9 +9949,11 @@ export type GetUsersFollowingRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9789,8 +9976,8 @@ export type GetUsersFollowingRequestUserFieldsList = Array<
 >;
 export type GetUsersFollowingRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersFollowingRequestExpansionsList = Array<
   GetUsersFollowingRequestExpansionsItem | (string & {})
 >;
@@ -9798,6 +9985,7 @@ export type GetUsersFollowingRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9805,20 +9993,23 @@ export type GetUsersFollowingRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9841,13 +10032,13 @@ export interface GetUsersFollowingRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersFollowingRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersFollowingRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersFollowingRequestPostFieldsList | undefined;
 }
 export type GetUsersFollowingResponseDataList = Array<User>;
 export type GetUsersFollowingResponseErrorsList = Array<Problem>;
 export type GetUsersFollowingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersFollowingResponse {
-  data: GetUsersFollowingResponseDataList;
+  data?: GetUsersFollowingResponseDataList | undefined;
   errors?: GetUsersFollowingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -9856,6 +10047,7 @@ export type GetUsersLikedPostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -9863,20 +10055,23 @@ export type GetUsersLikedPostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -9895,11 +10090,11 @@ export type GetUsersLikedPostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersLikedPostsRequestExpansionsList = Array<
   GetUsersLikedPostsRequestExpansionsItem | (string & {})
@@ -9914,9 +10109,11 @@ export type GetUsersLikedPostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -9985,7 +10182,7 @@ export interface GetUsersLikedPostsRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersLikedPostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersLikedPostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersLikedPostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -10001,7 +10198,7 @@ export type GetUsersLikedPostsResponseDataList = Array<Post>;
 export type GetUsersLikedPostsResponseErrorsList = Array<Problem>;
 export type GetUsersLikedPostsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersLikedPostsResponse {
-  data: GetUsersLikedPostsResponseDataList;
+  data?: GetUsersLikedPostsResponseDataList | undefined;
   errors?: GetUsersLikedPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10032,9 +10229,11 @@ export type GetUsersListMembershipsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10070,7 +10269,7 @@ export type GetUsersListMembershipsResponseDataList = Array<List>;
 export type GetUsersListMembershipsResponseErrorsList = Array<Problem>;
 export type GetUsersListMembershipsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersListMembershipsResponse {
-  data: GetUsersListMembershipsResponseDataList;
+  data?: GetUsersListMembershipsResponseDataList | undefined;
   errors?: GetUsersListMembershipsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10085,9 +10284,11 @@ export type GetUsersMeRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10110,8 +10311,8 @@ export type GetUsersMeRequestUserFieldsList = Array<
 >;
 export type GetUsersMeRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersMeRequestExpansionsList = Array<
   GetUsersMeRequestExpansionsItem | (string & {})
 >;
@@ -10119,6 +10320,7 @@ export type GetUsersMeRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10126,20 +10328,23 @@ export type GetUsersMeRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10157,7 +10362,7 @@ export interface GetUsersMeRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersMeRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersMeRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersMeRequestPostFieldsList | undefined;
 }
 export type GetUsersMeResponseErrorsList = Array<Problem>;
 export interface GetUsersMeResponse {
@@ -10175,9 +10380,11 @@ export type GetUsersMeFollowersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10200,8 +10407,8 @@ export type GetUsersMeFollowersRequestUserFieldsList = Array<
 >;
 export type GetUsersMeFollowersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersMeFollowersRequestExpansionsList = Array<
   GetUsersMeFollowersRequestExpansionsItem | (string & {})
 >;
@@ -10209,6 +10416,7 @@ export type GetUsersMeFollowersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10216,20 +10424,23 @@ export type GetUsersMeFollowersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10251,13 +10462,13 @@ export interface GetUsersMeFollowersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersMeFollowersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersMeFollowersRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersMeFollowersRequestPostFieldsList | undefined;
 }
 export type GetUsersMeFollowersResponseDataList = Array<User>;
 export type GetUsersMeFollowersResponseErrorsList = Array<Problem>;
 export type GetUsersMeFollowersResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMeFollowersResponse {
-  data: GetUsersMeFollowersResponseDataList;
+  data?: GetUsersMeFollowersResponseDataList | undefined;
   errors?: GetUsersMeFollowersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10272,9 +10483,11 @@ export type GetUsersMeFollowingRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10297,8 +10510,8 @@ export type GetUsersMeFollowingRequestUserFieldsList = Array<
 >;
 export type GetUsersMeFollowingRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersMeFollowingRequestExpansionsList = Array<
   GetUsersMeFollowingRequestExpansionsItem | (string & {})
 >;
@@ -10306,6 +10519,7 @@ export type GetUsersMeFollowingRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10313,20 +10527,23 @@ export type GetUsersMeFollowingRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10348,13 +10565,13 @@ export interface GetUsersMeFollowingRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersMeFollowingRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersMeFollowingRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersMeFollowingRequestPostFieldsList | undefined;
 }
 export type GetUsersMeFollowingResponseDataList = Array<User>;
 export type GetUsersMeFollowingResponseErrorsList = Array<Problem>;
 export type GetUsersMeFollowingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMeFollowingResponse {
-  data: GetUsersMeFollowingResponseDataList;
+  data?: GetUsersMeFollowingResponseDataList | undefined;
   errors?: GetUsersMeFollowingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10363,6 +10580,7 @@ export type GetUsersMentionsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10370,20 +10588,23 @@ export type GetUsersMentionsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10402,11 +10623,11 @@ export type GetUsersMentionsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersMentionsRequestExpansionsList = Array<
   GetUsersMentionsRequestExpansionsItem | (string & {})
@@ -10421,9 +10642,11 @@ export type GetUsersMentionsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10498,7 +10721,7 @@ export interface GetUsersMentionsRequest {
   since_id?: string | undefined;
   until_id?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersMentionsRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersMentionsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersMentionsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -10525,7 +10748,7 @@ export interface GetUsersMentionsResponseMeta {
   result_count?: number | undefined;
 }
 export interface GetUsersMentionsResponse {
-  data: GetUsersMentionsResponseDataList;
+  data?: GetUsersMentionsResponseDataList | undefined;
   errors?: GetUsersMentionsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -10540,9 +10763,11 @@ export type GetUsersMutingRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10565,8 +10790,8 @@ export type GetUsersMutingRequestUserFieldsList = Array<
 >;
 export type GetUsersMutingRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type GetUsersMutingRequestExpansionsList = Array<
   GetUsersMutingRequestExpansionsItem | (string & {})
 >;
@@ -10574,6 +10799,7 @@ export type GetUsersMutingRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10581,20 +10807,23 @@ export type GetUsersMutingRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10615,13 +10844,13 @@ export interface GetUsersMutingRequest {
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersMutingRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersMutingRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersMutingRequestPostFieldsList | undefined;
 }
 export type GetUsersMutingResponseDataList = Array<User>;
 export type GetUsersMutingResponseErrorsList = Array<Problem>;
 export type GetUsersMutingResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersMutingResponse {
-  data: GetUsersMutingResponseDataList;
+  data?: GetUsersMutingResponseDataList | undefined;
   errors?: GetUsersMutingResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10667,9 +10896,11 @@ export type GetUsersOwnedListsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10706,7 +10937,7 @@ export type GetUsersOwnedListsResponseDataList = Array<List>;
 export type GetUsersOwnedListsResponseErrorsList = Array<Problem>;
 export type GetUsersOwnedListsResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersOwnedListsResponse {
-  data: GetUsersOwnedListsResponseDataList;
+  data?: GetUsersOwnedListsResponseDataList | undefined;
   errors?: GetUsersOwnedListsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -10737,9 +10968,11 @@ export type GetUsersPinnedListsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10786,6 +11019,7 @@ export type GetUsersPostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -10793,20 +11027,23 @@ export type GetUsersPostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -10825,11 +11062,11 @@ export type GetUsersPostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersPostsRequestExpansionsList = Array<
   GetUsersPostsRequestExpansionsItem | (string & {})
@@ -10844,9 +11081,11 @@ export type GetUsersPostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -10922,7 +11161,7 @@ export interface GetUsersPostsRequest {
   until_id?: string | undefined;
   exclude?: GetUsersPostsRequestExcludeList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersPostsRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersPostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersPostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -10938,7 +11177,7 @@ export type GetUsersPostsResponseDataList = Array<Post>;
 export type GetUsersPostsResponseErrorsList = Array<Problem>;
 export type GetUsersPostsResponseMeta = GetUsersMentionsResponseMeta;
 export interface GetUsersPostsResponse {
-  data: GetUsersPostsResponseDataList;
+  data?: GetUsersPostsResponseDataList | undefined;
   errors?: GetUsersPostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -11003,6 +11242,7 @@ export type GetUsersRepostsOfMeRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -11010,20 +11250,23 @@ export type GetUsersRepostsOfMeRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -11042,11 +11285,11 @@ export type GetUsersRepostsOfMeRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersRepostsOfMeRequestExpansionsList = Array<
   GetUsersRepostsOfMeRequestExpansionsItem | (string & {})
@@ -11061,9 +11304,11 @@ export type GetUsersRepostsOfMeRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -11131,7 +11376,7 @@ export interface GetUsersRepostsOfMeRequest {
   /** A base32hex-encoded pagination token. */
   pagination_token?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersRepostsOfMeRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersRepostsOfMeRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersRepostsOfMeRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -11147,7 +11392,7 @@ export type GetUsersRepostsOfMeResponseDataList = Array<Post>;
 export type GetUsersRepostsOfMeResponseErrorsList = Array<Problem>;
 export type GetUsersRepostsOfMeResponseMeta = GetDirectMessagesEventsResponseMeta;
 export interface GetUsersRepostsOfMeResponse {
-  data: GetUsersRepostsOfMeResponseDataList;
+  data?: GetUsersRepostsOfMeResponseDataList | undefined;
   errors?: GetUsersRepostsOfMeResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetDirectMessagesEventsResponseMeta | undefined;
@@ -11160,6 +11405,7 @@ export type GetUsersTimelineRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -11167,20 +11413,23 @@ export type GetUsersTimelineRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -11199,11 +11448,11 @@ export type GetUsersTimelineRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type GetUsersTimelineRequestExpansionsList = Array<
   GetUsersTimelineRequestExpansionsItem | (string & {})
@@ -11218,9 +11467,11 @@ export type GetUsersTimelineRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -11296,7 +11547,7 @@ export interface GetUsersTimelineRequest {
   until_id?: string | undefined;
   exclude?: GetUsersTimelineRequestExcludeList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: GetUsersTimelineRequestPostFieldsList | undefined;
+  tweet_fields?: GetUsersTimelineRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: GetUsersTimelineRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -11312,7 +11563,7 @@ export type GetUsersTimelineResponseDataList = Array<Post>;
 export type GetUsersTimelineResponseErrorsList = Array<Problem>;
 export type GetUsersTimelineResponseMeta = GetUsersMentionsResponseMeta;
 export interface GetUsersTimelineResponse {
-  data: GetUsersTimelineResponseDataList;
+  data?: GetUsersTimelineResponseDataList | undefined;
   errors?: GetUsersTimelineResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -11563,7 +11814,7 @@ export type ListBroadcastsResponseDataList = Array<Broadcast>;
 export type ListBroadcastsResponseErrorsList = Array<Problem>;
 export type ListBroadcastsResponseMeta = GetBroadcastChatResponseMeta;
 export interface ListBroadcastsResponse {
-  data: ListBroadcastsResponseDataList;
+  data?: ListBroadcastsResponseDataList | undefined;
   errors?: ListBroadcastsResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -11639,9 +11890,11 @@ export type ListScheduledCallsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -12354,7 +12607,7 @@ export interface SearchCommunitiesResponseMeta {
   next_token?: string | undefined;
 }
 export interface SearchCommunitiesResponse {
-  data: SearchCommunitiesResponseDataList;
+  data?: SearchCommunitiesResponseDataList | undefined;
   errors?: SearchCommunitiesResponseErrorsList | undefined;
   meta?: SearchCommunitiesResponseMeta | undefined;
 }
@@ -12526,7 +12779,7 @@ export type SearchCommunityNotesWrittenResponseDataList = Array<Note>;
 export type SearchCommunityNotesWrittenResponseErrorsList = Array<Problem>;
 export type SearchCommunityNotesWrittenResponseMeta = GetBroadcastChatResponseMeta;
 export interface SearchCommunityNotesWrittenResponse {
-  data: SearchCommunityNotesWrittenResponseDataList;
+  data?: SearchCommunityNotesWrittenResponseDataList | undefined;
   errors?: SearchCommunityNotesWrittenResponseErrorsList | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
 }
@@ -12534,6 +12787,7 @@ export type SearchEligiblePostsRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -12541,20 +12795,23 @@ export type SearchEligiblePostsRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -12573,11 +12830,11 @@ export type SearchEligiblePostsRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type SearchEligiblePostsRequestExpansionsList = Array<
   SearchEligiblePostsRequestExpansionsItem | (string & {})
@@ -12592,9 +12849,11 @@ export type SearchEligiblePostsRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -12663,7 +12922,7 @@ export interface SearchEligiblePostsRequest {
   pagination_token?: string | undefined;
   post_selection?: string | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: SearchEligiblePostsRequestPostFieldsList | undefined;
+  tweet_fields?: SearchEligiblePostsRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: SearchEligiblePostsRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -12679,7 +12938,7 @@ export type SearchEligiblePostsResponseDataList = Array<Post>;
 export type SearchEligiblePostsResponseErrorsList = Array<Problem>;
 export type SearchEligiblePostsResponseMeta = GetBroadcastChatResponseMeta;
 export interface SearchEligiblePostsResponse {
-  data: SearchEligiblePostsResponseDataList;
+  data?: SearchEligiblePostsResponseDataList | undefined;
   errors?: SearchEligiblePostsResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetBroadcastChatResponseMeta | undefined;
@@ -12722,6 +12981,7 @@ export type SearchPostsAllRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -12729,20 +12989,23 @@ export type SearchPostsAllRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -12761,11 +13024,11 @@ export type SearchPostsAllRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type SearchPostsAllRequestExpansionsList = Array<
   SearchPostsAllRequestExpansionsItem | (string & {})
@@ -12780,9 +13043,11 @@ export type SearchPostsAllRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -12858,7 +13123,7 @@ export interface SearchPostsAllRequest {
   pagination_token?: string | undefined;
   sort_order?: SearchPostsAllRequestSortOrder | (string & {}) | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: SearchPostsAllRequestPostFieldsList | undefined;
+  tweet_fields?: SearchPostsAllRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: SearchPostsAllRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -12874,7 +13139,7 @@ export type SearchPostsAllResponseDataList = Array<Post>;
 export type SearchPostsAllResponseErrorsList = Array<Problem>;
 export type SearchPostsAllResponseMeta = GetUsersMentionsResponseMeta;
 export interface SearchPostsAllResponse {
-  data: SearchPostsAllResponseDataList;
+  data?: SearchPostsAllResponseDataList | undefined;
   errors?: SearchPostsAllResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -12884,6 +13149,7 @@ export type SearchPostsRecentRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -12891,20 +13157,23 @@ export type SearchPostsRecentRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -12923,11 +13192,11 @@ export type SearchPostsRecentRequestExpansionsItem =
   | "attachments.media_source_tweet"
   | "attachments.poll_ids"
   | "author_id"
-  | "edit_history_post_ids"
+  | "edit_history_tweet_ids"
   | "entities.mentions.username"
   | "geo.place_id"
   | "in_reply_to_user_id"
-  | "referenced_posts"
+  | "referenced_tweets.id"
   | "username";
 export type SearchPostsRecentRequestExpansionsList = Array<
   SearchPostsRecentRequestExpansionsItem | (string & {})
@@ -12942,9 +13211,11 @@ export type SearchPostsRecentRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -13021,7 +13292,7 @@ export interface SearchPostsRecentRequest {
   until_id?: string | undefined;
   sort_order?: SearchPostsRecentRequestSortOrder | (string & {}) | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: SearchPostsRecentRequestPostFieldsList | undefined;
+  tweet_fields?: SearchPostsRecentRequestPostFieldsList | undefined;
   /** A comma separated list of fields to expand. */
   expansions?: SearchPostsRecentRequestExpansionsList | undefined;
   /** A comma separated list of User fields to display. */
@@ -13037,7 +13308,7 @@ export type SearchPostsRecentResponseDataList = Array<Post>;
 export type SearchPostsRecentResponseErrorsList = Array<Problem>;
 export type SearchPostsRecentResponseMeta = GetUsersMentionsResponseMeta;
 export interface SearchPostsRecentResponse {
-  data: SearchPostsRecentResponseDataList;
+  data?: SearchPostsRecentResponseDataList | undefined;
   errors?: SearchPostsRecentResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: GetUsersMentionsResponseMeta | undefined;
@@ -13079,9 +13350,11 @@ export type SearchSpacesRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -13139,9 +13412,11 @@ export type SearchUsersRequestUserFieldsItem =
   | "id"
   | "is_identity_verified"
   | "location"
+  | "most_recent_tweet_id"
   | "name"
   | "org_only"
   | "parody"
+  | "pinned_tweet_id"
   | "profile_banner_url"
   | "profile_image_url"
   | "protected"
@@ -13164,8 +13439,8 @@ export type SearchUsersRequestUserFieldsList = Array<
 >;
 export type SearchUsersRequestExpansionsItem =
   | "affiliation"
-  | "most_recent_post_id"
-  | "pinned_post_id";
+  | "most_recent_tweet_id"
+  | "pinned_tweet_id";
 export type SearchUsersRequestExpansionsList = Array<
   SearchUsersRequestExpansionsItem | (string & {})
 >;
@@ -13173,6 +13448,7 @@ export type SearchUsersRequestPostFieldsItem =
   | "article"
   | "article_title"
   | "attachments"
+  | "author_id"
   | "card_uri"
   | "community_id"
   | "context_annotations"
@@ -13180,20 +13456,23 @@ export type SearchUsersRequestPostFieldsItem =
   | "created_at"
   | "display_text_range"
   | "edit_controls"
+  | "edit_history_tweet_ids"
   | "entities"
   | "geo"
   | "id"
+  | "in_reply_to_user_id"
   | "lang"
   | "matched_media_notes"
   | "media_metadata"
   | "non_public_metrics"
-  | "note_post"
+  | "note_tweet"
   | "note_request_suggestions"
   | "organic_metrics"
   | "paid_partnership"
   | "possibly_sensitive"
   | "promoted_metrics"
   | "public_metrics"
+  | "referenced_tweets"
   | "reply_settings"
   | "scopes"
   | "source"
@@ -13215,7 +13494,7 @@ export interface SearchUsersRequest {
   /** A comma separated list of fields to expand. */
   expansions?: SearchUsersRequestExpansionsList | undefined;
   /** A comma separated list of Post fields to display. */
-  post_fields?: SearchUsersRequestPostFieldsList | undefined;
+  tweet_fields?: SearchUsersRequestPostFieldsList | undefined;
 }
 export type SearchUsersResponseDataList = Array<User>;
 export type SearchUsersResponseErrorsList = Array<Problem>;
@@ -13226,7 +13505,7 @@ export interface SearchUsersResponseMeta {
   previous_token?: string | undefined;
 }
 export interface SearchUsersResponse {
-  data: SearchUsersResponseDataList;
+  data?: SearchUsersResponseDataList | undefined;
   errors?: SearchUsersResponseErrorsList | undefined;
   includes?: Expansions | undefined;
   meta?: SearchUsersResponseMeta | undefined;
@@ -21838,7 +22117,7 @@ function __c6(j: number): any {
           like_count: S.Number,
           quote_count: S.Number,
           reply_count: S.Number,
-          repost_count: S.Number,
+          retweet_count: S.Number,
         }),
       ).annotate({ identifier: "PostPublicMetrics" });
     case 27:
@@ -21891,7 +22170,7 @@ function __c7(j: number): any {
           created_at: S.optional(S.String),
           display_text_range: S.optional(__S(160, __c5, 0)),
           edit_controls: S.optional(__S(196, __c6, 4)),
-          edit_history_post_ids: S.optional(__S(96, __c3, 0)),
+          edit_history_tweet_ids: S.optional(__S(96, __c3, 0)),
           entities: S.optional(__S(205, __c6, 13)),
           geo: S.optional(__S(207, __c6, 15)),
           id: S.String,
@@ -21900,14 +22179,14 @@ function __c7(j: number): any {
           matched_media_notes: S.optional(__S(209, __c6, 17)),
           media_metadata: S.optional(__S(211, __c6, 19)),
           non_public_metrics: S.optional(S.Unknown),
-          note_post: S.optional(__S(215, __c6, 23)),
+          note_tweet: S.optional(__S(215, __c6, 23)),
           note_request_suggestions: S.optional(__S(217, __c6, 25)),
           organic_metrics: S.optional(S.Unknown),
           paid_partnership: S.optional(S.Boolean),
           possibly_sensitive: S.optional(S.Boolean),
           promoted_metrics: S.optional(S.Unknown),
           public_metrics: S.optional(__S(218, __c6, 26)),
-          referenced_posts: S.optional(__S(220, __c6, 28)),
+          referenced_tweets: S.optional(__S(220, __c6, 28)),
           reply_settings: S.optional(S.String),
           scopes: S.optional(__S(221, __c6, 29)),
           source: S.optional(S.String),
@@ -22150,7 +22429,7 @@ function __c10(j: number): any {
           like_count: S.optional(S.NullOr(S.Number)),
           listed_count: S.Number,
           media_count: S.optional(S.NullOr(S.Number)),
-          post_count: S.Number,
+          tweet_count: S.Number,
         }),
       ).annotate({ identifier: "UserPublicMetrics" });
     case 21:
@@ -22179,11 +22458,11 @@ function __c10(j: number): any {
           id: S.String,
           is_identity_verified: S.optional(S.Boolean),
           location: S.optional(S.String),
-          most_recent_post_id: S.optional(S.String),
+          most_recent_tweet_id: S.optional(S.String),
           name: S.String,
           org_only: S.optional(S.Boolean),
           parody: S.optional(S.Boolean),
-          pinned_post_id: S.optional(S.String),
+          pinned_tweet_id: S.optional(S.String),
           profile_banner_url: S.optional(S.String),
           profile_image_url: S.optional(S.String),
           protected: S.optional(S.Boolean),
@@ -22211,7 +22490,7 @@ function __c10(j: number): any {
           media: S.optional(__S(288, __c9, 0)),
           places: S.optional(__S(324, __c10, 4)),
           polls: S.optional(__S(328, __c10, 8)),
-          posts: S.optional(__S(329, __c10, 9)),
+          tweets: S.optional(__S(329, __c10, 9)),
           topics: S.optional(__S(331, __c10, 11)),
           users: S.optional(__S(344, __c10, 24)),
         }),
@@ -22309,7 +22588,7 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(450, __c14, 2),
+          data: S.optional(__S(450, __c14, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11488, __c359, 0)),
         }),
@@ -22323,7 +22602,7 @@ function __c15(j: number): any {
         S.Struct({
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/broadcasts/chat/moderators", code: 200 })),
       ).annotate({ identifier: "GetChatModeratorsRequest" });
     case 1:
@@ -22373,7 +22652,7 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(546, __c17, 2),
+          data: S.optional(__S(546, __c17, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -22524,7 +22803,7 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(738, __c23, 2),
+          data: S.optional(__S(738, __c23, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -22596,7 +22875,7 @@ function __c26(j: number): any {
           dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_events", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsRequest" });
@@ -22642,7 +22921,7 @@ function __c27(j: number): any {
           event_type: S.optional(S.String),
           id: S.optional(S.String),
           participant_ids: S.optional(__S(96, __c3, 0)),
-          referenced_posts: S.optional(__S(896, __c28, 0)),
+          referenced_tweets: S.optional(__S(896, __c28, 0)),
           sender_id: S.optional(S.String),
           text: S.optional(S.String),
         }),
@@ -22662,7 +22941,7 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(928, __c29, 0),
+          data: S.optional(__S(928, __c29, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -22694,7 +22973,7 @@ function __c31(j: number): any {
           dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_conversations/{id}/dm_events", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsByConversationIdRequest" });
@@ -22709,7 +22988,7 @@ function __c32(j: number): any {
           dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/dm_events/{event_id}", code: 200 })),
       ).annotate({ identifier: "GetDirectMessagesEventsByIdRequest" });
@@ -22735,7 +23014,7 @@ function __c33(j: number): any {
           dm_event_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("dm_event.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
         }).pipe(
           T.Http({
@@ -22795,7 +23074,7 @@ function __c36(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}/followers", code: 200 })),
       ).annotate({ identifier: "GetListsFollowersRequest" });
   }
@@ -22805,7 +23084,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -22823,7 +23102,7 @@ function __c38(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/lists/{id}/members", code: 200 })),
       ).annotate({ identifier: "GetListsMembersRequest" });
   }
@@ -22836,7 +23115,7 @@ function __c39(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -22851,7 +23130,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -23149,7 +23428,7 @@ function __c52(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1670, __c52, 6),
+          data: S.optional(__S(1670, __c52, 6)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -23247,7 +23526,7 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -23275,7 +23554,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ids: __S(96, __c3, 0).pipe(T.Query()),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -23318,7 +23597,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.String,
-          post_count: S.Number,
+          tweet_count: S.Number,
           start: S.String,
         }),
       ).annotate({ identifier: "GetPostsCountsAllResponseData" });
@@ -23328,13 +23607,13 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           next_token: S.optional(S.String),
-          total_post_count: S.optional(S.Number),
+          total_tweet_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetPostsCountsAllResponseMeta" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1857, __c58, 1),
+          data: S.optional(__S(1857, __c58, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(1858, __c58, 2)),
         }),
@@ -23491,7 +23770,7 @@ function __c61(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/liking_users", code: 200 })),
       ).annotate({ identifier: "GetPostsLikingUsersRequest" });
   }
@@ -23505,7 +23784,7 @@ function __c62(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -23520,7 +23799,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -23538,7 +23817,7 @@ function __c64(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/tweets/{id}/retweeted_by", code: 200 })),
       ).annotate({ identifier: "GetPostsRepostedByRequest" });
   }
@@ -23551,7 +23830,7 @@ function __c65(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -23624,7 +23903,7 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2209, __c69, 1),
+          data: S.optional(__S(2209, __c69, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -23810,7 +24089,7 @@ function __c79(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/spaces/{id}/buyers", code: 200 })),
       ).annotate({ identifier: "GetSpacesBuyersRequest" });
   }
@@ -23926,7 +24205,7 @@ function __c86(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24184,7 +24463,7 @@ function __c95(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/affiliates", code: 200 })),
       ).annotate({ identifier: "GetUsersAffiliatesRequest" });
   }
@@ -24199,7 +24478,7 @@ function __c96(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/blocking", code: 200 })),
       ).annotate({ identifier: "GetUsersBlockingRequest" });
   }
@@ -24237,7 +24516,7 @@ function __c99(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24277,7 +24556,7 @@ function __c101(j: number): any {
           id: S.String.pipe(T.Label()),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}", code: 200 })),
       ).annotate({ identifier: "GetUsersByIdRequest" });
   }
@@ -24302,7 +24581,7 @@ function __c103(j: number): any {
           ids: __S(96, __c3, 0).pipe(T.Query()),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users", code: 200 })),
       ).annotate({ identifier: "GetUsersByIdsRequest" });
   }
@@ -24353,7 +24632,7 @@ function __c106(j: number): any {
           username: S.String.pipe(T.Label()),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/by/username/{username}", code: 200 })),
       ).annotate({ identifier: "GetUsersByUsernameRequest" });
   }
@@ -24366,7 +24645,7 @@ function __c107(j: number): any {
           usernames: __S(96, __c3, 0).pipe(T.Query()),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/by", code: 200 })),
       ).annotate({ identifier: "GetUsersByUsernamesRequest" });
   }
@@ -24391,7 +24670,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3520, __c110, 0),
+          data: S.optional(__S(3520, __c110, 0)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(960, __c30, 0)),
@@ -24415,7 +24694,7 @@ function __c111(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/followers", code: 200 })),
       ).annotate({ identifier: "GetUsersFollowersRequest" });
   }
@@ -24430,7 +24709,7 @@ function __c112(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/following", code: 200 })),
       ).annotate({ identifier: "GetUsersFollowingRequest" });
   }
@@ -24443,7 +24722,7 @@ function __c113(j: number): any {
           id: S.String.pipe(T.Label()),
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24475,7 +24754,7 @@ function __c115(j: number): any {
         S.Struct({
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me", code: 200 })),
       ).annotate({ identifier: "GetUsersMeRequest" });
   }
@@ -24489,7 +24768,7 @@ function __c116(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me/followers", code: 200 })),
       ).annotate({ identifier: "GetUsersMeFollowersRequest" });
   }
@@ -24503,7 +24782,7 @@ function __c117(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/me/following", code: 200 })),
       ).annotate({ identifier: "GetUsersMeFollowingRequest" });
   }
@@ -24534,7 +24813,7 @@ function __c119(j: number): any {
           end_time: S.optional(S.String.pipe(T.Query())),
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24559,7 +24838,7 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(329, __c10, 9),
+          data: S.optional(__S(329, __c10, 9)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(3840, __c120, 0)),
@@ -24577,7 +24856,7 @@ function __c121(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/{id}/muting", code: 200 })),
       ).annotate({ identifier: "GetUsersMutingRequest" });
   }
@@ -24643,7 +24922,7 @@ function __c125(j: number): any {
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
           exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24706,7 +24985,7 @@ function __c129(j: number): any {
         S.Struct({
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -24729,7 +25008,7 @@ function __c130(j: number): any {
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
           exclude: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -25033,7 +25312,7 @@ function __c143(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4577, __c143, 1),
+          data: S.optional(__S(4577, __c143, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -25855,7 +26134,7 @@ function __c184(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5889, __c184, 1),
+          data: S.optional(__S(5889, __c184, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(5890, __c184, 2)),
         }),
@@ -25962,7 +26241,7 @@ function __c185(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5933, __c185, 13),
+          data: S.optional(__S(5933, __c185, 13)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -25978,7 +26257,7 @@ function __c186(j: number): any {
           max_results: S.optional(S.Number.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           post_selection: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -26059,7 +26338,7 @@ function __c189(j: number): any {
           next_token: S.optional(S.String.pipe(T.Query())),
           pagination_token: S.optional(S.String.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -26083,7 +26362,7 @@ function __c190(j: number): any {
           since_id: S.optional(S.String.pipe(T.Query())),
           until_id: S.optional(S.String.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           media_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("media.fields"))),
@@ -26119,7 +26398,7 @@ function __c192(j: number): any {
           next_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/users/search", code: 200 })),
       ).annotate({ identifier: "SearchUsersRequest" });
     case 1:
@@ -26132,7 +26411,7 @@ function __c192(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(6145, __c192, 1)),
@@ -27937,7 +28216,7 @@ function __c274(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          edit_history_post_ids: S.optional(__S(96, __c3, 0)),
+          edit_history_tweet_ids: S.optional(__S(96, __c3, 0)),
           id: S.String,
           text: S.String,
         }),
@@ -29303,7 +29582,7 @@ function __c347(j: number): any {
         S.Struct({
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(T.Http({ method: "GET", uri: "/2/bots", code: 200 })),
       ).annotate({ identifier: "GetBotsRequest" });
     case 1:
@@ -29413,7 +29692,7 @@ function __c350(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11202, __c350, 2),
+          data: S.optional(__S(11202, __c350, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11232, __c351, 0)),
@@ -29570,7 +29849,7 @@ function __c355(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11362, __c355, 2),
+          data: S.optional(__S(11362, __c355, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11363, __c355, 3)),
         }),
@@ -29602,7 +29881,7 @@ function __c356(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11394, __c356, 2),
+          data: S.optional(__S(11394, __c356, 2)),
           errors: S.optional(__S(32, __c1, 0)),
           meta: S.optional(__S(11232, __c351, 0)),
         }),
@@ -29645,7 +29924,7 @@ function __c357(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11425, __c357, 1),
+          data: S.optional(__S(11425, __c357, 1)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11426, __c357, 2)),
@@ -29662,7 +29941,7 @@ function __c358(j: number): any {
           pagination_token: S.optional(S.String.pipe(T.Query())),
           user_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("user.fields"))),
           expansions: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          post_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("post.fields"))),
+          tweet_fields: S.optional(__S(128, __c4, 0).pipe(T.Query("tweet.fields"))),
         }).pipe(
           T.Http({ method: "GET", uri: "/2/chat/conversations/{id}/admin_requests", code: 200 }),
         ),
@@ -29670,7 +29949,7 @@ function __c358(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(344, __c10, 24),
+          data: S.optional(__S(344, __c10, 24)),
           errors: S.optional(__S(32, __c1, 0)),
           includes: S.optional(__S(345, __c10, 25)),
           meta: S.optional(__S(11488, __c359, 0)),

@@ -30,6 +30,8 @@ export interface GetChangeMergeabilityRequest {
   /** Trail number */
   number: string;
 }
+/** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+export type TrailMergeabilityResponseAutoMergePolicy = "disabled" | "opt_in" | "opt_out";
 /** available means a complete read, including an empty list; unavailable means missing or failed evidence; not_applicable means no applicable CI evidence. */
 export type TrailMergeabilityResponseChecksAvailability =
   | "available"
@@ -45,6 +47,8 @@ export interface CheckRunStep {
 export type TrailCheckRunJSONStepsList = Array<CheckRunStep>;
 export interface TrailCheckRunJSON {
   app_name: string | null;
+  /** True for a GitHub commit status rather than a check run. The checks gate counts one only when required_checks names it. */
+  commit_status?: boolean | undefined;
   completed_at: string | null;
   conclusion: string | null;
   details_url: string | null;
@@ -61,8 +65,12 @@ export interface TrailMergeabilityResponseChecks {
   availability: TrailMergeabilityResponseChecksAvailability;
   runs: TrailMergeabilityResponseChecksRunsList | null;
 }
-/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
-export type TrailMergeabilityResponseConflictStatus = "clean" | "conflicting" | "unknown";
+/** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
+export type TrailMergeabilityResponseConflictStatus =
+  | "clean"
+  | "conflicting"
+  | "unknown"
+  | "pending";
 export interface TrailMergeabilityResponseForgeMergeBlock {
   /** Open set: review_required means GitHub needs an approving review; changes_requested means a GitHub reviewer requested changes; checks_pending means a required check on headSha has not finished; blocked means GitHub reports the merge as blocked without naming a readable rule. Unknown future values must be tolerated. */
   reason: string;
@@ -114,12 +122,14 @@ export type TrailMergeabilityResponseGatesList = Array<GateResult>;
 export interface TrailMergeabilityResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** The repository's auto-merge policy: disabled, opt_in (Changes start with auto-merge off), or opt_out (Changes a person creates start with it on). */
+  auto_merge_policy: TrailMergeabilityResponseAutoMergePolicy;
   behind_by: number;
   /** Effective bypass policy for this response. When readiness is unavailable, nobody is a fail-closed fallback, not the saved repository setting; merge actions remain unavailable. */
   bypass_policy: string;
   checks: TrailMergeabilityResponseChecks;
   comparison_status: string;
-  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown verdict leaves conflicts to the forge's merge. */
+  /** Provider conflict verdict for headSha; mergeable requires clean, independently of gates and CI evidence. The merge action is blocked only by conflicting: an unknown or pending verdict leaves conflicts to the forge's merge. pending means the forge has not answered for headSha yet and is expected to soon: read again shortly. It turns into clean, conflicting or unknown. */
   conflict_status: TrailMergeabilityResponseConflictStatus;
   /** Default for the merge request's deleteBranch option, i.e. the repository's delete-branch-on-merge setting; false means the setting is off. Null for a GitHub-backed repository, where entire-api never deletes the branch, and when readiness is unavailable. */
   delete_branch_on_merge: boolean | null;
@@ -179,6 +189,8 @@ export type TrailMergeSubmitResponseBranchKeptReason =
   | "protected"
   | "default_branch"
   | "failed";
+/** Numbers of the native Trails this request merged when the Trail had stack members beneath it, bottom of the stack first and ending with this Trail. Omitted when the request merged this Trail alone, and for a GitHub-backed Trail. */
+export type TrailMergeSubmitResponseMergedTrailsList = Array<number>;
 export interface TrailMergeSubmitResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -188,8 +200,10 @@ export interface TrailMergeSubmitResponse {
   branchKeptReason?: TrailMergeSubmitResponseBranchKeptReason | undefined;
   /** Merge commit SHA; empty when the merge fast-forwarded or was already up to date */
   mergeCommitSha: string;
-  /** Branch the merge landed on, without refs/heads/: for a stacked GitHub pull request, the stack's base rather than the Trail's own base, unless GitHub reported the merge first, in which case the base it reported. Omitted when the destination is unknown or the merge record could not be read. */
+  /** Branch the merge landed on, without refs/heads/: for a Trail with stack members beneath it, the stack's base rather than the Trail's own base, unless GitHub reported the merge first, in which case the base it reported. Omitted when the destination is unknown or the merge record could not be read. */
   mergedBase?: string | undefined;
+  /** Numbers of the native Trails this request merged when the Trail had stack members beneath it, bottom of the stack first and ending with this Trail. Omitted when the request merged this Trail alone, and for a GitHub-backed Trail. */
+  mergedTrails?: TrailMergeSubmitResponseMergedTrailsList | null | undefined;
   ok: boolean;
 }
 export type SubmitChangeApprovalRequestEvent = "approve" | "request_changes";
@@ -291,7 +305,7 @@ export const listTrailApprovalsBySlug: API.OperationMethod<
 }));
 
 export type MergeChangeError = EntireOpError;
-/** Merge a Change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `merge_head_mismatch` (the branch or its base moved, or expectedHeadSha is stale), `merge_stack_changed`, `merge_pending` (the code host is still merging), `branch_conflict` (the base conflicts with the branch; resolve it manually), `upstream_refused` (the repository's upstream rejected the update) or `merge_in_progress` (this Trail or one below it is being merged). 422: `merge_not_mergeable`, `behind` (the branch must first be updated from its base), `merge_gates_pending`, `merge_gates_failed`, `branch_not_found`, `no_linked_branch`, `no_linked_pr` (a GitHub-backed Trail has no pull request yet), `no_base_branch` or `trail_not_open`. 403: `merge_forbidden`, or `merge_gates_bypass_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `repository_unavailable`, or `service_unavailable`, Entire's own services, including a mirror syncing or frozen (`Retry-After` when known). 502: `provider_error`, the code host or a mirror's upstream failed. A 500 has no `code`. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository push permission (contents:write for plugin installations). Accounts and automation principals may call it; a plugin installation's writes are credited to the installation, so refreshed tokens keep authorship. Trails must be enabled. Send requests to the repository's primary API region. Merge additionally enforces current merge policy, gates and any bypass authorization. */
+/** Merge a Change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Merging a Trail that has stack members beneath it merges them too, bottom first, onto the stack's base: all of them land or none. Each Trail beneath must be open and pass its own gates; `bypass` covers only the merged Trail. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `merge_head_mismatch` (the branch or its base moved, or expectedHeadSha is stale), `merge_stack_changed`, `merge_pending` (the code host is still merging), `branch_conflict` (the base conflicts with the branch; resolve it manually), `upstream_refused` (the repository's upstream rejected the update) or `merge_in_progress` (this Trail or one below it is being merged). 422: `merge_not_mergeable`, `behind` (the branch must first be updated from its base), `merge_gates_pending`, `merge_gates_failed`, `merge_stack_diverged` (native only: a Trail in the stack has commits the Trail above it lacks), `merge_stack_too_large` (native only: the stack has more Trails than one merge takes; merge its bottom Trail first), `branch_not_found`, `head_unresolved`, `invalid_request` (the merge was asked for without what the forge needs), `no_linked_branch`, `no_linked_pr` (a GitHub-backed Trail has no pull request yet), `no_base_branch` or `trail_not_open`. 403: `merge_forbidden`, or `merge_gates_bypass_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `repo_not_synced`, or `service_unavailable` (Entire's own services, including storage that is not configured and a mirror syncing or frozen; `Retry-After` when known). 502: `provider_error`, the code host or a mirror's upstream failed, or `comparison_unavailable`, the branch and base could not be compared. A 500 has no `code`. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository push permission (contents:write for plugin installations). Accounts and automation principals may call it; a plugin installation's writes are credited to the installation, so refreshed tokens keep authorship. Trails must be enabled. Send requests to the repository's primary API region. Merge additionally enforces current merge policy, gates and any bypass authorization. */
 export const mergeChange: API.OperationMethod<
   MergeChangeRequest,
   TrailMergeSubmitResponse,
@@ -299,7 +313,7 @@ export const mergeChange: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<MergeChangeRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<TrailMergeSubmitResponse>,
+  output: __S(50, __c6, 2) as any as S.Schema<TrailMergeSubmitResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -376,6 +390,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
           completed_at: S.NullOr(S.String),
           conclusion: S.NullOr(S.String),
           details_url: S.NullOr(S.String),
@@ -406,6 +421,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          auto_merge_policy: S.String,
           behind_by: S.Number,
           bypass_policy: S.String,
           checks: __S(5, __c0, 5),
@@ -547,6 +563,8 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "MergeChangeRequest" });
     case 1:
+      return S.Array(S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
@@ -554,6 +572,7 @@ function __c6(j: number): any {
           branchKeptReason: S.optional(S.String),
           mergeCommitSha: S.String,
           mergedBase: S.optional(S.String),
+          mergedTrails: S.optional(S.NullOr(__S(49, __c6, 1))),
           ok: S.Boolean,
         }),
       ).annotate({ identifier: "TrailMergeSubmitResponse" });

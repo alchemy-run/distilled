@@ -285,7 +285,7 @@ export interface CreatePayoutRequest {
   notes?: string | null | undefined;
   /** A saved card of the account, prefixed `payt_`, to charge for this payout instead of paying from the balance. Requires a `quote_token` from `POST /payouts/quotes` made with the same card and `amount`. Only for business accounts paying a saved recipient in `usd` at `standard` speed. The payout is returned under the card payment's `pay_` id until it is submitted, then `GET /payouts/{id}` returns the submitted payout. */
   payment_method_id?: string | undefined;
-  /** The saved payout method to deliver to (a potk_ identifier). */
+  /** The saved payout method to deliver to (a potk_ identifier), or `default`. Pass `default` to use the account's default payout method. It must match the method the `quote_token` was quoted for. */
   payout_method_id: string;
   /** Whether the parent platform covers the payout fee instead of the account being paid out. Omit to use the platform's configured fee coverage policy; pass `false` to opt out of it. `true` is only accepted for accounts that belong to a platform, and requires the platform's policy to cover this payout method's category or a caller authorized to manage the platform's child account fees. */
   platform_covers_fees?: boolean | undefined;
@@ -428,7 +428,7 @@ export interface CreatePayoutResponse {
   /** Payment network reference for this payout, such as an ACH trace number, an RTP or FedNow end-to-end ID, a wire IMAD, or a SWIFT UETR. Always `null` here. It appears on the payout in GET /payouts once the reference is available, and stays `null` on payouts that have none. */
   trace_code: string | null;
 }
-/** The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. */
+/** The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without `recipient`, `fld_bank_account_name` must match the verified account holder or business name. */
 export type CreatePayoutMethodRequestFieldsMap = { [key: string]: string | undefined };
 /** The recipient's address in recipient.country. Saved on the recipient payout account and supplied to bank methods that require address fields. Omit to retain the existing address when reusing a recipient. */
 export interface CreatePayoutMethodRequestRecipientAddress {
@@ -461,7 +461,7 @@ export interface CreatePayoutMethodRequest {
   account_id?: string | undefined;
   /** Currency the supported payout method delivers payouts in. */
   destination_currency?: string | undefined;
-  /** The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. */
+  /** The supported payout method's required field values, keyed by field id. List them with `GET /payouts/supported_methods?supported_payout_method_id=...`. Field ids are stable `fld_` identifiers you may hardcode. They never change for a given field. Card-number fields require a Basis Theory token id. Other fields retain their documented required-field formats. For a U.S. bank routing-number field, a raw nine-digit value must also pass the ABA checksum. A validation failure returns the method's full required_fields schema alongside the error. Required whenever the account details are supplied directly. For bank accounts without `recipient`, `fld_bank_account_name` must match the verified account holder or business name. */
   fields?: CreatePayoutMethodRequestFieldsMap | undefined;
   /** Whether to make this the account's default payout method. */
   is_default?: boolean | undefined;
@@ -584,7 +584,7 @@ export interface CreatePayoutQuoteRequest {
   currency?: string | undefined;
   /** A saved card of the account, prefixed `payt_`, to quote paying this payout from. The quote's `amount` is the card charge, `fee` adds the estimated card fees to the payout fee, and `net_amount` is what the recipient receives. Send `recipient_amount` instead of `amount` to quote the charge that delivers a set amount. */
   payment_method_id?: string | undefined;
-  /** The saved payout method to quote (a potk_ identifier). */
+  /** The saved payout method to quote (a potk_ identifier), or `default` for the account's default payout method. The request fails with 400 when the account has no default. */
   payout_method_id: string;
   /** Whether the parent platform covers the payout fee instead of the account being paid out. */
   platform_covers_fees?: boolean | undefined;
@@ -648,6 +648,8 @@ export interface CreatePayoutQuoteResponse {
   /** Amount remaining after fees. */
   net_amount: Money;
   object: CreatePayoutQuoteResponseObject;
+  /** The payout method the quote is for: the one you passed, or the account's default when you omit it. */
+  payout_method_id: string;
   /** Server-signed quote token to submit to POST /payouts. */
   quote_token: string | Redacted.Redacted<string>;
   /** An optional payout method to connect for estimated savings. The quote still uses the requested saved method. */
@@ -1050,6 +1052,7 @@ export type ListPayoutMethodsResponseLimitsStandardErrorCode =
   | "rmi_clear"
   | "identity_rfi_clear"
   | "guardian_id_clear"
+  | "payout_providers_verified"
   | "block_move_money_out"
   | "block_move_money_out_set_by_parent"
   | "no_available_balance";
@@ -1556,7 +1559,7 @@ export const createPayout: API.OperationMethod<
 }));
 
 export type CreatePayoutMethodError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Create Saved Payout Method Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw. */
+/** Create Saved Payout Method Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw. Without `recipient`, the destination must belong to the verified payout account holder. Withdrawing to a third-party account can trigger a compliance hold. Pass `recipient` to save a bank method for a third party. */
 export const createPayoutMethod: API.OperationMethod<
   CreatePayoutMethodRequest,
   CreatePayoutMethodResponse,
@@ -2439,6 +2442,7 @@ function __c15(j: number): any {
           market_exchange_rate_at: S.NullOr(S.String),
           net_amount: __S(256, __c16, 0),
           object: S.String,
+          payout_method_id: S.String,
           quote_token: S.String.pipe(T.SensitiveValue({})),
           recommended_method: S.NullOr(__S(242, __c15, 2)),
           server_time: S.String,

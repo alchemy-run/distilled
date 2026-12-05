@@ -97,10 +97,10 @@ export interface SignedData {
 }
 /** Result message for VerifiedAccess.CreateChallenge. */
 export interface Challenge {
-  /** Challenge generated with the old signing key (this will only be present during key rotation) */
-  alternativeChallenge?: SignedData | undefined;
   /** Generated challenge */
   challenge?: SignedData | undefined;
+  /** Challenge generated with the old signing key (this will only be present during key rotation) */
+  alternativeChallenge?: SignedData | undefined;
 }
 /** signed ChallengeResponse */
 export interface VerifyChallengeResponseRequest {
@@ -112,16 +112,16 @@ export interface VerifyChallengeResponseRequest {
 export interface VerifyChallengeRequest extends VerifyChallengeResponseRequest {}
 /** Result message for VerifiedAccess.VerifyChallengeResponse. */
 export interface VerifyChallengeResponseResult {
-  /** Certificate Signing Request (in the SPKAC format, base64 encoded) is returned in this field. This field will be set only if device has included CSR in its challenge response. (the option to include CSR is now available for both user and machine responses) */
-  signedPublicKeyAndChallenge?: string | undefined;
   /** For EMCert check, device permanent id is returned here. For EUCert check, signed_public_key_and_challenge [base64 encoded] is returned if present, otherwise empty string is returned. This field is deprecated, please use device_permanent_id or signed_public_key_and_challenge fields. */
   verificationOutput?: string | undefined;
-  /** Device permanent id is returned in this field (for the machine response only). */
-  devicePermanentId?: string | undefined;
-  /** Attested device id (ADID) of the device, read from the verified data. */
-  attestedDeviceId?: string | undefined;
   /** Device enrollment id is returned in this field (for the machine response only). */
   deviceEnrollmentId?: string | undefined;
+  /** Attested device id (ADID) of the device, read from the verified data. */
+  attestedDeviceId?: string | undefined;
+  /** Device permanent id is returned in this field (for the machine response only). */
+  devicePermanentId?: string | undefined;
+  /** Certificate Signing Request (in the SPKAC format, base64 encoded) is returned in this field. This field will be set only if device has included CSR in its challenge response. (the option to include CSR is now available for both user and machine responses) */
+  signedPublicKeyAndChallenge?: string | undefined;
 }
 export type CreateChallengeError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** CreateChallenge API */
@@ -179,8 +179,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          alternativeChallenge: S.optional(__S(4, __c1, 0)),
           challenge: S.optional(__S(4, __c1, 0)),
+          alternativeChallenge: S.optional(__S(4, __c1, 0)),
         }),
       ).annotate({ identifier: "Challenge" });
   }
@@ -218,11 +218,11 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signedPublicKeyAndChallenge: S.optional(S.String),
           verificationOutput: S.optional(S.String),
-          devicePermanentId: S.optional(S.String),
-          attestedDeviceId: S.optional(S.String),
           deviceEnrollmentId: S.optional(S.String),
+          attestedDeviceId: S.optional(S.String),
+          devicePermanentId: S.optional(S.String),
+          signedPublicKeyAndChallenge: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyChallengeResponseResult" });
   }

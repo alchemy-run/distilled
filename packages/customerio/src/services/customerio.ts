@@ -3005,6 +3005,8 @@ export type CreateWebhookRequestEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -3073,6 +3075,17 @@ export type CreateWebhookRequestEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -3091,7 +3104,11 @@ export type CreateWebhookRequestEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type CreateWebhookRequestEventsList = Array<CreateWebhookRequestEventsItem | (string & {})>;
 export interface CreateWebhookRequest {
@@ -3105,13 +3122,15 @@ export interface CreateWebhookRequest {
   disabled?: boolean | undefined;
   /** Set to `false` to send unique open and click events to the webhook. Set to `true` to send all events. */
   full_resolution?: boolean | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type CreateWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -3180,6 +3199,17 @@ export type CreateWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -3198,7 +3228,11 @@ export type CreateWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type CreateWebhookResponseEventsList = Array<CreateWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -3218,7 +3252,7 @@ export interface CreateWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: CreateWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export interface DeleteAssetRequest {
@@ -9593,6 +9627,8 @@ export type GetWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -9661,6 +9697,17 @@ export type GetWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -9679,7 +9726,11 @@ export type GetWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type GetWebhookResponseEventsList = Array<GetWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -9699,7 +9750,7 @@ export interface GetWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: GetWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export interface GetWorkspaceAuditLogRequest {
@@ -11593,6 +11644,8 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -11661,6 +11714,17 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -11679,7 +11743,11 @@ export type ListWebhooksResponseReportingWebhooksItemEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type ListWebhooksResponseReportingWebhooksItemEventsList =
   Array<ListWebhooksResponseReportingWebhooksItemEventsItem>;
@@ -11700,7 +11768,7 @@ export interface ListWebhooksResponseReportingWebhooksItem {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: ListWebhooksResponseReportingWebhooksItemType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type ListWebhooksResponseReportingWebhooksList =
@@ -13144,17 +13212,11 @@ export interface TriggerBroadcastRequestBodyCase0RateLimit {
 export interface TriggerBroadcastRequestBodyCase0 {
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase0DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase0RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -15496,19 +15558,13 @@ export interface TriggerBroadcastRequestBodyCase1 {
   recipients: TriggerBroadcastRequestBodyCase1Recipients;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase1DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase1Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase1RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 /** An array of email addresses you want to send the broadcast to. These addresses must already exist; your request cannot create a new person. You can list up to 10,000 emails in this field. To send to a larger audience, use `recipients` or `data_file_url`, which don't limit the size of your audience. */
@@ -16983,15 +17039,13 @@ export interface TriggerBroadcastRequestBodyCase2 {
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase2Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase2RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
-/** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
-export type TriggerBroadcastRequestBodyCase3IdsList = Array<string>;
+/** An array of phone numbers you want to send the broadcast to. Customer.io matches each number to the `phone` attribute of a person in your workspace, even if `phone` isn't an identifier, and ignores spaces, dashes, and parentheses. Include the country code. Without one, Customer.io can read the number as another country's, so `4755550101` matches `+4755550101` instead of a US number. The message goes to the phone number on the matched person's profile, so we recommend that you store `phone` in E.164 format. To send to a larger audience, use `recipients` or `data_file_url`. */
+export type TriggerBroadcastRequestBodyCase3PhonesList = Array<string>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase3DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -18448,53 +18502,27 @@ export interface TriggerBroadcastRequestBodyCase3RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** An array of customer ids that you want to send the broadcast to. These IDs must already exist; your request cannot create a new person. */
+/** An array of phone numbers you want to send the broadcast to. These numbers must belong to people who already exist in your workspace; your request cannot create a new person. */
 export interface TriggerBroadcastRequestBodyCase3 {
-  /** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
-  ids: TriggerBroadcastRequestBodyCase3IdsList;
+  /** An array of phone numbers you want to send the broadcast to. Customer.io matches each number to the `phone` attribute of a person in your workspace, even if `phone` isn't an identifier, and ignores spaces, dashes, and parentheses. Include the country code. Without one, Customer.io can read the number as another country's, so `4755550101` matches `+4755550101` instead of a US number. The message goes to the phone number on the matched person's profile, so we recommend that you store `phone` in E.164 format. To send to a larger audience, use `recipients` or `data_file_url`. */
+  phones: TriggerBroadcastRequestBodyCase3PhonesList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase3DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase3Filter | undefined;
-  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
-  id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase3RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
-/** Merge data associated with the recipient. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataItemCase0DataMap = {
-  [key: string]: unknown | undefined;
-};
-export interface TriggerBroadcastRequestBodyCase4PerUserDataItemCase0 {
-  /** The ID of the recipient. */
-  id: string;
-  /** Merge data associated with the recipient. */
-  data?: TriggerBroadcastRequestBodyCase4PerUserDataItemCase0DataMap | undefined;
-}
-/** Merge data associated with the recipient. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataItemCase1DataMap = {
-  [key: string]: unknown | undefined;
-};
-export interface TriggerBroadcastRequestBodyCase4PerUserDataItemCase1 {
-  /** The email address of the recipient. This address must be unique in your workspace. If more than one person has the same `email` attribute, your request will produce an error. */
-  email: string;
-  /** Merge data associated with the recipient. */
-  data?: TriggerBroadcastRequestBodyCase4PerUserDataItemCase1DataMap | undefined;
-}
-export type TriggerBroadcastRequestBodyCase4PerUserDataItem =
-  | TriggerBroadcastRequestBodyCase4PerUserDataItemCase0
-  | TriggerBroadcastRequestBodyCase4PerUserDataItemCase1;
-/** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
-export type TriggerBroadcastRequestBodyCase4PerUserDataList =
-  Array<TriggerBroadcastRequestBodyCase4PerUserDataItem>;
+/** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
+export type TriggerBroadcastRequestBodyCase4IdsList = Array<string>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase4DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -19951,16 +19979,12 @@ export interface TriggerBroadcastRequestBodyCase4RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** An array of JSON objects containing `id` or `email` keys and a `data` key. Each object represents a person you want to send the broadcast to and data you want to personalize their message with using liquid. */
+/** An array of customer ids that you want to send the broadcast to. These IDs must already exist; your request cannot create a new person. */
 export interface TriggerBroadcastRequestBodyCase4 {
-  /** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
-  per_user_data: TriggerBroadcastRequestBodyCase4PerUserDataList;
+  /** An array of IDs you want to send a broadcast to. To send to a larger audience, define it with `recipients` or `data_file_url` instead. **NOTE**: If your workspace identifies people by `email`, don't use this option. Identify your audience by `emails` instead. */
+  ids: TriggerBroadcastRequestBodyCase4IdsList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase4DataMap | undefined;
-  /** an email address associated with more than one profile id is an error. */
-  email_add_duplicates?: boolean | undefined;
-  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
-  email_ignore_missing?: boolean | undefined;
   /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
@@ -19969,9 +19993,46 @@ export interface TriggerBroadcastRequestBodyCase4 {
   id_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase4RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase0DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase0 {
+  /** The ID of the recipient. */
+  id: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase0DataMap | undefined;
+}
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase1DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase1 {
+  /** The email address of the recipient. This address must be unique in your workspace. If more than one person has the same `email` attribute, your request will produce an error. */
+  email: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase1DataMap | undefined;
+}
+/** Merge data associated with the recipient. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataItemCase2DataMap = {
+  [key: string]: unknown | undefined;
+};
+export interface TriggerBroadcastRequestBodyCase5PerUserDataItemCase2 {
+  /** The phone number of the recipient, matched to the `phone` attribute of people in your workspace the same way as `phones`. Include the country code. If the object also has an `id` or `email`, Customer.io uses the `id` or `email` and ignores `phone`. */
+  phone: string;
+  /** Merge data associated with the recipient. */
+  data?: TriggerBroadcastRequestBodyCase5PerUserDataItemCase2DataMap | undefined;
+}
+export type TriggerBroadcastRequestBodyCase5PerUserDataItem =
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase0
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase1
+  | TriggerBroadcastRequestBodyCase5PerUserDataItemCase2;
+/** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
+export type TriggerBroadcastRequestBodyCase5PerUserDataList =
+  Array<TriggerBroadcastRequestBodyCase5PerUserDataItem>;
 /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
 export type TriggerBroadcastRequestBodyCase5DataMap = { [key: string]: unknown | undefined };
 /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
@@ -21428,10 +21489,10 @@ export interface TriggerBroadcastRequestBodyCase5RateLimit {
   /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
   spread?: boolean | undefined;
 }
-/** The URL of a data file with one JSON object per line, using either `id` and `data` or `email` and `data`. The people you reference must already exist in your workspace. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+/** An array of JSON objects containing an `id`, `email`, or `phone` key and a `data` key. Each object represents a person you want to send the broadcast to and data you want to personalize their message with using liquid. */
 export interface TriggerBroadcastRequestBodyCase5 {
-  /** The URL of a JSON Lines file with one person per line, using `id` and `data` or `email` and `data`. The people you reference must already exist in your workspace. The file can be up to 10GB, and each line can be up to 2MB. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
-  data_file_url: string;
+  /** The people you want to send a broadcast to, with custom data to personalize each message. Each person must already exist in your workspace--a broadcast trigger can't create people. Each entry can be up to 2MB. To personalize messages for a larger audience, use `data_file_url` instead. */
+  per_user_data: TriggerBroadcastRequestBodyCase5PerUserDataList;
   /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase5DataMap | undefined;
   /** an email address associated with more than one profile id is an error. */
@@ -21444,9 +21505,1494 @@ export interface TriggerBroadcastRequestBodyCase5 {
   filter?: TriggerBroadcastRequestBodyCase5Filter | undefined;
   /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
   id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
   /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
   rate_limit?: TriggerBroadcastRequestBodyCase5RateLimit | undefined;
-  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
+  scheduled_at?: number | undefined;
+}
+/** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
+export type TriggerBroadcastRequestBodyCase6DataMap = { [key: string]: unknown | undefined };
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0AndItem {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemDeviceAttribute | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase0AndItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase0 {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase1OrItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1OrItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemDeviceAttribute | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase1OrItemNot | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase1 {
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter people with `and`, `or`, and `not` groups made from `segment`, `attribute`, and `device_attribute` conditions. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemDeviceAttribute
+    | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItemCase2;
+/** Returns results matching *all* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndItem>;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItemCase2;
+/** Match *all* conditions to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0 {
+  /** Match *all* conditions to return results. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0AndList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItemCase2;
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4DeviceAttribute
+    | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNot =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNotCase4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase0Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase0 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1AttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1AttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1 {
+  /** Filter your audience by attribute. */
+  attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1Attribute
+    | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttributeOperator
+    | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2DeviceAttribute
+    | undefined;
+}
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItem =
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItemCase2;
+/** Returns results matching *any* conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrItem>;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemSegment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter people with `and`, `or`, and `not` groups made from `segment`, `attribute`, and `device_attribute` conditions. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItem {
+  /** Returns results matching *all* conditions. */
+  and?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAndList | undefined;
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemAttribute | undefined;
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?:
+    | TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemDeviceAttribute
+    | undefined;
+  /** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+  not?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemNot | undefined;
+  /** Returns results matching *any* conditions. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItemOrList | undefined;
+  /** Provide the `id` of a segment containing people you want to search for. */
+  segment?: ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment | undefined;
+}
+/** Match *any* condition to return results. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case1OrList =
+  Array<TriggerBroadcastRequestBodyCase6FilterCase2Case1OrItem>;
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case1 {
+  /** Match *any* condition to return results. */
+  or?: TriggerBroadcastRequestBodyCase6FilterCase2Case1OrList | undefined;
+}
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case2Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case2 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case3AttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case3Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case3AttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case3 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case3Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttributeOperator =
+  | "eq"
+  | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase2Case4 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase2Case4DeviceAttribute | undefined;
+}
+/** Returns people who don't match the condition inside it. `not` takes a single object, not an array. That object can be one condition, or an `and` or `or` group when you want to exclude people who match a combination of conditions. */
+export type TriggerBroadcastRequestBodyCase6FilterCase2 =
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case1
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case3
+  | TriggerBroadcastRequestBodyCase6FilterCase2Case4;
+/** Provide the `id` of a segment containing people you want to search for. */
+export type TriggerBroadcastRequestBodyCase6FilterCase3Segment =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0Segment;
+/** Filter for people who belong to a segment. */
+export type TriggerBroadcastRequestBodyCase6FilterCase3 =
+  ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0;
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase4AttributeOperator = "eq" | "exists";
+/** Filter your audience by attribute. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase4Attribute {
+  /** The name of the attribute you want to filter against. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person in the audience has the attribute; `eq` returns results if the audience has the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase4AttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* meet the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a profile attribute or a profile attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase4 {
+  /** Filter your audience by attribute. */
+  attribute?: TriggerBroadcastRequestBodyCase6FilterCase4Attribute | undefined;
+}
+/** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+export type TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttributeOperator = "eq" | "exists";
+/** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttribute {
+  /** The name of the device attribute you want to filter against. Use `id` to match people who have a device. */
+  field: string;
+  /** Determine how to evaluate criteria against the field--`exists` returns results if a person has a device with the attribute; `eq` returns results if a person has a device with the attribute and the attribute has the `value` you specify. */
+  operator: TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttributeOperator | (string & {});
+  /** Set to `true` to match people who *don't* have a device meeting the condition. */
+  inverse?: boolean | undefined;
+  /** The value you want to match for this device attribute. You must include a value if you use the `eq` operator. */
+  value?: string | undefined;
+}
+/** Filter for people who have a device, or a device with a particular attribute value. */
+export interface TriggerBroadcastRequestBodyCase6FilterCase5 {
+  /** Filter your audience by the devices people have. We match a person if any of their devices meets the condition. To match people who have any device at all, set `field` to `id` and `operator` to `exists`. */
+  device_attribute?: TriggerBroadcastRequestBodyCase6FilterCase5DeviceAttribute | undefined;
+}
+/** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
+export type TriggerBroadcastRequestBodyCase6Filter =
+  | TriggerBroadcastRequestBodyCase6FilterCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase1
+  | TriggerBroadcastRequestBodyCase6FilterCase2
+  | ExportPeopleDataRequestFiltersCase0AndItemNotCase0AndItemCase0
+  | TriggerBroadcastRequestBodyCase6FilterCase4
+  | TriggerBroadcastRequestBodyCase6FilterCase5;
+/** The length of each period. */
+export type TriggerBroadcastRequestBodyCase6RateLimitPeriod = "minute" | "hour" | "day";
+/** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
+export interface TriggerBroadcastRequestBodyCase6RateLimit {
+  /** The length of each period. */
+  period: TriggerBroadcastRequestBodyCase6RateLimitPeriod | (string & {});
+  /** The maximum number of people that enter the broadcast in each `period`. */
+  rate: number;
+  /** When `true`, we let people in at an even pace across the period, once a minute or less often. When `false`, we let the full `rate` in at the start of each period. */
+  spread?: boolean | undefined;
+}
+/** The URL of a data file with one JSON object per line, using `id`, `email`, or `phone` to identify each person and `data` for their merge data. The people you reference must already exist in your workspace. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+export interface TriggerBroadcastRequestBodyCase6 {
+  /** The URL of a JSON Lines file with one JSON object per line and one person per object. Each object identifies the person with an `id`, `email`, or `phone` key and carries that person's merge data in a `data` key, as in `{"phone":"+12065550101","data":{"voucher_code":"FAST50"}}`. If an object has an `id` or `email` as well as a `phone`, Customer.io uses the `id` or `email` and ignores `phone`; an object with both an `id` and an `email` is an error, and Customer.io ignores any other keys. The people you reference must already exist in your workspace. The file can be up to 10GB, and each line can be up to 2MB. The file may be gzip-compressed to reduce transfer size (recommended for large files); if compressed, it must use gzip and the hosting server must return a `Content-Encoding` header set to `gzip` when the file is downloaded. */
+  data_file_url: string;
+  /** Contains information you want to use to populate your broadcast. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
+  data?: TriggerBroadcastRequestBodyCase6DataMap | undefined;
+  /** an email address associated with more than one profile id is an error. */
+  email_add_duplicates?: boolean | undefined;
+  /** If false, a missing email causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
+  email_ignore_missing?: boolean | undefined;
+  /** Number of seconds after the send starts that the broadcast should stop sending. Omit or set to `0` if you don't want the broadcast to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the broadcast expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  expires_after?: number | undefined;
+  /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
+  filter?: TriggerBroadcastRequestBodyCase6Filter | undefined;
+  /** If false, a missing customer ID causes the broadcast to error and fail. If true, the broadcast will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
+  id_ignore_missing?: boolean | undefined;
+  /** If false, a phone number that belongs to more than one profile causes the trigger to fail. If true, the broadcast sends to every profile that holds the number, so the same phone number can receive the message more than once. This applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_add_duplicates?: boolean | undefined;
+  /** If false, a phone number that matches no profile causes the trigger to fail. If true, the broadcast skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
+  phone_ignore_missing?: boolean | undefined;
+  /** Lets people enter the broadcast at a fixed rate instead of all at the same time. For a broadcast with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/broadcasts/api-triggered-broadcasts/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase6RateLimit | undefined;
+  /** Unix timestamp (in seconds) when the broadcast will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
 export type TriggerBroadcastRequestBody =
@@ -21455,7 +23001,8 @@ export type TriggerBroadcastRequestBody =
   | TriggerBroadcastRequestBodyCase2
   | TriggerBroadcastRequestBodyCase3
   | TriggerBroadcastRequestBodyCase4
-  | TriggerBroadcastRequestBodyCase5;
+  | TriggerBroadcastRequestBodyCase5
+  | TriggerBroadcastRequestBodyCase6;
 export interface TriggerBroadcastRequest {
   /** The ID of the broadcast that you want to trigger. */
   broadcast_id: number;
@@ -23449,6 +24996,8 @@ export type UpdateWebhookRequestEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -23517,6 +25066,17 @@ export type UpdateWebhookRequestEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -23535,7 +25095,11 @@ export type UpdateWebhookRequestEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type UpdateWebhookRequestEventsList = Array<UpdateWebhookRequestEventsItem | (string & {})>;
 export interface UpdateWebhookRequest {
@@ -23551,13 +25115,15 @@ export interface UpdateWebhookRequest {
   disabled?: boolean | undefined;
   /** Set to `false` to send unique open and click events to the webhook. Set to `true` to send all events. */
   full_resolution?: boolean | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 export type UpdateWebhookResponseEventsItem =
   | "customer_subscribed"
   | "customer_unsubscribed"
   | "customer_subscription_preferences_changed"
+  | "customer_email_tracking_consent_granted"
+  | "customer_email_tracking_consent_denied"
   | "email_drafted"
   | "email_attempted"
   | "email_sent"
@@ -23626,6 +25192,17 @@ export type UpdateWebhookResponseEventsItem =
   | "sms_failed"
   | "sms_undeliverable"
   | "sms_replied"
+  | "line_drafted"
+  | "line_attempted"
+  | "line_sent"
+  | "line_delivered"
+  | "line_clicked"
+  | "line_converted"
+  | "line_bounced"
+  | "line_dropped"
+  | "line_failed"
+  | "line_undeliverable"
+  | "line_replied"
   | "whatsapp_drafted"
   | "whatsapp_attempted"
   | "whatsapp_sent"
@@ -23644,7 +25221,11 @@ export type UpdateWebhookResponseEventsItem =
   | "webhook_clicked"
   | "webhook_converted"
   | "webhook_failed"
-  | "webhook_undeliverable";
+  | "webhook_undeliverable"
+  | "experiment_exposed"
+  | "experiment_holdout"
+  | "experiment_converted"
+  | "experiment_expired";
 /** Specifies the types of events you want to report to your webhook. See our [reporting webhooks reference](/integrations/api/webhooks/) for more information about event types and the information they return. */
 export type UpdateWebhookResponseEventsList = Array<UpdateWebhookResponseEventsItem>;
 /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
@@ -23664,7 +25245,7 @@ export interface UpdateWebhookResponse {
   id?: number | undefined;
   /** The type of webhook--`webhook` for a standard reporting webhook or `js` for a JavaScript webhook. */
   type?: UpdateWebhookResponseType | undefined;
-  /** Set to `true` to include message content in `sent` events and topic preferences in `cio_subscription_preferences_changed` events. This is the **Body content** option in the UI. */
+  /** Set to `true` to include message content in `sent` events, topic preferences in `cio_subscription_preferences_changed` events, and the new attribute value in `customer_email_tracking_consent_granted` and `customer_email_tracking_consent_denied` events. This is the **Body content** option in the UI. */
   with_content?: boolean | undefined;
 }
 /** The request field that caused the error. Validation errors (`422`) include it. */
@@ -26547,7 +28128,7 @@ export const transactionalMetrics: API.OperationMethod<
 }));
 
 export type TriggerBroadcastError = NotFound | UnprocessableEntity | CustomerioOpError;
-/** Send an API-triggered broadcast Trigger a broadcast and optionally provide data to populate liquid placeholders in the message. To trigger one-time send broadcasts, use the [one-time send endpoint](/integrations/api/app/tag/send-messages/sendNewsletter/). Broadcasts are optimized to send messages to a large audience and not for one-to-one interactions. Use our [transactional API](/integrations/api/app/tag/send-messages/sendEmail/) or [event-triggered automations](/journeys/send/campaigns/triggers/#event-trigger) to respond to your audience on an individual, one-to-one basis. **Define your audience** **The shape of the request depends on how you define your audience**: default (the recipients set in the UI), custom conditions, a list of emails, a list of customer IDs, a map of users, or a data file. You can narrow any of these audiences, except the default audience, with the `filter` object. This is useful when a file or a list of people is broader than the audience you want for your broadcast. **You can only trigger broadcasts to send to people you've already added to your workspace.** A broadcast cannot add or identify new people. If you reference people who don't exist in your broadcast audience, the broadcast will fail by default. You can override this behavior by setting the `email_ignore_missing` and/or `id_ignore_missing` flags to `true`. The broadcast will skip over any people who don't exist in your workspace and send to the remaining recipients. You can reference properties in the `data` object in your broadcast using liquid--`{{trigger.<property_in_data_obj>}}`. **Send or schedule your broadcast** By default, we send your broadcast as soon as you trigger it. Set `scheduled_at` to send it at a future time instead. You can [cancel the trigger](/integrations/api/app/tag/send-messages/cancelBroadcastTrigger/) to stop a scheduled send before it starts sending. You can't change a trigger's `scheduled_at` value later; if you need to reschedule your broadcast, you must cancel the trigger and re-trigger the broadcast with the new timestamp. If your broadcast produces a `422` error, you can [get more information about the errors](/integrations/api/app/tag/broadcasts/broadcastErrors/) to see what went wrong. **Limits** You can send 1 trigger request every 10 seconds. The limit covers all the broadcasts in your workspace, so triggering two different broadcasts within 10 seconds also returns a `429`. If you need to trigger broadcasts more often, contact us to talk through your use case. A broadcast can send to everyone in its audience, with no limit on the number of people, when you use the broadcast's default audience, a `recipients` filter, or a `data_file_url` file. If you define recipients manually with `ids`, `emails`, or `per_user_data`, you can include up to 10,000 people in each request. Each trigger request can be up to 25MB. */
+/** Send an API-triggered broadcast Trigger a broadcast and optionally provide data to populate liquid placeholders in the message. To trigger one-time send broadcasts, use the [one-time send endpoint](/integrations/api/app/tag/send-messages/sendNewsletter/). Broadcasts are optimized to send messages to a large audience and not for one-to-one interactions. Use our [transactional API](/integrations/api/app/tag/send-messages/sendEmail/) or [event-triggered automations](/journeys/send/campaigns/triggers/#event-trigger) to respond to your audience on an individual, one-to-one basis. **Define your audience** **The shape of the request depends on how you define your audience**: default (the recipients set in the UI), custom conditions, a list of emails, a list of customer IDs, a list of phone numbers, a map of users, or a data file. Use only one of `recipients`, `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` in a request. You can narrow any of these audiences, except the default audience, with the `filter` object. This is useful when a file or a list of people is broader than the audience you want for your broadcast. **You can only trigger broadcasts to send to people you've already added to your workspace.** A broadcast cannot add or identify new people. If you reference people who don't exist in your broadcast audience, the broadcast will fail by default. You can override this behavior by setting the `email_ignore_missing`, `id_ignore_missing`, and/or `phone_ignore_missing` flags to `true`. The broadcast will skip over any people who don't exist in your workspace and send to the remaining recipients. An email address or phone number that belongs to more than one profile also fails the trigger, unless you set `email_add_duplicates` or `phone_add_duplicates` to `true` to send to every profile that holds it. You can reference properties in the `data` object in your broadcast using liquid--`{{trigger.<property_in_data_obj>}}`. **Send or schedule your broadcast** By default, we send your broadcast as soon as you trigger it. Set `scheduled_at` to send it at a future time instead. You can [cancel the trigger](/integrations/api/app/tag/send-messages/cancelBroadcastTrigger/) to stop a scheduled send before it starts sending. You can't change a trigger's `scheduled_at` value later; if you need to reschedule your broadcast, you must cancel the trigger and re-trigger the broadcast with the new timestamp. If your broadcast produces a `422` error, you can [get more information about the errors](/integrations/api/app/tag/broadcasts/broadcastErrors/) to see what went wrong. **Limits** You can send 1 trigger request every 10 seconds. The limit covers all the broadcasts in your workspace, so triggering two different broadcasts within 10 seconds also returns a `429`. If you need to trigger broadcasts more often, contact us to talk through your use case. A broadcast can send to everyone in its audience, with no limit on the number of people, when you use the broadcast's default audience, a `recipients` filter, or a `data_file_url` file. If you define recipients manually with `ids`, `emails`, `phones`, or `per_user_data`, you can include up to 10,000 people in each request. Each trigger request can be up to 25MB. */
 export const triggerBroadcast: API.OperationMethod<
   TriggerBroadcastRequest,
   TriggerBroadcastResponse,

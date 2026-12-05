@@ -87,7 +87,7 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1218, __c76, 2)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1234, __c77, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -183,7 +183,8 @@ export type OperationAction =
   | "finalize_migration"
   | "mark_migration_prepared"
   | "update_catalog"
-  | "epc_sync";
+  | "epc_sync"
+  | "epc_endpoint_intent";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
@@ -1402,6 +1403,9 @@ export interface ConsumptionHistoryPerBranchV2 {
 /** Per-branch consumption history records returned for the requested time range. */
 export type GetConsumptionHistoryPerBranchV2ResponseBranchesList =
   Array<ConsumptionHistoryPerBranchV2>;
+export type ConsumptionHistoryDegradedSourcesItem = "ai_gateway";
+/** Sources whose data is missing from this response because their read failed or their feature flag could not be evaluated. Only `ai_gateway` is reported today; failures of other sources are not listed here. When a source is listed, the absence of its metrics means the read failed, not that there was no usage, so retry the request before treating the usage as zero. */
+export type ConsumptionHistoryDegradedSources = Array<ConsumptionHistoryDegradedSourcesItem>;
 /** Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp), so pass it back unchanged. */
 export interface Pagination {
   /** Cursor marking the last item in this response. Pass it unchanged as the `cursor` query parameter to fetch the next page. */
@@ -1410,6 +1414,7 @@ export interface Pagination {
 export interface GetConsumptionHistoryPerBranchV2Response {
   /** Per-branch consumption history records returned for the requested time range. */
   branches: GetConsumptionHistoryPerBranchV2ResponseBranchesList;
+  degraded_sources?: ConsumptionHistoryDegradedSources | undefined;
   pagination?: Pagination | undefined;
 }
 export type GetConsumptionHistoryPerProjectRequestProjectIdsList = Array<string>;
@@ -1516,6 +1521,7 @@ export type GetConsumptionHistoryPerProjectV2ResponseProjectsList =
 export interface GetConsumptionHistoryPerProjectV2Response {
   /** Per-project consumption history entries for the requested time range. */
   projects: GetConsumptionHistoryPerProjectV2ResponseProjectsList;
+  degraded_sources?: ConsumptionHistoryDegradedSources | undefined;
   pagination?: Pagination | undefined;
 }
 export interface GetCurrentUserInfoRequest {}
@@ -1733,7 +1739,7 @@ export interface NeonAuthEmailAndPasswordConfig {
   send_verification_email_on_sign_up: boolean;
   /** Whether to send a verification email when users sign in */
   send_verification_email_on_sign_in: boolean;
-  /** Whether to disable new user sign ups */
+  /** Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in for an email with no account returns the same response as for a known account but sends no OTP, so the subsequent verification fails with `INVALID_OTP`. Existing users are unaffected. */
   disable_sign_up: boolean;
   /** Whether all of a user's sessions are revoked when their password is reset */
   revoke_sessions_on_password_reset: boolean;
@@ -1905,14 +1911,15 @@ export type NeonAuthWebhookConfigEnabledEventsItem =
   | "organization.invitation.created"
   | "organization.invitation.accepted"
   | "phone_number.verified";
-/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
 export type NeonAuthWebhookConfigEnabledEventsList = Array<NeonAuthWebhookConfigEnabledEventsItem>;
+/** Webhook configuration for Neon Auth. Each delivery is an HTTPS POST carrying the headers `Neon-Better-Auth-Signature`, `Neon-Better-Auth-Signature-Kid`, `Neon-Better-Auth-Timestamp`, `Neon-Better-Auth-Event-Type`, `Neon-Better-Auth-Event-Id` and `Neon-Better-Auth-Delivery-Attempt`. The `X-Neon-*` headers (`X-Neon-Signature`, `X-Neon-Signature-Kid`, and so on) carry identical values and are deprecated. The signature is an Ed25519 (`EdDSA`) detached JWS (`<header>..<signature>`) over `<timestamp>.<base64url(body)>`, where `<timestamp>` is the `Neon-Better-Auth-Timestamp` value (Unix milliseconds) and `body` is the raw request body. Verify it with the key whose `kid` matches `Neon-Better-Auth-Signature-Kid` from `<auth base URL>/.well-known/jwks.json`. */
 export interface NeonAuthWebhookConfig {
   /** Whether the webhook is active. */
   enabled: boolean;
-  /** Destination URL that receives webhook event payloads. */
+  /** Destination URL that receives webhook event payloads. Must use `https://` and a public hostname: `localhost`, IP-address literals, hostnames that resolve to private or link-local addresses, URLs with embedded credentials, and Neon-hosted domains are rejected. The one exception under the Neon domains is a Neon Functions invocation URL (`https://br-<branch_id>-<slug>.compute.c-<N>.<region>.aws.neon.tech/...`), which is accepted. */
   webhook_url?: string | undefined;
-  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
   enabled_events?: NeonAuthWebhookConfigEnabledEventsList | undefined;
   /** Maximum time, in seconds, to wait for a response from the webhook endpoint. */
   timeout_seconds?: number | undefined;
@@ -2867,7 +2874,7 @@ export interface UpdateNeonAuthEmailAndPasswordConfigRequest {
   send_verification_email_on_sign_up?: boolean | undefined;
   /** Whether to send a verification email when a user with an unverified email signs in. */
   send_verification_email_on_sign_in?: boolean | undefined;
-  /** Whether to disable new user sign ups. When omitted, the current setting is not changed. */
+  /** Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in for an email with no account returns the same response as for a known account but sends no OTP, so the subsequent verification fails with `INVALID_OTP`. Existing users are unaffected. When omitted, the current setting is not changed. */
   disable_sign_up?: boolean | undefined;
   /** Whether all of a user's sessions are revoked when their password is reset. When omitted, the current setting is not changed. */
   revoke_sessions_on_password_reset?: boolean | undefined;
@@ -2963,7 +2970,7 @@ export type UpdateNeonAuthWebhookConfigRequestEnabledEventsItem =
   | "organization.invitation.created"
   | "organization.invitation.accepted"
   | "phone_number.verified";
-/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+/** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
 export type UpdateNeonAuthWebhookConfigRequestEnabledEventsList = Array<
   UpdateNeonAuthWebhookConfigRequestEnabledEventsItem | (string & {})
 >;
@@ -2974,9 +2981,9 @@ export interface UpdateNeonAuthWebhookConfigRequest {
   branch_id: string;
   /** Whether the webhook is active. */
   enabled: boolean;
-  /** Destination URL that receives webhook event payloads. */
+  /** Destination URL that receives webhook event payloads. Must use `https://` and a public hostname: `localhost`, IP-address literals, hostnames that resolve to private or link-local addresses, URLs with embedded credentials, and Neon-hosted domains are rejected. The one exception under the Neon domains is a Neon Functions invocation URL (`https://br-<branch_id>-<slug>.compute.c-<N>.<region>.aws.neon.tech/...`), which is accepted. */
   webhook_url?: string | undefined;
-  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. */
+  /** Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values. `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`). It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased) and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`. A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists. */
   enabled_events?: UpdateNeonAuthWebhookConfigRequestEnabledEventsList | undefined;
   /** Maximum time, in seconds, to wait for a response from the webhook endpoint. */
   timeout_seconds?: number | undefined;
@@ -3150,8 +3157,8 @@ export const acceptProjectTransferRequest: API.OperationMethod<
   AcceptProjectTransferRequestError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Codec<AcceptProjectTransferRequestRequest>,
-  output: __S(1552, __c97, 0) as any as S.Codec<AcceptProjectTransferRequestResponse>,
+  input: __S(1552, __c97, 0) as any as S.Codec<AcceptProjectTransferRequestRequest>,
+  output: __S(1568, __c98, 0) as any as S.Codec<AcceptProjectTransferRequestResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3187,7 +3194,7 @@ export const assignOrganizationVPCEndpoint: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2096, __c131, 0) as any as S.Codec<AssignOrganizationVPCEndpointRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<AssignOrganizationVPCEndpointResponse>,
+  output: __S(1568, __c98, 0) as any as S.Schema<AssignOrganizationVPCEndpointResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3205,7 +3212,7 @@ export const assignProjectVPCEndpoint: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2304, __c144, 0) as any as S.Codec<AssignProjectVPCEndpointRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<AssignProjectVPCEndpointResponse>,
+  output: __S(1568, __c98, 0) as any as S.Schema<AssignProjectVPCEndpointResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3480,7 +3487,7 @@ export const deleteOrganizationVPCEndpoint: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(848, __c53, 0) as any as S.Codec<DeleteOrganizationVPCEndpointRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<DeleteOrganizationVPCEndpointResponse>,
+  output: __S(1568, __c98, 0) as any as S.Schema<DeleteOrganizationVPCEndpointResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3624,7 +3631,7 @@ export const deleteProjectVPCEndpoint: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c64, 0) as any as S.Codec<DeleteProjectVPCEndpointRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<DeleteProjectVPCEndpointResponse>,
+  output: __S(1568, __c98, 0) as any as S.Schema<DeleteProjectVPCEndpointResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3642,7 +3649,7 @@ export const deleteSnapshot: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1040, __c65, 0) as any as S.Codec<DeleteSnapshotRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<DeleteSnapshotResponse>,
+  output: __S(1568, __c98, 0) as any as S.Schema<DeleteSnapshotResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3797,8 +3804,8 @@ export const getConsumptionHistoryPerProject: API.PaginatedOperationMethod<
   ConsumptionHistoryPerProject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1232, __c77, 0) as any as S.Codec<GetConsumptionHistoryPerProjectRequest>,
-    output: __S(1239, __c77, 7) as any as S.Codec<GetConsumptionHistoryPerProjectResponse>,
+    input: __S(1248, __c78, 0) as any as S.Codec<GetConsumptionHistoryPerProjectRequest>,
+    output: __S(1255, __c78, 7) as any as S.Codec<GetConsumptionHistoryPerProjectResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -3825,8 +3832,8 @@ export const getConsumptionHistoryPerProjectV2: API.PaginatedOperationMethod<
   ConsumptionHistoryPerProjectV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1248, __c78, 0) as any as S.Codec<GetConsumptionHistoryPerProjectV2Request>,
-    output: __S(1251, __c78, 3) as any as S.Codec<GetConsumptionHistoryPerProjectV2Response>,
+    input: __S(1264, __c79, 0) as any as S.Codec<GetConsumptionHistoryPerProjectV2Request>,
+    output: __S(1267, __c79, 3) as any as S.Codec<GetConsumptionHistoryPerProjectV2Response>,
     errors: [Forbidden, NotFound],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -3851,8 +3858,8 @@ export const getCurrentUserInfo: API.OperationMethod<
   GetCurrentUserInfoError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Codec<GetCurrentUserInfoRequest>,
-  output: __S(1272, __c79, 8) as any as S.Codec<CurrentUserInfoResponse>,
+  input: __S(1280, __c80, 0) as any as S.Codec<GetCurrentUserInfoRequest>,
+  output: __S(1288, __c80, 8) as any as S.Codec<CurrentUserInfoResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3869,8 +3876,8 @@ export const getCurrentUserOrganizations: API.OperationMethod<
   GetCurrentUserOrganizationsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Codec<GetCurrentUserOrganizationsRequest>,
-  output: __S(1282, __c80, 2) as any as S.Codec<OrganizationsResponse>,
+  input: __S(1296, __c81, 0) as any as S.Codec<GetCurrentUserOrganizationsRequest>,
+  output: __S(1298, __c81, 2) as any as S.Codec<OrganizationsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3887,8 +3894,8 @@ export const getMaskingRules: API.OperationMethod<
   GetMaskingRulesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Codec<GetMaskingRulesRequest>,
-  output: __S(1328, __c83, 0) as any as S.Codec<MaskingRulesResponse>,
+  input: __S(1328, __c83, 0) as any as S.Codec<GetMaskingRulesRequest>,
+  output: __S(1344, __c84, 0) as any as S.Codec<MaskingRulesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3905,8 +3912,8 @@ export const getNeonAuthAllowLocalhost: API.OperationMethod<
   GetNeonAuthAllowLocalhostError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Codec<GetNeonAuthAllowLocalhostRequest>,
-  output: __S(1360, __c85, 0) as any as S.Codec<NeonAuthAllowLocalhostResponse>,
+  input: __S(1360, __c85, 0) as any as S.Codec<GetNeonAuthAllowLocalhostRequest>,
+  output: __S(1376, __c86, 0) as any as S.Codec<NeonAuthAllowLocalhostResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3923,8 +3930,8 @@ export const getNeonAuthEmailAndPasswordConfig: API.OperationMethod<
   GetNeonAuthEmailAndPasswordConfigError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Codec<GetNeonAuthEmailAndPasswordConfigRequest>,
-  output: __S(1392, __c87, 0) as any as S.Codec<NeonAuthEmailAndPasswordConfig>,
+  input: __S(1392, __c87, 0) as any as S.Codec<GetNeonAuthEmailAndPasswordConfigRequest>,
+  output: __S(1408, __c88, 0) as any as S.Codec<NeonAuthEmailAndPasswordConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3941,8 +3948,8 @@ export const getNeonAuthEmailProvider: API.OperationMethod<
   GetNeonAuthEmailProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Codec<GetNeonAuthEmailProviderRequest>,
-  output: __S(1424, __c89, 0) as any as S.Codec<GetNeonAuthEmailProviderResponse>,
+  input: __S(1424, __c89, 0) as any as S.Codec<GetNeonAuthEmailProviderRequest>,
+  output: __S(1440, __c90, 0) as any as S.Codec<GetNeonAuthEmailProviderResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3959,8 +3966,8 @@ export const getNeonAuthPhoneNumberPlugin: API.OperationMethod<
   GetNeonAuthPhoneNumberPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Codec<GetNeonAuthPhoneNumberPluginRequest>,
-  output: __S(1472, __c92, 0) as any as S.Codec<NeonAuthPhoneNumberConfig>,
+  input: __S(1472, __c92, 0) as any as S.Codec<GetNeonAuthPhoneNumberPluginRequest>,
+  output: __S(1488, __c93, 0) as any as S.Codec<NeonAuthPhoneNumberConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3977,8 +3984,8 @@ export const getNeonAuthPluginConfigs: API.OperationMethod<
   GetNeonAuthPluginConfigsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Codec<GetNeonAuthPluginConfigsRequest>,
-  output: __S(1496, __c93, 8) as any as S.Codec<NeonAuthPluginConfigs>,
+  input: __S(1504, __c94, 0) as any as S.Codec<GetNeonAuthPluginConfigsRequest>,
+  output: __S(1512, __c94, 8) as any as S.Codec<NeonAuthPluginConfigs>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3995,8 +4002,8 @@ export const getNeonAuthWebhookConfig: API.OperationMethod<
   GetNeonAuthWebhookConfigError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Codec<GetNeonAuthWebhookConfigRequest>,
-  output: __S(1584, __c99, 0) as any as S.Codec<NeonAuthWebhookConfig>,
+  input: __S(1584, __c99, 0) as any as S.Codec<GetNeonAuthWebhookConfigRequest>,
+  output: __S(1600, __c100, 0) as any as S.Codec<NeonAuthWebhookConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -4014,7 +4021,7 @@ export const getOrganization: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1616, __c101, 0) as any as S.Codec<GetOrganizationRequest>,
-  output: __S(1296, __c81, 0) as any as S.Codec<Organization>,
+  output: __S(1312, __c82, 0) as any as S.Codec<Organization>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -4974,7 +4981,7 @@ export const updateMaskingRules: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Codec<UpdateMaskingRulesRequest>,
-  output: __S(1328, __c83, 0) as any as S.Codec<MaskingRulesResponse>,
+  output: __S(1344, __c84, 0) as any as S.Codec<MaskingRulesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -4992,7 +4999,7 @@ export const updateNeonAuthAllowLocalhost: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Codec<UpdateNeonAuthAllowLocalhostRequest>,
-  output: __S(1360, __c85, 0) as any as S.Codec<NeonAuthAllowLocalhostResponse>,
+  output: __S(1376, __c86, 0) as any as S.Codec<NeonAuthAllowLocalhostResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5028,7 +5035,7 @@ export const updateNeonAuthEmailAndPasswordConfig: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Codec<UpdateNeonAuthEmailAndPasswordConfigRequest>,
-  output: __S(1392, __c87, 0) as any as S.Codec<NeonAuthEmailAndPasswordConfig>,
+  output: __S(1408, __c88, 0) as any as S.Codec<NeonAuthEmailAndPasswordConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5046,7 +5053,7 @@ export const updateNeonAuthEmailProvider: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(98, __c6, 2) as any as S.Codec<UpdateNeonAuthEmailProviderRequest>,
-  output: __S(1424, __c89, 0) as any as S.Schema<UpdateNeonAuthEmailProviderResponse>,
+  output: __S(1440, __c90, 0) as any as S.Schema<UpdateNeonAuthEmailProviderResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5064,7 +5071,7 @@ export const updateNeonAuthMagicLinkPlugin: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Codec<UpdateNeonAuthMagicLinkPluginRequest>,
-  output: __S(1504, __c94, 0) as any as S.Codec<NeonAuthMagicLinkConfig>,
+  output: __S(1520, __c95, 0) as any as S.Codec<NeonAuthMagicLinkConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5082,7 +5089,7 @@ export const updateNeonAuthOrganizationPlugin: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Codec<UpdateNeonAuthOrganizationPluginRequest>,
-  output: __S(1520, __c95, 0) as any as S.Codec<NeonAuthOrganizationConfig>,
+  output: __S(1536, __c96, 0) as any as S.Codec<NeonAuthOrganizationConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5100,7 +5107,7 @@ export const updateNeonAuthPhoneNumberPlugin: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Codec<UpdateNeonAuthPhoneNumberPluginRequest>,
-  output: __S(1472, __c92, 0) as any as S.Codec<NeonAuthPhoneNumberConfig>,
+  output: __S(1488, __c93, 0) as any as S.Codec<NeonAuthPhoneNumberConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5136,7 +5143,7 @@ export const updateNeonAuthWebhookConfig: API.OperationMethod<
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Codec<UpdateNeonAuthWebhookConfigRequest>,
-  output: __S(1584, __c99, 0) as any as S.Codec<NeonAuthWebhookConfig>,
+  output: __S(1600, __c100, 0) as any as S.Codec<NeonAuthWebhookConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -5412,11 +5419,11 @@ function __c6(j: number): any {
           ),
           sender_email: S.optional(S.String),
           sender_name: S.optional(S.String),
-          type: __S(1440, __c90, 0),
+          type: __S(1456, __c91, 0),
         }),
       ).annotate({ identifier: "StandardEmailServer" });
     case 1:
-      return S.suspend(() => S.Union([__S(96, __c6, 0), __S(1443, __c90, 3)]));
+      return S.suspend(() => S.Union([__S(96, __c6, 0), __S(1459, __c91, 3)]));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5552,7 +5559,7 @@ function __c12(j: number): any {
           branch_id: S.String.pipe(T.Label()),
           enabled: S.Boolean,
           webhook_url: S.optional(S.String),
-          enabled_events: S.optional(__S(1600, __c100, 0)),
+          enabled_events: S.optional(__S(1216, __c76, 0)),
           timeout_seconds: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -6912,6 +6919,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           branches: __S(1170, __c73, 2),
+          degraded_sources: S.optional(__S(1216, __c76, 0)),
           pagination: S.optional(__S(1184, __c74, 0)),
         }),
       ).annotate({ identifier: "GetConsumptionHistoryPerBranchV2Response" });
@@ -6965,6 +6973,12 @@ function __c75(j: number): any {
 function __c76(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6972,16 +6986,16 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "ProjectsWithIntegrationResponseProjectsItem" });
     case 1:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(1232, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(1217, __c76, 1),
+          projects: __S(1233, __c77, 1),
         }),
       ).annotate({ identifier: "ProjectsWithIntegrationResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7012,7 +7026,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "ConsumptionHistoryPerTimeframe" });
     case 2:
-      return S.Array(__S(1233, __c77, 1));
+      return S.Array(__S(1249, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7020,30 +7034,30 @@ function __c77(j: number): any {
           period_plan: S.String,
           period_start: S.String,
           period_end: S.optional(S.String),
-          consumption: __S(1234, __c77, 2),
+          consumption: __S(1250, __c78, 2),
         }),
       ).annotate({ identifier: "ConsumptionHistoryPerPeriod" });
     case 4:
-      return S.Array(__S(1235, __c77, 3));
+      return S.Array(__S(1251, __c78, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String,
-          periods: __S(1236, __c77, 4),
+          periods: __S(1252, __c78, 4),
         }),
       ).annotate({ identifier: "ConsumptionHistoryPerProject" });
     case 6:
-      return S.Array(__S(1237, __c77, 5));
+      return S.Array(__S(1253, __c78, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(1238, __c77, 6),
+          projects: __S(1254, __c78, 6),
           pagination: S.optional(__S(1184, __c74, 0)),
         }),
       ).annotate({ identifier: "GetConsumptionHistoryPerProjectResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7066,17 +7080,18 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "ConsumptionHistoryPerProjectV2" });
     case 2:
-      return S.Array(__S(1249, __c78, 1));
+      return S.Array(__S(1265, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(1250, __c78, 2),
+          projects: __S(1266, __c79, 2),
+          degraded_sources: S.optional(__S(1216, __c76, 0)),
           pagination: S.optional(__S(1184, __c74, 0)),
         }),
       ).annotate({ identifier: "GetConsumptionHistoryPerProjectV2Response" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7095,7 +7110,7 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          card: S.optional(__S(1265, __c79, 1)),
+          card: S.optional(__S(1281, __c80, 1)),
         }),
       ).annotate({ identifier: "PaymentSource" });
     case 3:
@@ -7109,14 +7124,14 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          version: S.optional(__S(1267, __c79, 3)),
+          version: S.optional(__S(1283, __c80, 3)),
         }),
       ).annotate({ identifier: "PlanDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
-          payment_source: __S(1266, __c79, 2),
+          payment_source: __S(1282, __c80, 2),
           subscription_type: S.String,
           payment_method: S.String,
           quota_reset_at_last: S.String,
@@ -7132,7 +7147,7 @@ function __c79(j: number): any {
           orb_portal_url: S.optional(S.String),
           tax_id: S.optional(S.String),
           tax_id_type: S.optional(S.String),
-          plan_details: S.optional(__S(1268, __c79, 4)),
+          plan_details: S.optional(__S(1284, __c80, 4)),
           spending_limit_cents: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "BillingAccount" });
@@ -7147,13 +7162,13 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "CurrentUserAuthAccount" });
     case 7:
-      return S.Array(__S(1270, __c79, 6));
+      return S.Array(__S(1286, __c80, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           active_seconds_limit: S.Number,
-          billing_account: S.optional(__S(1269, __c79, 5)),
-          auth_accounts: __S(1271, __c79, 7),
+          billing_account: S.optional(__S(1285, __c80, 5)),
+          auth_accounts: __S(1287, __c80, 7),
           email: S.String,
           id: S.String,
           image: S.String,
@@ -7169,23 +7184,23 @@ function __c79(j: number): any {
       ).annotate({ identifier: "CurrentUserInfoResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/users/me/organizations", code: 200 })),
       ).annotate({ identifier: "GetCurrentUserOrganizationsRequest" });
     case 1:
-      return S.Array(__S(1296, __c81, 0));
+      return S.Array(__S(1312, __c82, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(1281, __c80, 1),
+          organizations: __S(1297, __c81, 1),
         }),
       ).annotate({ identifier: "OrganizationsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7204,7 +7219,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7221,7 +7236,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "GetMaskingRulesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7231,7 +7246,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "MaskingRulesResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7248,7 +7263,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetNeonAuthAllowLocalhostRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7258,7 +7273,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "NeonAuthAllowLocalhostResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7275,7 +7290,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetNeonAuthEmailAndPasswordConfigRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7292,7 +7307,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "NeonAuthEmailAndPasswordConfig" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7309,15 +7324,15 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetNeonAuthEmailProviderRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(1444, __c90, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1460, __c91, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetNeonAuthEmailProviderResponse",
       });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.Literals(["standard"]);
@@ -7332,7 +7347,7 @@ function __c90(j: number): any {
           ),
           sender_email: S.String,
           sender_name: S.String,
-          type: __S(1440, __c90, 0),
+          type: __S(1456, __c91, 0),
         }),
       ).annotate({ identifier: "StandardEmailServerResponse" });
     case 2:
@@ -7342,14 +7357,14 @@ function __c90(j: number): any {
         S.Struct({
           sender_email: S.optional(S.String),
           sender_name: S.optional(S.String),
-          type: __S(1442, __c90, 2),
+          type: __S(1458, __c91, 2),
         }),
       ).annotate({ identifier: "SharedEmailServer" });
     case 4:
-      return S.suspend(() => S.Union([__S(1441, __c90, 1), __S(1443, __c90, 3)]));
+      return S.suspend(() => S.Union([__S(1457, __c91, 1), __S(1459, __c91, 3)]));
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7366,7 +7381,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetNeonAuthPhoneNumberPluginRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7377,7 +7392,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "NeonAuthPhoneNumberConfig" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7407,15 +7422,15 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "NeonAuthOAuthProviderResource" });
     case 3:
-      return S.Array(__S(1490, __c93, 2));
+      return S.Array(__S(1506, __c94, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           login_page: S.optional(S.String),
           consent_page: S.optional(S.String),
-          mcp: S.optional(__S(1489, __c93, 1)),
-          resources: S.optional(__S(1491, __c93, 3)),
+          mcp: S.optional(__S(1505, __c94, 1)),
+          resources: S.optional(__S(1507, __c94, 3)),
         }),
       ).annotate({ identifier: "NeonAuthOAuthProviderConfig" });
     case 5:
@@ -7435,7 +7450,7 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "NeonAuthOauthProvider" });
     case 6:
-      return S.Array(__S(1493, __c93, 5));
+      return S.Array(__S(1509, __c94, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -7445,20 +7460,20 @@ function __c93(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          organization: S.optional(__S(1520, __c95, 0)),
-          magic_link: S.optional(__S(1504, __c94, 0)),
-          phone_number: S.optional(__S(1472, __c92, 0)),
-          oauth_provider: S.optional(__S(1492, __c93, 4)),
-          email_provider: S.optional(__S(1444, __c90, 4)),
-          email_and_password: S.optional(__S(1392, __c87, 0)),
-          oauth_providers: S.optional(__S(1494, __c93, 6)),
+          organization: S.optional(__S(1536, __c96, 0)),
+          magic_link: S.optional(__S(1520, __c95, 0)),
+          phone_number: S.optional(__S(1488, __c93, 0)),
+          oauth_provider: S.optional(__S(1508, __c94, 4)),
+          email_provider: S.optional(__S(1460, __c91, 4)),
+          email_and_password: S.optional(__S(1408, __c88, 0)),
+          oauth_providers: S.optional(__S(1510, __c94, 6)),
           allow_localhost: S.optional(S.Boolean),
-          logs_export: S.optional(__S(1495, __c93, 7)),
+          logs_export: S.optional(__S(1511, __c94, 7)),
         }),
       ).annotate({ identifier: "NeonAuthPluginConfigs" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,7 +7485,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "NeonAuthMagicLinkConfig" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7484,7 +7499,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "NeonAuthOrganizationConfig" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7502,7 +7517,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "AcceptProjectTransferRequestRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -7510,7 +7525,7 @@ function __c97(j: number): any {
       });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7527,23 +7542,17 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetNeonAuthWebhookConfigRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           webhook_url: S.optional(S.String),
-          enabled_events: S.optional(__S(1600, __c100, 0)),
+          enabled_events: S.optional(__S(1216, __c76, 0)),
           timeout_seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NeonAuthWebhookConfig" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c101(j: number): any {
@@ -8496,7 +8505,7 @@ function __c146(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Record(S.String, __S(1600, __c100, 0));
+      return S.Record(S.String, __S(1216, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({

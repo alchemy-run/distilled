@@ -495,7 +495,6 @@ export interface ApproveAppRequest {
   bot_scopes?: string | undefined;
 }
 export interface ApproveAppResponse {
-  /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
 export interface ApproveInviteRequestRequest {
@@ -1495,7 +1494,7 @@ export interface ListOriginalConnectedChannelInfoResponse {
   response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
   channels: ListOriginalConnectedChannelInfoResponseChannelsList;
 }
-/** Only return skills in this category. */
+/** Only return skills in this built-in category. Cannot be combined with `custom_category_id`. */
 export type ListSlackbotSkillsRequestCategory =
   | "communication"
   | "customer_support"
@@ -1520,7 +1519,7 @@ export type ListSlackbotSkillsRequestSort = "name" | "usage_count" | "date_updat
 /** Sort direction; file ID breaks ties. */
 export type ListSlackbotSkillsRequestSortDir = "asc" | "desc";
 export interface ListSlackbotSkillsRequest {
-  /** Only return skills in this category. */
+  /** Only return skills in this built-in category. Cannot be combined with `custom_category_id`. */
   category?: ListSlackbotSkillsRequestCategory | (string & {}) | undefined;
   /** Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until next_cursor is empty. Changes during traversal may move results; pagination is not a snapshot. */
   cursor?: string | undefined;
@@ -1536,6 +1535,8 @@ export interface ListSlackbotSkillsRequest {
   sort?: ListSlackbotSkillsRequestSort | (string & {}) | undefined;
   /** Sort direction; file ID breaks ties. */
   sort_dir?: ListSlackbotSkillsRequestSortDir | (string & {}) | undefined;
+  /** Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`. */
+  custom_category_id?: string | undefined;
 }
 /** Enumerates the categories available for organizing AI skills. */
 export type ListSlackbotSkillsResponseSkillsItemCategory =
@@ -3046,7 +3047,7 @@ export const analyticsSlackbotTools: API.PaginatedOperationMethod<
 ) as any;
 
 export type ApproveAppError = SlackOpError;
-/** Approve an app for installation on a workspace. Required scopes -- user: `admin.apps:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_management_app_not_installed_on_org` -- The app management app must be installed on the org. - `app_not_eligible_for_auto_install` -- The app does not have the required scope to be eligible for auto-install rule creation. - `app_restricted_org_wide` -- The app is already restricted org wide. - `auto_install_rule_creation_failed` -- The app was approved successfully, but the auto-install AAA rule could not be created. Please create the rule manually. - `custom_integration_not_allowed_at_enterprise` -- Returned when the install request is for custom integration app. - `feature_not_enabled` -- Returned when the Admin APIs feature is not enabled for this team. - `invalid_request_id` -- The `request_id` passed is invalid. - `invalid_app_id` -- The `app_id` passed is invalid. - `org_resolution_required` -- The `team_id` is in an Enterprise org while `app_id` is certified. - `invalid_scopes` -- Some of the provided scopes do not exist. - `not_allowed_to_create_automation_rule` -- The actor does not have permission to create AAA automation rules. The app was approved but the auto-install rule was not created. - `not_an_admin` -- This method is only accessible by org owners and admins. - `request_already_resolved` -- The app request has already been resolved. - `request_id_or_app_id_is_required` -- Must include a `request_id` or `app_id`. - `request_id_required_for_custom_integrations` -- A `request_id` is required for custom integrations. - `team_not_found` -- Returned when team id is not found. - `too_many_ids_provided` -- Please provide only `app_id` OR `request_id`. - `too_many_teams_provided` -- Please provide only `team_id` OR `enterprise_id`. - `invalid_approved_acl` -- The `approved_acl` passed is invalid, or can't be applied to this request. The app was not approved. See https://docs.slack.dev/reference/methods/admin.apps.approve */
+/** Approve an app for installation on a workspace. Required scopes -- user: `admin.apps:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_management_app_not_installed_on_org` -- The app management app must be installed on the org. - `app_restricted_org_wide` -- The app is already restricted org wide. - `custom_integration_not_allowed_at_enterprise` -- Returned when the install request is for custom integration app. - `feature_not_enabled` -- Returned when the Admin APIs feature is not enabled for this team. - `invalid_request_id` -- The `request_id` passed is invalid. - `invalid_app_id` -- The `app_id` passed is invalid. - `org_resolution_required` -- The `team_id` is in an Enterprise org while `app_id` is certified. - `invalid_scopes` -- Some of the provided scopes do not exist. - `not_an_admin` -- This method is only accessible by org owners and admins. - `request_already_resolved` -- The app request has already been resolved. - `request_id_or_app_id_is_required` -- Must include a `request_id` or `app_id`. - `request_id_required_for_custom_integrations` -- A `request_id` is required for custom integrations. - `team_not_found` -- Returned when team id is not found. - `too_many_ids_provided` -- Please provide only `app_id` OR `request_id`. - `too_many_teams_provided` -- Please provide only `team_id` OR `enterprise_id`. - `invalid_approved_acl` -- The `approved_acl` passed is invalid, or can't be applied to this request. The app was not approved. See https://docs.slack.dev/reference/methods/admin.apps.approve */
 export const approveApp: API.OperationMethod<
   ApproveAppRequest,
   ApproveAppResponse,
@@ -3316,7 +3317,7 @@ export const conversationsKick: API.OperationMethod<
 }));
 
 export type ConvertToPrivateError = SlackOpError;
-/** Convert a public channel to a private channel. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The value passed for `channel` was invalid. - `channel_type_not_supported` -- The value passed for `channel` was a DM, MPDM, private, or the 'general' channel. - `could_not_convert_channel` -- This channel could not be converted to private. - `default_org_wide_channel` -- The default org-wide channel cannot be converted to private. - `external_channel_migrating` -- This external channel is migrating, so it can't be converted to private. - `feature_not_enabled` -- The provided token doesn't have access to this method. - `method_not_supported_for_channel_type` -- This type of conversation cannot be used with this method. - `name_taken` -- A private channel cannot be created with the given name. - `restricted_action` -- A workspace preference prevents the authenticated user from creating private channels. See https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate */
+/** Convert a public channel to a private channel. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- The value passed for `channel` was invalid. It is also returned when the channel belongs to a workspace other than the token's workspace and isn't shared with it. - `channel_type_not_supported` -- The value passed for `channel` was a DM, MPDM, private, or the 'general' channel. - `could_not_convert_channel` -- This channel could not be converted to private. - `default_org_wide_channel` -- The default org-wide channel cannot be converted to private. - `external_channel_migrating` -- This external channel is migrating, so it can't be converted to private. - `feature_not_enabled` -- The provided token doesn't have access to this method. - `method_not_supported_for_channel_type` -- This type of conversation cannot be used with this method. - `name_taken` -- A private channel cannot be created with the given name. - `restricted_action` -- A workspace preference prevents the authenticated user from creating private channels. - `conversion_already_started` -- The channel is already being converted, or members are being added to it. Try again shortly. - `target_team_not_on_org` -- The specified target_team is not part of the organization. See https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate */
 export const convertToPrivate: API.OperationMethod<
   ConvertToPrivateRequest,
   ConvertToPrivateResponse,
@@ -4233,7 +4234,7 @@ export const listOriginalConnectedChannelInfo: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSlackbotSkillsError = SlackOpError;
-/** Lists metadata for skills owned by the organization, including invite-only skills. Required scopes -- user: `admin.skills:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed or belongs to different filters, sorting, user, or organization. - `invalid_category` -- The category isn't one of the supported skill categories. - `restricted_action` -- The caller must be an org admin or owner with permission to manage skills. - `internal_error` -- A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor. See https://docs.slack.dev/reference/methods/admin.slackbot.skills.list */
+/** Lists metadata for skills owned by the organization, including invite-only skills. Required scopes -- user: `admin.skills:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed or belongs to different filters, sorting, user, or organization. - `invalid_category` -- The category isn't one of the supported skill categories. - `restricted_action` -- The caller must be an org admin or owner with permission to manage skills. - `internal_error` -- A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor. - `invalid_arguments` -- The arguments are invalid, for example both `category` and `custom_category_id` were sent. - `custom_category_not_found` -- The custom category doesn't exist in the caller's organization, or custom categories aren't enabled for the caller. - `feature_not_enabled` -- The Skills API isn't enabled for this organization or workspace. See https://docs.slack.dev/reference/methods/admin.slackbot.skills.list */
 export const listSlackbotSkills: API.PaginatedOperationMethod<
   ListSlackbotSkillsRequest,
   ListSlackbotSkillsResponse,
@@ -4832,7 +4833,7 @@ export const resumeUsersAccess: API.OperationMethod<
 }));
 
 export type SearchConversationError = SlackOpError;
-/** Search for public or private channels in an Enterprise organization. Required scopes -- user: `admin.conversations:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `connected_team_passed_in_is_not_top_level_team` -- One of the orgs provided in the external connected teams filter is not a top level team. Pass the connected org's top-level ID. - `external_team_not_connected_to_this_org` -- One of the teams provided in the external connected teams filter is not connected to the org. - `feature_not_enabled` -- The token provided doesn't have access to this method. - `invalid_auth` -- The token provided does not belong to an Enterprise organization, or a specified workspace wasn't part of this Enterprise. - `invalid_cursor` -- The provided cursor is not valid, often due to not urlencoding query parameters. - `invalid_search_channel_type` -- An invalid `search_channel_types` arg was passed. Make sure there are no spaces between your args and that each is one of the enumerated options listed above. - `invalid_sort` -- The provided `sort` argument wasn't valid. - `invalid_sort_dir` -- The provided `sort_dir` argument wasn't valid. - `not_allowed` -- The authenticated user does not have the permission to call this method. - `not_an_admin` -- The token provided is not associated with an Org Admin or Owner. - `not_an_enterprise` -- This endpoint can only be called by an Enterprise organization. - `team_not_found` -- One of the workspaces provided in the list wasn't found. - `target_team_not_on_org` -- The specified target_team is not part of the organization. See https://docs.slack.dev/reference/methods/admin.conversations.search */
+/** Search for public or private channels in an Enterprise organization. Required scopes -- user: `admin.conversations:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `connected_team_passed_in_is_not_top_level_team` -- One of the orgs provided in the external connected teams filter is not a top level team. Pass the connected org's top-level ID. - `external_team_not_connected_to_this_org` -- One of the teams provided in the external connected teams filter is not connected to the org. - `feature_not_enabled` -- The token provided doesn't have access to this method. - `invalid_auth` -- The token provided does not belong to an Enterprise organization, or a specified workspace wasn't part of this Enterprise. - `invalid_cursor` -- The provided cursor is not valid, often due to not urlencoding query parameters. - `invalid_search_channel_type` -- An invalid `search_channel_types` arg was passed. Make sure there are no spaces between your args and that each is one of the enumerated options listed above. - `invalid_sort` -- The provided `sort` argument wasn't valid. - `invalid_sort_dir` -- The provided `sort_dir` argument wasn't valid. - `not_allowed` -- The authenticated user does not have the permission to call this method. - `not_an_admin` -- The token provided is not associated with an Org Admin or Owner. - `not_an_enterprise` -- This endpoint can only be called by an Enterprise organization. - `team_not_found` -- One of the workspaces provided in the list wasn't found. - `target_team_not_on_org` -- The specified target_team is not part of the organization. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.conversations.search */
 export const searchConversation: API.PaginatedOperationMethod<
   SearchConversationRequest,
   SearchConversationResponse,
@@ -7493,6 +7494,7 @@ function __c116(j: number): any {
           auto_enabled_status: S.optional(S.String),
           sort: S.optional(S.String),
           sort_dir: S.optional(S.String),
+          custom_category_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/admin.slackbot.skills.list", code: 200 })),
       ).annotate({ identifier: "ListSlackbotSkillsRequest" });
     case 1:

@@ -3792,7 +3792,9 @@ export type HostingV1NodeJsBuildOptionsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type HostingV1NodeJsBuildOptionsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsBuildOptionsResourcePackageManager = "npm" | "yarn" | "pnpm" | "bun";
+/** JavaScript runtime that runs the application built by this build */
+export type HostingV1NodeJsBuildOptionsResourceRuntime = "node" | "bun";
 /** Source type for the build */
 export type HostingV1NodeJsBuildOptionsResourceSourceType = "archive" | "git";
 export interface HostingV1GitGitCommitAuthorResource {
@@ -3840,6 +3842,8 @@ export interface HostingV1NodeJsBuildOptionsResource {
   entry_file: string | null;
   /** Package manager */
   package_manager: HostingV1NodeJsBuildOptionsResourcePackageManager | null;
+  /** JavaScript runtime that runs the application built by this build */
+  runtime?: HostingV1NodeJsBuildOptionsResourceRuntime | null | undefined;
   /** Source type for the build */
   source_type: HostingV1NodeJsBuildOptionsResourceSourceType | null;
   /** Source options, varies based on sourceType */
@@ -3907,7 +3911,7 @@ export type HostingV1NodeJsBuildSettingsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type HostingV1NodeJsBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm" | "bun";
 /** The scripts configured in the package.json file */
 export type HostingV1NodeJsBuildSettingsResourceAvailableScriptsList = Array<string>;
 export interface HostingV1NodeJsBuildSettingsResource {
@@ -3955,7 +3959,13 @@ export type HostingV1NodeJsStoredBuildSettingsResourceAppType =
   | "nitro"
   | "other";
 /** Package manager used to install dependencies */
-export type HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "npm" | "yarn" | "pnpm";
+export type HostingV1NodeJsStoredBuildSettingsResourcePackageManager =
+  | "npm"
+  | "yarn"
+  | "pnpm"
+  | "bun";
+/** JavaScript runtime that runs the application, applied on the next build */
+export type HostingV1NodeJsStoredBuildSettingsResourceRuntime = "node" | "bun";
 export interface HostingV1NodeJsStoredBuildSettingsResource {
   /** Node.js major version used to build and run the application */
   node_version: number;
@@ -3971,6 +3981,8 @@ export interface HostingV1NodeJsStoredBuildSettingsResource {
   entry_file: string | null;
   /** Package manager used to install dependencies */
   package_manager: HostingV1NodeJsStoredBuildSettingsResourcePackageManager | null;
+  /** JavaScript runtime that runs the application, applied on the next build */
+  runtime?: HostingV1NodeJsStoredBuildSettingsResourceRuntime | null | undefined;
 }
 export type GetHostingNodeJsRuntimeLogsV1RequestPeriod = "1h" | "1d" | "1w" | "1m";
 export type GetHostingNodeJsRuntimeLogsV1RequestLevelsItem =
@@ -4818,31 +4830,66 @@ export interface GetVPSFirewallDetailsV1Request {
   /** Firewall ID */
   firewallId: number;
 }
-export interface GetVPSMetricsV1Request {
+export type GetVPSMetricsV2RequestPeriod = "daily" | "weekly" | "monthly" | "6months";
+export interface GetVPSMetricsV2Request {
   /** Virtual Machine ID */
   virtualMachineId: number;
-  date_from: string;
-  date_to: string;
+  /** Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d) */
+  period: GetVPSMetricsV2RequestPeriod | (string & {});
 }
-export interface VPSV1MetricsMetricsResource {
-  /** Measurement unit */
-  unit?: string | undefined;
-  /** Object, containing UNIX timestamps as a key and measurement as a value. */
-  usage?: unknown | undefined;
+/** CPU usage in percentage, 0 - 100% */
+export interface VPSV2MetricsUsageMetricsResourcePointsItemCpuUsage {
+  avg?: number | null | undefined;
+  min?: number | null | undefined;
+  max?: number | null | undefined;
 }
-export interface VPSV1MetricsMetricsCollection {
+/** Throttled CPU usage in percentage, 0 - 100% */
+export type VPSV2MetricsUsageMetricsResourcePointsItemCpuUsageThrottled =
+  VPSV2MetricsUsageMetricsResourcePointsItemCpuUsage;
+/** Memory usage in bytes */
+export interface VPSV2MetricsUsageMetricsResourcePointsItemMemory {
+  used_avg?: number | null | undefined;
+  used_max?: number | null | undefined;
+  total?: number | null | undefined;
+}
+/** Disk usage in bytes */
+export interface VPSV2MetricsUsageMetricsResourcePointsItemDisk {
+  used_avg?: number | null | undefined;
+  used_max?: number | null | undefined;
+}
+/** Network bandwidth in bytes */
+export interface VPSV2MetricsUsageMetricsResourcePointsItemBandwidth {
+  in?: number | null | undefined;
+  out?: number | null | undefined;
+  total?: number | null | undefined;
+}
+export interface VPSV2MetricsUsageMetricsResourcePointsItem {
+  timestamp?: number | null | undefined;
   /** CPU usage in percentage, 0 - 100% */
-  cpu_usage?: VPSV1MetricsMetricsResource | null | undefined;
-  /** RAM usage in bytes */
-  ram_usage?: VPSV1MetricsMetricsResource | null | undefined;
-  /** Disk space usage in bytes */
-  disk_space?: VPSV1MetricsMetricsResource | null | undefined;
-  /** Outgoing traffic in bytes */
-  outgoing_traffic?: VPSV1MetricsMetricsResource | null | undefined;
-  /** Incoming traffic in bytes */
-  incoming_traffic?: VPSV1MetricsMetricsResource | null | undefined;
-  /** Uptime in milliseconds */
-  uptime?: VPSV1MetricsMetricsResource | null | undefined;
+  cpu_usage?: VPSV2MetricsUsageMetricsResourcePointsItemCpuUsage | null | undefined;
+  /** Throttled CPU usage in percentage, 0 - 100% */
+  cpu_usage_throttled?: VPSV2MetricsUsageMetricsResourcePointsItemCpuUsage | null | undefined;
+  /** Memory usage in bytes */
+  memory?: VPSV2MetricsUsageMetricsResourcePointsItemMemory | null | undefined;
+  /** Disk usage in bytes */
+  disk?: VPSV2MetricsUsageMetricsResourcePointsItemDisk | null | undefined;
+  /** Network bandwidth in bytes */
+  bandwidth?: VPSV2MetricsUsageMetricsResourcePointsItemBandwidth | null | undefined;
+  /** Uptime in seconds */
+  uptime?: number | null | undefined;
+  /** CPU limit in percentage, 0 - 100% */
+  cpu_limit?: number | null | undefined;
+}
+/** Time-series data points */
+export type VPSV2MetricsUsageMetricsResourcePointsList =
+  Array<VPSV2MetricsUsageMetricsResourcePointsItem>;
+export interface VPSV2MetricsUsageMetricsResource {
+  /** Trailing time range */
+  period?: string | undefined;
+  /** Time between data points */
+  resolution?: string | undefined;
+  /** Time-series data points */
+  points?: VPSV2MetricsUsageMetricsResourcePointsList | undefined;
 }
 export interface GetVPSScanMetricsV1Request {
   /** Virtual Machine ID */
@@ -8183,7 +8230,9 @@ export type StartHostingNodeJsBuildV1RequestAppType =
   | "nitro"
   | "other";
 /** Package manager */
-export type StartHostingNodeJsBuildV1RequestPackageManager = "npm" | "yarn" | "pnpm";
+export type StartHostingNodeJsBuildV1RequestPackageManager = "npm" | "yarn" | "pnpm" | "bun";
+/** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). */
+export type StartHostingNodeJsBuildV1RequestRuntime = "node" | "bun";
 /** Where the files come from: `archive` (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). */
 export type StartHostingNodeJsBuildV1RequestSourceType = "archive" | "git";
 /** Source-specific options. For `archive` send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. */
@@ -8223,6 +8272,8 @@ export interface StartHostingNodeJsBuildV1Request {
     | (string & {})
     | null
     | undefined;
+  /** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). */
+  runtime?: StartHostingNodeJsBuildV1RequestRuntime | (string & {}) | null | undefined;
   /** Where the files come from: `archive` (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). */
   source_type: StartHostingNodeJsBuildV1RequestSourceType | (string & {});
   /** Source-specific options. For `archive` send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. */
@@ -8746,7 +8797,13 @@ export type UpdateHostingNodeJsBuildSettingsV1RequestAppType =
   | "nitro"
   | "other";
 /** Package manager used to install dependencies */
-export type UpdateHostingNodeJsBuildSettingsV1RequestPackageManager = "npm" | "yarn" | "pnpm";
+export type UpdateHostingNodeJsBuildSettingsV1RequestPackageManager =
+  | "npm"
+  | "yarn"
+  | "pnpm"
+  | "bun";
+/** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). */
+export type UpdateHostingNodeJsBuildSettingsV1RequestRuntime = "node" | "bun";
 export interface UpdateHostingNodeJsBuildSettingsV1Request {
   username: string;
   /** Domain name */
@@ -8769,6 +8826,8 @@ export interface UpdateHostingNodeJsBuildSettingsV1Request {
     | (string & {})
     | null
     | undefined;
+  /** JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). */
+  runtime?: UpdateHostingNodeJsBuildSettingsV1RequestRuntime | (string & {}) | null | undefined;
 }
 /** PHP extensions to enable. */
 export type UpdateHostingPHPExtensionsV1RequestEnableList = Array<string>;
@@ -13549,22 +13608,22 @@ export const getVPSFirewallDetailsV1: API.OperationMethod<
   span: "GetVPSFirewallDetailsV1",
 }));
 
-export type GetVPSMetricsV1Error = UnprocessableEntity | HostingerOpError;
-/** Get metrics Retrieve historical metrics for a specified virtual machine. It includes the following metrics: - CPU usage - Memory usage - Disk usage - Network usage - Uptime Use this endpoint to monitor VPS performance and resource utilization over time. */
-export const getVPSMetricsV1: API.OperationMethod<
-  GetVPSMetricsV1Request,
-  VPSV1MetricsMetricsCollection,
-  GetVPSMetricsV1Error,
+export type GetVPSMetricsV2Error = UnprocessableEntity | HostingerOpError;
+/** Get metrics Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period. It includes the following metrics: - CPU usage, including throttling - Memory usage - Disk usage - Bandwidth - Uptime - CPU limit Use this endpoint to monitor VPS performance and resource utilization over time. */
+export const getVPSMetricsV2: API.OperationMethod<
+  GetVPSMetricsV2Request,
+  VPSV2MetricsUsageMetricsResource,
+  GetVPSMetricsV2Error,
   HostingerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetVPSMetricsV1Request>,
-  output: __S(5602, __c175, 2) as any as S.Schema<VPSV1MetricsMetricsCollection>,
+  input: __S(5600, __c175, 0) as any as S.Schema<GetVPSMetricsV2Request>,
+  output: __S(5607, __c175, 7) as any as S.Schema<VPSV2MetricsUsageMetricsResource>,
   errors: [UnprocessableEntity],
   serviceErrors: HostingerServiceErrors,
   protocol: HostingerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetVPSMetricsV1",
+  span: "GetVPSMetricsV2",
 }));
 
 export type GetVPSScanMetricsV1Error = UnprocessableEntity | HostingerOpError;
@@ -20166,6 +20225,7 @@ function __c131(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.NullOr(S.String),
           package_manager: S.NullOr(S.String),
+          runtime: S.optional(S.NullOr(S.String)),
           source_type: S.NullOr(S.String),
           source_options: S.NullOr(__S(4194, __c131, 2)),
         }),
@@ -20275,6 +20335,7 @@ function __c136(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.NullOr(S.String),
           package_manager: S.NullOr(S.String),
+          runtime: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HostingV1NodeJsStoredBuildSettingsResource" });
   }
@@ -21368,34 +21429,69 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           virtualMachineId: S.Number.pipe(T.Label()),
-          date_from: S.String.pipe(T.Query()),
-          date_to: S.String.pipe(T.Query()),
+          period: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/vps/v1/virtual-machines/{virtualMachineId}/metrics",
+            uri: "/api/vps/v2/virtual-machines/{virtualMachineId}/metrics",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetVPSMetricsV1Request" });
+      ).annotate({ identifier: "GetVPSMetricsV2Request" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(S.String),
-          usage: S.optional(S.Unknown),
+          avg: S.optional(S.NullOr(S.Number)),
+          min: S.optional(S.NullOr(S.Number)),
+          max: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "VPSV1MetricsMetricsResource" });
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResourcePointsItemCpuUsage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cpu_usage: S.optional(S.NullOr(__S(5601, __c175, 1))),
-          ram_usage: S.optional(S.NullOr(__S(5601, __c175, 1))),
-          disk_space: S.optional(S.NullOr(__S(5601, __c175, 1))),
-          outgoing_traffic: S.optional(S.NullOr(__S(5601, __c175, 1))),
-          incoming_traffic: S.optional(S.NullOr(__S(5601, __c175, 1))),
-          uptime: S.optional(S.NullOr(__S(5601, __c175, 1))),
+          used_avg: S.optional(S.NullOr(S.Number)),
+          used_max: S.optional(S.NullOr(S.Number)),
+          total: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "VPSV1MetricsMetricsCollection" });
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResourcePointsItemMemory" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          used_avg: S.optional(S.NullOr(S.Number)),
+          used_max: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResourcePointsItemDisk" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          in: S.optional(S.NullOr(S.Number)),
+          out: S.optional(S.NullOr(S.Number)),
+          total: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResourcePointsItemBandwidth" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.optional(S.NullOr(S.Number)),
+          cpu_usage: S.optional(S.NullOr(__S(5601, __c175, 1))),
+          cpu_usage_throttled: S.optional(S.NullOr(__S(5601, __c175, 1))),
+          memory: S.optional(S.NullOr(__S(5602, __c175, 2))),
+          disk: S.optional(S.NullOr(__S(5603, __c175, 3))),
+          bandwidth: S.optional(S.NullOr(__S(5604, __c175, 4))),
+          uptime: S.optional(S.NullOr(S.Number)),
+          cpu_limit: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResourcePointsItem" });
+    case 6:
+      return S.Array(__S(5605, __c175, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          period: S.optional(S.String),
+          resolution: S.optional(S.String),
+          points: S.optional(__S(5606, __c175, 6)),
+        }),
+      ).annotate({ identifier: "VPSV2MetricsUsageMetricsResource" });
   }
 }
 function __c176(j: number): any {
@@ -25858,6 +25954,7 @@ function __c355(j: number): any {
           build_script: S.NullOr(S.String),
           entry_file: S.optional(S.NullOr(S.String)),
           package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
           source_type: S.String,
           source_options: S.NullOr(__S(11360, __c355, 0)),
         }).pipe(
@@ -26672,6 +26769,7 @@ function __c395(j: number): any {
           build_script: S.optional(S.NullOr(S.String)),
           entry_file: S.optional(S.NullOr(S.String)),
           package_manager: S.optional(S.NullOr(S.String)),
+          runtime: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PUT",

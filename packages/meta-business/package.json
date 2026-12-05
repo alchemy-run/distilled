@@ -58,6 +58,12 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Upload": {
+      "types": "./lib/upload.d.ts",
+      "bun": "./src/upload.ts",
+      "worker": "./src/upload.ts",
+      "default": "./lib/upload.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -75,7 +81,8 @@
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-meta-business"
   },
   "dependencies": {
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/upload": "workspace:*"
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
@@ -85,7 +92,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-11-30",
+    "generatedAt": "2026-12-04",
     "specUpdatedAt": "2026-11-30"
   }
 }

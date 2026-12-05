@@ -1,0 +1,45 @@
+{
+  "description": "Add undocumented wire fields observed live on 2026-12-04 across SDK usage endpoints under ResponseValidation.strict: `releasedSince` (nullable epoch ms) on SdkUsageCoveragePage and SdkUsageLookupPage, and `releaseCreatedAt` (nullable epoch ms) on SdkUsageCoveragePageItemsItem, SdkUsageLookupPageItemsItem, and SdkUsagePluginPage.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#SdkUsageCoveragePage/members/releasedSince",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#SdkUsageCoveragePageItemsItem/members/releaseCreatedAt",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#SdkUsageLookupPage/members/releasedSince",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#SdkUsageLookupPageItemsItem/members/releaseCreatedAt",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.clawhub.api#SdkUsagePluginPage/members/releaseCreatedAt",
+      "value": {
+        "target": "smithy.api#Double",
+        "traits": { "com.distilled.openapi#nullable": {} }
+      }
+    }
+  ]
+}

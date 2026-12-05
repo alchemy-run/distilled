@@ -126,7 +126,10 @@ export class EnvironmentDefinitionNotFound
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
-    [{ body: { "/error/code": "EnvironmentDefinitionNotFound" } }],
+    [
+      { body: { "/error/code": "EnvironmentDefinitionNotFound" } },
+      { body: { "/error/details/0/code": "EnvironmentDefinitionNotFound" } },
+    ],
   ) {}
 
 /** Dev Center data plane: the deployment environment does not exist. Azure error code: `EnvironmentNotFound` / */
@@ -162,7 +165,10 @@ export class InvalidPoolName
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
-    [{ body: { "/error/code": "InvalidPoolName" } }],
+    [
+      { body: { "/error/code": "InvalidPoolName" } },
+      { body: { "/error/details/0/code": "InvalidPoolName" } },
+    ],
   ) {}
 
 /** The project has no long-running operation with that id (HTTP 404 RFC 9110 problem details with no error code). */

@@ -89,4 +89,4 @@ console.log(
 // One model: its patches sit at the root of patches/. boxd names its RPCs
 // verb first already (`CreateVm`); the `Fs*` family (`FsList`, `FsStat`)
 // keeps its prefix, as the official SDKs' `fs.list` does.
-await finalizeConvert({ root: ROOT, patchesFor: () => "", operationNaming: "as-is" });
+await finalizeConvert({ root: ROOT, operationNaming: "as-is" });

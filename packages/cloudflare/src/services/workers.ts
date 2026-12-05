@@ -652,6 +652,7 @@ export class WorkerNotFound
 
 export type AddObservabilityIssueRequestIssueIdsList = Array<string>;
 export interface AddObservabilityIssueRequest {
+  /** Identifier. */
   accountId: string;
   groupId: string;
   issueIds: AddObservabilityIssueRequestIssueIdsList;
@@ -816,6 +817,7 @@ export interface ObservabilityDestinationsCreateRequestConfiguration {
   url: string;
 }
 export interface CreateObservabilityDestinationRequest {
+  /** Identifier. */
   accountId: string;
   configuration: ObservabilityDestinationsCreateRequestConfiguration;
   enabled: boolean;
@@ -904,6 +906,7 @@ export interface ObservabilityIssueAutomationResponse {
   automation: ObservabilityIssueAutomation;
 }
 export interface CreateObservabilityIssuesAutomationRequest {
+  /** Identifier. */
   accountId: string;
   policyId: string;
   afterInactivitySeconds?: number | undefined;
@@ -1159,6 +1162,7 @@ export interface ObservabilityQueriesCreateRequestParameters {
   orderBy?: ObservabilityQueriesCreateRequestParametersOrderBy | undefined;
 }
 export interface CreateObservabilityQueryRequest {
+  /** Identifier. */
   accountId: string;
   description: string;
   /** Query name */
@@ -1731,6 +1735,7 @@ export type ObservabilitySharedQueriesCreateRequestView =
   | "requests"
   | "agents";
 export interface CreateObservabilitySharedQueryRequest {
+  /** Identifier. */
   accountId: string;
   /** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). */
   queryId: string;
@@ -4055,6 +4060,7 @@ export interface DeleteDomainRequest {
 }
 export interface DeleteDomainResponse {}
 export interface DeleteObservabilityDestinationRequest {
+  /** Identifier. */
   accountId: string;
   slug: string;
 }
@@ -4091,6 +4097,7 @@ export interface DeleteObservabilityIssueAutomationRequest {
   automationId: string;
 }
 export interface DeleteObservabilityIssuesAutomationRequest {
+  /** Identifier. */
   accountId: string;
   automationId: string;
 }
@@ -4228,6 +4235,7 @@ export interface GetDomainResponse {
   zoneName: string;
 }
 export interface GetObservabilityAgentsTraceRequest {
+  /** Identifier. */
   accountId: string;
   /** Trace ID: 32 hexadecimal characters, matched case-insensitively. */
   traceId: string;
@@ -4290,6 +4298,7 @@ export interface GetObservabilityAgentsTraceResponse {
   errors?: GetObservabilityAgentsTraceResponseErrorsList | null | undefined;
 }
 export interface GetObservabilityIssueRequest {
+  /** Identifier. */
   accountId: string;
   issueId: string;
 }
@@ -4354,6 +4363,7 @@ export interface GetObservabilityIssueAutomationRequest {
   automationId: string;
 }
 export interface GetObservabilityIssuesAutomationRequest {
+  /** Identifier. */
   accountId: string;
   automationId: string;
 }
@@ -4384,6 +4394,7 @@ export interface GetObservabilityIssuesAutomationResponse {
 }
 export type ObservabilitySharedQueriesGetRequestView = "events" | "invocations" | "calculations";
 export interface GetObservabilitySharedQueryRequest {
+  /** Identifier. */
   accountId: string;
   /** Specify the ID of the shared query. */
   id: string;
@@ -6664,6 +6675,7 @@ export type ObservabilityTelemetryKeysRequestKeyNeedle =
 export type ObservabilityTelemetryKeysRequestNeedle =
   ObservabilitySharedQueriesCreateRequestParametersNeedle;
 export interface KeysObservabilityTelemetryRequest {
+  /** Identifier. */
   accountId: string;
   /** Leave this empty to use the default datasets */
   datasets?: ObservabilityTelemetryKeysRequestDatasetsList | undefined;
@@ -6737,6 +6749,7 @@ export interface ListDomainsResponse {
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListObservabilityAgentsTracesRequest {
+  /** Identifier. */
   accountId: string;
   /** Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent. */
   agent?: string | undefined;
@@ -6809,6 +6822,7 @@ export type ListObservabilityAgentsTracesResponse = ListObservabilityAgentsTrace
 export type ObservabilityDestinationsListRequestOrder = "asc" | "desc";
 export type ObservabilityDestinationsListRequestOrderBy = "created" | "updated";
 export interface ListObservabilityDestinationsRequest {
+  /** Identifier. */
   accountId: string;
   order?: ObservabilityDestinationsListRequestOrder | (string & {}) | undefined;
   orderBy?: ObservabilityDestinationsListRequestOrderBy | (string & {}) | undefined;
@@ -6874,6 +6888,7 @@ export type ListObservabilityIssuesRequestOrderBy =
   | "updated";
 export type ListObservabilityIssuesRequestStatus = "active" | "resolved" | "ignored";
 export interface ListObservabilityIssuesRequest {
+  /** Identifier. */
   accountId: string;
   order?: ListObservabilityIssuesRequestOrder | (string & {}) | undefined;
   orderBy?: ListObservabilityIssuesRequestOrderBy | (string & {}) | undefined;
@@ -6938,6 +6953,7 @@ export interface ListObservabilityIssuesResultItem {
 export type ListObservabilityIssuesResultList = Array<ListObservabilityIssuesResultItem>;
 export type ListObservabilityIssuesResponse = ListObservabilityIssuesResultList;
 export interface ListObservabilityIssuesAutomationsRequest {
+  /** Identifier. */
   accountId: string;
   service?: string | undefined;
 }
@@ -6971,6 +6987,7 @@ export interface ListObservabilityIssuesAutomationsResponse {
 export type ObservabilityQueriesListRequestOrder = "asc" | "desc";
 export type ObservabilityQueriesListRequestOrderBy = "created" | "updated";
 export interface ListObservabilityQueriesRequest {
+  /** Identifier. */
   accountId: string;
   order?: ObservabilityQueriesListRequestOrder | (string & {}) | undefined;
   orderBy?: ObservabilityQueriesListRequestOrderBy | (string & {}) | undefined;
@@ -7726,6 +7743,7 @@ export interface ListScriptVersionsResponse {
   items?: ScriptsVersionsListResponseItemsList | null | undefined;
 }
 export interface LiveTailHeartbeatObservabilityTelemetryRequest {
+  /** Identifier. */
   accountId: string;
   scriptId?: string | undefined;
 }
@@ -7894,6 +7912,7 @@ export type ObservabilityTelemetryLiveTailRequestFiltersItem =
 export type ObservabilityTelemetryLiveTailRequestFiltersList =
   Array<ObservabilityTelemetryLiveTailRequestFiltersItem>;
 export interface LiveTailObservabilityTelemetryRequest {
+  /** Identifier. */
   accountId: string;
   /** Set a flag to describe how to combine the filters on the query. */
   filterCombination?:
@@ -7910,6 +7929,7 @@ export interface LiveTailObservabilityTelemetryResponse {
   wsUrl: string;
 }
 export interface NotifyObservabilityIssueRequest {
+  /** Identifier. */
   accountId: string;
   issueId: string;
   policyId?: string | undefined;
@@ -7943,6 +7963,7 @@ export interface NotifyObservabilityIssueResponse {
   run: NotifyObservabilityIssueResponseRun;
 }
 export interface ObservabilityAgentsTracesEventsRequest {
+  /** Identifier. */
   accountId: string;
   /** Trace ID: 32 hexadecimal characters, matched case-insensitively. */
   traceId: string;
@@ -8182,6 +8203,7 @@ export type ObservabilityAgentsTracesEventsResultList =
 export type ObservabilityAgentsTracesEventsResponse = ObservabilityAgentsTracesEventsResultList;
 export type ObservabilityIssuesGroupRequestIssueIdsList = Array<string>;
 export interface ObservabilityIssuesGroupRequest {
+  /** Identifier. */
   accountId: string;
   issueIds: ObservabilityIssuesGroupRequestIssueIdsList;
   title: string;
@@ -8207,6 +8229,7 @@ export interface ObservabilityIssuesGroupResponse {
   type?: string | null | undefined;
 }
 export interface ObservabilityIssuesOccurrencesRequest {
+  /** Identifier. */
   accountId: string;
   /** Issue ID returned by the issues API. */
   issueId: string;
@@ -8313,6 +8336,7 @@ export type ObservabilityIssuesOccurrencesResultList =
   Array<ObservabilityIssuesOccurrencesResultItem>;
 export type ObservabilityIssuesOccurrencesResponse = ObservabilityIssuesOccurrencesResultList;
 export interface ObservabilityIssuesSummaryRequest {
+  /** Identifier. */
   accountId: string;
   service?: string | undefined;
 }
@@ -8324,6 +8348,7 @@ export interface ObservabilityIssuesSummaryResponse {
   resolvedIssues: number;
 }
 export interface ObservabilityIssuesUngroupRequest {
+  /** Identifier. */
   accountId: string;
   groupId: string;
 }
@@ -8342,6 +8367,7 @@ export interface ObservabilityDestinationsUpdateRequestConfiguration {
   replaceHeaders?: boolean | undefined;
 }
 export interface PatchObservabilityDestinationRequest {
+  /** Identifier. */
   accountId: string;
   slug: string;
   enabled: boolean;
@@ -11836,6 +11862,7 @@ export type ObservabilityTelemetryQueryRequestView =
   | "requests"
   | "agents";
 export interface QueryObservabilityTelemetryRequest {
+  /** Identifier. */
   accountId: string;
   /** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). */
   queryId: string;
@@ -12891,6 +12918,7 @@ export interface QueryObservabilityTelemetryResponse {
   traces?: ObservabilityTelemetryQueryResponseTracesList | null | undefined;
 }
 export interface RemoveObservabilityIssueRequest {
+  /** Identifier. */
   accountId: string;
   groupId: string;
   issueId: string;
@@ -12950,6 +12978,7 @@ export type ScriptsSearchResultList = Array<ScriptsSearchResultItem>;
 export type SearchScriptResponse = ScriptsSearchResultList;
 export type UpdateObservabilityIssueRequestStatus = "active" | "resolved" | "ignored";
 export interface UpdateObservabilityIssueRequest {
+  /** Identifier. */
   accountId: string;
   issueId: string;
   status?: UpdateObservabilityIssueRequestStatus | (string & {}) | undefined;
@@ -12992,6 +13021,7 @@ export interface UpdateObservabilityIssueAutomationRequest {
   afterInactivitySeconds?: number | undefined;
 }
 export interface UpdateObservabilityIssuesAutomationRequest {
+  /** Identifier. */
   accountId: string;
   automationId: string;
   policyId: string;
@@ -13227,6 +13257,7 @@ export type ObservabilityTelemetryValuesRequestFiltersList =
 export type ObservabilityTelemetryValuesRequestNeedle =
   ObservabilitySharedQueriesCreateRequestParametersNeedle;
 export interface ValuesObservabilityTelemetryRequest {
+  /** Identifier. */
   accountId: string;
   /** Leave this empty to use the default datasets */
   datasets: ObservabilityTelemetryValuesRequestDatasetsList;

@@ -2021,7 +2021,14 @@ export type PullRequestReviewCommentCopilotCodeReviewSeverity = "low" | "medium"
 export type PullRequestReviewCommentCopilotCodeReviewSourcesItemKind =
   | "SKILL"
   | "MCP"
-  | "CUSTOM_INSTRUCTIONS";
+  | "CUSTOM_INSTRUCTIONS"
+  | "CUSTOM_AGENT";
+/** Where the custom agent comes from, if known. */
+export type PullRequestReviewCommentCopilotCodeReviewSourcesItemScope =
+  | "REPOSITORY"
+  | "ORGANIZATION"
+  | "ENTERPRISE"
+  | "PLUGIN";
 export interface PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   /** The kind of contributing source. */
   kind: PullRequestReviewCommentCopilotCodeReviewSourcesItemKind;
@@ -2029,6 +2036,12 @@ export interface PullRequestReviewCommentCopilotCodeReviewSourcesItem {
   name: string;
   /** The validated repository-relative source path, if available. Commit OIDs are not exposed. */
   path?: string | undefined;
+  /** The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers. */
+  contributor_id?: string | undefined;
+  /** Where the custom agent comes from, if known. */
+  scope?: PullRequestReviewCommentCopilotCodeReviewSourcesItemScope | undefined;
+  /** The display name of the plugin that supplied the custom agent, if known. */
+  plugin_name?: string | undefined;
 }
 /** Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events. */
 export type PullRequestReviewCommentCopilotCodeReviewSourcesList =

@@ -17,6 +17,7 @@
  * there with `ConfigError` (`AGENTS.md` rule 18). Signing in happens on a
  * call, and a failed sign-in fails that call with {@link TokenRequestFailed}.
  */
+import { fromBase64Url } from "@distilled.cloud/core/base64";
 import type { Checked } from "@distilled.cloud/core/config";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -24,14 +25,12 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Base64Url from "effect/encoding/Base64Url";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Result from "effect/Result";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** The entryway of accounts hosted by Bluesky; it answers `createSession` for them. */
@@ -110,9 +109,9 @@ const parseJson = /*@__PURE__*/ Option.liftThrowable((text: string): unknown => 
 const expiresAt = (jwt: string): number | undefined => {
   const payload = jwt.split(".")[1];
   if (payload === undefined) return undefined;
-  const text = Base64Url.decodeString(payload);
-  if (Result.isFailure(text)) return undefined;
-  const claims = Option.getOrUndefined(parseJson(text.success));
+  const bytes = fromBase64Url(payload);
+  if (bytes === undefined) return undefined;
+  const claims = Option.getOrUndefined(parseJson(new TextDecoder().decode(bytes)));
   const exp = (claims as { exp?: unknown } | null | undefined)?.exp;
   return typeof exp === "number" ? exp * 1000 : undefined;
 };

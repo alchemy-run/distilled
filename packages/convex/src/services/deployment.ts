@@ -153,6 +153,16 @@ export class OperationNotPermitted
     [{ body: { "/code": "OperationNotPermitted" } }],
   ) {}
 
+export class RequiredEnvironmentVariable
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RequiredEnvironmentVariable>()("RequiredEnvironmentVariable", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/code": "RequiredEnvironmentVariable" } }],
+  ) {}
+
 export class StreamingExportNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<StreamingExportNotEnabled>()("StreamingExportNotEnabled", {
@@ -949,7 +959,7 @@ export interface UpdateLogStreamArgsCase5 {
 }
 export type UpdateLogStreamArgsCase6LogStreamType = "s3Export";
 export interface UpdateLogStreamArgsCase6 {
-  /** ARN of the IAM role Convex assumes to write. The role must be named `ConvexIntegrations-<roleExternalId>`, with path `/convex/`. Set it to finish a pending export, or to switch to a role in another account. */
+  /** ARN of the IAM role Convex assumes to write. The role must be named `ConvexIntegrations-<roleExternalId>`, with path `/convex/`. Set it to finish a pending export, or to switch to a role in another account. Send it, even unchanged, to check the role again right away. */
   roleArn?: string | null | undefined;
   selection?: Selection | null | undefined;
   logStreamType: UpdateLogStreamArgsCase6LogStreamType;
@@ -1434,6 +1444,7 @@ export const updateCanonicalUrl: API.OperationMethod<
 
 export type UpdateEnvironmentVariablesError =
   | AuthConfigMissingEnvironmentVariable
+  | RequiredEnvironmentVariable
   | EnvironmentVariableNameInvalid
   | MalformedAccessToken
   | BadDeployKey
@@ -1450,6 +1461,7 @@ export const updateEnvironmentVariables: API.OperationMethod<
   output: __S(40, __c5, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
   errors: [
     AuthConfigMissingEnvironmentVariable,
+    RequiredEnvironmentVariable,
     EnvironmentVariableNameInvalid,
     MalformedAccessToken,
     BadDeployKey,

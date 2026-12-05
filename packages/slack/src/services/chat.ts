@@ -220,31 +220,31 @@ export interface PostMessageRequest {
   /** This field represents the timestamp of the draft's last update at the time this API is called. If the current message is a draft, this field can be provided to ensure synchronization with the server. */
   current_draft_last_updated_ts?: string | undefined;
   /** Emoji to use as the icon for this message. Overrides `icon_url`. */
-  icon_emoji?: string | null | undefined;
+  icon_emoji?: string | undefined;
   /** URL to an image to use as the icon for this message. */
-  icon_url?: string | null | undefined;
+  icon_url?: string | undefined;
   /** Find and link user groups. No longer supports linking individual users; use syntax shown in [Mentioning Users](/messaging/formatting-message-text#mentioning-users) instead. */
   link_names?: boolean | undefined;
   /** Accepts message text formatted in markdown. This argument should not be used in conjunction with `blocks` or `text`. Limit this field to 12,000 characters. */
   markdown_text?: string | undefined;
   /** JSON object with event_type and event_payload fields, presented as a URL-encoded string. You can also provide Work Object entity metadata using this parameter. Metadata you post to Slack is accessible to any app or user who is a member of that workspace. */
-  metadata?: string | null | undefined;
+  metadata?: string | undefined;
   /** Disable Slack markup parsing by setting to `false`. Enabled by default. */
   mrkdwn?: boolean | undefined;
   /** Change how messages are treated. See [below](#formatting). */
-  parse?: string | null | undefined;
+  parse?: string | undefined;
   /** Used in conjunction with `thread_ts` and indicates whether reply should be made visible to everyone in the channel or conversation. Defaults to `false`. */
   reply_broadcast?: boolean | undefined;
   /** How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail. */
-  text?: string | null | undefined;
+  text?: string | undefined;
   /** Provide another message's `ts` value to make this message a reply. Avoid using a reply's `ts` value; use its parent instead. */
-  thread_ts?: string | null | undefined;
+  thread_ts?: string | undefined;
   /** Pass true to enable unfurling of primarily text-based content. */
   unfurl_links?: boolean | undefined;
   /** Pass false to disable unfurling of media content. */
   unfurl_media?: boolean | undefined;
   /** Set your bot's user name. */
-  username?: string | null | undefined;
+  username?: string | undefined;
   /** Pass true to unfurl links from installed apps, or false to prevent app links from unfurling. When omitted, app links follow the `unfurl_links` setting. */
   unfurl_app_links?: boolean | undefined;
 }
@@ -296,7 +296,7 @@ export interface ScheduleMessageRequest {
   /** Pass false to disable unfurling of media content. */
   unfurl_media?: boolean | undefined;
   /** JSON object with event_type and event_payload fields, presented as a URL-encoded string. Metadata you post to Slack is accessible to any app or user who is a member of that workspace. */
-  metadata?: string | null | undefined;
+  metadata?: string | undefined;
 }
 export type ScheduleMessageResponseMessageMap = { [key: string]: unknown | undefined };
 export interface ScheduleMessageResponse {
@@ -599,7 +599,7 @@ export const postMessage: API.OperationMethod<
 }));
 
 export type ScheduleMessageError = SlackOpError;
-/** Schedules a message to be sent to a channel. Required scopes -- bot: `chat:write`; user: `chat:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- Value passed for `channel` was invalid. - `is_archived` -- Channel has been archived. - `invalid_blocks` -- Blocks submitted with this message are not valid - `invalid_blocks_format` -- The `blocks` is not a valid JSON object or doesn't match the Block Kit syntax. - `invalid_metadata_format` -- Invalid metadata format provided - `invalid_metadata_schema` -- Invalid metadata schema provided - `invalid_time` -- value passed for `post_time` was invalid. - `markdown_text_conflict` -- Markdown text cannot be used in conjunction with `blocks` or `text` argument. - `message_limit_exceeded` -- Members on this team are sending too many messages. For more details, see https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces - `metadata_must_be_sent_from_app` -- Message metadata can only be posted or updated using an app-level token - `metadata_too_large` -- Metadata exceeds size limit - `msg_too_long` -- Message text is too long - `no_text` -- No message text provided - `not_in_channel` -- Cannot post user messages to a channel they are not in. - `rate_limited` -- Application has posted too many messages, [read the Rate Limit documentation](/apis/web-api/rate-limits) for more information - `restricted_action` -- A workspace preference prevents the authenticated user from posting. - `restricted_action_non_threadable_channel` -- Cannot post thread replies into a non_threadable channel. - `restricted_action_read_only_channel` -- Cannot post any message into a read-only channel. - `restricted_action_thread_only_channel` -- Cannot post top-level messages into a thread-only channel. - `restricted_too_many` -- Too many messages were scheduled in the channel for a given period. See [usage info](/reference/methods/chat.scheduleMessage#restrictions) for additional details - `slack_connect_file_link_sharing_blocked` -- Admin has disabled Slack File sharing in all Slack Connect communications - `time_in_past` -- value passed for `post_time` was in the past. - `time_too_far` -- value passed for `post_time` was too far into the future. - `too_many_attachments` -- Too many attachments were provided with this message. A maximum of 100 attachments are allowed on a message. - `invalid_token` -- The passed token is invalid or not supported by this method. - `posting_to_channel_denied` -- Files and images, including attachments with `image_url` or `thumb_url` and `image` blocks (such as GIFs), can't be posted to this channel. Remove them and try again. See https://docs.slack.dev/reference/methods/chat.scheduleMessage */
+/** Schedules a message to be sent to a channel. Required scopes -- bot: `chat:write`; user: `chat:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `channel_not_found` -- Value passed for `channel` was invalid. - `is_archived` -- Channel has been archived. - `invalid_blocks` -- Blocks submitted with this message are not valid - `invalid_blocks_format` -- The `blocks` is not a valid JSON object or doesn't match the Block Kit syntax. - `invalid_metadata_format` -- Invalid metadata format provided - `invalid_metadata_schema` -- Invalid metadata schema provided - `invalid_time` -- value passed for `post_time` was invalid. - `markdown_text_conflict` -- Markdown text cannot be used in conjunction with `blocks` or `text` argument. - `message_limit_exceeded` -- Members on this team are sending too many messages. For more details, see https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces - `metadata_must_be_sent_from_app` -- Message metadata can only be posted or updated using an app-level token - `metadata_too_large` -- Metadata exceeds size limit - `msg_too_long` -- Message text is too long - `no_text` -- No message text provided - `not_in_channel` -- Cannot post user messages to a channel they are not in. - `rate_limited` -- Application has posted too many messages, [read the Rate Limit documentation](/apis/web-api/rate-limits) for more information - `restricted_action` -- A workspace preference prevents the authenticated user from posting. - `restricted_action_non_threadable_channel` -- Cannot post thread replies into a non_threadable channel. - `restricted_action_read_only_channel` -- Cannot post any message into a read-only channel. - `restricted_action_thread_only_channel` -- Cannot post top-level messages into a thread-only channel. - `restricted_too_many` -- Too many messages were scheduled in the channel for a given period. See [usage info](/reference/methods/chat.scheduleMessage#restrictions) for additional details - `slack_connect_file_link_sharing_blocked` -- Admin has disabled Slack File sharing in all Slack Connect communications - `time_in_past` -- value passed for `post_time` was in the past. - `time_too_far` -- value passed for `post_time` was too far into the future. - `too_many_attachments` -- Too many attachments were provided with this message. A maximum of 100 attachments are allowed on a message. - `invalid_token` -- The passed token is invalid or not supported by this method. - `posting_to_channel_denied` -- Files and images, including attachments with `image_url` or `thumb_url` and `image` blocks (such as GIFs), can't be posted to this channel. Remove them and try again. - `messages_tab_disabled` -- Messages tab for the app is disabled. - `msg_blocks_too_long` -- Blocks submitted with this message are too long. See https://docs.slack.dev/reference/methods/chat.scheduleMessage */
 export const scheduleMessage: API.OperationMethod<
   ScheduleMessageRequest,
   ScheduleMessageResponse,
@@ -978,19 +978,19 @@ function __c14(j: number): any {
           blocks: S.optional(__S(225, __c14, 1)),
           channel: S.String,
           current_draft_last_updated_ts: S.optional(S.String),
-          icon_emoji: S.optional(S.NullOr(S.String)),
-          icon_url: S.optional(S.NullOr(S.String)),
+          icon_emoji: S.optional(S.String),
+          icon_url: S.optional(S.String),
           link_names: S.optional(S.Boolean),
           markdown_text: S.optional(S.String),
-          metadata: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.String),
           mrkdwn: S.optional(S.Boolean),
-          parse: S.optional(S.NullOr(S.String)),
+          parse: S.optional(S.String),
           reply_broadcast: S.optional(S.Boolean),
-          text: S.optional(S.NullOr(S.String)),
-          thread_ts: S.optional(S.NullOr(S.String)),
+          text: S.optional(S.String),
+          thread_ts: S.optional(S.String),
           unfurl_links: S.optional(S.Boolean),
           unfurl_media: S.optional(S.Boolean),
-          username: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.String),
           unfurl_app_links: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/chat.postMessage", code: 200 })),
       ).annotate({ identifier: "PostMessageRequest" });
@@ -1028,7 +1028,7 @@ function __c15(j: number): any {
           thread_ts: S.optional(S.String),
           unfurl_links: S.optional(S.Boolean),
           unfurl_media: S.optional(S.Boolean),
-          metadata: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/chat.scheduleMessage", code: 200 })),
       ).annotate({ identifier: "ScheduleMessageRequest" });
     case 3:

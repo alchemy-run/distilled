@@ -190,6 +190,7 @@ export type AuthUserImportFlowGitNamespaceId = string | number;
 export type AuthUserImportFlowGitProvider =
   | "bitbucket"
   | "cursor-origin"
+  | "entire"
   | "github"
   | "github-custom-host"
   | "github-limited"
@@ -521,6 +522,7 @@ export type ListEventTypeName =
   | "admin-project-transfer-request-canceled"
   | "admin-saml-idp-material-deleted"
   | "admin-saml-idp-material-set"
+  | "admin-saml-login-provider-changed"
   | "admin-saml-sp-signing-key-created"
   | "admin-saml-sp-signing-key-updated"
   | "admin-secondary-email-added"
@@ -601,9 +603,14 @@ export type ListEventTypeName =
   | "ai-omniagent"
   | "ai-security-review"
   | "ai-verification"
+  | "alert-group-acknowledged"
   | "alert-group-detected"
   | "alert-group-investigation-completed"
+  | "alert-group-mute-updated"
+  | "alert-group-muted"
   | "alert-group-published"
+  | "alert-group-unacknowledged"
+  | "alert-group-unmuted"
   | "alert-investigation-project-allowlist-updated"
   | "alert-resolved"
   | "alert-rule-created"
@@ -853,6 +860,7 @@ export type ListEventTypeName =
   | "integration-previous-secret-revoked"
   | "integration-resource-redis-command-executed"
   | "integration-resource-sql-query-executed"
+  | "integration-resource-token-minted"
   | "integration-scope-changed"
   | "integration-secret-rotated"
   | "invoice-modified"
@@ -882,23 +890,33 @@ export type ListEventTypeName =
   | "messageboard-channel-created"
   | "messageboard-channel-updated"
   | "messageboard-created"
+  | "messageboard-deleted"
   | "messageboard-grant-created"
   | "messageboard-grant-revoked"
   | "messageboard-grant-updated"
   | "messageboard-private-channel-created"
   | "messageboard-private-channel-updated"
   | "messageboard-private-created"
+  | "messageboard-private-deleted"
   | "messageboard-private-grant-created"
   | "messageboard-private-grant-revoked"
   | "messageboard-private-grant-updated"
   | "messageboard-private-project-granted"
   | "messageboard-private-project-revoked"
+  | "messageboard-private-restored"
+  | "messageboard-private-sync-created"
+  | "messageboard-private-sync-removed"
+  | "messageboard-private-updated"
   | "messageboard-project-channel-created"
   | "messageboard-project-created"
   | "messageboard-project-granted"
   | "messageboard-project-private-channel-created"
   | "messageboard-project-revoked"
+  | "messageboard-restored"
   | "messageboard-schema-registered"
+  | "messageboard-sync-created"
+  | "messageboard-sync-removed"
+  | "messageboard-updated"
   | "messageboard-visibility-updated"
   | "microfrontend-group-added"
   | "microfrontend-group-deleted"
@@ -935,6 +953,7 @@ export type ListEventTypeName =
   | "organization-domain-verification-created"
   | "organization-domain-verification-deleted"
   | "organization-domain-verification-verified"
+  | "organization-dsync-activate"
   | "organization-dsync-delete"
   | "organization-dsync-group-delete"
   | "organization-dsync-group-upsert"
@@ -1340,6 +1359,7 @@ export type ListEventTypeName =
   | "vercel-app-uninstalled"
   | "vercel-ci-repository-github-runners-updated"
   | "vercel-ci-repository-settings-updated"
+  | "vercel-ci-resumed"
   | "vercel-ci-run-approved"
   | "vercel-ci-task-analysis-created"
   | "vercel-toolbar"
@@ -1370,6 +1390,7 @@ export type ListEventTypeReplacedByItem =
   | "admin-project-transfer-request-canceled"
   | "admin-saml-idp-material-deleted"
   | "admin-saml-idp-material-set"
+  | "admin-saml-login-provider-changed"
   | "admin-saml-sp-signing-key-created"
   | "admin-saml-sp-signing-key-updated"
   | "admin-secondary-email-added"
@@ -1450,9 +1471,14 @@ export type ListEventTypeReplacedByItem =
   | "ai-omniagent"
   | "ai-security-review"
   | "ai-verification"
+  | "alert-group-acknowledged"
   | "alert-group-detected"
   | "alert-group-investigation-completed"
+  | "alert-group-mute-updated"
+  | "alert-group-muted"
   | "alert-group-published"
+  | "alert-group-unacknowledged"
+  | "alert-group-unmuted"
   | "alert-investigation-project-allowlist-updated"
   | "alert-resolved"
   | "alert-rule-created"
@@ -1702,6 +1728,7 @@ export type ListEventTypeReplacedByItem =
   | "integration-previous-secret-revoked"
   | "integration-resource-redis-command-executed"
   | "integration-resource-sql-query-executed"
+  | "integration-resource-token-minted"
   | "integration-scope-changed"
   | "integration-secret-rotated"
   | "invoice-modified"
@@ -1731,23 +1758,33 @@ export type ListEventTypeReplacedByItem =
   | "messageboard-channel-created"
   | "messageboard-channel-updated"
   | "messageboard-created"
+  | "messageboard-deleted"
   | "messageboard-grant-created"
   | "messageboard-grant-revoked"
   | "messageboard-grant-updated"
   | "messageboard-private-channel-created"
   | "messageboard-private-channel-updated"
   | "messageboard-private-created"
+  | "messageboard-private-deleted"
   | "messageboard-private-grant-created"
   | "messageboard-private-grant-revoked"
   | "messageboard-private-grant-updated"
   | "messageboard-private-project-granted"
   | "messageboard-private-project-revoked"
+  | "messageboard-private-restored"
+  | "messageboard-private-sync-created"
+  | "messageboard-private-sync-removed"
+  | "messageboard-private-updated"
   | "messageboard-project-channel-created"
   | "messageboard-project-created"
   | "messageboard-project-granted"
   | "messageboard-project-private-channel-created"
   | "messageboard-project-revoked"
+  | "messageboard-restored"
   | "messageboard-schema-registered"
+  | "messageboard-sync-created"
+  | "messageboard-sync-removed"
+  | "messageboard-updated"
   | "messageboard-visibility-updated"
   | "microfrontend-group-added"
   | "microfrontend-group-deleted"
@@ -1784,6 +1821,7 @@ export type ListEventTypeReplacedByItem =
   | "organization-domain-verification-created"
   | "organization-domain-verification-deleted"
   | "organization-domain-verification-verified"
+  | "organization-dsync-activate"
   | "organization-dsync-delete"
   | "organization-dsync-group-delete"
   | "organization-dsync-group-upsert"
@@ -2189,6 +2227,7 @@ export type ListEventTypeReplacedByItem =
   | "vercel-app-uninstalled"
   | "vercel-ci-repository-github-runners-updated"
   | "vercel-ci-repository-settings-updated"
+  | "vercel-ci-resumed"
   | "vercel-ci-run-approved"
   | "vercel-ci-task-analysis-created"
   | "vercel-toolbar"
@@ -2325,95 +2364,12 @@ export interface UserEventEntitiesItem {
 export type UserEventEntitiesList = Array<UserEventEntitiesItem>;
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase1 {
-  enabled: boolean;
-  slackConfigured: boolean;
-}
-export type UserEventPayloadCase2EnvironmentsList = Array<string>;
-export type UserEventPayloadCase2FieldsList = Array<string>;
-export type UserEventPayloadCase2SubjectType = "app" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase2 {
-  acceptedTokenCount?: number | undefined;
-  clientId?: string | undefined;
-  clientName?: string | undefined;
-  clientUid?: string | undefined;
-  environments?: UserEventPayloadCase2EnvironmentsList | undefined;
-  eventName?: string | undefined;
-  fields?: UserEventPayloadCase2FieldsList | undefined;
-  importedTokenCount?: number | undefined;
-  installationId?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  requestId?: string | undefined;
-  requestName?: string | undefined;
-  result?: string | undefined;
-  subjectType?: UserEventPayloadCase2SubjectType | undefined;
-  subscriptionId?: string | undefined;
-  tokenCount?: number | undefined;
-  tokensDeleted?: number | undefined;
-  triggerDestinationCount?: number | undefined;
-}
-export type UserEventPayloadCase3Action =
-  | "archived"
-  | "created"
-  | "deleted"
-  | "unarchived"
-  | "updated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase3 {
-  action: UserEventPayloadCase3Action;
-  id: string;
-  projectId: string;
-  projectName?: string | undefined;
-  slug: string;
-}
-export type UserEventPayloadCase4Action = "created" | "deleted" | "transitioned" | "updated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase4 {
-  action: UserEventPayloadCase4Action;
-  id: string;
-  name: string;
-  projectId: string;
-  projectName?: string | undefined;
-  slug: string;
-  state: string;
-}
-export type UserEventPayloadCase5Action = "created" | "deleted" | "updated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase5 {
-  action: UserEventPayloadCase5Action;
-  id: string;
-  name: string;
-  projectId: string;
-  projectName?: string | undefined;
-  slug: string;
-}
-export type UserEventPayloadCase6Action = "added" | "deleted" | "rotated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase6 {
-  action: UserEventPayloadCase6Action;
-  environment: string;
-  label?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase7Action = "read";
-export type UserEventPayloadCase7EnvironmentList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase7 {
-  action: UserEventPayloadCase7Action;
-  environment: UserEventPayloadCase7EnvironmentList;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase8 {
   policyId: string;
   projectId: string;
   projectName: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase9 {
+export interface UserEventPayloadCase2 {
   expiresAt: string | null;
   grantId: string | null;
   namedSandboxId: string;
@@ -2423,107 +2379,123 @@ export interface UserEventPayloadCase9 {
   sandboxId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase10 {
+export interface UserEventPayloadCase3 {
   namespace: string;
   projectId: string;
   projectName: string;
   scheduleId: string;
   scheduleName: string;
 }
-export type UserEventPayloadCase11UpdatedFieldsItem =
+export type UserEventPayloadCase4UpdatedFieldsItem =
   | "expression"
   | "jitter"
   | "payload"
   | "target"
   | "timezone";
-export type UserEventPayloadCase11UpdatedFieldsList =
-  Array<UserEventPayloadCase11UpdatedFieldsItem>;
+export type UserEventPayloadCase4UpdatedFieldsList = Array<UserEventPayloadCase4UpdatedFieldsItem>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase11 {
+export interface UserEventPayloadCase4 {
   namespace: string;
   projectId: string;
   projectName: string;
   scheduleId: string;
   scheduleName: string;
-  updatedFields: UserEventPayloadCase11UpdatedFieldsList;
+  updatedFields: UserEventPayloadCase4UpdatedFieldsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase5 {
+  enabled: boolean;
+  slackConfigured: boolean;
+}
+export type UserEventPayloadCase6Action =
+  | "archived"
+  | "created"
+  | "deleted"
+  | "unarchived"
+  | "updated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase6 {
+  action: UserEventPayloadCase6Action;
+  id: string;
+  projectId: string;
+  projectName?: string | undefined;
+  slug: string;
+}
+export type UserEventPayloadCase7Action = "created" | "deleted" | "transitioned" | "updated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase7 {
+  action: UserEventPayloadCase7Action;
+  id: string;
+  name: string;
+  projectId: string;
+  projectName?: string | undefined;
+  slug: string;
+  state: string;
+}
+export type UserEventPayloadCase8Action = "created" | "deleted" | "updated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase8 {
+  action: UserEventPayloadCase8Action;
+  id: string;
+  name: string;
+  projectId: string;
+  projectName?: string | undefined;
+  slug: string;
+}
+export type UserEventPayloadCase9Action = "added" | "deleted" | "rotated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase9 {
+  action: UserEventPayloadCase9Action;
+  environment: string;
+  label?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase10Action = "read";
+export type UserEventPayloadCase10EnvironmentList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase10 {
+  action: UserEventPayloadCase10Action;
+  environment: UserEventPayloadCase10EnvironmentList;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase11EnvironmentsList = Array<string>;
+export type UserEventPayloadCase11FieldsList = Array<string>;
+export type UserEventPayloadCase11SubjectType = "app" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase11 {
+  acceptedTokenCount?: number | undefined;
+  clientId?: string | undefined;
+  clientName?: string | undefined;
+  clientUid?: string | undefined;
+  environments?: UserEventPayloadCase11EnvironmentsList | undefined;
+  eventName?: string | undefined;
+  fields?: UserEventPayloadCase11FieldsList | undefined;
+  importedTokenCount?: number | undefined;
+  installationId?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  requestId?: string | undefined;
+  requestName?: string | undefined;
+  result?: string | undefined;
+  subjectType?: UserEventPayloadCase11SubjectType | undefined;
+  subscriptionId?: string | undefined;
+  tokenCount?: number | undefined;
+  tokensDeleted?: number | undefined;
+  triggerDestinationCount?: number | undefined;
 }
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase12 {
-  boardId: string;
-  grantId: string;
-  operationId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase13 {
-  boardId: string;
-  operationId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase14 {
-  boardId: string;
-  environment: string;
-  name: string;
-  operationId: string;
-  projectId: string;
-  userId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase15 {
-  boardId: string;
-  channelId: string;
-  operationId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase16 {
-  boardId: string;
-  channelId: string;
-  environment: string;
-  /** Left out when the board no longer lets the team in, though its log still shows the board. */
-  name?: string | undefined;
-  operationId: string;
-  projectId: string;
-  userId?: string | undefined;
-}
-export type UserEventPayloadCase17FieldsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase17 {
-  boardId: string;
-  channelId: string;
-  fields: UserEventPayloadCase17FieldsList;
-  operationId: string;
-}
-export type UserEventPayloadCase18Visibility = "private" | "team";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase18 {
-  boardId: string;
-  operationId: string;
-  visibility: UserEventPayloadCase18Visibility;
-}
-export type UserEventPayloadCase19EnvironmentsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase19 {
-  boardId: string;
-  environments: UserEventPayloadCase19EnvironmentsList;
-  operationId: string;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase20 {
-  boardId: string;
-  operationId: string;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase21 {
-  operationId: string;
-  schemaId: string;
+  currency?: string | undefined;
+  price?: number | undefined;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase22Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase13Provider = "chatgpt" | "stripe";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase22 {
+export interface UserEventPayloadCase13 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase22Provider | undefined;
+  provider?: UserEventPayloadCase13Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2534,11 +2506,11 @@ export interface UserEventPayloadCase22 {
   teamId: string;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase23Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase14Provider = "chatgpt" | "stripe";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase23 {
+export interface UserEventPayloadCase14 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase23Provider | undefined;
+  provider?: UserEventPayloadCase14Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2548,11 +2520,11 @@ export interface UserEventPayloadCase23 {
   teamId: string;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase24Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase15Provider = "chatgpt" | "stripe";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase24 {
+export interface UserEventPayloadCase15 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase24Provider | undefined;
+  provider?: UserEventPayloadCase15Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2563,11 +2535,11 @@ export interface UserEventPayloadCase24 {
   teamSlug: string;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase25Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase16Provider = "chatgpt" | "stripe";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase25 {
+export interface UserEventPayloadCase16 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase25Provider | undefined;
+  provider?: UserEventPayloadCase16Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2578,11 +2550,11 @@ export interface UserEventPayloadCase25 {
   reason: string;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase26Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase17Provider = "chatgpt" | "stripe";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase26 {
+export interface UserEventPayloadCase17 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase26Provider | undefined;
+  provider?: UserEventPayloadCase17Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2591,12 +2563,12 @@ export interface UserEventPayloadCase26 {
   resourceId: string;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase27Provider = "chatgpt" | "stripe";
-export type UserEventPayloadCase27ActorType = "admin";
+export type UserEventPayloadCase18Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase18ActorType = "admin";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase27 {
+export interface UserEventPayloadCase18 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase27Provider | undefined;
+  provider?: UserEventPayloadCase18Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
@@ -2607,407 +2579,6768 @@ export interface UserEventPayloadCase27 {
   /** Okta user id. */
   actorId: string;
   actorName?: string | undefined;
-  actorType: UserEventPayloadCase27ActorType;
+  actorType: UserEventPayloadCase18ActorType;
 }
 /** Present on new events only. Equivalent to "stripe" when absent. */
-export type UserEventPayloadCase28Provider = "chatgpt" | "stripe";
-export type UserEventPayloadCase28FromPlan = "hobby" | "pro";
-export type UserEventPayloadCase28ToPlan = "hobby" | "pro";
+export type UserEventPayloadCase19Provider = "chatgpt" | "stripe";
+export type UserEventPayloadCase19FromPlan = "hobby" | "pro";
+export type UserEventPayloadCase19ToPlan = "hobby" | "pro";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase28 {
+export interface UserEventPayloadCase19 {
   /** Present on new events only. Equivalent to "stripe" when absent. */
-  provider?: UserEventPayloadCase28Provider | undefined;
+  provider?: UserEventPayloadCase19Provider | undefined;
   /** Present on new events only. Equivalent to `stripeAccount` when absent. */
   providerAccount?: string | undefined;
   /** Present when `provider` is "stripe". Equivalent to `providerAccount`. */
   stripeAccount?: string | undefined;
   /** Present when `provider` is "stripe". */
   stripeOrganisation?: string | undefined;
-  fromPlan: UserEventPayloadCase28FromPlan;
+  fromPlan: UserEventPayloadCase19FromPlan;
   resourceId: string;
   teamId: string;
-  toPlan: UserEventPayloadCase28ToPlan;
+  toPlan: UserEventPayloadCase19ToPlan;
 }
-export interface UserEventPayloadCase29AccessPolicy {
+/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+export type UserEventPayloadCase20DeploymentAllowListedReadyStateReasonInternal =
+  | "EARLY_IGNORE_STEP"
+  | "IGNORE_STEP"
+  | "NAMESPACE_PRUNED"
+  | "UNAFFECTED_PROJECT"
+  | "UNVERIFIED_COMMIT";
+export type UserEventPayloadCase20DeploymentMetaMap = { [key: string]: string | undefined };
+export interface UserEventPayloadCase20Deployment {
+  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+  allowListedReadyStateReasonInternal?:
+    | UserEventPayloadCase20DeploymentAllowListedReadyStateReasonInternal
+    | undefined;
+  id: string;
+  meta: UserEventPayloadCase20DeploymentMetaMap;
+  name: string;
+  readyState?: string | undefined;
+  url: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase20 {
+  alias?: string | undefined;
+  aliasId?: string | undefined;
+  aliasUpdatedAt?: number | undefined;
+  deployment?: UserEventPayloadCase20Deployment | null | undefined;
+  deploymentId?: string | null | undefined;
+  deploymentUrl?: string | undefined;
+  oldDeploymentId?: string | null | undefined;
+  redirect?: string | undefined;
+  redirectStatusCode?: number | null | undefined;
+  ruleCount?: number | undefined;
+  system?: boolean | undefined;
+  target?: string | null | undefined;
+}
+/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+export type UserEventPayloadCase21DeploymentAllowListedReadyStateReasonInternal =
+  | "EARLY_IGNORE_STEP"
+  | "IGNORE_STEP"
+  | "NAMESPACE_PRUNED"
+  | "UNAFFECTED_PROJECT"
+  | "UNVERIFIED_COMMIT";
+export type UserEventPayloadCase21DeploymentMetaMap = { [key: string]: string | undefined };
+export interface UserEventPayloadCase21Deployment {
+  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+  allowListedReadyStateReasonInternal?:
+    | UserEventPayloadCase21DeploymentAllowListedReadyStateReasonInternal
+    | undefined;
+  id: string;
+  meta: UserEventPayloadCase21DeploymentMetaMap;
+  name: string;
+  readyState?: string | undefined;
+  url: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase21 {
+  aliasCount: number;
+  deployment?: UserEventPayloadCase21Deployment | null | undefined;
+  projectId: string;
+}
+export interface UserEventPayloadCase22NewTeam {
+  name: string;
+}
+export type UserEventPayloadCase22OldTeam = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase22 {
+  alias: string;
+  name?: string | undefined;
+  newTeam?: UserEventPayloadCase22NewTeam | undefined;
+  oldTeam?: UserEventPayloadCase22NewTeam | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase23 {
+  alias: string;
+  aliasId: string;
+  deploymentId: string | null;
+  name?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase24 {
+  alias?: string | undefined;
+  email?: string | undefined;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase25 {
+  alias?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase26 {
+  alias?: string | undefined;
+  email?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase27 {
+  alias?: string | undefined;
+  aliasId?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase28Action = "created" | "removed";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase28 {
+  action: UserEventPayloadCase28Action;
+  alias: string;
+  projectId?: string | undefined;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase29 {
+  alias: string;
+  deploymentUrl: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase30 {
+  alias?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase31 {
+  alias?: string | undefined;
+  aliasId?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase32PermissionsItem =
+  | "*"
+  | "manage:speed-insights"
+  | "manage:web-analytics"
+  | "read-write:access-group"
+  | "read-write:ai-gateway-api-key"
+  | "read-write:ai-gateway-budgets"
+  | "read-write:ai-gateway-byok-credentials"
+  | "read-write:ai-gateway-guardrails"
+  | "read-write:ai-gateway-private-models"
+  | "read-write:ai-gateway-rules"
+  | "read-write:ai-gateway-virtual-model-configs"
+  | "read-write:alerts"
+  | "read-write:automations"
+  | "read-write:billing"
+  | "read-write:blob"
+  | "read-write:connect"
+  | "read-write:connect-any-user-token"
+  | "read-write:connect-app-token"
+  | "read-write:deployment"
+  | "read-write:desktop-device"
+  | "read-write:domain"
+  | "read-write:domain-registrar"
+  | "read-write:drains"
+  | "read-write:drive"
+  | "read-write:edge-cache"
+  | "read-write:edge-config"
+  | "read-write:firewall"
+  | "read-write:integration-configuration"
+  | "read-write:integration-resource"
+  | "read-write:kms"
+  | "read-write:messageboard"
+  | "read-write:page-integrity"
+  | "read-write:project"
+  | "read-write:project-env-vars"
+  | "read-write:project-env-vars-non-production"
+  | "read-write:project-env-vars-production"
+  | "read-write:project-flags-non-production"
+  | "read-write:project-flags-production"
+  | "read-write:project-members"
+  | "read-write:project-protection-bypass"
+  | "read-write:project-trusted-sources"
+  | "read-write:remote-cache"
+  | "read-write:sandbox"
+  | "read-write:schedule"
+  | "read-write:team-firewall"
+  | "read-write:team-members"
+  | "read-write:vcr"
+  | "read-write:vercel-ci"
+  | "read-write:webhooks"
+  | "read:access-group"
+  | "read:ai-gateway-budgets"
+  | "read:ai-gateway-byok-credentials"
+  | "read:ai-gateway-guardrails"
+  | "read:ai-gateway-private-models"
+  | "read:ai-gateway-rules"
+  | "read:ai-gateway-virtual-model-configs"
+  | "read:alerts"
+  | "read:audit-log"
+  | "read:automations"
+  | "read:billing"
+  | "read:connect"
+  | "read:deployment"
+  | "read:deployment-check"
+  | "read:domain"
+  | "read:drive"
+  | "read:event"
+  | "read:firewall"
+  | "read:integration-configuration"
+  | "read:integration-resource"
+  | "read:kms"
+  | "read:messageboard"
+  | "read:monitoring"
+  | "read:page-integrity"
+  | "read:project"
+  | "read:project-env-vars-non-production"
+  | "read:project-env-vars-production"
+  | "read:project-flags"
+  | "read:project-members"
+  | "read:project-trusted-sources"
+  | "read:remote-cache"
+  | "read:sandbox"
+  | "read:schedule"
+  | "read:speed-insights"
+  | "read:team"
+  | "read:team-firewall"
+  | "read:user"
+  | "read:vcr"
+  | "read:vercel-ci"
+  | "read:web-analytics"
+  | "read:webhooks"
+  | "use:ai-gateway"
+  | "use:github"
+  | "use:private-npm"
+  | "use:project-flags-overrides-non-production"
+  | "use:project-flags-overrides-production";
+export type UserEventPayloadCase32PermissionsList = Array<UserEventPayloadCase32PermissionsItem>;
+export type UserEventPayloadCase32ScopesItem = "email" | "offline_access" | "openid" | "profile";
+export type UserEventPayloadCase32ScopesList = Array<UserEventPayloadCase32ScopesItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase32 {
+  appId?: string | undefined;
+  appName: string;
+  permissions?: UserEventPayloadCase32PermissionsList | undefined;
+  scopes: UserEventPayloadCase32ScopesList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase33 {
+  appId?: string | undefined;
+  appName: string;
+}
+export type UserEventPayloadCase34NextPermissionsItem =
+  | "*"
+  | "manage:speed-insights"
+  | "manage:web-analytics"
+  | "read-write:access-group"
+  | "read-write:ai-gateway-api-key"
+  | "read-write:ai-gateway-budgets"
+  | "read-write:ai-gateway-byok-credentials"
+  | "read-write:ai-gateway-guardrails"
+  | "read-write:ai-gateway-private-models"
+  | "read-write:ai-gateway-rules"
+  | "read-write:ai-gateway-virtual-model-configs"
+  | "read-write:alerts"
+  | "read-write:automations"
+  | "read-write:billing"
+  | "read-write:blob"
+  | "read-write:connect"
+  | "read-write:connect-any-user-token"
+  | "read-write:connect-app-token"
+  | "read-write:deployment"
+  | "read-write:desktop-device"
+  | "read-write:domain"
+  | "read-write:domain-registrar"
+  | "read-write:drains"
+  | "read-write:drive"
+  | "read-write:edge-cache"
+  | "read-write:edge-config"
+  | "read-write:firewall"
+  | "read-write:integration-configuration"
+  | "read-write:integration-resource"
+  | "read-write:kms"
+  | "read-write:messageboard"
+  | "read-write:page-integrity"
+  | "read-write:project"
+  | "read-write:project-env-vars"
+  | "read-write:project-env-vars-non-production"
+  | "read-write:project-env-vars-production"
+  | "read-write:project-flags-non-production"
+  | "read-write:project-flags-production"
+  | "read-write:project-members"
+  | "read-write:project-protection-bypass"
+  | "read-write:project-trusted-sources"
+  | "read-write:remote-cache"
+  | "read-write:sandbox"
+  | "read-write:schedule"
+  | "read-write:team-firewall"
+  | "read-write:team-members"
+  | "read-write:vcr"
+  | "read-write:vercel-ci"
+  | "read-write:webhooks"
+  | "read:access-group"
+  | "read:ai-gateway-budgets"
+  | "read:ai-gateway-byok-credentials"
+  | "read:ai-gateway-guardrails"
+  | "read:ai-gateway-private-models"
+  | "read:ai-gateway-rules"
+  | "read:ai-gateway-virtual-model-configs"
+  | "read:alerts"
+  | "read:audit-log"
+  | "read:automations"
+  | "read:billing"
+  | "read:connect"
+  | "read:deployment"
+  | "read:deployment-check"
+  | "read:domain"
+  | "read:drive"
+  | "read:event"
+  | "read:firewall"
+  | "read:integration-configuration"
+  | "read:integration-resource"
+  | "read:kms"
+  | "read:messageboard"
+  | "read:monitoring"
+  | "read:page-integrity"
+  | "read:project"
+  | "read:project-env-vars-non-production"
+  | "read:project-env-vars-production"
+  | "read:project-flags"
+  | "read:project-members"
+  | "read:project-trusted-sources"
+  | "read:remote-cache"
+  | "read:sandbox"
+  | "read:schedule"
+  | "read:speed-insights"
+  | "read:team"
+  | "read:team-firewall"
+  | "read:user"
+  | "read:vcr"
+  | "read:vercel-ci"
+  | "read:web-analytics"
+  | "read:webhooks"
+  | "use:ai-gateway"
+  | "use:github"
+  | "use:private-npm"
+  | "use:project-flags-overrides-non-production"
+  | "use:project-flags-overrides-production";
+export type UserEventPayloadCase34NextPermissionsList =
+  Array<UserEventPayloadCase34NextPermissionsItem>;
+export type UserEventPayloadCase34NextScopesItem =
+  | "email"
+  | "offline_access"
+  | "openid"
+  | "profile";
+export type UserEventPayloadCase34NextScopesList = Array<UserEventPayloadCase34NextScopesItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase34 {
+  appId?: string | undefined;
+  appName: string;
+  nextPermissions?: UserEventPayloadCase34NextPermissionsList | undefined;
+  nextScopes: UserEventPayloadCase34NextScopesList;
+}
+export type UserEventPayloadCase35AfterPermissionsItem =
+  | "manage:speed-insights"
+  | "manage:web-analytics"
+  | "read-write:access-group"
+  | "read-write:ai-gateway-api-key"
+  | "read-write:ai-gateway-budgets"
+  | "read-write:ai-gateway-byok-credentials"
+  | "read-write:ai-gateway-guardrails"
+  | "read-write:ai-gateway-private-models"
+  | "read-write:ai-gateway-rules"
+  | "read-write:ai-gateway-virtual-model-configs"
+  | "read-write:alerts"
+  | "read-write:automations"
+  | "read-write:billing"
+  | "read-write:blob"
+  | "read-write:connect"
+  | "read-write:connect-any-user-token"
+  | "read-write:connect-app-token"
+  | "read-write:deployment"
+  | "read-write:domain"
+  | "read-write:domain-registrar"
+  | "read-write:drains"
+  | "read-write:drive"
+  | "read-write:edge-cache"
+  | "read-write:edge-config"
+  | "read-write:firewall"
+  | "read-write:integration-configuration"
+  | "read-write:integration-resource"
+  | "read-write:kms"
+  | "read-write:messageboard"
+  | "read-write:page-integrity"
+  | "read-write:project"
+  | "read-write:project-env-vars"
+  | "read-write:project-env-vars-non-production"
+  | "read-write:project-env-vars-production"
+  | "read-write:project-flags-non-production"
+  | "read-write:project-flags-production"
+  | "read-write:project-members"
+  | "read-write:project-protection-bypass"
+  | "read-write:project-trusted-sources"
+  | "read-write:remote-cache"
+  | "read-write:sandbox"
+  | "read-write:schedule"
+  | "read-write:team-firewall"
+  | "read-write:team-members"
+  | "read-write:vcr"
+  | "read-write:vercel-ci"
+  | "read-write:webhooks"
+  | "read:access-group"
+  | "read:ai-gateway-budgets"
+  | "read:ai-gateway-byok-credentials"
+  | "read:ai-gateway-guardrails"
+  | "read:ai-gateway-private-models"
+  | "read:ai-gateway-rules"
+  | "read:ai-gateway-virtual-model-configs"
+  | "read:alerts"
+  | "read:audit-log"
+  | "read:automations"
+  | "read:billing"
+  | "read:connect"
+  | "read:deployment"
+  | "read:deployment-check"
+  | "read:domain"
+  | "read:drive"
+  | "read:event"
+  | "read:firewall"
+  | "read:integration-configuration"
+  | "read:integration-resource"
+  | "read:kms"
+  | "read:messageboard"
+  | "read:monitoring"
+  | "read:page-integrity"
+  | "read:project"
+  | "read:project-env-vars-non-production"
+  | "read:project-env-vars-production"
+  | "read:project-flags"
+  | "read:project-members"
+  | "read:project-trusted-sources"
+  | "read:remote-cache"
+  | "read:sandbox"
+  | "read:schedule"
+  | "read:speed-insights"
+  | "read:team"
+  | "read:team-firewall"
+  | "read:vcr"
+  | "read:vercel-ci"
+  | "read:web-analytics"
+  | "read:webhooks"
+  | "use:ai-gateway"
+  | "use:private-npm"
+  | "use:project-flags-overrides-non-production"
+  | "use:project-flags-overrides-production";
+export type UserEventPayloadCase35AfterPermissionsList =
+  Array<UserEventPayloadCase35AfterPermissionsItem>;
+export type UserEventPayloadCase35AfterResourcesProjectIdsItemsType = "string";
+export interface UserEventPayloadCase35AfterResourcesProjectIdsItems {
+  type: UserEventPayloadCase35AfterResourcesProjectIdsItemsType;
+}
+export type UserEventPayloadCase35AfterResourcesProjectIdsType = "list";
+/** Specific project IDs or all projects on the team (`['*']`). */
+export interface UserEventPayloadCase35AfterResourcesProjectIds {
+  items: UserEventPayloadCase35AfterResourcesProjectIdsItems;
+  required: boolean;
+  type: UserEventPayloadCase35AfterResourcesProjectIdsType;
+}
+export interface UserEventPayloadCase35AfterResources {
+  /** Specific project IDs or all projects on the team (`['*']`). */
+  projectIds: UserEventPayloadCase35AfterResourcesProjectIds;
+}
+export interface UserEventPayloadCase35After {
+  permissions?: UserEventPayloadCase35AfterPermissionsList | undefined;
+  resources?: UserEventPayloadCase35AfterResources | undefined;
+}
+export type UserEventPayloadCase35BeforePermissionsItem =
+  | "manage:speed-insights"
+  | "manage:web-analytics"
+  | "read-write:access-group"
+  | "read-write:ai-gateway-api-key"
+  | "read-write:ai-gateway-budgets"
+  | "read-write:ai-gateway-byok-credentials"
+  | "read-write:ai-gateway-guardrails"
+  | "read-write:ai-gateway-private-models"
+  | "read-write:ai-gateway-rules"
+  | "read-write:ai-gateway-virtual-model-configs"
+  | "read-write:alerts"
+  | "read-write:automations"
+  | "read-write:billing"
+  | "read-write:blob"
+  | "read-write:connect"
+  | "read-write:connect-any-user-token"
+  | "read-write:connect-app-token"
+  | "read-write:deployment"
+  | "read-write:domain"
+  | "read-write:domain-registrar"
+  | "read-write:drains"
+  | "read-write:drive"
+  | "read-write:edge-cache"
+  | "read-write:edge-config"
+  | "read-write:firewall"
+  | "read-write:integration-configuration"
+  | "read-write:integration-resource"
+  | "read-write:kms"
+  | "read-write:messageboard"
+  | "read-write:page-integrity"
+  | "read-write:project"
+  | "read-write:project-env-vars"
+  | "read-write:project-env-vars-non-production"
+  | "read-write:project-env-vars-production"
+  | "read-write:project-flags-non-production"
+  | "read-write:project-flags-production"
+  | "read-write:project-members"
+  | "read-write:project-protection-bypass"
+  | "read-write:project-trusted-sources"
+  | "read-write:remote-cache"
+  | "read-write:sandbox"
+  | "read-write:schedule"
+  | "read-write:team-firewall"
+  | "read-write:team-members"
+  | "read-write:vcr"
+  | "read-write:vercel-ci"
+  | "read-write:webhooks"
+  | "read:access-group"
+  | "read:ai-gateway-budgets"
+  | "read:ai-gateway-byok-credentials"
+  | "read:ai-gateway-guardrails"
+  | "read:ai-gateway-private-models"
+  | "read:ai-gateway-rules"
+  | "read:ai-gateway-virtual-model-configs"
+  | "read:alerts"
+  | "read:audit-log"
+  | "read:automations"
+  | "read:billing"
+  | "read:connect"
+  | "read:deployment"
+  | "read:deployment-check"
+  | "read:domain"
+  | "read:drive"
+  | "read:event"
+  | "read:firewall"
+  | "read:integration-configuration"
+  | "read:integration-resource"
+  | "read:kms"
+  | "read:messageboard"
+  | "read:monitoring"
+  | "read:page-integrity"
+  | "read:project"
+  | "read:project-env-vars-non-production"
+  | "read:project-env-vars-production"
+  | "read:project-flags"
+  | "read:project-members"
+  | "read:project-trusted-sources"
+  | "read:remote-cache"
+  | "read:sandbox"
+  | "read:schedule"
+  | "read:speed-insights"
+  | "read:team"
+  | "read:team-firewall"
+  | "read:vcr"
+  | "read:vercel-ci"
+  | "read:web-analytics"
+  | "read:webhooks"
+  | "use:ai-gateway"
+  | "use:private-npm"
+  | "use:project-flags-overrides-non-production"
+  | "use:project-flags-overrides-production";
+export type UserEventPayloadCase35BeforePermissionsList =
+  Array<UserEventPayloadCase35BeforePermissionsItem>;
+export type UserEventPayloadCase35BeforeResourcesProjectIdsItemsType = "string";
+export interface UserEventPayloadCase35BeforeResourcesProjectIdsItems {
+  type: UserEventPayloadCase35BeforeResourcesProjectIdsItemsType;
+}
+export type UserEventPayloadCase35BeforeResourcesProjectIdsType = "list";
+/** Specific project IDs or all projects on the team (`['*']`). */
+export interface UserEventPayloadCase35BeforeResourcesProjectIds {
+  items: UserEventPayloadCase35BeforeResourcesProjectIdsItems;
+  required: boolean;
+  type: UserEventPayloadCase35BeforeResourcesProjectIdsType;
+}
+export interface UserEventPayloadCase35BeforeResources {
+  /** Specific project IDs or all projects on the team (`['*']`). */
+  projectIds: UserEventPayloadCase35BeforeResourcesProjectIds;
+}
+export interface UserEventPayloadCase35Before {
+  permissions?: UserEventPayloadCase35BeforePermissionsList | undefined;
+  resources?: UserEventPayloadCase35BeforeResources | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase35 {
+  after?: UserEventPayloadCase35After | undefined;
+  appId?: string | undefined;
+  appName: string;
+  before?: UserEventPayloadCase35Before | undefined;
+  installationId?: string | undefined;
+  organizationId?: string | undefined;
+}
+export type UserEventPayloadCase36PermissionsItem =
+  | "manage:speed-insights"
+  | "manage:web-analytics"
+  | "read-write:access-group"
+  | "read-write:ai-gateway-api-key"
+  | "read-write:ai-gateway-budgets"
+  | "read-write:ai-gateway-byok-credentials"
+  | "read-write:ai-gateway-guardrails"
+  | "read-write:ai-gateway-private-models"
+  | "read-write:ai-gateway-rules"
+  | "read-write:ai-gateway-virtual-model-configs"
+  | "read-write:alerts"
+  | "read-write:automations"
+  | "read-write:billing"
+  | "read-write:blob"
+  | "read-write:connect"
+  | "read-write:connect-any-user-token"
+  | "read-write:connect-app-token"
+  | "read-write:deployment"
+  | "read-write:domain"
+  | "read-write:domain-registrar"
+  | "read-write:drains"
+  | "read-write:drive"
+  | "read-write:edge-cache"
+  | "read-write:edge-config"
+  | "read-write:firewall"
+  | "read-write:integration-configuration"
+  | "read-write:integration-resource"
+  | "read-write:kms"
+  | "read-write:messageboard"
+  | "read-write:page-integrity"
+  | "read-write:project"
+  | "read-write:project-env-vars"
+  | "read-write:project-env-vars-non-production"
+  | "read-write:project-env-vars-production"
+  | "read-write:project-flags-non-production"
+  | "read-write:project-flags-production"
+  | "read-write:project-members"
+  | "read-write:project-protection-bypass"
+  | "read-write:project-trusted-sources"
+  | "read-write:remote-cache"
+  | "read-write:sandbox"
+  | "read-write:schedule"
+  | "read-write:team-firewall"
+  | "read-write:team-members"
+  | "read-write:vcr"
+  | "read-write:vercel-ci"
+  | "read-write:webhooks"
+  | "read:access-group"
+  | "read:ai-gateway-budgets"
+  | "read:ai-gateway-byok-credentials"
+  | "read:ai-gateway-guardrails"
+  | "read:ai-gateway-private-models"
+  | "read:ai-gateway-rules"
+  | "read:ai-gateway-virtual-model-configs"
+  | "read:alerts"
+  | "read:audit-log"
+  | "read:automations"
+  | "read:billing"
+  | "read:connect"
+  | "read:deployment"
+  | "read:deployment-check"
+  | "read:domain"
+  | "read:drive"
+  | "read:event"
+  | "read:firewall"
+  | "read:integration-configuration"
+  | "read:integration-resource"
+  | "read:kms"
+  | "read:messageboard"
+  | "read:monitoring"
+  | "read:page-integrity"
+  | "read:project"
+  | "read:project-env-vars-non-production"
+  | "read:project-env-vars-production"
+  | "read:project-flags"
+  | "read:project-members"
+  | "read:project-trusted-sources"
+  | "read:remote-cache"
+  | "read:sandbox"
+  | "read:schedule"
+  | "read:speed-insights"
+  | "read:team"
+  | "read:team-firewall"
+  | "read:vcr"
+  | "read:vercel-ci"
+  | "read:web-analytics"
+  | "read:webhooks"
+  | "use:ai-gateway"
+  | "use:private-npm"
+  | "use:project-flags-overrides-non-production"
+  | "use:project-flags-overrides-production";
+export type UserEventPayloadCase36PermissionsList = Array<UserEventPayloadCase36PermissionsItem>;
+export type UserEventPayloadCase36ResourcesProjectIdsItemsType = "string";
+export interface UserEventPayloadCase36ResourcesProjectIdsItems {
+  type: UserEventPayloadCase36ResourcesProjectIdsItemsType;
+}
+export type UserEventPayloadCase36ResourcesProjectIdsType = "list";
+/** Specific project IDs or all projects on the team (`['*']`). */
+export interface UserEventPayloadCase36ResourcesProjectIds {
+  items: UserEventPayloadCase36ResourcesProjectIdsItems;
+  required: boolean;
+  type: UserEventPayloadCase36ResourcesProjectIdsType;
+}
+export interface UserEventPayloadCase36Resources {
+  /** Specific project IDs or all projects on the team (`['*']`). */
+  projectIds: UserEventPayloadCase36ResourcesProjectIds;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase36 {
+  appId?: string | undefined;
+  appName: string;
+  organizationId?: string | undefined;
+  permissions?: UserEventPayloadCase36PermissionsList | undefined;
+  resources?: UserEventPayloadCase36Resources | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase37 {
+  appId?: string | undefined;
+  appName: string;
+  secretLastFourChars?: string | undefined;
+}
+/** Note that not all historical events have this field. */
+export interface UserEventPayloadCase38App {
+  /** The App's ID. */
+  id: string;
+  /** The App's name at the moment this even was published (it may have changed since then). */
+  name: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase38 {
+  /** Note that not all historical events have this field. */
+  app?: UserEventPayloadCase38App | undefined;
+  /** The App's ID. Note that not all historical events have this field. */
+  appId?: string | undefined;
+  /** The App's name at the moment this even was published (it may have changed since then). */
+  appName: string;
+  /** UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field. */
+  issuedBefore?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase39 {
+  appId?: string | undefined;
+  appName: string;
+  organizationId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase40 {
+  attackModeActiveUntil?: number | null | undefined;
+  attackModeEnabled: boolean;
+  prevAttackModeActiveUntil?: number | null | undefined;
+  prevAttackModeEnabled?: boolean | undefined;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase41 {
+  /** UNIX timestamp in milliseconds. */
+  expiresAt: number;
+  name?: string | undefined;
+  /** The session it was started from. */
+  originSessionId: string;
+  sessionId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase42 {
+  name?: string | undefined;
+  sessionId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase43 {
+  autoExposeSystemEnvs: boolean;
+  projectId?: string | undefined;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase44 {
+  avatar?: string | undefined;
+}
+export interface UserEventPayloadCase45Project {
   id: string;
   name: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase29 {
-  accessPolicy: UserEventPayloadCase29AccessPolicy;
+export interface UserEventPayloadCase45 {
+  bulkRedirectsLimit: number;
+  prevBulkRedirectsLimit: number;
+  project: UserEventPayloadCase45Project;
 }
-export type UserEventPayloadCase30AccessPolicy = UserEventPayloadCase29AccessPolicy;
+export type UserEventPayloadCase46Project = UserEventPayloadCase45Project;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase30 {
-  accessPolicy: UserEventPayloadCase29AccessPolicy;
-  previousName?: string | undefined;
+export interface UserEventPayloadCase46 {
+  project: UserEventPayloadCase45Project;
+  versionId: string;
 }
-export type UserEventPayloadCase31AccessPolicy = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase31MemberKind = "iam-access-group" | "project" | "team" | "user";
-export interface UserEventPayloadCase31Member {
+export type UserEventPayloadCase47CnsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase47 {
+  cn?: string | undefined;
+  cns?: UserEventPayloadCase47CnsList | undefined;
+  custom: boolean;
+  id?: string | undefined;
+}
+export type UserEventPayloadCase48CnsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase48 {
+  cns: UserEventPayloadCase48CnsList;
+  custom: boolean;
   id: string;
-  kind: UserEventPayloadCase31MemberKind;
+}
+export type UserEventPayloadCase49CnsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase49 {
+  cn?: string | undefined;
+  cns?: UserEventPayloadCase49CnsList | undefined;
+  id?: string | undefined;
+}
+export type UserEventPayloadCase50NewTeam = UserEventPayloadCase22NewTeam;
+export type UserEventPayloadCase50OldTeam = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase50 {
+  id: string;
+  newTeam?: UserEventPayloadCase22NewTeam | undefined;
+  oldTeam?: UserEventPayloadCase22NewTeam | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase51 {
+  dst: string;
+  src: string;
+}
+export type UserEventPayloadCase52CnsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase52 {
+  cn?: string | undefined;
+  cns?: UserEventPayloadCase52CnsList | undefined;
+  id: string;
+}
+export type UserEventPayloadCase53CnsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase53 {
+  cn?: string | undefined;
+  cns?: UserEventPayloadCase53CnsList | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase54 {
+  /** Stable GitHub user id. */
+  actorAccountId: number | null;
+  /** Display name only. Logins are mutable; join on `actorAccountId`. */
+  actorLogin: string;
+  gitOwnerName: string;
+  gitRepositoryName: string;
+  headSha: string;
+  /** The actor opted in on their own pull request instead of approving it. */
+  isAuthor?: boolean | undefined;
+  prNumber: number;
+  reviewUrl: string;
+  /** The `:must-assume` team the approval counted for, e.g. "vercel/leads". */
+  team: string;
+}
+export interface UserEventPayloadCase55Next {
+  autoAddReviewers: boolean;
+  enabled: boolean;
+}
+export type UserEventPayloadCase55Previous = UserEventPayloadCase55Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase55 {
+  gitOwnerName: string;
+  gitRepositoryName: string;
+  next: UserEventPayloadCase55Next;
+  previous: UserEventPayloadCase55Next;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase56 {
+  documentId: string;
+  fingerprint: string;
+  slug: string;
+  title: string;
+}
+/** A single document included in a bulk compliance download. */
+export type UserEventPayloadCase57DocumentsItem = UserEventPayloadCase56;
+export type UserEventPayloadCase57DocumentsList = Array<UserEventPayloadCase56>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase57 {
+  count: number;
+  documents: UserEventPayloadCase57DocumentsList;
+}
+export type UserEventPayloadCase58Configuration = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase58 {
+  configuration: UserEventPayloadCase45Project;
+}
+export interface UserEventPayloadCase59Configuration {
+  id: string;
+  name?: string | undefined;
+}
+export type UserEventPayloadCase59Project = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase59Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase59 {
+  buildsEnabled?: boolean | undefined;
+  configuration: UserEventPayloadCase59Configuration;
+  project: UserEventPayloadCase59Configuration;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase60Configuration = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase60Project = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase60Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase60 {
+  buildsEnabled?: boolean | undefined;
+  configuration: UserEventPayloadCase59Configuration;
+  passive?: boolean | undefined;
+  project: UserEventPayloadCase59Configuration;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase61Configuration = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase61Project = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase61Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase61 {
+  configuration: UserEventPayloadCase59Configuration;
+  project: UserEventPayloadCase59Configuration;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase62Configuration = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase62Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase62 {
+  configuration: UserEventPayloadCase59Configuration;
+  newName: string;
+  team: UserEventPayloadCase45Project;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase63 {
+  githubLogin: string;
+  host?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase64 {
+  githubLogin: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase65 {
+  githubLogin: string;
+  host: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase66 {
+  gitlabEmail: string;
+  gitlabLogin: string;
+  gitlabName?: string | undefined;
+  zeitAccount?: string | undefined;
+  zeitAccountType?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase67 {
+  gitlabLogin: string;
+  gitlabUserId: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase68 {
+  bitbucketEmail: string;
+  bitbucketLogin: string;
+  bitbucketName?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase69 {
+  bitbucketAccountId: string;
+  bitbucketLogin: string;
+}
+export type UserEventPayloadCase70Project = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase70 {
+  prevPurchasedAmount: number;
+  project: UserEventPayloadCase45Project;
+  purchasedAmount: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase71 {
+  metricName: string;
+  [key: string]: unknown;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase72 {
+  reason?: string | undefined;
+  suffix: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase73 {
+  status: string;
+  suffix: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase74 {
+  suffix: string;
+}
+export type UserEventPayloadCase75OldPasswordProtectionDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase75OldPasswordProtection {
+  deploymentType: UserEventPayloadCase75OldPasswordProtectionDeploymentType;
+}
+export type UserEventPayloadCase75PasswordProtectionDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase75PasswordProtection {
+  deploymentType: UserEventPayloadCase75PasswordProtectionDeploymentType;
+}
+export type UserEventPayloadCase75Scope = "team";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase75 {
+  oldPasswordProtection: UserEventPayloadCase75OldPasswordProtection | null;
+  passwordChanged?: boolean | undefined;
+  passwordProtection: UserEventPayloadCase75PasswordProtection | null;
+  scope: UserEventPayloadCase75Scope;
+}
+export type UserEventPayloadCase76OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase76OldSsoProtectionCve55182MigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase76OldSsoProtectionDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase76OldSsoProtection {
+  april2026SecurityIncidentMigrationAppliedFrom?:
+    | UserEventPayloadCase76OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom
+    | null
+    | undefined;
+  cve55182MigrationAppliedFrom?:
+    | UserEventPayloadCase76OldSsoProtectionCve55182MigrationAppliedFrom
+    | null
+    | undefined;
+  deploymentType: UserEventPayloadCase76OldSsoProtectionDeploymentType;
+}
+export type UserEventPayloadCase76Scope = "organization" | "team";
+export type UserEventPayloadCase76SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase76SsoProtectionCve55182MigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase76SsoProtectionDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase76SsoProtection {
+  april2026SecurityIncidentMigrationAppliedFrom?:
+    | UserEventPayloadCase76SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom
+    | null
+    | undefined;
+  cve55182MigrationAppliedFrom?:
+    | UserEventPayloadCase76SsoProtectionCve55182MigrationAppliedFrom
+    | null
+    | undefined;
+  deploymentType: UserEventPayloadCase76SsoProtectionDeploymentType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase76 {
+  oldSsoProtection: UserEventPayloadCase76OldSsoProtection | null;
+  scope: UserEventPayloadCase76Scope;
+  ssoProtection: UserEventPayloadCase76SsoProtection | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase77 {
+  hookName: string;
+  projectId: string;
+  projectName: string;
+  ref: string;
+}
+export interface UserEventPayloadCase78JobDeployHook {
+  createdAt: number;
+  id: string;
+  name: string;
+  ref: string;
+}
+export interface UserEventPayloadCase78Job {
+  deployHook: UserEventPayloadCase78JobDeployHook;
+  state: string;
+}
+export type UserEventPayloadCase78Project = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase78 {
+  job: UserEventPayloadCase78Job;
+  project: UserEventPayloadCase22NewTeam;
+}
+export type UserEventPayloadCase79AliasList = Array<string>;
+/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+export type UserEventPayloadCase79DeploymentAllowListedReadyStateReasonInternal =
+  | "EARLY_IGNORE_STEP"
+  | "IGNORE_STEP"
+  | "NAMESPACE_PRUNED"
+  | "UNAFFECTED_PROJECT"
+  | "UNVERIFIED_COMMIT";
+export type UserEventPayloadCase79DeploymentMetaMap = { [key: string]: string | undefined };
+export interface UserEventPayloadCase79Deployment {
+  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
+  allowListedReadyStateReasonInternal?:
+    | UserEventPayloadCase79DeploymentAllowListedReadyStateReasonInternal
+    | undefined;
+  id: string;
+  meta: UserEventPayloadCase79DeploymentMetaMap;
+  name: string;
+  readyState?: string | undefined;
+  url: string;
+}
+export type UserEventPayloadCase79GitCredentialSource = "external-token";
+export type UserEventPayloadCase79RegionsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase79 {
+  alias?: UserEventPayloadCase79AliasList | undefined;
+  deployment?: UserEventPayloadCase79Deployment | null | undefined;
+  deploymentId?: string | undefined;
+  forced?: boolean | undefined;
+  gitCredentialSource?: UserEventPayloadCase79GitCredentialSource | undefined;
+  name?: string | undefined;
+  plan?: string | undefined;
+  project?: string | undefined;
+  projectId?: string | undefined;
+  regions?: UserEventPayloadCase79RegionsList | undefined;
+  target?: string | null | undefined;
+  type?: string | undefined;
+  url: string;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase0CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase0DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export interface UserEventPayloadCase80JobCase0GitComments {
+  onCommit: boolean;
+  onPullRequest: boolean;
+}
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase0GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase0GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase0GitHashtagVercelItem>;
+export interface UserEventPayloadCase80JobCase0HeadInfo {
+  owner: string;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase0JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase0JobPairsList =
+  Array<UserEventPayloadCase80JobCase0JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase0JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase0NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase0NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase0NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase0Provider = "bitbucket";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase0SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase0SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase0SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase0Type = "bitbucket-push";
+export interface UserEventPayloadCase80JobCase0 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase0CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase0GitHashtagVercelList | undefined;
+  headInfo: UserEventPayloadCase80JobCase0HeadInfo;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase0JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase0JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  name: string;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase0NsnbSideEffect | undefined;
+  owner: string;
+  prId?: number | undefined;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase0Provider;
+  ref: string;
+  repoPushedAt?: number | null | undefined;
+  repoUuid: string;
+  sha: string;
+  silent?: boolean | undefined;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase0SkippedJobPairsList | undefined;
+  slug: string;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase0Type;
+  url?: string | undefined;
+  withCache?: boolean | undefined;
+  workspaceUuid: string;
+}
+export type UserEventPayloadCase80JobCase1GitComments = UserEventPayloadCase80JobCase0GitComments;
+export type UserEventPayloadCase80JobCase1HeadInfo = UserEventPayloadCase80JobCase0HeadInfo;
+export type UserEventPayloadCase80JobCase1Provider = "bitbucket";
+export type UserEventPayloadCase80JobCase1Type = "bitbucket-now-comment";
+/** Represents the payload for a Bitbucket comment job This interface defines the structure of data needed when creating a job to handle comments on Bitbucket pull requests or commits. */
+export interface UserEventPayloadCase80JobCase1 {
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  eventful?: boolean | undefined;
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  headInfo: UserEventPayloadCase80JobCase0HeadInfo;
+  linkedProjectId?: string | undefined;
+  name: string;
+  owner: string;
+  prId: number;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase1Provider;
+  ref: string;
+  repoUuid: string;
+  sha: string;
+  slug: string;
+  type: UserEventPayloadCase80JobCase1Type;
+  workspaceUuid: string;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase2CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase2DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase2GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase2GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase2GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase2GitHashtagVercelItem>;
+/** Information about the head commit/branch for a GitHub repository */
+export interface UserEventPayloadCase80JobCase2HeadInfo {
+  org: string;
+  ref: string;
+  repo: string;
+  repoId: number;
+  sha: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase2JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase2JobPairsList =
+  Array<UserEventPayloadCase80JobCase2JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase2JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase2NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase2NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase2NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase2Provider =
+  | "github"
+  | "github-custom-host"
+  | "github-limited";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase2SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase2SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase2SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase2Type = "pr";
+export interface UserEventPayloadCase80JobCase2 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  beforeSha?: string | undefined;
+  /** Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
+  committerGitUserId?: number | undefined;
+  /** Remote account type of the committer details (github type etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
+  committerGitUserType?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase2CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  customHost?: string | undefined;
+  defaultBranch?: string | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase2GitHashtagVercelList | undefined;
+  githubDeploymentId?: string | undefined;
+  /** Information about the head commit/branch for a GitHub repository */
+  headInfo: UserEventPayloadCase80JobCase2HeadInfo;
+  installationId: number;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  isPrivate: boolean;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase2JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase2JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase2NsnbSideEffect | undefined;
+  org: string;
+  prId: number;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase2Provider;
+  repo: string;
+  repoId: number;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase2SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase2Type;
+  url?: string | undefined;
+  withCache?: boolean | undefined;
+}
+export interface UserEventPayloadCase80JobCase3CommitInfo {
+  earliestSha?: string | undefined;
+  total: number;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase3CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase3DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase3GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase3GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase3GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase3GitHashtagVercelItem>;
+/** Information about the head commit/branch for a GitHub repository */
+export type UserEventPayloadCase80JobCase3HeadInfo = UserEventPayloadCase80JobCase2HeadInfo;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase3JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase3JobPairsList =
+  Array<UserEventPayloadCase80JobCase3JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase3JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase3NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase3NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase3NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase3Provider =
+  | "github"
+  | "github-custom-host"
+  | "github-limited";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase3SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase3SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase3SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase3Type = "push";
+export interface UserEventPayloadCase80JobCase3 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  beforeSha?: string | undefined;
+  commitInfo?: UserEventPayloadCase80JobCase3CommitInfo | undefined;
+  /** Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
+  committerGitUserId?: number | undefined;
+  /** Remote account type of the committer details (github type etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
+  committerGitUserType?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase3CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  customHost?: string | undefined;
+  defaultBranch?: string | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forced?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase3GitHashtagVercelList | undefined;
+  githubDeploymentId?: string | undefined;
+  /** Information about the head commit/branch for a GitHub repository */
+  headInfo: UserEventPayloadCase80JobCase2HeadInfo;
+  installationId: number;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  isPrivate: boolean;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase3JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase3JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase3NsnbSideEffect | undefined;
+  org: string;
+  prId: number | null;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase3Provider;
+  repo: string;
+  repoId: number;
+  repoPushedAt: number | null;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase3SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase3Type;
+  url?: string | undefined;
+  withCache?: boolean | undefined;
+}
+export type UserEventPayloadCase80JobCase4GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Information about the head commit/branch for a GitHub repository */
+export type UserEventPayloadCase80JobCase4HeadInfo = UserEventPayloadCase80JobCase2HeadInfo;
+export type UserEventPayloadCase80JobCase4Provider =
+  | "github"
+  | "github-custom-host"
+  | "github-limited";
+export type UserEventPayloadCase80JobCase4Type = "now-comment";
+export interface UserEventPayloadCase80JobCase4 {
+  beforeSha?: string | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: unknown | null | undefined;
+  customHost?: string | undefined;
+  eventful?: boolean | undefined;
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Information about the head commit/branch for a GitHub repository */
+  headInfo: UserEventPayloadCase80JobCase2HeadInfo;
+  installationId: number;
+  isPrivate: boolean;
+  linkedProjectId?: string | undefined;
+  org: string;
+  prId: number;
+  projectId: unknown | null;
+  provider: UserEventPayloadCase80JobCase4Provider;
+  repo: string;
+  repoId: number;
+  type: UserEventPayloadCase80JobCase4Type;
+}
+export interface UserEventPayloadCase80JobCase5Commit {
+  authorAvatar?: string | null | undefined;
+  authorEmail?: string | null | undefined;
+  authorId?: number | null | undefined;
+  authorLogin?: string | null | undefined;
+  authorName?: string | null | undefined;
+  id: string;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase5CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase5DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase5GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase5GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase5GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase5GitHashtagVercelItem>;
+export interface UserEventPayloadCase80JobCase5HeadInfoProject {
+  defaultBranch?: string | null | undefined;
+  id: string;
+  name?: string | null | undefined;
+  namespace?: string | null | undefined;
+  path?: string | null | undefined;
+  url?: string | null | undefined;
+}
+/** GitLab */
+export interface UserEventPayloadCase80JobCase5HeadInfo {
+  project: UserEventPayloadCase80JobCase5HeadInfoProject;
+  ref: string;
+  sha: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase5JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase5JobPairsList =
+  Array<UserEventPayloadCase80JobCase5JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase5JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase5NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase5NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase5NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase5Project = UserEventPayloadCase80JobCase5HeadInfoProject;
+export type UserEventPayloadCase80JobCase5Provider = "gitlab";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase5SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase5SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase5SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase5Type = "gitlab-push";
+export interface UserEventPayloadCase80JobCase5 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  commit?: UserEventPayloadCase80JobCase5Commit | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase5CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase5GitHashtagVercelList | undefined;
+  /** GitLab */
+  headInfo: UserEventPayloadCase80JobCase5HeadInfo;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase5JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase5JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase5NsnbSideEffect | undefined;
+  prId?: number | undefined;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  project: UserEventPayloadCase80JobCase5HeadInfoProject;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase5Provider;
+  ref: string;
+  repoPushedAt?: number | null | undefined;
+  sha: string;
+  silent?: boolean | undefined;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase5SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase5Type;
+  url?: string | undefined;
+  withCache?: boolean | undefined;
+}
+export type UserEventPayloadCase80JobCase6GitComments = UserEventPayloadCase80JobCase0GitComments;
+export type UserEventPayloadCase80JobCase6HeadInfoProject =
+  UserEventPayloadCase80JobCase5HeadInfoProject;
+/** GitLab */
+export type UserEventPayloadCase80JobCase6HeadInfo = UserEventPayloadCase80JobCase5HeadInfo;
+export type UserEventPayloadCase80JobCase6Project = UserEventPayloadCase80JobCase5HeadInfoProject;
+export type UserEventPayloadCase80JobCase6Provider = "gitlab";
+export type UserEventPayloadCase80JobCase6Type = "gitlab-now-comment";
+export interface UserEventPayloadCase80JobCase6 {
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  eventful?: boolean | undefined;
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** GitLab */
+  headInfo: UserEventPayloadCase80JobCase5HeadInfo;
+  linkedProjectId?: string | undefined;
+  prId: number;
+  project: UserEventPayloadCase80JobCase5HeadInfoProject;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase6Provider;
+  ref: string;
+  sha: string;
+  type: UserEventPayloadCase80JobCase6Type;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase7CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase7DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase7GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase7GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase7GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase7GitHashtagVercelItem>;
+export interface UserEventPayloadCase80JobCase7HeadInfoCommitMetadataAuthor {
+  date: string;
+  email: string;
+  name: string;
+}
+export type UserEventPayloadCase80JobCase7HeadInfoCommitMetadataCommitter =
+  UserEventPayloadCase80JobCase7HeadInfoCommitMetadataAuthor;
+export interface UserEventPayloadCase80JobCase7HeadInfoCommitMetadata {
+  author: UserEventPayloadCase80JobCase7HeadInfoCommitMetadataAuthor;
+  committer: UserEventPayloadCase80JobCase7HeadInfoCommitMetadataAuthor;
+  message: string;
+}
+/** Vercel */
+export interface UserEventPayloadCase80JobCase7HeadInfo {
+  commitMetadata?: UserEventPayloadCase80JobCase7HeadInfoCommitMetadata | undefined;
+  org: string;
+  ref: string;
+  repo: string;
+  sha: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase7JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase7JobPairsList =
+  Array<UserEventPayloadCase80JobCase7JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase7JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase7NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase7NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase7NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase7Provider = "vercel";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase7SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase7SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase7SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase7Type = "vercel-push";
+export interface UserEventPayloadCase80JobCase7 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase7CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  customEnvId?: string | null | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase7GitHashtagVercelList | undefined;
+  /** Vercel */
+  headInfo: UserEventPayloadCase80JobCase7HeadInfo;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase7JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase7JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase7NsnbSideEffect | undefined;
+  org: string;
+  prId?: number | null | undefined;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase7Provider;
+  ref: string;
+  repo: string;
+  repoId: string;
+  repoPushedAt?: number | null | undefined;
+  sha: string;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase7SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase7Type;
+  url?: string | undefined;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase8CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase8DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase8GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase8GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase8GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase8GitHashtagVercelItem>;
+/** Cursor Origin */
+export interface UserEventPayloadCase80JobCase8HeadInfo {
+  /** Owner (namespace) slug, e.g. `acme`. */
+  owner: string;
+  /** Origin namespace id (`ns_...`). */
+  ownerId: string;
+  ref: string;
+  /** Repository name, e.g. `api`. */
+  repo: string;
+  /** Origin repository id. */
+  repoId: string;
+  sha: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase8JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase8JobPairsList =
+  Array<UserEventPayloadCase80JobCase8JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase8JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase8NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase8NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase8NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase8Provider = "cursor-origin";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase8SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase8SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase8SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase8Type = "cursor-origin-push";
+export interface UserEventPayloadCase80JobCase8 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  beforeSha?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase8CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  defaultBranch?: string | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forced?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase8GitHashtagVercelList | undefined;
+  /** Cursor Origin */
+  headInfo: UserEventPayloadCase80JobCase8HeadInfo;
+  /** Origin installation id (`i_...`) used to resolve the credential. */
+  installationId: string;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase8JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase8JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase8NsnbSideEffect | undefined;
+  owner: string;
+  prId?: number | null | undefined;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase8Provider;
+  ref: string;
+  repo: string;
+  repoId: string;
+  repoPushedAt?: number | null | undefined;
+  sha: string;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase8SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase8Type;
+  url?: string | undefined;
+}
+export type UserEventPayloadCase80JobCase9GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Cursor Origin */
+export type UserEventPayloadCase80JobCase9HeadInfo = UserEventPayloadCase80JobCase8HeadInfo;
+export type UserEventPayloadCase80JobCase9Provider = "cursor-origin";
+export type UserEventPayloadCase80JobCase9Type = "cursor-origin-now-comment";
+export interface UserEventPayloadCase80JobCase9 {
+  createdAt?: number | undefined;
+  customEnvId?: unknown | null | undefined;
+  eventful?: boolean | undefined;
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Cursor Origin */
+  headInfo: UserEventPayloadCase80JobCase8HeadInfo;
+  /** Origin installation id (`i_...`) used to resolve the credential. */
+  installationId: string;
+  linkedProjectId?: string | undefined;
+  owner: string;
+  prId: number;
+  projectId: unknown | null;
+  provider: UserEventPayloadCase80JobCase9Provider;
+  repo: string;
+  repoId: string;
+  type: UserEventPayloadCase80JobCase9Type;
+}
+/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+export type UserEventPayloadCase80JobCase10CommitVerification =
+  | "unknown"
+  | "unverified"
+  | "verified";
+export type UserEventPayloadCase80JobCase10DeployHook = UserEventPayloadCase78JobDeployHook;
+/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+export type UserEventPayloadCase80JobCase10GitComments = UserEventPayloadCase80JobCase0GitComments;
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase10GitHashtagVercelItem =
+  | "#VERCEL_BUILD_MACHINE=TURBO"
+  | "#VERCEL_BUILD_PRIO_1"
+  | "#VERCEL_BUILD_PRIO_10"
+  | "#VERCEL_BUILD_PRIO_2"
+  | "#VERCEL_BUILD_PRIO_3"
+  | "#VERCEL_BUILD_PRIO_4"
+  | "#VERCEL_BUILD_PRIO_5"
+  | "#VERCEL_BUILD_PRIO_6"
+  | "#VERCEL_BUILD_PRIO_7"
+  | "#VERCEL_BUILD_PRIO_8"
+  | "#VERCEL_BUILD_PRIO_9"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+  | "#VERCEL_SKIP"
+  | "#VERCEL_V0_MESSAGE";
+/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+export type UserEventPayloadCase80JobCase10GitHashtagVercelList =
+  Array<UserEventPayloadCase80JobCase10GitHashtagVercelItem>;
+export interface UserEventPayloadCase80JobCase10HeadInfo {
+  owner: string;
+  ref: string;
+  repo: string;
+  repoId: string;
+  sha: string;
+}
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase10JobPairsItemList = Array<string>;
+/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+export type UserEventPayloadCase80JobCase10JobPairsList =
+  Array<UserEventPayloadCase80JobCase10JobPairsItemList>;
+/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+export type UserEventPayloadCase80JobCase10JobProjectIdsList = Array<string>;
+export type UserEventPayloadCase80JobCase10NsnbSideEffectAction =
+  | "auto-approved-member"
+  | "auto-approved-pending-invite";
+/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+export interface UserEventPayloadCase80JobCase10NsnbSideEffect {
+  action: UserEventPayloadCase80JobCase10NsnbSideEffectAction;
+  gitUserLogin: string;
+}
+export type UserEventPayloadCase80JobCase10Provider = "entire";
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase10SkippedJobPairsItemList = Array<string>;
+/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+export type UserEventPayloadCase80JobCase10SkippedJobPairsList =
+  Array<UserEventPayloadCase80JobCase10SkippedJobPairsItemList>;
+export type UserEventPayloadCase80JobCase10Type = "entire-push";
+export interface UserEventPayloadCase80JobCase10 {
+  authorized?: boolean | undefined;
+  authorizedBy?: string | undefined;
+  beforeSha?: string | undefined;
+  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
+  commitVerification?: UserEventPayloadCase80JobCase10CommitVerification | undefined;
+  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
+  connectedProjectCount?: number | undefined;
+  createdAt?: number | undefined;
+  customEnvId?: string | null | undefined;
+  defaultBranch?: string | undefined;
+  deployHook?: UserEventPayloadCase78JobDeployHook | undefined;
+  deploymentId?: string | undefined;
+  eventful?: boolean | undefined;
+  forced?: boolean | undefined;
+  forceNew?: boolean | undefined;
+  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
+  gitComments?: UserEventPayloadCase80JobCase0GitComments | undefined;
+  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
+  gitHashtagVercel?: UserEventPayloadCase80JobCase10GitHashtagVercelList | undefined;
+  headInfo: UserEventPayloadCase80JobCase10HeadInfo;
+  /** Entire plugin installation id (`ins_...`) used to resolve the credential. */
+  installationId: string;
+  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
+  isManualGitDeploy?: boolean | undefined;
+  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
+  jobPairs?: UserEventPayloadCase80JobCase10JobPairsList | undefined;
+  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
+  jobProjectIds?: UserEventPayloadCase80JobCase10JobProjectIdsList | undefined;
+  linkedProjectId?: string | undefined;
+  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
+  nsnbSideEffect?: UserEventPayloadCase80JobCase10NsnbSideEffect | undefined;
+  owner: string;
+  /** Entire project id that owns the installation. */
+  ownerId: string;
+  prId?: number | null | undefined;
+  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
+  prIdOrZero?: number | undefined;
+  projectId?: string | undefined;
+  provider: UserEventPayloadCase80JobCase10Provider;
+  ref: string;
+  repo: string;
+  repoId: string;
+  repoPushedAt?: number | null | undefined;
+  sha: string;
+  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
+  skippedJobPairs?: UserEventPayloadCase80JobCase10SkippedJobPairsList | undefined;
+  target?: string | null | undefined;
+  type: UserEventPayloadCase80JobCase10Type;
+}
+export type UserEventPayloadCase80Job =
+  | UserEventPayloadCase80JobCase0
+  | UserEventPayloadCase80JobCase1
+  | UserEventPayloadCase80JobCase2
+  | UserEventPayloadCase80JobCase3
+  | UserEventPayloadCase80JobCase4
+  | UserEventPayloadCase80JobCase5
+  | UserEventPayloadCase80JobCase6
+  | UserEventPayloadCase80JobCase7
+  | UserEventPayloadCase80JobCase8
+  | UserEventPayloadCase80JobCase9
+  | UserEventPayloadCase80JobCase10;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase80 {
+  job: UserEventPayloadCase80Job;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase81 {
+  checkId: string;
+  checkName: string;
+  projectId: string;
+  projectName: string;
+}
+export type DeploymentCheckUpdatedPayloadNextTargetsList = Array<string>;
+export interface DeploymentCheckUpdatedPayloadNext {
+  targets: DeploymentCheckUpdatedPayloadNextTargetsList;
+}
+export type DeploymentCheckUpdatedPayloadPreviousTargetsList = Array<string>;
+export interface DeploymentCheckUpdatedPayloadPrevious {
+  targets: DeploymentCheckUpdatedPayloadPreviousTargetsList;
+}
+/** The payload of the event, if requested. */
+export interface DeploymentCheckUpdatedPayload {
+  checkId: string;
+  checkName: string;
+  next?: DeploymentCheckUpdatedPayloadNext | undefined;
+  previous?: DeploymentCheckUpdatedPayloadPrevious | undefined;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase83NewTeam = UserEventPayloadCase22NewTeam;
+export type UserEventPayloadCase83OldTeam = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase83 {
+  newTeam?: UserEventPayloadCase22NewTeam | undefined;
+  oldTeam?: UserEventPayloadCase22NewTeam | undefined;
+  url: string;
+}
+export type UserEventPayloadCase84Reason = "ip_allow_list";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase84 {
+  gitCommitterName: string;
+  gitUserPlatform: string;
+  projectId?: string | undefined;
+  projectName: string;
+  reason?: UserEventPayloadCase84Reason | undefined;
+  sha: string;
+  source: string;
+}
+export type UserEventPayloadCase85DeploymentMetaMap = { [key: string]: string | undefined };
+export interface UserEventPayloadCase85Deployment {
+  id: string;
+  meta: UserEventPayloadCase85DeploymentMetaMap;
+  name: string;
+  url: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase85 {
+  deployment: UserEventPayloadCase85Deployment;
+  deploymentId: string;
+  projectId?: string | undefined;
+  url: string;
+}
+/** Which rule blocked the deploy. */
+export type UserEventPayloadCase86RuleName = "deploymentSources" | "gitSources";
+/** Team-level or project-level rule. */
+export type UserEventPayloadCase86RuleProvenance = "default" | "project" | "team";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase86 {
+  /** The blocked deployment's id (e.g. `dpl_...`). When present, the message links it to the deployment details (inspector) page. Optional so events emitted before this field was added still render. */
+  deploymentId?: string | undefined;
+  projectId?: string | undefined;
+  projectName: string;
+  /** Which rule blocked the deploy. */
+  ruleName: UserEventPayloadCase86RuleName;
+  /** Team-level or project-level rule. */
+  ruleProvenance: UserEventPayloadCase86RuleProvenance;
+  /** Classified deploy source, e.g. 'cli', 'git', 'integration'. */
+  source: string;
+}
+export type UserEventPayloadCase87Mode = "none";
+export type UserEventPayloadCase87PreviousMode = "none";
+export type UserEventPayloadCase87Scope = "organization";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase87 {
+  mode: UserEventPayloadCase87Mode | null;
+  previousMode: UserEventPayloadCase87PreviousMode | null;
+  scope: UserEventPayloadCase87Scope;
+}
+export type UserEventPayloadCase88Mode = "all" | "email-domain" | "none";
+export type UserEventPayloadCase88PreviousMode = "all" | "email-domain" | "none";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase88 {
+  mode: UserEventPayloadCase88Mode;
+  previousMode: UserEventPayloadCase88PreviousMode;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase89 {
+  deploymentId: string;
+  deploymentName: string | null;
+  deploymentUrl: string | null;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase90ProjectIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase90 {
+  configurationId: string;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  ownerId: string;
+  projectIds?: UserEventPayloadCase90ProjectIdsList | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase91 {
+  domain: string;
+  id: string;
+  mxPriority?: number | undefined;
+  name: string;
+  type: string;
+  value: string;
+}
+export type UserEventPayloadCase92Action = "add" | "delete" | "update";
+export type UserEventPayloadCase92Initiator = "system" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase92 {
+  action: UserEventPayloadCase92Action;
+  domain: string;
+  id: string;
+  initiator: UserEventPayloadCase92Initiator;
+  mxPriority?: number | undefined;
+  name: string;
+  previousValue?: string | undefined;
+  source?: string | undefined;
+  type: string;
+  value: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase93 {
+  domain: string;
+  id: string;
+  name: string;
+  type: string;
+  value: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase94 {
+  name: string;
+  zone?: boolean | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase95 {
+  currency?: string | undefined;
+  name: string;
+  price: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase96 {
+  cdnEnabled: boolean;
+  name: string;
+}
+export type UserEventPayloadCase97NewTeam = UserEventPayloadCase22NewTeam;
+export type UserEventPayloadCase97OldTeam = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase97 {
+  name: string;
+  newTeam?: UserEventPayloadCase22NewTeam | undefined;
+  oldTeam?: UserEventPayloadCase22NewTeam | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase98 {
+  name: string;
+  ownerName: string;
+  teamId: string;
+  userId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase99 {
+  domainId: string;
+  name: string;
+}
+export type UserEventPayloadCase100NameserversList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase100 {
+  id: string;
+  name: string;
+  nameservers: UserEventPayloadCase100NameserversList;
+  previousServiceType: string;
+  serviceType: string;
+}
+export type UserEventPayloadCase101CustomNameserversList = Array<string>;
+export type UserEventPayloadCase101PrevCustomNameserversList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase101 {
+  customNameservers: UserEventPayloadCase101CustomNameserversList | null;
+  domain: string;
+  prevCustomNameservers: UserEventPayloadCase101PrevCustomNameserversList | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase102 {
+  domain: string;
+}
+export type UserEventPayloadCase103EchMode = "auto" | "disabled" | "enabled";
+export type UserEventPayloadCase103PreviousEchMode = "auto" | "disabled" | "enabled";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase103 {
+  domain: string;
+  echMode: UserEventPayloadCase103EchMode;
+  previousEchMode: UserEventPayloadCase103PreviousEchMode;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase104 {
+  domain: string;
+  zone: boolean;
+}
+export type UserEventPayloadCase105Initiator = "system" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase105 {
+  domain: string;
+  initiator: UserEventPayloadCase105Initiator;
+  previousZone?: boolean | undefined;
+  source?: string | undefined;
+  zone: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase106 {
+  fromId: string | null;
+  fromName: string | null;
+  name: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase107 {
+  destinationId: string | null;
+  destinationName: string | null;
+  name: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase108 {
+  destinationId: string;
+  destinationName: string;
+  name: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase109 {
+  domain: string;
+  renew?: boolean | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase110 {
+  currency?: string | undefined;
+  name: string;
+  price?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export type UserEventPayloadCase111 = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase112 {
+  drainName: string | null;
+  drainUrl: string | null;
+  id?: string | undefined;
+  integrationName?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase113 {
+  drainUrl: string | null;
+  integrationName?: string | undefined;
+}
+export type UserEventPayloadCase114SrcImagesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase114 {
+  projectId: string;
+  projectName: string;
+  srcImages: UserEventPayloadCase114SrcImagesList;
+}
+export type UserEventPayloadCase115TagsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase115 {
+  projectId: string;
+  projectName: string;
+  tags: UserEventPayloadCase115TagsList;
+  target?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase116 {
+  path: string;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase117 {
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase118 {
+  email: string;
+  name: string;
+}
+export interface UserEventPayloadCase119PreviousRule {
+  email: string;
+}
+export type UserEventPayloadCase119Team = UserEventPayloadCase59Configuration;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase119 {
+  previousRule: UserEventPayloadCase119PreviousRule;
+  team: UserEventPayloadCase59Configuration;
+}
+export type UserEventPayloadCase120NextRule = UserEventPayloadCase119PreviousRule;
+export type UserEventPayloadCase120PreviousRule = UserEventPayloadCase119PreviousRule;
+export type UserEventPayloadCase120Team = UserEventPayloadCase59Configuration;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase120 {
+  nextRule?: UserEventPayloadCase119PreviousRule | undefined;
+  previousRule?: UserEventPayloadCase119PreviousRule | undefined;
+  team: UserEventPayloadCase59Configuration;
+}
+export interface UserEventPayloadCase121DeletedUser {
+  email: string;
+  username: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase121 {
+  deletedUid?: string | undefined;
+  deletedUser?: UserEventPayloadCase121DeletedUser | undefined;
+  emailDomain?: string | undefined;
+}
+export type UserEventPayloadCase122CustomEnvironmentSlugsList = Array<string>;
+export type UserEventPayloadCase122TargetCase1List = Array<string>;
+export type UserEventPayloadCase122Target = string | UserEventPayloadCase122TargetCase1List;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase122 {
+  customEnvironmentSlugs?: UserEventPayloadCase122CustomEnvironmentSlugsList | undefined;
+  edgeConfigId?: string | null | undefined;
+  edgeConfigTokenId?: string | null | undefined;
+  gitBranch?: string | undefined;
+  id?: string | undefined;
+  ipAddress?: string | undefined;
+  key?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  source?: string | undefined;
+  target?: UserEventPayloadCase122Target | undefined;
+}
+export type UserEventPayloadCase123CustomEnvironmentSlugsList = Array<string>;
+export type UserEventPayloadCase123TargetCase1List = Array<string>;
+export type UserEventPayloadCase123Target = string | UserEventPayloadCase123TargetCase1List;
+export type UserEventPayloadCase123UpdateDiffCustomEnvironmentSlugsByIdMap = {
+  [key: string]: string | undefined;
+};
+export type UserEventPayloadCase123UpdateDiffNewCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase123UpdateDiffNewTargetItem =
+  | "development"
+  | "preview"
+  | "production";
+export type UserEventPayloadCase123UpdateDiffNewTargetList =
+  Array<UserEventPayloadCase123UpdateDiffNewTargetItem>;
+export type UserEventPayloadCase123UpdateDiffOldCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase123UpdateDiffOldTargetItem =
+  | "development"
+  | "preview"
+  | "production";
+export type UserEventPayloadCase123UpdateDiffOldTargetList =
+  Array<UserEventPayloadCase123UpdateDiffOldTargetItem>;
+export interface UserEventPayloadCase123UpdateDiff {
+  changedComment?: boolean | undefined;
+  changedGitBranch?: boolean | undefined;
+  /** Indicates a value was submitted, not whether its plaintext changed. */
+  changedValue: boolean;
+  customEnvironmentSlugsById?:
+    | UserEventPayloadCase123UpdateDiffCustomEnvironmentSlugsByIdMap
+    | undefined;
+  key?: string | undefined;
+  newCustomEnvironmentIds?:
+    | UserEventPayloadCase123UpdateDiffNewCustomEnvironmentIdsList
+    | undefined;
+  newKey?: string | undefined;
+  newTarget?: UserEventPayloadCase123UpdateDiffNewTargetList | undefined;
+  newType?: string | undefined;
+  oldCustomEnvironmentIds?:
+    | UserEventPayloadCase123UpdateDiffOldCustomEnvironmentIdsList
+    | undefined;
+  oldTarget?: UserEventPayloadCase123UpdateDiffOldTargetList | undefined;
+  oldType?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase123 {
+  customEnvironmentSlugs?: UserEventPayloadCase123CustomEnvironmentSlugsList | undefined;
+  edgeConfigId?: string | null | undefined;
+  edgeConfigTokenId?: string | null | undefined;
+  gitBranch?: string | undefined;
+  id?: string | undefined;
+  ipAddress?: string | undefined;
+  key?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  source?: string | undefined;
+  target?: UserEventPayloadCase123Target | undefined;
+  updateDiff?: UserEventPayloadCase123UpdateDiff | undefined;
+}
+export type UserEventPayloadCase124CustomEnvironmentSlugsList = Array<string>;
+export type UserEventPayloadCase124TargetCase1List = Array<string>;
+export type UserEventPayloadCase124Target = string | UserEventPayloadCase124TargetCase1List;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase124 {
+  customEnvironmentSlugs?: UserEventPayloadCase124CustomEnvironmentSlugsList | undefined;
+  edgeConfigId?: string | null | undefined;
+  edgeConfigTokenId?: string | null | undefined;
+  gitBranch?: string | undefined;
+  id?: string | undefined;
+  ipAddress?: string | undefined;
+  key?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  source?: string | undefined;
+  target?: UserEventPayloadCase124Target | undefined;
+  deploymentId: string;
+  deploymentUrl: string;
+}
+export type UserEventPayloadCase125ChangedFieldsList = Array<string>;
+export type UserEventPayloadCase125Visibility = "config" | "secret";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase125 {
+  changedFields?: UserEventPayloadCase125ChangedFieldsList | undefined;
+  key: string;
+  organizationId: string;
+  provider: string;
+  repository: string;
+  visibility: UserEventPayloadCase125Visibility;
+}
+/** The custom environment IDs that this Shared Env Var is scoped to. */
+export type UserEventPayloadCase126CustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase126LastEditedByPrincipalCase0Type = "user";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase126LastEditedByPrincipalCase0 {
+  avatar?: string | undefined;
+  id: string;
+  name?: string | null | undefined;
+  type: UserEventPayloadCase126LastEditedByPrincipalCase0Type;
+  username: string;
+}
+export type UserEventPayloadCase126LastEditedByPrincipalCase1Type = "app";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase126LastEditedByPrincipalCase1 {
+  avatar?: string | undefined;
+  id: string;
+  name: string;
+  type: UserEventPayloadCase126LastEditedByPrincipalCase1Type;
+}
+export type UserEventPayloadCase126LastEditedByPrincipal =
+  | UserEventPayloadCase126LastEditedByPrincipalCase0
+  | UserEventPayloadCase126LastEditedByPrincipalCase1;
+/** The unique identifiers of the projects which the Shared Env Var is linked to. */
+export type UserEventPayloadCase126ProjectIdList = Array<string>;
+/** environments this env variable targets */
+export type UserEventPayloadCase126TargetItem = "development" | "preview" | "production";
+/** environments this env variable targets */
+export type UserEventPayloadCase126TargetList = Array<UserEventPayloadCase126TargetItem>;
+/** The type of this cosmos doc instance, if blank, assume secret. */
+export type UserEventPayloadCase126Type = "encrypted" | "plain" | "sensitive" | "system";
+export type UserEventPayloadCase126ProjectNamesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase126 {
+  /** whether or not this env varible applies to custom environments */
+  applyToAllCustomEnvironments?: boolean | undefined;
+  /** A user provided comment that describes what this Shared Env Var is for. */
+  comment?: string | undefined;
+  /** The date when the Shared Env Var was created. */
+  created?: string | undefined;
+  /** Timestamp for when the Shared Env Var was created. */
+  createdAt?: number | undefined;
+  /** The unique identifier of the user who created the Shared Env Var. */
+  createdBy?: string | null | undefined;
+  /** The custom environment IDs that this Shared Env Var is scoped to. */
+  customEnvironmentIds?: UserEventPayloadCase126CustomEnvironmentIdsList | undefined;
+  /** whether or not this env variable is decrypted */
+  decrypted?: boolean | undefined;
+  /** Timestamp for when the Shared Env Var was (soft) deleted. */
+  deletedAt?: number | undefined;
+  /** The unique identifier of the user who deleted the Shared Env Var. */
+  deletedBy?: string | null | undefined;
+  /** The unique identifier of the Shared Env Var. */
+  id?: string | undefined;
+  /** The name of the Shared Env Var. */
+  key?: string | undefined;
+  /** The last editor full name or username. */
+  lastEditedByDisplayName?: string | undefined;
+  lastEditedByPrincipal?: UserEventPayloadCase126LastEditedByPrincipal | undefined;
+  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
+  ownerId?: string | null | undefined;
+  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
+  projectId?: UserEventPayloadCase126ProjectIdList | undefined;
+  /** environments this env variable targets */
+  target?: UserEventPayloadCase126TargetList | undefined;
+  /** The type of this cosmos doc instance, if blank, assume secret. */
+  type?: UserEventPayloadCase126Type | undefined;
+  /** Timestamp for when the Shared Env Var was last updated. */
+  updatedAt?: number | undefined;
+  /** The unique identifier of the user who last updated the Shared Env Var. */
+  updatedBy?: string | null | undefined;
+  /** The value of the Shared Env Var. */
+  value?: string | Redacted.Redacted<string> | undefined;
+  ipAddress?: string | undefined;
+  projectNames?: UserEventPayloadCase126ProjectNamesList | undefined;
+}
+export type UserEventPayloadCase127TargetItem = "development" | "preview" | "production";
+export type UserEventPayloadCase127TargetList = Array<UserEventPayloadCase127TargetItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase127 {
+  envId: string;
+  envKey: string;
+  organizationId: string;
+  provider: string;
+  repository: string;
+  target: UserEventPayloadCase127TargetList;
+}
+/** The custom environment IDs that this Shared Env Var is scoped to. */
+export type UserEventPayloadCase128NewEnvVarCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase0Type = "user";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase0 {
+  avatar?: string | undefined;
+  id: string;
+  name?: string | null | undefined;
+  type: UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase0Type;
+  username: string;
+}
+export type UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase1Type = "app";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase1 {
+  avatar?: string | undefined;
+  id: string;
+  name: string;
+  type: UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase1Type;
+}
+export type UserEventPayloadCase128NewEnvVarLastEditedByPrincipal =
+  | UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase0
+  | UserEventPayloadCase128NewEnvVarLastEditedByPrincipalCase1;
+/** The unique identifiers of the projects which the Shared Env Var is linked to. */
+export type UserEventPayloadCase128NewEnvVarProjectIdList = Array<string>;
+/** environments this env variable targets */
+export type UserEventPayloadCase128NewEnvVarTargetItem = "development" | "preview" | "production";
+/** environments this env variable targets */
+export type UserEventPayloadCase128NewEnvVarTargetList =
+  Array<UserEventPayloadCase128NewEnvVarTargetItem>;
+/** The type of this cosmos doc instance, if blank, assume secret. */
+export type UserEventPayloadCase128NewEnvVarType = "encrypted" | "plain" | "sensitive" | "system";
+export interface UserEventPayloadCase128NewEnvVar {
+  /** whether or not this env varible applies to custom environments */
+  applyToAllCustomEnvironments?: boolean | undefined;
+  /** A user provided comment that describes what this Shared Env Var is for. */
+  comment?: string | undefined;
+  /** The date when the Shared Env Var was created. */
+  created?: string | undefined;
+  /** Timestamp for when the Shared Env Var was created. */
+  createdAt?: number | undefined;
+  /** The unique identifier of the user who created the Shared Env Var. */
+  createdBy?: string | null | undefined;
+  /** The custom environment IDs that this Shared Env Var is scoped to. */
+  customEnvironmentIds?: UserEventPayloadCase128NewEnvVarCustomEnvironmentIdsList | undefined;
+  /** whether or not this env variable is decrypted */
+  decrypted?: boolean | undefined;
+  /** Timestamp for when the Shared Env Var was (soft) deleted. */
+  deletedAt?: number | undefined;
+  /** The unique identifier of the user who deleted the Shared Env Var. */
+  deletedBy?: string | null | undefined;
+  /** The unique identifier of the Shared Env Var. */
+  id?: string | undefined;
+  /** The name of the Shared Env Var. */
+  key?: string | undefined;
+  /** The last editor full name or username. */
+  lastEditedByDisplayName?: string | undefined;
+  lastEditedByPrincipal?: UserEventPayloadCase128NewEnvVarLastEditedByPrincipal | undefined;
+  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
+  ownerId?: string | null | undefined;
+  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
+  projectId?: UserEventPayloadCase128NewEnvVarProjectIdList | undefined;
+  /** environments this env variable targets */
+  target?: UserEventPayloadCase128NewEnvVarTargetList | undefined;
+  /** The type of this cosmos doc instance, if blank, assume secret. */
+  type?: UserEventPayloadCase128NewEnvVarType | undefined;
+  /** Timestamp for when the Shared Env Var was last updated. */
+  updatedAt?: number | undefined;
+  /** The unique identifier of the user who last updated the Shared Env Var. */
+  updatedBy?: string | null | undefined;
+  /** The value of the Shared Env Var. */
+  value?: string | Redacted.Redacted<string> | undefined;
+}
+/** The custom environment IDs that this Shared Env Var is scoped to. */
+export type UserEventPayloadCase128OldEnvVarCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase0Type = "user";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase0 {
+  avatar?: string | undefined;
+  id: string;
+  name?: string | null | undefined;
+  type: UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase0Type;
+  username: string;
+}
+export type UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase1Type = "app";
+/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
+export interface UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase1 {
+  avatar?: string | undefined;
+  id: string;
+  name: string;
+  type: UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase1Type;
+}
+export type UserEventPayloadCase128OldEnvVarLastEditedByPrincipal =
+  | UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase0
+  | UserEventPayloadCase128OldEnvVarLastEditedByPrincipalCase1;
+/** The unique identifiers of the projects which the Shared Env Var is linked to. */
+export type UserEventPayloadCase128OldEnvVarProjectIdList = Array<string>;
+/** environments this env variable targets */
+export type UserEventPayloadCase128OldEnvVarTargetItem = "development" | "preview" | "production";
+/** environments this env variable targets */
+export type UserEventPayloadCase128OldEnvVarTargetList =
+  Array<UserEventPayloadCase128OldEnvVarTargetItem>;
+/** The type of this cosmos doc instance, if blank, assume secret. */
+export type UserEventPayloadCase128OldEnvVarType = "encrypted" | "plain" | "sensitive" | "system";
+export interface UserEventPayloadCase128OldEnvVar {
+  /** whether or not this env varible applies to custom environments */
+  applyToAllCustomEnvironments?: boolean | undefined;
+  /** A user provided comment that describes what this Shared Env Var is for. */
+  comment?: string | undefined;
+  /** The date when the Shared Env Var was created. */
+  created?: string | undefined;
+  /** Timestamp for when the Shared Env Var was created. */
+  createdAt?: number | undefined;
+  /** The unique identifier of the user who created the Shared Env Var. */
+  createdBy?: string | null | undefined;
+  /** The custom environment IDs that this Shared Env Var is scoped to. */
+  customEnvironmentIds?: UserEventPayloadCase128OldEnvVarCustomEnvironmentIdsList | undefined;
+  /** whether or not this env variable is decrypted */
+  decrypted?: boolean | undefined;
+  /** Timestamp for when the Shared Env Var was (soft) deleted. */
+  deletedAt?: number | undefined;
+  /** The unique identifier of the user who deleted the Shared Env Var. */
+  deletedBy?: string | null | undefined;
+  /** The unique identifier of the Shared Env Var. */
+  id?: string | undefined;
+  /** The name of the Shared Env Var. */
+  key?: string | undefined;
+  /** The last editor full name or username. */
+  lastEditedByDisplayName?: string | undefined;
+  lastEditedByPrincipal?: UserEventPayloadCase128OldEnvVarLastEditedByPrincipal | undefined;
+  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
+  ownerId?: string | null | undefined;
+  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
+  projectId?: UserEventPayloadCase128OldEnvVarProjectIdList | undefined;
+  /** environments this env variable targets */
+  target?: UserEventPayloadCase128OldEnvVarTargetList | undefined;
+  /** The type of this cosmos doc instance, if blank, assume secret. */
+  type?: UserEventPayloadCase128OldEnvVarType | undefined;
+  /** Timestamp for when the Shared Env Var was last updated. */
+  updatedAt?: number | undefined;
+  /** The unique identifier of the user who last updated the Shared Env Var. */
+  updatedBy?: string | null | undefined;
+  /** The value of the Shared Env Var. */
+  value?: string | Redacted.Redacted<string> | undefined;
+}
+export type UserEventPayloadCase128UpdateDiffCustomEnvironmentSlugsByIdMap = {
+  [key: string]: string | undefined;
+};
+export type UserEventPayloadCase128UpdateDiffNewCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase128UpdateDiffNewTargetItem =
+  | "development"
+  | "preview"
+  | "production";
+export type UserEventPayloadCase128UpdateDiffNewTargetList =
+  Array<UserEventPayloadCase128UpdateDiffNewTargetItem>;
+export type UserEventPayloadCase128UpdateDiffOldCustomEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase128UpdateDiffOldTargetItem =
+  | "development"
+  | "preview"
+  | "production";
+export type UserEventPayloadCase128UpdateDiffOldTargetList =
+  Array<UserEventPayloadCase128UpdateDiffOldTargetItem>;
+export interface UserEventPayloadCase128UpdateDiffNewProjectsItem {
+  projectId: string;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase128UpdateDiffNewProjectsList =
+  Array<UserEventPayloadCase128UpdateDiffNewProjectsItem>;
+export type UserEventPayloadCase128UpdateDiffOldProjectsItem =
+  UserEventPayloadCase128UpdateDiffNewProjectsItem;
+export type UserEventPayloadCase128UpdateDiffOldProjectsList =
+  Array<UserEventPayloadCase128UpdateDiffNewProjectsItem>;
+export interface UserEventPayloadCase128UpdateDiff {
+  changedComment?: boolean | undefined;
+  changedGitBranch?: boolean | undefined;
+  /** Indicates a value was submitted, not whether its plaintext changed. */
+  changedValue: boolean;
+  customEnvironmentSlugsById?:
+    | UserEventPayloadCase128UpdateDiffCustomEnvironmentSlugsByIdMap
+    | undefined;
+  key?: string | undefined;
+  newCustomEnvironmentIds?:
+    | UserEventPayloadCase128UpdateDiffNewCustomEnvironmentIdsList
+    | undefined;
+  newKey?: string | undefined;
+  newTarget?: UserEventPayloadCase128UpdateDiffNewTargetList | undefined;
+  newType?: string | undefined;
+  oldCustomEnvironmentIds?:
+    | UserEventPayloadCase128UpdateDiffOldCustomEnvironmentIdsList
+    | undefined;
+  oldTarget?: UserEventPayloadCase128UpdateDiffOldTargetList | undefined;
+  oldType?: string | undefined;
+  id: string;
+  newProjects?: UserEventPayloadCase128UpdateDiffNewProjectsList | undefined;
+  oldProjects?: UserEventPayloadCase128UpdateDiffOldProjectsList | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase128 {
+  newEnvVar?: UserEventPayloadCase128NewEnvVar | undefined;
+  oldEnvVar?: UserEventPayloadCase128OldEnvVar | undefined;
+  updateDiff?: UserEventPayloadCase128UpdateDiff | undefined;
+}
+export type UserEventPayloadCase129Source = "create" | "enable" | "upgrade";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase129 {
+  source: UserEventPayloadCase129Source;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase130 {
+  effectiveAt: number;
+}
+/** Mirrors `PushFailureStage` in `api-git-providers`. */
+export type UserEventPayloadCase131FailureStage =
+  | "authorization"
+  | "push"
+  | "unexpected"
+  | "unknown"
+  | "validation";
+export type UserEventPayloadCase131Outcome = "failure" | "success";
+export type UserEventPayloadCase131Provider = "bitbucket" | "cursor-origin" | "github" | "gitlab";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase131 {
+  /** Stable account id on `provider`. */
+  actorAccountId: string | null;
+  /** Display name only. Logins are mutable; join on `actorAccountId`. */
+  actorLogin: string | null;
+  /** Branch actually pushed to, or the requested one if blocked. */
+  destinationBranch: string | null;
+  /** "owner/name", or the raw request value if blocked before it resolved. */
+  destinationRepo: string;
+  /** Sanitized code, never a raw error message. */
+  failureCode?: string | undefined;
+  /** Mirrors `PushFailureStage` in `api-git-providers`. */
+  failureStage?: UserEventPayloadCase131FailureStage | undefined;
+  /** Set only when an App installation token was minted (GitHub only). */
+  installationId: string | null;
+  outcome: UserEventPayloadCase131Outcome;
+  provider: UserEventPayloadCase131Provider;
+  resultCommitSha: string | null;
+  sourceCommitSha: string | null;
+  /** Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository. */
+  sourceRepo: string | null;
+  usedAppToken: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase132 {
+  edgeConfigDigest: string;
+  edgeConfigId: string;
+  edgeConfigSlug: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase133 {
+  edgeConfigDigest: string;
+  edgeConfigId: string;
+  edgeConfigSlug: string;
+  edgeConfigBackupVersionId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase134 {
+  edgeConfigId: string;
+  edgeConfigSchema?: unknown | undefined;
+  edgeConfigSlug: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase135 {
+  edgeConfigDigest?: string | undefined;
+  edgeConfigId: string;
+  edgeConfigSlug: string;
+}
+export interface UserEventPayloadCase136EdgeConfig {
+  id: string;
+  slug: string;
+}
+export type UserEventPayloadCase136FromAccountType = "team" | "user";
+export interface UserEventPayloadCase136FromAccount {
+  id: string;
+  slug?: string | undefined;
+  type: UserEventPayloadCase136FromAccountType;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase136ToAccountType = "team" | "user";
+export interface UserEventPayloadCase136ToAccount {
+  id: string;
+  slug?: string | undefined;
+  type: UserEventPayloadCase136ToAccountType;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase136 {
+  edgeConfig: UserEventPayloadCase136EdgeConfig;
+  fromAccount: UserEventPayloadCase136FromAccount;
+  toAccount: UserEventPayloadCase136ToAccount;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase137 {
+  edgeConfigId: string;
+  edgeConfigSlug: string;
+  edgeConfigTokenId: string;
+  label: string;
+}
+/** ids of deleted tokens */
+export type UserEventPayloadCase138EdgeConfigTokenIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase138 {
+  edgeConfigId: string;
+  edgeConfigSlug: string;
+  /** ids of deleted tokens */
+  edgeConfigTokenIds: UserEventPayloadCase138EdgeConfigTokenIdsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase139 {
+  fromDeploymentId: string;
+  projectId: string;
+  projectName: string;
+  reason?: string | undefined;
+  toDeploymentId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase140 {
+  accessTokenRotation: boolean;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  permanentTokensExpireAt?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase141 {
+  configurationId: string;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+}
+export interface UserEventPayloadCase142NewOwner {
+  id: string;
+  username: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase142 {
+  configurationId: string;
+  integrationId: string;
+  integrationName?: string | undefined;
+  integrationSlug: string;
+  newOwner: UserEventPayloadCase142NewOwner | null;
+  userId: string;
+}
+export type UserEventPayloadCase143ConfirmedScopesList = Array<string>;
+export type UserEventPayloadCase143ProjectIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase143 {
+  configurationId: string;
+  confirmedScopes: UserEventPayloadCase143ConfirmedScopesList;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  ownerId: string;
+  projectIds?: UserEventPayloadCase143ProjectIdsList | undefined;
+}
+export interface UserEventPayloadCase144Integration {
+  configurationId: string;
+  id: string;
+  name: string;
+  slug: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase144 {
+  integration: UserEventPayloadCase144Integration;
+  destinationTeamId: string;
+  destinationTeamName: string;
+}
+export type UserEventPayloadCase145Integration = UserEventPayloadCase144Integration;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase145 {
+  integration: UserEventPayloadCase144Integration;
+  originTeamId: string;
+  originTeamName: string;
+}
+export interface UserEventPayloadCase146ConfigurationsItem {
+  configurationId: string;
+  integrationId: string;
+  integrationName?: string | undefined;
+  integrationSlug: string;
+}
+export type UserEventPayloadCase146ConfigurationsList =
+  Array<UserEventPayloadCase146ConfigurationsItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase146 {
+  configurations: UserEventPayloadCase146ConfigurationsList;
+  ownerId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase147 {
+  billingPlanId: string;
+  billingPlanName?: string | undefined;
+  configurationId: string;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  ownerId: string;
+}
+export type UserEventPayloadCase148ProjectIdsCase0List = Array<string>;
+export type UserEventPayloadCase148ProjectIdsCase1 = "all";
+export type UserEventPayloadCase148ProjectIds =
+  | UserEventPayloadCase148ProjectIdsCase0List
+  | UserEventPayloadCase148ProjectIdsCase1;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase148 {
+  configurationId: string;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  ownerId: string;
+  projectIds?: UserEventPayloadCase148ProjectIds | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase149 {
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+}
+export interface UserEventPayloadCase150CommandsItem {
+  command: string;
+  errorCode?: string | undefined;
+}
+export type UserEventPayloadCase150CommandsList = Array<UserEventPayloadCase150CommandsItem>;
+export type UserEventPayloadCase150RequestKind = "raw_commands";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase150 {
+  configurationId: string;
+  errorCode?: string | undefined;
+  integrationId: string;
+  integrationProductSlug: string;
+  integrationSlug: string;
+  resourceId: string;
+  commands: UserEventPayloadCase150CommandsList;
+  errorIndex?: number | undefined;
+  readonly: boolean;
+  requestKind: UserEventPayloadCase150RequestKind;
+}
+export type UserEventPayloadCase151RequestKind = "list_keys";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase151 {
+  configurationId: string;
+  errorCode?: string | undefined;
+  integrationId: string;
+  integrationProductSlug: string;
+  integrationSlug: string;
+  resourceId: string;
+  pattern?: string | undefined;
+  requestKind: UserEventPayloadCase151RequestKind;
+  type?: string | undefined;
+}
+export type UserEventPayloadCase152KeysList = Array<string>;
+export type UserEventPayloadCase152RequestKind = "get_keys_metadata";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase152 {
+  configurationId: string;
+  errorCode?: string | undefined;
+  integrationId: string;
+  integrationProductSlug: string;
+  integrationSlug: string;
+  resourceId: string;
+  keys: UserEventPayloadCase152KeysList;
+  requestKind: UserEventPayloadCase152RequestKind;
+}
+export type UserEventPayloadCase153RequestKind = "get_key_data";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase153 {
+  configurationId: string;
+  errorCode?: string | undefined;
+  integrationId: string;
+  integrationProductSlug: string;
+  integrationSlug: string;
+  resourceId: string;
+  key: string;
+  requestKind: UserEventPayloadCase153RequestKind;
+}
+export interface UserEventPayloadCase154QueriesItemPrimaryKeyItem {
+  column: string;
+  value: string | null;
+}
+export type UserEventPayloadCase154QueriesItemPrimaryKeyList =
+  Array<UserEventPayloadCase154QueriesItemPrimaryKeyItem>;
+export type UserEventPayloadCase154QueriesItemTablesList = Array<string>;
+export interface UserEventPayloadCase154QueriesItem {
+  command: string | null;
+  primaryKey?: UserEventPayloadCase154QueriesItemPrimaryKeyList | undefined;
+  rowCount?: number | undefined;
+  tables?: UserEventPayloadCase154QueriesItemTablesList | undefined;
+}
+export type UserEventPayloadCase154QueriesList = Array<UserEventPayloadCase154QueriesItem>;
+export type UserEventPayloadCase154QueryType = "data-edit" | "data-view" | "schema" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase154 {
+  configurationId: string;
+  databaseName: string;
+  errorCode: string | null;
+  failedQueryIndex: number | null;
+  integrationId: string;
+  integrationProductSlug: string;
+  integrationSlug: string;
+  queries: UserEventPayloadCase154QueriesList;
+  queryCount: number;
+  queryType: UserEventPayloadCase154QueryType;
+  readonly: boolean;
+  resourceId: string;
+  rolledBack: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase155 {
+  configurationId: string;
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  resourceId: string;
+  resourceName: string;
+  role: string | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase156 {
+  integrationId: string;
+  integrationName: string;
+  integrationSlug: string;
+  previousSecretExpiresAt: number | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase157 {
+  algorithm: string;
+  issuerId: string;
+  issuerName: string;
+  managedBy?: string | undefined;
+  origin: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase158 {
+  issuerId: string;
+  issuerName: string;
+  managedBy?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase159 {
+  issuerId: string;
+  issuerName: string;
+  keyId?: string | undefined;
+}
+export type UserEventPayloadCase160EnvironmentsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase160 {
+  clientId?: string | undefined;
+  environments?: UserEventPayloadCase160EnvironmentsList | undefined;
+  issuerId: string;
+  issuerName: string;
+  kind: string;
+  projectId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase161 {
+  issuerId: string;
+  issuerName: string;
+  kind: string;
+  policyKey: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase162 {
+  integrationName?: string | undefined;
+  logDrainUrl: string | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase163 {
+  integrationName?: string | undefined;
+  logDrainUrl: string;
+}
+export type UserEventPayloadCase164FactorsCase0ItemOrigin =
+  | "apple"
+  | "bitbucket"
+  | "chatgpt"
+  | "claude"
+  | "email"
+  | "emu-recovery"
+  | "github"
+  | "gitlab"
+  | "google"
+  | "invite"
+  | "magic-link"
+  | "otp"
+  | "otp-link"
+  | "saml"
+  | "webauthn";
+export interface UserEventPayloadCase164FactorsCase0Item {
+  legacy?: boolean | undefined;
+  origin: UserEventPayloadCase164FactorsCase0ItemOrigin;
+  ssoType?: string | undefined;
+  teamId?: string | undefined;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase164FactorsCase0List =
+  Array<UserEventPayloadCase164FactorsCase0Item>;
+export type UserEventPayloadCase164FactorsCase1ItemCase0Origin =
+  | "apple"
+  | "bitbucket"
+  | "chatgpt"
+  | "claude"
+  | "email"
+  | "emu-recovery"
+  | "github"
+  | "gitlab"
+  | "google"
+  | "invite"
+  | "magic-link"
+  | "otp"
+  | "otp-link"
+  | "saml"
+  | "webauthn";
+export interface UserEventPayloadCase164FactorsCase1ItemCase0 {
+  legacy?: boolean | undefined;
+  origin: UserEventPayloadCase164FactorsCase1ItemCase0Origin;
+  ssoType?: string | undefined;
+  teamId?: string | undefined;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase164FactorsCase1ItemCase1Origin =
+  | "recovery-code"
+  | "totp"
+  | "webauthn";
+export interface UserEventPayloadCase164FactorsCase1ItemCase1 {
+  origin: UserEventPayloadCase164FactorsCase1ItemCase1Origin;
+}
+export type UserEventPayloadCase164FactorsCase1Item =
+  | UserEventPayloadCase164FactorsCase1ItemCase0
+  | UserEventPayloadCase164FactorsCase1ItemCase1;
+export type UserEventPayloadCase164FactorsCase1List =
+  Array<UserEventPayloadCase164FactorsCase1Item>;
+export type UserEventPayloadCase164Factors =
+  | UserEventPayloadCase164FactorsCase0List
+  | UserEventPayloadCase164FactorsCase1List;
+export interface UserEventPayloadCase164GeolocationCityNames {
+  en: string;
+}
+export interface UserEventPayloadCase164GeolocationCity {
+  names: UserEventPayloadCase164GeolocationCityNames;
+}
+export type UserEventPayloadCase164GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase164GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase164GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase164GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
+export interface UserEventPayloadCase164Geolocation {
+  city?: UserEventPayloadCase164GeolocationCity | undefined;
+  country: UserEventPayloadCase164GeolocationCity;
+  most_specific_subdivision?: UserEventPayloadCase164GeolocationCity | undefined;
+  regionName?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase164 {
+  env?: string | undefined;
+  factors?: UserEventPayloadCase164Factors | undefined;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
+  /** Browser login correlation ID. This is not an authentication credential. */
+  loginSessionId?: string | undefined;
+  os?: string | undefined;
+  ssoType?: string | undefined;
+  userAgent?: string | undefined;
+  username?: string | undefined;
+  viaApple?: boolean | undefined;
+  viaBitbucket?: boolean | undefined;
+  viaGithub?: boolean | undefined;
+  viaGitlab?: boolean | undefined;
+  viaGoogle?: boolean | undefined;
+  viaOTP?: boolean | undefined;
+  viaPasskey?: boolean | undefined;
+  viaSamlSso?: boolean | undefined;
+}
+export type UserEventPayloadCase165Provider =
+  | "apple"
+  | "bitbucket"
+  | "chatgpt"
+  | "claude"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "google"
+  | "saml";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase165 {
+  login: string;
+  provider: UserEventPayloadCase165Provider;
+}
+export type UserEventPayloadCase166Provider =
+  | "apple"
+  | "bitbucket"
+  | "chatgpt"
+  | "claude"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "google"
+  | "saml";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase166 {
+  provider: UserEventPayloadCase166Provider;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase167 {
+  projectId: string;
+  projectName: string;
+  toDeploymentId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase168 {
+  invoiceCollection: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase169 {
+  enabled: boolean;
+}
+export interface UserEventPayloadCase170PeriodsItem {
+  endDate: string;
+  percent: string;
+  periodNumber: number;
+  startDate: string;
+}
+export type UserEventPayloadCase170PeriodsList = Array<UserEventPayloadCase170PeriodsItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase170 {
+  periods: UserEventPayloadCase170PeriodsList;
+}
+export type UserEventPayloadCase171AllowedIntegrationIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase171 {
+  allowedIntegrationCount?: number | undefined;
+  allowedIntegrationIds?: UserEventPayloadCase171AllowedIntegrationIdsList | undefined;
+  enabled: boolean;
+  resourceOnlyIntegrationCount?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export type UserEventPayloadCase172 = AuthUserAccountUpdateContextOrganization;
+export interface UserEventPayloadCase173Prev {
+  enablePolyrepoBranchRouting?: boolean | undefined;
+  fallbackEnvironment: string;
+  name: string;
+  slug: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase173 {
+  enablePolyrepoBranchRouting?: boolean | undefined;
+  fallbackEnvironment?: string | undefined;
+  id: string;
+  name?: string | undefined;
+  prev: UserEventPayloadCase173Prev;
+  slug?: string | undefined;
+}
+export type UserEventPayloadCase174Group = AuthUserAccountUpdateContextOrganization;
+export type UserEventPayloadCase174Project = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase174 {
+  group: AuthUserAccountUpdateContextOrganization;
+  project: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase175Group = AuthUserAccountUpdateContextOrganization;
+/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+export type UserEventPayloadCase175PrevProjectMicrofrontendsCase0GroupIdsList = Array<string>;
+export interface UserEventPayloadCase175PrevProjectMicrofrontendsCase0 {
+  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
+  defaultRoute?: string | undefined;
+  /** Whether microfrontends are enabled for this project. */
+  enabled: boolean;
+  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+  groupIds: UserEventPayloadCase175PrevProjectMicrofrontendsCase0GroupIdsList;
+  isDefaultApp: boolean;
+  /** Timestamp when the microfrontends settings were last updated. */
+  updatedAt: number;
+}
+/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+export type UserEventPayloadCase175PrevProjectMicrofrontendsCase1GroupIdsList = Array<string>;
+export interface UserEventPayloadCase175PrevProjectMicrofrontendsCase1 {
+  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
+  defaultRoute?: string | undefined;
+  /** Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way. */
+  doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /** Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend. */
+  doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
+  /** Whether microfrontends are enabled for this project. */
+  enabled: boolean;
+  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+  groupIds: UserEventPayloadCase175PrevProjectMicrofrontendsCase1GroupIdsList;
+  isDefaultApp?: boolean | undefined;
+  /** Whether observability data should be routed to this microfrontend project or a root project. */
+  routeObservabilityToThisProject?: boolean | undefined;
+  /** Timestamp when the microfrontends settings were last updated. */
+  updatedAt: number;
+}
+export type UserEventPayloadCase175PrevProjectMicrofrontendsCase2GroupIdsList = Array<unknown>;
+export interface UserEventPayloadCase175PrevProjectMicrofrontendsCase2 {
+  enabled: boolean;
+  freeProjectForLegacyLimits?: boolean | undefined;
+  groupIds: UserEventPayloadCase175PrevProjectMicrofrontendsCase2GroupIdsList;
+  updatedAt: number;
+}
+export type UserEventPayloadCase175PrevProjectMicrofrontends =
+  | UserEventPayloadCase175PrevProjectMicrofrontendsCase0
+  | UserEventPayloadCase175PrevProjectMicrofrontendsCase1
+  | UserEventPayloadCase175PrevProjectMicrofrontendsCase2;
+export interface UserEventPayloadCase175PrevProject {
+  microfrontends?: UserEventPayloadCase175PrevProjectMicrofrontends | undefined;
+}
+export interface UserEventPayloadCase175Prev {
+  project: UserEventPayloadCase175PrevProject;
+}
+/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+export type UserEventPayloadCase175ProjectMicrofrontendsCase0GroupIdsList = Array<string>;
+export interface UserEventPayloadCase175ProjectMicrofrontendsCase0 {
+  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
+  defaultRoute?: string | undefined;
+  /** Whether microfrontends are enabled for this project. */
+  enabled: boolean;
+  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+  groupIds: UserEventPayloadCase175ProjectMicrofrontendsCase0GroupIdsList;
+  isDefaultApp: boolean;
+  /** Timestamp when the microfrontends settings were last updated. */
+  updatedAt: number;
+}
+/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+export type UserEventPayloadCase175ProjectMicrofrontendsCase1GroupIdsList = Array<string>;
+export interface UserEventPayloadCase175ProjectMicrofrontendsCase1 {
+  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
+  defaultRoute?: string | undefined;
+  /** Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way. */
+  doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /** Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend. */
+  doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
+  /** Whether microfrontends are enabled for this project. */
+  enabled: boolean;
+  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
+  freeProjectForLegacyLimits?: boolean | undefined;
+  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
+  groupIds: UserEventPayloadCase175ProjectMicrofrontendsCase1GroupIdsList;
+  isDefaultApp?: boolean | undefined;
+  /** Whether observability data should be routed to this microfrontend project or a root project. */
+  routeObservabilityToThisProject?: boolean | undefined;
+  /** Timestamp when the microfrontends settings were last updated. */
+  updatedAt: number;
+}
+export type UserEventPayloadCase175ProjectMicrofrontendsCase2GroupIdsList = Array<unknown>;
+export interface UserEventPayloadCase175ProjectMicrofrontendsCase2 {
+  enabled: boolean;
+  freeProjectForLegacyLimits?: boolean | undefined;
+  groupIds: UserEventPayloadCase175ProjectMicrofrontendsCase2GroupIdsList;
+  updatedAt: number;
+}
+export type UserEventPayloadCase175ProjectMicrofrontends =
+  | UserEventPayloadCase175ProjectMicrofrontendsCase0
+  | UserEventPayloadCase175ProjectMicrofrontendsCase1
+  | UserEventPayloadCase175ProjectMicrofrontendsCase2;
+export interface UserEventPayloadCase175Project {
+  id: string;
+  microfrontends?: UserEventPayloadCase175ProjectMicrofrontends | undefined;
+  name: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase175 {
+  group: AuthUserAccountUpdateContextOrganization;
+  prev: UserEventPayloadCase175Prev;
+  project: UserEventPayloadCase175Project;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase176 {
+  alertId: string;
+  alertName: string;
+}
+export type UserEventPayloadCase177ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase177 {
+  reason: string;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase177ActorType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase178 {
+  projectId?: string | undefined;
+  projectName: string;
+}
+export type UserEventPayloadCase179SiftRoute = UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase179 {
+  blockReason?: string | undefined;
+  cause: string;
+  ownerId: string;
+  siftRoute?: UserEventPayloadCase22NewTeam | undefined;
+  source: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase180 {
+  cause: string;
+  ownerId: string;
+  reason?: string | null | undefined;
+  source: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase181 {
+  blockReason?: string | undefined;
+  cause: string;
+  ownerId: string;
+  source: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase182 {
+  cause: string;
+  ownerId: string;
+  source: string;
+}
+export type UserEventPayloadCase183NextEnforcementScope = "all" | "preview";
+export type UserEventPayloadCase183NextNewResourceBlockingPolicy = "allow" | "block";
+export interface UserEventPayloadCase183Next {
+  allowUnsafeScriptSrcKeywords: boolean;
+  computedConnectSrc?: string | undefined;
+  computedConnectSrcPreview?: string | undefined;
+  computedScriptSrc?: string | undefined;
+  computedScriptSrcPreview?: string | undefined;
+  connectSrcNotificationsEnabled?: boolean | undefined;
+  enabled: boolean;
+  enforcementScope?: UserEventPayloadCase183NextEnforcementScope | undefined;
+  enforcePercentage: number;
+  mode: string;
+  newResourceBlockingPolicy: UserEventPayloadCase183NextNewResourceBlockingPolicy;
+  omitScriptNonce?: boolean | undefined;
+}
+export type UserEventPayloadCase183PreviousEnforcementScope = "all" | "preview";
+export type UserEventPayloadCase183PreviousNewResourceBlockingPolicy = "allow" | "block";
+export interface UserEventPayloadCase183Previous {
+  allowUnsafeScriptSrcKeywords: boolean;
+  computedConnectSrc?: string | undefined;
+  computedConnectSrcPreview?: string | undefined;
+  computedScriptSrc?: string | undefined;
+  computedScriptSrcPreview?: string | undefined;
+  connectSrcNotificationsEnabled?: boolean | undefined;
+  enabled: boolean;
+  enforcementScope?: UserEventPayloadCase183PreviousEnforcementScope | undefined;
+  enforcePercentage: number;
+  mode: string;
+  newResourceBlockingPolicy: UserEventPayloadCase183PreviousNewResourceBlockingPolicy;
+  omitScriptNonce?: boolean | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase183 {
+  next: UserEventPayloadCase183Next;
+  previous: UserEventPayloadCase183Previous | null;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase184 {
+  headerName: string;
+  justification: string;
+  previousStatus: string;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase185 {
+  headerName: string;
+  justification: string | null;
+  previousStatus: string;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase186 {
+  connectSrcCount: number;
+  connectSrcNormalizationRulesCleared?: boolean | undefined;
+  connectSrcOriginCount: number;
+  connectSrcUserNormalizationRuleCount?: number | undefined;
+  deletedCount: number;
+  headerCount: number;
+  projectId: string;
+  projectName: string;
+  scriptCount: number;
+}
+export type UserEventPayloadCase187ApprovalScope = "all" | "preview";
+export type UserEventPayloadCase187Kind = "connectSrc" | "script";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase187 {
+  approvalScope?: UserEventPayloadCase187ApprovalScope | undefined;
+  justification: string;
+  kind?: UserEventPayloadCase187Kind | undefined;
+  previousStatus: string;
+  projectId: string;
+  url: string;
+}
+export type UserEventPayloadCase188Type = "script";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase188 {
+  projectId: string;
+  resourceUrl: string;
+  type: UserEventPayloadCase188Type;
+}
+export type UserEventPayloadCase189Type = "header";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase189 {
+  headerName: string;
+  projectId: string;
+  type: UserEventPayloadCase189Type;
+}
+export type UserEventPayloadCase190Type = "connectSrc";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase190 {
+  projectId: string;
+  resourceUrl: string;
+  type: UserEventPayloadCase190Type;
+}
+export type UserEventPayloadCase191Kind = "connectSrc" | "script";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase191 {
+  headerName?: string | undefined;
+  justification: string | null;
+  kind?: UserEventPayloadCase191Kind | undefined;
+  previousStatus: string;
+  projectId: string;
+  url?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase192 {
+  justification: string;
+  pattern: string;
+  projectId: string;
+  projectName: string;
+  [key: string]: unknown;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase193 {
+  newName: string;
+  oldName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase194 {
+  connectorId: string;
+  connectorService: string;
+  connectorType: string;
+  emailVerified?: boolean | undefined;
+  environment: string;
+  externalIssuer: string;
+  externalSubject: string;
+  host: string;
+  installationId?: string | undefined;
+  projectId: string;
+  sessionId: string;
+  tenantId?: string | undefined;
+}
+export type UserEventPayloadCase195NextPassportDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase195NextPassport {
+  connectorId: string;
+  deploymentType: UserEventPayloadCase195NextPassportDeploymentType;
+}
+export interface UserEventPayloadCase195Next {
+  passport?: UserEventPayloadCase195NextPassport | null | undefined;
+}
+export type UserEventPayloadCase195PreviousPassportDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase195PreviousPassport {
+  connectorId: string;
+  deploymentType: UserEventPayloadCase195PreviousPassportDeploymentType;
+}
+export interface UserEventPayloadCase195Previous {
+  passport?: UserEventPayloadCase195PreviousPassport | null | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase195 {
+  next: UserEventPayloadCase195Next;
+  previous: UserEventPayloadCase195Previous;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase196NextPassportDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase196NextPassport {
+  connectorId: string;
+  deploymentType: UserEventPayloadCase196NextPassportDeploymentType;
+}
+export interface UserEventPayloadCase196Next {
+  passport?: UserEventPayloadCase196NextPassport | null | undefined;
+}
+export type UserEventPayloadCase196PreviousPassportDeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase196PreviousPassport {
+  connectorId: string;
+  deploymentType: UserEventPayloadCase196PreviousPassportDeploymentType;
+}
+export interface UserEventPayloadCase196Previous {
+  passport?: UserEventPayloadCase196PreviousPassport | null | undefined;
+}
+export type UserEventPayloadCase196Scope = "organization";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase196 {
+  next: UserEventPayloadCase196Next;
+  previous: UserEventPayloadCase196Previous;
+  scope?: UserEventPayloadCase196Scope | undefined;
+}
+export interface UserEventPayloadCase197Perimeter {
+  id: string;
+  name: string;
+  version: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase197 {
+  perimeter: UserEventPayloadCase197Perimeter;
+}
+export type UserEventPayloadCase198Perimeter = UserEventPayloadCase197Perimeter;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase198 {
+  perimeter: UserEventPayloadCase197Perimeter;
+  sourceVersion: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase199 {
+  currency?: string | undefined;
+  enabled?: boolean | undefined;
+  price?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase200 {
+  previewDeploymentSuffix?: string | null | undefined;
+  previousPreviewDeploymentSuffix?: string | null | undefined;
+}
+export type UserEventPayloadCase201ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase201 {
+  previousTeamSuffix: string | null;
+  projectCount: number;
+  reason: string;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase201ActorType;
+}
+export type UserEventPayloadCase202EndpointPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase202Endpoint {
+  awsServiceName: string;
+  configurationId: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase202EndpointPrivateDnsNamesList | undefined;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase202Scope = "network";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase202 {
+  endpoint: UserEventPayloadCase202Endpoint;
+  networkName?: string | undefined;
+  scope: UserEventPayloadCase202Scope;
+}
+export type UserEventPayloadCase203EndpointPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase203Endpoint {
+  awsServiceName: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase203EndpointPrivateDnsNamesList | undefined;
+  projectId: string;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase203Scope = "project";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase203 {
+  endpoint: UserEventPayloadCase203Endpoint;
+  projectName?: string | undefined;
+  scope?: UserEventPayloadCase203Scope | undefined;
+}
+export type UserEventPayloadCase204PrivateLinkEndpoint = UserEventPayloadCase45Project;
+export type UserEventPayloadCase204Scope = "project";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase204 {
+  privateLinkEndpoint: UserEventPayloadCase45Project;
+  projectId: string;
+  projectName?: string | undefined;
+  scope?: UserEventPayloadCase204Scope | undefined;
+}
+export type UserEventPayloadCase205CurrentPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase205Current {
+  awsServiceName: string;
+  configurationId: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase205CurrentPrivateDnsNamesList | undefined;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase205PrevPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase205Prev {
+  awsServiceName: string;
+  configurationId: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase205PrevPrivateDnsNamesList | undefined;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase205Scope = "network";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase205 {
+  current: UserEventPayloadCase205Current;
+  networkName?: string | undefined;
+  prev: UserEventPayloadCase205Prev;
+  scope: UserEventPayloadCase205Scope;
+}
+export type UserEventPayloadCase206CurrentPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase206Current {
+  awsServiceName: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase206CurrentPrivateDnsNamesList | undefined;
+  projectId: string;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase206PrevPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase206Prev {
+  awsServiceName: string;
+  id: string;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase206PrevPrivateDnsNamesList | undefined;
+  projectId: string;
+  vercelRegion: string;
+}
+export type UserEventPayloadCase206Scope = "project";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase206 {
+  current: UserEventPayloadCase206Current;
+  prev: UserEventPayloadCase206Prev;
+  projectName?: string | undefined;
+  scope?: UserEventPayloadCase206Scope | undefined;
+}
+export type UserEventPayloadCase207PreviousEndpointEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase207PreviousEndpointPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase207PreviousEndpoint {
+  environmentIds?: UserEventPayloadCase207PreviousEndpointEnvironmentIdsList | undefined;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase207PreviousEndpointPrivateDnsNamesList | undefined;
+}
+export type UserEventPayloadCase207PrivateLinkEndpointEnvironmentIdsList = Array<string>;
+export type UserEventPayloadCase207PrivateLinkEndpointPrivateDnsNamesList = Array<string>;
+export interface UserEventPayloadCase207PrivateLinkEndpoint {
+  id: string;
+  environmentIds?: UserEventPayloadCase207PrivateLinkEndpointEnvironmentIdsList | undefined;
+  name: string;
+  privateDnsNames?: UserEventPayloadCase207PrivateLinkEndpointPrivateDnsNamesList | undefined;
+}
+export type UserEventPayloadCase207Scope = "project";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase207 {
+  previousEndpoint: UserEventPayloadCase207PreviousEndpoint;
+  privateLinkEndpoint: UserEventPayloadCase207PrivateLinkEndpoint;
+  projectId: string;
+  projectName?: string | undefined;
+  scope?: UserEventPayloadCase207Scope | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase208 {
+  branch: string;
+  projectId?: string | undefined;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase209 {
+  directoryListing: boolean;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase210PrevProjectAnalytics {
+  canceledAt?: number | null | undefined;
+  disabledAt: number;
+  enabledAt: number;
+  id: string;
+  paidAt?: number | undefined;
+  sampleRatePercent?: number | null | undefined;
+  spendLimitInDollars?: number | null | undefined;
+}
+export type UserEventPayloadCase210ProjectAnalytics = UserEventPayloadCase210PrevProjectAnalytics;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase210 {
+  prevProjectAnalytics: UserEventPayloadCase210PrevProjectAnalytics | null;
+  projectAnalytics: UserEventPayloadCase210PrevProjectAnalytics | null;
+  projectId: string;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase211PrevProjectAnalyticsMap = { [key: string]: unknown | undefined };
+export type UserEventPayloadCase211ProjectAnalyticsMap = { [key: string]: unknown | undefined };
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase211 {
+  prevProjectAnalytics?: UserEventPayloadCase211PrevProjectAnalyticsMap | null | undefined;
+  projectAnalytics?: UserEventPayloadCase211ProjectAnalyticsMap | undefined;
+  projectId: string;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase212Action = "disabled" | "enabled" | "regenerated" | "updated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase212 {
+  action: UserEventPayloadCase212Action;
+  isEnvVar?: boolean | undefined;
+  note?: string | undefined;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase213 {
+  avatar?: string | null | undefined;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase214 {
+  avatarDarkMode?: string | null | undefined;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase215 {
+  enableAffectedProjectsDeployments: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase216 {
+  enableExternalRewriteCaching: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase217 {
+  next: unknown;
+  previous: unknown;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase218 {
+  productionDeploymentsFastLane: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase219 {
+  projectId: string;
+  projectName: string;
+  sourceFilesOutsideRootDirectory: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase220 {
+  /** Deployment whose outcome caused a system-initiated elastic resize. */
+  deploymentId?: string | undefined;
+  isSystemInitiated?: boolean | undefined;
+  nextBuildMachineSelection: string;
+  nextBuildMachineType: string;
+  previousBuildMachineSelection: string;
+  previousBuildMachineType?: string | undefined;
+  projectId?: string | undefined;
+  projectName: string;
+  /** For system-initiated (elastic) changes, why the build machine was upgraded/downgraded. Stored as the raw reason code (see `ElasticChangeReason` in `@api/build-machines-types`) and rendered as a human-readable clause in the activity/audit log. */
+  reason?: string | undefined;
+}
+export type UserEventPayloadCase221Widget =
+  | "alert"
+  | "analytics-online"
+  | "analytics-page-views"
+  | "analytics-visitors"
+  | "firewall-allowed"
+  | "firewall-denied"
+  | "observability-alert"
+  | "observability-edge-requests"
+  | "observability-error-rate"
+  | "observability-function-invocations"
+  | "online"
+  | "res"
+  | "shortcut"
+  | "speed-insights-cls"
+  | "speed-insights-lcp"
+  | "speed-insights-res";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase221 {
+  projectId: string;
+  projectName: string;
+  widget: UserEventPayloadCase221Widget | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase222 {
+  certId?: string | undefined;
+  origin?: string | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase223TargetList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase223 {
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  target?: UserEventPayloadCase223TargetList | undefined;
+  updated?: boolean | undefined;
+}
+export type UserEventPayloadCase224ProjectNewConnectConfigurationsItemAwsSubnetIdsList =
+  Array<string>;
+export interface UserEventPayloadCase224ProjectNewConnectConfigurationsItemAws {
+  securityGroupId?: string | undefined;
+  subnetIds: UserEventPayloadCase224ProjectNewConnectConfigurationsItemAwsSubnetIdsList;
+}
+export type UserEventPayloadCase224ProjectNewConnectConfigurationsItemEnvIdCase1 =
+  | "preview"
+  | "production";
+export type UserEventPayloadCase224ProjectNewConnectConfigurationsItemEnvId =
+  | string
+  | UserEventPayloadCase224ProjectNewConnectConfigurationsItemEnvIdCase1;
+export interface UserEventPayloadCase224ProjectNewConnectConfigurationsItem {
+  aws?: UserEventPayloadCase224ProjectNewConnectConfigurationsItemAws | undefined;
+  buildsEnabled: boolean;
+  connectConfigurationId: string;
+  createdAt: number;
+  dc?: string | undefined;
+  envId: UserEventPayloadCase224ProjectNewConnectConfigurationsItemEnvId;
+  passive: boolean;
+  updatedAt: number;
+}
+export type UserEventPayloadCase224ProjectNewConnectConfigurationsList =
+  Array<UserEventPayloadCase224ProjectNewConnectConfigurationsItem>;
+export type UserEventPayloadCase224ProjectOldConnectConfigurationsItemAwsSubnetIdsList =
+  Array<string>;
+export interface UserEventPayloadCase224ProjectOldConnectConfigurationsItemAws {
+  securityGroupId?: string | undefined;
+  subnetIds: UserEventPayloadCase224ProjectOldConnectConfigurationsItemAwsSubnetIdsList;
+}
+export type UserEventPayloadCase224ProjectOldConnectConfigurationsItemEnvIdCase1 =
+  | "preview"
+  | "production";
+export type UserEventPayloadCase224ProjectOldConnectConfigurationsItemEnvId =
+  | string
+  | UserEventPayloadCase224ProjectOldConnectConfigurationsItemEnvIdCase1;
+export interface UserEventPayloadCase224ProjectOldConnectConfigurationsItem {
+  aws?: UserEventPayloadCase224ProjectOldConnectConfigurationsItemAws | undefined;
+  buildsEnabled: boolean;
+  connectConfigurationId: string;
+  createdAt: number;
+  dc?: string | undefined;
+  envId: UserEventPayloadCase224ProjectOldConnectConfigurationsItemEnvId;
+  passive: boolean;
+  updatedAt: number;
+}
+export type UserEventPayloadCase224ProjectOldConnectConfigurationsList =
+  Array<UserEventPayloadCase224ProjectOldConnectConfigurationsItem>;
+export interface UserEventPayloadCase224Project {
+  id: string;
+  name?: string | undefined;
+  newConnectConfigurations: UserEventPayloadCase224ProjectNewConnectConfigurationsList | null;
+  oldConnectConfigurations: UserEventPayloadCase224ProjectOldConnectConfigurationsList | null;
+}
+export type UserEventPayloadCase224Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase224 {
+  project: UserEventPayloadCase224Project;
+  team: UserEventPayloadCase45Project;
+}
+/** The payload of the event, if requested. */
+export type UserEventPayloadCase225 = UserEventPayloadCase128UpdateDiffNewProjectsItem;
+export type UserEventPayloadCase226Action = "disabled" | "enabled";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase226 {
+  action: UserEventPayloadCase226Action;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase227NextDeploymentSourcesList = Array<unknown>;
+export type UserEventPayloadCase227NextGitSourcesList = Array<unknown>;
+export interface UserEventPayloadCase227Next {
+  deploymentSources?: UserEventPayloadCase227NextDeploymentSourcesList | null | undefined;
+  gitSources?: UserEventPayloadCase227NextGitSourcesList | null | undefined;
+}
+export type UserEventPayloadCase227PreviousDeploymentSourcesList = Array<unknown>;
+export type UserEventPayloadCase227PreviousGitSourcesList = Array<unknown>;
+export interface UserEventPayloadCase227Previous {
+  deploymentSources?: UserEventPayloadCase227PreviousDeploymentSourcesList | null | undefined;
+  gitSources?: UserEventPayloadCase227PreviousGitSourcesList | null | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase227 {
+  next: UserEventPayloadCase227Next | null;
+  previous: UserEventPayloadCase227Previous | null;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase228 {
+  name: string;
+  ownerId: string;
+}
+export type UserEventPayloadCase229BuildQueueConfiguration =
+  | "SKIP_NAMESPACE_QUEUE"
+  | "WAIT_FOR_NAMESPACE_QUEUE";
+export type UserEventPayloadCase229OldBuildQueueConfiguration =
+  | "SKIP_NAMESPACE_QUEUE"
+  | "WAIT_FOR_NAMESPACE_QUEUE";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase229 {
+  buildQueueConfiguration?: UserEventPayloadCase229BuildQueueConfiguration | undefined;
+  elasticConcurrencyEnabled: boolean;
+  oldBuildQueueConfiguration?: UserEventPayloadCase229OldBuildQueueConfiguration | undefined;
+  oldElasticConcurrencyEnabled: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase230 {
+  autoAssignCustomDomains: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase231 {
+  previewDeploymentsEnabled: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The type of matching to perform */
+export type UserEventPayloadCase232NextBranchMatcherType = "endsWith" | "equals" | "startsWith";
+export interface UserEventPayloadCase232NextBranchMatcher {
+  /** The pattern to match against branch names */
+  pattern: string;
+  /** The type of matching to perform */
+  type: UserEventPayloadCase232NextBranchMatcherType;
+}
+export interface UserEventPayloadCase232Next {
+  branchMatcher?: UserEventPayloadCase232NextBranchMatcher | undefined;
+}
+/** The type of matching to perform */
+export type UserEventPayloadCase232PreviousBranchMatcherType = "endsWith" | "equals" | "startsWith";
+export interface UserEventPayloadCase232PreviousBranchMatcher {
+  /** The pattern to match against branch names */
+  pattern: string;
+  /** The type of matching to perform */
+  type: UserEventPayloadCase232PreviousBranchMatcherType;
+}
+export interface UserEventPayloadCase232Previous {
+  branchMatcher?: UserEventPayloadCase232PreviousBranchMatcher | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase232 {
+  customEnvironmentId: string;
+  customEnvironmentSlug: string;
+  next: UserEventPayloadCase232Next;
+  previous: UserEventPayloadCase232Previous;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase233 {
+  customEnvironmentId: string;
+  customEnvironmentSlug: string;
+  enableSchedulesByDefault: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase234 {
+  customEnvironmentId: string;
+  customEnvironmentSlug: string;
+  enableSchedulesByDefault?: boolean | undefined;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase235 {
+  customEnvironmentId: string;
+  customEnvironmentSlug: string;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase236 {
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase237 {
+  expiresAt: number;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase238 {
+  enableFunctionsBeta: boolean;
+  projectId: string;
+  projectName?: string | undefined;
+}
+export interface UserEventPayloadCase239Next {
+  functionDefaultTimeout: number;
+}
+export interface UserEventPayloadCase239Previous {
+  functionDefaultTimeout: number | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase239 {
+  next: UserEventPayloadCase239Next;
+  previous: UserEventPayloadCase239Previous;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase240Next {
+  functionDefaultMemoryType: string;
+}
+export interface UserEventPayloadCase240Previous {
+  functionDefaultMemoryType: string | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase240 {
+  next: UserEventPayloadCase240Next;
+  previous: UserEventPayloadCase240Previous;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase241NextFunctionDefaultRegionsList = Array<string>;
+export interface UserEventPayloadCase241Next {
+  functionDefaultRegions: UserEventPayloadCase241NextFunctionDefaultRegionsList;
+}
+export type UserEventPayloadCase241PreviousFunctionDefaultRegionsList = Array<string>;
+export interface UserEventPayloadCase241Previous {
+  functionDefaultRegions: UserEventPayloadCase241PreviousFunctionDefaultRegionsList | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase241 {
+  next: UserEventPayloadCase241Next;
+  previous: UserEventPayloadCase241Previous;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase242Next {
+  functionZeroConfigFailover: boolean;
+}
+export interface UserEventPayloadCase242Previous {
+  functionZeroConfigFailover: boolean | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase242 {
+  next: UserEventPayloadCase242Next;
+  previous: UserEventPayloadCase242Previous;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase243 {
+  previewDeploymentSuffix: string | null;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase244 {
+  newProjectName: string;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase245NextGitProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "v0"
+  | "vercel";
+export interface UserEventPayloadCase245Next {
+  gitProvider: UserEventPayloadCase245NextGitProvider;
+  gitRepoId: string;
+  gitRepositoryName: string;
+}
+export type UserEventPayloadCase245PreviousGitProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "v0"
+  | "vercel";
+export interface UserEventPayloadCase245Previous {
+  gitProvider: UserEventPayloadCase245PreviousGitProvider;
+  gitRepoId: string;
+  gitRepositoryName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase245 {
+  next: UserEventPayloadCase245Next;
+  previous?: UserEventPayloadCase245Previous | undefined;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase246GitProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "github-custom-host"
+  | "github-limited"
+  | "gitlab"
+  | "v0"
+  | "vercel";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase246 {
+  gitProvider: UserEventPayloadCase246GitProvider;
+  gitRepoId: string;
+  gitRepositoryName: string;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase247 {
+  onPullRequest: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase248 {
+  onCommit: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase249 {
+  disableRepositoryDispatchEvents: boolean;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase250CreateDeployments = "disabled" | "enabled";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase250 {
+  createDeployments: UserEventPayloadCase250CreateDeployments;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase251 {
+  projectId: string;
+  projectName: string;
+  requireVerifiedCommits: boolean | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase252 {
+  requireVerifiedCommits: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase253 {
+  disableRepositoryDispatchEvents: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase254 {
+  gitCommitStatus: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase255 {
+  gitLFS: boolean;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase256ConsolidatedGitCommitStatus {
+  enabled: boolean;
+  propagateFailures: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase256 {
+  consolidatedGitCommitStatus: UserEventPayloadCase256ConsolidatedGitCommitStatus | null;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase257Next {
+  commandForIgnoringBuildStep?: string | undefined;
+}
+export type UserEventPayloadCase257Previous = UserEventPayloadCase257Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase257 {
+  next: UserEventPayloadCase257Next;
+  previous: UserEventPayloadCase257Next;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase258 {
+  configuredBy?: string | undefined;
+  domain: string;
+  gitBranch: string | null;
+  projectId: string;
+  projectName: string;
+  redirect: string | null;
+  redirectStatusCode: number | null;
+  target: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase259 {
+  domain: string;
+  projectId: string;
+  projectName: string;
+  redirect?: string | null | undefined;
+  redirectStatusCode?: number | null | undefined;
+  target: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase260 {
+  domain: string;
+  newProjectId: string;
+  newProjectName: string;
+  oldProjectId: string;
+  oldProjectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase261 {
+  domain: string;
+  projectId: string;
+  projectName: string;
+  redirect?: string | null | undefined;
+  redirectStatusCode?: number | null | undefined;
+}
+export type UserEventPayloadCase262ProjectsItemRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export interface UserEventPayloadCase262ProjectsItem {
+  membershipCreatedAt: number;
+  projectId: string;
+  role: UserEventPayloadCase262ProjectsItemRole;
+}
+export type UserEventPayloadCase262ProjectsList = Array<UserEventPayloadCase262ProjectsItem>;
+export interface UserEventPayloadCase262TeamMembership {
+  uid: string;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase262 {
+  directoryType?: string | undefined;
+  projects: UserEventPayloadCase262ProjectsList;
+  teamMembership?: UserEventPayloadCase262TeamMembership | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase263 {
+  configuredBy?: string | null | undefined;
+  domain: string;
+  prevConfiguredBy?: string | null | undefined;
+  projectId: string;
+  projectName: string;
+  target: string;
+}
+export interface UserEventPayloadCase264Project {
+  id?: string | undefined;
+  name: string;
+}
+export type UserEventPayloadCase264ProjectMembershipRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export interface UserEventPayloadCase264ProjectMembership {
+  createdAt: number;
+  role: UserEventPayloadCase264ProjectMembershipRole;
+  uid: string;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase264 {
+  project: UserEventPayloadCase264Project;
+  projectMembership: UserEventPayloadCase264ProjectMembership | null;
+}
+export type UserEventPayloadCase265ProjectRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export interface UserEventPayloadCase265Project {
+  id?: string | undefined;
+  invitedUserId?: string | undefined;
+  invitedUserName: string;
+  name: string;
+  role: UserEventPayloadCase265ProjectRole;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase265 {
+  project: UserEventPayloadCase265Project;
+}
+export type UserEventPayloadCase266Project = UserEventPayloadCase264Project;
+export type UserEventPayloadCase266RemovedMembershipRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export interface UserEventPayloadCase266RemovedMembership {
+  createdAt: number;
+  role: UserEventPayloadCase266RemovedMembershipRole;
+  uid: string;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase266 {
+  project: UserEventPayloadCase264Project;
+  removedMembership: UserEventPayloadCase266RemovedMembership;
+}
+export type UserEventPayloadCase267Project = UserEventPayloadCase45Project;
+export type UserEventPayloadCase267ProjectMembershipRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export type UserEventPayloadCase267ProjectMembershipPreviousRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export interface UserEventPayloadCase267ProjectMembership {
+  createdAt?: number | undefined;
+  role?: UserEventPayloadCase267ProjectMembershipRole | undefined;
+  uid?: string | undefined;
+  previousRole?: UserEventPayloadCase267ProjectMembershipPreviousRole | undefined;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase267 {
+  project: UserEventPayloadCase45Project;
+  projectMembership: UserEventPayloadCase267ProjectMembership;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase268 {
+  newProjectId?: string | undefined;
+  newProjectName: string;
+  originAccountName: string;
+  previousProjectId?: string | undefined;
+  previousProjectName: string;
+  transferId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase269 {
+  destinationAccountName: string | null;
+  previousProjectId?: string | undefined;
+  projectName: string;
+  transferId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase270 {
+  destinationAccountId: string;
+  destinationAccountName: string;
+  originAccountName: string;
+  projectId: string;
+  projectName: string;
+  transferId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase271 {
+  destinationAccountName: string;
+  newProjectId?: string | undefined;
+  newProjectName: string;
+  previousProjectId?: string | undefined;
+  previousProjectName: string;
+  transferId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase272 {
+  projectId: string;
+  projectName: string;
+  source: string;
+}
+export interface UserEventPayloadCase273OldOptionsAllowlistPathsItem {
+  value: string;
+}
+export type UserEventPayloadCase273OldOptionsAllowlistPathsList =
+  Array<UserEventPayloadCase273OldOptionsAllowlistPathsItem>;
+export interface UserEventPayloadCase273OldOptionsAllowlist {
+  paths: UserEventPayloadCase273OldOptionsAllowlistPathsList;
+}
+export type UserEventPayloadCase273OptionsAllowlistPathsItem =
+  UserEventPayloadCase273OldOptionsAllowlistPathsItem;
+export type UserEventPayloadCase273OptionsAllowlistPathsList =
+  Array<UserEventPayloadCase273OldOptionsAllowlistPathsItem>;
+export interface UserEventPayloadCase273OptionsAllowlist {
+  paths: UserEventPayloadCase273OptionsAllowlistPathsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase273 {
+  oldOptionsAllowlist?: UserEventPayloadCase273OldOptionsAllowlist | null | undefined;
+  optionsAllowlist?: UserEventPayloadCase273OptionsAllowlist | null | undefined;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase274OldPasswordProtectionCase0DeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase274OldPasswordProtectionCase0 {
+  deploymentType: UserEventPayloadCase274OldPasswordProtectionCase0DeploymentType;
+}
+export type UserEventPayloadCase274OldPasswordProtectionCase1 =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase274OldPasswordProtection =
+  | UserEventPayloadCase274OldPasswordProtectionCase0
+  | UserEventPayloadCase274OldPasswordProtectionCase1;
+export type UserEventPayloadCase274PasswordProtectionCase0DeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase274PasswordProtectionCase0 {
+  deploymentType: UserEventPayloadCase274PasswordProtectionCase0DeploymentType;
+}
+export type UserEventPayloadCase274PasswordProtectionCase1 =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase274PasswordProtection =
+  | UserEventPayloadCase274PasswordProtectionCase0
+  | UserEventPayloadCase274PasswordProtectionCase1;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase274 {
+  oldPasswordProtection: UserEventPayloadCase274OldPasswordProtection | null;
+  passwordChanged?: boolean | undefined;
+  passwordProtection: UserEventPayloadCase274PasswordProtection | null;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase275NextItemEnvIdCase1 = "preview" | "production";
+export type UserEventPayloadCase275NextItemEnvId =
+  | string
+  | UserEventPayloadCase275NextItemEnvIdCase1;
+export interface UserEventPayloadCase275NextItem {
+  /** Explicit opt-in; missing values are false. */
+  enableBuilds?: boolean | undefined;
+  /** Explicit opt-in; missing values are false. Authorization does not enable a workload. */
+  enableFunctions?: boolean | undefined;
+  envId: UserEventPayloadCase275NextItemEnvId;
+  perimeterId: string;
+}
+export type UserEventPayloadCase275NextList = Array<UserEventPayloadCase275NextItem>;
+export type UserEventPayloadCase275PreviousItemEnvIdCase1 = "preview" | "production";
+export type UserEventPayloadCase275PreviousItemEnvId =
+  | string
+  | UserEventPayloadCase275PreviousItemEnvIdCase1;
+export interface UserEventPayloadCase275PreviousItem {
+  /** Explicit opt-in; missing values are false. */
+  enableBuilds?: boolean | undefined;
+  /** Explicit opt-in; missing values are false. Authorization does not enable a workload. */
+  enableFunctions?: boolean | undefined;
+  envId: UserEventPayloadCase275PreviousItemEnvId;
+  perimeterId: string;
+}
+export type UserEventPayloadCase275PreviousList = Array<UserEventPayloadCase275PreviousItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase275 {
+  next: UserEventPayloadCase275NextList;
+  previous: UserEventPayloadCase275PreviousList;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase276Consent = "granted" | "refused";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase276 {
+  consent: UserEventPayloadCase276Consent;
+  projectId?: string | undefined;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase277 {
+  projectId: string;
+  projectName: string;
+  removeVercelRequestHeaders: boolean;
+}
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase0Project {
+  id: string;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase0Type = "project";
+/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase0 {
+  project: UserEventPayloadCase278RollbackDescriptionPrincipalCase0Project;
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase0Type;
+}
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase1App {
+  /** The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used. */
+  clientId?: string | undefined;
+  /** The internal ID of the Vercel App backing this principal. */
+  id: string;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase1Type = "app";
+/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase1 {
+  app: UserEventPayloadCase278RollbackDescriptionPrincipalCase1App;
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase1Type;
+}
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase2Integration {
+  configurationId: string;
+  integrationId: string;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase2Type = "integration";
+/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase2 {
+  integration: UserEventPayloadCase278RollbackDescriptionPrincipalCase2Integration;
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase2Type;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase3Type = "system";
+/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase3 {
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase3Type;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4Type = "user";
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase0App =
+  UserEventPayloadCase278RollbackDescriptionPrincipalCase1App;
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase0Type = "app";
+/** Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance -- those live on `auth.token`, not on the principal. */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase0 {
+  app: UserEventPayloadCase278RollbackDescriptionPrincipalCase1App;
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase0Type;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase1Integration =
+  UserEventPayloadCase278RollbackDescriptionPrincipalCase2Integration;
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase1Type = "integration";
+/** Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance -- those live on `auth.token`, not on the principal. */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase1 {
+  integration: UserEventPayloadCase278RollbackDescriptionPrincipalCase2Integration;
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase1Type;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4Via =
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase0
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase4ViaCase1;
+export type UserEventPayloadCase278RollbackDescriptionPrincipalCase4User =
+  UserEventPayloadCase278RollbackDescriptionPrincipalCase0Project;
+/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
+export interface UserEventPayloadCase278RollbackDescriptionPrincipalCase4 {
+  type: UserEventPayloadCase278RollbackDescriptionPrincipalCase4Type;
+  via: UserEventPayloadCase278RollbackDescriptionPrincipalCase4Via | null;
+  user: UserEventPayloadCase278RollbackDescriptionPrincipalCase0Project;
+}
+export type UserEventPayloadCase278RollbackDescriptionPrincipal =
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase0
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase1
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase2
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase3
+  | UserEventPayloadCase278RollbackDescriptionPrincipalCase4;
+/** Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback. */
+export interface UserEventPayloadCase278RollbackDescription {
+  /** Timestamp of when the rollback was requested. */
+  createdAt: number;
+  /** User-supplied explanation of why they rolled back the project. Limited to 250 characters. */
+  description: string;
+  principal?: UserEventPayloadCase278RollbackDescriptionPrincipal | undefined;
+  /** The ID of the user who rolled back the project, when the principal was a user. */
+  userId?: string | undefined;
+  /** The username of the user who rolled back the project, when the principal was a user. */
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase278 {
+  deploymentId: string;
+  projectAccountId: string;
+  projectId: string;
+  projectName: string;
+  /** Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback. */
+  rollbackDescription?: UserEventPayloadCase278RollbackDescription | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase279 {
+  projectId: string;
+  projectName: string;
+  targetDeploymentId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase280 {
+  projectId: string;
+  projectName: string;
+  targetDeploymentId?: string | undefined;
+  newTargetPercentage?: number | undefined;
+}
+export type UserEventPayloadCase281FailoverRegionsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase281 {
+  failoverRegions?: UserEventPayloadCase281FailoverRegionsList | undefined;
+  projectId: string;
+  projectName: string;
+  region?: string | undefined;
+}
+export type UserEventPayloadCase282NextIssuerMode = "global" | "team";
+export interface UserEventPayloadCase282Next {
+  issuerMode: UserEventPayloadCase282NextIssuerMode;
+}
+export type UserEventPayloadCase282PreviousIssuerMode = "global" | "team";
+export interface UserEventPayloadCase282Previous {
+  issuerMode?: UserEventPayloadCase282PreviousIssuerMode | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase282 {
+  next: UserEventPayloadCase282Next;
+  previous: UserEventPayloadCase282Previous;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase283 {
+  customerSupportCodeVisibility: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase284 {
+  gitForkProtection: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase285 {
+  projectId: string;
+  projectName: string;
+  protectedSourcemaps: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase286 {
+  inheritDeploymentProtection: boolean;
+  projectId: string;
+  projectName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase287 {
+  projectId: string;
+  projectName: string;
+  publicSource: boolean;
+}
+export interface UserEventPayloadCase288Next {
+  expiration?: string | undefined;
+  expirationCanceled?: string | undefined;
+  expirationErrored?: string | undefined;
+  expirationProduction?: string | undefined;
+}
+export type UserEventPayloadCase288Previous = UserEventPayloadCase288Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase288 {
+  next: UserEventPayloadCase288Next;
+  previous: UserEventPayloadCase288Next;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+}
+export interface UserEventPayloadCase289Next {
+  skewProtectionBoundaryAt: number;
+}
+export interface UserEventPayloadCase289Previous {
+  skewProtectionBoundaryAt?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase289 {
+  next: UserEventPayloadCase289Next;
+  previous: UserEventPayloadCase289Previous;
+  projectId: string;
+  projectName: string;
+}
+export interface UserEventPayloadCase290Next {
+  skewProtectionMaxAge: number;
+}
+export interface UserEventPayloadCase290Previous {
+  skewProtectionMaxAge?: number | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase290 {
+  next: UserEventPayloadCase290Next;
+  previous: UserEventPayloadCase290Previous;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase291NextSkewProtectionAllowedDomainsList = Array<string>;
+export interface UserEventPayloadCase291Next {
+  skewProtectionAllowedDomains: UserEventPayloadCase291NextSkewProtectionAllowedDomainsList;
+}
+export type UserEventPayloadCase291PreviousSkewProtectionAllowedDomainsList = Array<string>;
+export interface UserEventPayloadCase291Previous {
+  skewProtectionAllowedDomains?:
+    | UserEventPayloadCase291PreviousSkewProtectionAllowedDomainsList
+    | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase291 {
+  next: UserEventPayloadCase291Next;
+  previous: UserEventPayloadCase291Previous;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase292OldSsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292OldSsoProtectionCase0Cve55182MigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292OldSsoProtectionCase0DeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase292OldSsoProtectionCase0 {
+  april2026SecurityIncidentMigrationAppliedFrom?:
+    | UserEventPayloadCase292OldSsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom
+    | null
+    | undefined;
+  cve55182MigrationAppliedFrom?:
+    | UserEventPayloadCase292OldSsoProtectionCase0Cve55182MigrationAppliedFrom
+    | null
+    | undefined;
+  deploymentType: UserEventPayloadCase292OldSsoProtectionCase0DeploymentType;
+}
+export type UserEventPayloadCase292OldSsoProtectionCase1 =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292OldSsoProtection =
+  | UserEventPayloadCase292OldSsoProtectionCase0
+  | UserEventPayloadCase292OldSsoProtectionCase1;
+export type UserEventPayloadCase292SsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292SsoProtectionCase0Cve55182MigrationAppliedFrom =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292SsoProtectionCase0DeploymentType =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export interface UserEventPayloadCase292SsoProtectionCase0 {
+  april2026SecurityIncidentMigrationAppliedFrom?:
+    | UserEventPayloadCase292SsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom
+    | null
+    | undefined;
+  cve55182MigrationAppliedFrom?:
+    | UserEventPayloadCase292SsoProtectionCase0Cve55182MigrationAppliedFrom
+    | null
+    | undefined;
+  deploymentType: UserEventPayloadCase292SsoProtectionCase0DeploymentType;
+}
+export type UserEventPayloadCase292SsoProtectionCase1 =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews";
+export type UserEventPayloadCase292SsoProtection =
+  | UserEventPayloadCase292SsoProtectionCase0
+  | UserEventPayloadCase292SsoProtectionCase1;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase292 {
+  oldSsoProtection: UserEventPayloadCase292OldSsoProtection | null;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  ssoProtection: UserEventPayloadCase292SsoProtection | null;
+}
+export type UserEventPayloadCase293NextProjectStaticIpsRegionsList = Array<string>;
+export interface UserEventPayloadCase293NextProjectStaticIps {
+  buildRegion?: string | undefined;
+  builds?: boolean | undefined;
+  enabled: boolean;
+  regions?: UserEventPayloadCase293NextProjectStaticIpsRegionsList | undefined;
+}
+export interface UserEventPayloadCase293NextProject {
+  id?: string | undefined;
+  staticIps: UserEventPayloadCase293NextProjectStaticIps;
+}
+export interface UserEventPayloadCase293Next {
+  project: UserEventPayloadCase293NextProject;
+}
+export type UserEventPayloadCase293PreviousProjectStaticIpsRegionsList = Array<string>;
+export interface UserEventPayloadCase293PreviousProjectStaticIps {
+  buildRegion?: string | undefined;
+  builds?: boolean | undefined;
+  enabled: boolean;
+  regions?: UserEventPayloadCase293PreviousProjectStaticIpsRegionsList | undefined;
+}
+export interface UserEventPayloadCase293PreviousProject {
+  id?: string | undefined;
+  staticIps: UserEventPayloadCase293PreviousProjectStaticIps;
+}
+export interface UserEventPayloadCase293Previous {
+  project: UserEventPayloadCase293PreviousProject;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase293 {
+  next: UserEventPayloadCase293Next;
+  previous: UserEventPayloadCase293Previous;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase294AddedAddressesList = Array<string>;
+export type UserEventPayloadCase294OldTrustedIps =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews"
+  | "production";
+export type UserEventPayloadCase294RemovedAddressesList = Array<string>;
+export type UserEventPayloadCase294TrustedIps =
+  | "all"
+  | "all_except_custom_domains"
+  | "preview"
+  | "prod_deployment_urls_and_all_previews"
+  | "production";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase294 {
+  addedAddresses?: UserEventPayloadCase294AddedAddressesList | null | undefined;
+  oldTrustedIps?: UserEventPayloadCase294OldTrustedIps | null | undefined;
+  projectId: string;
+  projectName: string;
+  removedAddresses?: UserEventPayloadCase294RemovedAddressesList | null | undefined;
+  trustedIps?: UserEventPayloadCase294TrustedIps | null | undefined;
+}
+export type UserEventPayloadCase295AddedProjectsItem = UserEventPayloadCase45Project;
+export type UserEventPayloadCase295AddedProjectsList = Array<UserEventPayloadCase45Project>;
+export type UserEventPayloadCase295AddedProvidersList = Array<string>;
+export type UserEventPayloadCase295RemovedProjectsItem = UserEventPayloadCase45Project;
+export type UserEventPayloadCase295RemovedProjectsList = Array<UserEventPayloadCase45Project>;
+export type UserEventPayloadCase295RemovedProvidersList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase295 {
+  addedProjects: UserEventPayloadCase295AddedProjectsList;
+  addedProviders: UserEventPayloadCase295AddedProvidersList;
+  enableVercelCiSameRepository?: boolean | undefined;
+  projectId: string;
+  projectName: string;
+  removedProjects: UserEventPayloadCase295RemovedProjectsList;
+  removedProviders: UserEventPayloadCase295RemovedProvidersList;
+}
+export interface UserEventPayloadCase296PrevProjectWebAnalytics {
+  canceledAt?: number | undefined;
+  disabledAt?: number | undefined;
+  enabledAt?: number | undefined;
+  hasData?: boolean | undefined;
+  id: string;
+}
+export type UserEventPayloadCase296ProjectWebAnalytics =
+  UserEventPayloadCase296PrevProjectWebAnalytics;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase296 {
+  prevProjectWebAnalytics?: UserEventPayloadCase296PrevProjectWebAnalytics | null | undefined;
+  projectId: string;
+  projectName: string;
+  projectWebAnalytics?: UserEventPayloadCase296PrevProjectWebAnalytics | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase297 {
+  gitProvider: string;
+  gitProviderGroupDescriptor: string;
+  gitScope: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase298 {
+  projectId: string;
+  sandboxId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase299 {
+  alias: string;
+  projectId?: string | undefined;
+  sandboxId?: string | undefined;
+  sandboxName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase300 {
+  expiryNotificationLeadTime: number;
+  projectId: string;
+  projectName: string;
+  sandboxName: string;
+}
+export type UserEventPayloadCase301Processes = "preserve" | "stop";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase301 {
+  processes: UserEventPayloadCase301Processes;
+  projectId: string;
+  sandboxName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase302 {
+  email: string;
+  name: string;
+  projectId: string;
+  sandboxId: string;
+}
+export type UserEventPayloadCase303TargetRegionsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase303 {
+  projectId: string;
+  projectName: string;
+  snapshotId: string;
+  targetRegions: UserEventPayloadCase303TargetRegionsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase304 {
+  instances: number;
+  url: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase305 {
+  email: string;
+  verified: boolean;
+}
+export type UserEventPayloadCase306ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase306 {
+  email: string;
+  verified: boolean;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase306ActorType;
+}
+/** The payload of the event, if requested. */
+export type UserEventPayloadCase307 = UserEventPayloadCase119PreviousRule;
+export type UserEventPayloadCase308NameCase1 = UserEventPayloadCase22NewTeam;
+export type UserEventPayloadCase308Name = string | UserEventPayloadCase22NewTeam;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase308 {
+  name: UserEventPayloadCase308Name;
+  uid: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase309 {
+  newName: string;
+  oldName: string;
+  uid?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase310 {
+  enabled: boolean;
+  firstEnabledAt?: number | undefined;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  updatedAt: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase311 {
+  bio: string;
+}
+export interface UserEventPayloadCase312ScalingRulesValue {
+  max: number;
+  min: number;
+}
+export type UserEventPayloadCase312ScalingRulesMap = {
+  [key: string]: UserEventPayloadCase312ScalingRulesValue | undefined;
+};
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase312 {
+  max: number;
+  min: number;
+  scalingRules: UserEventPayloadCase312ScalingRulesMap;
+  url: string;
+}
+export type UserEventPayloadCase313FactorsItemOrigin =
+  | "apple"
+  | "bitbucket"
+  | "chatgpt"
+  | "claude"
+  | "email"
+  | "github"
+  | "gitlab"
+  | "google"
+  | "otp"
+  | "saml";
+export interface UserEventPayloadCase313FactorsItem {
+  legacy?: boolean | undefined;
+  origin: UserEventPayloadCase313FactorsItemOrigin;
+  ssoType?: string | undefined;
+  teamId?: string | undefined;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase313FactorsList = Array<UserEventPayloadCase313FactorsItem>;
+export type UserEventPayloadCase313GeolocationCityNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase313GeolocationCity = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase313GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase313GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase313GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase313GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase313Geolocation = UserEventPayloadCase164Geolocation;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase313 {
+  env?: string | undefined;
+  factors?: UserEventPayloadCase313FactorsList | undefined;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
+  os?: string | undefined;
+  ssoType?: string | undefined;
+  userAgent?: string | undefined;
+  username?: string | undefined;
+  viaApple?: boolean | undefined;
+  viaBitbucket?: boolean | undefined;
+  viaGithub?: boolean | undefined;
+  viaGitlab?: boolean | undefined;
+  viaGoogle?: boolean | undefined;
+  viaOTP?: boolean | undefined;
+  viaPasskey?: boolean | undefined;
+  viaSamlSso?: boolean | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase314 {
+  bitbucketEmail: string;
+  bitbucketLogin: string;
+  bitbucketName: string;
+  email: string;
+  zeitAccount: string;
+  zeitAccountType: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase315 {
+  email: string;
+  githubLogin: string;
+  zeitAccount: string;
+  zeitAccountType: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase316 {
+  email: string;
+  gitlabEmail: string;
+  gitlabLogin: string;
+  gitlabName: string;
+  zeitAccount: string;
+  zeitAccountType: string;
+}
+export interface UserEventPayloadCase317Previous {
+  sampleRatePercent: number | null;
+  spendLimitInDollars: number | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase317 {
+  analyticsId?: string | undefined;
+  previous: UserEventPayloadCase317Previous;
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  sampleRatePercent: number | null;
+  spendLimitInDollars: number | null;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase318 {
+  acceptanceId: string;
+  termsVersion: string;
+}
+export type UserEventPayloadCase319StoreType = "postgres" | "redis";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase319 {
+  storeType: UserEventPayloadCase319StoreType;
+}
+export type UserEventPayloadCase320Access = "private" | "public";
+export type UserEventPayloadCase320Type =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase320 {
+  access?: UserEventPayloadCase320Access | undefined;
+  computeUnitsMax?: number | undefined;
+  computeUnitsMin?: number | undefined;
+  id: string;
+  name?: string | undefined;
+  suspendTimeoutSeconds?: number | undefined;
+  type: UserEventPayloadCase320Type;
+}
+export type UserEventPayloadCase321Store = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase321 {
+  ownerId?: string | undefined;
+  store: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase322Access = "private" | "public";
+export type UserEventPayloadCase322Type =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase322 {
+  access?: UserEventPayloadCase322Access | undefined;
+  computeUnitsMax?: number | undefined;
+  computeUnitsMin?: number | undefined;
+  id: string;
+  name?: string | undefined;
+  suspendTimeoutSeconds?: number | undefined;
+  type: UserEventPayloadCase322Type;
+  locked: boolean;
+}
+export type UserEventPayloadCase323StoreType =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+export interface UserEventPayloadCase323Store {
+  id: string;
+  name?: string | undefined;
+  type: UserEventPayloadCase323StoreType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase323 {
+  store: UserEventPayloadCase323Store;
+}
+export type UserEventPayloadCase324StoreType =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+export interface UserEventPayloadCase324Store {
+  id: string;
+  name?: string | undefined;
+  type: UserEventPayloadCase324StoreType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase324 {
+  store: UserEventPayloadCase324Store;
+  destinationTeamId: string;
+  destinationTeamName: string;
+}
+export type UserEventPayloadCase325StoreType =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+export interface UserEventPayloadCase325Store {
+  id: string;
+  name?: string | undefined;
+  type: UserEventPayloadCase325StoreType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase325 {
+  store: UserEventPayloadCase325Store;
+  originTeamId: string;
+  originTeamName: string;
+}
+export type UserEventPayloadCase326ActorType = "admin" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase326 {
+  actorId?: string | undefined;
+  actorType?: UserEventPayloadCase326ActorType | undefined;
+  caseNumber?: string | undefined;
+  client?: string | undefined;
+  reason?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase327 {
+  slug: string;
+}
+export type UserEventPayloadCase328Next = "auto-approval" | "block" | "manual-approval";
+export type UserEventPayloadCase328Previous = "auto-approval" | "block" | "manual-approval";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase328 {
+  next: UserEventPayloadCase328Next | null;
+  previous: UserEventPayloadCase328Previous | null;
+  teamSlug?: string | undefined;
+}
+export type UserEventPayloadCase329Action = "reset" | "updated";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase329 {
+  action: UserEventPayloadCase329Action;
+  targetId: string;
+}
+export type UserEventPayloadCase330ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase330 {
+  disabled?: boolean | undefined;
+  actorName?: string | undefined;
+  actorType?: UserEventPayloadCase330ActorType | undefined;
+}
+export type UserEventPayloadCase331Next = "basic" | "elastic" | "enhanced" | "standard" | "turbo";
+export type UserEventPayloadCase331Previous =
+  | "basic"
+  | "elastic"
+  | "enhanced"
+  | "standard"
+  | "turbo";
+export type UserEventPayloadCase331Reason =
+  | "basic-floor"
+  | "build-timeout-failure"
+  | "enospc-failure"
+  | "enterprise-floor"
+  | "high-peak-disk"
+  | "high-peak-memory"
+  | "long-build-duration"
+  | "oom-failure"
+  | "plan-change"
+  | "project-transfer"
+  | "short-build-duration"
+  | "sustained-high-cpu";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase331 {
+  isSystemInitiated?: boolean | undefined;
+  next?: UserEventPayloadCase331Next | undefined;
+  previous?: UserEventPayloadCase331Previous | undefined;
+  reason?: UserEventPayloadCase331Reason | undefined;
+}
+export interface UserEventPayloadCase332ReasonsItem {
+  description: string;
+  slug: string;
+}
+export type UserEventPayloadCase332ReasonsList = Array<UserEventPayloadCase332ReasonsItem>;
+export type UserEventPayloadCase332RemovedUsersValueRole =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export interface UserEventPayloadCase332RemovedUsersValue {
+  confirmed: boolean;
+  confirmedAt?: number | undefined;
+  role: UserEventPayloadCase332RemovedUsersValueRole;
+}
+export type UserEventPayloadCase332RemovedUsersMap = {
+  [key: string]: UserEventPayloadCase332RemovedUsersValue | undefined;
+};
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase332 {
+  by: string;
+  byUid?: string | undefined;
+  reasons?: UserEventPayloadCase332ReasonsList | undefined;
+  removedMemberCount?: number | undefined;
+  removedUsers?: UserEventPayloadCase332RemovedUsersMap | undefined;
+  slug: string;
+  teamId: string;
+  timestamp?: number | undefined;
+}
+export type UserEventPayloadCase333NextDeploymentSourcesList = Array<unknown>;
+export type UserEventPayloadCase333NextGitSourcesList = Array<unknown>;
+export interface UserEventPayloadCase333Next {
+  deploymentSources?: UserEventPayloadCase333NextDeploymentSourcesList | null | undefined;
+  gitSources?: UserEventPayloadCase333NextGitSourcesList | null | undefined;
+}
+export type UserEventPayloadCase333PreviousDeploymentSourcesList = Array<unknown>;
+export type UserEventPayloadCase333PreviousGitSourcesList = Array<unknown>;
+export interface UserEventPayloadCase333Previous {
+  deploymentSources?: UserEventPayloadCase333PreviousDeploymentSourcesList | null | undefined;
+  gitSources?: UserEventPayloadCase333PreviousGitSourcesList | null | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase333 {
+  next: UserEventPayloadCase333Next | null;
+  previous: UserEventPayloadCase333Previous | null;
+}
+export type UserEventPayloadCase334Scope = "organization";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase334 {
+  enabled: boolean;
+  scope?: UserEventPayloadCase334Scope | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase335 {
+  domain?: string | undefined;
+  enabled: boolean;
+}
+export type UserEventPayloadCase336Environment = "preview" | "production";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase336 {
+  enabled: boolean | null;
+  environment: UserEventPayloadCase336Environment;
+  projectId: string;
+  projectName: string;
+}
+export type UserEventPayloadCase337Enabled =
+  | "default"
+  | "default-force"
+  | "off"
+  | "off-force"
+  | "on"
+  | "on-force";
+export type UserEventPayloadCase337Environment = "preview" | "production";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase337 {
+  enabled: UserEventPayloadCase337Enabled;
+  environment: UserEventPayloadCase337Environment;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase338 {
+  emailDomain?: string | null | undefined;
+}
+export type UserEventPayloadCase339InviteIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase339 {
+  deletedCount: number;
+  inviteIds: UserEventPayloadCase339InviteIdsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase340 {
+  expiresAt: string;
+  maxUses: number;
+  name?: string | undefined;
+  publicId: string;
+  role: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase341 {
+  name?: string | undefined;
+  publicId: string;
+}
+export type UserEventPayloadCase342EntitlementsList = Array<string>;
+export type UserEventPayloadCase342InvitedUser = UserEventPayloadCase121DeletedUser;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase342 {
+  directoryType?: string | undefined;
+  entitlements?: UserEventPayloadCase342EntitlementsList | undefined;
+  invitationRole?: string | undefined;
+  invitedEmail?: string | undefined;
+  invitedUid?: string | undefined;
+  invitedUser?: UserEventPayloadCase121DeletedUser | undefined;
+  origin?: string | undefined;
+  ssoType?: string | undefined;
+  teamSlug?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase343 {
+  bitbucketUsername?: string | null | undefined;
+  githubUsername?: string | null | undefined;
+  gitlabUsername?: string | null | undefined;
+  gitUsername?: string | undefined;
+  teamId?: string | undefined;
+  teamName: string;
+  updatedUid?: string | undefined;
+  username?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase344 {
+  bitbucketUsername?: string | null | undefined;
+  githubUsername?: string | null | undefined;
+  gitlabUsername?: string | null | undefined;
+  gitUsername?: string | null | undefined;
+  teamName: string;
+  username?: string | undefined;
+}
+export type UserEventPayloadCase345DeletedUser = UserEventPayloadCase121DeletedUser;
+export type UserEventPayloadCase345NewPlan = "enterprise" | "hobby" | "pro";
+export type UserEventPayloadCase345PreviousPlan = "enterprise" | "hobby" | "pro";
+export type UserEventPayloadCase345Role =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase345 {
+  /** Whether the removal was system-initiated rather than human-initiated. */
+  automated?: boolean | undefined;
+  bitbucketUsername?: string | null | undefined;
+  deletedUid?: string | undefined;
+  deletedUser?: UserEventPayloadCase121DeletedUser | undefined;
+  directoryType?: string | undefined;
+  githubUsername?: string | null | undefined;
+  gitlabUsername?: string | null | undefined;
+  newPlan?: UserEventPayloadCase345NewPlan | undefined;
+  previousPlan?: UserEventPayloadCase345PreviousPlan | undefined;
+  /** Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`). */
+  reason?: string | undefined;
+  role?: UserEventPayloadCase345Role | undefined;
+}
+export type UserEventPayloadCase346User = UserEventPayloadCase142NewOwner;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase346 {
+  entitlement: string;
+  user: UserEventPayloadCase142NewOwner;
+}
+export type UserEventPayloadCase347User = UserEventPayloadCase142NewOwner;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase347 {
+  entitlement: string;
+  previousCanceledAt?: string | undefined;
+  user: UserEventPayloadCase142NewOwner;
+}
+export type UserEventPayloadCase348EntitlementsList = Array<string>;
+export interface UserEventPayloadCase348InvitedBy {
+  email: string;
+  name?: string | undefined;
+  userId?: string | undefined;
+}
+export type UserEventPayloadCase348TeamPermissionsList = Array<string>;
+export type UserEventPayloadCase348TeamRolesList = Array<string>;
+export type UserEventPayloadCase348UpdatedUser = UserEventPayloadCase121DeletedUser;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase348 {
+  entitlements?: UserEventPayloadCase348EntitlementsList | undefined;
+  invitedBy?: UserEventPayloadCase348InvitedBy | undefined;
+  origin?: string | undefined;
+  role?: string | undefined;
+  teamPermissions?: UserEventPayloadCase348TeamPermissionsList | undefined;
+  teamRoles?: UserEventPayloadCase348TeamRolesList | undefined;
+  teamSlug?: string | undefined;
+  uid?: string | undefined;
+  updatedUid?: string | undefined;
+  updatedUser?: UserEventPayloadCase121DeletedUser | undefined;
+}
+export type UserEventPayloadCase349Source =
+  | "account-update"
+  | "bitbucket"
+  | "dsync"
+  | "feedback"
+  | "github"
+  | "gitlab"
+  | "import"
+  | "link"
+  | "mail"
+  | "nsnb-auto-approve"
+  | "nsnb-hobby-upgrade"
+  | "nsnb-invite"
+  | "nsnb-redeploy"
+  | "nsnb-redeploy-attribution-card"
+  | "nsnb-request-access"
+  | "nsnb-viewer-upgrade"
+  | "org-admin-sync"
+  | "organization-teams"
+  | "saml"
+  | "teams";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase349 {
+  bitbucketUsername?: string | undefined;
+  githubUsername?: string | undefined;
+  gitlabUsername?: string | undefined;
+  gitUsername?: string | undefined;
+  requestedTeamName: string;
+  requestedTeamSlug?: string | undefined;
+  requestedUserName?: string | undefined;
+  source?: UserEventPayloadCase349Source | undefined;
+}
+export type UserEventPayloadCase350PreviousTeamPermissionsItem =
+  | "AiGatewayBudgetManager"
+  | "AiGatewayCredits"
+  | "AiGatewaySettings"
+  | "AiGatewayTranscriptsManager"
+  | "AiGatewayTranscriptsViewer"
+  | "AiGatewayUser"
+  | "ConnectorManager"
+  | "CreateProject"
+  | "EnvVariableManager"
+  | "EnvironmentManager"
+  | "FullProductionDeployment"
+  | "IntegrationManager"
+  | "OrgAdmin"
+  | "OrgViewer"
+  | "UsageViewer"
+  | "V0Builder"
+  | "V0Chatter"
+  | "V0Viewer"
+  | "WorkflowDecryptor";
+export type UserEventPayloadCase350PreviousTeamPermissionsList =
+  Array<UserEventPayloadCase350PreviousTeamPermissionsItem>;
+export type UserEventPayloadCase350PreviousTeamRolesItem =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase350PreviousTeamRolesList =
+  Array<UserEventPayloadCase350PreviousTeamRolesItem>;
+export type UserEventPayloadCase350TeamPermissionsItem =
+  | "AiGatewayBudgetManager"
+  | "AiGatewayCredits"
+  | "AiGatewaySettings"
+  | "AiGatewayTranscriptsManager"
+  | "AiGatewayTranscriptsViewer"
+  | "AiGatewayUser"
+  | "ConnectorManager"
+  | "CreateProject"
+  | "EnvVariableManager"
+  | "EnvironmentManager"
+  | "FullProductionDeployment"
+  | "IntegrationManager"
+  | "OrgAdmin"
+  | "OrgViewer"
+  | "UsageViewer"
+  | "V0Builder"
+  | "V0Chatter"
+  | "V0Viewer"
+  | "WorkflowDecryptor";
+export type UserEventPayloadCase350TeamPermissionsList =
+  Array<UserEventPayloadCase350TeamPermissionsItem>;
+export type UserEventPayloadCase350TeamRolesItem =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase350TeamRolesList = Array<UserEventPayloadCase350TeamRolesItem>;
+export type UserEventPayloadCase350UpdatedUser = UserEventPayloadCase121DeletedUser;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase350 {
+  directoryType?: string | undefined;
+  origin?: string | undefined;
+  previousRole: string;
+  previousTeamPermissions?: UserEventPayloadCase350PreviousTeamPermissionsList | undefined;
+  previousTeamRoles?: UserEventPayloadCase350PreviousTeamRolesList | undefined;
+  role?: string | undefined;
+  ssoType?: string | undefined;
+  teamPermissions?: UserEventPayloadCase350TeamPermissionsList | undefined;
+  teamRoles?: UserEventPayloadCase350TeamRolesList | undefined;
+  teamSlug?: string | undefined;
+  updatedUid?: string | undefined;
+  updatedUser?: UserEventPayloadCase121DeletedUser | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase351 {
+  authorized: boolean;
+  email?: string | undefined;
+  reason?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase352 {
+  enforced: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase353 {
+  nextConcurrentBuilds: number;
+  previousConcurrentBuilds: number;
+}
+export type UserEventPayloadCase354Plan = "enterprise" | "hobby" | "pro";
+export interface UserEventPayloadCase354Trial {
+  end: number;
+  start: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase354 {
+  plan: UserEventPayloadCase354Plan;
+  trial?: UserEventPayloadCase354Trial | null | undefined;
+}
+export type UserEventPayloadCase355Plan = "enterprise" | "hobby" | "pro";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase355 {
+  convertedFromTrial: boolean;
+  invoiceId: string;
+  plan: UserEventPayloadCase355Plan;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase356 {
+  inviteCode?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase357 {
+  name?: string | undefined;
+}
+export type UserEventPayloadCase358ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase358 {
+  name?: string | undefined;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase358ActorType;
+}
+export type UserEventPayloadCase359Consent = "granted" | "refused";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase359 {
+  consent: UserEventPayloadCase359Consent;
+}
+/** Represents configuration for remote caching */
+export type UserEventPayloadCase360RemoteCaching = AuthUserRemoteCaching;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase360 {
+  /** Represents configuration for remote caching */
+  remoteCaching?: AuthUserRemoteCaching | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase361 {
+  deletedCount: number;
+}
+export type UserEventPayloadCase362ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase362 {
+  enrolled?: boolean | undefined;
+  actorName?: string | undefined;
+  actorType?: UserEventPayloadCase362ActorType | undefined;
+}
+export type UserEventPayloadCase363Enabled = "default" | "off" | "on";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase363 {
+  enabled: UserEventPayloadCase363Enabled;
+}
+export type UserEventPayloadCase364Scope = "dashboard" | "log-drains";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase364 {
+  enabled: boolean;
+  scope: UserEventPayloadCase364Scope;
+}
+export interface UserEventPayloadCase365NextValueCase0 {
+  accessGroupId: string;
+}
+export type UserEventPayloadCase365NextValueCase1TeamPermissionsItem =
+  | "AiGatewayBudgetManager"
+  | "AiGatewayCredits"
+  | "AiGatewaySettings"
+  | "AiGatewayTranscriptsManager"
+  | "AiGatewayTranscriptsViewer"
+  | "AiGatewayUser"
+  | "ConnectorManager"
+  | "CreateProject"
+  | "EnvVariableManager"
+  | "EnvironmentManager"
+  | "FullProductionDeployment"
+  | "IntegrationManager"
+  | "OrgAdmin"
+  | "OrgViewer"
+  | "UsageViewer"
+  | "V0Builder"
+  | "V0Chatter"
+  | "V0Viewer"
+  | "WorkflowDecryptor";
+export type UserEventPayloadCase365NextValueCase1TeamPermissionsList =
+  Array<UserEventPayloadCase365NextValueCase1TeamPermissionsItem>;
+export type UserEventPayloadCase365NextValueCase1TeamRolesItem =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase365NextValueCase1TeamRolesList =
+  Array<UserEventPayloadCase365NextValueCase1TeamRolesItem>;
+export interface UserEventPayloadCase365NextValueCase1 {
+  teamPermissions?: UserEventPayloadCase365NextValueCase1TeamPermissionsList | undefined;
+  teamRoles: UserEventPayloadCase365NextValueCase1TeamRolesList;
+}
+export type UserEventPayloadCase365NextValueCase2 =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase365NextValue =
+  | UserEventPayloadCase365NextValueCase0
+  | UserEventPayloadCase365NextValueCase1
+  | UserEventPayloadCase365NextValueCase2;
+export type UserEventPayloadCase365NextMap = {
+  [key: string]: UserEventPayloadCase365NextValue | undefined;
+};
+export type UserEventPayloadCase365PreviousValueCase0 = UserEventPayloadCase365NextValueCase0;
+export type UserEventPayloadCase365PreviousValueCase1TeamPermissionsItem =
+  | "AiGatewayBudgetManager"
+  | "AiGatewayCredits"
+  | "AiGatewaySettings"
+  | "AiGatewayTranscriptsManager"
+  | "AiGatewayTranscriptsViewer"
+  | "AiGatewayUser"
+  | "ConnectorManager"
+  | "CreateProject"
+  | "EnvVariableManager"
+  | "EnvironmentManager"
+  | "FullProductionDeployment"
+  | "IntegrationManager"
+  | "OrgAdmin"
+  | "OrgViewer"
+  | "UsageViewer"
+  | "V0Builder"
+  | "V0Chatter"
+  | "V0Viewer"
+  | "WorkflowDecryptor";
+export type UserEventPayloadCase365PreviousValueCase1TeamPermissionsList =
+  Array<UserEventPayloadCase365PreviousValueCase1TeamPermissionsItem>;
+export type UserEventPayloadCase365PreviousValueCase1TeamRolesItem =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase365PreviousValueCase1TeamRolesList =
+  Array<UserEventPayloadCase365PreviousValueCase1TeamRolesItem>;
+export interface UserEventPayloadCase365PreviousValueCase1 {
+  teamPermissions?: UserEventPayloadCase365PreviousValueCase1TeamPermissionsList | undefined;
+  teamRoles: UserEventPayloadCase365PreviousValueCase1TeamRolesList;
+}
+export type UserEventPayloadCase365PreviousValueCase2 =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export type UserEventPayloadCase365PreviousValue =
+  | UserEventPayloadCase365NextValueCase0
+  | UserEventPayloadCase365PreviousValueCase1
+  | UserEventPayloadCase365PreviousValueCase2;
+export type UserEventPayloadCase365PreviousMap = {
+  [key: string]: UserEventPayloadCase365PreviousValue | undefined;
+};
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase365 {
+  next?: UserEventPayloadCase365NextMap | undefined;
+  previous?: UserEventPayloadCase365PreviousMap | undefined;
+}
+export type UserEventPayloadCase366IpsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase366 {
+  domain: string;
+  ips: UserEventPayloadCase366IpsList;
+}
+export type UserEventPayloadCase367TokenTypesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase367 {
+  tokenTypes: UserEventPayloadCase367TokenTypesList;
+}
+export type UserEventPayloadCase368FiltersProjectIdsList = Array<string>;
+export type UserEventPayloadCase368FiltersTypesList = Array<string>;
+export interface UserEventPayloadCase368Filters {
+  alertGroupId?: string | undefined;
+  projectIds?: UserEventPayloadCase368FiltersProjectIdsList | undefined;
+  types?: UserEventPayloadCase368FiltersTypesList | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase368 {
+  exportId: string;
+  filters?: UserEventPayloadCase368Filters | undefined;
+  format: string;
+  from: number;
+  to: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase369 {
+  fileId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase370 {
+  slug?: string | undefined;
+}
+export type UserEventPayloadCase371ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase371 {
+  slug?: string | undefined;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase371ActorType;
+}
+export type UserEventPayloadCase372SamplingItemEnv = "preview" | "production";
+export type UserEventPayloadCase372SamplingItemType = "head_sampling";
+export interface UserEventPayloadCase372SamplingItem {
+  env?: UserEventPayloadCase372SamplingItemEnv | undefined;
+  rate: number;
+  requestPath?: string | undefined;
+  type: UserEventPayloadCase372SamplingItemType;
+}
+export type UserEventPayloadCase372SamplingList = Array<UserEventPayloadCase372SamplingItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase372 {
+  projectId: string;
+  projectName: string;
+  sampling?: UserEventPayloadCase372SamplingList | undefined;
+}
+export type UserEventPayloadCase373Reason = "limits-exceeded";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase373 {
+  reason: UserEventPayloadCase373Reason;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase374 {
+  organizationId: string;
+}
+export type UserEventPayloadCase375TeamIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase375 {
+  organizationId: string;
+  teamIds: UserEventPayloadCase375TeamIdsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase376 {
+  teamName?: string | undefined;
+}
+export type UserEventPayloadCase377ActorType = "admin" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase377 {
+  actorId?: string | undefined;
+  /** Human-readable admin who performed the removal. */
+  actorName?: string | undefined;
+  actorType?: UserEventPayloadCase377ActorType | undefined;
+  reason?: string | undefined;
+  recoveryCodes: number;
+  totp: boolean;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase378 {
+  deletedAt?: number | null | undefined;
+  username: string;
+}
+export type UserEventPayloadCase379ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase379 {
+  deletedAt?: number | null | undefined;
+  username: string;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase379ActorType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase380 {
+  username: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase381 {
+  teamName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase382 {
+  teamId: string;
+  teamName: string;
+}
+export type UserEventPayloadCase383ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase383 {
+  actorId: string;
+  actorType: UserEventPayloadCase383ActorType;
+  reason?: string | undefined;
+}
+export type UserEventPayloadCase384ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase384 {
+  actorId: string;
+  actorType: UserEventPayloadCase384ActorType;
+}
+export type UserEventPayloadCase385ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase385 {
+  actorId: string;
+  actorType: UserEventPayloadCase385ActorType;
+  enabled: boolean;
+}
+export type UserEventPayloadCase386ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase386 {
+  actorId: string;
+  actorType: UserEventPayloadCase386ActorType;
+  autoBlockPrevented: boolean;
+  preventUntil?: number | undefined;
+  reason?: string | undefined;
+}
+export type UserEventPayloadCase387Scope = "default" | "organization" | "team";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase387 {
+  scope: UserEventPayloadCase387Scope;
+  scopeId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase388 {
+  email: string;
+  prevEmail: string;
+}
+export type UserEventPayloadCase389ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase389 {
+  email: string;
+  prevEmail: string;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase389ActorType;
+}
+export type UserEventPayloadCase390DecisionBasis = "gmail" | "none" | "workspace-mx";
+export type UserEventPayloadCase390DecisionMxOutcome =
+  | "google"
+  | "lookup-error"
+  | "non-google"
+  | "not-checked";
+export interface UserEventPayloadCase390Decision {
+  authoritative: boolean;
+  basis: UserEventPayloadCase390DecisionBasis;
+  emailDomain: string;
+  emailVerified: boolean;
+  hostedDomainMatch: boolean;
+  mxOutcome: UserEventPayloadCase390DecisionMxOutcome;
+}
+export type UserEventPayloadCase390Outcome = "account-matched" | "linking-required";
+export type UserEventPayloadCase390Provider = "google";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase390 {
+  decision: UserEventPayloadCase390Decision;
+  outcome: UserEventPayloadCase390Outcome;
+  provider: UserEventPayloadCase390Provider;
+  providerSubjectId: string;
+}
+export type UserEventPayloadCase391ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase391 {
+  username: string;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase391ActorType;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase392 {
+  projectId: string;
+  projectName: string;
+  repositoryName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase393 {
+  digest: string;
+  projectId: string;
+  projectName: string;
+  reference: string;
+  repositoryName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase394 {
+  projectId: string;
+  projectName: string;
+  reference: string;
+  repositoryName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase395 {
+  projectId: string;
+  projectName: string;
+  repositoryName: string;
+  sharedWithTeamId: string;
+  sharedWithTeamSlug: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase396 {
+  projectId: string;
+  projectName: string;
+  repositoryName: string;
+  sharedWithTeamId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase397 {
+  projectId: string;
+  projectName: string;
+  public: boolean;
+  repositoryName: string;
+}
+export type UserEventPayloadCase398RemovedTeamIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase398 {
+  projectId: string;
+  projectName: string;
+  removedTeamIds: UserEventPayloadCase398RemovedTeamIdsList;
+  repositoryName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase399 {
+  enabled: boolean;
+  organizationId?: string | undefined;
+  repository?: string | undefined;
+  repositoryId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase400 {
+  ciEnabled: boolean;
+  organizationId: string;
+  repository: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase401 {
+  /** When the pause would have ended on its own, in epoch milliseconds. */
+  blockedUntil: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase402 {
+  commitSha: string;
+  invocationId: string;
+  organizationId: string;
+  pullRequestNumber: number;
+  repository: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase403 {
+  analysisId: string;
+  commitSha: string;
+  organizationId: string;
+  repository: string;
+}
+export type UserEventPayloadCase404Configuration = UserEventPayloadCase59Configuration;
+export interface UserEventPayloadCase404Peering {
+  accountId: string;
+  id: string;
+  region: string;
+  vpcId: string;
+}
+export type UserEventPayloadCase404Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase404 {
+  configuration: UserEventPayloadCase59Configuration;
+  peering: UserEventPayloadCase404Peering;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase405Configuration = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase405Peering = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase405Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase405 {
+  configuration: UserEventPayloadCase59Configuration;
+  peering: UserEventPayloadCase59Configuration;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase406Configuration = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase406Peering = UserEventPayloadCase59Configuration;
+export type UserEventPayloadCase406Team = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase406 {
+  configuration: UserEventPayloadCase59Configuration;
+  newName?: string | undefined;
+  peering: UserEventPayloadCase59Configuration;
+  team: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase407VulnerabilitiesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase407 {
+  protectedProjectCount: number;
+  protectionEnabled: boolean;
+  vulnerabilities: UserEventPayloadCase407VulnerabilitiesList;
+}
+export type UserEventPayloadCase408Cadence = "monthly" | "weekly";
+export type UserEventPayloadCase408ProjectIdsList = Array<string>;
+export type UserEventPayloadCase408Scope = "all" | "selected";
+export type UserEventPayloadCase408Team = UserEventPayloadCase59Configuration;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase408 {
+  cadence: UserEventPayloadCase408Cadence;
+  projectIds: UserEventPayloadCase408ProjectIdsList;
+  scope?: UserEventPayloadCase408Scope | undefined;
+  team: UserEventPayloadCase59Configuration;
+}
+export type UserEventPayloadCase409Tier = "plus" | "pro";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase409 {
+  tier: UserEventPayloadCase409Tier;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase410 {
+  id: string;
+  url: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase411 {
+  deploymentId: string;
+  projectId: string;
+  projectName?: string | undefined;
+  runId: string;
+}
+export type UserEventPayloadCase412NextIssuerUrlsList = Array<string>;
+export interface UserEventPayloadCase412Next {
+  enabled: boolean;
+  issuerUrls: UserEventPayloadCase412NextIssuerUrlsList;
+}
+export type UserEventPayloadCase412PreviousIssuerUrlsList = Array<string>;
+export interface UserEventPayloadCase412Previous {
+  enabled: boolean;
+  issuerUrls: UserEventPayloadCase412PreviousIssuerUrlsList;
+}
+export type UserEventPayloadCase412Scope = "organization" | "team";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase412 {
+  next: UserEventPayloadCase412Next;
+  previous: UserEventPayloadCase412Previous;
+  scope: UserEventPayloadCase412Scope;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase413 {
+  boardId: string;
+  grantId: string;
+  operationId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase414 {
+  boardId: string;
+  operationId: string;
+}
+export type UserEventPayloadCase415ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase415 {
+  boardId?: string | undefined;
+  name?: string | undefined;
+  actorName?: string | undefined;
+  actorType?: UserEventPayloadCase415ActorType | undefined;
+}
+export type UserEventPayloadCase416FieldsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase416 {
+  boardId: string;
+  fields: UserEventPayloadCase416FieldsList;
+  name: string;
+  operationId: string;
+  previousName: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase417 {
+  boardId: string;
+  environment: string;
+  name: string;
+  operationId: string;
+  projectId: string;
+  userId?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase418 {
+  boardId: string;
+  channelId: string;
+  operationId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase419 {
+  boardId: string;
+  channelId: string;
+  environment: string;
+  /** Left out when the board no longer lets the team in, though its log still shows the board. */
+  name?: string | undefined;
+  operationId: string;
+  projectId: string;
+  userId?: string | undefined;
+}
+export type UserEventPayloadCase420FieldsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase420 {
+  boardId: string;
+  channelId: string;
+  fields: UserEventPayloadCase420FieldsList;
+  operationId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase421 {
+  boardId: string;
+  channelId: string;
+  environment?: string | undefined;
+  operationId: string;
+  /** Set when a deployment asked, which a user event has no author for. */
+  projectId?: string | undefined;
+  source: string;
+  syncId: string;
+}
+export type UserEventPayloadCase422Visibility = "private" | "team";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase422 {
+  boardId: string;
+  operationId: string;
+  visibility: UserEventPayloadCase422Visibility;
+}
+export type UserEventPayloadCase423EnvironmentsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase423 {
+  boardId: string;
+  environments: UserEventPayloadCase423EnvironmentsList;
+  operationId: string;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase424 {
+  boardId: string;
+  operationId: string;
+  projectId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase425 {
+  operationId: string;
+  schemaId: string;
+}
+export type UserEventPayloadCase426AccessPolicy = UserEventPayloadCase45Project;
+export type UserEventPayloadCase426ParentAccessPolicy = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase426 {
+  accessPolicy: UserEventPayloadCase45Project;
+  parentAccessPolicy?: UserEventPayloadCase45Project | undefined;
+}
+export type UserEventPayloadCase427AccessPolicy = UserEventPayloadCase45Project;
+export type UserEventPayloadCase427ParentAccessPolicy = UserEventPayloadCase45Project;
+export type UserEventPayloadCase427PreviousParentAccessPolicy = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase427 {
+  accessPolicy: UserEventPayloadCase45Project;
+  parentAccessPolicy?: UserEventPayloadCase45Project | null | undefined;
+  previousName?: string | undefined;
+  previousParentAccessPolicy?: UserEventPayloadCase45Project | undefined;
+}
+export type UserEventPayloadCase428AccessPolicy = UserEventPayloadCase45Project;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase428 {
+  accessPolicy: UserEventPayloadCase45Project;
+}
+export type UserEventPayloadCase429AccessPolicy = UserEventPayloadCase45Project;
+export type UserEventPayloadCase429MemberKind = "iam-access-group" | "project" | "team" | "user";
+export interface UserEventPayloadCase429Member {
+  id: string;
+  kind: UserEventPayloadCase429MemberKind;
   name?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase31 {
-  accessPolicy: UserEventPayloadCase29AccessPolicy;
-  member: UserEventPayloadCase31Member;
+export interface UserEventPayloadCase429 {
+  accessPolicy: UserEventPayloadCase45Project;
+  member: UserEventPayloadCase429Member;
 }
-export type UserEventPayloadCase32ApiKey = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase32BudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase32BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
+export type UserEventPayloadCase430ApiKey = UserEventPayloadCase45Project;
+export type UserEventPayloadCase430BudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase430BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
 /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-export interface UserEventPayloadCase32Budget {
-  alertThresholds?: UserEventPayloadCase32BudgetAlertThresholdsList | undefined;
+export interface UserEventPayloadCase430Budget {
+  alertThresholds?: UserEventPayloadCase430BudgetAlertThresholdsList | undefined;
   /** When the budget lapses to the scope's default, in ms since the epoch. */
   expiresAt?: number | undefined;
   /** Spend cap, in dollars. */
   limitAmount: number;
-  refreshPeriod: UserEventPayloadCase32BudgetRefreshPeriod;
+  refreshPeriod: UserEventPayloadCase430BudgetRefreshPeriod;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase32 {
-  apiKey: UserEventPayloadCase29AccessPolicy;
+export interface UserEventPayloadCase430 {
+  apiKey: UserEventPayloadCase45Project;
   /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-  budget?: UserEventPayloadCase32Budget | null | undefined;
+  budget?: UserEventPayloadCase430Budget | null | undefined;
   /** True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the provider/model allowlist). */
   bypassAll?: boolean | undefined;
   /** True when the key was created with a ZDR exemption. */
   zdrExemption?: boolean | undefined;
 }
-export type UserEventPayloadCase33ApiKey = UserEventPayloadCase29AccessPolicy;
+export type UserEventPayloadCase431ApiKey = UserEventPayloadCase45Project;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase33 {
-  apiKey: UserEventPayloadCase29AccessPolicy;
+export interface UserEventPayloadCase431 {
+  apiKey: UserEventPayloadCase45Project;
 }
-export type UserEventPayloadCase34ApiKey = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase34BudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase34BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
+export type UserEventPayloadCase432ApiKey = UserEventPayloadCase45Project;
+export type UserEventPayloadCase432BudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase432BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
 /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-export interface UserEventPayloadCase34Budget {
-  alertThresholds?: UserEventPayloadCase34BudgetAlertThresholdsList | undefined;
+export interface UserEventPayloadCase432Budget {
+  alertThresholds?: UserEventPayloadCase432BudgetAlertThresholdsList | undefined;
   /** When the budget lapses to the scope's default, in ms since the epoch. */
   expiresAt?: number | undefined;
   /** Spend cap, in dollars. */
   limitAmount: number;
-  refreshPeriod: UserEventPayloadCase34BudgetRefreshPeriod;
+  refreshPeriod: UserEventPayloadCase432BudgetRefreshPeriod;
 }
-export type UserEventPayloadCase34Change = "disable" | "enable" | "remove" | "set";
-export type UserEventPayloadCase34PreviousBudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase34PreviousBudgetRefreshPeriod =
+export type UserEventPayloadCase432Change = "disable" | "enable" | "remove" | "set";
+export type UserEventPayloadCase432PreviousBudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase432PreviousBudgetRefreshPeriod =
   | "daily"
   | "monthly"
   | "none"
   | "weekly";
 /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-export interface UserEventPayloadCase34PreviousBudget {
-  alertThresholds?: UserEventPayloadCase34PreviousBudgetAlertThresholdsList | undefined;
+export interface UserEventPayloadCase432PreviousBudget {
+  alertThresholds?: UserEventPayloadCase432PreviousBudgetAlertThresholdsList | undefined;
   /** When the budget lapses to the scope's default, in ms since the epoch. */
   expiresAt?: number | undefined;
   /** Spend cap, in dollars. */
   limitAmount: number;
-  refreshPeriod: UserEventPayloadCase34PreviousBudgetRefreshPeriod;
+  refreshPeriod: UserEventPayloadCase432PreviousBudgetRefreshPeriod;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase34 {
-  apiKey: UserEventPayloadCase29AccessPolicy;
+export interface UserEventPayloadCase432 {
+  apiKey: UserEventPayloadCase45Project;
   /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-  budget?: UserEventPayloadCase34Budget | null | undefined;
-  change: UserEventPayloadCase34Change;
+  budget?: UserEventPayloadCase432Budget | null | undefined;
+  change: UserEventPayloadCase432Change;
   justification?: string | undefined;
   /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-  previousBudget?: UserEventPayloadCase34PreviousBudget | null | undefined;
+  previousBudget?: UserEventPayloadCase432PreviousBudget | null | undefined;
 }
-export type UserEventPayloadCase35Change =
+export type UserEventPayloadCase433Change =
   | "disable"
   | "disable-commitment"
   | "enable"
   | "enable-commitment"
   | "update"
   | "update-commitment";
-export interface UserEventPayloadCase35Commitment {
+export interface UserEventPayloadCase433Commitment {
   deferredInvoiceTargetBalance: string;
   maximumMonthlySpend: string | null;
 }
-export interface UserEventPayloadCase35PreviousCase0 {
+export interface UserEventPayloadCase433PreviousCase0 {
   maximumMonthlySpend: string | null;
   minimumBalance: string;
   targetBalance: string;
 }
-export type UserEventPayloadCase35PreviousCase1 = UserEventPayloadCase35Commitment;
-export type UserEventPayloadCase35Previous =
-  | UserEventPayloadCase35PreviousCase0
-  | UserEventPayloadCase35Commitment;
-export type UserEventPayloadCase35Settings = UserEventPayloadCase35PreviousCase0;
+export type UserEventPayloadCase433PreviousCase1 = UserEventPayloadCase433Commitment;
+export type UserEventPayloadCase433Previous =
+  | UserEventPayloadCase433PreviousCase0
+  | UserEventPayloadCase433Commitment;
+export type UserEventPayloadCase433Settings = UserEventPayloadCase433PreviousCase0;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase35 {
-  change: UserEventPayloadCase35Change;
-  commitment?: UserEventPayloadCase35Commitment | undefined;
-  previous?: UserEventPayloadCase35Previous | undefined;
-  settings?: UserEventPayloadCase35PreviousCase0 | undefined;
+export interface UserEventPayloadCase433 {
+  change: UserEventPayloadCase433Change;
+  commitment?: UserEventPayloadCase433Commitment | undefined;
+  previous?: UserEventPayloadCase433Previous | undefined;
+  settings?: UserEventPayloadCase433PreviousCase0 | undefined;
 }
-export type UserEventPayloadCase36BudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase36BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
-export type UserEventPayloadCase36BudgetAppliesToItem = "team" | "user";
-export type UserEventPayloadCase36BudgetAppliesToList =
-  Array<UserEventPayloadCase36BudgetAppliesToItem>;
+export type UserEventPayloadCase434BudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase434BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
+export type UserEventPayloadCase434BudgetAppliesToItem = "team" | "user";
+export type UserEventPayloadCase434BudgetAppliesToList =
+  Array<UserEventPayloadCase434BudgetAppliesToItem>;
 /** `api-key` defaults may cover only some key spend attributions. */
-export interface UserEventPayloadCase36Budget {
-  alertThresholds?: UserEventPayloadCase36BudgetAlertThresholdsList | undefined;
+export interface UserEventPayloadCase434Budget {
+  alertThresholds?: UserEventPayloadCase434BudgetAlertThresholdsList | undefined;
   /** When the budget lapses to the scope's default, in ms since the epoch. */
   expiresAt?: number | undefined;
   /** Spend cap, in dollars. */
   limitAmount: number;
-  refreshPeriod: UserEventPayloadCase36BudgetRefreshPeriod;
-  appliesTo?: UserEventPayloadCase36BudgetAppliesToList | undefined;
+  refreshPeriod: UserEventPayloadCase434BudgetRefreshPeriod;
+  appliesTo?: UserEventPayloadCase434BudgetAppliesToList | undefined;
 }
-export type UserEventPayloadCase36Change = "disable" | "enable" | "remove" | "set";
-export type UserEventPayloadCase36PreviousBudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase36PreviousBudgetRefreshPeriod =
+export type UserEventPayloadCase434Change = "disable" | "enable" | "remove" | "set";
+export type UserEventPayloadCase434PreviousBudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase434PreviousBudgetRefreshPeriod =
   | "daily"
   | "monthly"
   | "none"
   | "weekly";
-export type UserEventPayloadCase36PreviousBudgetAppliesToItem = "team" | "user";
-export type UserEventPayloadCase36PreviousBudgetAppliesToList =
-  Array<UserEventPayloadCase36PreviousBudgetAppliesToItem>;
+export type UserEventPayloadCase434PreviousBudgetAppliesToItem = "team" | "user";
+export type UserEventPayloadCase434PreviousBudgetAppliesToList =
+  Array<UserEventPayloadCase434PreviousBudgetAppliesToItem>;
 /** `api-key` defaults may cover only some key spend attributions. */
-export interface UserEventPayloadCase36PreviousBudget {
-  alertThresholds?: UserEventPayloadCase36PreviousBudgetAlertThresholdsList | undefined;
+export interface UserEventPayloadCase434PreviousBudget {
+  alertThresholds?: UserEventPayloadCase434PreviousBudgetAlertThresholdsList | undefined;
   /** When the budget lapses to the scope's default, in ms since the epoch. */
   expiresAt?: number | undefined;
   /** Spend cap, in dollars. */
   limitAmount: number;
-  refreshPeriod: UserEventPayloadCase36PreviousBudgetRefreshPeriod;
-  appliesTo?: UserEventPayloadCase36PreviousBudgetAppliesToList | undefined;
+  refreshPeriod: UserEventPayloadCase434PreviousBudgetRefreshPeriod;
+  appliesTo?: UserEventPayloadCase434PreviousBudgetAppliesToList | undefined;
 }
-export type UserEventPayloadCase36ScopeType = "api-key" | "app" | "project" | "team" | "user";
+export type UserEventPayloadCase434ScopeType = "api-key" | "app" | "project" | "team" | "user";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase36 {
+export interface UserEventPayloadCase434 {
   /** `api-key` defaults may cover only some key spend attributions. */
-  budget?: UserEventPayloadCase36Budget | null | undefined;
-  change: UserEventPayloadCase36Change;
+  budget?: UserEventPayloadCase434Budget | null | undefined;
+  change: UserEventPayloadCase434Change;
   justification?: string | undefined;
   /** `api-key` defaults may cover only some key spend attributions. */
-  previousBudget?: UserEventPayloadCase36PreviousBudget | null | undefined;
-  scopeType: UserEventPayloadCase36ScopeType;
+  previousBudget?: UserEventPayloadCase434PreviousBudget | null | undefined;
+  scopeType: UserEventPayloadCase434ScopeType;
 }
-export type UserEventPayloadCase37BudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase37BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
-/** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-export interface UserEventPayloadCase37Budget {
-  alertThresholds?: UserEventPayloadCase37BudgetAlertThresholdsList | undefined;
-  /** When the budget lapses to the scope's default, in ms since the epoch. */
-  expiresAt?: number | undefined;
-  /** Spend cap, in dollars. */
-  limitAmount: number;
-  refreshPeriod: UserEventPayloadCase37BudgetRefreshPeriod;
-}
-export type UserEventPayloadCase37Change = "disable" | "enable" | "remove" | "set";
-export type UserEventPayloadCase37PreviousBudgetAlertThresholdsList = Array<number>;
-export type UserEventPayloadCase37PreviousBudgetRefreshPeriod =
-  | "daily"
-  | "monthly"
-  | "none"
-  | "weekly";
-/** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-export interface UserEventPayloadCase37PreviousBudget {
-  alertThresholds?: UserEventPayloadCase37PreviousBudgetAlertThresholdsList | undefined;
-  /** When the budget lapses to the scope's default, in ms since the epoch. */
-  expiresAt?: number | undefined;
-  /** Spend cap, in dollars. */
-  limitAmount: number;
-  refreshPeriod: UserEventPayloadCase37PreviousBudgetRefreshPeriod;
-}
-export type UserEventPayloadCase37ScopeType = "app" | "project" | "team" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase37 {
-  /** Associates the event with a Vercel App; rendered when `appName` is absent. */
-  appId?: string | undefined;
-  appName?: string | undefined;
-  /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-  budget?: UserEventPayloadCase37Budget | null | undefined;
-  change: UserEventPayloadCase37Change;
-  justification?: string | undefined;
-  /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
-  previousBudget?: UserEventPayloadCase37PreviousBudget | null | undefined;
-  /** Associates the event with a project for filtering; not rendered. */
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  scopeType: UserEventPayloadCase37ScopeType;
-  /** Associates the event with a member for filtering; not rendered. */
-  userId?: string | undefined;
-  userName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase38 {
-  enabled: boolean;
-}
-export interface UserEventPayloadCase39Credential {
+export interface UserEventPayloadCase435Credential {
   id: string;
   name: string;
   providerSlug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase39 {
-  credential: UserEventPayloadCase39Credential;
+export interface UserEventPayloadCase435 {
+  credential: UserEventPayloadCase435Credential;
 }
-export interface UserEventPayloadCase40Changes {
+export interface UserEventPayloadCase436Changes {
   active?: boolean | undefined;
   keyReplaced?: boolean | undefined;
   previousName?: string | undefined;
   zeroDataRetention?: boolean | undefined;
 }
-export type UserEventPayloadCase40Credential = UserEventPayloadCase39Credential;
+export type UserEventPayloadCase436Credential = UserEventPayloadCase435Credential;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase40 {
-  changes?: UserEventPayloadCase40Changes | undefined;
-  credential: UserEventPayloadCase39Credential;
+export interface UserEventPayloadCase436 {
+  changes?: UserEventPayloadCase436Changes | undefined;
+  credential: UserEventPayloadCase435Credential;
 }
-export type UserEventPayloadCase41AddedList = Array<string>;
-export type UserEventPayloadCase41ChangedList = Array<string>;
-export type UserEventPayloadCase41Credential = UserEventPayloadCase39Credential;
-export type UserEventPayloadCase41RemovedList = Array<string>;
+export type UserEventPayloadCase437AddedList = Array<string>;
+export type UserEventPayloadCase437ChangedList = Array<string>;
+export type UserEventPayloadCase437Credential = UserEventPayloadCase435Credential;
+export type UserEventPayloadCase437RemovedList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase41 {
-  added: UserEventPayloadCase41AddedList;
-  changed: UserEventPayloadCase41ChangedList;
-  credential: UserEventPayloadCase39Credential;
-  removed: UserEventPayloadCase41RemovedList;
+export interface UserEventPayloadCase437 {
+  added: UserEventPayloadCase437AddedList;
+  changed: UserEventPayloadCase437ChangedList;
+  credential: UserEventPayloadCase435Credential;
+  removed: UserEventPayloadCase437RemovedList;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase42 {
+export interface UserEventPayloadCase438 {
   amount: string;
   purchaseIntentId: string;
 }
-export type UserEventPayloadCase43AddedList = Array<string>;
-export type UserEventPayloadCase43RemovedList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase43 {
-  added: UserEventPayloadCase43AddedList;
-  removed: UserEventPayloadCase43RemovedList;
-}
-export interface UserEventPayloadCase44PrivateModel {
-  providerSlug: string;
-  slug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase44 {
-  privateModel: UserEventPayloadCase44PrivateModel;
-}
-export interface UserEventPayloadCase45PrivateModel {
-  slug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase45 {
-  privateModel: UserEventPayloadCase45PrivateModel;
-}
-export type UserEventPayloadCase46PrivateProvider = UserEventPayloadCase45PrivateModel;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase46 {
-  privateProvider: UserEventPayloadCase45PrivateModel;
-}
-export interface UserEventPayloadCase47PiiRedaction {
+export interface UserEventPayloadCase439PiiRedaction {
   from: boolean;
   to: boolean;
 }
-export type UserEventPayloadCase47PoliciesAddedList = Array<string>;
-export type UserEventPayloadCase47PoliciesModifiedList = Array<string>;
-export type UserEventPayloadCase47PoliciesRemovedList = Array<string>;
+export type UserEventPayloadCase439PoliciesAddedList = Array<string>;
+export type UserEventPayloadCase439PoliciesModifiedList = Array<string>;
+export type UserEventPayloadCase439PoliciesRemovedList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase47 {
+export interface UserEventPayloadCase439 {
   moderationPolicyCount: number;
-  piiRedaction: UserEventPayloadCase47PiiRedaction;
-  policiesAdded: UserEventPayloadCase47PoliciesAddedList;
-  policiesModified: UserEventPayloadCase47PoliciesModifiedList;
-  policiesRemoved: UserEventPayloadCase47PoliciesRemovedList;
+  piiRedaction: UserEventPayloadCase439PiiRedaction;
+  policiesAdded: UserEventPayloadCase439PoliciesAddedList;
+  policiesModified: UserEventPayloadCase439PoliciesModifiedList;
+  policiesRemoved: UserEventPayloadCase439PoliciesRemovedList;
 }
-export type UserEventPayloadCase48RegionsList = Array<string>;
+export type UserEventPayloadCase440CountriesList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase48 {
-  regions: UserEventPayloadCase48RegionsList;
+export interface UserEventPayloadCase440 {
+  countries: UserEventPayloadCase440CountriesList;
 }
-export type UserEventPayloadCase49CountriesList = Array<string>;
+export type UserEventPayloadCase441Mode = "enforce" | "shadow";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase49 {
-  countries: UserEventPayloadCase49CountriesList;
-}
-export type UserEventPayloadCase50Mode = "enforce" | "shadow";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase50 {
+export interface UserEventPayloadCase441 {
   enabled: boolean;
-  mode: UserEventPayloadCase50Mode;
+  mode: UserEventPayloadCase441Mode;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase51 {
+export interface UserEventPayloadCase442 {
   endpointOrigin: string;
 }
-export type UserEventPayloadCase52FailureMode = "closed" | "open";
-export type UserEventPayloadCase52Mode = "enforce" | "shadow";
+export type UserEventPayloadCase443FailureMode = "closed" | "open";
+export type UserEventPayloadCase443Mode = "enforce" | "shadow";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase52 {
-  failureMode?: UserEventPayloadCase52FailureMode | undefined;
-  mode?: UserEventPayloadCase52Mode | undefined;
+export interface UserEventPayloadCase443 {
+  failureMode?: UserEventPayloadCase443FailureMode | undefined;
+  mode?: UserEventPayloadCase443Mode | undefined;
   rolloutPercent?: number | undefined;
   timeoutMs?: number | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase53 {
+export interface UserEventPayloadCase444 {
   previousSecretGracePeriodHours?: number | undefined;
 }
-export type UserEventPayloadCase54HeaderNamesList = Array<string>;
+export type UserEventPayloadCase445HeaderNamesList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase54 {
-  headerNames: UserEventPayloadCase54HeaderNamesList;
+export interface UserEventPayloadCase445 {
+  headerNames: UserEventPayloadCase445HeaderNamesList;
 }
-export type UserEventPayloadCase55RetentionCeilingMode = "days" | "until-requested";
-export type UserEventPayloadCase55RetentionDefaultMode = "days" | "until-requested";
-export interface UserEventPayloadCase55Retention {
-  ceilingDays?: number | undefined;
-  ceilingMode: UserEventPayloadCase55RetentionCeilingMode;
-  defaultDays?: number | undefined;
-  defaultMode: UserEventPayloadCase55RetentionDefaultMode;
+export type UserEventPayloadCase446RegionsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase446 {
+  regions: UserEventPayloadCase446RegionsList;
+}
+export type UserEventPayloadCase447AddedList = Array<string>;
+export type UserEventPayloadCase447RemovedList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase447 {
+  added: UserEventPayloadCase447AddedList;
+  removed: UserEventPayloadCase447RemovedList;
+}
+export interface UserEventPayloadCase448PrivateModel {
+  providerSlug: string;
+  slug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase55 {
-  retention: UserEventPayloadCase55Retention;
+export interface UserEventPayloadCase448 {
+  privateModel: UserEventPayloadCase448PrivateModel;
 }
-export interface UserEventPayloadCase56Rule {
+export type UserEventPayloadCase449PrivateModel = UserEventPayloadCase327;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase449 {
+  privateModel: UserEventPayloadCase327;
+}
+export type UserEventPayloadCase450PrivateProvider = UserEventPayloadCase327;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase450 {
+  privateProvider: UserEventPayloadCase327;
+}
+export interface UserEventPayloadCase451Rule {
   id: string;
   model?: string | undefined;
   rewriteModel?: string | undefined;
   type: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase56 {
-  rule: UserEventPayloadCase56Rule;
+export interface UserEventPayloadCase451 {
+  rule: UserEventPayloadCase451Rule;
 }
-export type UserEventPayloadCase57ChangedFieldsItem =
+export type UserEventPayloadCase452ChangedFieldsItem =
   | "description"
   | "enabled"
   | "reason"
   | "rewriteModel";
-export type UserEventPayloadCase57ChangedFieldsList =
-  Array<UserEventPayloadCase57ChangedFieldsItem>;
-export type UserEventPayloadCase57Rule = UserEventPayloadCase56Rule;
+export type UserEventPayloadCase452ChangedFieldsList =
+  Array<UserEventPayloadCase452ChangedFieldsItem>;
+export type UserEventPayloadCase452Rule = UserEventPayloadCase451Rule;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase57 {
-  changedFields?: UserEventPayloadCase57ChangedFieldsList | undefined;
+export interface UserEventPayloadCase452 {
+  changedFields?: UserEventPayloadCase452ChangedFieldsList | undefined;
   enabled?: boolean | undefined;
   previousRewriteModel?: string | undefined;
-  rule: UserEventPayloadCase56Rule;
+  rule: UserEventPayloadCase451Rule;
 }
-export interface UserEventPayloadCase58VirtualModelConfig {
+export type UserEventPayloadCase453BudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase453BudgetRefreshPeriod = "daily" | "monthly" | "none" | "weekly";
+/** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
+export interface UserEventPayloadCase453Budget {
+  alertThresholds?: UserEventPayloadCase453BudgetAlertThresholdsList | undefined;
+  /** When the budget lapses to the scope's default, in ms since the epoch. */
+  expiresAt?: number | undefined;
+  /** Spend cap, in dollars. */
+  limitAmount: number;
+  refreshPeriod: UserEventPayloadCase453BudgetRefreshPeriod;
+}
+export type UserEventPayloadCase453Change = "disable" | "enable" | "remove" | "set";
+export type UserEventPayloadCase453PreviousBudgetAlertThresholdsList = Array<number>;
+export type UserEventPayloadCase453PreviousBudgetRefreshPeriod =
+  | "daily"
+  | "monthly"
+  | "none"
+  | "weekly";
+/** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
+export interface UserEventPayloadCase453PreviousBudget {
+  alertThresholds?: UserEventPayloadCase453PreviousBudgetAlertThresholdsList | undefined;
+  /** When the budget lapses to the scope's default, in ms since the epoch. */
+  expiresAt?: number | undefined;
+  /** Spend cap, in dollars. */
+  limitAmount: number;
+  refreshPeriod: UserEventPayloadCase453PreviousBudgetRefreshPeriod;
+}
+export type UserEventPayloadCase453ScopeType = "app" | "project" | "team" | "user";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase453 {
+  /** Associates the event with a Vercel App; rendered when `appName` is absent. */
+  appId?: string | undefined;
+  appName?: string | undefined;
+  /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
+  budget?: UserEventPayloadCase453Budget | null | undefined;
+  change: UserEventPayloadCase453Change;
+  justification?: string | undefined;
+  /** Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`. */
+  previousBudget?: UserEventPayloadCase453PreviousBudget | null | undefined;
+  /** Associates the event with a project for filtering; not rendered. */
+  projectId?: string | undefined;
+  projectName?: string | undefined;
+  scopeType: UserEventPayloadCase453ScopeType;
+  /** Associates the event with a member for filtering; not rendered. */
+  userId?: string | undefined;
+  userName?: string | undefined;
+}
+export type UserEventPayloadCase454RetentionCeilingMode = "days" | "until-requested";
+export type UserEventPayloadCase454RetentionDefaultMode = "days" | "until-requested";
+export interface UserEventPayloadCase454Retention {
+  ceilingDays?: number | undefined;
+  ceilingMode: UserEventPayloadCase454RetentionCeilingMode;
+  defaultDays?: number | undefined;
+  defaultMode: UserEventPayloadCase454RetentionDefaultMode;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase454 {
+  retention: UserEventPayloadCase454Retention;
+}
+export interface UserEventPayloadCase455VirtualModelConfig {
   displayName?: string | undefined;
   id: string;
   modelSlug?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase58 {
-  virtualModelConfig: UserEventPayloadCase58VirtualModelConfig;
+export interface UserEventPayloadCase455 {
+  virtualModelConfig: UserEventPayloadCase455VirtualModelConfig;
 }
-export type UserEventPayloadCase59ChangedFieldsItem =
+export type UserEventPayloadCase456ChangedFieldsItem =
   | "allowFallbackFromFast"
   | "baseUrl"
   | "byokCredentialIds"
@@ -3033,3644 +9366,222 @@ export type UserEventPayloadCase59ChangedFieldsItem =
   | "status"
   | "visibility"
   | "zeroDataRetention";
-export type UserEventPayloadCase59ChangedFieldsList =
-  Array<UserEventPayloadCase59ChangedFieldsItem>;
-export type UserEventPayloadCase59VirtualModelConfig = UserEventPayloadCase58VirtualModelConfig;
+export type UserEventPayloadCase456ChangedFieldsList =
+  Array<UserEventPayloadCase456ChangedFieldsItem>;
+export type UserEventPayloadCase456VirtualModelConfig = UserEventPayloadCase455VirtualModelConfig;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase59 {
-  changedFields?: UserEventPayloadCase59ChangedFieldsList | undefined;
-  virtualModelConfig: UserEventPayloadCase58VirtualModelConfig;
+export interface UserEventPayloadCase456 {
+  changedFields?: UserEventPayloadCase456ChangedFieldsList | undefined;
+  virtualModelConfig: UserEventPayloadCase455VirtualModelConfig;
 }
-export type UserEventPayloadCase60AccessGroup = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase60EntitlementsList = Array<string>;
-export type UserEventPayloadCase60TeamPermissionsList = Array<string>;
-export type UserEventPayloadCase60TeamRolesList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase60 {
-  accessGroup: UserEventPayloadCase29AccessPolicy;
-  entitlements?: UserEventPayloadCase60EntitlementsList | undefined;
-  teamPermissions?: UserEventPayloadCase60TeamPermissionsList | undefined;
-  teamRoles?: UserEventPayloadCase60TeamRolesList | undefined;
-}
-export type UserEventPayloadCase61AccessGroup = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase61 {
-  accessGroup: UserEventPayloadCase29AccessPolicy;
-  author?: string | undefined;
-}
-export type UserEventPayloadCase62AccessGroup = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase62NextRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export type UserEventPayloadCase62PreviousRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase62Project {
-  id: string;
-  name?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase62 {
-  accessGroup: UserEventPayloadCase29AccessPolicy;
-  next_role?: UserEventPayloadCase62NextRole | null | undefined;
-  previous_role?: UserEventPayloadCase62PreviousRole | undefined;
-  project: UserEventPayloadCase62Project;
-}
-export type UserEventPayloadCase63AccessGroup = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase63EntitlementsAddedList = Array<string>;
-export type UserEventPayloadCase63EntitlementsRemovedList = Array<string>;
-export type UserEventPayloadCase63PreviousTeamPermissionsList = Array<string>;
-export type UserEventPayloadCase63PreviousTeamRolesList = Array<string>;
-export type UserEventPayloadCase63TeamPermissionsList = Array<string>;
-export type UserEventPayloadCase63TeamRolesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase63 {
-  accessGroup: UserEventPayloadCase29AccessPolicy;
-  entitlementsAdded?: UserEventPayloadCase63EntitlementsAddedList | undefined;
-  entitlementsRemoved?: UserEventPayloadCase63EntitlementsRemovedList | undefined;
-  name?: string | undefined;
-  previousName?: string | undefined;
-  previousTeamPermissions?: UserEventPayloadCase63PreviousTeamPermissionsList | undefined;
-  previousTeamRoles?: UserEventPayloadCase63PreviousTeamRolesList | undefined;
-  teamPermissions?: UserEventPayloadCase63TeamPermissionsList | undefined;
-  teamRoles?: UserEventPayloadCase63TeamRolesList | undefined;
-}
-export type UserEventPayloadCase64AccessGroup = UserEventPayloadCase62Project;
-export interface UserEventPayloadCase64User {
-  id: string;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase64 {
-  accessGroup: UserEventPayloadCase62Project;
-  directoryType?: string | undefined;
-  user: UserEventPayloadCase64User;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase65 {
-  currency?: string | undefined;
-  price?: number | undefined;
-}
-/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-export type UserEventPayloadCase66DeploymentAllowListedReadyStateReasonInternal =
-  | "EARLY_IGNORE_STEP"
-  | "IGNORE_STEP"
-  | "NAMESPACE_PRUNED"
-  | "UNAFFECTED_PROJECT"
-  | "UNVERIFIED_COMMIT";
-export type UserEventPayloadCase66DeploymentMetaMap = { [key: string]: string | undefined };
-export interface UserEventPayloadCase66Deployment {
-  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-  allowListedReadyStateReasonInternal?:
-    | UserEventPayloadCase66DeploymentAllowListedReadyStateReasonInternal
-    | undefined;
-  id: string;
-  meta: UserEventPayloadCase66DeploymentMetaMap;
-  name: string;
-  readyState?: string | undefined;
-  url: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase66 {
-  alias?: string | undefined;
-  aliasId?: string | undefined;
-  aliasUpdatedAt?: number | undefined;
-  deployment?: UserEventPayloadCase66Deployment | null | undefined;
-  deploymentId?: string | null | undefined;
-  deploymentUrl?: string | undefined;
-  oldDeploymentId?: string | null | undefined;
-  redirect?: string | undefined;
-  redirectStatusCode?: number | null | undefined;
-  ruleCount?: number | undefined;
-  system?: boolean | undefined;
-  target?: string | null | undefined;
-}
-/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-export type UserEventPayloadCase67DeploymentAllowListedReadyStateReasonInternal =
-  | "EARLY_IGNORE_STEP"
-  | "IGNORE_STEP"
-  | "NAMESPACE_PRUNED"
-  | "UNAFFECTED_PROJECT"
-  | "UNVERIFIED_COMMIT";
-export type UserEventPayloadCase67DeploymentMetaMap = { [key: string]: string | undefined };
-export interface UserEventPayloadCase67Deployment {
-  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-  allowListedReadyStateReasonInternal?:
-    | UserEventPayloadCase67DeploymentAllowListedReadyStateReasonInternal
-    | undefined;
-  id: string;
-  meta: UserEventPayloadCase67DeploymentMetaMap;
-  name: string;
-  readyState?: string | undefined;
-  url: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase67 {
-  aliasCount: number;
-  deployment?: UserEventPayloadCase67Deployment | null | undefined;
-  projectId: string;
-}
-export interface UserEventPayloadCase68NewTeam {
-  name: string;
-}
-export type UserEventPayloadCase68OldTeam = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase68 {
-  alias: string;
-  name?: string | undefined;
-  newTeam?: UserEventPayloadCase68NewTeam | undefined;
-  oldTeam?: UserEventPayloadCase68NewTeam | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase69 {
-  alias: string;
-  aliasId: string;
-  deploymentId: string | null;
-  name?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase70 {
-  alias?: string | undefined;
-  email?: string | undefined;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase71 {
-  alias?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase72 {
-  alias?: string | undefined;
-  email?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase73 {
-  alias?: string | undefined;
-  aliasId?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase74Action = "created" | "removed";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase74 {
-  action: UserEventPayloadCase74Action;
-  alias: string;
-  projectId?: string | undefined;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase75 {
-  alias: string;
-  deploymentUrl: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase76 {
-  alias?: string | undefined;
-  userId?: string | undefined;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase77 {
-  alias?: string | undefined;
-  aliasId?: string | undefined;
-  userId?: string | undefined;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase78PermissionsItem =
-  | "*"
-  | "manage:speed-insights"
-  | "manage:web-analytics"
-  | "read-write:access-group"
-  | "read-write:ai-gateway-api-key"
-  | "read-write:ai-gateway-budgets"
-  | "read-write:ai-gateway-byok-credentials"
-  | "read-write:ai-gateway-guardrails"
-  | "read-write:ai-gateway-private-models"
-  | "read-write:ai-gateway-rules"
-  | "read-write:ai-gateway-virtual-model-configs"
-  | "read-write:alerts"
-  | "read-write:automations"
-  | "read-write:billing"
-  | "read-write:blob"
-  | "read-write:connect"
-  | "read-write:connect-any-user-token"
-  | "read-write:connect-app-token"
-  | "read-write:deployment"
-  | "read-write:desktop-device"
-  | "read-write:domain"
-  | "read-write:domain-registrar"
-  | "read-write:drains"
-  | "read-write:drive"
-  | "read-write:edge-cache"
-  | "read-write:edge-config"
-  | "read-write:firewall"
-  | "read-write:integration-configuration"
-  | "read-write:integration-resource"
-  | "read-write:kms"
-  | "read-write:messageboard"
-  | "read-write:project"
-  | "read-write:project-env-vars"
-  | "read-write:project-env-vars-non-production"
-  | "read-write:project-env-vars-production"
-  | "read-write:project-flags-non-production"
-  | "read-write:project-flags-production"
-  | "read-write:project-members"
-  | "read-write:project-protection-bypass"
-  | "read-write:project-trusted-sources"
-  | "read-write:remote-cache"
-  | "read-write:sandbox"
-  | "read-write:schedule"
-  | "read-write:team-members"
-  | "read-write:vcr"
-  | "read-write:vercel-ci"
-  | "read-write:webhooks"
-  | "read:access-group"
-  | "read:ai-gateway-budgets"
-  | "read:ai-gateway-byok-credentials"
-  | "read:ai-gateway-guardrails"
-  | "read:ai-gateway-private-models"
-  | "read:ai-gateway-rules"
-  | "read:ai-gateway-virtual-model-configs"
-  | "read:alerts"
-  | "read:audit-log"
-  | "read:automations"
-  | "read:billing"
-  | "read:connect"
-  | "read:deployment"
-  | "read:deployment-check"
-  | "read:domain"
-  | "read:drive"
-  | "read:event"
-  | "read:firewall"
-  | "read:integration-configuration"
-  | "read:integration-resource"
-  | "read:kms"
-  | "read:messageboard"
-  | "read:monitoring"
-  | "read:project"
-  | "read:project-env-vars-non-production"
-  | "read:project-env-vars-production"
-  | "read:project-flags"
-  | "read:project-members"
-  | "read:project-trusted-sources"
-  | "read:remote-cache"
-  | "read:sandbox"
-  | "read:schedule"
-  | "read:speed-insights"
-  | "read:team"
-  | "read:user"
-  | "read:vcr"
-  | "read:vercel-ci"
-  | "read:web-analytics"
-  | "read:webhooks"
-  | "use:ai-gateway"
-  | "use:github"
-  | "use:private-npm"
-  | "use:project-flags-overrides-non-production"
-  | "use:project-flags-overrides-production";
-export type UserEventPayloadCase78PermissionsList = Array<UserEventPayloadCase78PermissionsItem>;
-export type UserEventPayloadCase78ScopesItem = "email" | "offline_access" | "openid" | "profile";
-export type UserEventPayloadCase78ScopesList = Array<UserEventPayloadCase78ScopesItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase78 {
-  appId?: string | undefined;
-  appName: string;
-  permissions?: UserEventPayloadCase78PermissionsList | undefined;
-  scopes: UserEventPayloadCase78ScopesList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase79 {
-  appId?: string | undefined;
-  appName: string;
-}
-export type UserEventPayloadCase80NextPermissionsItem =
-  | "*"
-  | "manage:speed-insights"
-  | "manage:web-analytics"
-  | "read-write:access-group"
-  | "read-write:ai-gateway-api-key"
-  | "read-write:ai-gateway-budgets"
-  | "read-write:ai-gateway-byok-credentials"
-  | "read-write:ai-gateway-guardrails"
-  | "read-write:ai-gateway-private-models"
-  | "read-write:ai-gateway-rules"
-  | "read-write:ai-gateway-virtual-model-configs"
-  | "read-write:alerts"
-  | "read-write:automations"
-  | "read-write:billing"
-  | "read-write:blob"
-  | "read-write:connect"
-  | "read-write:connect-any-user-token"
-  | "read-write:connect-app-token"
-  | "read-write:deployment"
-  | "read-write:desktop-device"
-  | "read-write:domain"
-  | "read-write:domain-registrar"
-  | "read-write:drains"
-  | "read-write:drive"
-  | "read-write:edge-cache"
-  | "read-write:edge-config"
-  | "read-write:firewall"
-  | "read-write:integration-configuration"
-  | "read-write:integration-resource"
-  | "read-write:kms"
-  | "read-write:messageboard"
-  | "read-write:project"
-  | "read-write:project-env-vars"
-  | "read-write:project-env-vars-non-production"
-  | "read-write:project-env-vars-production"
-  | "read-write:project-flags-non-production"
-  | "read-write:project-flags-production"
-  | "read-write:project-members"
-  | "read-write:project-protection-bypass"
-  | "read-write:project-trusted-sources"
-  | "read-write:remote-cache"
-  | "read-write:sandbox"
-  | "read-write:schedule"
-  | "read-write:team-members"
-  | "read-write:vcr"
-  | "read-write:vercel-ci"
-  | "read-write:webhooks"
-  | "read:access-group"
-  | "read:ai-gateway-budgets"
-  | "read:ai-gateway-byok-credentials"
-  | "read:ai-gateway-guardrails"
-  | "read:ai-gateway-private-models"
-  | "read:ai-gateway-rules"
-  | "read:ai-gateway-virtual-model-configs"
-  | "read:alerts"
-  | "read:audit-log"
-  | "read:automations"
-  | "read:billing"
-  | "read:connect"
-  | "read:deployment"
-  | "read:deployment-check"
-  | "read:domain"
-  | "read:drive"
-  | "read:event"
-  | "read:firewall"
-  | "read:integration-configuration"
-  | "read:integration-resource"
-  | "read:kms"
-  | "read:messageboard"
-  | "read:monitoring"
-  | "read:project"
-  | "read:project-env-vars-non-production"
-  | "read:project-env-vars-production"
-  | "read:project-flags"
-  | "read:project-members"
-  | "read:project-trusted-sources"
-  | "read:remote-cache"
-  | "read:sandbox"
-  | "read:schedule"
-  | "read:speed-insights"
-  | "read:team"
-  | "read:user"
-  | "read:vcr"
-  | "read:vercel-ci"
-  | "read:web-analytics"
-  | "read:webhooks"
-  | "use:ai-gateway"
-  | "use:github"
-  | "use:private-npm"
-  | "use:project-flags-overrides-non-production"
-  | "use:project-flags-overrides-production";
-export type UserEventPayloadCase80NextPermissionsList =
-  Array<UserEventPayloadCase80NextPermissionsItem>;
-export type UserEventPayloadCase80NextScopesItem =
-  | "email"
-  | "offline_access"
-  | "openid"
-  | "profile";
-export type UserEventPayloadCase80NextScopesList = Array<UserEventPayloadCase80NextScopesItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase80 {
-  appId?: string | undefined;
-  appName: string;
-  nextPermissions?: UserEventPayloadCase80NextPermissionsList | undefined;
-  nextScopes: UserEventPayloadCase80NextScopesList;
-}
-export type UserEventPayloadCase81AfterPermissionsItem =
-  | "manage:speed-insights"
-  | "manage:web-analytics"
-  | "read-write:access-group"
-  | "read-write:ai-gateway-api-key"
-  | "read-write:ai-gateway-budgets"
-  | "read-write:ai-gateway-byok-credentials"
-  | "read-write:ai-gateway-guardrails"
-  | "read-write:ai-gateway-private-models"
-  | "read-write:ai-gateway-rules"
-  | "read-write:ai-gateway-virtual-model-configs"
-  | "read-write:alerts"
-  | "read-write:automations"
-  | "read-write:billing"
-  | "read-write:blob"
-  | "read-write:connect"
-  | "read-write:connect-any-user-token"
-  | "read-write:connect-app-token"
-  | "read-write:deployment"
-  | "read-write:domain"
-  | "read-write:domain-registrar"
-  | "read-write:drains"
-  | "read-write:drive"
-  | "read-write:edge-cache"
-  | "read-write:edge-config"
-  | "read-write:firewall"
-  | "read-write:integration-configuration"
-  | "read-write:integration-resource"
-  | "read-write:kms"
-  | "read-write:messageboard"
-  | "read-write:project"
-  | "read-write:project-env-vars"
-  | "read-write:project-env-vars-non-production"
-  | "read-write:project-env-vars-production"
-  | "read-write:project-flags-non-production"
-  | "read-write:project-flags-production"
-  | "read-write:project-members"
-  | "read-write:project-protection-bypass"
-  | "read-write:project-trusted-sources"
-  | "read-write:remote-cache"
-  | "read-write:sandbox"
-  | "read-write:schedule"
-  | "read-write:team-members"
-  | "read-write:vcr"
-  | "read-write:vercel-ci"
-  | "read-write:webhooks"
-  | "read:access-group"
-  | "read:ai-gateway-budgets"
-  | "read:ai-gateway-byok-credentials"
-  | "read:ai-gateway-guardrails"
-  | "read:ai-gateway-private-models"
-  | "read:ai-gateway-rules"
-  | "read:ai-gateway-virtual-model-configs"
-  | "read:alerts"
-  | "read:audit-log"
-  | "read:automations"
-  | "read:billing"
-  | "read:connect"
-  | "read:deployment"
-  | "read:deployment-check"
-  | "read:domain"
-  | "read:drive"
-  | "read:event"
-  | "read:firewall"
-  | "read:integration-configuration"
-  | "read:integration-resource"
-  | "read:kms"
-  | "read:messageboard"
-  | "read:monitoring"
-  | "read:project"
-  | "read:project-env-vars-non-production"
-  | "read:project-env-vars-production"
-  | "read:project-flags"
-  | "read:project-members"
-  | "read:project-trusted-sources"
-  | "read:remote-cache"
-  | "read:sandbox"
-  | "read:schedule"
-  | "read:speed-insights"
-  | "read:team"
-  | "read:vcr"
-  | "read:vercel-ci"
-  | "read:web-analytics"
-  | "read:webhooks"
-  | "use:ai-gateway"
-  | "use:private-npm"
-  | "use:project-flags-overrides-non-production"
-  | "use:project-flags-overrides-production";
-export type UserEventPayloadCase81AfterPermissionsList =
-  Array<UserEventPayloadCase81AfterPermissionsItem>;
-export type UserEventPayloadCase81AfterResourcesProjectIdsItemsType = "string";
-export interface UserEventPayloadCase81AfterResourcesProjectIdsItems {
-  type: UserEventPayloadCase81AfterResourcesProjectIdsItemsType;
-}
-export type UserEventPayloadCase81AfterResourcesProjectIdsType = "list";
-/** Specific project IDs or all projects on the team (`['*']`). */
-export interface UserEventPayloadCase81AfterResourcesProjectIds {
-  items: UserEventPayloadCase81AfterResourcesProjectIdsItems;
-  required: boolean;
-  type: UserEventPayloadCase81AfterResourcesProjectIdsType;
-}
-export interface UserEventPayloadCase81AfterResources {
-  /** Specific project IDs or all projects on the team (`['*']`). */
-  projectIds: UserEventPayloadCase81AfterResourcesProjectIds;
-}
-export interface UserEventPayloadCase81After {
-  permissions?: UserEventPayloadCase81AfterPermissionsList | undefined;
-  resources?: UserEventPayloadCase81AfterResources | undefined;
-}
-export type UserEventPayloadCase81BeforePermissionsItem =
-  | "manage:speed-insights"
-  | "manage:web-analytics"
-  | "read-write:access-group"
-  | "read-write:ai-gateway-api-key"
-  | "read-write:ai-gateway-budgets"
-  | "read-write:ai-gateway-byok-credentials"
-  | "read-write:ai-gateway-guardrails"
-  | "read-write:ai-gateway-private-models"
-  | "read-write:ai-gateway-rules"
-  | "read-write:ai-gateway-virtual-model-configs"
-  | "read-write:alerts"
-  | "read-write:automations"
-  | "read-write:billing"
-  | "read-write:blob"
-  | "read-write:connect"
-  | "read-write:connect-any-user-token"
-  | "read-write:connect-app-token"
-  | "read-write:deployment"
-  | "read-write:domain"
-  | "read-write:domain-registrar"
-  | "read-write:drains"
-  | "read-write:drive"
-  | "read-write:edge-cache"
-  | "read-write:edge-config"
-  | "read-write:firewall"
-  | "read-write:integration-configuration"
-  | "read-write:integration-resource"
-  | "read-write:kms"
-  | "read-write:messageboard"
-  | "read-write:project"
-  | "read-write:project-env-vars"
-  | "read-write:project-env-vars-non-production"
-  | "read-write:project-env-vars-production"
-  | "read-write:project-flags-non-production"
-  | "read-write:project-flags-production"
-  | "read-write:project-members"
-  | "read-write:project-protection-bypass"
-  | "read-write:project-trusted-sources"
-  | "read-write:remote-cache"
-  | "read-write:sandbox"
-  | "read-write:schedule"
-  | "read-write:team-members"
-  | "read-write:vcr"
-  | "read-write:vercel-ci"
-  | "read-write:webhooks"
-  | "read:access-group"
-  | "read:ai-gateway-budgets"
-  | "read:ai-gateway-byok-credentials"
-  | "read:ai-gateway-guardrails"
-  | "read:ai-gateway-private-models"
-  | "read:ai-gateway-rules"
-  | "read:ai-gateway-virtual-model-configs"
-  | "read:alerts"
-  | "read:audit-log"
-  | "read:automations"
-  | "read:billing"
-  | "read:connect"
-  | "read:deployment"
-  | "read:deployment-check"
-  | "read:domain"
-  | "read:drive"
-  | "read:event"
-  | "read:firewall"
-  | "read:integration-configuration"
-  | "read:integration-resource"
-  | "read:kms"
-  | "read:messageboard"
-  | "read:monitoring"
-  | "read:project"
-  | "read:project-env-vars-non-production"
-  | "read:project-env-vars-production"
-  | "read:project-flags"
-  | "read:project-members"
-  | "read:project-trusted-sources"
-  | "read:remote-cache"
-  | "read:sandbox"
-  | "read:schedule"
-  | "read:speed-insights"
-  | "read:team"
-  | "read:vcr"
-  | "read:vercel-ci"
-  | "read:web-analytics"
-  | "read:webhooks"
-  | "use:ai-gateway"
-  | "use:private-npm"
-  | "use:project-flags-overrides-non-production"
-  | "use:project-flags-overrides-production";
-export type UserEventPayloadCase81BeforePermissionsList =
-  Array<UserEventPayloadCase81BeforePermissionsItem>;
-export type UserEventPayloadCase81BeforeResourcesProjectIdsItemsType = "string";
-export interface UserEventPayloadCase81BeforeResourcesProjectIdsItems {
-  type: UserEventPayloadCase81BeforeResourcesProjectIdsItemsType;
-}
-export type UserEventPayloadCase81BeforeResourcesProjectIdsType = "list";
-/** Specific project IDs or all projects on the team (`['*']`). */
-export interface UserEventPayloadCase81BeforeResourcesProjectIds {
-  items: UserEventPayloadCase81BeforeResourcesProjectIdsItems;
-  required: boolean;
-  type: UserEventPayloadCase81BeforeResourcesProjectIdsType;
-}
-export interface UserEventPayloadCase81BeforeResources {
-  /** Specific project IDs or all projects on the team (`['*']`). */
-  projectIds: UserEventPayloadCase81BeforeResourcesProjectIds;
-}
-export interface UserEventPayloadCase81Before {
-  permissions?: UserEventPayloadCase81BeforePermissionsList | undefined;
-  resources?: UserEventPayloadCase81BeforeResources | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase81 {
-  after?: UserEventPayloadCase81After | undefined;
-  appId?: string | undefined;
-  appName: string;
-  before?: UserEventPayloadCase81Before | undefined;
-  installationId?: string | undefined;
-  organizationId?: string | undefined;
-}
-export type UserEventPayloadCase82PermissionsItem =
-  | "manage:speed-insights"
-  | "manage:web-analytics"
-  | "read-write:access-group"
-  | "read-write:ai-gateway-api-key"
-  | "read-write:ai-gateway-budgets"
-  | "read-write:ai-gateway-byok-credentials"
-  | "read-write:ai-gateway-guardrails"
-  | "read-write:ai-gateway-private-models"
-  | "read-write:ai-gateway-rules"
-  | "read-write:ai-gateway-virtual-model-configs"
-  | "read-write:alerts"
-  | "read-write:automations"
-  | "read-write:billing"
-  | "read-write:blob"
-  | "read-write:connect"
-  | "read-write:connect-any-user-token"
-  | "read-write:connect-app-token"
-  | "read-write:deployment"
-  | "read-write:domain"
-  | "read-write:domain-registrar"
-  | "read-write:drains"
-  | "read-write:drive"
-  | "read-write:edge-cache"
-  | "read-write:edge-config"
-  | "read-write:firewall"
-  | "read-write:integration-configuration"
-  | "read-write:integration-resource"
-  | "read-write:kms"
-  | "read-write:messageboard"
-  | "read-write:project"
-  | "read-write:project-env-vars"
-  | "read-write:project-env-vars-non-production"
-  | "read-write:project-env-vars-production"
-  | "read-write:project-flags-non-production"
-  | "read-write:project-flags-production"
-  | "read-write:project-members"
-  | "read-write:project-protection-bypass"
-  | "read-write:project-trusted-sources"
-  | "read-write:remote-cache"
-  | "read-write:sandbox"
-  | "read-write:schedule"
-  | "read-write:team-members"
-  | "read-write:vcr"
-  | "read-write:vercel-ci"
-  | "read-write:webhooks"
-  | "read:access-group"
-  | "read:ai-gateway-budgets"
-  | "read:ai-gateway-byok-credentials"
-  | "read:ai-gateway-guardrails"
-  | "read:ai-gateway-private-models"
-  | "read:ai-gateway-rules"
-  | "read:ai-gateway-virtual-model-configs"
-  | "read:alerts"
-  | "read:audit-log"
-  | "read:automations"
-  | "read:billing"
-  | "read:connect"
-  | "read:deployment"
-  | "read:deployment-check"
-  | "read:domain"
-  | "read:drive"
-  | "read:event"
-  | "read:firewall"
-  | "read:integration-configuration"
-  | "read:integration-resource"
-  | "read:kms"
-  | "read:messageboard"
-  | "read:monitoring"
-  | "read:project"
-  | "read:project-env-vars-non-production"
-  | "read:project-env-vars-production"
-  | "read:project-flags"
-  | "read:project-members"
-  | "read:project-trusted-sources"
-  | "read:remote-cache"
-  | "read:sandbox"
-  | "read:schedule"
-  | "read:speed-insights"
-  | "read:team"
-  | "read:vcr"
-  | "read:vercel-ci"
-  | "read:web-analytics"
-  | "read:webhooks"
-  | "use:ai-gateway"
-  | "use:private-npm"
-  | "use:project-flags-overrides-non-production"
-  | "use:project-flags-overrides-production";
-export type UserEventPayloadCase82PermissionsList = Array<UserEventPayloadCase82PermissionsItem>;
-export type UserEventPayloadCase82ResourcesProjectIdsItemsType = "string";
-export interface UserEventPayloadCase82ResourcesProjectIdsItems {
-  type: UserEventPayloadCase82ResourcesProjectIdsItemsType;
-}
-export type UserEventPayloadCase82ResourcesProjectIdsType = "list";
-/** Specific project IDs or all projects on the team (`['*']`). */
-export interface UserEventPayloadCase82ResourcesProjectIds {
-  items: UserEventPayloadCase82ResourcesProjectIdsItems;
-  required: boolean;
-  type: UserEventPayloadCase82ResourcesProjectIdsType;
-}
-export interface UserEventPayloadCase82Resources {
-  /** Specific project IDs or all projects on the team (`['*']`). */
-  projectIds: UserEventPayloadCase82ResourcesProjectIds;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase82 {
-  appId?: string | undefined;
-  appName: string;
-  organizationId?: string | undefined;
-  permissions?: UserEventPayloadCase82PermissionsList | undefined;
-  resources?: UserEventPayloadCase82Resources | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase83 {
-  appId?: string | undefined;
-  appName: string;
-  secretLastFourChars?: string | undefined;
-}
-/** Note that not all historical events have this field. */
-export interface UserEventPayloadCase84App {
-  /** The App's ID. */
-  id: string;
-  /** The App's name at the moment this even was published (it may have changed since then). */
-  name: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase84 {
-  /** Note that not all historical events have this field. */
-  app?: UserEventPayloadCase84App | undefined;
-  /** The App's ID. Note that not all historical events have this field. */
-  appId?: string | undefined;
-  /** The App's name at the moment this even was published (it may have changed since then). */
-  appName: string;
-  /** UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field. */
-  issuedBefore?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase85 {
-  appId?: string | undefined;
-  appName: string;
-  organizationId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase86 {
-  attackModeActiveUntil?: number | null | undefined;
-  attackModeEnabled: boolean;
-  prevAttackModeActiveUntil?: number | null | undefined;
-  prevAttackModeEnabled?: boolean | undefined;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase87 {
-  /** UNIX timestamp in milliseconds. */
-  expiresAt: number;
-  name?: string | undefined;
-  /** The session it was started from. */
-  originSessionId: string;
-  sessionId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase88 {
-  name?: string | undefined;
-  sessionId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase89 {
-  autoExposeSystemEnvs: boolean;
-  projectId?: string | undefined;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase90 {
-  avatar?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase91 {
-  amount: number;
-  invoiceId: string;
-  lineItemCount: number;
-  refundReason: string;
-}
-export type UserEventPayloadCase92SettlementMethod =
-  | "credited-paid"
-  | "credited-payment-pending"
-  | "refunded-paid"
-  | "refunded-payment-pending";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase92 {
-  amount: number;
-  invoiceId: string;
-  newInvoiceId: string;
-  settlementMethod: UserEventPayloadCase92SettlementMethod;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase93 {
-  subscriptionId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase94 {
-  paymentMethodId: string;
-  subscriptionId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase95 {
-  brand?: string | undefined;
-  last4?: string | undefined;
-  paymentMethodId: string;
-}
-export type UserEventPayloadCase96ChangedFieldsItem =
-  | "address"
-  | "email"
-  | "language"
-  | "name"
-  | "purchaseOrder"
-  | "tax";
-export type UserEventPayloadCase96ChangedFieldsList =
-  Array<UserEventPayloadCase96ChangedFieldsItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase96 {
-  changedFields: UserEventPayloadCase96ChangedFieldsList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase97 {
-  subscriptionId?: string | undefined;
-  planSlug: string;
-}
-export type UserEventPayloadCase98Action = "cancel_plan";
-export type UserEventPayloadCase98DataCase0PlanSlug = "v0_business" | "v0_teams";
-export type UserEventPayloadCase98DataCase0Reason = "non-payment";
-export interface UserEventPayloadCase98DataCase0 {
-  planSlug: UserEventPayloadCase98DataCase0PlanSlug;
-  reason?: UserEventPayloadCase98DataCase0Reason | undefined;
-}
-export type UserEventPayloadCase98DataCase1PlanSlug = "hobby";
-export interface UserEventPayloadCase98DataCase1 {
-  planSlug: UserEventPayloadCase98DataCase1PlanSlug;
-}
-export type UserEventPayloadCase98Data =
-  | UserEventPayloadCase98DataCase0
-  | UserEventPayloadCase98DataCase1;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase98 {
-  subscriptionId?: string | undefined;
-  action: UserEventPayloadCase98Action;
-  data: UserEventPayloadCase98Data;
-}
-export type UserEventPayloadCase99Action = "resume_plan";
-export type UserEventPayloadCase99DataPlanSlug = "v0_business" | "v0_teams";
-export interface UserEventPayloadCase99Data {
-  planSlug: UserEventPayloadCase99DataPlanSlug;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase99 {
-  subscriptionId?: string | undefined;
-  action: UserEventPayloadCase99Action;
-  data: UserEventPayloadCase99Data;
-}
-export type UserEventPayloadCase100Action = "mutate";
-export type UserEventPayloadCase100DataMap = { [key: string]: unknown | undefined };
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase100 {
-  subscriptionId?: string | undefined;
-  action: UserEventPayloadCase100Action;
-  data: UserEventPayloadCase100DataMap;
-}
-export type UserEventPayloadCase101ProductAliasesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase101 {
-  subscriptionId?: string | undefined;
-  productAliases: UserEventPayloadCase101ProductAliasesList;
-}
-export type UserEventPayloadCase102Project = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase102 {
-  bulkRedirectsLimit: number;
-  prevBulkRedirectsLimit: number;
-  project: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase103Project = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase103 {
-  project: UserEventPayloadCase29AccessPolicy;
-  versionId: string;
-}
-export type UserEventPayloadCase104CnsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase104 {
-  cn?: string | undefined;
-  cns?: UserEventPayloadCase104CnsList | undefined;
-  custom: boolean;
-  id?: string | undefined;
-}
-export type UserEventPayloadCase105CnsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase105 {
-  cns: UserEventPayloadCase105CnsList;
-  custom: boolean;
-  id: string;
-}
-export type UserEventPayloadCase106CnsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase106 {
-  cn?: string | undefined;
-  cns?: UserEventPayloadCase106CnsList | undefined;
-  id?: string | undefined;
-}
-export type UserEventPayloadCase107NewTeam = UserEventPayloadCase68NewTeam;
-export type UserEventPayloadCase107OldTeam = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase107 {
-  id: string;
-  newTeam?: UserEventPayloadCase68NewTeam | undefined;
-  oldTeam?: UserEventPayloadCase68NewTeam | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase108 {
-  dst: string;
-  src: string;
-}
-export type UserEventPayloadCase109CnsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase109 {
-  cn?: string | undefined;
-  cns?: UserEventPayloadCase109CnsList | undefined;
-  id: string;
-}
-export type UserEventPayloadCase110CnsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase110 {
-  cn?: string | undefined;
-  cns?: UserEventPayloadCase110CnsList | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase111 {
-  /** Stable GitHub user id. */
-  actorAccountId: number | null;
-  /** Display name only. Logins are mutable; join on `actorAccountId`. */
-  actorLogin: string;
-  gitOwnerName: string;
-  gitRepositoryName: string;
-  headSha: string;
-  /** The actor opted in on their own pull request instead of approving it. */
-  isAuthor?: boolean | undefined;
-  prNumber: number;
-  reviewUrl: string;
-  /** The `:must-assume` team the approval counted for, e.g. "vercel/leads". */
-  team: string;
-}
-export interface UserEventPayloadCase112Next {
-  autoAddReviewers: boolean;
-  enabled: boolean;
-}
-export type UserEventPayloadCase112Previous = UserEventPayloadCase112Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase112 {
-  gitOwnerName: string;
-  gitRepositoryName: string;
-  next: UserEventPayloadCase112Next;
-  previous: UserEventPayloadCase112Next;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase113 {
-  documentId: string;
-  fingerprint: string;
-  slug: string;
-  title: string;
-}
-/** A single document included in a bulk compliance download. */
-export type UserEventPayloadCase114DocumentsItem = UserEventPayloadCase113;
-export type UserEventPayloadCase114DocumentsList = Array<UserEventPayloadCase113>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase114 {
-  count: number;
-  documents: UserEventPayloadCase114DocumentsList;
-}
-export type UserEventPayloadCase115Configuration = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase115 {
-  configuration: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase116Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase116Project = UserEventPayloadCase62Project;
-export type UserEventPayloadCase116Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase116 {
-  buildsEnabled?: boolean | undefined;
-  configuration: UserEventPayloadCase62Project;
-  project: UserEventPayloadCase62Project;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase117Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase117Project = UserEventPayloadCase62Project;
-export type UserEventPayloadCase117Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase117 {
-  buildsEnabled?: boolean | undefined;
-  configuration: UserEventPayloadCase62Project;
-  passive?: boolean | undefined;
-  project: UserEventPayloadCase62Project;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase118Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase118Project = UserEventPayloadCase62Project;
-export type UserEventPayloadCase118Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase118 {
-  configuration: UserEventPayloadCase62Project;
-  project: UserEventPayloadCase62Project;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase119Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase119Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase119 {
-  configuration: UserEventPayloadCase62Project;
-  newName: string;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase120 {
-  githubLogin: string;
-  host?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase121 {
-  githubLogin: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase122 {
-  githubLogin: string;
-  host: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase123 {
-  gitlabEmail: string;
-  gitlabLogin: string;
-  gitlabName?: string | undefined;
-  zeitAccount?: string | undefined;
-  zeitAccountType?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase124 {
-  gitlabLogin: string;
-  gitlabUserId: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase125 {
-  bitbucketEmail: string;
-  bitbucketLogin: string;
-  bitbucketName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase126 {
-  bitbucketAccountId: string;
-  bitbucketLogin: string;
-}
-export type UserEventPayloadCase127Project = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase127 {
-  prevPurchasedAmount: number;
-  project: UserEventPayloadCase29AccessPolicy;
-  purchasedAmount: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase128 {
-  metricName: string;
-  [key: string]: unknown;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase129 {
-  reason?: string | undefined;
-  suffix: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase130 {
-  status: string;
-  suffix: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase131 {
-  suffix: string;
-}
-export type UserEventPayloadCase132OldPasswordProtectionDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase132OldPasswordProtection {
-  deploymentType: UserEventPayloadCase132OldPasswordProtectionDeploymentType;
-}
-export type UserEventPayloadCase132PasswordProtectionDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase132PasswordProtection {
-  deploymentType: UserEventPayloadCase132PasswordProtectionDeploymentType;
-}
-export type UserEventPayloadCase132Scope = "team";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase132 {
-  oldPasswordProtection: UserEventPayloadCase132OldPasswordProtection | null;
-  passwordChanged?: boolean | undefined;
-  passwordProtection: UserEventPayloadCase132PasswordProtection | null;
-  scope: UserEventPayloadCase132Scope;
-}
-export type UserEventPayloadCase133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase133OldSsoProtectionCve55182MigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase133OldSsoProtectionDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase133OldSsoProtection {
-  april2026SecurityIncidentMigrationAppliedFrom?:
-    | UserEventPayloadCase133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom
-    | null
-    | undefined;
-  cve55182MigrationAppliedFrom?:
-    | UserEventPayloadCase133OldSsoProtectionCve55182MigrationAppliedFrom
-    | null
-    | undefined;
-  deploymentType: UserEventPayloadCase133OldSsoProtectionDeploymentType;
-}
-export type UserEventPayloadCase133Scope = "organization" | "team";
-export type UserEventPayloadCase133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase133SsoProtectionCve55182MigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase133SsoProtectionDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase133SsoProtection {
-  april2026SecurityIncidentMigrationAppliedFrom?:
-    | UserEventPayloadCase133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom
-    | null
-    | undefined;
-  cve55182MigrationAppliedFrom?:
-    | UserEventPayloadCase133SsoProtectionCve55182MigrationAppliedFrom
-    | null
-    | undefined;
-  deploymentType: UserEventPayloadCase133SsoProtectionDeploymentType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase133 {
-  oldSsoProtection: UserEventPayloadCase133OldSsoProtection | null;
-  scope: UserEventPayloadCase133Scope;
-  ssoProtection: UserEventPayloadCase133SsoProtection | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase134 {
-  hookName: string;
-  projectId: string;
-  projectName: string;
-  ref: string;
-}
-export interface UserEventPayloadCase135JobDeployHook {
-  createdAt: number;
-  id: string;
-  name: string;
-  ref: string;
-}
-export interface UserEventPayloadCase135Job {
-  deployHook: UserEventPayloadCase135JobDeployHook;
-  state: string;
-}
-export type UserEventPayloadCase135Project = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase135 {
-  job: UserEventPayloadCase135Job;
-  project: UserEventPayloadCase68NewTeam;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase136 {
-  checkId: string;
-  checkName: string;
-  projectId: string;
-  projectName: string;
-}
-export type DeploymentCheckUpdatedPayloadNextTargetsList = Array<string>;
-export interface DeploymentCheckUpdatedPayloadNext {
-  targets: DeploymentCheckUpdatedPayloadNextTargetsList;
-}
-export type DeploymentCheckUpdatedPayloadPreviousTargetsList = Array<string>;
-export interface DeploymentCheckUpdatedPayloadPrevious {
-  targets: DeploymentCheckUpdatedPayloadPreviousTargetsList;
-}
-/** The payload of the event, if requested. */
-export interface DeploymentCheckUpdatedPayload {
-  checkId: string;
-  checkName: string;
-  next?: DeploymentCheckUpdatedPayloadNext | undefined;
-  previous?: DeploymentCheckUpdatedPayloadPrevious | undefined;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase138AliasList = Array<string>;
-/** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-export type UserEventPayloadCase138DeploymentAllowListedReadyStateReasonInternal =
-  | "EARLY_IGNORE_STEP"
-  | "IGNORE_STEP"
-  | "NAMESPACE_PRUNED"
-  | "UNAFFECTED_PROJECT"
-  | "UNVERIFIED_COMMIT";
-export type UserEventPayloadCase138DeploymentMetaMap = { [key: string]: string | undefined };
-export interface UserEventPayloadCase138Deployment {
-  /** A narrowed subset of the deployment's `readyStateReasonInternal` -- only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log. */
-  allowListedReadyStateReasonInternal?:
-    | UserEventPayloadCase138DeploymentAllowListedReadyStateReasonInternal
-    | undefined;
-  id: string;
-  meta: UserEventPayloadCase138DeploymentMetaMap;
-  name: string;
-  readyState?: string | undefined;
-  url: string;
-}
-export type UserEventPayloadCase138GitCredentialSource = "external-token";
-export type UserEventPayloadCase138RegionsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase138 {
-  alias?: UserEventPayloadCase138AliasList | undefined;
-  deployment?: UserEventPayloadCase138Deployment | null | undefined;
-  deploymentId?: string | undefined;
-  forced?: boolean | undefined;
-  gitCredentialSource?: UserEventPayloadCase138GitCredentialSource | undefined;
-  name?: string | undefined;
-  plan?: string | undefined;
-  project?: string | undefined;
-  projectId?: string | undefined;
-  regions?: UserEventPayloadCase138RegionsList | undefined;
-  target?: string | null | undefined;
-  type?: string | undefined;
-  url: string;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase0CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase0DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export interface UserEventPayloadCase139JobCase0GitComments {
-  onCommit: boolean;
-  onPullRequest: boolean;
-}
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase0GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase0GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase0GitHashtagVercelItem>;
-export interface UserEventPayloadCase139JobCase0HeadInfo {
-  owner: string;
-  ref: string;
-  repoUuid: string;
-  sha: string;
-  slug: string;
-}
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase0JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase0JobPairsList =
-  Array<UserEventPayloadCase139JobCase0JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase0JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase0NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase0NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase0NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase0Provider = "bitbucket";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase0SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase0SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase0SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase0Type = "bitbucket-push";
-export interface UserEventPayloadCase139JobCase0 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase0CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  eventful?: boolean | undefined;
-  forceNew?: boolean | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase0GitHashtagVercelList | undefined;
-  headInfo: UserEventPayloadCase139JobCase0HeadInfo;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase0JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase0JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  name: string;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase0NsnbSideEffect | undefined;
-  owner: string;
-  prId?: number | undefined;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase0Provider;
-  ref: string;
-  repoPushedAt?: number | null | undefined;
-  repoUuid: string;
-  sha: string;
-  silent?: boolean | undefined;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase0SkippedJobPairsList | undefined;
-  slug: string;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase0Type;
-  url?: string | undefined;
-  withCache?: boolean | undefined;
-  workspaceUuid: string;
-}
-export type UserEventPayloadCase139JobCase1GitComments = UserEventPayloadCase139JobCase0GitComments;
-export type UserEventPayloadCase139JobCase1HeadInfo = UserEventPayloadCase139JobCase0HeadInfo;
-export type UserEventPayloadCase139JobCase1Provider = "bitbucket";
-export type UserEventPayloadCase139JobCase1Type = "bitbucket-now-comment";
-/** Represents the payload for a Bitbucket comment job This interface defines the structure of data needed when creating a job to handle comments on Bitbucket pull requests or commits. */
-export interface UserEventPayloadCase139JobCase1 {
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  eventful?: boolean | undefined;
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  headInfo: UserEventPayloadCase139JobCase0HeadInfo;
-  linkedProjectId?: string | undefined;
-  name: string;
-  owner: string;
-  prId: number;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase1Provider;
-  ref: string;
-  repoUuid: string;
-  sha: string;
-  slug: string;
-  type: UserEventPayloadCase139JobCase1Type;
-  workspaceUuid: string;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase2CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase2DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export type UserEventPayloadCase139JobCase2GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase2GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase2GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase2GitHashtagVercelItem>;
-/** Information about the head commit/branch for a GitHub repository */
-export interface UserEventPayloadCase139JobCase2HeadInfo {
-  org: string;
-  ref: string;
-  repo: string;
-  repoId: number;
-  sha: string;
-}
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase2JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase2JobPairsList =
-  Array<UserEventPayloadCase139JobCase2JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase2JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase2NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase2NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase2NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase2Provider =
-  | "github"
-  | "github-custom-host"
-  | "github-limited";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase2SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase2SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase2SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase2Type = "pr";
-export interface UserEventPayloadCase139JobCase2 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  beforeSha?: string | undefined;
-  /** Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
-  committerGitUserId?: number | undefined;
-  /** Remote account type of the committer details (github type etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
-  committerGitUserType?: string | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase2CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  customHost?: string | undefined;
-  defaultBranch?: string | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  eventful?: boolean | undefined;
-  forceNew?: boolean | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase2GitHashtagVercelList | undefined;
-  githubDeploymentId?: string | undefined;
-  /** Information about the head commit/branch for a GitHub repository */
-  headInfo: UserEventPayloadCase139JobCase2HeadInfo;
-  installationId: number;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  isPrivate: boolean;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase2JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase2JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase2NsnbSideEffect | undefined;
-  org: string;
-  prId: number;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase2Provider;
-  repo: string;
-  repoId: number;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase2SkippedJobPairsList | undefined;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase2Type;
-  url?: string | undefined;
-  withCache?: boolean | undefined;
-}
-export interface UserEventPayloadCase139JobCase3CommitInfo {
-  earliestSha?: string | undefined;
-  total: number;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase3CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase3DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export type UserEventPayloadCase139JobCase3GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase3GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase3GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase3GitHashtagVercelItem>;
-/** Information about the head commit/branch for a GitHub repository */
-export type UserEventPayloadCase139JobCase3HeadInfo = UserEventPayloadCase139JobCase2HeadInfo;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase3JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase3JobPairsList =
-  Array<UserEventPayloadCase139JobCase3JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase3JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase3NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase3NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase3NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase3Provider =
-  | "github"
-  | "github-custom-host"
-  | "github-limited";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase3SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase3SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase3SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase3Type = "push";
-export interface UserEventPayloadCase139JobCase3 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  beforeSha?: string | undefined;
-  commitInfo?: UserEventPayloadCase139JobCase3CommitInfo | undefined;
-  /** Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
-  committerGitUserId?: number | undefined;
-  /** Remote account type of the committer details (github type etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed. */
-  committerGitUserType?: string | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase3CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  customHost?: string | undefined;
-  defaultBranch?: string | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  eventful?: boolean | undefined;
-  forced?: boolean | undefined;
-  forceNew?: boolean | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase3GitHashtagVercelList | undefined;
-  githubDeploymentId?: string | undefined;
-  /** Information about the head commit/branch for a GitHub repository */
-  headInfo: UserEventPayloadCase139JobCase2HeadInfo;
-  installationId: number;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  isPrivate: boolean;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase3JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase3JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase3NsnbSideEffect | undefined;
-  org: string;
-  prId: number | null;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase3Provider;
-  repo: string;
-  repoId: number;
-  repoPushedAt: number | null;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase3SkippedJobPairsList | undefined;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase3Type;
-  url?: string | undefined;
-  withCache?: boolean | undefined;
-}
-export type UserEventPayloadCase139JobCase4GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Information about the head commit/branch for a GitHub repository */
-export type UserEventPayloadCase139JobCase4HeadInfo = UserEventPayloadCase139JobCase2HeadInfo;
-export type UserEventPayloadCase139JobCase4Provider =
-  | "github"
-  | "github-custom-host"
-  | "github-limited";
-export type UserEventPayloadCase139JobCase4Type = "now-comment";
-export interface UserEventPayloadCase139JobCase4 {
-  beforeSha?: string | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: unknown | null | undefined;
-  customHost?: string | undefined;
-  eventful?: boolean | undefined;
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Information about the head commit/branch for a GitHub repository */
-  headInfo: UserEventPayloadCase139JobCase2HeadInfo;
-  installationId: number;
-  isPrivate: boolean;
-  linkedProjectId?: string | undefined;
-  org: string;
-  prId: number;
-  projectId: unknown | null;
-  provider: UserEventPayloadCase139JobCase4Provider;
-  repo: string;
-  repoId: number;
-  type: UserEventPayloadCase139JobCase4Type;
-}
-export interface UserEventPayloadCase139JobCase5Commit {
-  authorAvatar?: string | null | undefined;
-  authorEmail?: string | null | undefined;
-  authorId?: number | null | undefined;
-  authorLogin?: string | null | undefined;
-  authorName?: string | null | undefined;
-  id: string;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase5CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase5DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export type UserEventPayloadCase139JobCase5GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase5GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase5GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase5GitHashtagVercelItem>;
-export interface UserEventPayloadCase139JobCase5HeadInfoProject {
-  defaultBranch?: string | null | undefined;
-  id: string;
-  name?: string | null | undefined;
-  namespace?: string | null | undefined;
-  path?: string | null | undefined;
-  url?: string | null | undefined;
-}
-/** GitLab */
-export interface UserEventPayloadCase139JobCase5HeadInfo {
-  project: UserEventPayloadCase139JobCase5HeadInfoProject;
-  ref: string;
-  sha: string;
-}
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase5JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase5JobPairsList =
-  Array<UserEventPayloadCase139JobCase5JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase5JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase5NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase5NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase5NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase5Project = UserEventPayloadCase139JobCase5HeadInfoProject;
-export type UserEventPayloadCase139JobCase5Provider = "gitlab";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase5SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase5SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase5SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase5Type = "gitlab-push";
-export interface UserEventPayloadCase139JobCase5 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  commit?: UserEventPayloadCase139JobCase5Commit | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase5CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  eventful?: boolean | undefined;
-  forceNew?: boolean | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase5GitHashtagVercelList | undefined;
-  /** GitLab */
-  headInfo: UserEventPayloadCase139JobCase5HeadInfo;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase5JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase5JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase5NsnbSideEffect | undefined;
-  prId?: number | undefined;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  project: UserEventPayloadCase139JobCase5HeadInfoProject;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase5Provider;
-  ref: string;
-  repoPushedAt?: number | null | undefined;
-  sha: string;
-  silent?: boolean | undefined;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase5SkippedJobPairsList | undefined;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase5Type;
-  url?: string | undefined;
-  withCache?: boolean | undefined;
-}
-export type UserEventPayloadCase139JobCase6GitComments = UserEventPayloadCase139JobCase0GitComments;
-export type UserEventPayloadCase139JobCase6HeadInfoProject =
-  UserEventPayloadCase139JobCase5HeadInfoProject;
-/** GitLab */
-export type UserEventPayloadCase139JobCase6HeadInfo = UserEventPayloadCase139JobCase5HeadInfo;
-export type UserEventPayloadCase139JobCase6Project = UserEventPayloadCase139JobCase5HeadInfoProject;
-export type UserEventPayloadCase139JobCase6Provider = "gitlab";
-export type UserEventPayloadCase139JobCase6Type = "gitlab-now-comment";
-export interface UserEventPayloadCase139JobCase6 {
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  eventful?: boolean | undefined;
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** GitLab */
-  headInfo: UserEventPayloadCase139JobCase5HeadInfo;
-  linkedProjectId?: string | undefined;
-  prId: number;
-  project: UserEventPayloadCase139JobCase5HeadInfoProject;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase6Provider;
-  ref: string;
-  sha: string;
-  type: UserEventPayloadCase139JobCase6Type;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase7CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase7DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export type UserEventPayloadCase139JobCase7GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase7GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase7GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase7GitHashtagVercelItem>;
-export interface UserEventPayloadCase139JobCase7HeadInfoCommitMetadataAuthor {
-  date: string;
-  email: string;
-  name: string;
-}
-export type UserEventPayloadCase139JobCase7HeadInfoCommitMetadataCommitter =
-  UserEventPayloadCase139JobCase7HeadInfoCommitMetadataAuthor;
-export interface UserEventPayloadCase139JobCase7HeadInfoCommitMetadata {
-  author: UserEventPayloadCase139JobCase7HeadInfoCommitMetadataAuthor;
-  committer: UserEventPayloadCase139JobCase7HeadInfoCommitMetadataAuthor;
-  message: string;
-}
-/** Vercel */
-export interface UserEventPayloadCase139JobCase7HeadInfo {
-  commitMetadata?: UserEventPayloadCase139JobCase7HeadInfoCommitMetadata | undefined;
-  org: string;
-  ref: string;
-  repo: string;
-  sha: string;
-}
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase7JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase7JobPairsList =
-  Array<UserEventPayloadCase139JobCase7JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase7JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase7NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase7NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase7NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase7Provider = "vercel";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase7SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase7SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase7SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase7Type = "vercel-push";
-export interface UserEventPayloadCase139JobCase7 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase7CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  customEnvId?: string | null | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase7GitHashtagVercelList | undefined;
-  /** Vercel */
-  headInfo: UserEventPayloadCase139JobCase7HeadInfo;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase7JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase7JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase7NsnbSideEffect | undefined;
-  org: string;
-  prId?: number | null | undefined;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase7Provider;
-  ref: string;
-  repo: string;
-  repoId: string;
-  repoPushedAt?: number | null | undefined;
-  sha: string;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase7SkippedJobPairsList | undefined;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase7Type;
-  url?: string | undefined;
-}
-/** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-export type UserEventPayloadCase139JobCase8CommitVerification =
-  | "unknown"
-  | "unverified"
-  | "verified";
-export type UserEventPayloadCase139JobCase8DeployHook = UserEventPayloadCase135JobDeployHook;
-/** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-export type UserEventPayloadCase139JobCase8GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase8GitHashtagVercelItem =
-  | "#VERCEL_BUILD_MACHINE=TURBO"
-  | "#VERCEL_BUILD_PRIO_1"
-  | "#VERCEL_BUILD_PRIO_10"
-  | "#VERCEL_BUILD_PRIO_2"
-  | "#VERCEL_BUILD_PRIO_3"
-  | "#VERCEL_BUILD_PRIO_4"
-  | "#VERCEL_BUILD_PRIO_5"
-  | "#VERCEL_BUILD_PRIO_6"
-  | "#VERCEL_BUILD_PRIO_7"
-  | "#VERCEL_BUILD_PRIO_8"
-  | "#VERCEL_BUILD_PRIO_9"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-  | "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-  | "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-  | "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-  | "#VERCEL_SKIP"
-  | "#VERCEL_V0_MESSAGE";
-/** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-export type UserEventPayloadCase139JobCase8GitHashtagVercelList =
-  Array<UserEventPayloadCase139JobCase8GitHashtagVercelItem>;
-/** Cursor Origin */
-export interface UserEventPayloadCase139JobCase8HeadInfo {
-  /** Owner (namespace) slug, e.g. `acme`. */
-  owner: string;
-  /** Origin namespace id (`ns_...`). */
-  ownerId: string;
-  ref: string;
-  /** Repository name, e.g. `api`. */
-  repo: string;
-  /** Origin repository id. */
-  repoId: string;
-  sha: string;
-}
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase8JobPairsItemList = Array<string>;
-/** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-export type UserEventPayloadCase139JobCase8JobPairsList =
-  Array<UserEventPayloadCase139JobCase8JobPairsItemList>;
-/** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-export type UserEventPayloadCase139JobCase8JobProjectIdsList = Array<string>;
-export type UserEventPayloadCase139JobCase8NsnbSideEffectAction =
-  | "auto-approved-member"
-  | "auto-approved-pending-invite";
-/** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-export interface UserEventPayloadCase139JobCase8NsnbSideEffect {
-  action: UserEventPayloadCase139JobCase8NsnbSideEffectAction;
-  gitUserLogin: string;
-}
-export type UserEventPayloadCase139JobCase8Provider = "cursor-origin";
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase8SkippedJobPairsItemList = Array<string>;
-/** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-export type UserEventPayloadCase139JobCase8SkippedJobPairsList =
-  Array<UserEventPayloadCase139JobCase8SkippedJobPairsItemList>;
-export type UserEventPayloadCase139JobCase8Type = "cursor-origin-push";
-export interface UserEventPayloadCase139JobCase8 {
-  authorized?: boolean | undefined;
-  authorizedBy?: string | undefined;
-  beforeSha?: string | undefined;
-  /** Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported */
-  commitVerification?: UserEventPayloadCase139JobCase8CommitVerification | undefined;
-  /** Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow. */
-  connectedProjectCount?: number | undefined;
-  createdAt?: number | undefined;
-  customEnvId?: string | null | undefined;
-  defaultBranch?: string | undefined;
-  deployHook?: UserEventPayloadCase135JobDeployHook | undefined;
-  deploymentId?: string | undefined;
-  eventful?: boolean | undefined;
-  forced?: boolean | undefined;
-  forceNew?: boolean | undefined;
-  /** Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json. */
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING */
-  gitHashtagVercel?: UserEventPayloadCase139JobCase8GitHashtagVercelList | undefined;
-  /** Cursor Origin */
-  headInfo: UserEventPayloadCase139JobCase8HeadInfo;
-  /** Origin installation id (`i_...`) used to resolve the credential. */
-  installationId: string;
-  /** Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment */
-  isManualGitDeploy?: boolean | undefined;
-  /** Since December 2022 Pairs of projects and owner ids to build for this build request. */
-  jobPairs?: UserEventPayloadCase139JobCase8JobPairsList | undefined;
-  /** Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project. */
-  jobProjectIds?: UserEventPayloadCase139JobCase8JobProjectIdsList | undefined;
-  linkedProjectId?: string | undefined;
-  /** Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy. */
-  nsnbSideEffect?: UserEventPayloadCase139JobCase8NsnbSideEffect | undefined;
-  owner: string;
-  prId?: number | null | undefined;
-  /** Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater. */
-  prIdOrZero?: number | undefined;
-  projectId?: string | undefined;
-  provider: UserEventPayloadCase139JobCase8Provider;
-  ref: string;
-  repo: string;
-  repoId: string;
-  repoPushedAt?: number | null | undefined;
-  sha: string;
-  /** Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state. */
-  skippedJobPairs?: UserEventPayloadCase139JobCase8SkippedJobPairsList | undefined;
-  target?: string | null | undefined;
-  type: UserEventPayloadCase139JobCase8Type;
-  url?: string | undefined;
-}
-export type UserEventPayloadCase139JobCase9GitComments = UserEventPayloadCase139JobCase0GitComments;
-/** Cursor Origin */
-export type UserEventPayloadCase139JobCase9HeadInfo = UserEventPayloadCase139JobCase8HeadInfo;
-export type UserEventPayloadCase139JobCase9Provider = "cursor-origin";
-export type UserEventPayloadCase139JobCase9Type = "cursor-origin-now-comment";
-export interface UserEventPayloadCase139JobCase9 {
-  createdAt?: number | undefined;
-  customEnvId?: unknown | null | undefined;
-  eventful?: boolean | undefined;
-  gitComments?: UserEventPayloadCase139JobCase0GitComments | undefined;
-  /** Cursor Origin */
-  headInfo: UserEventPayloadCase139JobCase8HeadInfo;
-  /** Origin installation id (`i_...`) used to resolve the credential. */
-  installationId: string;
-  linkedProjectId?: string | undefined;
-  owner: string;
-  prId: number;
-  projectId: unknown | null;
-  provider: UserEventPayloadCase139JobCase9Provider;
-  repo: string;
-  repoId: string;
-  type: UserEventPayloadCase139JobCase9Type;
-}
-export type UserEventPayloadCase139Job =
-  | UserEventPayloadCase139JobCase0
-  | UserEventPayloadCase139JobCase1
-  | UserEventPayloadCase139JobCase2
-  | UserEventPayloadCase139JobCase3
-  | UserEventPayloadCase139JobCase4
-  | UserEventPayloadCase139JobCase5
-  | UserEventPayloadCase139JobCase6
-  | UserEventPayloadCase139JobCase7
-  | UserEventPayloadCase139JobCase8
-  | UserEventPayloadCase139JobCase9;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase139 {
-  job: UserEventPayloadCase139Job;
-}
-export type UserEventPayloadCase140NewTeam = UserEventPayloadCase68NewTeam;
-export type UserEventPayloadCase140OldTeam = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase140 {
-  newTeam?: UserEventPayloadCase68NewTeam | undefined;
-  oldTeam?: UserEventPayloadCase68NewTeam | undefined;
-  url: string;
-}
-export type UserEventPayloadCase141Reason = "ip_allow_list";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase141 {
-  gitCommitterName: string;
-  gitUserPlatform: string;
-  projectId?: string | undefined;
-  projectName: string;
-  reason?: UserEventPayloadCase141Reason | undefined;
-  sha: string;
-  source: string;
-}
-export type UserEventPayloadCase142DeploymentMetaMap = { [key: string]: string | undefined };
-export interface UserEventPayloadCase142Deployment {
-  id: string;
-  meta: UserEventPayloadCase142DeploymentMetaMap;
-  name: string;
-  url: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase142 {
-  deployment: UserEventPayloadCase142Deployment;
-  deploymentId: string;
-  projectId?: string | undefined;
-  url: string;
-}
-/** Which rule blocked the deploy. */
-export type UserEventPayloadCase143RuleName = "deploymentSources" | "gitSources";
-/** Team-level or project-level rule. */
-export type UserEventPayloadCase143RuleProvenance = "default" | "project" | "team";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase143 {
-  /** The blocked deployment's id (e.g. `dpl_...`). When present, the message links it to the deployment details (inspector) page. Optional so events emitted before this field was added still render. */
-  deploymentId?: string | undefined;
-  projectId?: string | undefined;
-  projectName: string;
-  /** Which rule blocked the deploy. */
-  ruleName: UserEventPayloadCase143RuleName;
-  /** Team-level or project-level rule. */
-  ruleProvenance: UserEventPayloadCase143RuleProvenance;
-  /** Classified deploy source, e.g. 'cli', 'git', 'integration'. */
-  source: string;
-}
-export type UserEventPayloadCase144Mode = "none";
-export type UserEventPayloadCase144PreviousMode = "none";
-export type UserEventPayloadCase144Scope = "organization";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase144 {
-  mode: UserEventPayloadCase144Mode | null;
-  previousMode: UserEventPayloadCase144PreviousMode | null;
-  scope: UserEventPayloadCase144Scope;
-}
-export type UserEventPayloadCase145Mode = "all" | "email-domain" | "none";
-export type UserEventPayloadCase145PreviousMode = "all" | "email-domain" | "none";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase145 {
-  mode: UserEventPayloadCase145Mode;
-  previousMode: UserEventPayloadCase145PreviousMode;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase146 {
-  deploymentId: string;
-  deploymentName: string | null;
-  deploymentUrl: string | null;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase147ProjectIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase147 {
-  configurationId: string;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  ownerId: string;
-  projectIds?: UserEventPayloadCase147ProjectIdsList | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase148 {
-  domain: string;
-  id: string;
-  mxPriority?: number | undefined;
-  name: string;
-  type: string;
-  value: string;
-}
-export type UserEventPayloadCase149Action = "add" | "delete" | "update";
-export type UserEventPayloadCase149Initiator = "system" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase149 {
-  action: UserEventPayloadCase149Action;
-  domain: string;
-  id: string;
-  initiator: UserEventPayloadCase149Initiator;
-  mxPriority?: number | undefined;
-  name: string;
-  previousValue?: string | undefined;
-  source?: string | undefined;
-  type: string;
-  value: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase150 {
-  domain: string;
-  id: string;
-  name: string;
-  type: string;
-  value: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase151 {
-  name: string;
-  zone?: boolean | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase152 {
-  currency?: string | undefined;
-  name: string;
-  price: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase153 {
-  cdnEnabled: boolean;
-  name: string;
-}
-export type UserEventPayloadCase154NewTeam = UserEventPayloadCase68NewTeam;
-export type UserEventPayloadCase154OldTeam = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase154 {
-  name: string;
-  newTeam?: UserEventPayloadCase68NewTeam | undefined;
-  oldTeam?: UserEventPayloadCase68NewTeam | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase155 {
-  name: string;
-  ownerName: string;
-  teamId: string;
-  userId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase156 {
-  domainId: string;
-  name: string;
-}
-export type UserEventPayloadCase157NameserversList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase157 {
-  id: string;
-  name: string;
-  nameservers: UserEventPayloadCase157NameserversList;
-  previousServiceType: string;
-  serviceType: string;
-}
-export type UserEventPayloadCase158CustomNameserversList = Array<string>;
-export type UserEventPayloadCase158PrevCustomNameserversList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase158 {
-  customNameservers: UserEventPayloadCase158CustomNameserversList | null;
-  domain: string;
-  prevCustomNameservers: UserEventPayloadCase158PrevCustomNameserversList | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase159 {
-  domain: string;
-}
-export type UserEventPayloadCase160EchMode = "auto" | "disabled" | "enabled";
-export type UserEventPayloadCase160PreviousEchMode = "auto" | "disabled" | "enabled";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase160 {
-  domain: string;
-  echMode: UserEventPayloadCase160EchMode;
-  previousEchMode: UserEventPayloadCase160PreviousEchMode;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase161 {
-  domain: string;
-  zone: boolean;
-}
-export type UserEventPayloadCase162Initiator = "system" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase162 {
-  domain: string;
-  initiator: UserEventPayloadCase162Initiator;
-  previousZone?: boolean | undefined;
-  source?: string | undefined;
-  zone: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase163 {
-  fromId: string | null;
-  fromName: string | null;
-  name: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase164 {
-  destinationId: string | null;
-  destinationName: string | null;
-  name: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase165 {
-  destinationId: string;
-  destinationName: string;
-  name: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase166 {
-  domain: string;
-  renew?: boolean | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase167 {
-  currency?: string | undefined;
-  name: string;
-  price?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase168 = UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase169 {
-  drainName: string | null;
-  drainUrl: string | null;
-  id?: string | undefined;
-  integrationName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase170 {
-  drainUrl: string | null;
-  integrationName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase171 {
-  driveName: string;
-  projectId: string;
-  projectName: string;
-  region: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase172 {
-  driveName: string;
-  projectId: string;
-  projectName: string;
-  region: string;
-  snapshotId: string;
-  snapshotName: string;
-}
-export type UserEventPayloadCase173SrcImagesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase173 {
-  projectId: string;
-  projectName: string;
-  srcImages: UserEventPayloadCase173SrcImagesList;
-}
-export type UserEventPayloadCase174TagsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase174 {
-  projectId: string;
-  projectName: string;
-  tags: UserEventPayloadCase174TagsList;
-  target?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase175 {
-  path: string;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase176 {
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase177 {
-  edgeConfigDigest: string;
-  edgeConfigId: string;
-  edgeConfigSlug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase178 {
-  edgeConfigDigest: string;
-  edgeConfigId: string;
-  edgeConfigSlug: string;
-  edgeConfigBackupVersionId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase179 {
-  edgeConfigId: string;
-  edgeConfigSchema?: unknown | undefined;
-  edgeConfigSlug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase180 {
-  edgeConfigDigest?: string | undefined;
-  edgeConfigId: string;
-  edgeConfigSlug: string;
-}
-export interface UserEventPayloadCase181EdgeConfig {
-  id: string;
-  slug: string;
-}
-export type UserEventPayloadCase181FromAccountType = "team" | "user";
-export interface UserEventPayloadCase181FromAccount {
-  id: string;
-  slug?: string | undefined;
-  type: UserEventPayloadCase181FromAccountType;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase181ToAccountType = "team" | "user";
-export interface UserEventPayloadCase181ToAccount {
-  id: string;
-  slug?: string | undefined;
-  type: UserEventPayloadCase181ToAccountType;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase181 {
-  edgeConfig: UserEventPayloadCase181EdgeConfig;
-  fromAccount: UserEventPayloadCase181FromAccount;
-  toAccount: UserEventPayloadCase181ToAccount;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase182 {
-  edgeConfigId: string;
-  edgeConfigSlug: string;
-  edgeConfigTokenId: string;
-  label: string;
-}
-/** ids of deleted tokens */
-export type UserEventPayloadCase183EdgeConfigTokenIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase183 {
-  edgeConfigId: string;
-  edgeConfigSlug: string;
-  /** ids of deleted tokens */
-  edgeConfigTokenIds: UserEventPayloadCase183EdgeConfigTokenIdsList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase184 {
-  email: string;
-  name: string;
-}
-export interface UserEventPayloadCase185PreviousRule {
-  email: string;
-}
-export type UserEventPayloadCase185Team = UserEventPayloadCase62Project;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase185 {
-  previousRule: UserEventPayloadCase185PreviousRule;
-  team: UserEventPayloadCase62Project;
-}
-export type UserEventPayloadCase186NextRule = UserEventPayloadCase185PreviousRule;
-export type UserEventPayloadCase186PreviousRule = UserEventPayloadCase185PreviousRule;
-export type UserEventPayloadCase186Team = UserEventPayloadCase62Project;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase186 {
-  nextRule?: UserEventPayloadCase185PreviousRule | undefined;
-  previousRule?: UserEventPayloadCase185PreviousRule | undefined;
-  team: UserEventPayloadCase62Project;
-}
-export interface UserEventPayloadCase187DeletedUser {
-  email: string;
-  username: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase187 {
-  deletedUid?: string | undefined;
-  deletedUser?: UserEventPayloadCase187DeletedUser | undefined;
-  emailDomain?: string | undefined;
-}
-export type UserEventPayloadCase188CustomEnvironmentSlugsList = Array<string>;
-export type UserEventPayloadCase188TargetCase1List = Array<string>;
-export type UserEventPayloadCase188Target = string | UserEventPayloadCase188TargetCase1List;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase188 {
-  customEnvironmentSlugs?: UserEventPayloadCase188CustomEnvironmentSlugsList | undefined;
-  edgeConfigId?: string | null | undefined;
-  edgeConfigTokenId?: string | null | undefined;
-  gitBranch?: string | undefined;
-  id?: string | undefined;
-  ipAddress?: string | undefined;
-  key?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  source?: string | undefined;
-  target?: UserEventPayloadCase188Target | undefined;
-}
-export type UserEventPayloadCase189CustomEnvironmentSlugsList = Array<string>;
-export type UserEventPayloadCase189TargetCase1List = Array<string>;
-export type UserEventPayloadCase189Target = string | UserEventPayloadCase189TargetCase1List;
-export type UserEventPayloadCase189UpdateDiffCustomEnvironmentSlugsByIdMap = {
-  [key: string]: string | undefined;
-};
-export type UserEventPayloadCase189UpdateDiffNewCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase189UpdateDiffNewTargetItem =
-  | "development"
-  | "preview"
-  | "production";
-export type UserEventPayloadCase189UpdateDiffNewTargetList =
-  Array<UserEventPayloadCase189UpdateDiffNewTargetItem>;
-export type UserEventPayloadCase189UpdateDiffOldCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase189UpdateDiffOldTargetItem =
-  | "development"
-  | "preview"
-  | "production";
-export type UserEventPayloadCase189UpdateDiffOldTargetList =
-  Array<UserEventPayloadCase189UpdateDiffOldTargetItem>;
-export interface UserEventPayloadCase189UpdateDiff {
-  changedComment?: boolean | undefined;
-  changedGitBranch?: boolean | undefined;
-  /** Indicates a value was submitted, not whether its plaintext changed. */
-  changedValue: boolean;
-  customEnvironmentSlugsById?:
-    | UserEventPayloadCase189UpdateDiffCustomEnvironmentSlugsByIdMap
-    | undefined;
-  key?: string | undefined;
-  newCustomEnvironmentIds?:
-    | UserEventPayloadCase189UpdateDiffNewCustomEnvironmentIdsList
-    | undefined;
-  newKey?: string | undefined;
-  newTarget?: UserEventPayloadCase189UpdateDiffNewTargetList | undefined;
-  newType?: string | undefined;
-  oldCustomEnvironmentIds?:
-    | UserEventPayloadCase189UpdateDiffOldCustomEnvironmentIdsList
-    | undefined;
-  oldTarget?: UserEventPayloadCase189UpdateDiffOldTargetList | undefined;
-  oldType?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase189 {
-  customEnvironmentSlugs?: UserEventPayloadCase189CustomEnvironmentSlugsList | undefined;
-  edgeConfigId?: string | null | undefined;
-  edgeConfigTokenId?: string | null | undefined;
-  gitBranch?: string | undefined;
-  id?: string | undefined;
-  ipAddress?: string | undefined;
-  key?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  source?: string | undefined;
-  target?: UserEventPayloadCase189Target | undefined;
-  updateDiff?: UserEventPayloadCase189UpdateDiff | undefined;
-}
-export type UserEventPayloadCase190CustomEnvironmentSlugsList = Array<string>;
-export type UserEventPayloadCase190TargetCase1List = Array<string>;
-export type UserEventPayloadCase190Target = string | UserEventPayloadCase190TargetCase1List;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase190 {
-  customEnvironmentSlugs?: UserEventPayloadCase190CustomEnvironmentSlugsList | undefined;
-  edgeConfigId?: string | null | undefined;
-  edgeConfigTokenId?: string | null | undefined;
-  gitBranch?: string | undefined;
-  id?: string | undefined;
-  ipAddress?: string | undefined;
-  key?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  source?: string | undefined;
-  target?: UserEventPayloadCase190Target | undefined;
-  deploymentId: string;
-  deploymentUrl: string;
-}
-export type UserEventPayloadCase191ChangedFieldsList = Array<string>;
-export type UserEventPayloadCase191Visibility = "config" | "secret";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase191 {
-  changedFields?: UserEventPayloadCase191ChangedFieldsList | undefined;
-  key: string;
-  organizationId: string;
-  provider: string;
-  repository: string;
-  visibility: UserEventPayloadCase191Visibility;
-}
-/** The custom environment IDs that this Shared Env Var is scoped to. */
-export type UserEventPayloadCase192CustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase192LastEditedByPrincipalCase0Type = "user";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase192LastEditedByPrincipalCase0 {
-  avatar?: string | undefined;
-  id: string;
-  name?: string | null | undefined;
-  type: UserEventPayloadCase192LastEditedByPrincipalCase0Type;
-  username: string;
-}
-export type UserEventPayloadCase192LastEditedByPrincipalCase1Type = "app";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase192LastEditedByPrincipalCase1 {
-  avatar?: string | undefined;
-  id: string;
-  name: string;
-  type: UserEventPayloadCase192LastEditedByPrincipalCase1Type;
-}
-export type UserEventPayloadCase192LastEditedByPrincipal =
-  | UserEventPayloadCase192LastEditedByPrincipalCase0
-  | UserEventPayloadCase192LastEditedByPrincipalCase1;
-/** The unique identifiers of the projects which the Shared Env Var is linked to. */
-export type UserEventPayloadCase192ProjectIdList = Array<string>;
-/** environments this env variable targets */
-export type UserEventPayloadCase192TargetItem = "development" | "preview" | "production";
-/** environments this env variable targets */
-export type UserEventPayloadCase192TargetList = Array<UserEventPayloadCase192TargetItem>;
-/** The type of this cosmos doc instance, if blank, assume secret. */
-export type UserEventPayloadCase192Type = "encrypted" | "plain" | "sensitive" | "system";
-export type UserEventPayloadCase192ProjectNamesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase192 {
-  /** whether or not this env varible applies to custom environments */
-  applyToAllCustomEnvironments?: boolean | undefined;
-  /** A user provided comment that describes what this Shared Env Var is for. */
-  comment?: string | undefined;
-  /** The date when the Shared Env Var was created. */
-  created?: string | undefined;
-  /** Timestamp for when the Shared Env Var was created. */
-  createdAt?: number | undefined;
-  /** The unique identifier of the user who created the Shared Env Var. */
-  createdBy?: string | null | undefined;
-  /** The custom environment IDs that this Shared Env Var is scoped to. */
-  customEnvironmentIds?: UserEventPayloadCase192CustomEnvironmentIdsList | undefined;
-  /** whether or not this env variable is decrypted */
-  decrypted?: boolean | undefined;
-  /** Timestamp for when the Shared Env Var was (soft) deleted. */
-  deletedAt?: number | undefined;
-  /** The unique identifier of the user who deleted the Shared Env Var. */
-  deletedBy?: string | null | undefined;
-  /** The unique identifier of the Shared Env Var. */
-  id?: string | undefined;
-  /** The name of the Shared Env Var. */
-  key?: string | undefined;
-  /** The last editor full name or username. */
-  lastEditedByDisplayName?: string | undefined;
-  lastEditedByPrincipal?: UserEventPayloadCase192LastEditedByPrincipal | undefined;
-  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
-  ownerId?: string | null | undefined;
-  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
-  projectId?: UserEventPayloadCase192ProjectIdList | undefined;
-  /** environments this env variable targets */
-  target?: UserEventPayloadCase192TargetList | undefined;
-  /** The type of this cosmos doc instance, if blank, assume secret. */
-  type?: UserEventPayloadCase192Type | undefined;
-  /** Timestamp for when the Shared Env Var was last updated. */
-  updatedAt?: number | undefined;
-  /** The unique identifier of the user who last updated the Shared Env Var. */
-  updatedBy?: string | null | undefined;
-  /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
-  ipAddress?: string | undefined;
-  projectNames?: UserEventPayloadCase192ProjectNamesList | undefined;
-}
-export type UserEventPayloadCase193TargetItem = "development" | "preview" | "production";
-export type UserEventPayloadCase193TargetList = Array<UserEventPayloadCase193TargetItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase193 {
-  envId: string;
-  envKey: string;
-  organizationId: string;
-  provider: string;
-  repository: string;
-  target: UserEventPayloadCase193TargetList;
-}
-/** The custom environment IDs that this Shared Env Var is scoped to. */
-export type UserEventPayloadCase194NewEnvVarCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase0Type = "user";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase0 {
-  avatar?: string | undefined;
-  id: string;
-  name?: string | null | undefined;
-  type: UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase0Type;
-  username: string;
-}
-export type UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase1Type = "app";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase1 {
-  avatar?: string | undefined;
-  id: string;
-  name: string;
-  type: UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase1Type;
-}
-export type UserEventPayloadCase194NewEnvVarLastEditedByPrincipal =
-  | UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase0
-  | UserEventPayloadCase194NewEnvVarLastEditedByPrincipalCase1;
-/** The unique identifiers of the projects which the Shared Env Var is linked to. */
-export type UserEventPayloadCase194NewEnvVarProjectIdList = Array<string>;
-/** environments this env variable targets */
-export type UserEventPayloadCase194NewEnvVarTargetItem = "development" | "preview" | "production";
-/** environments this env variable targets */
-export type UserEventPayloadCase194NewEnvVarTargetList =
-  Array<UserEventPayloadCase194NewEnvVarTargetItem>;
-/** The type of this cosmos doc instance, if blank, assume secret. */
-export type UserEventPayloadCase194NewEnvVarType = "encrypted" | "plain" | "sensitive" | "system";
-export interface UserEventPayloadCase194NewEnvVar {
-  /** whether or not this env varible applies to custom environments */
-  applyToAllCustomEnvironments?: boolean | undefined;
-  /** A user provided comment that describes what this Shared Env Var is for. */
-  comment?: string | undefined;
-  /** The date when the Shared Env Var was created. */
-  created?: string | undefined;
-  /** Timestamp for when the Shared Env Var was created. */
-  createdAt?: number | undefined;
-  /** The unique identifier of the user who created the Shared Env Var. */
-  createdBy?: string | null | undefined;
-  /** The custom environment IDs that this Shared Env Var is scoped to. */
-  customEnvironmentIds?: UserEventPayloadCase194NewEnvVarCustomEnvironmentIdsList | undefined;
-  /** whether or not this env variable is decrypted */
-  decrypted?: boolean | undefined;
-  /** Timestamp for when the Shared Env Var was (soft) deleted. */
-  deletedAt?: number | undefined;
-  /** The unique identifier of the user who deleted the Shared Env Var. */
-  deletedBy?: string | null | undefined;
-  /** The unique identifier of the Shared Env Var. */
-  id?: string | undefined;
-  /** The name of the Shared Env Var. */
-  key?: string | undefined;
-  /** The last editor full name or username. */
-  lastEditedByDisplayName?: string | undefined;
-  lastEditedByPrincipal?: UserEventPayloadCase194NewEnvVarLastEditedByPrincipal | undefined;
-  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
-  ownerId?: string | null | undefined;
-  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
-  projectId?: UserEventPayloadCase194NewEnvVarProjectIdList | undefined;
-  /** environments this env variable targets */
-  target?: UserEventPayloadCase194NewEnvVarTargetList | undefined;
-  /** The type of this cosmos doc instance, if blank, assume secret. */
-  type?: UserEventPayloadCase194NewEnvVarType | undefined;
-  /** Timestamp for when the Shared Env Var was last updated. */
-  updatedAt?: number | undefined;
-  /** The unique identifier of the user who last updated the Shared Env Var. */
-  updatedBy?: string | null | undefined;
-  /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
-}
-/** The custom environment IDs that this Shared Env Var is scoped to. */
-export type UserEventPayloadCase194OldEnvVarCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase0Type = "user";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase0 {
-  avatar?: string | undefined;
-  id: string;
-  name?: string | null | undefined;
-  type: UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase0Type;
-  username: string;
-}
-export type UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase1Type = "app";
-/** The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user. */
-export interface UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase1 {
-  avatar?: string | undefined;
-  id: string;
-  name: string;
-  type: UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase1Type;
-}
-export type UserEventPayloadCase194OldEnvVarLastEditedByPrincipal =
-  | UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase0
-  | UserEventPayloadCase194OldEnvVarLastEditedByPrincipalCase1;
-/** The unique identifiers of the projects which the Shared Env Var is linked to. */
-export type UserEventPayloadCase194OldEnvVarProjectIdList = Array<string>;
-/** environments this env variable targets */
-export type UserEventPayloadCase194OldEnvVarTargetItem = "development" | "preview" | "production";
-/** environments this env variable targets */
-export type UserEventPayloadCase194OldEnvVarTargetList =
-  Array<UserEventPayloadCase194OldEnvVarTargetItem>;
-/** The type of this cosmos doc instance, if blank, assume secret. */
-export type UserEventPayloadCase194OldEnvVarType = "encrypted" | "plain" | "sensitive" | "system";
-export interface UserEventPayloadCase194OldEnvVar {
-  /** whether or not this env varible applies to custom environments */
-  applyToAllCustomEnvironments?: boolean | undefined;
-  /** A user provided comment that describes what this Shared Env Var is for. */
-  comment?: string | undefined;
-  /** The date when the Shared Env Var was created. */
-  created?: string | undefined;
-  /** Timestamp for when the Shared Env Var was created. */
-  createdAt?: number | undefined;
-  /** The unique identifier of the user who created the Shared Env Var. */
-  createdBy?: string | null | undefined;
-  /** The custom environment IDs that this Shared Env Var is scoped to. */
-  customEnvironmentIds?: UserEventPayloadCase194OldEnvVarCustomEnvironmentIdsList | undefined;
-  /** whether or not this env variable is decrypted */
-  decrypted?: boolean | undefined;
-  /** Timestamp for when the Shared Env Var was (soft) deleted. */
-  deletedAt?: number | undefined;
-  /** The unique identifier of the user who deleted the Shared Env Var. */
-  deletedBy?: string | null | undefined;
-  /** The unique identifier of the Shared Env Var. */
-  id?: string | undefined;
-  /** The name of the Shared Env Var. */
-  key?: string | undefined;
-  /** The last editor full name or username. */
-  lastEditedByDisplayName?: string | undefined;
-  lastEditedByPrincipal?: UserEventPayloadCase194OldEnvVarLastEditedByPrincipal | undefined;
-  /** The unique identifier of the owner (team) the Shared Env Var was created for. */
-  ownerId?: string | null | undefined;
-  /** The unique identifiers of the projects which the Shared Env Var is linked to. */
-  projectId?: UserEventPayloadCase194OldEnvVarProjectIdList | undefined;
-  /** environments this env variable targets */
-  target?: UserEventPayloadCase194OldEnvVarTargetList | undefined;
-  /** The type of this cosmos doc instance, if blank, assume secret. */
-  type?: UserEventPayloadCase194OldEnvVarType | undefined;
-  /** Timestamp for when the Shared Env Var was last updated. */
-  updatedAt?: number | undefined;
-  /** The unique identifier of the user who last updated the Shared Env Var. */
-  updatedBy?: string | null | undefined;
-  /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
-}
-export type UserEventPayloadCase194UpdateDiffCustomEnvironmentSlugsByIdMap = {
-  [key: string]: string | undefined;
-};
-export type UserEventPayloadCase194UpdateDiffNewCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase194UpdateDiffNewTargetItem =
-  | "development"
-  | "preview"
-  | "production";
-export type UserEventPayloadCase194UpdateDiffNewTargetList =
-  Array<UserEventPayloadCase194UpdateDiffNewTargetItem>;
-export type UserEventPayloadCase194UpdateDiffOldCustomEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase194UpdateDiffOldTargetItem =
-  | "development"
-  | "preview"
-  | "production";
-export type UserEventPayloadCase194UpdateDiffOldTargetList =
-  Array<UserEventPayloadCase194UpdateDiffOldTargetItem>;
-export interface UserEventPayloadCase194UpdateDiffNewProjectsItem {
-  projectId: string;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase194UpdateDiffNewProjectsList =
-  Array<UserEventPayloadCase194UpdateDiffNewProjectsItem>;
-export type UserEventPayloadCase194UpdateDiffOldProjectsItem =
-  UserEventPayloadCase194UpdateDiffNewProjectsItem;
-export type UserEventPayloadCase194UpdateDiffOldProjectsList =
-  Array<UserEventPayloadCase194UpdateDiffNewProjectsItem>;
-export interface UserEventPayloadCase194UpdateDiff {
-  changedComment?: boolean | undefined;
-  changedGitBranch?: boolean | undefined;
-  /** Indicates a value was submitted, not whether its plaintext changed. */
-  changedValue: boolean;
-  customEnvironmentSlugsById?:
-    | UserEventPayloadCase194UpdateDiffCustomEnvironmentSlugsByIdMap
-    | undefined;
-  key?: string | undefined;
-  newCustomEnvironmentIds?:
-    | UserEventPayloadCase194UpdateDiffNewCustomEnvironmentIdsList
-    | undefined;
-  newKey?: string | undefined;
-  newTarget?: UserEventPayloadCase194UpdateDiffNewTargetList | undefined;
-  newType?: string | undefined;
-  oldCustomEnvironmentIds?:
-    | UserEventPayloadCase194UpdateDiffOldCustomEnvironmentIdsList
-    | undefined;
-  oldTarget?: UserEventPayloadCase194UpdateDiffOldTargetList | undefined;
-  oldType?: string | undefined;
-  id: string;
-  newProjects?: UserEventPayloadCase194UpdateDiffNewProjectsList | undefined;
-  oldProjects?: UserEventPayloadCase194UpdateDiffOldProjectsList | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase194 {
-  newEnvVar?: UserEventPayloadCase194NewEnvVar | undefined;
-  oldEnvVar?: UserEventPayloadCase194OldEnvVar | undefined;
-  updateDiff?: UserEventPayloadCase194UpdateDiff | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase195 {
+export interface UserEventPayloadCase457 {
   expiresAt?: number | null | undefined;
   projectId: string;
   scope: string;
   source: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase196 {
+export interface UserEventPayloadCase458 {
   projectId: string;
   scope: string;
   source: string;
 }
-export type UserEventPayloadCase197ConfigVersion = string | number;
+export type UserEventPayloadCase459ConfigVersion = string | number;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase197 {
-  configVersion: UserEventPayloadCase197ConfigVersion;
+export interface UserEventPayloadCase459 {
+  configVersion: UserEventPayloadCase459ConfigVersion;
   projectId: string;
   projectName: string;
 }
-export type UserEventPayloadCase198ConfigVersion = string | number;
+export type UserEventPayloadCase460ConfigVersion = string | number;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase198 {
-  configVersion: UserEventPayloadCase198ConfigVersion;
+export interface UserEventPayloadCase460 {
+  configVersion: UserEventPayloadCase460ConfigVersion;
 }
-export type UserEventPayloadCase199ConfigChangesList = Array<unknown>;
-export type UserEventPayloadCase199ConfigVersion = string | number;
+export type UserEventPayloadCase461ConfigChangesList = Array<unknown>;
+export type UserEventPayloadCase461ConfigVersion = string | number;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase199 {
+export interface UserEventPayloadCase461 {
   configChangeCount?: number | undefined;
-  configChanges?: UserEventPayloadCase199ConfigChangesList | undefined;
-  configVersion: UserEventPayloadCase199ConfigVersion;
+  configChanges?: UserEventPayloadCase461ConfigChangesList | undefined;
+  configVersion: UserEventPayloadCase461ConfigVersion;
 }
-export type UserEventPayloadCase200ConfigChangesList = Array<unknown>;
+export type UserEventPayloadCase462ConfigChangesList = Array<unknown>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase200 {
+export interface UserEventPayloadCase462 {
   configChangeCount: number;
-  configChanges: UserEventPayloadCase200ConfigChangesList;
+  configChanges: UserEventPayloadCase462ConfigChangesList;
   configVersion: number;
   projectId: string;
   projectName?: string | undefined;
   restore: boolean;
 }
-export type UserEventPayloadCase201RuleGroupsValueAction = "challenge" | "deny" | "log";
-export interface UserEventPayloadCase201RuleGroupsValue {
-  action?: UserEventPayloadCase201RuleGroupsValueAction | undefined;
+export type UserEventPayloadCase463RuleGroupsValueAction = "challenge" | "deny" | "log";
+export interface UserEventPayloadCase463RuleGroupsValue {
+  action?: UserEventPayloadCase463RuleGroupsValueAction | undefined;
   active: boolean;
 }
-export type UserEventPayloadCase201RuleGroupsMap = {
-  [key: string]: UserEventPayloadCase201RuleGroupsValue | undefined;
+export type UserEventPayloadCase463RuleGroupsMap = {
+  [key: string]: UserEventPayloadCase463RuleGroupsValue | undefined;
 };
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase201 {
+export interface UserEventPayloadCase463 {
   projectId: string;
-  ruleGroups: UserEventPayloadCase201RuleGroupsMap;
+  ruleGroups: UserEventPayloadCase463RuleGroupsMap;
   rulesetName: string;
 }
-export type UserEventPayloadCase202Action = "challenge" | "deny" | "log";
+export type UserEventPayloadCase464Action = "challenge" | "deny" | "log";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase202 {
-  action?: UserEventPayloadCase202Action | undefined;
+export interface UserEventPayloadCase464 {
+  action?: UserEventPayloadCase464Action | undefined;
   active: boolean;
   projectId: string;
   rulesetName: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase203 {
+export interface UserEventPayloadCase465 {
   consumerProjectId: string;
   consumerProjectName?: string | undefined;
   projectId: string;
   projectName?: string | undefined;
 }
+export type UserEventPayloadCase466Action = "disable" | "enable";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase204 {
+export interface UserEventPayloadCase466 {
+  action: UserEventPayloadCase466Action;
+}
+/** The keys of the overridden flags, never their values. */
+export type UserEventPayloadCase467FlagsList = Array<string>;
+/** The projects that accept the overrides: a whole microfrontends group. */
+export type UserEventPayloadCase467ProjectIdsList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase467 {
+  environment: string;
+  /** Seconds until the overrides expire. */
+  expiresIn: number;
+  /** The keys of the overridden flags, never their values. */
+  flags: UserEventPayloadCase467FlagsList;
+  projectId: string;
+  /** The projects that accept the overrides: a whole microfrontends group. */
+  projectIds: UserEventPayloadCase467ProjectIdsList;
+  projectName?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase468 {
   newOwnerId: string;
   previousOwnerId: string;
   projectId: string;
   projectName?: string | undefined;
 }
-export type UserEventPayloadCase205Action = "disable" | "enable";
+export type UserEventPayloadCase469AccessGroup = UserEventPayloadCase45Project;
+export type UserEventPayloadCase469EntitlementsList = Array<string>;
+export type UserEventPayloadCase469TeamPermissionsList = Array<string>;
+export type UserEventPayloadCase469TeamRolesList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase205 {
-  action: UserEventPayloadCase205Action;
+export interface UserEventPayloadCase469 {
+  accessGroup: UserEventPayloadCase45Project;
+  entitlements?: UserEventPayloadCase469EntitlementsList | undefined;
+  teamPermissions?: UserEventPayloadCase469TeamPermissionsList | undefined;
+  teamRoles?: UserEventPayloadCase469TeamRolesList | undefined;
 }
-/** The keys of the overridden flags, never their values. */
-export type UserEventPayloadCase206FlagsList = Array<string>;
-/** The projects that accept the overrides: a whole microfrontends group. */
-export type UserEventPayloadCase206ProjectIdsList = Array<string>;
+export type UserEventPayloadCase470AccessGroup = UserEventPayloadCase45Project;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase206 {
-  environment: string;
-  /** Seconds until the overrides expire. */
-  expiresIn: number;
-  /** The keys of the overridden flags, never their values. */
-  flags: UserEventPayloadCase206FlagsList;
-  projectId: string;
-  /** The projects that accept the overrides: a whole microfrontends group. */
-  projectIds: UserEventPayloadCase206ProjectIdsList;
-  projectName?: string | undefined;
+export interface UserEventPayloadCase470 {
+  accessGroup: UserEventPayloadCase45Project;
+  author?: string | undefined;
 }
-export type UserEventPayloadCase207Source = "create" | "enable" | "upgrade";
+export type UserEventPayloadCase471AccessGroup = UserEventPayloadCase45Project;
+export type UserEventPayloadCase471NextRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export type UserEventPayloadCase471PreviousRole =
+  | "ADMIN"
+  | "PROJECT_DEVELOPER"
+  | "PROJECT_GUEST"
+  | "PROJECT_VIEWER";
+export type UserEventPayloadCase471Project = UserEventPayloadCase59Configuration;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase207 {
-  source: UserEventPayloadCase207Source;
+export interface UserEventPayloadCase471 {
+  accessGroup: UserEventPayloadCase45Project;
+  next_role?: UserEventPayloadCase471NextRole | null | undefined;
+  previous_role?: UserEventPayloadCase471PreviousRole | undefined;
+  project: UserEventPayloadCase59Configuration;
 }
+export type UserEventPayloadCase472AccessGroup = UserEventPayloadCase45Project;
+export type UserEventPayloadCase472EntitlementsAddedList = Array<string>;
+export type UserEventPayloadCase472EntitlementsRemovedList = Array<string>;
+export type UserEventPayloadCase472PreviousTeamPermissionsList = Array<string>;
+export type UserEventPayloadCase472PreviousTeamRolesList = Array<string>;
+export type UserEventPayloadCase472TeamPermissionsList = Array<string>;
+export type UserEventPayloadCase472TeamRolesList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase208 {
-  effectiveAt: number;
-}
-/** Mirrors `PushFailureStage` in `api-git-providers`. */
-export type UserEventPayloadCase209FailureStage =
-  | "authorization"
-  | "push"
-  | "unexpected"
-  | "unknown"
-  | "validation";
-export type UserEventPayloadCase209Outcome = "failure" | "success";
-export type UserEventPayloadCase209Provider = "bitbucket" | "cursor-origin" | "github" | "gitlab";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase209 {
-  /** Stable account id on `provider`. */
-  actorAccountId: string | null;
-  /** Display name only. Logins are mutable; join on `actorAccountId`. */
-  actorLogin: string | null;
-  /** Branch actually pushed to, or the requested one if blocked. */
-  destinationBranch: string | null;
-  /** "owner/name", or the raw request value if blocked before it resolved. */
-  destinationRepo: string;
-  /** Sanitized code, never a raw error message. */
-  failureCode?: string | undefined;
-  /** Mirrors `PushFailureStage` in `api-git-providers`. */
-  failureStage?: UserEventPayloadCase209FailureStage | undefined;
-  /** Set only when an App installation token was minted (GitHub only). */
-  installationId: string | null;
-  outcome: UserEventPayloadCase209Outcome;
-  provider: UserEventPayloadCase209Provider;
-  resultCommitSha: string | null;
-  sourceCommitSha: string | null;
-  /** Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository. */
-  sourceRepo: string | null;
-  usedAppToken: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase210 {
-  fromDeploymentId: string;
-  projectId: string;
-  projectName: string;
-  reason?: string | undefined;
-  toDeploymentId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase211 {
-  configurationId: string;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-}
-export interface UserEventPayloadCase212NewOwner {
-  id: string;
-  username: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase212 {
-  configurationId: string;
-  integrationId: string;
-  integrationName?: string | undefined;
-  integrationSlug: string;
-  newOwner: UserEventPayloadCase212NewOwner | null;
-  userId: string;
-}
-export type UserEventPayloadCase213ConfirmedScopesList = Array<string>;
-export type UserEventPayloadCase213ProjectIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase213 {
-  configurationId: string;
-  confirmedScopes: UserEventPayloadCase213ConfirmedScopesList;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  ownerId: string;
-  projectIds?: UserEventPayloadCase213ProjectIdsList | undefined;
-}
-export interface UserEventPayloadCase214Integration {
-  configurationId: string;
-  id: string;
-  name: string;
-  slug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase214 {
-  integration: UserEventPayloadCase214Integration;
-  destinationTeamId: string;
-  destinationTeamName: string;
-}
-export type UserEventPayloadCase215Integration = UserEventPayloadCase214Integration;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase215 {
-  integration: UserEventPayloadCase214Integration;
-  originTeamId: string;
-  originTeamName: string;
-}
-export interface UserEventPayloadCase216ConfigurationsItem {
-  configurationId: string;
-  integrationId: string;
-  integrationName?: string | undefined;
-  integrationSlug: string;
-}
-export type UserEventPayloadCase216ConfigurationsList =
-  Array<UserEventPayloadCase216ConfigurationsItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase216 {
-  configurations: UserEventPayloadCase216ConfigurationsList;
-  ownerId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase217 {
-  billingPlanId: string;
-  billingPlanName?: string | undefined;
-  configurationId: string;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  ownerId: string;
-}
-export type UserEventPayloadCase218ProjectIdsCase0List = Array<string>;
-export type UserEventPayloadCase218ProjectIdsCase1 = "all";
-export type UserEventPayloadCase218ProjectIds =
-  | UserEventPayloadCase218ProjectIdsCase0List
-  | UserEventPayloadCase218ProjectIdsCase1;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase218 {
-  configurationId: string;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  ownerId: string;
-  projectIds?: UserEventPayloadCase218ProjectIds | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase219 {
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-}
-export interface UserEventPayloadCase220QueriesItemPrimaryKeyItem {
-  column: string;
-  value: string | null;
-}
-export type UserEventPayloadCase220QueriesItemPrimaryKeyList =
-  Array<UserEventPayloadCase220QueriesItemPrimaryKeyItem>;
-export type UserEventPayloadCase220QueriesItemTablesList = Array<string>;
-export interface UserEventPayloadCase220QueriesItem {
-  command: string | null;
-  primaryKey?: UserEventPayloadCase220QueriesItemPrimaryKeyList | undefined;
-  rowCount?: number | undefined;
-  tables?: UserEventPayloadCase220QueriesItemTablesList | undefined;
-}
-export type UserEventPayloadCase220QueriesList = Array<UserEventPayloadCase220QueriesItem>;
-export type UserEventPayloadCase220QueryType = "data-edit" | "data-view" | "schema" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase220 {
-  configurationId: string;
-  databaseName: string;
-  errorCode: string | null;
-  failedQueryIndex: number | null;
-  integrationId: string;
-  integrationProductSlug: string;
-  integrationSlug: string;
-  queries: UserEventPayloadCase220QueriesList;
-  queryCount: number;
-  queryType: UserEventPayloadCase220QueryType;
-  readonly: boolean;
-  resourceId: string;
-  rolledBack: boolean;
-}
-export interface UserEventPayloadCase221CommandsItem {
-  command: string;
-  errorCode?: string | undefined;
-}
-export type UserEventPayloadCase221CommandsList = Array<UserEventPayloadCase221CommandsItem>;
-export type UserEventPayloadCase221RequestKind = "raw_commands";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase221 {
-  configurationId: string;
-  errorCode?: string | undefined;
-  integrationId: string;
-  integrationProductSlug: string;
-  integrationSlug: string;
-  resourceId: string;
-  commands: UserEventPayloadCase221CommandsList;
-  errorIndex?: number | undefined;
-  readonly: boolean;
-  requestKind: UserEventPayloadCase221RequestKind;
-}
-export type UserEventPayloadCase222RequestKind = "list_keys";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase222 {
-  configurationId: string;
-  errorCode?: string | undefined;
-  integrationId: string;
-  integrationProductSlug: string;
-  integrationSlug: string;
-  resourceId: string;
-  pattern?: string | undefined;
-  requestKind: UserEventPayloadCase222RequestKind;
-  type?: string | undefined;
-}
-export type UserEventPayloadCase223KeysList = Array<string>;
-export type UserEventPayloadCase223RequestKind = "get_keys_metadata";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase223 {
-  configurationId: string;
-  errorCode?: string | undefined;
-  integrationId: string;
-  integrationProductSlug: string;
-  integrationSlug: string;
-  resourceId: string;
-  keys: UserEventPayloadCase223KeysList;
-  requestKind: UserEventPayloadCase223RequestKind;
-}
-export type UserEventPayloadCase224RequestKind = "get_key_data";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase224 {
-  configurationId: string;
-  errorCode?: string | undefined;
-  integrationId: string;
-  integrationProductSlug: string;
-  integrationSlug: string;
-  resourceId: string;
-  key: string;
-  requestKind: UserEventPayloadCase224RequestKind;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase225 {
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  previousSecretExpiresAt: number | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase226 {
-  accessTokenRotation: boolean;
-  integrationId: string;
-  integrationName: string;
-  integrationSlug: string;
-  permanentTokensExpireAt?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase227 {
-  algorithm: string;
-  issuerId: string;
-  issuerName: string;
-  managedBy?: string | undefined;
-  origin: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase228 {
-  issuerId: string;
-  issuerName: string;
-  managedBy?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase229 {
-  issuerId: string;
-  issuerName: string;
-  keyId?: string | undefined;
-}
-export type UserEventPayloadCase230EnvironmentsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase230 {
-  clientId?: string | undefined;
-  environments?: UserEventPayloadCase230EnvironmentsList | undefined;
-  issuerId: string;
-  issuerName: string;
-  kind: string;
-  projectId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase231 {
-  issuerId: string;
-  issuerName: string;
-  kind: string;
-  policyKey: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase232 {
-  integrationName?: string | undefined;
-  logDrainUrl: string | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase233 {
-  integrationName?: string | undefined;
-  logDrainUrl: string;
-}
-export type UserEventPayloadCase234Provider =
-  | "apple"
-  | "bitbucket"
-  | "chatgpt"
-  | "claude"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "google"
-  | "saml";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase234 {
-  login: string;
-  provider: UserEventPayloadCase234Provider;
-}
-export type UserEventPayloadCase235Provider =
-  | "apple"
-  | "bitbucket"
-  | "chatgpt"
-  | "claude"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "google"
-  | "saml";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase235 {
-  provider: UserEventPayloadCase235Provider;
-}
-export type UserEventPayloadCase236FactorsCase0ItemOrigin =
-  | "apple"
-  | "bitbucket"
-  | "chatgpt"
-  | "claude"
-  | "email"
-  | "emu-recovery"
-  | "github"
-  | "gitlab"
-  | "google"
-  | "invite"
-  | "magic-link"
-  | "otp"
-  | "otp-link"
-  | "saml"
-  | "webauthn";
-export interface UserEventPayloadCase236FactorsCase0Item {
-  legacy?: boolean | undefined;
-  origin: UserEventPayloadCase236FactorsCase0ItemOrigin;
-  ssoType?: string | undefined;
-  teamId?: string | undefined;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase236FactorsCase0List =
-  Array<UserEventPayloadCase236FactorsCase0Item>;
-export type UserEventPayloadCase236FactorsCase1ItemCase0Origin =
-  | "apple"
-  | "bitbucket"
-  | "chatgpt"
-  | "claude"
-  | "email"
-  | "emu-recovery"
-  | "github"
-  | "gitlab"
-  | "google"
-  | "invite"
-  | "magic-link"
-  | "otp"
-  | "otp-link"
-  | "saml"
-  | "webauthn";
-export interface UserEventPayloadCase236FactorsCase1ItemCase0 {
-  legacy?: boolean | undefined;
-  origin: UserEventPayloadCase236FactorsCase1ItemCase0Origin;
-  ssoType?: string | undefined;
-  teamId?: string | undefined;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase236FactorsCase1ItemCase1Origin =
-  | "recovery-code"
-  | "totp"
-  | "webauthn";
-export interface UserEventPayloadCase236FactorsCase1ItemCase1 {
-  origin: UserEventPayloadCase236FactorsCase1ItemCase1Origin;
-}
-export type UserEventPayloadCase236FactorsCase1Item =
-  | UserEventPayloadCase236FactorsCase1ItemCase0
-  | UserEventPayloadCase236FactorsCase1ItemCase1;
-export type UserEventPayloadCase236FactorsCase1List =
-  Array<UserEventPayloadCase236FactorsCase1Item>;
-export type UserEventPayloadCase236Factors =
-  | UserEventPayloadCase236FactorsCase0List
-  | UserEventPayloadCase236FactorsCase1List;
-export interface UserEventPayloadCase236GeolocationCityNames {
-  en: string;
-}
-export interface UserEventPayloadCase236GeolocationCity {
-  names: UserEventPayloadCase236GeolocationCityNames;
-}
-export type UserEventPayloadCase236GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase236GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase236GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase236GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
-export interface UserEventPayloadCase236Geolocation {
-  city?: UserEventPayloadCase236GeolocationCity | undefined;
-  country: UserEventPayloadCase236GeolocationCity;
-  most_specific_subdivision?: UserEventPayloadCase236GeolocationCity | undefined;
-  regionName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase236 {
-  env?: string | undefined;
-  factors?: UserEventPayloadCase236Factors | undefined;
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
-  /** Browser login correlation ID. This is not an authentication credential. */
-  loginSessionId?: string | undefined;
-  os?: string | undefined;
-  ssoType?: string | undefined;
-  userAgent?: string | undefined;
-  username?: string | undefined;
-  viaApple?: boolean | undefined;
-  viaBitbucket?: boolean | undefined;
-  viaGithub?: boolean | undefined;
-  viaGitlab?: boolean | undefined;
-  viaGoogle?: boolean | undefined;
-  viaOTP?: boolean | undefined;
-  viaPasskey?: boolean | undefined;
-  viaSamlSso?: boolean | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase237 {
-  projectId: string;
-  projectName: string;
-  toDeploymentId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase238 {
-  invoiceCollection: boolean;
-}
-export interface UserEventPayloadCase239PeriodsItem {
-  endDate: string;
-  percent: string;
-  periodNumber: number;
-  startDate: string;
-}
-export type UserEventPayloadCase239PeriodsList = Array<UserEventPayloadCase239PeriodsItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase239 {
-  periods: UserEventPayloadCase239PeriodsList;
-}
-export type UserEventPayloadCase240AllowedIntegrationIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase240 {
-  allowedIntegrationCount?: number | undefined;
-  allowedIntegrationIds?: UserEventPayloadCase240AllowedIntegrationIdsList | undefined;
-  enabled: boolean;
-  resourceOnlyIntegrationCount?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase241 = AuthUserAccountUpdateContextOrganization;
-export interface UserEventPayloadCase242Prev {
-  enablePolyrepoBranchRouting?: boolean | undefined;
-  fallbackEnvironment: string;
-  name: string;
-  slug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase242 {
-  enablePolyrepoBranchRouting?: boolean | undefined;
-  fallbackEnvironment?: string | undefined;
-  id: string;
+export interface UserEventPayloadCase472 {
+  accessGroup: UserEventPayloadCase45Project;
+  entitlementsAdded?: UserEventPayloadCase472EntitlementsAddedList | undefined;
+  entitlementsRemoved?: UserEventPayloadCase472EntitlementsRemovedList | undefined;
   name?: string | undefined;
-  prev: UserEventPayloadCase242Prev;
-  slug?: string | undefined;
+  previousName?: string | undefined;
+  previousTeamPermissions?: UserEventPayloadCase472PreviousTeamPermissionsList | undefined;
+  previousTeamRoles?: UserEventPayloadCase472PreviousTeamRolesList | undefined;
+  teamPermissions?: UserEventPayloadCase472TeamPermissionsList | undefined;
+  teamRoles?: UserEventPayloadCase472TeamRolesList | undefined;
 }
-export type UserEventPayloadCase243Group = AuthUserAccountUpdateContextOrganization;
-export type UserEventPayloadCase243Project = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase243 {
-  group: AuthUserAccountUpdateContextOrganization;
-  project: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase244Group = AuthUserAccountUpdateContextOrganization;
-/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-export type UserEventPayloadCase244PrevProjectMicrofrontendsCase0GroupIdsList = Array<string>;
-export interface UserEventPayloadCase244PrevProjectMicrofrontendsCase0 {
-  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
-  defaultRoute?: string | undefined;
-  /** Whether microfrontends are enabled for this project. */
-  enabled: boolean;
-  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
-  freeProjectForLegacyLimits?: boolean | undefined;
-  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-  groupIds: UserEventPayloadCase244PrevProjectMicrofrontendsCase0GroupIdsList;
-  isDefaultApp: boolean;
-  /** Timestamp when the microfrontends settings were last updated. */
-  updatedAt: number;
-}
-/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-export type UserEventPayloadCase244PrevProjectMicrofrontendsCase1GroupIdsList = Array<string>;
-export interface UserEventPayloadCase244PrevProjectMicrofrontendsCase1 {
-  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
-  defaultRoute?: string | undefined;
-  /** Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way. */
-  doNotInheritDefaultAppManagedRules?: boolean | undefined;
-  /** Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend. */
-  doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
-  /** Whether microfrontends are enabled for this project. */
-  enabled: boolean;
-  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
-  freeProjectForLegacyLimits?: boolean | undefined;
-  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-  groupIds: UserEventPayloadCase244PrevProjectMicrofrontendsCase1GroupIdsList;
-  isDefaultApp?: boolean | undefined;
-  /** Whether observability data should be routed to this microfrontend project or a root project. */
-  routeObservabilityToThisProject?: boolean | undefined;
-  /** Timestamp when the microfrontends settings were last updated. */
-  updatedAt: number;
-}
-export type UserEventPayloadCase244PrevProjectMicrofrontendsCase2GroupIdsList = Array<unknown>;
-export interface UserEventPayloadCase244PrevProjectMicrofrontendsCase2 {
-  enabled: boolean;
-  freeProjectForLegacyLimits?: boolean | undefined;
-  groupIds: UserEventPayloadCase244PrevProjectMicrofrontendsCase2GroupIdsList;
-  updatedAt: number;
-}
-export type UserEventPayloadCase244PrevProjectMicrofrontends =
-  | UserEventPayloadCase244PrevProjectMicrofrontendsCase0
-  | UserEventPayloadCase244PrevProjectMicrofrontendsCase1
-  | UserEventPayloadCase244PrevProjectMicrofrontendsCase2;
-export interface UserEventPayloadCase244PrevProject {
-  microfrontends?: UserEventPayloadCase244PrevProjectMicrofrontends | undefined;
-}
-export interface UserEventPayloadCase244Prev {
-  project: UserEventPayloadCase244PrevProject;
-}
-/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-export type UserEventPayloadCase244ProjectMicrofrontendsCase0GroupIdsList = Array<string>;
-export interface UserEventPayloadCase244ProjectMicrofrontendsCase0 {
-  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
-  defaultRoute?: string | undefined;
-  /** Whether microfrontends are enabled for this project. */
-  enabled: boolean;
-  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
-  freeProjectForLegacyLimits?: boolean | undefined;
-  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-  groupIds: UserEventPayloadCase244ProjectMicrofrontendsCase0GroupIdsList;
-  isDefaultApp: boolean;
-  /** Timestamp when the microfrontends settings were last updated. */
-  updatedAt: number;
-}
-/** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-export type UserEventPayloadCase244ProjectMicrofrontendsCase1GroupIdsList = Array<string>;
-export interface UserEventPayloadCase244ProjectMicrofrontendsCase1 {
-  /** A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs` */
-  defaultRoute?: string | undefined;
-  /** Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way. */
-  doNotInheritDefaultAppManagedRules?: boolean | undefined;
-  /** Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend. */
-  doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
-  /** Whether microfrontends are enabled for this project. */
-  enabled: boolean;
-  /** Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project. */
-  freeProjectForLegacyLimits?: boolean | undefined;
-  /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
-  groupIds: UserEventPayloadCase244ProjectMicrofrontendsCase1GroupIdsList;
-  isDefaultApp?: boolean | undefined;
-  /** Whether observability data should be routed to this microfrontend project or a root project. */
-  routeObservabilityToThisProject?: boolean | undefined;
-  /** Timestamp when the microfrontends settings were last updated. */
-  updatedAt: number;
-}
-export type UserEventPayloadCase244ProjectMicrofrontendsCase2GroupIdsList = Array<unknown>;
-export interface UserEventPayloadCase244ProjectMicrofrontendsCase2 {
-  enabled: boolean;
-  freeProjectForLegacyLimits?: boolean | undefined;
-  groupIds: UserEventPayloadCase244ProjectMicrofrontendsCase2GroupIdsList;
-  updatedAt: number;
-}
-export type UserEventPayloadCase244ProjectMicrofrontends =
-  | UserEventPayloadCase244ProjectMicrofrontendsCase0
-  | UserEventPayloadCase244ProjectMicrofrontendsCase1
-  | UserEventPayloadCase244ProjectMicrofrontendsCase2;
-export interface UserEventPayloadCase244Project {
+export type UserEventPayloadCase473AccessGroup = UserEventPayloadCase59Configuration;
+export interface UserEventPayloadCase473User {
   id: string;
-  microfrontends?: UserEventPayloadCase244ProjectMicrofrontends | undefined;
-  name: string;
+  username?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase244 {
-  group: AuthUserAccountUpdateContextOrganization;
-  prev: UserEventPayloadCase244Prev;
-  project: UserEventPayloadCase244Project;
+export interface UserEventPayloadCase473 {
+  accessGroup: UserEventPayloadCase59Configuration;
+  directoryType?: string | undefined;
+  user: UserEventPayloadCase473User;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase245 {
-  alertId: string;
-  alertName: string;
-}
-export type UserEventPayloadCase246ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase246 {
-  reason: string;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase246ActorType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase247 {
-  projectId?: string | undefined;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase248 {
+export interface UserEventPayloadCase474 {
   organizationId: string;
   userId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase249 {
+export interface UserEventPayloadCase475 {
   organizationId: string;
   organizationSlug: string;
   targetUser: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase250 {
+export interface UserEventPayloadCase476 {
   organizationId: string;
   organizationSlug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase251 {
+export interface UserEventPayloadCase477 {
   avatar: string | null;
   organizationId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase252 {
+export interface UserEventPayloadCase478 {
   name: string;
   organizationId: string;
   rootTeamId: string;
   slug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase253 {
+export interface UserEventPayloadCase479 {
   domain: string;
   organizationId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase254 {
+export interface UserEventPayloadCase480 {
   directoryId: string;
   organizationId: string;
 }
-export type UserEventPayloadCase255NextOrganizationPermissionsItem = "OrgAdmin";
-export type UserEventPayloadCase255NextOrganizationPermissionsList =
-  Array<UserEventPayloadCase255NextOrganizationPermissionsItem>;
-export type UserEventPayloadCase255NextTeamRolesItem =
+export type UserEventPayloadCase481NextOrganizationPermissionsItem = "OrgAdmin";
+export type UserEventPayloadCase481NextOrganizationPermissionsList =
+  Array<UserEventPayloadCase481NextOrganizationPermissionsItem>;
+export type UserEventPayloadCase481NextTeamRolesItem =
   | "BILLING"
   | "CONTRIBUTOR"
   | "DEVELOPER"
@@ -6679,9 +9590,9 @@ export type UserEventPayloadCase255NextTeamRolesItem =
   | "SECURITY"
   | "VIEWER"
   | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase255NextTeamRolesList =
-  Array<UserEventPayloadCase255NextTeamRolesItem>;
-export type UserEventPayloadCase255NextTeamsValueTeamRolesItem =
+export type UserEventPayloadCase481NextTeamRolesList =
+  Array<UserEventPayloadCase481NextTeamRolesItem>;
+export type UserEventPayloadCase481NextTeamsValueTeamRolesItem =
   | "BILLING"
   | "CONTRIBUTOR"
   | "DEVELOPER"
@@ -6690,46 +9601,46 @@ export type UserEventPayloadCase255NextTeamsValueTeamRolesItem =
   | "SECURITY"
   | "VIEWER"
   | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase255NextTeamsValueTeamRolesList =
-  Array<UserEventPayloadCase255NextTeamsValueTeamRolesItem>;
-export interface UserEventPayloadCase255NextTeamsValue {
-  teamRoles: UserEventPayloadCase255NextTeamsValueTeamRolesList;
+export type UserEventPayloadCase481NextTeamsValueTeamRolesList =
+  Array<UserEventPayloadCase481NextTeamsValueTeamRolesItem>;
+export interface UserEventPayloadCase481NextTeamsValue {
+  teamRoles: UserEventPayloadCase481NextTeamsValueTeamRolesList;
 }
-export type UserEventPayloadCase255NextTeamsMap = {
-  [key: string]: UserEventPayloadCase255NextTeamsValue | undefined;
+export type UserEventPayloadCase481NextTeamsMap = {
+  [key: string]: UserEventPayloadCase481NextTeamsValue | undefined;
 };
-export interface UserEventPayloadCase255Next {
-  organizationPermissions: UserEventPayloadCase255NextOrganizationPermissionsList;
-  teamRoles: UserEventPayloadCase255NextTeamRolesList;
-  teams: UserEventPayloadCase255NextTeamsMap;
+export interface UserEventPayloadCase481Next {
+  organizationPermissions: UserEventPayloadCase481NextOrganizationPermissionsList;
+  teamRoles: UserEventPayloadCase481NextTeamRolesList;
+  teams: UserEventPayloadCase481NextTeamsMap;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase255 {
+export interface UserEventPayloadCase481 {
   directoryGroupId: string;
   directoryId: string;
   groupName: string;
-  next: UserEventPayloadCase255Next;
+  next: UserEventPayloadCase481Next;
   organizationId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase256 {
+export interface UserEventPayloadCase482 {
   directoryGroupId: string;
   directoryId: string;
   organizationId: string;
 }
-export type UserEventPayloadCase257CopiedDomainsList = Array<string>;
-export type UserEventPayloadCase257EnabledTeamIdsList = Array<string>;
+export type UserEventPayloadCase483CopiedDomainsList = Array<string>;
+export type UserEventPayloadCase483EnabledTeamIdsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase257 {
-  copiedDomains: UserEventPayloadCase257CopiedDomainsList;
+export interface UserEventPayloadCase483 {
+  copiedDomains: UserEventPayloadCase483CopiedDomainsList;
   enabledOrganizationEmu: boolean;
-  enabledTeamIds: UserEventPayloadCase257EnabledTeamIdsList;
+  enabledTeamIds: UserEventPayloadCase483EnabledTeamIdsList;
   organizationId: string;
   teamId: string;
   teamSlug: string;
 }
-export type UserEventPayloadCase258EnforcedTeamIdsList = Array<string>;
-export type UserEventPayloadCase258Trigger =
+export type UserEventPayloadCase484EnforcedTeamIdsList = Array<string>;
+export type UserEventPayloadCase484Trigger =
   | "directory_sync_updated"
   | "domain_deleted"
   | "domain_verified"
@@ -6739,58 +9650,58 @@ export type UserEventPayloadCase258Trigger =
   | "team_participation_updated"
   | "team_removed"
   | "toggle";
-export type UserEventPayloadCase258UnenforcedTeamIdsList = Array<string>;
+export type UserEventPayloadCase484UnenforcedTeamIdsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase258 {
+export interface UserEventPayloadCase484 {
   enabled: boolean;
-  enforcedTeamIds: UserEventPayloadCase258EnforcedTeamIdsList;
+  enforcedTeamIds: UserEventPayloadCase484EnforcedTeamIdsList;
   organizationId: string;
   previousEnabled: boolean;
-  trigger: UserEventPayloadCase258Trigger;
-  unenforcedTeamIds: UserEventPayloadCase258UnenforcedTeamIdsList;
+  trigger: UserEventPayloadCase484Trigger;
+  unenforcedTeamIds: UserEventPayloadCase484UnenforcedTeamIdsList;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase259 {
+export interface UserEventPayloadCase485 {
   enabled: boolean;
   organizationId: string;
   teamId: string;
   teamSlug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase260 {
+export interface UserEventPayloadCase486 {
   name: string;
   organizationId: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase261 {
+export interface UserEventPayloadCase487 {
   organizationId: string;
   slug: string;
 }
-export type UserEventPayloadCase262BillingPlan = "enterprise" | "platform";
+export type UserEventPayloadCase488BillingPlan = "enterprise" | "platform";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase262 {
-  billingPlan: UserEventPayloadCase262BillingPlan;
+export interface UserEventPayloadCase488 {
+  billingPlan: UserEventPayloadCase488BillingPlan;
   organizationId: string;
   teamId: string;
 }
-export type UserEventPayloadCase263NextDsyncMode = "organization" | "team";
-export interface UserEventPayloadCase263Next {
-  dsyncMode: UserEventPayloadCase263NextDsyncMode;
+export type UserEventPayloadCase489NextDsyncMode = "organization" | "team";
+export interface UserEventPayloadCase489Next {
+  dsyncMode: UserEventPayloadCase489NextDsyncMode;
 }
-export type UserEventPayloadCase263PreviousDsyncMode = "organization" | "team";
-export interface UserEventPayloadCase263Previous {
-  dsyncMode: UserEventPayloadCase263PreviousDsyncMode;
+export type UserEventPayloadCase489PreviousDsyncMode = "organization" | "team";
+export interface UserEventPayloadCase489Previous {
+  dsyncMode: UserEventPayloadCase489PreviousDsyncMode;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase263 {
-  next: UserEventPayloadCase263Next;
+export interface UserEventPayloadCase489 {
+  next: UserEventPayloadCase489Next;
   organizationId: string;
-  previous: UserEventPayloadCase263Previous;
+  previous: UserEventPayloadCase489Previous;
   teamId: string;
   teamName: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase264 {
+export interface UserEventPayloadCase490 {
   connectionType: string;
   enforced: boolean;
   organizationId: string;
@@ -6799,1714 +9710,39 @@ export interface UserEventPayloadCase264 {
   sourceTeamName: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase265 {
+export interface UserEventPayloadCase491 {
   connectionType: string;
   organizationId: string;
   organizationSlug: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase266 {
+export interface UserEventPayloadCase492 {
   enforced: boolean;
   organizationId: string;
   organizationSlug: string;
   previousEnforced: boolean;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase267 {
+export interface UserEventPayloadCase493 {
   enabled: boolean;
   organizationId: string;
   organizationSlug: string;
   previousEnabled: boolean;
 }
-export type UserEventPayloadCase268Mode = "organization" | "team";
-export type UserEventPayloadCase268PreviousMode = "organization" | "team";
+export type UserEventPayloadCase494Mode = "organization" | "team";
+export type UserEventPayloadCase494PreviousMode = "organization" | "team";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase268 {
-  mode: UserEventPayloadCase268Mode;
+export interface UserEventPayloadCase494 {
+  mode: UserEventPayloadCase494Mode;
   organizationId: string;
-  previousMode: UserEventPayloadCase268PreviousMode;
+  previousMode: UserEventPayloadCase494PreviousMode;
   teamId: string;
   teamName: string;
 }
-export type UserEventPayloadCase269SiftRoute = UserEventPayloadCase68NewTeam;
+export type UserEventPayloadCase495DeliveryMode = "directed" | "link";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase269 {
-  blockReason?: string | undefined;
-  cause: string;
-  ownerId: string;
-  siftRoute?: UserEventPayloadCase68NewTeam | undefined;
-  source: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase270 {
-  cause: string;
-  ownerId: string;
-  reason?: string | null | undefined;
-  source: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase271 {
-  blockReason?: string | undefined;
-  cause: string;
-  ownerId: string;
-  source: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase272 {
-  cause: string;
-  ownerId: string;
-  source: string;
-}
-export type UserEventPayloadCase273NextEnforcementScope = "all" | "preview";
-export type UserEventPayloadCase273NextNewResourceBlockingPolicy = "allow" | "block";
-export interface UserEventPayloadCase273Next {
-  allowUnsafeScriptSrcKeywords: boolean;
-  computedConnectSrc?: string | undefined;
-  computedConnectSrcPreview?: string | undefined;
-  computedScriptSrc?: string | undefined;
-  computedScriptSrcPreview?: string | undefined;
-  connectSrcNotificationsEnabled?: boolean | undefined;
-  enabled: boolean;
-  enforcementScope?: UserEventPayloadCase273NextEnforcementScope | undefined;
-  enforcePercentage: number;
-  mode: string;
-  newResourceBlockingPolicy: UserEventPayloadCase273NextNewResourceBlockingPolicy;
-  omitScriptNonce?: boolean | undefined;
-}
-export type UserEventPayloadCase273PreviousEnforcementScope = "all" | "preview";
-export type UserEventPayloadCase273PreviousNewResourceBlockingPolicy = "allow" | "block";
-export interface UserEventPayloadCase273Previous {
-  allowUnsafeScriptSrcKeywords: boolean;
-  computedConnectSrc?: string | undefined;
-  computedConnectSrcPreview?: string | undefined;
-  computedScriptSrc?: string | undefined;
-  computedScriptSrcPreview?: string | undefined;
-  connectSrcNotificationsEnabled?: boolean | undefined;
-  enabled: boolean;
-  enforcementScope?: UserEventPayloadCase273PreviousEnforcementScope | undefined;
-  enforcePercentage: number;
-  mode: string;
-  newResourceBlockingPolicy: UserEventPayloadCase273PreviousNewResourceBlockingPolicy;
-  omitScriptNonce?: boolean | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase273 {
-  next: UserEventPayloadCase273Next;
-  previous: UserEventPayloadCase273Previous | null;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase274 {
-  headerName: string;
-  justification: string;
-  previousStatus: string;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase275 {
-  headerName: string;
-  justification: string | null;
-  previousStatus: string;
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase276 {
-  connectSrcCount: number;
-  connectSrcNormalizationRulesCleared?: boolean | undefined;
-  connectSrcOriginCount: number;
-  connectSrcUserNormalizationRuleCount?: number | undefined;
-  deletedCount: number;
-  headerCount: number;
-  projectId: string;
-  projectName: string;
-  scriptCount: number;
-}
-export type UserEventPayloadCase277ApprovalScope = "all" | "preview";
-export type UserEventPayloadCase277Kind = "connectSrc" | "script";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase277 {
-  approvalScope?: UserEventPayloadCase277ApprovalScope | undefined;
-  justification: string;
-  kind?: UserEventPayloadCase277Kind | undefined;
-  previousStatus: string;
-  projectId: string;
-  url: string;
-}
-export type UserEventPayloadCase278Type = "script";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase278 {
-  projectId: string;
-  resourceUrl: string;
-  type: UserEventPayloadCase278Type;
-}
-export type UserEventPayloadCase279Type = "header";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase279 {
-  headerName: string;
-  projectId: string;
-  type: UserEventPayloadCase279Type;
-}
-export type UserEventPayloadCase280Type = "connectSrc";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase280 {
-  projectId: string;
-  resourceUrl: string;
-  type: UserEventPayloadCase280Type;
-}
-export type UserEventPayloadCase281Kind = "connectSrc" | "script";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase281 {
-  headerName?: string | undefined;
-  justification: string | null;
-  kind?: UserEventPayloadCase281Kind | undefined;
-  previousStatus: string;
-  projectId: string;
-  url?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase282 {
-  justification: string;
-  pattern: string;
-  projectId: string;
-  projectName: string;
-  [key: string]: unknown;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase283 {
-  newName: string;
-  oldName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase284 {
-  connectorId: string;
-  connectorService: string;
-  connectorType: string;
-  emailVerified?: boolean | undefined;
-  environment: string;
-  externalIssuer: string;
-  externalSubject: string;
-  host: string;
-  installationId?: string | undefined;
-  projectId: string;
-  sessionId: string;
-  tenantId?: string | undefined;
-}
-export type UserEventPayloadCase285NextPassportDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase285NextPassport {
-  connectorId: string;
-  deploymentType: UserEventPayloadCase285NextPassportDeploymentType;
-}
-export interface UserEventPayloadCase285Next {
-  passport?: UserEventPayloadCase285NextPassport | null | undefined;
-}
-export type UserEventPayloadCase285PreviousPassportDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase285PreviousPassport {
-  connectorId: string;
-  deploymentType: UserEventPayloadCase285PreviousPassportDeploymentType;
-}
-export interface UserEventPayloadCase285Previous {
-  passport?: UserEventPayloadCase285PreviousPassport | null | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase285 {
-  next: UserEventPayloadCase285Next;
-  previous: UserEventPayloadCase285Previous;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase286NextPassportDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase286NextPassport {
-  connectorId: string;
-  deploymentType: UserEventPayloadCase286NextPassportDeploymentType;
-}
-export interface UserEventPayloadCase286Next {
-  passport?: UserEventPayloadCase286NextPassport | null | undefined;
-}
-export type UserEventPayloadCase286PreviousPassportDeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase286PreviousPassport {
-  connectorId: string;
-  deploymentType: UserEventPayloadCase286PreviousPassportDeploymentType;
-}
-export interface UserEventPayloadCase286Previous {
-  passport?: UserEventPayloadCase286PreviousPassport | null | undefined;
-}
-export type UserEventPayloadCase286Scope = "organization";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase286 {
-  next: UserEventPayloadCase286Next;
-  previous: UserEventPayloadCase286Previous;
-  scope?: UserEventPayloadCase286Scope | undefined;
-}
-export interface UserEventPayloadCase287Perimeter {
-  id: string;
-  name: string;
-  version: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase287 {
-  perimeter: UserEventPayloadCase287Perimeter;
-}
-export type UserEventPayloadCase288Perimeter = UserEventPayloadCase287Perimeter;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase288 {
-  perimeter: UserEventPayloadCase287Perimeter;
-  sourceVersion: number;
-}
-export type UserEventPayloadCase289NextItemEnvIdCase1 = "preview" | "production";
-export type UserEventPayloadCase289NextItemEnvId =
-  | string
-  | UserEventPayloadCase289NextItemEnvIdCase1;
-export interface UserEventPayloadCase289NextItem {
-  /** Explicit opt-in; missing values are false. */
-  enableBuilds?: boolean | undefined;
-  /** Explicit opt-in; missing values are false. Authorization does not enable a workload. */
-  enableFunctions?: boolean | undefined;
-  envId: UserEventPayloadCase289NextItemEnvId;
-  perimeterId: string;
-}
-export type UserEventPayloadCase289NextList = Array<UserEventPayloadCase289NextItem>;
-export type UserEventPayloadCase289PreviousItemEnvIdCase1 = "preview" | "production";
-export type UserEventPayloadCase289PreviousItemEnvId =
-  | string
-  | UserEventPayloadCase289PreviousItemEnvIdCase1;
-export interface UserEventPayloadCase289PreviousItem {
-  /** Explicit opt-in; missing values are false. */
-  enableBuilds?: boolean | undefined;
-  /** Explicit opt-in; missing values are false. Authorization does not enable a workload. */
-  enableFunctions?: boolean | undefined;
-  envId: UserEventPayloadCase289PreviousItemEnvId;
-  perimeterId: string;
-}
-export type UserEventPayloadCase289PreviousList = Array<UserEventPayloadCase289PreviousItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase289 {
-  next: UserEventPayloadCase289NextList;
-  previous: UserEventPayloadCase289PreviousList;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase290RemovedUsersValueJoinedFromGitUserId = string | number;
-export type UserEventPayloadCase290RemovedUsersValueJoinedFromOrigin =
-  | "account-update"
-  | "bitbucket"
-  | "dsync"
-  | "feedback"
-  | "github"
-  | "gitlab"
-  | "import"
-  | "link"
-  | "mail"
-  | "nsnb-auto-approve"
-  | "nsnb-hobby-upgrade"
-  | "nsnb-invite"
-  | "nsnb-redeploy"
-  | "nsnb-redeploy-attribution-card"
-  | "nsnb-request-access"
-  | "nsnb-viewer-upgrade"
-  | "org-admin-sync"
-  | "organization-teams"
-  | "saml"
-  | "teams";
-export interface UserEventPayloadCase290RemovedUsersValueJoinedFrom {
-  commitId?: string | undefined;
-  dsyncConnectedAt?: number | undefined;
-  dsyncUserId?: string | undefined;
-  gitUserId?: UserEventPayloadCase290RemovedUsersValueJoinedFromGitUserId | undefined;
-  gitUserLogin?: string | undefined;
-  idpUserId?: string | undefined;
-  origin: UserEventPayloadCase290RemovedUsersValueJoinedFromOrigin;
-  repoId?: string | undefined;
-  repoPath?: string | undefined;
-  ssoConnectedAt?: number | undefined;
-  /** How `ssoUserId` and `idpUserId` were made; absent when unknown. */
-  ssoIdFingerprint?: string | undefined;
-  ssoUserId?: string | undefined;
-}
-export type UserEventPayloadCase290RemovedUsersValueRole =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export interface UserEventPayloadCase290RemovedUsersValue {
-  confirmed: boolean;
-  confirmedAt?: number | undefined;
-  joinedFrom?: UserEventPayloadCase290RemovedUsersValueJoinedFrom | undefined;
-  role: UserEventPayloadCase290RemovedUsersValueRole;
-}
-export type UserEventPayloadCase290RemovedUsersMap = {
-  [key: string]: UserEventPayloadCase290RemovedUsersValue | undefined;
-};
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase290 {
-  /** Whether the plan change was system-initiated rather than human-initiated. */
-  automated?: boolean | undefined;
-  isDowngrade?: boolean | undefined;
-  isReactivate?: boolean | undefined;
-  isTrialUpgrade?: boolean | undefined;
-  plan: string;
-  prevPlan?: string | undefined;
-  priorPlan?: string | undefined;
-  /** Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`). */
-  reason?: string | undefined;
-  removedMemberCount?: number | undefined;
-  removedUsers?: UserEventPayloadCase290RemovedUsersMap | undefined;
-  timestamp?: number | undefined;
-  userAgent?: string | undefined;
-}
-export type UserEventPayloadCase291RemovedUsersValueJoinedFromGitUserId = string | number;
-export type UserEventPayloadCase291RemovedUsersValueJoinedFromOrigin =
-  | "account-update"
-  | "bitbucket"
-  | "dsync"
-  | "feedback"
-  | "github"
-  | "gitlab"
-  | "import"
-  | "link"
-  | "mail"
-  | "nsnb-auto-approve"
-  | "nsnb-hobby-upgrade"
-  | "nsnb-invite"
-  | "nsnb-redeploy"
-  | "nsnb-redeploy-attribution-card"
-  | "nsnb-request-access"
-  | "nsnb-viewer-upgrade"
-  | "org-admin-sync"
-  | "organization-teams"
-  | "saml"
-  | "teams";
-export interface UserEventPayloadCase291RemovedUsersValueJoinedFrom {
-  commitId?: string | undefined;
-  dsyncConnectedAt?: number | undefined;
-  dsyncUserId?: string | undefined;
-  gitUserId?: UserEventPayloadCase291RemovedUsersValueJoinedFromGitUserId | undefined;
-  gitUserLogin?: string | undefined;
-  idpUserId?: string | undefined;
-  origin: UserEventPayloadCase291RemovedUsersValueJoinedFromOrigin;
-  repoId?: string | undefined;
-  repoPath?: string | undefined;
-  ssoConnectedAt?: number | undefined;
-  /** How `ssoUserId` and `idpUserId` were made; absent when unknown. */
-  ssoIdFingerprint?: string | undefined;
-  ssoUserId?: string | undefined;
-}
-export type UserEventPayloadCase291RemovedUsersValueRole =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export interface UserEventPayloadCase291RemovedUsersValue {
-  confirmed: boolean;
-  confirmedAt?: number | undefined;
-  joinedFrom?: UserEventPayloadCase291RemovedUsersValueJoinedFrom | undefined;
-  role: UserEventPayloadCase291RemovedUsersValueRole;
-}
-export type UserEventPayloadCase291RemovedUsersMap = {
-  [key: string]: UserEventPayloadCase291RemovedUsersValue | undefined;
-};
-export type UserEventPayloadCase291ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase291 {
-  /** Whether the plan change was system-initiated rather than human-initiated. */
-  automated?: boolean | undefined;
-  isDowngrade?: boolean | undefined;
-  isReactivate?: boolean | undefined;
-  isTrialUpgrade?: boolean | undefined;
-  plan: string;
-  prevPlan?: string | undefined;
-  priorPlan?: string | undefined;
-  /** Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`). */
-  reason?: string | undefined;
-  removedMemberCount?: number | undefined;
-  removedUsers?: UserEventPayloadCase291RemovedUsersMap | undefined;
-  timestamp?: number | undefined;
-  userAgent?: string | undefined;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase291ActorType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase292 {
-  currency?: string | undefined;
-  enabled?: boolean | undefined;
-  price?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase293 {
-  previewDeploymentSuffix?: string | null | undefined;
-  previousPreviewDeploymentSuffix?: string | null | undefined;
-}
-export type UserEventPayloadCase294ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase294 {
-  previousTeamSuffix: string | null;
-  projectCount: number;
-  reason: string;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase294ActorType;
-}
-export type UserEventPayloadCase295EndpointPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase295Endpoint {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase295EndpointPrivateDnsNamesList | undefined;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase295Scope = "network";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase295 {
-  endpoint: UserEventPayloadCase295Endpoint;
-  networkName?: string | undefined;
-  scope: UserEventPayloadCase295Scope;
-}
-export type UserEventPayloadCase296EndpointPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase296Endpoint {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase296EndpointPrivateDnsNamesList | undefined;
-  projectId: string;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase296Scope = "project";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase296 {
-  endpoint: UserEventPayloadCase296Endpoint;
-  projectName?: string | undefined;
-  scope?: UserEventPayloadCase296Scope | undefined;
-}
-export type UserEventPayloadCase297PrivateLinkEndpoint = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase297Scope = "project";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase297 {
-  privateLinkEndpoint: UserEventPayloadCase29AccessPolicy;
-  projectId: string;
-  projectName?: string | undefined;
-  scope?: UserEventPayloadCase297Scope | undefined;
-}
-export type UserEventPayloadCase298CurrentPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase298Current {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase298CurrentPrivateDnsNamesList | undefined;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase298PrevPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase298Prev {
-  awsServiceName: string;
-  configurationId: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase298PrevPrivateDnsNamesList | undefined;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase298Scope = "network";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase298 {
-  current: UserEventPayloadCase298Current;
-  networkName?: string | undefined;
-  prev: UserEventPayloadCase298Prev;
-  scope: UserEventPayloadCase298Scope;
-}
-export type UserEventPayloadCase299CurrentPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase299Current {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase299CurrentPrivateDnsNamesList | undefined;
-  projectId: string;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase299PrevPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase299Prev {
-  awsServiceName: string;
-  id: string;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase299PrevPrivateDnsNamesList | undefined;
-  projectId: string;
-  vercelRegion: string;
-}
-export type UserEventPayloadCase299Scope = "project";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase299 {
-  current: UserEventPayloadCase299Current;
-  prev: UserEventPayloadCase299Prev;
-  projectName?: string | undefined;
-  scope?: UserEventPayloadCase299Scope | undefined;
-}
-export type UserEventPayloadCase300PreviousEndpointEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase300PreviousEndpointPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase300PreviousEndpoint {
-  environmentIds?: UserEventPayloadCase300PreviousEndpointEnvironmentIdsList | undefined;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase300PreviousEndpointPrivateDnsNamesList | undefined;
-}
-export type UserEventPayloadCase300PrivateLinkEndpointEnvironmentIdsList = Array<string>;
-export type UserEventPayloadCase300PrivateLinkEndpointPrivateDnsNamesList = Array<string>;
-export interface UserEventPayloadCase300PrivateLinkEndpoint {
-  id: string;
-  environmentIds?: UserEventPayloadCase300PrivateLinkEndpointEnvironmentIdsList | undefined;
-  name: string;
-  privateDnsNames?: UserEventPayloadCase300PrivateLinkEndpointPrivateDnsNamesList | undefined;
-}
-export type UserEventPayloadCase300Scope = "project";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase300 {
-  previousEndpoint: UserEventPayloadCase300PreviousEndpoint;
-  privateLinkEndpoint: UserEventPayloadCase300PrivateLinkEndpoint;
-  projectId: string;
-  projectName?: string | undefined;
-  scope?: UserEventPayloadCase300Scope | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase301 {
-  branch: string;
-  projectId?: string | undefined;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase302 {
-  directoryListing: boolean;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase303PrevProjectAnalytics {
-  canceledAt?: number | null | undefined;
-  disabledAt: number;
-  enabledAt: number;
-  id: string;
-  paidAt?: number | undefined;
-  sampleRatePercent?: number | null | undefined;
-  spendLimitInDollars?: number | null | undefined;
-}
-export type UserEventPayloadCase303ProjectAnalytics = UserEventPayloadCase303PrevProjectAnalytics;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase303 {
-  prevProjectAnalytics: UserEventPayloadCase303PrevProjectAnalytics | null;
-  projectAnalytics: UserEventPayloadCase303PrevProjectAnalytics | null;
-  projectId: string;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase304PrevProjectAnalyticsMap = { [key: string]: unknown | undefined };
-export type UserEventPayloadCase304ProjectAnalyticsMap = { [key: string]: unknown | undefined };
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase304 {
-  prevProjectAnalytics?: UserEventPayloadCase304PrevProjectAnalyticsMap | null | undefined;
-  projectAnalytics?: UserEventPayloadCase304ProjectAnalyticsMap | undefined;
-  projectId: string;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase305Action = "disabled" | "enabled" | "regenerated" | "updated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase305 {
-  action: UserEventPayloadCase305Action;
-  isEnvVar?: boolean | undefined;
-  note?: string | undefined;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase306 {
-  avatar?: string | null | undefined;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase307 {
-  avatarDarkMode?: string | null | undefined;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase308 {
-  enableAffectedProjectsDeployments: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase309 {
-  enableExternalRewriteCaching: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase310 {
-  next: unknown;
-  previous: unknown;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase311 {
-  productionDeploymentsFastLane: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase312 {
-  projectId: string;
-  projectName: string;
-  sourceFilesOutsideRootDirectory: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase313 {
-  /** Deployment whose outcome caused a system-initiated elastic resize. */
-  deploymentId?: string | undefined;
-  isSystemInitiated?: boolean | undefined;
-  nextBuildMachineSelection: string;
-  nextBuildMachineType: string;
-  previousBuildMachineSelection: string;
-  previousBuildMachineType?: string | undefined;
-  projectId?: string | undefined;
-  projectName: string;
-  /** For system-initiated (elastic) changes, why the build machine was upgraded/downgraded. Stored as the raw reason code (see `ElasticChangeReason` in `@api/build-machines-types`) and rendered as a human-readable clause in the activity/audit log. */
-  reason?: string | undefined;
-}
-export type UserEventPayloadCase314Widget =
-  | "alert"
-  | "analytics-online"
-  | "analytics-page-views"
-  | "analytics-visitors"
-  | "firewall-allowed"
-  | "firewall-denied"
-  | "observability-alert"
-  | "observability-edge-requests"
-  | "observability-error-rate"
-  | "observability-function-invocations"
-  | "online"
-  | "res"
-  | "shortcut"
-  | "speed-insights-cls"
-  | "speed-insights-lcp"
-  | "speed-insights-res";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase314 {
-  projectId: string;
-  projectName: string;
-  widget: UserEventPayloadCase314Widget | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase315 {
-  certId?: string | undefined;
-  origin?: string | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase316TargetList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase316 {
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  target?: UserEventPayloadCase316TargetList | undefined;
-  updated?: boolean | undefined;
-}
-export type UserEventPayloadCase317ProjectNewConnectConfigurationsItemAwsSubnetIdsList =
-  Array<string>;
-export interface UserEventPayloadCase317ProjectNewConnectConfigurationsItemAws {
-  securityGroupId?: string | undefined;
-  subnetIds: UserEventPayloadCase317ProjectNewConnectConfigurationsItemAwsSubnetIdsList;
-}
-export type UserEventPayloadCase317ProjectNewConnectConfigurationsItemEnvIdCase1 =
-  | "preview"
-  | "production";
-export type UserEventPayloadCase317ProjectNewConnectConfigurationsItemEnvId =
-  | string
-  | UserEventPayloadCase317ProjectNewConnectConfigurationsItemEnvIdCase1;
-export interface UserEventPayloadCase317ProjectNewConnectConfigurationsItem {
-  aws?: UserEventPayloadCase317ProjectNewConnectConfigurationsItemAws | undefined;
-  buildsEnabled: boolean;
-  connectConfigurationId: string;
-  createdAt: number;
-  dc?: string | undefined;
-  envId: UserEventPayloadCase317ProjectNewConnectConfigurationsItemEnvId;
-  passive: boolean;
-  updatedAt: number;
-}
-export type UserEventPayloadCase317ProjectNewConnectConfigurationsList =
-  Array<UserEventPayloadCase317ProjectNewConnectConfigurationsItem>;
-export type UserEventPayloadCase317ProjectOldConnectConfigurationsItemAwsSubnetIdsList =
-  Array<string>;
-export interface UserEventPayloadCase317ProjectOldConnectConfigurationsItemAws {
-  securityGroupId?: string | undefined;
-  subnetIds: UserEventPayloadCase317ProjectOldConnectConfigurationsItemAwsSubnetIdsList;
-}
-export type UserEventPayloadCase317ProjectOldConnectConfigurationsItemEnvIdCase1 =
-  | "preview"
-  | "production";
-export type UserEventPayloadCase317ProjectOldConnectConfigurationsItemEnvId =
-  | string
-  | UserEventPayloadCase317ProjectOldConnectConfigurationsItemEnvIdCase1;
-export interface UserEventPayloadCase317ProjectOldConnectConfigurationsItem {
-  aws?: UserEventPayloadCase317ProjectOldConnectConfigurationsItemAws | undefined;
-  buildsEnabled: boolean;
-  connectConfigurationId: string;
-  createdAt: number;
-  dc?: string | undefined;
-  envId: UserEventPayloadCase317ProjectOldConnectConfigurationsItemEnvId;
-  passive: boolean;
-  updatedAt: number;
-}
-export type UserEventPayloadCase317ProjectOldConnectConfigurationsList =
-  Array<UserEventPayloadCase317ProjectOldConnectConfigurationsItem>;
-export interface UserEventPayloadCase317Project {
-  id: string;
-  name?: string | undefined;
-  newConnectConfigurations: UserEventPayloadCase317ProjectNewConnectConfigurationsList | null;
-  oldConnectConfigurations: UserEventPayloadCase317ProjectOldConnectConfigurationsList | null;
-}
-export type UserEventPayloadCase317Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase317 {
-  project: UserEventPayloadCase317Project;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase318 = UserEventPayloadCase194UpdateDiffNewProjectsItem;
-export type UserEventPayloadCase319Action = "disabled" | "enabled";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase319 {
-  action: UserEventPayloadCase319Action;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase320 {
-  name: string;
-  ownerId: string;
-}
-export type UserEventPayloadCase321BuildQueueConfiguration =
-  | "SKIP_NAMESPACE_QUEUE"
-  | "WAIT_FOR_NAMESPACE_QUEUE";
-export type UserEventPayloadCase321OldBuildQueueConfiguration =
-  | "SKIP_NAMESPACE_QUEUE"
-  | "WAIT_FOR_NAMESPACE_QUEUE";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase321 {
-  buildQueueConfiguration?: UserEventPayloadCase321BuildQueueConfiguration | undefined;
-  elasticConcurrencyEnabled: boolean;
-  oldBuildQueueConfiguration?: UserEventPayloadCase321OldBuildQueueConfiguration | undefined;
-  oldElasticConcurrencyEnabled: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase322 {
-  autoAssignCustomDomains: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase323 {
-  previewDeploymentsEnabled: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The type of matching to perform */
-export type UserEventPayloadCase324NextBranchMatcherType = "endsWith" | "equals" | "startsWith";
-export interface UserEventPayloadCase324NextBranchMatcher {
-  /** The pattern to match against branch names */
-  pattern: string;
-  /** The type of matching to perform */
-  type: UserEventPayloadCase324NextBranchMatcherType;
-}
-export interface UserEventPayloadCase324Next {
-  branchMatcher?: UserEventPayloadCase324NextBranchMatcher | undefined;
-}
-/** The type of matching to perform */
-export type UserEventPayloadCase324PreviousBranchMatcherType = "endsWith" | "equals" | "startsWith";
-export interface UserEventPayloadCase324PreviousBranchMatcher {
-  /** The pattern to match against branch names */
-  pattern: string;
-  /** The type of matching to perform */
-  type: UserEventPayloadCase324PreviousBranchMatcherType;
-}
-export interface UserEventPayloadCase324Previous {
-  branchMatcher?: UserEventPayloadCase324PreviousBranchMatcher | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase324 {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  next: UserEventPayloadCase324Next;
-  previous: UserEventPayloadCase324Previous;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase325 {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  enableSchedulesByDefault: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase326 {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  enableSchedulesByDefault?: boolean | undefined;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase327 {
-  customEnvironmentId: string;
-  customEnvironmentSlug: string;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase328 {
-  enableFunctionsBeta: boolean;
-  projectId: string;
-  projectName?: string | undefined;
-}
-export interface UserEventPayloadCase329Next {
-  functionDefaultTimeout: number;
-}
-export interface UserEventPayloadCase329Previous {
-  functionDefaultTimeout: number | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase329 {
-  next: UserEventPayloadCase329Next;
-  previous: UserEventPayloadCase329Previous;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase330Next {
-  functionDefaultMemoryType: string;
-}
-export interface UserEventPayloadCase330Previous {
-  functionDefaultMemoryType: string | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase330 {
-  next: UserEventPayloadCase330Next;
-  previous: UserEventPayloadCase330Previous;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase331NextFunctionDefaultRegionsList = Array<string>;
-export interface UserEventPayloadCase331Next {
-  functionDefaultRegions: UserEventPayloadCase331NextFunctionDefaultRegionsList;
-}
-export type UserEventPayloadCase331PreviousFunctionDefaultRegionsList = Array<string>;
-export interface UserEventPayloadCase331Previous {
-  functionDefaultRegions: UserEventPayloadCase331PreviousFunctionDefaultRegionsList | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase331 {
-  next: UserEventPayloadCase331Next;
-  previous: UserEventPayloadCase331Previous;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase332Next {
-  functionZeroConfigFailover: boolean;
-}
-export interface UserEventPayloadCase332Previous {
-  functionZeroConfigFailover: boolean | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase332 {
-  next: UserEventPayloadCase332Next;
-  previous: UserEventPayloadCase332Previous;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase333 {
-  previewDeploymentSuffix: string | null;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase334 {
-  newProjectName: string;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase335NextGitProvider =
-  | "bitbucket"
-  | "cursor-origin"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "v0"
-  | "vercel";
-export interface UserEventPayloadCase335Next {
-  gitProvider: UserEventPayloadCase335NextGitProvider;
-  gitRepoId: string;
-  gitRepositoryName: string;
-}
-export type UserEventPayloadCase335PreviousGitProvider =
-  | "bitbucket"
-  | "cursor-origin"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "v0"
-  | "vercel";
-export interface UserEventPayloadCase335Previous {
-  gitProvider: UserEventPayloadCase335PreviousGitProvider;
-  gitRepoId: string;
-  gitRepositoryName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase335 {
-  next: UserEventPayloadCase335Next;
-  previous?: UserEventPayloadCase335Previous | undefined;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase336GitProvider =
-  | "bitbucket"
-  | "cursor-origin"
-  | "github"
-  | "github-custom-host"
-  | "github-limited"
-  | "gitlab"
-  | "v0"
-  | "vercel";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase336 {
-  gitProvider: UserEventPayloadCase336GitProvider;
-  gitRepoId: string;
-  gitRepositoryName: string;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase337 {
-  onPullRequest: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase338 {
-  onCommit: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase339 {
-  disableRepositoryDispatchEvents: boolean;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase340CreateDeployments = "disabled" | "enabled";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase340 {
-  createDeployments: UserEventPayloadCase340CreateDeployments;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase341 {
-  projectId: string;
-  projectName: string;
-  requireVerifiedCommits: boolean | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase342 {
-  requireVerifiedCommits: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase343 {
-  disableRepositoryDispatchEvents: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase344 {
-  gitCommitStatus: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase345 {
-  gitLFS: boolean;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase346ConsolidatedGitCommitStatus {
-  enabled: boolean;
-  propagateFailures: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase346 {
-  consolidatedGitCommitStatus: UserEventPayloadCase346ConsolidatedGitCommitStatus | null;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase347Next {
-  commandForIgnoringBuildStep?: string | undefined;
-}
-export type UserEventPayloadCase347Previous = UserEventPayloadCase347Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase347 {
-  next: UserEventPayloadCase347Next;
-  previous: UserEventPayloadCase347Next;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase348 {
-  configuredBy?: string | undefined;
-  domain: string;
-  gitBranch: string | null;
-  projectId: string;
-  projectName: string;
-  redirect: string | null;
-  redirectStatusCode: number | null;
-  target: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase349 {
-  domain: string;
-  projectId: string;
-  projectName: string;
-  redirect?: string | null | undefined;
-  redirectStatusCode?: number | null | undefined;
-  target: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase350 {
-  domain: string;
-  newProjectId: string;
-  newProjectName: string;
-  oldProjectId: string;
-  oldProjectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase351 {
-  domain: string;
-  projectId: string;
-  projectName: string;
-  redirect?: string | null | undefined;
-  redirectStatusCode?: number | null | undefined;
-}
-export type UserEventPayloadCase352ProjectsItemRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase352ProjectsItem {
-  membershipCreatedAt: number;
-  projectId: string;
-  role: UserEventPayloadCase352ProjectsItemRole;
-}
-export type UserEventPayloadCase352ProjectsList = Array<UserEventPayloadCase352ProjectsItem>;
-export interface UserEventPayloadCase352TeamMembership {
-  uid: string;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase352 {
-  directoryType?: string | undefined;
-  projects: UserEventPayloadCase352ProjectsList;
-  teamMembership?: UserEventPayloadCase352TeamMembership | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase353 {
-  configuredBy?: string | null | undefined;
-  domain: string;
-  prevConfiguredBy?: string | null | undefined;
-  projectId: string;
-  projectName: string;
-  target: string;
-}
-export interface UserEventPayloadCase354Project {
-  id?: string | undefined;
-  name: string;
-}
-export type UserEventPayloadCase354ProjectMembershipRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase354ProjectMembership {
-  createdAt: number;
-  role: UserEventPayloadCase354ProjectMembershipRole;
-  uid: string;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase354 {
-  project: UserEventPayloadCase354Project;
-  projectMembership: UserEventPayloadCase354ProjectMembership | null;
-}
-export type UserEventPayloadCase355ProjectRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase355Project {
-  id?: string | undefined;
-  invitedUserId?: string | undefined;
-  invitedUserName: string;
-  name: string;
-  role: UserEventPayloadCase355ProjectRole;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase355 {
-  project: UserEventPayloadCase355Project;
-}
-export type UserEventPayloadCase356Project = UserEventPayloadCase354Project;
-export type UserEventPayloadCase356RemovedMembershipRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase356RemovedMembership {
-  createdAt: number;
-  role: UserEventPayloadCase356RemovedMembershipRole;
-  uid: string;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase356 {
-  project: UserEventPayloadCase354Project;
-  removedMembership: UserEventPayloadCase356RemovedMembership;
-}
-export type UserEventPayloadCase357Project = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase357ProjectMembershipRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export type UserEventPayloadCase357ProjectMembershipPreviousRole =
-  | "ADMIN"
-  | "PROJECT_DEVELOPER"
-  | "PROJECT_GUEST"
-  | "PROJECT_VIEWER";
-export interface UserEventPayloadCase357ProjectMembership {
-  createdAt?: number | undefined;
-  role?: UserEventPayloadCase357ProjectMembershipRole | undefined;
-  uid?: string | undefined;
-  previousRole?: UserEventPayloadCase357ProjectMembershipPreviousRole | undefined;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase357 {
-  project: UserEventPayloadCase29AccessPolicy;
-  projectMembership: UserEventPayloadCase357ProjectMembership;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase358 {
-  newProjectId?: string | undefined;
-  newProjectName: string;
-  originAccountName: string;
-  previousProjectId?: string | undefined;
-  previousProjectName: string;
-  transferId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase359 {
-  destinationAccountName: string | null;
-  previousProjectId?: string | undefined;
-  projectName: string;
-  transferId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase360 {
-  destinationAccountId: string;
-  destinationAccountName: string;
-  originAccountName: string;
-  projectId: string;
-  projectName: string;
-  transferId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase361 {
-  destinationAccountName: string;
-  newProjectId?: string | undefined;
-  newProjectName: string;
-  previousProjectId?: string | undefined;
-  previousProjectName: string;
-  transferId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase362 {
-  projectId: string;
-  projectName: string;
-  source: string;
-}
-export interface UserEventPayloadCase363OldOptionsAllowlistPathsItem {
-  value: string;
-}
-export type UserEventPayloadCase363OldOptionsAllowlistPathsList =
-  Array<UserEventPayloadCase363OldOptionsAllowlistPathsItem>;
-export interface UserEventPayloadCase363OldOptionsAllowlist {
-  paths: UserEventPayloadCase363OldOptionsAllowlistPathsList;
-}
-export type UserEventPayloadCase363OptionsAllowlistPathsItem =
-  UserEventPayloadCase363OldOptionsAllowlistPathsItem;
-export type UserEventPayloadCase363OptionsAllowlistPathsList =
-  Array<UserEventPayloadCase363OldOptionsAllowlistPathsItem>;
-export interface UserEventPayloadCase363OptionsAllowlist {
-  paths: UserEventPayloadCase363OptionsAllowlistPathsList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase363 {
-  oldOptionsAllowlist?: UserEventPayloadCase363OldOptionsAllowlist | null | undefined;
-  optionsAllowlist?: UserEventPayloadCase363OptionsAllowlist | null | undefined;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase364 {
-  projectId: string;
-  projectName: string;
-  removeVercelRequestHeaders: boolean;
-}
-export type UserEventPayloadCase365OldPasswordProtectionCase0DeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase365OldPasswordProtectionCase0 {
-  deploymentType: UserEventPayloadCase365OldPasswordProtectionCase0DeploymentType;
-}
-export type UserEventPayloadCase365OldPasswordProtectionCase1 =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase365OldPasswordProtection =
-  | UserEventPayloadCase365OldPasswordProtectionCase0
-  | UserEventPayloadCase365OldPasswordProtectionCase1;
-export type UserEventPayloadCase365PasswordProtectionCase0DeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase365PasswordProtectionCase0 {
-  deploymentType: UserEventPayloadCase365PasswordProtectionCase0DeploymentType;
-}
-export type UserEventPayloadCase365PasswordProtectionCase1 =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase365PasswordProtection =
-  | UserEventPayloadCase365PasswordProtectionCase0
-  | UserEventPayloadCase365PasswordProtectionCase1;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase365 {
-  oldPasswordProtection: UserEventPayloadCase365OldPasswordProtection | null;
-  passwordChanged?: boolean | undefined;
-  passwordProtection: UserEventPayloadCase365PasswordProtection | null;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase366 {
-  projectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase367 {
-  expiresAt: number;
-  projectId: string;
-}
-export type UserEventPayloadCase368BudgetScope = "organization" | "product" | "project" | "team";
-export type UserEventPayloadCase368ReasonCode = "BACKOFFICE" | "BUDGET_REACHED" | "PUBLIC_API";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase368 {
-  /** The budget that paused the project, for `BUDGET_REACHED`. Absent on older events. */
-  budgetId?: string | undefined;
-  budgetScope?: UserEventPayloadCase368BudgetScope | undefined;
-  projectId: string;
-  /** Display name for Activity links. Optional for events stored before it was published. */
-  projectName?: string | undefined;
-  reasonCode?: UserEventPayloadCase368ReasonCode | undefined;
-}
-export type UserEventPayloadCase369Consent = "granted" | "refused";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase369 {
-  consent: UserEventPayloadCase369Consent;
-  projectId?: string | undefined;
-  projectName: string;
-}
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase0Project {
-  id: string;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase0Type = "project";
-/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase0 {
-  project: UserEventPayloadCase370RollbackDescriptionPrincipalCase0Project;
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase0Type;
-}
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase1App {
-  /** The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used. */
-  clientId?: string | undefined;
-  /** The internal ID of the Vercel App backing this principal. */
-  id: string;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase1Type = "app";
-/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase1 {
-  app: UserEventPayloadCase370RollbackDescriptionPrincipalCase1App;
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase1Type;
-}
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase2Integration {
-  configurationId: string;
-  integrationId: string;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase2Type = "integration";
-/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase2 {
-  integration: UserEventPayloadCase370RollbackDescriptionPrincipalCase2Integration;
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase2Type;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase3Type = "system";
-/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase3 {
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase3Type;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4Type = "user";
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase0App =
-  UserEventPayloadCase370RollbackDescriptionPrincipalCase1App;
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase0Type = "app";
-/** Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance -- those live on `auth.token`, not on the principal. */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase0 {
-  app: UserEventPayloadCase370RollbackDescriptionPrincipalCase1App;
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase0Type;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase1Integration =
-  UserEventPayloadCase370RollbackDescriptionPrincipalCase2Integration;
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase1Type = "integration";
-/** Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance -- those live on `auth.token`, not on the principal. */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase1 {
-  integration: UserEventPayloadCase370RollbackDescriptionPrincipalCase2Integration;
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase1Type;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4Via =
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase0
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase4ViaCase1;
-export type UserEventPayloadCase370RollbackDescriptionPrincipalCase4User =
-  UserEventPayloadCase370RollbackDescriptionPrincipalCase0Project;
-/** The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`). */
-export interface UserEventPayloadCase370RollbackDescriptionPrincipalCase4 {
-  type: UserEventPayloadCase370RollbackDescriptionPrincipalCase4Type;
-  via: UserEventPayloadCase370RollbackDescriptionPrincipalCase4Via | null;
-  user: UserEventPayloadCase370RollbackDescriptionPrincipalCase0Project;
-}
-export type UserEventPayloadCase370RollbackDescriptionPrincipal =
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase0
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase1
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase2
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase3
-  | UserEventPayloadCase370RollbackDescriptionPrincipalCase4;
-/** Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback. */
-export interface UserEventPayloadCase370RollbackDescription {
-  /** Timestamp of when the rollback was requested. */
-  createdAt: number;
-  /** User-supplied explanation of why they rolled back the project. Limited to 250 characters. */
-  description: string;
-  principal?: UserEventPayloadCase370RollbackDescriptionPrincipal | undefined;
-  /** The ID of the user who rolled back the project, when the principal was a user. */
-  userId?: string | undefined;
-  /** The username of the user who rolled back the project, when the principal was a user. */
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase370 {
-  deploymentId: string;
-  projectAccountId: string;
-  projectId: string;
-  projectName: string;
-  /** Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback. */
-  rollbackDescription?: UserEventPayloadCase370RollbackDescription | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase371 {
-  projectId: string;
-  projectName: string;
-  targetDeploymentId?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase372 {
-  projectId: string;
-  projectName: string;
-  targetDeploymentId?: string | undefined;
-  newTargetPercentage?: number | undefined;
-}
-export type UserEventPayloadCase373NextDeploymentSourcesList = Array<unknown>;
-export type UserEventPayloadCase373NextGitSourcesList = Array<unknown>;
-export interface UserEventPayloadCase373Next {
-  deploymentSources?: UserEventPayloadCase373NextDeploymentSourcesList | null | undefined;
-  gitSources?: UserEventPayloadCase373NextGitSourcesList | null | undefined;
-}
-export type UserEventPayloadCase373PreviousDeploymentSourcesList = Array<unknown>;
-export type UserEventPayloadCase373PreviousGitSourcesList = Array<unknown>;
-export interface UserEventPayloadCase373Previous {
-  deploymentSources?: UserEventPayloadCase373PreviousDeploymentSourcesList | null | undefined;
-  gitSources?: UserEventPayloadCase373PreviousGitSourcesList | null | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase373 {
-  next: UserEventPayloadCase373Next | null;
-  previous: UserEventPayloadCase373Previous | null;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase374FailoverRegionsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase374 {
-  failoverRegions?: UserEventPayloadCase374FailoverRegionsList | undefined;
-  projectId: string;
-  projectName: string;
-  region?: string | undefined;
-}
-export type UserEventPayloadCase375NextIssuerMode = "global" | "team";
-export interface UserEventPayloadCase375Next {
-  issuerMode: UserEventPayloadCase375NextIssuerMode;
-}
-export type UserEventPayloadCase375PreviousIssuerMode = "global" | "team";
-export interface UserEventPayloadCase375Previous {
-  issuerMode?: UserEventPayloadCase375PreviousIssuerMode | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase375 {
-  next: UserEventPayloadCase375Next;
-  previous: UserEventPayloadCase375Previous;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase376 {
-  customerSupportCodeVisibility: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase377 {
-  gitForkProtection: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase378 {
-  projectId: string;
-  projectName: string;
-  protectedSourcemaps: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase379 {
-  inheritDeploymentProtection: boolean;
-  projectId: string;
-  projectName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase380 {
-  projectId: string;
-  projectName: string;
-  publicSource: boolean;
-}
-export interface UserEventPayloadCase381Next {
-  expiration?: string | undefined;
-  expirationCanceled?: string | undefined;
-  expirationErrored?: string | undefined;
-  expirationProduction?: string | undefined;
-}
-export type UserEventPayloadCase381Previous = UserEventPayloadCase381Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase381 {
-  next: UserEventPayloadCase381Next;
-  previous: UserEventPayloadCase381Next;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-}
-export interface UserEventPayloadCase382Next {
-  skewProtectionBoundaryAt: number;
-}
-export interface UserEventPayloadCase382Previous {
-  skewProtectionBoundaryAt?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase382 {
-  next: UserEventPayloadCase382Next;
-  previous: UserEventPayloadCase382Previous;
-  projectId: string;
-  projectName: string;
-}
-export interface UserEventPayloadCase383Next {
-  skewProtectionMaxAge: number;
-}
-export interface UserEventPayloadCase383Previous {
-  skewProtectionMaxAge?: number | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase383 {
-  next: UserEventPayloadCase383Next;
-  previous: UserEventPayloadCase383Previous;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase384NextSkewProtectionAllowedDomainsList = Array<string>;
-export interface UserEventPayloadCase384Next {
-  skewProtectionAllowedDomains: UserEventPayloadCase384NextSkewProtectionAllowedDomainsList;
-}
-export type UserEventPayloadCase384PreviousSkewProtectionAllowedDomainsList = Array<string>;
-export interface UserEventPayloadCase384Previous {
-  skewProtectionAllowedDomains?:
-    | UserEventPayloadCase384PreviousSkewProtectionAllowedDomainsList
-    | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase384 {
-  next: UserEventPayloadCase384Next;
-  previous: UserEventPayloadCase384Previous;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase385OldSsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385OldSsoProtectionCase0Cve55182MigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385OldSsoProtectionCase0DeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase385OldSsoProtectionCase0 {
-  april2026SecurityIncidentMigrationAppliedFrom?:
-    | UserEventPayloadCase385OldSsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom
-    | null
-    | undefined;
-  cve55182MigrationAppliedFrom?:
-    | UserEventPayloadCase385OldSsoProtectionCase0Cve55182MigrationAppliedFrom
-    | null
-    | undefined;
-  deploymentType: UserEventPayloadCase385OldSsoProtectionCase0DeploymentType;
-}
-export type UserEventPayloadCase385OldSsoProtectionCase1 =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385OldSsoProtection =
-  | UserEventPayloadCase385OldSsoProtectionCase0
-  | UserEventPayloadCase385OldSsoProtectionCase1;
-export type UserEventPayloadCase385SsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385SsoProtectionCase0Cve55182MigrationAppliedFrom =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385SsoProtectionCase0DeploymentType =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export interface UserEventPayloadCase385SsoProtectionCase0 {
-  april2026SecurityIncidentMigrationAppliedFrom?:
-    | UserEventPayloadCase385SsoProtectionCase0April2026SecurityIncidentMigrationAppliedFrom
-    | null
-    | undefined;
-  cve55182MigrationAppliedFrom?:
-    | UserEventPayloadCase385SsoProtectionCase0Cve55182MigrationAppliedFrom
-    | null
-    | undefined;
-  deploymentType: UserEventPayloadCase385SsoProtectionCase0DeploymentType;
-}
-export type UserEventPayloadCase385SsoProtectionCase1 =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews";
-export type UserEventPayloadCase385SsoProtection =
-  | UserEventPayloadCase385SsoProtectionCase0
-  | UserEventPayloadCase385SsoProtectionCase1;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase385 {
-  oldSsoProtection: UserEventPayloadCase385OldSsoProtection | null;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  ssoProtection: UserEventPayloadCase385SsoProtection | null;
-}
-export type UserEventPayloadCase386NextProjectStaticIpsRegionsList = Array<string>;
-export interface UserEventPayloadCase386NextProjectStaticIps {
-  buildRegion?: string | undefined;
-  builds?: boolean | undefined;
-  enabled: boolean;
-  regions?: UserEventPayloadCase386NextProjectStaticIpsRegionsList | undefined;
-}
-export interface UserEventPayloadCase386NextProject {
-  id?: string | undefined;
-  staticIps: UserEventPayloadCase386NextProjectStaticIps;
-}
-export interface UserEventPayloadCase386Next {
-  project: UserEventPayloadCase386NextProject;
-}
-export type UserEventPayloadCase386PreviousProjectStaticIpsRegionsList = Array<string>;
-export interface UserEventPayloadCase386PreviousProjectStaticIps {
-  buildRegion?: string | undefined;
-  builds?: boolean | undefined;
-  enabled: boolean;
-  regions?: UserEventPayloadCase386PreviousProjectStaticIpsRegionsList | undefined;
-}
-export interface UserEventPayloadCase386PreviousProject {
-  id?: string | undefined;
-  staticIps: UserEventPayloadCase386PreviousProjectStaticIps;
-}
-export interface UserEventPayloadCase386Previous {
-  project: UserEventPayloadCase386PreviousProject;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase386 {
-  next: UserEventPayloadCase386Next;
-  previous: UserEventPayloadCase386Previous;
-  projectId: string;
-  projectName: string;
-}
-export type UserEventPayloadCase387DeliveryMode = "directed" | "link";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase387 {
-  deliveryMode: UserEventPayloadCase387DeliveryMode;
+export interface UserEventPayloadCase495 {
+  deliveryMode: UserEventPayloadCase495DeliveryMode;
   destinationAccountId?: string | undefined;
   destinationAccountName?: string | undefined;
   originAccountId: string;
@@ -8515,10 +9751,10 @@ export interface UserEventPayloadCase387 {
   projectName: string;
   requestedByUserId?: string | undefined;
 }
-export type UserEventPayloadCase388DeliveryMode = "directed" | "link";
+export type UserEventPayloadCase496DeliveryMode = "directed" | "link";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase388 {
-  deliveryMode: UserEventPayloadCase388DeliveryMode;
+export interface UserEventPayloadCase496 {
+  deliveryMode: UserEventPayloadCase496DeliveryMode;
   destinationAccountId?: string | undefined;
   destinationAccountName?: string | undefined;
   originAccountId: string;
@@ -8528,11 +9764,11 @@ export interface UserEventPayloadCase388 {
   requestedByUserId?: string | undefined;
   expiresAt: string;
 }
-export type UserEventPayloadCase389DeliveryMode = "directed" | "link";
-export type UserEventPayloadCase389ActorType = "admin";
+export type UserEventPayloadCase497DeliveryMode = "directed" | "link";
+export type UserEventPayloadCase497ActorType = "admin";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase389 {
-  deliveryMode: UserEventPayloadCase389DeliveryMode;
+export interface UserEventPayloadCase497 {
+  deliveryMode: UserEventPayloadCase497DeliveryMode;
   destinationAccountId?: string | undefined;
   destinationAccountName?: string | undefined;
   originAccountId: string;
@@ -8540,360 +9776,460 @@ export interface UserEventPayloadCase389 {
   projectId: string;
   projectName: string;
   requestedByUserId?: string | undefined;
-  actorType: UserEventPayloadCase389ActorType;
-}
-export type UserEventPayloadCase390AddedAddressesList = Array<string>;
-export type UserEventPayloadCase390OldTrustedIps =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews"
-  | "production";
-export type UserEventPayloadCase390RemovedAddressesList = Array<string>;
-export type UserEventPayloadCase390TrustedIps =
-  | "all"
-  | "all_except_custom_domains"
-  | "preview"
-  | "prod_deployment_urls_and_all_previews"
-  | "production";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase390 {
-  addedAddresses?: UserEventPayloadCase390AddedAddressesList | null | undefined;
-  oldTrustedIps?: UserEventPayloadCase390OldTrustedIps | null | undefined;
-  projectId: string;
-  projectName: string;
-  removedAddresses?: UserEventPayloadCase390RemovedAddressesList | null | undefined;
-  trustedIps?: UserEventPayloadCase390TrustedIps | null | undefined;
-}
-export type UserEventPayloadCase391AddedProjectsItem = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase391AddedProjectsList = Array<UserEventPayloadCase29AccessPolicy>;
-export type UserEventPayloadCase391AddedProvidersList = Array<string>;
-export type UserEventPayloadCase391RemovedProjectsItem = UserEventPayloadCase29AccessPolicy;
-export type UserEventPayloadCase391RemovedProjectsList = Array<UserEventPayloadCase29AccessPolicy>;
-export type UserEventPayloadCase391RemovedProvidersList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase391 {
-  addedProjects: UserEventPayloadCase391AddedProjectsList;
-  addedProviders: UserEventPayloadCase391AddedProvidersList;
-  enableVercelCiSameRepository?: boolean | undefined;
-  projectId: string;
-  projectName: string;
-  removedProjects: UserEventPayloadCase391RemovedProjectsList;
-  removedProviders: UserEventPayloadCase391RemovedProvidersList;
-}
-export type UserEventPayloadCase392ReasonCode = "BACKOFFICE" | "PUBLIC_API";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase392 {
-  projectId: string;
-  /** Display name for Activity links. Optional for events stored before it was published. */
-  projectName?: string | undefined;
-  reasonCode?: UserEventPayloadCase392ReasonCode | undefined;
-}
-export interface UserEventPayloadCase393PrevProjectWebAnalytics {
-  canceledAt?: number | undefined;
-  disabledAt?: number | undefined;
-  enabledAt?: number | undefined;
-  hasData?: boolean | undefined;
-  id: string;
-}
-export type UserEventPayloadCase393ProjectWebAnalytics =
-  UserEventPayloadCase393PrevProjectWebAnalytics;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase393 {
-  prevProjectWebAnalytics?: UserEventPayloadCase393PrevProjectWebAnalytics | null | undefined;
-  projectId: string;
-  projectName: string;
-  projectWebAnalytics?: UserEventPayloadCase393PrevProjectWebAnalytics | undefined;
+  actorType: UserEventPayloadCase497ActorType;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase394 {
-  gitProvider: string;
-  gitProviderGroupDescriptor: string;
-  gitScope: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase395 {
+export interface UserEventPayloadCase498 {
   connectionId: string;
   connectionType: string;
 }
-export type UserEventPayloadCase396ActorType = "admin";
-export type UserEventPayloadCase396CertificateFingerprintsList = Array<string>;
-export type UserEventPayloadCase396PreviousCertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase499ActorType = "admin";
+export type UserEventPayloadCase499CertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase499PreviousCertificateFingerprintsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase396 {
-  connectionId: string;
+export interface UserEventPayloadCase499 {
+  connectionId?: string | undefined;
   actorName?: string | undefined;
-  actorType: UserEventPayloadCase396ActorType;
-  certificateFingerprints: UserEventPayloadCase396CertificateFingerprintsList;
+  actorType?: UserEventPayloadCase499ActorType | undefined;
+  certificateFingerprints: UserEventPayloadCase499CertificateFingerprintsList;
   attributeMappingChanged?: boolean | undefined;
   /** Only the attribute mapping changed; the IdP and its URLs are kept. */
   attributeMappingOnly?: boolean | undefined;
   created: boolean;
   previousCertificateFingerprints?:
-    | UserEventPayloadCase396PreviousCertificateFingerprintsList
+    | UserEventPayloadCase499PreviousCertificateFingerprintsList
     | undefined;
   /** The IdP or the user id rule changed, so members re-bind by email once. */
   rebind?: boolean | undefined;
 }
-export type UserEventPayloadCase397CertificateFingerprintsList = Array<string>;
-export type UserEventPayloadCase397PreviousCertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase500CertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase500PreviousCertificateFingerprintsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase397 {
+export interface UserEventPayloadCase500 {
   attributeMappingChanged?: boolean | undefined;
   /** Only the attribute mapping changed; the IdP and its URLs are kept. */
   attributeMappingOnly?: boolean | undefined;
-  certificateFingerprints: UserEventPayloadCase397CertificateFingerprintsList;
+  certificateFingerprints: UserEventPayloadCase500CertificateFingerprintsList;
   connectionId: string;
   created: boolean;
   previousCertificateFingerprints?:
-    | UserEventPayloadCase397PreviousCertificateFingerprintsList
+    | UserEventPayloadCase500PreviousCertificateFingerprintsList
     | undefined;
   /** The IdP or the user id rule changed, so members re-bind by email once. */
   rebind?: boolean | undefined;
 }
-export type UserEventPayloadCase398ActorType = "admin";
-export type UserEventPayloadCase398CertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase501ActorType = "admin";
+export type UserEventPayloadCase501CertificateFingerprintsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase398 {
+export interface UserEventPayloadCase501 {
   connectionId?: string | undefined;
   actorName?: string | undefined;
-  actorType?: UserEventPayloadCase398ActorType | undefined;
-  certificateFingerprints?: UserEventPayloadCase398CertificateFingerprintsList | undefined;
+  actorType?: UserEventPayloadCase501ActorType | undefined;
+  certificateFingerprints?: UserEventPayloadCase501CertificateFingerprintsList | undefined;
 }
-export type UserEventPayloadCase399CertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase502CertificateFingerprintsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase399 {
-  certificateFingerprints: UserEventPayloadCase399CertificateFingerprintsList;
+export interface UserEventPayloadCase502 {
+  certificateFingerprints: UserEventPayloadCase502CertificateFingerprintsList;
   connectionId: string;
 }
-export type UserEventPayloadCase400To = "previous" | "vercel";
-export type UserEventPayloadCase400CertificateFingerprintsList = Array<string>;
-export type UserEventPayloadCase400ActorType = "admin";
+export type UserEventPayloadCase503To = "previous" | "vercel";
+export type UserEventPayloadCase503CertificateFingerprintsList = Array<string>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase400 {
+export interface UserEventPayloadCase503 {
   connectionId?: string | undefined;
-  to?: UserEventPayloadCase400To | undefined;
-  certificateFingerprints?: UserEventPayloadCase400CertificateFingerprintsList | undefined;
-  actorName?: string | undefined;
-  actorType?: UserEventPayloadCase400ActorType | undefined;
+  to?: UserEventPayloadCase503To | undefined;
+  certificateFingerprints?: UserEventPayloadCase503CertificateFingerprintsList | undefined;
 }
-export type UserEventPayloadCase401ActorType = "admin";
+export type UserEventPayloadCase504To = "previous" | "vercel";
+export type UserEventPayloadCase504CertificateFingerprintsList = Array<string>;
+export type UserEventPayloadCase504ActorType = "admin";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase401 {
+export interface UserEventPayloadCase504 {
+  connectionId?: string | undefined;
+  to?: UserEventPayloadCase504To | undefined;
+  certificateFingerprints?: UserEventPayloadCase504CertificateFingerprintsList | undefined;
+  actorType: UserEventPayloadCase504ActorType;
+}
+export type UserEventPayloadCase505ActorType = "admin";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase505 {
   connectionId?: string | undefined;
   actorName?: string | undefined;
-  actorType?: UserEventPayloadCase401ActorType | undefined;
+  actorType?: UserEventPayloadCase505ActorType | undefined;
   keyId: string;
 }
-export type UserEventPayloadCase402ActorType = "admin";
+export type UserEventPayloadCase506ActorType = "admin";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase402 {
+export interface UserEventPayloadCase506 {
   connectionId?: string | undefined;
   actorName?: string | undefined;
-  actorType?: UserEventPayloadCase402ActorType | undefined;
+  actorType?: UserEventPayloadCase506ActorType | undefined;
   keyId: string;
   signingEnabled: boolean;
   signingKeyId: string | null;
 }
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase403 {
-  projectId: string;
-  sandboxId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase404 {
-  alias: string;
-  projectId?: string | undefined;
-  sandboxId?: string | undefined;
-  sandboxName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase405 {
-  expiryNotificationLeadTime: number;
-  projectId: string;
-  projectName: string;
-  sandboxName: string;
-}
-export type UserEventPayloadCase406Processes = "preserve" | "stop";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase406 {
-  processes: UserEventPayloadCase406Processes;
-  projectId: string;
-  sandboxName: string;
-}
-export type UserEventPayloadCase407TargetRegionsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase407 {
-  projectId: string;
-  projectName: string;
-  snapshotId: string;
-  targetRegions: UserEventPayloadCase407TargetRegionsList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase408 {
-  email: string;
-  name: string;
-  projectId: string;
-  sandboxId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase409 {
-  instances: number;
-  url: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase410 {
-  email: string;
-  verified: boolean;
-}
-export type UserEventPayloadCase411ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase411 {
-  email: string;
-  verified: boolean;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase411ActorType;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase412 = UserEventPayloadCase185PreviousRule;
-export type UserEventPayloadCase413NameCase1 = UserEventPayloadCase68NewTeam;
-export type UserEventPayloadCase413Name = string | UserEventPayloadCase68NewTeam;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase413 {
-  name: UserEventPayloadCase413Name;
-  uid: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase414 {
-  newName: string;
-  oldName: string;
-  uid?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase415 {
-  enabled: boolean;
-  firstEnabledAt?: number | undefined;
-  projectId?: string | undefined;
-  projectName?: string | undefined;
-  updatedAt: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase416 {
-  bio: string;
-}
-export interface UserEventPayloadCase417ScalingRulesValue {
-  max: number;
-  min: number;
-}
-export type UserEventPayloadCase417ScalingRulesMap = {
-  [key: string]: UserEventPayloadCase417ScalingRulesValue | undefined;
-};
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase417 {
-  max: number;
-  min: number;
-  scalingRules: UserEventPayloadCase417ScalingRulesMap;
-  url: string;
-}
-export type UserEventPayloadCase418FactorsItemOrigin =
+export type UserEventPayloadCase507Method =
   | "apple"
   | "bitbucket"
   | "chatgpt"
   | "claude"
-  | "email"
+  | "email-otp"
   | "github"
   | "gitlab"
   | "google"
-  | "otp"
-  | "saml";
-export interface UserEventPayloadCase418FactorsItem {
-  legacy?: boolean | undefined;
-  origin: UserEventPayloadCase418FactorsItemOrigin;
-  ssoType?: string | undefined;
-  teamId?: string | undefined;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase418FactorsList = Array<UserEventPayloadCase418FactorsItem>;
-export type UserEventPayloadCase418GeolocationCityNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase418GeolocationCity = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase418GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase418GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase418GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase418GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase418Geolocation = UserEventPayloadCase236Geolocation;
+  | "recovery-code"
+  | "totp"
+  | "webauthn";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase418 {
-  env?: string | undefined;
-  factors?: UserEventPayloadCase418FactorsList | undefined;
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
-  os?: string | undefined;
-  ssoType?: string | undefined;
+export interface UserEventPayloadCase507 {
+  flowId?: string | undefined;
+  loginSessionId?: string | undefined;
+  method: UserEventPayloadCase507Method;
+  reason: string;
+}
+export type UserEventPayloadCase508AllowedMethodsItem = "recovery-code" | "totp" | "webauthn";
+export type UserEventPayloadCase508AllowedMethodsList =
+  Array<UserEventPayloadCase508AllowedMethodsItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase508 {
+  allowedMethods: UserEventPayloadCase508AllowedMethodsList;
+  firstFactor: string;
+  flowId: string;
+  loginSessionId?: string | undefined;
+}
+export type UserEventPayloadCase509Action =
+  | "add-passkey"
+  | "add-totp"
+  | "admin-remove"
+  | "disable"
+  | "enable"
+  | "regenerate-recovery-codes"
+  | "remove-passkey";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase509 {
+  action: UserEventPayloadCase509Action;
+  reason: string;
+}
+export type UserEventPayloadCase510Method =
+  | "passkey"
+  | "self_serve_recovery"
+  | "totp"
+  | "user_disabled";
+export interface UserEventPayloadCase510Next {
+  enabled: boolean;
+  totpVerified: boolean;
+}
+export type UserEventPayloadCase510Previous = UserEventPayloadCase510Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase510 {
+  method?: UserEventPayloadCase510Method | undefined;
+  next: UserEventPayloadCase510Next;
+  previous: UserEventPayloadCase510Next;
+}
+/** Absent on events predating the field; those were all logins. */
+export type UserEventPayloadCase511Context = "login" | "sudo";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase511 {
+  /** Absent on events predating the field; those were all logins. */
+  context?: UserEventPayloadCase511Context | undefined;
+  remaining: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase512 {
+  mfaEnabled: boolean;
+}
+export type UserEventPayloadCase513Mfa = UserEventPayloadCase510Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase513 {
+  mfa: UserEventPayloadCase510Next;
+}
+/** The payload of the event, if requested. */
+export type UserEventPayloadCase514 = UserEventPayloadCase510Next;
+export type UserEventPayloadCase515Next = UserEventPayloadCase510Next;
+export type UserEventPayloadCase515Previous = UserEventPayloadCase510Next;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase515 {
+  next: UserEventPayloadCase510Next;
+  previous: UserEventPayloadCase510Next;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase516 {
+  amount: number;
+  invoiceId: string;
+  lineItemCount: number;
+  refundReason: string;
+}
+export type UserEventPayloadCase517SettlementMethod =
+  | "credited-paid"
+  | "credited-payment-pending"
+  | "refunded-paid"
+  | "refunded-payment-pending";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase517 {
+  amount: number;
+  invoiceId: string;
+  newInvoiceId: string;
+  settlementMethod: UserEventPayloadCase517SettlementMethod;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase518 {
+  subscriptionId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase519 {
+  paymentMethodId: string;
+  subscriptionId: string;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase520 {
+  brand?: string | undefined;
+  last4?: string | undefined;
+  paymentMethodId: string;
+}
+export type UserEventPayloadCase521ChangedFieldsItem =
+  | "address"
+  | "email"
+  | "language"
+  | "name"
+  | "purchaseOrder"
+  | "tax";
+export type UserEventPayloadCase521ChangedFieldsList =
+  Array<UserEventPayloadCase521ChangedFieldsItem>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase521 {
+  changedFields: UserEventPayloadCase521ChangedFieldsList;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase522 {
+  subscriptionId?: string | undefined;
+  planSlug: string;
+}
+export type UserEventPayloadCase523Action = "cancel_plan";
+export type UserEventPayloadCase523DataCase0PlanSlug = "v0_business" | "v0_teams";
+export type UserEventPayloadCase523DataCase0Reason = "non-payment";
+export interface UserEventPayloadCase523DataCase0 {
+  planSlug: UserEventPayloadCase523DataCase0PlanSlug;
+  reason?: UserEventPayloadCase523DataCase0Reason | undefined;
+}
+export type UserEventPayloadCase523DataCase1PlanSlug = "hobby";
+export interface UserEventPayloadCase523DataCase1 {
+  planSlug: UserEventPayloadCase523DataCase1PlanSlug;
+}
+export type UserEventPayloadCase523Data =
+  | UserEventPayloadCase523DataCase0
+  | UserEventPayloadCase523DataCase1;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase523 {
+  subscriptionId?: string | undefined;
+  action: UserEventPayloadCase523Action;
+  data: UserEventPayloadCase523Data;
+}
+export type UserEventPayloadCase524Action = "resume_plan";
+export type UserEventPayloadCase524DataPlanSlug = "v0_business" | "v0_teams";
+export interface UserEventPayloadCase524Data {
+  planSlug: UserEventPayloadCase524DataPlanSlug;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase524 {
+  subscriptionId?: string | undefined;
+  action: UserEventPayloadCase524Action;
+  data: UserEventPayloadCase524Data;
+}
+export type UserEventPayloadCase525Action = "mutate";
+export type UserEventPayloadCase525DataMap = { [key: string]: unknown | undefined };
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase525 {
+  subscriptionId?: string | undefined;
+  action: UserEventPayloadCase525Action;
+  data: UserEventPayloadCase525DataMap;
+}
+export type UserEventPayloadCase526ProductAliasesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase526 {
+  subscriptionId?: string | undefined;
+  productAliases: UserEventPayloadCase526ProductAliasesList;
+}
+export type UserEventPayloadCase527RemovedUsersValueJoinedFromGitUserId = string | number;
+export type UserEventPayloadCase527RemovedUsersValueJoinedFromOrigin =
+  | "account-update"
+  | "bitbucket"
+  | "dsync"
+  | "feedback"
+  | "github"
+  | "gitlab"
+  | "import"
+  | "link"
+  | "mail"
+  | "nsnb-auto-approve"
+  | "nsnb-hobby-upgrade"
+  | "nsnb-invite"
+  | "nsnb-redeploy"
+  | "nsnb-redeploy-attribution-card"
+  | "nsnb-request-access"
+  | "nsnb-viewer-upgrade"
+  | "org-admin-sync"
+  | "organization-teams"
+  | "saml"
+  | "teams";
+export interface UserEventPayloadCase527RemovedUsersValueJoinedFrom {
+  commitId?: string | undefined;
+  dsyncConnectedAt?: number | undefined;
+  dsyncUserId?: string | undefined;
+  gitUserId?: UserEventPayloadCase527RemovedUsersValueJoinedFromGitUserId | undefined;
+  gitUserLogin?: string | undefined;
+  idpUserId?: string | undefined;
+  origin: UserEventPayloadCase527RemovedUsersValueJoinedFromOrigin;
+  repoId?: string | undefined;
+  repoPath?: string | undefined;
+  ssoConnectedAt?: number | undefined;
+  /** How `ssoUserId` and `idpUserId` were made; absent when unknown. */
+  ssoIdFingerprint?: string | undefined;
+  ssoUserId?: string | undefined;
+}
+export type UserEventPayloadCase527RemovedUsersValueRole =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export interface UserEventPayloadCase527RemovedUsersValue {
+  confirmed: boolean;
+  confirmedAt?: number | undefined;
+  joinedFrom?: UserEventPayloadCase527RemovedUsersValueJoinedFrom | undefined;
+  role: UserEventPayloadCase527RemovedUsersValueRole;
+}
+export type UserEventPayloadCase527RemovedUsersMap = {
+  [key: string]: UserEventPayloadCase527RemovedUsersValue | undefined;
+};
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase527 {
+  /** Whether the plan change was system-initiated rather than human-initiated. */
+  automated?: boolean | undefined;
+  isDowngrade?: boolean | undefined;
+  isReactivate?: boolean | undefined;
+  isTrialUpgrade?: boolean | undefined;
+  plan: string;
+  prevPlan?: string | undefined;
+  priorPlan?: string | undefined;
+  /** Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`). */
+  reason?: string | undefined;
+  removedMemberCount?: number | undefined;
+  removedUsers?: UserEventPayloadCase527RemovedUsersMap | undefined;
+  timestamp?: number | undefined;
   userAgent?: string | undefined;
-  username?: string | undefined;
-  viaApple?: boolean | undefined;
-  viaBitbucket?: boolean | undefined;
-  viaGithub?: boolean | undefined;
-  viaGitlab?: boolean | undefined;
-  viaGoogle?: boolean | undefined;
-  viaOTP?: boolean | undefined;
-  viaPasskey?: boolean | undefined;
-  viaSamlSso?: boolean | undefined;
 }
+export type UserEventPayloadCase528RemovedUsersValueJoinedFromGitUserId = string | number;
+export type UserEventPayloadCase528RemovedUsersValueJoinedFromOrigin =
+  | "account-update"
+  | "bitbucket"
+  | "dsync"
+  | "feedback"
+  | "github"
+  | "gitlab"
+  | "import"
+  | "link"
+  | "mail"
+  | "nsnb-auto-approve"
+  | "nsnb-hobby-upgrade"
+  | "nsnb-invite"
+  | "nsnb-redeploy"
+  | "nsnb-redeploy-attribution-card"
+  | "nsnb-request-access"
+  | "nsnb-viewer-upgrade"
+  | "org-admin-sync"
+  | "organization-teams"
+  | "saml"
+  | "teams";
+export interface UserEventPayloadCase528RemovedUsersValueJoinedFrom {
+  commitId?: string | undefined;
+  dsyncConnectedAt?: number | undefined;
+  dsyncUserId?: string | undefined;
+  gitUserId?: UserEventPayloadCase528RemovedUsersValueJoinedFromGitUserId | undefined;
+  gitUserLogin?: string | undefined;
+  idpUserId?: string | undefined;
+  origin: UserEventPayloadCase528RemovedUsersValueJoinedFromOrigin;
+  repoId?: string | undefined;
+  repoPath?: string | undefined;
+  ssoConnectedAt?: number | undefined;
+  /** How `ssoUserId` and `idpUserId` were made; absent when unknown. */
+  ssoIdFingerprint?: string | undefined;
+  ssoUserId?: string | undefined;
+}
+export type UserEventPayloadCase528RemovedUsersValueRole =
+  | "BILLING"
+  | "CONTRIBUTOR"
+  | "DEVELOPER"
+  | "MEMBER"
+  | "OWNER"
+  | "SECURITY"
+  | "VIEWER"
+  | "VIEWER_FOR_PLUS";
+export interface UserEventPayloadCase528RemovedUsersValue {
+  confirmed: boolean;
+  confirmedAt?: number | undefined;
+  joinedFrom?: UserEventPayloadCase528RemovedUsersValueJoinedFrom | undefined;
+  role: UserEventPayloadCase528RemovedUsersValueRole;
+}
+export type UserEventPayloadCase528RemovedUsersMap = {
+  [key: string]: UserEventPayloadCase528RemovedUsersValue | undefined;
+};
+export type UserEventPayloadCase528ActorType = "admin";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase419 {
-  bitbucketEmail: string;
-  bitbucketLogin: string;
-  bitbucketName: string;
-  email: string;
-  zeitAccount: string;
-  zeitAccountType: string;
+export interface UserEventPayloadCase528 {
+  /** Whether the plan change was system-initiated rather than human-initiated. */
+  automated?: boolean | undefined;
+  isDowngrade?: boolean | undefined;
+  isReactivate?: boolean | undefined;
+  isTrialUpgrade?: boolean | undefined;
+  plan: string;
+  prevPlan?: string | undefined;
+  priorPlan?: string | undefined;
+  /** Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`). */
+  reason?: string | undefined;
+  removedMemberCount?: number | undefined;
+  removedUsers?: UserEventPayloadCase528RemovedUsersMap | undefined;
+  timestamp?: number | undefined;
+  userAgent?: string | undefined;
+  /** Okta user id. */
+  actorId: string;
+  actorName?: string | undefined;
+  actorType: UserEventPayloadCase528ActorType;
 }
+export type UserEventPayloadCase529BudgetScope = "organization" | "product" | "project" | "team";
+export type UserEventPayloadCase529ReasonCode = "BACKOFFICE" | "BUDGET_REACHED" | "PUBLIC_API";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase420 {
-  email: string;
-  githubLogin: string;
-  zeitAccount: string;
-  zeitAccountType: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase421 {
-  email: string;
-  gitlabEmail: string;
-  gitlabLogin: string;
-  gitlabName: string;
-  zeitAccount: string;
-  zeitAccountType: string;
-}
-export interface UserEventPayloadCase422Previous {
-  sampleRatePercent: number | null;
-  spendLimitInDollars: number | null;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase422 {
-  analyticsId?: string | undefined;
-  previous: UserEventPayloadCase422Previous;
-  projectId?: string | undefined;
+export interface UserEventPayloadCase529 {
+  /** The budget that paused the project, for `BUDGET_REACHED`. Absent on older events. */
+  budgetId?: string | undefined;
+  budgetScope?: UserEventPayloadCase529BudgetScope | undefined;
+  projectId: string;
+  /** Display name for Activity links. Optional for events stored before it was published. */
   projectName?: string | undefined;
-  sampleRatePercent: number | null;
-  spendLimitInDollars: number | null;
+  reasonCode?: UserEventPayloadCase529ReasonCode | undefined;
 }
-export type UserEventPayloadCase423BudgetBudgetItemNotifiedAtList = Array<number>;
-export type UserEventPayloadCase423BudgetBudgetItemPreviousSpendList = Array<number>;
+export type UserEventPayloadCase530ReasonCode = "BACKOFFICE" | "PUBLIC_API";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase530 {
+  projectId: string;
+  /** Display name for Activity links. Optional for events stored before it was published. */
+  projectName?: string | undefined;
+  reasonCode?: UserEventPayloadCase530ReasonCode | undefined;
+}
+export type UserEventPayloadCase531BudgetBudgetItemNotifiedAtList = Array<number>;
+export type UserEventPayloadCase531BudgetBudgetItemPreviousSpendList = Array<number>;
 /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-export type UserEventPayloadCase423BudgetBudgetItemScope =
+export type UserEventPayloadCase531BudgetBudgetItemScope =
   | "organization"
   | "product"
   | "project"
   | "team";
-export type UserEventPayloadCase423BudgetBudgetItemType = "fixed";
+export type UserEventPayloadCase531BudgetBudgetItemType = "fixed";
 /** Represents a budget for tracking and notifying teams on their spending. */
-export interface UserEventPayloadCase423BudgetBudgetItem {
+export interface UserEventPayloadCase531BudgetBudgetItem {
   /** Date time when budget is created */
   createdAt: number;
   /** Budget amount (USD / dollars) */
@@ -8902,40 +10238,40 @@ export interface UserEventPayloadCase423BudgetBudgetItem {
   id: string;
   /** Is the budget currently active for a customer */
   isActive: boolean;
-  notifiedAt: UserEventPayloadCase423BudgetBudgetItemNotifiedAtList;
+  notifiedAt: UserEventPayloadCase531BudgetBudgetItemNotifiedAtList;
   /** Should all projects be paused if budget is exceeded */
   pauseProjects?: boolean | undefined;
-  previousSpend: UserEventPayloadCase423BudgetBudgetItemPreviousSpendList;
+  previousSpend: UserEventPayloadCase531BudgetBudgetItemPreviousSpendList;
   /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-  scope?: UserEventPayloadCase423BudgetBudgetItemScope | undefined;
-  /** What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`. */
+  scope?: UserEventPayloadCase531BudgetBudgetItemScope | undefined;
+  /** What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`. */
   scopeId?: string | undefined;
   /** Partition key */
   teamId: string;
-  type: UserEventPayloadCase423BudgetBudgetItemType;
+  type: UserEventPayloadCase531BudgetBudgetItemType;
   /** Date time when budget is updated last */
   updatedAt?: number | undefined;
   /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
   webhookId?: string | undefined;
 }
-export interface UserEventPayloadCase423Budget {
+export interface UserEventPayloadCase531Budget {
   /** Represents a budget for tracking and notifying teams on their spending. */
-  budgetItem: UserEventPayloadCase423BudgetBudgetItem;
+  budgetItem: UserEventPayloadCase531BudgetBudgetItem;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase423 {
-  budget: UserEventPayloadCase423Budget;
+export interface UserEventPayloadCase531 {
+  budget: UserEventPayloadCase531Budget;
   /** Stored for project budgets. Same value as `budget.scopeId`. */
   projectId?: string | undefined;
   projectName?: string | undefined;
 }
-export type UserEventPayloadCase424BudgetNotifiedAtList = Array<number>;
-export type UserEventPayloadCase424BudgetPreviousSpendList = Array<number>;
+export type UserEventPayloadCase532BudgetNotifiedAtList = Array<number>;
+export type UserEventPayloadCase532BudgetPreviousSpendList = Array<number>;
 /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-export type UserEventPayloadCase424BudgetScope = "organization" | "product" | "project" | "team";
-export type UserEventPayloadCase424BudgetType = "fixed";
+export type UserEventPayloadCase532BudgetScope = "organization" | "product" | "project" | "team";
+export type UserEventPayloadCase532BudgetType = "fixed";
 /** Represents a budget for tracking and notifying teams on their spending. */
-export interface UserEventPayloadCase424Budget {
+export interface UserEventPayloadCase532Budget {
   /** Date time when budget is created */
   createdAt: number;
   /** Budget amount (USD / dollars) */
@@ -8944,26 +10280,26 @@ export interface UserEventPayloadCase424Budget {
   id: string;
   /** Is the budget currently active for a customer */
   isActive: boolean;
-  notifiedAt: UserEventPayloadCase424BudgetNotifiedAtList;
+  notifiedAt: UserEventPayloadCase532BudgetNotifiedAtList;
   /** Should all projects be paused if budget is exceeded */
   pauseProjects?: boolean | undefined;
-  previousSpend: UserEventPayloadCase424BudgetPreviousSpendList;
+  previousSpend: UserEventPayloadCase532BudgetPreviousSpendList;
   /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-  scope?: UserEventPayloadCase424BudgetScope | undefined;
-  /** What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`. */
+  scope?: UserEventPayloadCase532BudgetScope | undefined;
+  /** What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`. */
   scopeId?: string | undefined;
   /** Partition key */
   teamId: string;
-  type: UserEventPayloadCase424BudgetType;
+  type: UserEventPayloadCase532BudgetType;
   /** Date time when budget is updated last */
   updatedAt?: number | undefined;
   /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
   webhookId?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase424 {
+export interface UserEventPayloadCase532 {
   /** Represents a budget for tracking and notifying teams on their spending. */
-  budget: UserEventPayloadCase424Budget;
+  budget: UserEventPayloadCase532Budget;
   /** Stored for project budgets. Same value as `budget.scopeId`. */
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -8971,13 +10307,13 @@ export interface UserEventPayloadCase424 {
   scopeName?: string | undefined;
   webhookUrl?: string | undefined;
 }
-export type UserEventPayloadCase425BudgetNotifiedAtList = Array<number>;
-export type UserEventPayloadCase425BudgetPreviousSpendList = Array<number>;
+export type UserEventPayloadCase533BudgetNotifiedAtList = Array<number>;
+export type UserEventPayloadCase533BudgetPreviousSpendList = Array<number>;
 /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-export type UserEventPayloadCase425BudgetScope = "organization" | "product" | "project" | "team";
-export type UserEventPayloadCase425BudgetType = "fixed";
+export type UserEventPayloadCase533BudgetScope = "organization" | "product" | "project" | "team";
+export type UserEventPayloadCase533BudgetType = "fixed";
 /** Represents a budget for tracking and notifying teams on their spending. */
-export interface UserEventPayloadCase425Budget {
+export interface UserEventPayloadCase533Budget {
   /** Date time when budget is created */
   createdAt: number;
   /** Budget amount (USD / dollars) */
@@ -8986,39 +10322,39 @@ export interface UserEventPayloadCase425Budget {
   id: string;
   /** Is the budget currently active for a customer */
   isActive: boolean;
-  notifiedAt: UserEventPayloadCase425BudgetNotifiedAtList;
+  notifiedAt: UserEventPayloadCase533BudgetNotifiedAtList;
   /** Should all projects be paused if budget is exceeded */
   pauseProjects?: boolean | undefined;
-  previousSpend: UserEventPayloadCase425BudgetPreviousSpendList;
+  previousSpend: UserEventPayloadCase533BudgetPreviousSpendList;
   /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-  scope?: UserEventPayloadCase425BudgetScope | undefined;
-  /** What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`. */
+  scope?: UserEventPayloadCase533BudgetScope | undefined;
+  /** What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`. */
   scopeId?: string | undefined;
   /** Partition key */
   teamId: string;
-  type: UserEventPayloadCase425BudgetType;
+  type: UserEventPayloadCase533BudgetType;
   /** Date time when budget is updated last */
   updatedAt?: number | undefined;
   /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
   webhookId?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase425 {
+export interface UserEventPayloadCase533 {
   /** Represents a budget for tracking and notifying teams on their spending. */
-  budget: UserEventPayloadCase425Budget;
+  budget: UserEventPayloadCase533Budget;
   /** Stored for project budgets. Same value as `budget.scopeId`. */
   projectId?: string | undefined;
   projectName?: string | undefined;
   /** Stored when activity clients can't resolve the name, as for products. */
   scopeName?: string | undefined;
 }
-export type UserEventPayloadCase426BudgetNotifiedAtList = Array<number>;
-export type UserEventPayloadCase426BudgetPreviousSpendList = Array<number>;
+export type UserEventPayloadCase534BudgetNotifiedAtList = Array<number>;
+export type UserEventPayloadCase534BudgetPreviousSpendList = Array<number>;
 /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-export type UserEventPayloadCase426BudgetScope = "organization" | "product" | "project" | "team";
-export type UserEventPayloadCase426BudgetType = "fixed";
+export type UserEventPayloadCase534BudgetScope = "organization" | "product" | "project" | "team";
+export type UserEventPayloadCase534BudgetType = "fixed";
 /** Represents a budget for tracking and notifying teams on their spending. */
-export interface UserEventPayloadCase426Budget {
+export interface UserEventPayloadCase534Budget {
   /** Date time when budget is created */
   createdAt: number;
   /** Budget amount (USD / dollars) */
@@ -9027,33 +10363,33 @@ export interface UserEventPayloadCase426Budget {
   id: string;
   /** Is the budget currently active for a customer */
   isActive: boolean;
-  notifiedAt: UserEventPayloadCase426BudgetNotifiedAtList;
+  notifiedAt: UserEventPayloadCase534BudgetNotifiedAtList;
   /** Should all projects be paused if budget is exceeded */
   pauseProjects?: boolean | undefined;
-  previousSpend: UserEventPayloadCase426BudgetPreviousSpendList;
+  previousSpend: UserEventPayloadCase534BudgetPreviousSpendList;
   /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-  scope?: UserEventPayloadCase426BudgetScope | undefined;
-  /** What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`. */
+  scope?: UserEventPayloadCase534BudgetScope | undefined;
+  /** What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`. */
   scopeId?: string | undefined;
   /** Partition key */
   teamId: string;
-  type: UserEventPayloadCase426BudgetType;
+  type: UserEventPayloadCase534BudgetType;
   /** Date time when budget is updated last */
   updatedAt?: number | undefined;
   /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
   webhookId?: string | undefined;
 }
-export type UserEventPayloadCase426PrevBudgetNotifiedAtList = Array<number>;
-export type UserEventPayloadCase426PrevBudgetPreviousSpendList = Array<number>;
+export type UserEventPayloadCase534PrevBudgetNotifiedAtList = Array<number>;
+export type UserEventPayloadCase534PrevBudgetPreviousSpendList = Array<number>;
 /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-export type UserEventPayloadCase426PrevBudgetScope =
+export type UserEventPayloadCase534PrevBudgetScope =
   | "organization"
   | "product"
   | "project"
   | "team";
-export type UserEventPayloadCase426PrevBudgetType = "fixed";
+export type UserEventPayloadCase534PrevBudgetType = "fixed";
 /** Represents a budget for tracking and notifying teams on their spending. */
-export interface UserEventPayloadCase426PrevBudget {
+export interface UserEventPayloadCase534PrevBudget {
   /** Date time when budget is created */
   createdAt: number;
   /** Budget amount (USD / dollars) */
@@ -9062,28 +10398,28 @@ export interface UserEventPayloadCase426PrevBudget {
   id: string;
   /** Is the budget currently active for a customer */
   isActive: boolean;
-  notifiedAt: UserEventPayloadCase426PrevBudgetNotifiedAtList;
+  notifiedAt: UserEventPayloadCase534PrevBudgetNotifiedAtList;
   /** Should all projects be paused if budget is exceeded */
   pauseProjects?: boolean | undefined;
-  previousSpend: UserEventPayloadCase426PrevBudgetPreviousSpendList;
+  previousSpend: UserEventPayloadCase534PrevBudgetPreviousSpendList;
   /** Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team). */
-  scope?: UserEventPayloadCase426PrevBudgetScope | undefined;
-  /** What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`. */
+  scope?: UserEventPayloadCase534PrevBudgetScope | undefined;
+  /** What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`. */
   scopeId?: string | undefined;
   /** Partition key */
   teamId: string;
-  type: UserEventPayloadCase426PrevBudgetType;
+  type: UserEventPayloadCase534PrevBudgetType;
   /** Date time when budget is updated last */
   updatedAt?: number | undefined;
   /** Webhook id that corresponds to a webhook in Cosmos webhook collection */
   webhookId?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase426 {
+export interface UserEventPayloadCase534 {
   /** Represents a budget for tracking and notifying teams on their spending. */
-  budget: UserEventPayloadCase426Budget;
+  budget: UserEventPayloadCase534Budget;
   /** Represents a budget for tracking and notifying teams on their spending. */
-  prevBudget?: UserEventPayloadCase426PrevBudget | undefined;
+  prevBudget?: UserEventPayloadCase534PrevBudget | undefined;
   prevWebhookUrl?: string | undefined;
   /** Stored for project budgets. Same value as `budget.scopeId`. */
   projectId?: string | undefined;
@@ -9094,1370 +10430,141 @@ export interface UserEventPayloadCase426 {
   webhookUrl?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase427 {
+export interface UserEventPayloadCase535 {
   projectId?: string | undefined;
   projectName?: string | undefined;
   webhookUrl?: string | undefined;
 }
-export type UserEventPayloadCase428StoreType = "postgres" | "redis";
+export interface UserEventPayloadCase536RulesItem {
+  detectionKey?: string | undefined;
+  previousExpiresAt?: number | null | undefined;
+  ruleId: string;
+}
+export type UserEventPayloadCase536RulesList = Array<UserEventPayloadCase536RulesItem>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase428 {
-  storeType: UserEventPayloadCase428StoreType;
-}
-export type UserEventPayloadCase429StoreType =
-  | "blob"
-  | "edge-config"
-  | "integration"
-  | "postgres"
-  | "redis";
-export interface UserEventPayloadCase429Store {
-  id: string;
-  name?: string | undefined;
-  type: UserEventPayloadCase429StoreType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase429 {
-  store: UserEventPayloadCase429Store;
-}
-export type UserEventPayloadCase430StoreType =
-  | "blob"
-  | "edge-config"
-  | "integration"
-  | "postgres"
-  | "redis";
-export interface UserEventPayloadCase430Store {
-  id: string;
-  name?: string | undefined;
-  type: UserEventPayloadCase430StoreType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase430 {
-  store: UserEventPayloadCase430Store;
-  destinationTeamId: string;
-  destinationTeamName: string;
-}
-export type UserEventPayloadCase431StoreType =
-  | "blob"
-  | "edge-config"
-  | "integration"
-  | "postgres"
-  | "redis";
-export interface UserEventPayloadCase431Store {
-  id: string;
-  name?: string | undefined;
-  type: UserEventPayloadCase431StoreType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase431 {
-  store: UserEventPayloadCase431Store;
-  originTeamId: string;
-  originTeamName: string;
-}
-export type UserEventPayloadCase432Access = "private" | "public";
-export type UserEventPayloadCase432Type =
-  | "blob"
-  | "edge-config"
-  | "integration"
-  | "postgres"
-  | "redis";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase432 {
-  access?: UserEventPayloadCase432Access | undefined;
-  computeUnitsMax?: number | undefined;
-  computeUnitsMin?: number | undefined;
-  id: string;
-  name?: string | undefined;
-  suspendTimeoutSeconds?: number | undefined;
-  type: UserEventPayloadCase432Type;
-}
-export type UserEventPayloadCase433Store = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase433 {
-  ownerId?: string | undefined;
-  store: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase434Access = "private" | "public";
-export type UserEventPayloadCase434Type =
-  | "blob"
-  | "edge-config"
-  | "integration"
-  | "postgres"
-  | "redis";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase434 {
-  access?: UserEventPayloadCase434Access | undefined;
-  computeUnitsMax?: number | undefined;
-  computeUnitsMin?: number | undefined;
-  id: string;
-  name?: string | undefined;
-  suspendTimeoutSeconds?: number | undefined;
-  type: UserEventPayloadCase434Type;
-  locked: boolean;
-}
-export type UserEventPayloadCase435ActorType = "admin" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase435 {
-  actorId?: string | undefined;
-  actorType?: UserEventPayloadCase435ActorType | undefined;
-  caseNumber?: string | undefined;
-  client?: string | undefined;
-  reason?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase436 = UserEventPayloadCase45PrivateModel;
-export type UserEventPayloadCase437BillingConsent = "security-review-usage-billing-v1";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase437 {
-  billingConsent: UserEventPayloadCase437BillingConsent;
-  source: string;
-}
-export type UserEventPayloadCase438Action = "enable" | "update";
-export interface UserEventPayloadCase438CodeReviewSelection {
-  initial: boolean;
-  submitted: boolean;
-}
-export type UserEventPayloadCase438Endpoint = "/v1/vade/usage-billing";
-export interface UserEventPayloadCase438Next {
-  enabled: boolean;
-  maximumOverdraft: string | null;
-}
-export type UserEventPayloadCase438Previous = UserEventPayloadCase438Next;
-export type UserEventPayloadCase438RemovedTopupIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase438 {
-  action: UserEventPayloadCase438Action;
-  codeReviewEnabled: boolean;
-  codeReviewSelection?: UserEventPayloadCase438CodeReviewSelection | undefined;
-  cumulativeBalance: string;
-  endpoint: UserEventPayloadCase438Endpoint;
-  ledgerId: string;
-  next: UserEventPayloadCase438Next;
-  previous: UserEventPayloadCase438Next;
-  removedTopupIds: UserEventPayloadCase438RemovedTopupIdsList;
-  source: string;
-  topupCleanupCompleted: boolean;
-}
-export type UserEventPayloadCase439Action = "disable" | "enable" | "update";
-export type UserEventPayloadCase439CodeReviewSelection = UserEventPayloadCase438CodeReviewSelection;
-export type UserEventPayloadCase439Endpoint =
-  | "/v1/vade/code-review/configure"
-  | "/v1/vade/configure";
-/** Which repository visibilities get automatic reviews */
-export type UserEventPayloadCase439NextScope = "all" | "private" | "public" | "selected_repos";
-/** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
-export type UserEventPayloadCase439NextSelectedReposList = Array<string>;
-/** Automatic code review settings */
-export interface UserEventPayloadCase439Next {
-  /** Whether automatic code reviews are enabled */
-  enabled: boolean;
-  /** Whether to include draft pull requests in automatic reviews */
-  includeDrafts: boolean;
-  /** Which repository visibilities get automatic reviews */
-  scope: UserEventPayloadCase439NextScope;
-  /** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
-  selectedRepos?: UserEventPayloadCase439NextSelectedReposList | null | undefined;
-}
-/** Which repository visibilities get automatic reviews */
-export type UserEventPayloadCase439PreviousScope = "all" | "private" | "public" | "selected_repos";
-/** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
-export type UserEventPayloadCase439PreviousSelectedReposList = Array<string>;
-/** Automatic code review settings */
-export interface UserEventPayloadCase439Previous {
-  /** Whether automatic code reviews are enabled */
-  enabled: boolean;
-  /** Whether to include draft pull requests in automatic reviews */
-  includeDrafts: boolean;
-  /** Which repository visibilities get automatic reviews */
-  scope: UserEventPayloadCase439PreviousScope;
-  /** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
-  selectedRepos?: UserEventPayloadCase439PreviousSelectedReposList | null | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase439 {
-  action?: UserEventPayloadCase439Action | undefined;
-  codeReviewSelection?: UserEventPayloadCase438CodeReviewSelection | undefined;
-  endpoint?: UserEventPayloadCase439Endpoint | undefined;
-  /** Automatic code review settings */
-  next: UserEventPayloadCase439Next;
-  /** Automatic code review settings */
-  previous?: UserEventPayloadCase439Previous | undefined;
-  /** Caller-reported surface, not proof of a browser interaction or consent. */
-  source?: string | undefined;
-}
-export type UserEventPayloadCase440NextProjectIdsList = Array<string>;
-export type UserEventPayloadCase440NextProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase440NextRepositoryScope = "all" | "none" | "selected";
-/** Mirrors the `security-review` setting value in `@api/api-settings`. */
-export interface UserEventPayloadCase440Next {
-  enabled: boolean;
-  projectIds?: UserEventPayloadCase440NextProjectIdsList | undefined;
-  projectScope: UserEventPayloadCase440NextProjectScope;
-  repositoryScope?: UserEventPayloadCase440NextRepositoryScope | undefined;
-}
-export type UserEventPayloadCase440PreviousProjectIdsList = Array<string>;
-export type UserEventPayloadCase440PreviousProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase440PreviousRepositoryScope = "all" | "none" | "selected";
-/** Mirrors the `security-review` setting value in `@api/api-settings`. */
-export interface UserEventPayloadCase440Previous {
-  enabled: boolean;
-  projectIds?: UserEventPayloadCase440PreviousProjectIdsList | undefined;
-  projectScope: UserEventPayloadCase440PreviousProjectScope;
-  repositoryScope?: UserEventPayloadCase440PreviousRepositoryScope | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase440 {
-  /** Mirrors the `security-review` setting value in `@api/api-settings`. */
-  next: UserEventPayloadCase440Next;
-  /** Mirrors the `security-review` setting value in `@api/api-settings`. */
-  previous: UserEventPayloadCase440Previous;
-}
-export type UserEventPayloadCase441NextRepositoryScope = "all" | "none" | "selected";
-export interface UserEventPayloadCase441Next {
-  enabled: boolean;
-  repositoryScope?: UserEventPayloadCase441NextRepositoryScope | undefined;
-  attachScreenshots?: boolean | undefined;
-}
-export type UserEventPayloadCase441PreviousRepositoryScope = "all" | "none" | "selected";
-export interface UserEventPayloadCase441Previous {
-  enabled: boolean;
-  repositoryScope?: UserEventPayloadCase441PreviousRepositoryScope | undefined;
-  attachScreenshots?: boolean | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase441 {
-  next: UserEventPayloadCase441Next;
-  previous: UserEventPayloadCase441Previous;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase442 {
-  amount: string;
-  currency: string;
-  expiresAt: string;
-  trialCreditsIssuedAt: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase443 {
-  eventId: string;
+export interface UserEventPayloadCase536 {
+  actionId: string;
+  detectionId?: string | undefined;
+  expiresAt?: number | null | undefined;
+  groupId: string;
   occurredAt: number;
-  sessionId: string;
-  /** Currently emitted session kinds: chat, investigation. */
-  sessionKind: string;
-  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
-  surface: string;
-}
-/** Requested Vercel scopes that are not included in the baseline token. */
-export type UserEventPayloadCase444ElevatedScopesList = Array<string>;
-/** External GitHub scopes requested by the plan; these are not Vercel token scopes. */
-export type UserEventPayloadCase444GithubScopesList = Array<string>;
-/** Baseline plus elevated Vercel scopes used when minting scoped tokens. */
-export type UserEventPayloadCase444MergedScopesList = Array<string>;
-/** Scopes requested by the model-authored plan. */
-export type UserEventPayloadCase444RequestedScopesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase444 {
-  eventId: string;
-  occurredAt: number;
-  sessionId: string;
-  /** Currently emitted session kinds: chat, investigation. */
-  sessionKind: string;
-  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
-  surface: string;
-  elevatedScopeCount: number;
-  /** Requested Vercel scopes that are not included in the baseline token. */
-  elevatedScopes: UserEventPayloadCase444ElevatedScopesList;
-  githubScopeCount: number;
-  /** External GitHub scopes requested by the plan; these are not Vercel token scopes. */
-  githubScopes: UserEventPayloadCase444GithubScopesList;
-  mergedScopeCount: number;
-  /** Baseline plus elevated Vercel scopes used when minting scoped tokens. */
-  mergedScopes: UserEventPayloadCase444MergedScopesList;
-  planId: string;
-  requestedScopeCount: number;
-  /** Scopes requested by the model-authored plan. */
-  requestedScopes: UserEventPayloadCase444RequestedScopesList;
-}
-/** A repository's findings are in code no project runs. */
-export type UserEventPayloadCase445TargetKind = "project" | "repository";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase445 {
-  eventId: string;
-  occurredAt: number;
-  sessionId: string;
-  /** Currently emitted session kinds: chat, investigation. */
-  sessionKind: string;
-  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
-  surface: string;
-  branchRef: string | null;
-  commitSha?: string | null | undefined;
-  /** Null for a repository's findings and those of an undeployed commit. */
-  deploymentId: string | null;
-  /** Null for a repository's findings. */
-  environment: string | null;
-  findingId: string;
-  findingNumber: number;
-  pullRequestNumber?: number | null | undefined;
-  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
-  repository?: string | null | undefined;
-  severity: string;
-  targetId: string;
-  /** A repository's findings are in code no project runs. */
-  targetKind: UserEventPayloadCase445TargetKind;
-  targetName: string;
-  vulnerabilityClass: string;
-}
-/** A repository's findings are in code no project runs. */
-export type UserEventPayloadCase446TargetKind = "project" | "repository";
-export type UserEventPayloadCase446CloseReason = "accepted-risk" | "false-positive" | "resolved";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase446 {
-  eventId: string;
-  occurredAt: number;
-  sessionId: string;
-  /** Currently emitted session kinds: chat, investigation. */
-  sessionKind: string;
-  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
-  surface: string;
-  branchRef: string | null;
-  commitSha?: string | null | undefined;
-  /** Null for a repository's findings and those of an undeployed commit. */
-  deploymentId: string | null;
-  /** Null for a repository's findings. */
-  environment: string | null;
-  findingId: string;
-  findingNumber: number;
-  pullRequestNumber?: number | null | undefined;
-  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
-  repository?: string | null | undefined;
-  severity: string;
-  targetId: string;
-  /** A repository's findings are in code no project runs. */
-  targetKind: UserEventPayloadCase446TargetKind;
-  targetName: string;
-  vulnerabilityClass: string;
-  closeReason: UserEventPayloadCase446CloseReason;
-}
-/** A repository's findings are in code no project runs. */
-export type UserEventPayloadCase447TargetKind = "project" | "repository";
-export type UserEventPayloadCase447DismissalReason = "accepted-risk" | "false-positive";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase447 {
-  eventId: string;
-  occurredAt: number;
-  sessionId: string;
-  /** Currently emitted session kinds: chat, investigation. */
-  sessionKind: string;
-  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
-  surface: string;
-  branchRef: string | null;
-  commitSha?: string | null | undefined;
-  /** Null for a repository's findings and those of an undeployed commit. */
-  deploymentId: string | null;
-  /** Null for a repository's findings. */
-  environment: string | null;
-  findingId: string;
-  findingNumber: number;
-  pullRequestNumber?: number | null | undefined;
-  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
-  repository?: string | null | undefined;
-  severity: string;
-  targetId: string;
-  /** A repository's findings are in code no project runs. */
-  targetKind: UserEventPayloadCase447TargetKind;
-  targetName: string;
-  vulnerabilityClass: string;
-  dismissalReason: UserEventPayloadCase447DismissalReason;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase448 {
-  eventId: string;
-  occurredAt: number;
-  projectId: string | null;
-  projectName?: string | undefined;
-}
-export type UserEventPayloadCase449Next = "auto-approval" | "block" | "manual-approval";
-export type UserEventPayloadCase449Previous = "auto-approval" | "block" | "manual-approval";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase449 {
-  next: UserEventPayloadCase449Next | null;
-  previous: UserEventPayloadCase449Previous | null;
-  teamSlug?: string | undefined;
-}
-export type UserEventPayloadCase450ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase450 {
-  disabled?: boolean | undefined;
-  actorName?: string | undefined;
-  actorType?: UserEventPayloadCase450ActorType | undefined;
-}
-export type UserEventPayloadCase451Next = "basic" | "elastic" | "enhanced" | "standard" | "turbo";
-export type UserEventPayloadCase451Previous =
-  | "basic"
-  | "elastic"
-  | "enhanced"
-  | "standard"
-  | "turbo";
-export type UserEventPayloadCase451Reason =
-  | "basic-floor"
-  | "build-timeout-failure"
-  | "enospc-failure"
-  | "enterprise-floor"
-  | "high-peak-disk"
-  | "high-peak-memory"
-  | "long-build-duration"
-  | "oom-failure"
-  | "plan-change"
-  | "project-transfer"
-  | "short-build-duration"
-  | "sustained-high-cpu";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase451 {
-  isSystemInitiated?: boolean | undefined;
-  next?: UserEventPayloadCase451Next | undefined;
-  previous?: UserEventPayloadCase451Previous | undefined;
-  reason?: UserEventPayloadCase451Reason | undefined;
-}
-export type UserEventPayloadCase452ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase452 {
-  enrolled?: boolean | undefined;
-  actorName?: string | undefined;
-  actorType?: UserEventPayloadCase452ActorType | undefined;
-}
-export interface UserEventPayloadCase453ReasonsItem {
-  description: string;
-  slug: string;
-}
-export type UserEventPayloadCase453ReasonsList = Array<UserEventPayloadCase453ReasonsItem>;
-export type UserEventPayloadCase453RemovedUsersValueRole =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export interface UserEventPayloadCase453RemovedUsersValue {
-  confirmed: boolean;
-  confirmedAt?: number | undefined;
-  role: UserEventPayloadCase453RemovedUsersValueRole;
-}
-export type UserEventPayloadCase453RemovedUsersMap = {
-  [key: string]: UserEventPayloadCase453RemovedUsersValue | undefined;
-};
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase453 {
-  by: string;
-  byUid?: string | undefined;
-  reasons?: UserEventPayloadCase453ReasonsList | undefined;
-  removedMemberCount?: number | undefined;
-  removedUsers?: UserEventPayloadCase453RemovedUsersMap | undefined;
-  slug: string;
-  teamId: string;
-  timestamp?: number | undefined;
-}
-export type UserEventPayloadCase454Scope = "organization";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase454 {
-  enabled: boolean;
-  scope?: UserEventPayloadCase454Scope | undefined;
-}
-export type UserEventPayloadCase455NextDeploymentSourcesList = Array<unknown>;
-export type UserEventPayloadCase455NextGitSourcesList = Array<unknown>;
-export interface UserEventPayloadCase455Next {
-  deploymentSources?: UserEventPayloadCase455NextDeploymentSourcesList | null | undefined;
-  gitSources?: UserEventPayloadCase455NextGitSourcesList | null | undefined;
-}
-export type UserEventPayloadCase455PreviousDeploymentSourcesList = Array<unknown>;
-export type UserEventPayloadCase455PreviousGitSourcesList = Array<unknown>;
-export interface UserEventPayloadCase455Previous {
-  deploymentSources?: UserEventPayloadCase455PreviousDeploymentSourcesList | null | undefined;
-  gitSources?: UserEventPayloadCase455PreviousGitSourcesList | null | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase455 {
-  next: UserEventPayloadCase455Next | null;
-  previous: UserEventPayloadCase455Previous | null;
-}
-export type UserEventPayloadCase456Action = "reset" | "updated";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase456 {
-  action: UserEventPayloadCase456Action;
-  targetId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase457 {
-  domain?: string | undefined;
-  enabled: boolean;
-}
-export type UserEventPayloadCase458Environment = "preview" | "production";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase458 {
-  enabled: boolean | null;
-  environment: UserEventPayloadCase458Environment;
   projectId: string;
-  projectName: string;
+  rules?: UserEventPayloadCase536RulesList | undefined;
 }
-export type UserEventPayloadCase459Enabled =
-  | "default"
-  | "default-force"
-  | "off"
-  | "off-force"
-  | "on"
-  | "on-force";
-export type UserEventPayloadCase459Environment = "preview" | "production";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase459 {
-  enabled: UserEventPayloadCase459Enabled;
-  environment: UserEventPayloadCase459Environment;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase460 {
-  emailDomain?: string | null | undefined;
-}
-export type UserEventPayloadCase461InviteIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase461 {
-  deletedCount: number;
-  inviteIds: UserEventPayloadCase461InviteIdsList;
-}
-export type UserEventPayloadCase462EntitlementsList = Array<string>;
-export type UserEventPayloadCase462InvitedUser = UserEventPayloadCase187DeletedUser;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase462 {
-  directoryType?: string | undefined;
-  entitlements?: UserEventPayloadCase462EntitlementsList | undefined;
-  invitationRole?: string | undefined;
-  invitedEmail?: string | undefined;
-  invitedUid?: string | undefined;
-  invitedUser?: UserEventPayloadCase187DeletedUser | undefined;
-  origin?: string | undefined;
-  ssoType?: string | undefined;
-  teamSlug?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase463 {
-  bitbucketUsername?: string | null | undefined;
-  githubUsername?: string | null | undefined;
-  gitlabUsername?: string | null | undefined;
-  gitUsername?: string | undefined;
-  teamId?: string | undefined;
-  teamName: string;
-  updatedUid?: string | undefined;
-  username?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase464 {
-  bitbucketUsername?: string | null | undefined;
-  githubUsername?: string | null | undefined;
-  gitlabUsername?: string | null | undefined;
-  gitUsername?: string | null | undefined;
-  teamName: string;
-  username?: string | undefined;
-}
-export type UserEventPayloadCase465DeletedUser = UserEventPayloadCase187DeletedUser;
-export type UserEventPayloadCase465NewPlan = "enterprise" | "hobby" | "pro";
-export type UserEventPayloadCase465PreviousPlan = "enterprise" | "hobby" | "pro";
-export type UserEventPayloadCase465Role =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase465 {
-  /** Whether the removal was system-initiated rather than human-initiated. */
-  automated?: boolean | undefined;
-  bitbucketUsername?: string | null | undefined;
-  deletedUid?: string | undefined;
-  deletedUser?: UserEventPayloadCase187DeletedUser | undefined;
-  directoryType?: string | undefined;
-  githubUsername?: string | null | undefined;
-  gitlabUsername?: string | null | undefined;
-  newPlan?: UserEventPayloadCase465NewPlan | undefined;
-  previousPlan?: UserEventPayloadCase465PreviousPlan | undefined;
-  /** Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`). */
-  reason?: string | undefined;
-  role?: UserEventPayloadCase465Role | undefined;
-}
-export type UserEventPayloadCase466User = UserEventPayloadCase212NewOwner;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase466 {
-  entitlement: string;
-  user: UserEventPayloadCase212NewOwner;
-}
-export type UserEventPayloadCase467User = UserEventPayloadCase212NewOwner;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase467 {
-  entitlement: string;
-  previousCanceledAt?: string | undefined;
-  user: UserEventPayloadCase212NewOwner;
-}
-export type UserEventPayloadCase468EntitlementsList = Array<string>;
-export interface UserEventPayloadCase468InvitedBy {
-  email: string;
-  name?: string | undefined;
-  userId?: string | undefined;
-}
-export type UserEventPayloadCase468TeamPermissionsList = Array<string>;
-export type UserEventPayloadCase468TeamRolesList = Array<string>;
-export type UserEventPayloadCase468UpdatedUser = UserEventPayloadCase187DeletedUser;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase468 {
-  entitlements?: UserEventPayloadCase468EntitlementsList | undefined;
-  invitedBy?: UserEventPayloadCase468InvitedBy | undefined;
-  origin?: string | undefined;
-  role?: string | undefined;
-  teamPermissions?: UserEventPayloadCase468TeamPermissionsList | undefined;
-  teamRoles?: UserEventPayloadCase468TeamRolesList | undefined;
-  teamSlug?: string | undefined;
-  uid?: string | undefined;
-  updatedUid?: string | undefined;
-  updatedUser?: UserEventPayloadCase187DeletedUser | undefined;
-}
-export type UserEventPayloadCase469Source =
-  | "account-update"
-  | "bitbucket"
-  | "dsync"
-  | "feedback"
-  | "github"
-  | "gitlab"
-  | "import"
-  | "link"
-  | "mail"
-  | "nsnb-auto-approve"
-  | "nsnb-hobby-upgrade"
-  | "nsnb-invite"
-  | "nsnb-redeploy"
-  | "nsnb-redeploy-attribution-card"
-  | "nsnb-request-access"
-  | "nsnb-viewer-upgrade"
-  | "org-admin-sync"
-  | "organization-teams"
-  | "saml"
-  | "teams";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase469 {
-  bitbucketUsername?: string | undefined;
-  githubUsername?: string | undefined;
-  gitlabUsername?: string | undefined;
-  gitUsername?: string | undefined;
-  requestedTeamName: string;
-  requestedTeamSlug?: string | undefined;
-  requestedUserName?: string | undefined;
-  source?: UserEventPayloadCase469Source | undefined;
-}
-export type UserEventPayloadCase470PreviousTeamPermissionsItem =
-  | "AiGatewayBudgetManager"
-  | "AiGatewayCredits"
-  | "AiGatewaySettings"
-  | "AiGatewayTranscriptsManager"
-  | "AiGatewayTranscriptsViewer"
-  | "AiGatewayUser"
-  | "ConnectorManager"
-  | "CreateProject"
-  | "EnvVariableManager"
-  | "EnvironmentManager"
-  | "FullProductionDeployment"
-  | "IntegrationManager"
-  | "OrgAdmin"
-  | "OrgViewer"
-  | "UsageViewer"
-  | "V0Builder"
-  | "V0Chatter"
-  | "V0Viewer"
-  | "WorkflowDecryptor";
-export type UserEventPayloadCase470PreviousTeamPermissionsList =
-  Array<UserEventPayloadCase470PreviousTeamPermissionsItem>;
-export type UserEventPayloadCase470PreviousTeamRolesItem =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase470PreviousTeamRolesList =
-  Array<UserEventPayloadCase470PreviousTeamRolesItem>;
-export type UserEventPayloadCase470TeamPermissionsItem =
-  | "AiGatewayBudgetManager"
-  | "AiGatewayCredits"
-  | "AiGatewaySettings"
-  | "AiGatewayTranscriptsManager"
-  | "AiGatewayTranscriptsViewer"
-  | "AiGatewayUser"
-  | "ConnectorManager"
-  | "CreateProject"
-  | "EnvVariableManager"
-  | "EnvironmentManager"
-  | "FullProductionDeployment"
-  | "IntegrationManager"
-  | "OrgAdmin"
-  | "OrgViewer"
-  | "UsageViewer"
-  | "V0Builder"
-  | "V0Chatter"
-  | "V0Viewer"
-  | "WorkflowDecryptor";
-export type UserEventPayloadCase470TeamPermissionsList =
-  Array<UserEventPayloadCase470TeamPermissionsItem>;
-export type UserEventPayloadCase470TeamRolesItem =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase470TeamRolesList = Array<UserEventPayloadCase470TeamRolesItem>;
-export type UserEventPayloadCase470UpdatedUser = UserEventPayloadCase187DeletedUser;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase470 {
-  directoryType?: string | undefined;
-  origin?: string | undefined;
-  previousRole: string;
-  previousTeamPermissions?: UserEventPayloadCase470PreviousTeamPermissionsList | undefined;
-  previousTeamRoles?: UserEventPayloadCase470PreviousTeamRolesList | undefined;
-  role?: string | undefined;
-  ssoType?: string | undefined;
-  teamPermissions?: UserEventPayloadCase470TeamPermissionsList | undefined;
-  teamRoles?: UserEventPayloadCase470TeamRolesList | undefined;
-  teamSlug?: string | undefined;
-  updatedUid?: string | undefined;
-  updatedUser?: UserEventPayloadCase187DeletedUser | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase471 {
-  authorized: boolean;
-  email?: string | undefined;
-  reason?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase472 {
-  enforced: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase473 {
-  expiresAt: string;
-  maxUses: number;
-  name?: string | undefined;
-  publicId: string;
-  role: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase474 {
-  name?: string | undefined;
-  publicId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase475 {
-  nextConcurrentBuilds: number;
-  previousConcurrentBuilds: number;
-}
-export type UserEventPayloadCase476Plan = "enterprise" | "hobby" | "pro";
-export interface UserEventPayloadCase476Trial {
-  end: number;
-  start: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase476 {
-  plan: UserEventPayloadCase476Plan;
-  trial?: UserEventPayloadCase476Trial | null | undefined;
-}
-export type UserEventPayloadCase477Plan = "enterprise" | "hobby" | "pro";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase477 {
-  convertedFromTrial: boolean;
-  invoiceId: string;
-  plan: UserEventPayloadCase477Plan;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase478 {
-  inviteCode?: string | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase479 {
-  name?: string | undefined;
-}
-export type UserEventPayloadCase480ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase480 {
-  name?: string | undefined;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase480ActorType;
-}
-export type UserEventPayloadCase481Decision = "keep_on" | "turn_off";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase481 {
-  decision: UserEventPayloadCase481Decision;
-  version: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase482 {
-  acceptanceId: string;
-  termsVersion: string;
-}
-export type UserEventPayloadCase483Consent = "granted" | "refused";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase483 {
-  consent: UserEventPayloadCase483Consent;
-}
-/** Represents configuration for remote caching */
-export type UserEventPayloadCase484RemoteCaching = AuthUserRemoteCaching;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase484 {
-  /** Represents configuration for remote caching */
-  remoteCaching?: AuthUserRemoteCaching | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase485 {
-  deletedCount: number;
-}
-export type UserEventPayloadCase486Enabled = "default" | "off" | "on";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase486 {
-  enabled: UserEventPayloadCase486Enabled;
-}
-export type UserEventPayloadCase487Scope = "dashboard" | "log-drains";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase487 {
-  enabled: boolean;
-  scope: UserEventPayloadCase487Scope;
-}
-export interface UserEventPayloadCase488NextValueCase0 {
-  accessGroupId: string;
-}
-export type UserEventPayloadCase488NextValueCase1TeamPermissionsItem =
-  | "AiGatewayBudgetManager"
-  | "AiGatewayCredits"
-  | "AiGatewaySettings"
-  | "AiGatewayTranscriptsManager"
-  | "AiGatewayTranscriptsViewer"
-  | "AiGatewayUser"
-  | "ConnectorManager"
-  | "CreateProject"
-  | "EnvVariableManager"
-  | "EnvironmentManager"
-  | "FullProductionDeployment"
-  | "IntegrationManager"
-  | "OrgAdmin"
-  | "OrgViewer"
-  | "UsageViewer"
-  | "V0Builder"
-  | "V0Chatter"
-  | "V0Viewer"
-  | "WorkflowDecryptor";
-export type UserEventPayloadCase488NextValueCase1TeamPermissionsList =
-  Array<UserEventPayloadCase488NextValueCase1TeamPermissionsItem>;
-export type UserEventPayloadCase488NextValueCase1TeamRolesItem =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase488NextValueCase1TeamRolesList =
-  Array<UserEventPayloadCase488NextValueCase1TeamRolesItem>;
-export interface UserEventPayloadCase488NextValueCase1 {
-  teamPermissions?: UserEventPayloadCase488NextValueCase1TeamPermissionsList | undefined;
-  teamRoles: UserEventPayloadCase488NextValueCase1TeamRolesList;
-}
-export type UserEventPayloadCase488NextValueCase2 =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase488NextValue =
-  | UserEventPayloadCase488NextValueCase0
-  | UserEventPayloadCase488NextValueCase1
-  | UserEventPayloadCase488NextValueCase2;
-export type UserEventPayloadCase488NextMap = {
-  [key: string]: UserEventPayloadCase488NextValue | undefined;
-};
-export type UserEventPayloadCase488PreviousValueCase0 = UserEventPayloadCase488NextValueCase0;
-export type UserEventPayloadCase488PreviousValueCase1TeamPermissionsItem =
-  | "AiGatewayBudgetManager"
-  | "AiGatewayCredits"
-  | "AiGatewaySettings"
-  | "AiGatewayTranscriptsManager"
-  | "AiGatewayTranscriptsViewer"
-  | "AiGatewayUser"
-  | "ConnectorManager"
-  | "CreateProject"
-  | "EnvVariableManager"
-  | "EnvironmentManager"
-  | "FullProductionDeployment"
-  | "IntegrationManager"
-  | "OrgAdmin"
-  | "OrgViewer"
-  | "UsageViewer"
-  | "V0Builder"
-  | "V0Chatter"
-  | "V0Viewer"
-  | "WorkflowDecryptor";
-export type UserEventPayloadCase488PreviousValueCase1TeamPermissionsList =
-  Array<UserEventPayloadCase488PreviousValueCase1TeamPermissionsItem>;
-export type UserEventPayloadCase488PreviousValueCase1TeamRolesItem =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase488PreviousValueCase1TeamRolesList =
-  Array<UserEventPayloadCase488PreviousValueCase1TeamRolesItem>;
-export interface UserEventPayloadCase488PreviousValueCase1 {
-  teamPermissions?: UserEventPayloadCase488PreviousValueCase1TeamPermissionsList | undefined;
-  teamRoles: UserEventPayloadCase488PreviousValueCase1TeamRolesList;
-}
-export type UserEventPayloadCase488PreviousValueCase2 =
-  | "BILLING"
-  | "CONTRIBUTOR"
-  | "DEVELOPER"
-  | "MEMBER"
-  | "OWNER"
-  | "SECURITY"
-  | "VIEWER"
-  | "VIEWER_FOR_PLUS";
-export type UserEventPayloadCase488PreviousValue =
-  | UserEventPayloadCase488NextValueCase0
-  | UserEventPayloadCase488PreviousValueCase1
-  | UserEventPayloadCase488PreviousValueCase2;
-export type UserEventPayloadCase488PreviousMap = {
-  [key: string]: UserEventPayloadCase488PreviousValue | undefined;
-};
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase488 {
-  next?: UserEventPayloadCase488NextMap | undefined;
-  previous?: UserEventPayloadCase488PreviousMap | undefined;
-}
-export type UserEventPayloadCase489IpsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase489 {
-  domain: string;
-  ips: UserEventPayloadCase489IpsList;
-}
-export type UserEventPayloadCase490TokenTypesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase490 {
-  tokenTypes: UserEventPayloadCase490TokenTypesList;
-}
-export type UserEventPayloadCase491FiltersProjectIdsList = Array<string>;
-export type UserEventPayloadCase491FiltersTypesList = Array<string>;
-export interface UserEventPayloadCase491Filters {
-  alertGroupId?: string | undefined;
-  projectIds?: UserEventPayloadCase491FiltersProjectIdsList | undefined;
-  types?: UserEventPayloadCase491FiltersTypesList | undefined;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase491 {
-  exportId: string;
-  filters?: UserEventPayloadCase491Filters | undefined;
-  format: string;
-  from: number;
-  to: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase492 {
-  fileId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase493 {
-  slug?: string | undefined;
-}
-export type UserEventPayloadCase494ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase494 {
-  slug?: string | undefined;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase494ActorType;
-}
-export type UserEventPayloadCase495SamplingItemEnv = "preview" | "production";
-export type UserEventPayloadCase495SamplingItemType = "head_sampling";
-export interface UserEventPayloadCase495SamplingItem {
-  env?: UserEventPayloadCase495SamplingItemEnv | undefined;
-  rate: number;
-  requestPath?: string | undefined;
-  type: UserEventPayloadCase495SamplingItemType;
-}
-export type UserEventPayloadCase495SamplingList = Array<UserEventPayloadCase495SamplingItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase495 {
-  projectId: string;
-  projectName: string;
-  sampling?: UserEventPayloadCase495SamplingList | undefined;
-}
-export type UserEventPayloadCase496Reason = "limits-exceeded";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase496 {
-  reason: UserEventPayloadCase496Reason;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase497 {
-  organizationId: string;
-}
-export type UserEventPayloadCase498TeamIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase498 {
-  organizationId: string;
-  teamIds: UserEventPayloadCase498TeamIdsList;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase499 {
-  teamName?: string | undefined;
-}
-export type UserEventPayloadCase500ActorType = "admin" | "user";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase500 {
-  actorId?: string | undefined;
-  /** Human-readable admin who performed the removal. */
-  actorName?: string | undefined;
-  actorType?: UserEventPayloadCase500ActorType | undefined;
-  reason?: string | undefined;
-  recoveryCodes: number;
-  totp: boolean;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase501 {
-  deletedAt?: number | null | undefined;
-  username: string;
-}
-export type UserEventPayloadCase502ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase502 {
-  deletedAt?: number | null | undefined;
-  username: string;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase502ActorType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase503 {
-  username: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase504 {
-  teamName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase505 {
-  teamId: string;
-  teamName: string;
-}
-export type UserEventPayloadCase506ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase506 {
-  actorId: string;
-  actorType: UserEventPayloadCase506ActorType;
-  reason?: string | undefined;
-}
-export type UserEventPayloadCase507ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase507 {
-  actorId: string;
-  actorType: UserEventPayloadCase507ActorType;
-}
-export type UserEventPayloadCase508ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase508 {
-  actorId: string;
-  actorType: UserEventPayloadCase508ActorType;
-  enabled: boolean;
-}
-export type UserEventPayloadCase509ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase509 {
-  actorId: string;
-  actorType: UserEventPayloadCase509ActorType;
-  autoBlockPrevented: boolean;
-  preventUntil?: number | undefined;
-  reason?: string | undefined;
-}
-export type UserEventPayloadCase510Scope = "default" | "organization" | "team";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase510 {
-  scope: UserEventPayloadCase510Scope;
-  scopeId?: string | undefined;
-}
-export type UserEventPayloadCase511Method = "email-otp" | "recovery-code" | "totp" | "webauthn";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase511 {
-  flowId?: string | undefined;
-  loginSessionId?: string | undefined;
-  method: UserEventPayloadCase511Method;
-  reason: string;
-}
-export type UserEventPayloadCase512AllowedMethodsItem = "recovery-code" | "totp" | "webauthn";
-export type UserEventPayloadCase512AllowedMethodsList =
-  Array<UserEventPayloadCase512AllowedMethodsItem>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase512 {
-  allowedMethods: UserEventPayloadCase512AllowedMethodsList;
-  firstFactor: string;
-  flowId: string;
-  loginSessionId?: string | undefined;
-}
-export type UserEventPayloadCase513Action =
-  | "add-passkey"
-  | "add-totp"
-  | "admin-remove"
-  | "disable"
-  | "enable"
-  | "regenerate-recovery-codes"
-  | "remove-passkey";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase513 {
-  action: UserEventPayloadCase513Action;
-  reason: string;
-}
-export type UserEventPayloadCase514Method =
-  | "passkey"
-  | "self_serve_recovery"
-  | "totp"
-  | "user_disabled";
-export interface UserEventPayloadCase514Next {
-  enabled: boolean;
-  totpVerified: boolean;
-}
-export type UserEventPayloadCase514Previous = UserEventPayloadCase514Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase514 {
-  method?: UserEventPayloadCase514Method | undefined;
-  next: UserEventPayloadCase514Next;
-  previous: UserEventPayloadCase514Next;
-}
-/** Absent on events predating the field; those were all logins. */
-export type UserEventPayloadCase515Context = "login" | "sudo";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase515 {
-  /** Absent on events predating the field; those were all logins. */
-  context?: UserEventPayloadCase515Context | undefined;
-  remaining: number;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase516 {
-  mfaEnabled: boolean;
-}
-export type UserEventPayloadCase517Mfa = UserEventPayloadCase514Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase517 {
-  mfa: UserEventPayloadCase514Next;
-}
-/** The payload of the event, if requested. */
-export type UserEventPayloadCase518 = UserEventPayloadCase514Next;
-export type UserEventPayloadCase519Next = UserEventPayloadCase514Next;
-export type UserEventPayloadCase519Previous = UserEventPayloadCase514Next;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase519 {
-  next: UserEventPayloadCase514Next;
-  previous: UserEventPayloadCase514Next;
-}
-export type UserEventPayloadCase520DecisionBasis = "gmail" | "none" | "workspace-mx";
-export type UserEventPayloadCase520DecisionMxOutcome =
-  | "google"
-  | "lookup-error"
-  | "non-google"
-  | "not-checked";
-export interface UserEventPayloadCase520Decision {
-  authoritative: boolean;
-  basis: UserEventPayloadCase520DecisionBasis;
-  emailDomain: string;
-  emailVerified: boolean;
-  hostedDomainMatch: boolean;
-  mxOutcome: UserEventPayloadCase520DecisionMxOutcome;
-}
-export type UserEventPayloadCase520Outcome = "account-matched" | "linking-required";
-export type UserEventPayloadCase520Provider = "google";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase520 {
-  decision: UserEventPayloadCase520Decision;
-  outcome: UserEventPayloadCase520Outcome;
-  provider: UserEventPayloadCase520Provider;
-  providerSubjectId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase521 {
-  email: string;
-  prevEmail: string;
-}
-export type UserEventPayloadCase522ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase522 {
-  email: string;
-  prevEmail: string;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase522ActorType;
-}
-export type UserEventPayloadCase523ActorType = "admin";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase523 {
-  username: string;
-  /** Okta user id. */
-  actorId: string;
-  actorName?: string | undefined;
-  actorType: UserEventPayloadCase523ActorType;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase524 {
-  projectId: string;
-  projectName: string;
-  repositoryName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase525 {
-  digest: string;
-  projectId: string;
-  projectName: string;
-  reference: string;
-  repositoryName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase526 {
-  projectId: string;
-  projectName: string;
-  reference: string;
-  repositoryName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase527 {
-  projectId: string;
-  projectName: string;
-  repositoryName: string;
-  sharedWithTeamId: string;
-  sharedWithTeamSlug: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase528 {
-  projectId: string;
-  projectName: string;
-  repositoryName: string;
-  sharedWithTeamId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase529 {
-  projectId: string;
-  projectName: string;
-  public: boolean;
-  repositoryName: string;
-}
-export type UserEventPayloadCase530RemovedTeamIdsList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase530 {
-  projectId: string;
-  projectName: string;
-  removedTeamIds: UserEventPayloadCase530RemovedTeamIdsList;
-  repositoryName: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase531 {
+export interface UserEventPayloadCase537 {
   ruleName: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase532 {
+export interface UserEventPayloadCase538 {
   nextProjectCount: number | null;
   previousProjectCount: number | null;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase533 {
+export interface UserEventPayloadCase539 {
   customAlertTitle: string;
 }
-export interface UserEventPayloadCase534DetectionsItem {
+export interface UserEventPayloadCase540DetectionsItem {
   alertId: string;
   startedAt: number;
   title: string;
 }
-export type UserEventPayloadCase534DetectionsList = Array<UserEventPayloadCase534DetectionsItem>;
+export type UserEventPayloadCase540DetectionsList = Array<UserEventPayloadCase540DetectionsItem>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase534 {
+export interface UserEventPayloadCase540 {
   alertType: string;
   groupId: string;
   projectId: string;
   severity?: string | undefined;
   detectionCount: number;
-  detections: UserEventPayloadCase534DetectionsList;
+  detections: UserEventPayloadCase540DetectionsList;
 }
-export interface UserEventPayloadCase535DestinationsSlackItem {
+export interface UserEventPayloadCase541DestinationsEmailRecipientsItemCase0 {
+  maskedEmail?: string | undefined;
+  userId: string;
+}
+export interface UserEventPayloadCase541DestinationsEmailRecipientsItemCase1 {
+  maskedEmail: string;
+  userId?: string | undefined;
+}
+export type UserEventPayloadCase541DestinationsEmailRecipientsItem =
+  | UserEventPayloadCase541DestinationsEmailRecipientsItemCase0
+  | UserEventPayloadCase541DestinationsEmailRecipientsItemCase1;
+export type UserEventPayloadCase541DestinationsEmailRecipientsList =
+  Array<UserEventPayloadCase541DestinationsEmailRecipientsItem>;
+export interface UserEventPayloadCase541DestinationsSlackItem {
   channelId: string;
   configurationId?: string | undefined;
   slackWorkspaceId: string;
 }
-export type UserEventPayloadCase535DestinationsSlackList =
-  Array<UserEventPayloadCase535DestinationsSlackItem>;
-export type UserEventPayloadCase535DestinationsUnavailableItem = "slack" | "webhooks";
-export type UserEventPayloadCase535DestinationsUnavailableList =
-  Array<UserEventPayloadCase535DestinationsUnavailableItem>;
-export interface UserEventPayloadCase535DestinationsWebhooksItem {
+export type UserEventPayloadCase541DestinationsSlackList =
+  Array<UserEventPayloadCase541DestinationsSlackItem>;
+export type UserEventPayloadCase541DestinationsUnavailableItem = "slack" | "webhooks";
+export type UserEventPayloadCase541DestinationsUnavailableList =
+  Array<UserEventPayloadCase541DestinationsUnavailableItem>;
+export interface UserEventPayloadCase541DestinationsWebhooksItem {
   integration?: string | undefined;
   webhookId: string;
 }
-export type UserEventPayloadCase535DestinationsWebhooksList =
-  Array<UserEventPayloadCase535DestinationsWebhooksItem>;
-export interface UserEventPayloadCase535Destinations {
+export type UserEventPayloadCase541DestinationsWebhooksList =
+  Array<UserEventPayloadCase541DestinationsWebhooksItem>;
+export interface UserEventPayloadCase541Destinations {
   email?: boolean | undefined;
+  emailRecipients?: UserEventPayloadCase541DestinationsEmailRecipientsList | undefined;
   inApp?: boolean | undefined;
   push?: boolean | undefined;
-  slack?: UserEventPayloadCase535DestinationsSlackList | undefined;
-  unavailable?: UserEventPayloadCase535DestinationsUnavailableList | undefined;
-  webhooks?: UserEventPayloadCase535DestinationsWebhooksList | undefined;
+  slack?: UserEventPayloadCase541DestinationsSlackList | undefined;
+  unavailable?: UserEventPayloadCase541DestinationsUnavailableList | undefined;
+  webhooks?: UserEventPayloadCase541DestinationsWebhooksList | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase535 {
+export interface UserEventPayloadCase541 {
   alertType: string;
   groupId: string;
   projectId: string;
   severity?: string | undefined;
-  destinations: UserEventPayloadCase535Destinations;
+  destinations: UserEventPayloadCase541Destinations;
 }
-export type UserEventPayloadCase536DestinationsSlackItem =
-  UserEventPayloadCase535DestinationsSlackItem;
-export type UserEventPayloadCase536DestinationsSlackList =
-  Array<UserEventPayloadCase535DestinationsSlackItem>;
-export type UserEventPayloadCase536DestinationsUnavailableItem = "slack" | "webhooks";
-export type UserEventPayloadCase536DestinationsUnavailableList =
-  Array<UserEventPayloadCase536DestinationsUnavailableItem>;
-export type UserEventPayloadCase536DestinationsWebhooksItem =
-  UserEventPayloadCase535DestinationsWebhooksItem;
-export type UserEventPayloadCase536DestinationsWebhooksList =
-  Array<UserEventPayloadCase535DestinationsWebhooksItem>;
-export interface UserEventPayloadCase536Destinations {
+export type UserEventPayloadCase542DestinationsEmailRecipientsItemCase0 =
+  UserEventPayloadCase541DestinationsEmailRecipientsItemCase0;
+export type UserEventPayloadCase542DestinationsEmailRecipientsItemCase1 =
+  UserEventPayloadCase541DestinationsEmailRecipientsItemCase1;
+export type UserEventPayloadCase542DestinationsEmailRecipientsItem =
+  | UserEventPayloadCase541DestinationsEmailRecipientsItemCase0
+  | UserEventPayloadCase541DestinationsEmailRecipientsItemCase1;
+export type UserEventPayloadCase542DestinationsEmailRecipientsList =
+  Array<UserEventPayloadCase542DestinationsEmailRecipientsItem>;
+export type UserEventPayloadCase542DestinationsSlackItem =
+  UserEventPayloadCase541DestinationsSlackItem;
+export type UserEventPayloadCase542DestinationsSlackList =
+  Array<UserEventPayloadCase541DestinationsSlackItem>;
+export type UserEventPayloadCase542DestinationsUnavailableItem = "slack" | "webhooks";
+export type UserEventPayloadCase542DestinationsUnavailableList =
+  Array<UserEventPayloadCase542DestinationsUnavailableItem>;
+export type UserEventPayloadCase542DestinationsWebhooksItem =
+  UserEventPayloadCase541DestinationsWebhooksItem;
+export type UserEventPayloadCase542DestinationsWebhooksList =
+  Array<UserEventPayloadCase541DestinationsWebhooksItem>;
+export interface UserEventPayloadCase542Destinations {
   email?: boolean | undefined;
+  emailRecipients?: UserEventPayloadCase542DestinationsEmailRecipientsList | undefined;
   inApp?: boolean | undefined;
   push?: boolean | undefined;
-  slack?: UserEventPayloadCase536DestinationsSlackList | undefined;
-  unavailable?: UserEventPayloadCase536DestinationsUnavailableList | undefined;
-  webhooks?: UserEventPayloadCase536DestinationsWebhooksList | undefined;
+  slack?: UserEventPayloadCase542DestinationsSlackList | undefined;
+  unavailable?: UserEventPayloadCase542DestinationsUnavailableList | undefined;
+  webhooks?: UserEventPayloadCase542DestinationsWebhooksList | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase536 {
+export interface UserEventPayloadCase542 {
   alertType: string;
   groupId: string;
   projectId: string;
   severity?: string | undefined;
-  destinations: UserEventPayloadCase536Destinations;
+  destinations: UserEventPayloadCase542Destinations;
   title?: string | undefined;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase537 {
+export interface UserEventPayloadCase543 {
   alertType: string;
   groupId: string;
   projectId: string;
@@ -10468,100 +10575,22 @@ export interface UserEventPayloadCase537 {
   title: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase538 {
-  enabled: boolean;
-  organizationId?: string | undefined;
-  repository?: string | undefined;
-  repositoryId: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase539 {
-  ciEnabled: boolean;
-  organizationId: string;
-  repository: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase540 {
-  commitSha: string;
-  invocationId: string;
-  organizationId: string;
-  pullRequestNumber: number;
-  repository: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase541 {
-  analysisId: string;
-  commitSha: string;
-  organizationId: string;
-  repository: string;
-}
-export type UserEventPayloadCase542VulnerabilitiesList = Array<string>;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase542 {
-  protectedProjectCount: number;
-  protectionEnabled: boolean;
-  vulnerabilities: UserEventPayloadCase542VulnerabilitiesList;
-}
-export type UserEventPayloadCase543Configuration = UserEventPayloadCase62Project;
-export interface UserEventPayloadCase543Peering {
-  accountId: string;
-  id: string;
-  region: string;
-  vpcId: string;
-}
-export type UserEventPayloadCase543Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase543 {
-  configuration: UserEventPayloadCase62Project;
-  peering: UserEventPayloadCase543Peering;
-  team: UserEventPayloadCase29AccessPolicy;
-}
-export type UserEventPayloadCase544Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase544Peering = UserEventPayloadCase62Project;
-export type UserEventPayloadCase544Team = UserEventPayloadCase29AccessPolicy;
-/** The payload of the event, if requested. */
 export interface UserEventPayloadCase544 {
-  configuration: UserEventPayloadCase62Project;
-  peering: UserEventPayloadCase62Project;
-  team: UserEventPayloadCase29AccessPolicy;
+  driveName: string;
+  projectId: string;
+  projectName: string;
+  region: string;
 }
-export type UserEventPayloadCase545Configuration = UserEventPayloadCase62Project;
-export type UserEventPayloadCase545Peering = UserEventPayloadCase62Project;
-export type UserEventPayloadCase545Team = UserEventPayloadCase29AccessPolicy;
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase545 {
-  configuration: UserEventPayloadCase62Project;
-  newName?: string | undefined;
-  peering: UserEventPayloadCase62Project;
-  team: UserEventPayloadCase29AccessPolicy;
+  driveName: string;
+  projectId: string;
+  projectName: string;
+  region: string;
+  snapshotId: string;
+  snapshotName: string;
 }
-export type UserEventPayloadCase546Cadence = "monthly" | "weekly";
-export type UserEventPayloadCase546ProjectIdsList = Array<string>;
-export type UserEventPayloadCase546Scope = "all" | "selected";
-export type UserEventPayloadCase546Team = UserEventPayloadCase62Project;
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase546 {
-  cadence: UserEventPayloadCase546Cadence;
-  projectIds: UserEventPayloadCase546ProjectIdsList;
-  scope?: UserEventPayloadCase546Scope | undefined;
-  team: UserEventPayloadCase62Project;
-}
-export type UserEventPayloadCase547Tier = "plus" | "pro";
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase547 {
-  tier: UserEventPayloadCase547Tier;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase548 {
-  id: string;
-  url: string;
-}
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase549 {
-  chatId: string;
-  chatTitle?: string | undefined;
-}
-export interface UserEventPayloadCase550EventsItem {
+export interface UserEventPayloadCase546EventsItem {
   cacheCreationInputTokens: number;
   cacheReadInputTokens: number;
   eventId: string;
@@ -10571,11 +10600,11 @@ export interface UserEventPayloadCase550EventsItem {
   timestamp: string;
   totalTokens: number;
 }
-export type UserEventPayloadCase550EventsList = Array<UserEventPayloadCase550EventsItem>;
+export type UserEventPayloadCase546EventsList = Array<UserEventPayloadCase546EventsItem>;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase550 {
+export interface UserEventPayloadCase546 {
   chatId: string;
-  events: UserEventPayloadCase550EventsList;
+  events: UserEventPayloadCase546EventsList;
   inputTokens: number;
   messageId: string;
   model: string;
@@ -10584,114 +10613,370 @@ export interface UserEventPayloadCase550 {
   useCase: string;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase551 {
+export interface UserEventPayloadCase547 {
+  chatId: string;
+  chatTitle?: string | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase548 {
   chatId: string;
   chatTitle?: string | undefined;
   messageId: string;
 }
-export type UserEventPayloadCase552NextCase0Access = "default" | "none" | "unlimited";
-export interface UserEventPayloadCase552NextCase0 {
-  access: UserEventPayloadCase552NextCase0Access;
+export type UserEventPayloadCase549NextCase0Access = "default" | "none" | "unlimited";
+export interface UserEventPayloadCase549NextCase0 {
+  access: UserEventPayloadCase549NextCase0Access;
 }
-export type UserEventPayloadCase552NextCase1Access = "limited";
-export interface UserEventPayloadCase552NextCase1 {
-  access: UserEventPayloadCase552NextCase1Access;
+export type UserEventPayloadCase549NextCase1Access = "limited";
+export interface UserEventPayloadCase549NextCase1 {
+  access: UserEventPayloadCase549NextCase1Access;
   limit: string;
 }
-export type UserEventPayloadCase552Next =
-  | UserEventPayloadCase552NextCase0
-  | UserEventPayloadCase552NextCase1;
-export type UserEventPayloadCase552PreviousCase0Access = "default" | "none" | "unlimited";
-export interface UserEventPayloadCase552PreviousCase0 {
-  access: UserEventPayloadCase552PreviousCase0Access;
+export type UserEventPayloadCase549Next =
+  | UserEventPayloadCase549NextCase0
+  | UserEventPayloadCase549NextCase1;
+export type UserEventPayloadCase549PreviousCase0Access = "default" | "none" | "unlimited";
+export interface UserEventPayloadCase549PreviousCase0 {
+  access: UserEventPayloadCase549PreviousCase0Access;
 }
-export type UserEventPayloadCase552PreviousCase1Access = "limited";
-export interface UserEventPayloadCase552PreviousCase1 {
-  access: UserEventPayloadCase552PreviousCase1Access;
+export type UserEventPayloadCase549PreviousCase1Access = "limited";
+export interface UserEventPayloadCase549PreviousCase1 {
+  access: UserEventPayloadCase549PreviousCase1Access;
   limit: string;
 }
-export type UserEventPayloadCase552Previous =
-  | UserEventPayloadCase552PreviousCase0
-  | UserEventPayloadCase552PreviousCase1;
+export type UserEventPayloadCase549Previous =
+  | UserEventPayloadCase549PreviousCase0
+  | UserEventPayloadCase549PreviousCase1;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase552 {
-  next: UserEventPayloadCase552Next;
-  previous: UserEventPayloadCase552Previous;
+export interface UserEventPayloadCase549 {
+  next: UserEventPayloadCase549Next;
+  previous: UserEventPayloadCase549Previous;
   userId: string;
   userName?: string | undefined;
 }
-export type UserEventPayloadCase553NextCase0Access = "default" | "none" | "unlimited";
-export interface UserEventPayloadCase553NextCase0 {
-  access: UserEventPayloadCase553NextCase0Access;
+export type UserEventPayloadCase550NextCase0Access = "default" | "none" | "unlimited";
+export interface UserEventPayloadCase550NextCase0 {
+  access: UserEventPayloadCase550NextCase0Access;
 }
-export type UserEventPayloadCase553NextCase1Access = "limited";
-export interface UserEventPayloadCase553NextCase1 {
-  access: UserEventPayloadCase553NextCase1Access;
+export type UserEventPayloadCase550NextCase1Access = "limited";
+export interface UserEventPayloadCase550NextCase1 {
+  access: UserEventPayloadCase550NextCase1Access;
   limit: string;
 }
-export type UserEventPayloadCase553Next =
-  | UserEventPayloadCase553NextCase0
-  | UserEventPayloadCase553NextCase1;
-export type UserEventPayloadCase553PreviousCase0Access = "default" | "none" | "unlimited";
-export interface UserEventPayloadCase553PreviousCase0 {
-  access: UserEventPayloadCase553PreviousCase0Access;
+export type UserEventPayloadCase550Next =
+  | UserEventPayloadCase550NextCase0
+  | UserEventPayloadCase550NextCase1;
+export type UserEventPayloadCase550PreviousCase0Access = "default" | "none" | "unlimited";
+export interface UserEventPayloadCase550PreviousCase0 {
+  access: UserEventPayloadCase550PreviousCase0Access;
 }
-export type UserEventPayloadCase553PreviousCase1Access = "limited";
-export interface UserEventPayloadCase553PreviousCase1 {
-  access: UserEventPayloadCase553PreviousCase1Access;
+export type UserEventPayloadCase550PreviousCase1Access = "limited";
+export interface UserEventPayloadCase550PreviousCase1 {
+  access: UserEventPayloadCase550PreviousCase1Access;
   limit: string;
 }
-export type UserEventPayloadCase553Previous =
-  | UserEventPayloadCase553PreviousCase0
-  | UserEventPayloadCase553PreviousCase1;
+export type UserEventPayloadCase550Previous =
+  | UserEventPayloadCase550PreviousCase0
+  | UserEventPayloadCase550PreviousCase1;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase550 {
+  next: UserEventPayloadCase550Next;
+  previous: UserEventPayloadCase550Previous;
+}
+export type UserEventPayloadCase551Decision = "keep_on" | "turn_off";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase551 {
+  decision: UserEventPayloadCase551Decision;
+  version: string;
+}
+export type UserEventPayloadCase552BillingConsent = "security-review-usage-billing-v1";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase552 {
+  billingConsent: UserEventPayloadCase552BillingConsent;
+  source: string;
+}
+export type UserEventPayloadCase553Action = "enable" | "update";
+export interface UserEventPayloadCase553CodeReviewSelection {
+  initial: boolean;
+  submitted: boolean;
+}
+export type UserEventPayloadCase553Endpoint = "/v1/vade/usage-billing";
+export interface UserEventPayloadCase553Next {
+  enabled: boolean;
+  maximumOverdraft: string | null;
+}
+export type UserEventPayloadCase553Previous = UserEventPayloadCase553Next;
+export type UserEventPayloadCase553RemovedTopupIdsList = Array<string>;
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase553 {
+  action: UserEventPayloadCase553Action;
+  codeReviewEnabled: boolean;
+  codeReviewSelection?: UserEventPayloadCase553CodeReviewSelection | undefined;
+  cumulativeBalance: string;
+  endpoint: UserEventPayloadCase553Endpoint;
+  ledgerId: string;
   next: UserEventPayloadCase553Next;
-  previous: UserEventPayloadCase553Previous;
+  previous: UserEventPayloadCase553Next;
+  removedTopupIds: UserEventPayloadCase553RemovedTopupIdsList;
+  source: string;
+  topupCleanupCompleted: boolean;
+}
+export type UserEventPayloadCase554Action = "disable" | "enable" | "update";
+export type UserEventPayloadCase554CodeReviewSelection = UserEventPayloadCase553CodeReviewSelection;
+export type UserEventPayloadCase554Endpoint =
+  | "/v1/vade/code-review/configure"
+  | "/v1/vade/configure";
+/** Which repository visibilities get automatic reviews */
+export type UserEventPayloadCase554NextScope = "all" | "private" | "public" | "selected_repos";
+/** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
+export type UserEventPayloadCase554NextSelectedReposList = Array<string>;
+/** Automatic code review settings */
+export interface UserEventPayloadCase554Next {
+  /** Whether automatic code reviews are enabled */
+  enabled: boolean;
+  /** Whether to include draft pull requests in automatic reviews */
+  includeDrafts: boolean;
+  /** Which repository visibilities get automatic reviews */
+  scope: UserEventPayloadCase554NextScope;
+  /** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
+  selectedRepos?: UserEventPayloadCase554NextSelectedReposList | null | undefined;
+}
+/** Which repository visibilities get automatic reviews */
+export type UserEventPayloadCase554PreviousScope = "all" | "private" | "public" | "selected_repos";
+/** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
+export type UserEventPayloadCase554PreviousSelectedReposList = Array<string>;
+/** Automatic code review settings */
+export interface UserEventPayloadCase554Previous {
+  /** Whether automatic code reviews are enabled */
+  enabled: boolean;
+  /** Whether to include draft pull requests in automatic reviews */
+  includeDrafts: boolean;
+  /** Which repository visibilities get automatic reviews */
+  scope: UserEventPayloadCase554PreviousScope;
+  /** GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'. */
+  selectedRepos?: UserEventPayloadCase554PreviousSelectedReposList | null | undefined;
 }
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase554 {
-  deploymentId: string;
-  projectId: string;
-  projectName?: string | undefined;
-  runId: string;
+  action?: UserEventPayloadCase554Action | undefined;
+  codeReviewSelection?: UserEventPayloadCase553CodeReviewSelection | undefined;
+  endpoint?: UserEventPayloadCase554Endpoint | undefined;
+  /** Automatic code review settings */
+  next: UserEventPayloadCase554Next;
+  /** Automatic code review settings */
+  previous?: UserEventPayloadCase554Previous | undefined;
+  /** Caller-reported surface, not proof of a browser interaction or consent. */
+  source?: string | undefined;
 }
-export type UserEventPayloadCase555NextIssuerUrlsList = Array<string>;
+export type UserEventPayloadCase555NextProjectIdsList = Array<string>;
+export type UserEventPayloadCase555NextProjectScope = "all" | "none" | "selected";
+export type UserEventPayloadCase555NextRepositoryScope = "all" | "none" | "selected";
+/** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase555Next {
   enabled: boolean;
-  issuerUrls: UserEventPayloadCase555NextIssuerUrlsList;
+  projectIds?: UserEventPayloadCase555NextProjectIdsList | undefined;
+  projectScope: UserEventPayloadCase555NextProjectScope;
+  repositoryScope?: UserEventPayloadCase555NextRepositoryScope | undefined;
 }
-export type UserEventPayloadCase555PreviousIssuerUrlsList = Array<string>;
+export type UserEventPayloadCase555PreviousProjectIdsList = Array<string>;
+export type UserEventPayloadCase555PreviousProjectScope = "all" | "none" | "selected";
+export type UserEventPayloadCase555PreviousRepositoryScope = "all" | "none" | "selected";
+/** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase555Previous {
   enabled: boolean;
-  issuerUrls: UserEventPayloadCase555PreviousIssuerUrlsList;
+  projectIds?: UserEventPayloadCase555PreviousProjectIdsList | undefined;
+  projectScope: UserEventPayloadCase555PreviousProjectScope;
+  repositoryScope?: UserEventPayloadCase555PreviousRepositoryScope | undefined;
 }
-export type UserEventPayloadCase555Scope = "organization" | "team";
 /** The payload of the event, if requested. */
 export interface UserEventPayloadCase555 {
+  /** Mirrors the `security-review` setting value in `@api/api-settings`. */
   next: UserEventPayloadCase555Next;
+  /** Mirrors the `security-review` setting value in `@api/api-settings`. */
   previous: UserEventPayloadCase555Previous;
-  scope: UserEventPayloadCase555Scope;
 }
-export type UserEventPayloadCase556AppClientAuthenticationUsedMethod =
+export type UserEventPayloadCase556NextRepositoryScope = "all" | "none" | "selected";
+export interface UserEventPayloadCase556Next {
+  enabled: boolean;
+  repositoryScope?: UserEventPayloadCase556NextRepositoryScope | undefined;
+  attachScreenshots?: boolean | undefined;
+}
+export type UserEventPayloadCase556PreviousRepositoryScope = "all" | "none" | "selected";
+export interface UserEventPayloadCase556Previous {
+  enabled: boolean;
+  repositoryScope?: UserEventPayloadCase556PreviousRepositoryScope | undefined;
+  attachScreenshots?: boolean | undefined;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase556 {
+  next: UserEventPayloadCase556Next;
+  previous: UserEventPayloadCase556Previous;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase557 {
+  amount: string;
+  currency: string;
+  expiresAt: string;
+  trialCreditsIssuedAt: number;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase558 {
+  eventId: string;
+  occurredAt: number;
+  sessionId: string;
+  /** Currently emitted session kinds: chat, investigation. */
+  sessionKind: string;
+  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
+  surface: string;
+}
+/** Requested Vercel scopes that are not included in the baseline token. */
+export type UserEventPayloadCase559ElevatedScopesList = Array<string>;
+/** External GitHub scopes requested by the plan; these are not Vercel token scopes. */
+export type UserEventPayloadCase559GithubScopesList = Array<string>;
+/** Baseline plus elevated Vercel scopes used when minting scoped tokens. */
+export type UserEventPayloadCase559MergedScopesList = Array<string>;
+/** Scopes requested by the model-authored plan. */
+export type UserEventPayloadCase559RequestedScopesList = Array<string>;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase559 {
+  eventId: string;
+  occurredAt: number;
+  sessionId: string;
+  /** Currently emitted session kinds: chat, investigation. */
+  sessionKind: string;
+  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
+  surface: string;
+  elevatedScopeCount: number;
+  /** Requested Vercel scopes that are not included in the baseline token. */
+  elevatedScopes: UserEventPayloadCase559ElevatedScopesList;
+  githubScopeCount: number;
+  /** External GitHub scopes requested by the plan; these are not Vercel token scopes. */
+  githubScopes: UserEventPayloadCase559GithubScopesList;
+  mergedScopeCount: number;
+  /** Baseline plus elevated Vercel scopes used when minting scoped tokens. */
+  mergedScopes: UserEventPayloadCase559MergedScopesList;
+  planId: string;
+  requestedScopeCount: number;
+  /** Scopes requested by the model-authored plan. */
+  requestedScopes: UserEventPayloadCase559RequestedScopesList;
+}
+/** A repository's findings are in code no project runs. */
+export type UserEventPayloadCase560TargetKind = "project" | "repository";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase560 {
+  eventId: string;
+  occurredAt: number;
+  sessionId: string;
+  /** Currently emitted session kinds: chat, investigation. */
+  sessionKind: string;
+  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
+  surface: string;
+  branchRef: string | null;
+  commitSha?: string | null | undefined;
+  /** Null for a repository's findings and those of an undeployed commit. */
+  deploymentId: string | null;
+  /** Null for a repository's findings. */
+  environment: string | null;
+  findingId: string;
+  findingNumber: number;
+  pullRequestNumber?: number | null | undefined;
+  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
+  repository?: string | null | undefined;
+  severity: string;
+  targetId: string;
+  /** A repository's findings are in code no project runs. */
+  targetKind: UserEventPayloadCase560TargetKind;
+  targetName: string;
+  vulnerabilityClass: string;
+}
+/** A repository's findings are in code no project runs. */
+export type UserEventPayloadCase561TargetKind = "project" | "repository";
+export type UserEventPayloadCase561CloseReason = "accepted-risk" | "false-positive" | "resolved";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase561 {
+  eventId: string;
+  occurredAt: number;
+  sessionId: string;
+  /** Currently emitted session kinds: chat, investigation. */
+  sessionKind: string;
+  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
+  surface: string;
+  branchRef: string | null;
+  commitSha?: string | null | undefined;
+  /** Null for a repository's findings and those of an undeployed commit. */
+  deploymentId: string | null;
+  /** Null for a repository's findings. */
+  environment: string | null;
+  findingId: string;
+  findingNumber: number;
+  pullRequestNumber?: number | null | undefined;
+  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
+  repository?: string | null | undefined;
+  severity: string;
+  targetId: string;
+  /** A repository's findings are in code no project runs. */
+  targetKind: UserEventPayloadCase561TargetKind;
+  targetName: string;
+  vulnerabilityClass: string;
+  closeReason: UserEventPayloadCase561CloseReason;
+}
+/** A repository's findings are in code no project runs. */
+export type UserEventPayloadCase562TargetKind = "project" | "repository";
+export type UserEventPayloadCase562DismissalReason = "accepted-risk" | "false-positive";
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase562 {
+  eventId: string;
+  occurredAt: number;
+  sessionId: string;
+  /** Currently emitted session kinds: chat, investigation. */
+  sessionKind: string;
+  /** Currently emitted surfaces: dashboard, internal, slack, automation, github. */
+  surface: string;
+  branchRef: string | null;
+  commitSha?: string | null | undefined;
+  /** Null for a repository's findings and those of an undeployed commit. */
+  deploymentId: string | null;
+  /** Null for a repository's findings. */
+  environment: string | null;
+  findingId: string;
+  findingNumber: number;
+  pullRequestNumber?: number | null | undefined;
+  /** The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent. */
+  repository?: string | null | undefined;
+  severity: string;
+  targetId: string;
+  /** A repository's findings are in code no project runs. */
+  targetKind: UserEventPayloadCase562TargetKind;
+  targetName: string;
+  vulnerabilityClass: string;
+  dismissalReason: UserEventPayloadCase562DismissalReason;
+}
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase563 {
+  eventId: string;
+  occurredAt: number;
+  projectId: string | null;
+  projectName?: string | undefined;
+}
+export type UserEventPayloadCase564AppClientAuthenticationUsedMethod =
   | "client_secret_basic"
   | "client_secret_jwt"
   | "client_secret_post"
   | "none"
   | "oidc_token"
   | "private_key_jwt";
-export interface UserEventPayloadCase556AppClientAuthenticationUsed {
-  method: UserEventPayloadCase556AppClientAuthenticationUsedMethod;
+export interface UserEventPayloadCase564AppClientAuthenticationUsed {
+  method: UserEventPayloadCase564AppClientAuthenticationUsedMethod;
   secretId?: string | undefined;
 }
 /** optional since entries prior to 2025-10-13 do not contain app information */
-export interface UserEventPayloadCase556App {
-  clientAuthenticationUsed: UserEventPayloadCase556AppClientAuthenticationUsed;
+export interface UserEventPayloadCase564App {
+  clientAuthenticationUsed: UserEventPayloadCase564AppClientAuthenticationUsed;
   clientId: string;
   /** the app's name at the time the event was published (it could have changed since then) */
   name: string;
 }
-export type UserEventPayloadCase556AuthMethod =
+export type UserEventPayloadCase564AuthMethod =
   | "app"
   | "apple"
   | "bitbucket"
@@ -10710,38 +10995,38 @@ export type UserEventPayloadCase556AuthMethod =
   | "saml"
   | "sms"
   | "token-exchange-oidc";
-export type UserEventPayloadCase556GeolocationCityNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase556GeolocationCity = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase556GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase556GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase556GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase556GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
+export type UserEventPayloadCase564GeolocationCityNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase564GeolocationCity = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase564GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase564GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase564GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase564GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
 /** optional since entries prior to 2026-04-23 do not contain this field */
-export type UserEventPayloadCase556Geolocation = UserEventPayloadCase236Geolocation;
-export type UserEventPayloadCase556GrantType =
+export type UserEventPayloadCase564Geolocation = UserEventPayloadCase164Geolocation;
+export type UserEventPayloadCase564GrantType =
   | "authorization_code"
   | "urn:ietf:params:oauth:grant-type:device_code"
   | "urn:ietf:params:oauth:grant-type:token-exchange";
 /** optional; only present when a refresh token was issued (offline_access). */
-export type UserEventPayloadCase556RefreshTokenPrefix = "vcr_";
+export type UserEventPayloadCase564RefreshTokenPrefix = "vcr_";
 /** optional since entries prior to 2026-04-23 do not contain this field */
-export type UserEventPayloadCase556TokenPrefix = "vca_";
+export type UserEventPayloadCase564TokenPrefix = "vca_";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase556 {
+export interface UserEventPayloadCase564 {
   /** optional since entries prior to 2025-10-13 do not contain app information */
-  app?: UserEventPayloadCase556App | undefined;
+  app?: UserEventPayloadCase564App | undefined;
   /** the app's name at the time the event was published (it could have changed since then) */
   appName: string;
   /** access_token TTL */
   atTTL: number;
-  authMethod: UserEventPayloadCase556AuthMethod;
+  authMethod: UserEventPayloadCase564AuthMethod;
   /** optional since entries prior to 2026-04-23 do not contain this field */
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
-  grantType: UserEventPayloadCase556GrantType;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
+  grantType: UserEventPayloadCase564GrantType;
   /** optional since entries prior to 2025-10-13 do not contain this field */
   includesRefreshToken?: boolean | undefined;
   /** optional since entries prior to 2026-04-23 do not contain this field */
@@ -10755,7 +11040,7 @@ export interface UserEventPayloadCase556 {
   /** optional since entries prior to 2025-10-13 do not contain this field */
   publicId?: string | undefined;
   /** optional; only present when a refresh token was issued (offline_access). */
-  refreshTokenPrefix?: UserEventPayloadCase556RefreshTokenPrefix | undefined;
+  refreshTokenPrefix?: UserEventPayloadCase564RefreshTokenPrefix | undefined;
   /** optional; only present when a refresh token was issued (offline_access). */
   refreshTokenPublicId?: string | undefined;
   /** optional; only present when a refresh token was issued (offline_access). */
@@ -10766,42 +11051,37 @@ export interface UserEventPayloadCase556 {
   /** optional since entries prior to 2025-10-13 do not contain this field */
   sessionId?: string | undefined;
   /** optional since entries prior to 2026-04-23 do not contain this field */
-  tokenPrefix?: UserEventPayloadCase556TokenPrefix | undefined;
+  tokenPrefix?: UserEventPayloadCase564TokenPrefix | undefined;
   /** optional since entries prior to 2026-04-23 do not contain this field */
   tokenSuffix?: string | undefined;
   /** optional since entries prior to 2026-04-23 do not contain this field */
   userAgent?: string | undefined;
 }
-/** The payload of the event, if requested. */
-export interface UserEventPayloadCase557 {
-  domain: string;
-  projectId: string;
-}
-export interface UserEventPayloadCase558PolicyClaimsItemValuesItem {
+export interface UserEventPayloadCase565PolicyClaimsItemValuesItem {
   value: string;
   wildcards: boolean;
 }
-export type UserEventPayloadCase558PolicyClaimsItemValuesList =
-  Array<UserEventPayloadCase558PolicyClaimsItemValuesItem>;
+export type UserEventPayloadCase565PolicyClaimsItemValuesList =
+  Array<UserEventPayloadCase565PolicyClaimsItemValuesItem>;
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export interface UserEventPayloadCase558PolicyClaimsItem {
+export interface UserEventPayloadCase565PolicyClaimsItem {
   name: string;
-  values: UserEventPayloadCase558PolicyClaimsItemValuesList;
+  values: UserEventPayloadCase565PolicyClaimsItemValuesList;
 }
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export type UserEventPayloadCase558PolicyClaimsList =
-  Array<UserEventPayloadCase558PolicyClaimsItem>;
+export type UserEventPayloadCase565PolicyClaimsList =
+  Array<UserEventPayloadCase565PolicyClaimsItem>;
 /** Permission boundary (`['*']` = the app's full declared permissions). */
-export type UserEventPayloadCase558PolicyPermissionsList = Array<string>;
-export type UserEventPayloadCase558PolicyResourcesProjectIdsList = Array<string>;
+export type UserEventPayloadCase565PolicyPermissionsList = Array<string>;
+export type UserEventPayloadCase565PolicyResourcesProjectIdsList = Array<string>;
 /** Resource boundary, or `null` when the policy has none. */
-export interface UserEventPayloadCase558PolicyResources {
-  projectIds: UserEventPayloadCase558PolicyResourcesProjectIdsList;
+export interface UserEventPayloadCase565PolicyResources {
+  projectIds: UserEventPayloadCase565PolicyResourcesProjectIdsList;
 }
 /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-export interface UserEventPayloadCase558Policy {
+export interface UserEventPayloadCase565Policy {
   /** Claim matchers an OIDC token must satisfy to use the policy. */
-  claims: UserEventPayloadCase558PolicyClaimsList;
+  claims: UserEventPayloadCase565PolicyClaimsList;
   clientId: string;
   /** Creation time (epoch ms). */
   createdAt: number;
@@ -10809,42 +11089,42 @@ export interface UserEventPayloadCase558Policy {
   /** Human-readable policy name, or `null` when unnamed. */
   name: string | null;
   /** Permission boundary (`['*']` = the app's full declared permissions). */
-  permissions: UserEventPayloadCase558PolicyPermissionsList;
+  permissions: UserEventPayloadCase565PolicyPermissionsList;
   policyId: string;
   /** Resource boundary, or `null` when the policy has none. */
-  resources: UserEventPayloadCase558PolicyResources | null;
+  resources: UserEventPayloadCase565PolicyResources | null;
   teamId: string;
   /** Last-update time (epoch ms). */
   updatedAt: number;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase558 {
+export interface UserEventPayloadCase565 {
   /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-  policy: UserEventPayloadCase558Policy;
+  policy: UserEventPayloadCase565Policy;
   appName?: string | undefined;
 }
-export type UserEventPayloadCase559AfterClaimsItemValuesItem =
-  UserEventPayloadCase558PolicyClaimsItemValuesItem;
-export type UserEventPayloadCase559AfterClaimsItemValuesList =
-  Array<UserEventPayloadCase558PolicyClaimsItemValuesItem>;
+export type UserEventPayloadCase566AfterClaimsItemValuesItem =
+  UserEventPayloadCase565PolicyClaimsItemValuesItem;
+export type UserEventPayloadCase566AfterClaimsItemValuesList =
+  Array<UserEventPayloadCase565PolicyClaimsItemValuesItem>;
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export interface UserEventPayloadCase559AfterClaimsItem {
+export interface UserEventPayloadCase566AfterClaimsItem {
   name: string;
-  values: UserEventPayloadCase559AfterClaimsItemValuesList;
+  values: UserEventPayloadCase566AfterClaimsItemValuesList;
 }
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export type UserEventPayloadCase559AfterClaimsList = Array<UserEventPayloadCase559AfterClaimsItem>;
+export type UserEventPayloadCase566AfterClaimsList = Array<UserEventPayloadCase566AfterClaimsItem>;
 /** Permission boundary (`['*']` = the app's full declared permissions). */
-export type UserEventPayloadCase559AfterPermissionsList = Array<string>;
-export type UserEventPayloadCase559AfterResourcesProjectIdsList = Array<string>;
+export type UserEventPayloadCase566AfterPermissionsList = Array<string>;
+export type UserEventPayloadCase566AfterResourcesProjectIdsList = Array<string>;
 /** Resource boundary, or `null` when the policy has none. */
-export interface UserEventPayloadCase559AfterResources {
-  projectIds: UserEventPayloadCase559AfterResourcesProjectIdsList;
+export interface UserEventPayloadCase566AfterResources {
+  projectIds: UserEventPayloadCase566AfterResourcesProjectIdsList;
 }
 /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-export interface UserEventPayloadCase559After {
+export interface UserEventPayloadCase566After {
   /** Claim matchers an OIDC token must satisfy to use the policy. */
-  claims: UserEventPayloadCase559AfterClaimsList;
+  claims: UserEventPayloadCase566AfterClaimsList;
   clientId: string;
   /** Creation time (epoch ms). */
   createdAt: number;
@@ -10852,37 +11132,37 @@ export interface UserEventPayloadCase559After {
   /** Human-readable policy name, or `null` when unnamed. */
   name: string | null;
   /** Permission boundary (`['*']` = the app's full declared permissions). */
-  permissions: UserEventPayloadCase559AfterPermissionsList;
+  permissions: UserEventPayloadCase566AfterPermissionsList;
   policyId: string;
   /** Resource boundary, or `null` when the policy has none. */
-  resources: UserEventPayloadCase559AfterResources | null;
+  resources: UserEventPayloadCase566AfterResources | null;
   teamId: string;
   /** Last-update time (epoch ms). */
   updatedAt: number;
 }
-export type UserEventPayloadCase559BeforeClaimsItemValuesItem =
-  UserEventPayloadCase558PolicyClaimsItemValuesItem;
-export type UserEventPayloadCase559BeforeClaimsItemValuesList =
-  Array<UserEventPayloadCase558PolicyClaimsItemValuesItem>;
+export type UserEventPayloadCase566BeforeClaimsItemValuesItem =
+  UserEventPayloadCase565PolicyClaimsItemValuesItem;
+export type UserEventPayloadCase566BeforeClaimsItemValuesList =
+  Array<UserEventPayloadCase565PolicyClaimsItemValuesItem>;
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export interface UserEventPayloadCase559BeforeClaimsItem {
+export interface UserEventPayloadCase566BeforeClaimsItem {
   name: string;
-  values: UserEventPayloadCase559BeforeClaimsItemValuesList;
+  values: UserEventPayloadCase566BeforeClaimsItemValuesList;
 }
 /** Claim matchers an OIDC token must satisfy to use the policy. */
-export type UserEventPayloadCase559BeforeClaimsList =
-  Array<UserEventPayloadCase559BeforeClaimsItem>;
+export type UserEventPayloadCase566BeforeClaimsList =
+  Array<UserEventPayloadCase566BeforeClaimsItem>;
 /** Permission boundary (`['*']` = the app's full declared permissions). */
-export type UserEventPayloadCase559BeforePermissionsList = Array<string>;
-export type UserEventPayloadCase559BeforeResourcesProjectIdsList = Array<string>;
+export type UserEventPayloadCase566BeforePermissionsList = Array<string>;
+export type UserEventPayloadCase566BeforeResourcesProjectIdsList = Array<string>;
 /** Resource boundary, or `null` when the policy has none. */
-export interface UserEventPayloadCase559BeforeResources {
-  projectIds: UserEventPayloadCase559BeforeResourcesProjectIdsList;
+export interface UserEventPayloadCase566BeforeResources {
+  projectIds: UserEventPayloadCase566BeforeResourcesProjectIdsList;
 }
 /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-export interface UserEventPayloadCase559Before {
+export interface UserEventPayloadCase566Before {
   /** Claim matchers an OIDC token must satisfy to use the policy. */
-  claims: UserEventPayloadCase559BeforeClaimsList;
+  claims: UserEventPayloadCase566BeforeClaimsList;
   clientId: string;
   /** Creation time (epoch ms). */
   createdAt: number;
@@ -10890,35 +11170,40 @@ export interface UserEventPayloadCase559Before {
   /** Human-readable policy name, or `null` when unnamed. */
   name: string | null;
   /** Permission boundary (`['*']` = the app's full declared permissions). */
-  permissions: UserEventPayloadCase559BeforePermissionsList;
+  permissions: UserEventPayloadCase566BeforePermissionsList;
   policyId: string;
   /** Resource boundary, or `null` when the policy has none. */
-  resources: UserEventPayloadCase559BeforeResources | null;
+  resources: UserEventPayloadCase566BeforeResources | null;
   teamId: string;
   /** Last-update time (epoch ms). */
   updatedAt: number;
 }
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase559 {
+export interface UserEventPayloadCase566 {
   /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-  after: UserEventPayloadCase559After;
+  after: UserEventPayloadCase566After;
   /** A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape. */
-  before: UserEventPayloadCase559Before;
+  before: UserEventPayloadCase566Before;
   appName?: string | undefined;
 }
-export type UserEventPayloadCase560GeolocationCityNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase560GeolocationCity = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase560GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase560GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase560GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase560GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase560Geolocation = UserEventPayloadCase236Geolocation;
+/** The payload of the event, if requested. */
+export interface UserEventPayloadCase567 {
+  domain: string;
+  projectId: string;
+}
+export type UserEventPayloadCase568GeolocationCityNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase568GeolocationCity = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase568GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase568GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase568GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase568GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase568Geolocation = UserEventPayloadCase164Geolocation;
 /** How the token was issued. Always `'manual'` for explicit PAT creation. */
-export type UserEventPayloadCase560Origin =
+export type UserEventPayloadCase568Origin =
   | "app"
   | "apple"
   | "bitbucket"
@@ -10938,36 +11223,36 @@ export type UserEventPayloadCase560Origin =
   | "sms"
   | "token-exchange-oidc";
 /** Present when `scope` is `'project'`. */
-export type UserEventPayloadCase560ProjectScope = "account" | "project-only";
+export type UserEventPayloadCase568ProjectScope = "account" | "project-only";
 /** Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team. */
-export type UserEventPayloadCase560Scope = "project" | "team" | "user";
-export type UserEventPayloadCase560Source = "v0";
+export type UserEventPayloadCase568Scope = "project" | "team" | "user";
+export type UserEventPayloadCase568Source = "v0";
 /** The token prefix used when showing a safe checksum-style fingerprint. */
-export type UserEventPayloadCase560TokenPrefix = "vcp_";
+export type UserEventPayloadCase568TokenPrefix = "vcp_";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase560 {
+export interface UserEventPayloadCase568 {
   createdByParentTeamId?: string | undefined;
   /** Unix epoch milliseconds. Absent when the token never expires. */
   expiresAt?: number | undefined;
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
   /** Whether the token was issued with RFC 9396 authorization details. */
   hasAuthorizationDetails?: boolean | undefined;
   ip?: string | null | undefined;
   /** Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO. */
   organizationScope?: boolean | undefined;
   /** How the token was issued. Always `'manual'` for explicit PAT creation. */
-  origin: UserEventPayloadCase560Origin;
+  origin: UserEventPayloadCase568Origin;
   /** Present when `scope` is `'project'`. */
   projectId?: string | undefined;
   /** Present when `scope` is `'project'`. */
   projectName?: string | undefined;
   /** Present when `scope` is `'project'`. */
-  projectScope?: UserEventPayloadCase560ProjectScope | undefined;
+  projectScope?: UserEventPayloadCase568ProjectScope | undefined;
   reqId?: string | undefined;
   reqUrl?: string | undefined;
   /** Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team. */
-  scope: UserEventPayloadCase560Scope;
-  source?: UserEventPayloadCase560Source | undefined;
+  scope: UserEventPayloadCase568Scope;
+  source?: UserEventPayloadCase568Source | undefined;
   /** Present when `scope` is `'team'` or `'project'`. */
   teamId?: string | undefined;
   /** Present when `scope` is `'team'` or `'project'`. */
@@ -10977,24 +11262,24 @@ export interface UserEventPayloadCase560 {
   /** User-supplied name of the token. */
   tokenName: string;
   /** The token prefix used when showing a safe checksum-style fingerprint. */
-  tokenPrefix?: UserEventPayloadCase560TokenPrefix | undefined;
+  tokenPrefix?: UserEventPayloadCase568TokenPrefix | undefined;
   /** The token checksum suffix. */
   tokenSuffix?: string | undefined;
   userAgent?: string | undefined;
 }
-export type UserEventPayloadCase561GeolocationCityNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase561GeolocationCity = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase561GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase561GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase561GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase561GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase561Geolocation = UserEventPayloadCase236Geolocation;
-export type UserEventPayloadCase561LogoutSource = "v0" | "vercel";
-export type UserEventPayloadCase561Origin =
+export type UserEventPayloadCase569GeolocationCityNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase569GeolocationCity = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase569GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase569GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase569GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase569GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase569Geolocation = UserEventPayloadCase164Geolocation;
+export type UserEventPayloadCase569LogoutSource = "v0" | "vercel";
+export type UserEventPayloadCase569Origin =
   | "app"
   | "apple"
   | "bitbucket"
@@ -11013,49 +11298,49 @@ export type UserEventPayloadCase561Origin =
   | "saml"
   | "sms"
   | "token-exchange-oidc";
-export type UserEventPayloadCase561Reason = "logout";
-export type UserEventPayloadCase561Scope = "project" | "team" | "user";
-export type UserEventPayloadCase561Source = "v0";
+export type UserEventPayloadCase569Reason = "logout";
+export type UserEventPayloadCase569Scope = "project" | "team" | "user";
+export type UserEventPayloadCase569Source = "v0";
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase561 {
+export interface UserEventPayloadCase569 {
   /** The token's public ID. */
   actorTokenId: string;
   createdByParentTeamId?: string | undefined;
   expired?: boolean | undefined;
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
   ip?: string | null | undefined;
   leaked?: boolean | undefined;
-  logoutSource?: UserEventPayloadCase561LogoutSource | undefined;
-  origin?: UserEventPayloadCase561Origin | undefined;
-  reason?: UserEventPayloadCase561Reason | undefined;
+  logoutSource?: UserEventPayloadCase569LogoutSource | undefined;
+  origin?: UserEventPayloadCase569Origin | undefined;
+  reason?: UserEventPayloadCase569Reason | undefined;
   reqId?: string | undefined;
   reqUrl?: string | undefined;
   revoked?: boolean | undefined;
-  scope?: UserEventPayloadCase561Scope | undefined;
-  source?: UserEventPayloadCase561Source | undefined;
+  scope?: UserEventPayloadCase569Scope | undefined;
+  source?: UserEventPayloadCase569Source | undefined;
   teamId?: string | undefined;
   tokenId: string;
   tokenName: string;
   tokenType: string;
   userAgent?: string | undefined;
 }
-export type UserEventPayloadCase562GeolocationCityNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase562GeolocationCity = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase562GeolocationCountryNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase562GeolocationCountry = UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase562GeolocationMostSpecificSubdivisionNames =
-  UserEventPayloadCase236GeolocationCityNames;
-export type UserEventPayloadCase562GeolocationMostSpecificSubdivision =
-  UserEventPayloadCase236GeolocationCity;
-export type UserEventPayloadCase562Geolocation = UserEventPayloadCase236Geolocation;
+export type UserEventPayloadCase570GeolocationCityNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase570GeolocationCity = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase570GeolocationCountryNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase570GeolocationCountry = UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase570GeolocationMostSpecificSubdivisionNames =
+  UserEventPayloadCase164GeolocationCityNames;
+export type UserEventPayloadCase570GeolocationMostSpecificSubdivision =
+  UserEventPayloadCase164GeolocationCity;
+export type UserEventPayloadCase570Geolocation = UserEventPayloadCase164Geolocation;
 /** The payload of the event, if requested. */
-export interface UserEventPayloadCase562 {
+export interface UserEventPayloadCase570 {
   /** The token's public ID. */
   actorTokenId: string;
   deletedCount: number;
-  geolocation?: UserEventPayloadCase236Geolocation | null | undefined;
+  geolocation?: UserEventPayloadCase164Geolocation | null | undefined;
   ip?: string | null | undefined;
   reqId?: string | undefined;
   reqUrl?: string | undefined;
@@ -11144,7 +11429,7 @@ export type UserEventPayload =
   | UserEventPayloadCase79
   | UserEventPayloadCase80
   | UserEventPayloadCase81
-  | UserEventPayloadCase82
+  | DeploymentCheckUpdatedPayload
   | UserEventPayloadCase83
   | UserEventPayloadCase84
   | UserEventPayloadCase85
@@ -11173,7 +11458,7 @@ export type UserEventPayload =
   | UserEventPayloadCase108
   | UserEventPayloadCase109
   | UserEventPayloadCase110
-  | UserEventPayloadCase111
+  | UserEventPayloadCase22NewTeam
   | UserEventPayloadCase112
   | UserEventPayloadCase113
   | UserEventPayloadCase114
@@ -11199,7 +11484,7 @@ export type UserEventPayload =
   | UserEventPayloadCase134
   | UserEventPayloadCase135
   | UserEventPayloadCase136
-  | DeploymentCheckUpdatedPayload
+  | UserEventPayloadCase137
   | UserEventPayloadCase138
   | UserEventPayloadCase139
   | UserEventPayloadCase140
@@ -11230,11 +11515,11 @@ export type UserEventPayload =
   | UserEventPayloadCase165
   | UserEventPayloadCase166
   | UserEventPayloadCase167
-  | UserEventPayloadCase68NewTeam
+  | UserEventPayloadCase168
   | UserEventPayloadCase169
   | UserEventPayloadCase170
   | UserEventPayloadCase171
-  | UserEventPayloadCase172
+  | AuthUserAccountUpdateContextOrganization
   | UserEventPayloadCase173
   | UserEventPayloadCase174
   | UserEventPayloadCase175
@@ -11287,7 +11572,7 @@ export type UserEventPayload =
   | UserEventPayloadCase222
   | UserEventPayloadCase223
   | UserEventPayloadCase224
-  | UserEventPayloadCase225
+  | UserEventPayloadCase128UpdateDiffNewProjectsItem
   | UserEventPayloadCase226
   | UserEventPayloadCase227
   | UserEventPayloadCase228
@@ -11303,7 +11588,7 @@ export type UserEventPayload =
   | UserEventPayloadCase238
   | UserEventPayloadCase239
   | UserEventPayloadCase240
-  | AuthUserAccountUpdateContextOrganization
+  | UserEventPayloadCase241
   | UserEventPayloadCase242
   | UserEventPayloadCase243
   | UserEventPayloadCase244
@@ -11369,7 +11654,7 @@ export type UserEventPayload =
   | UserEventPayloadCase304
   | UserEventPayloadCase305
   | UserEventPayloadCase306
-  | UserEventPayloadCase307
+  | UserEventPayloadCase119PreviousRule
   | UserEventPayloadCase308
   | UserEventPayloadCase309
   | UserEventPayloadCase310
@@ -11380,7 +11665,7 @@ export type UserEventPayload =
   | UserEventPayloadCase315
   | UserEventPayloadCase316
   | UserEventPayloadCase317
-  | UserEventPayloadCase194UpdateDiffNewProjectsItem
+  | UserEventPayloadCase318
   | UserEventPayloadCase319
   | UserEventPayloadCase320
   | UserEventPayloadCase321
@@ -11474,7 +11759,7 @@ export type UserEventPayload =
   | UserEventPayloadCase409
   | UserEventPayloadCase410
   | UserEventPayloadCase411
-  | UserEventPayloadCase185PreviousRule
+  | UserEventPayloadCase412
   | UserEventPayloadCase413
   | UserEventPayloadCase414
   | UserEventPayloadCase415
@@ -11498,7 +11783,7 @@ export type UserEventPayload =
   | UserEventPayloadCase433
   | UserEventPayloadCase434
   | UserEventPayloadCase435
-  | UserEventPayloadCase45PrivateModel
+  | UserEventPayloadCase436
   | UserEventPayloadCase437
   | UserEventPayloadCase438
   | UserEventPayloadCase439
@@ -11576,11 +11861,11 @@ export type UserEventPayload =
   | UserEventPayloadCase511
   | UserEventPayloadCase512
   | UserEventPayloadCase513
-  | UserEventPayloadCase514
+  | UserEventPayloadCase510Next
   | UserEventPayloadCase515
   | UserEventPayloadCase516
   | UserEventPayloadCase517
-  | UserEventPayloadCase514Next
+  | UserEventPayloadCase518
   | UserEventPayloadCase519
   | UserEventPayloadCase520
   | UserEventPayloadCase521
@@ -11624,7 +11909,15 @@ export type UserEventPayload =
   | UserEventPayloadCase559
   | UserEventPayloadCase560
   | UserEventPayloadCase561
-  | UserEventPayloadCase562;
+  | UserEventPayloadCase562
+  | UserEventPayloadCase563
+  | UserEventPayloadCase564
+  | UserEventPayloadCase565
+  | UserEventPayloadCase566
+  | UserEventPayloadCase567
+  | UserEventPayloadCase568
+  | UserEventPayloadCase569
+  | UserEventPayloadCase570;
 export type UserEventPrincipalCase0Type = "user";
 /** Metadata for {@link principalId}. */
 export interface UserEventPrincipalCase0 {
@@ -11689,6 +11982,7 @@ export type UserEventType =
   | "admin-project-transfer-request-canceled"
   | "admin-saml-idp-material-deleted"
   | "admin-saml-idp-material-set"
+  | "admin-saml-login-provider-changed"
   | "admin-saml-sp-signing-key-created"
   | "admin-saml-sp-signing-key-updated"
   | "admin-secondary-email-added"
@@ -11769,9 +12063,14 @@ export type UserEventType =
   | "ai-omniagent"
   | "ai-security-review"
   | "ai-verification"
+  | "alert-group-acknowledged"
   | "alert-group-detected"
   | "alert-group-investigation-completed"
+  | "alert-group-mute-updated"
+  | "alert-group-muted"
   | "alert-group-published"
+  | "alert-group-unacknowledged"
+  | "alert-group-unmuted"
   | "alert-investigation-project-allowlist-updated"
   | "alert-resolved"
   | "alert-rule-created"
@@ -12021,6 +12320,7 @@ export type UserEventType =
   | "integration-previous-secret-revoked"
   | "integration-resource-redis-command-executed"
   | "integration-resource-sql-query-executed"
+  | "integration-resource-token-minted"
   | "integration-scope-changed"
   | "integration-secret-rotated"
   | "invoice-modified"
@@ -12050,23 +12350,33 @@ export type UserEventType =
   | "messageboard-channel-created"
   | "messageboard-channel-updated"
   | "messageboard-created"
+  | "messageboard-deleted"
   | "messageboard-grant-created"
   | "messageboard-grant-revoked"
   | "messageboard-grant-updated"
   | "messageboard-private-channel-created"
   | "messageboard-private-channel-updated"
   | "messageboard-private-created"
+  | "messageboard-private-deleted"
   | "messageboard-private-grant-created"
   | "messageboard-private-grant-revoked"
   | "messageboard-private-grant-updated"
   | "messageboard-private-project-granted"
   | "messageboard-private-project-revoked"
+  | "messageboard-private-restored"
+  | "messageboard-private-sync-created"
+  | "messageboard-private-sync-removed"
+  | "messageboard-private-updated"
   | "messageboard-project-channel-created"
   | "messageboard-project-created"
   | "messageboard-project-granted"
   | "messageboard-project-private-channel-created"
   | "messageboard-project-revoked"
+  | "messageboard-restored"
   | "messageboard-schema-registered"
+  | "messageboard-sync-created"
+  | "messageboard-sync-removed"
+  | "messageboard-updated"
   | "messageboard-visibility-updated"
   | "microfrontend-group-added"
   | "microfrontend-group-deleted"
@@ -12103,6 +12413,7 @@ export type UserEventType =
   | "organization-domain-verification-created"
   | "organization-domain-verification-deleted"
   | "organization-domain-verification-verified"
+  | "organization-dsync-activate"
   | "organization-dsync-delete"
   | "organization-dsync-group-delete"
   | "organization-dsync-group-upsert"
@@ -12508,6 +12819,7 @@ export type UserEventType =
   | "vercel-app-uninstalled"
   | "vercel-ci-repository-github-runners-updated"
   | "vercel-ci-repository-settings-updated"
+  | "vercel-ci-resumed"
   | "vercel-ci-run-approved"
   | "vercel-ci-task-analysis-created"
   | "vercel-toolbar"

@@ -6,7 +6,7 @@ import {
   unknownErrorProps,
   unwrapRedactedDeep,
 } from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
+import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * LinkedInProtocol -- hand-written: core's REST protocol, with Rest.li's
  * query string and headers.
@@ -27,7 +27,11 @@ import { httpSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/t
  * An operation's finder or action is already in its URI
  * (`/rest/posts?q=author`). Path keys are percent-encoded the same way;
  * a compound key's parts are labels of their own
- * (`/rest/reactions/(actor:{actor},entity:{entity})`).
+ * (`/rest/reactions/(actor:{actor},entity:{entity})`). Core encodes a path
+ * key with `encodeURIComponent`, which leaves `(`, `)`, `!`, `'` and `*` as
+ * they are: Rest.li then reads a comment's URN
+ * (`urn:li:comment:(urn:li:activity:1,2)`) as a compound key and answers
+ * 400, so this protocol escapes them in each key it wrote.
  *
  * The OAuth 2.0 token endpoint (`T.Http({ server: "oauth" })`) is on
  * `https://www.linkedin.com` and takes a form: it gets none of these
@@ -104,6 +108,38 @@ const encodeRestli = (value: unknown): string => {
   return encodeScalar(String(value));
 };
 
+const labelMembers = /*@__PURE__*/ new WeakMap<AST.AST, ReadonlyArray<string>>();
+const labelMembersOf = (inputAst: AST.AST): ReadonlyArray<string> => {
+  let members = labelMembers.get(inputAst);
+  if (members === undefined) {
+    members = getProps(inputAst)
+      .filter((prop) => hasPropAnn(prop, labelSymbol))
+      .map((prop) => String(prop.name));
+    labelMembers.set(inputAst, members);
+  }
+  return members;
+};
+
+/**
+ * The URL with each path key in Rest.li 2.0's spelling: core wrote it with
+ * `encodeURIComponent`; the characters that leaves (`(`, `)`, `!`, `'`,
+ * `*`) are escaped in that key only, never in the URI's own syntax.
+ */
+const restliPath = (url: string, input: unknown, inputAst: AST.AST): string => {
+  if (!isRecord(input)) return url;
+  const queryAt = url.indexOf("?");
+  let path = queryAt === -1 ? url : url.slice(0, queryAt);
+  const query = queryAt === -1 ? "" : url.slice(queryAt);
+  for (const key of labelMembersOf(inputAst)) {
+    const value = unwrapRedactedDeep(input[key]);
+    if (typeof value !== "string" && typeof value !== "number") continue;
+    const written = encodeURIComponent(String(value));
+    const restli = encodeScalar(String(value));
+    if (written !== restli) path = path.replace(written, restli);
+  }
+  return `${path}${query}`;
+};
+
 interface QueryMember {
   readonly key: string;
   readonly name: string;
@@ -165,10 +201,11 @@ const rest = /*@__PURE__*/ restProtocolMethods({
 /** The request core built, with the Rest.li query and headers. */
 const finish = (
   request: HttpClientRequest.HttpClientRequest,
+  input: unknown,
   inputAst: AST.AST,
   pairs: readonly string[],
 ): HttpClientRequest.HttpClientRequest => {
-  let out = request;
+  let out = HttpClientRequest.setUrl(request, restliPath(request.url, input, inputAst));
   if (pairs.length > 0) {
     const url = out.url;
     out = HttpClientRequest.setUrl(out, `${url}${url.includes("?") ? "&" : "?"}${pairs.join("&")}`);
@@ -193,7 +230,7 @@ const methods = {
     const { input, pairs } = splitQuery(args.input, args.inputAst);
     return rest
       .encode({ ...args, input })
-      .pipe(Effect.map((request) => finish(request, args.inputAst, pairs)));
+      .pipe(Effect.map((request) => finish(request, args.input, args.inputAst, pairs)));
   },
   decode: rest.decode,
 } satisfies Protocol<unknown, unknown>;

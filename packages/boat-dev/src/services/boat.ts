@@ -769,13 +769,15 @@ export interface CommandHistoryRequest {
   sandboxId: string;
   /** Only these modes, comma-separated: sync, stream, detached, process, or `commands` for the first three. Default: all. */
   mode?: string | undefined;
-  /** Only commands whose command line contains this text, in any case. */
+  /** Only commands whose command line contains this text, in any case. A search can read the whole history. On a busy sandbox, add `startedAfter`. */
   q?: string | undefined;
   /** `repeatCount`: add `repeatCount` to each record. */
   include?: string | undefined;
   limit?: number | undefined;
   /** The `nextCursor` of the previous page. */
   cursor?: string | undefined;
+  /** Only records whose `startedAt` is at or after this ISO 8601 time, for example `2026-12-01T10:00:00Z`. Send it again with each `cursor`. */
+  startedAfter?: string | undefined;
 }
 /** sync: the request waited for the result. stream: the output was streamed. detached: started in the background. process: any other process of the sandbox, recorded from what it wrote to its stdout/stderr. */
 export type CommandRecordMode = "sync" | "stream" | "detached" | "process";
@@ -803,7 +805,7 @@ export interface CommandRecord {
   stderrBytes: number;
   /** True when part of the output is not kept: the sandbox cut the output of a waiting command at 8 MiB, or the account wrote more than 10 MiB (compressed) of command output, or of process output, in one hour. */
   outputTruncated: boolean;
-  /** Mode `process` only. How many more times the same short process ran in the same hour with the same command, exit code and output. Those runs have no record of their own. Only when the request has `include=repeatCount`. */
+  /** Modes `process` and `sync`. How many more times the same command ran in the same hour with the same exit code and output (and, for `sync`, the same working directory). Those runs have no record of their own; the answer of a repeated `sync` command returns this record's `commandId`. Only when the request has `include=repeatCount`. */
   repeatCount?: number | undefined;
   startedAt: string;
   finishedAt?: string | null | undefined;
@@ -1846,6 +1848,7 @@ export interface DownloadSandboxArtifactRequest {
   path: string;
 }
 export interface DownloadSandboxArtifactResponse {}
+export type EventsStreamRequestTools = "full" | "names";
 export interface EventsStreamRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
@@ -1855,6 +1858,8 @@ export interface EventsStreamRequest {
   type?: string | undefined;
   /** Only send events and text for this conversation id. Repeat the parameter (or comma-separate) for several. Omit to stream every conversation on the sandbox. */
   conversation?: string | undefined;
+  /** `names`: each record of `data.tools` holds only `use.id` and `use.name`, with no tool input and no result. Use it when you show no tool input or output: the answer is smaller and faster. */
+  tools?: EventsStreamRequestTools | (string & {}) | undefined;
   /** Only send the events and text of this prompt. The stream then ends with a `done` line when the prompt ends. */
   promptId?: string | undefined;
 }
@@ -3420,6 +3425,7 @@ export interface ListSandboxesResponse {
   deletedCost?: SandboxCost | undefined;
 }
 export type ListSandboxEventsRequestSort = "asc" | "desc";
+export type ListSandboxEventsRequestTools = "full" | "names";
 export interface ListSandboxEventsRequest {
   /** Public Sandbox id returned by create/list/get sandbox calls. */
   sandboxId: string;
@@ -3433,6 +3439,8 @@ export interface ListSandboxEventsRequest {
   type?: string | undefined;
   /** Only return events for this conversation id. Repeat the parameter (or comma-separate) for several. Omit to stream every conversation on the sandbox. See [Integrated agents](/integrated-agents). */
   conversation?: string | undefined;
+  /** `names`: each record of `data.tools` holds only `use.id` and `use.name`, with no tool input and no result. Use it when you show no tool input or output: the answer is smaller and faster. */
+  tools?: ListSandboxEventsRequestTools | (string & {}) | undefined;
   /** The `ETag` of the last page you read. If the page is unchanged, the answer is `304` with no body. */
   ifNoneMatch?: string | undefined;
 }
@@ -4322,6 +4330,8 @@ export interface UpdateSandboxRequest {
   labels?: UpdateSandboxRequestLabelsMap | null | undefined;
   /** New auto-stop TTL. The deadline becomes now + `ttlSeconds`, so calling this again extends a running sandbox's life. `null` disables auto-stop. */
   ttlSeconds?: number | null | undefined;
+  /** With `ttlSeconds`: the auto-stop only moves later, never earlier. A sandbox whose auto-stop is already later, or that has none, keeps it. Several scripts that keep one sandbox alive for their own work can each call this safely. */
+  extendOnly?: boolean | undefined;
   /** Rename the sandbox's stable subdomain (the `<subdomain>.on.boat.dev` label). Lowercase letters, digits and hyphens; no leading/trailing/double hyphens; cannot end in `-desktop` or `-<number>` (reserved for the desktop and hosted-port URLs). Must be globally unique. The base URL, desktop URL and every live `host <port>` URL are re-pointed to the new name with no downtime and their access tokens preserved; the old URLs stop resolving. On a transient routing error the rename is saved but returns 502 `gateway_error` - retry with the same value to finish activating routes. */
   subdomain?: string | undefined;
 }
@@ -4503,7 +4513,7 @@ export const attachCommand: API.StreamingOperationMethod<
 }));
 
 export type CommandHistoryError = BadRequest | NotFound | BoatOpError;
-/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 7 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`), newest first. Works while the sandbox is stopped. */
+/** List the command and process history Every command run through `POST /sandboxes/{sandboxId}/commands` in the last 7 days, and every other process that wrote to its stdout/stderr in the last 72 hours (mode `process`). Newest first, by `startedAt`. Works while the sandbox is stopped. */
 export const commandHistory: API.OperationMethod<
   CommandHistoryRequest,
   CommandHistoryResponse,
@@ -6170,7 +6180,7 @@ export type RecoverSandboxError =
   | RecoverUnsupported
   | RecoverResetFailed
   | BoatOpError;
-/** Recover a sandbox that stopped responding Power-cycle the machine of a sandbox that stopped answering. The disk is not touched. The sandbox usually answers again within 1-2 minutes and then saves your work by itself; `sandbox.recovered` fires when it does. Refused with `409`: - `sandbox_is_reachable`: the sandbox answers normally. - `too_soon`: a recover started less than 10 minutes ago. - `no_machine`: the sandbox has no machine. Resume it instead. - `recover_unsupported`: its machine cannot be power-cycled. Wait for it to answer, or stop it with `{"force": true}` and resume it from its last good snapshot. With no snapshot, a forced stop loses everything. - `reset_failed`: the power-cycle failed. Reply to the incident email. */
+/** Recover a sandbox that stopped responding Bring back a sandbox that stopped answering. The call answers at once; the work runs in the background. `sandbox.recovered` fires when it answers again. - Its machine runs: boat restarts the boat agent, then the machine if the sandbox still does not answer after 2 minutes. The disk is kept. - Its machine is gone: boat moves the sandbox to a new machine from its last snapshot. Anything written after that snapshot is lost. `message` gives its time. Refused with `409`: - `sandbox_is_reachable`: the sandbox answers normally. - `too_soon`: a recover started less than 10 minutes ago. - `node_unreachable`: the server that holds its disk does not answer, so the disk can come back. Wait, or stop it with `{"force": true}` and resume it from its last snapshot. - `no_snapshot`: its machine is gone and it never completed a snapshot. Contact support. - `no_machine`, `sandbox_stopped`: the sandbox is stopped or stopping. Resume it. - `sandbox_asleep`: the sandbox sleeps. Resume it. */
 export const recoverSandbox: API.OperationMethod<
   RecoverSandboxRequest,
   RecoverSandboxResponse,
@@ -7322,6 +7332,7 @@ function __c19(j: number): any {
           sort: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           conversation: S.optional(S.String.pipe(T.Query())),
+          tools: S.optional(S.String.pipe(T.Query())),
           ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/events", code: 200 })),
       ).annotate({ identifier: "ListSandboxEventsRequest" });
@@ -8208,6 +8219,7 @@ function __c62(j: number): any {
           name: S.optional(S.String),
           labels: S.optional(S.NullOr(__S(3072, __c96, 0))),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
+          extendOnly: S.optional(S.Boolean),
           subdomain: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/sandboxes/{sandboxId}", code: 200 })),
       ).annotate({ identifier: "UpdateSandboxRequest" });
@@ -8436,6 +8448,7 @@ function __c74(j: number): any {
           include: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          startedAfter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/command-history", code: 200 }),
         ),
@@ -9571,6 +9584,7 @@ function __c133(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           conversation: S.optional(S.String.pipe(T.Query())),
+          tools: S.optional(S.String.pipe(T.Query())),
           promptId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/events/stream", code: 200 })),
       ).annotate({ identifier: "EventsStreamRequest" });

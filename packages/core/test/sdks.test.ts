@@ -10,7 +10,7 @@ import { describe, expect, test } from "vitest";
 const PACKAGES = join(import.meta.dirname, "..", "..");
 
 /** Library packages: no generated SDK, so none of the checks apply. */
-const LIBRARIES = new Set(["core", "aws4signer", "dev"]);
+const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev"]);
 
 const sdks = readdirSync(PACKAGES)
   .filter((name) => !LIBRARIES.has(name) && existsSync(join(PACKAGES, name, "package.json")))
@@ -20,6 +20,7 @@ const sdks = readdirSync(PACKAGES)
 const NO_OP_ERROR: Record<string, string> = {
   aws: "re-exports @distilled.cloud/s3's errors, whose CommonErrors include ParseError",
   "expo-eas": "GraphQL Query SDK; errors are typed per root by core/graphql",
+  hashnode: "GraphQL Query SDK; errors are typed per root by core/graphql",
   linear: "GraphQL Query SDK; errors are typed per root by core/graphql",
   s3: "hand-written protocols; CommonErrors (src/errors.ts) reads ParseError from AwsProtocol's type",
   railway: "GraphQL Query SDK; errors are typed per root by core/graphql",

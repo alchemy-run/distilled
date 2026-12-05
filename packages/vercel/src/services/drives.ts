@@ -81,6 +81,57 @@ export class PaymentRequired
     [{ status: 402 }],
   ) {}
 
+export interface CreateDriveSnapshotRequest {
+  /** Name of the source drive. */
+  driveName: string;
+  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Snapshot name, unique within the drive. */
+  name: string;
+}
+/** This object contains information related to a Vercel Sandbox Drive Snapshot. */
+export interface DriveSnapshot {
+  /** The time when the drive snapshot was created, in milliseconds since the epoch. */
+  createdAt: number;
+  /** The ID of the drive that this snapshot was created from. */
+  driveId: string;
+  /** The name of the drive that this snapshot was created from. */
+  driveName: string;
+  /** The unique drive snapshot ID. */
+  id: string;
+  /** The drive snapshot size in bytes. */
+  maxSizeBytes: number;
+  /** The unique drive snapshot name within the drive. */
+  name: string;
+  /** The project that owns the drive. */
+  projectId: string;
+  /** The region where the drive snapshot is stored. */
+  region: string;
+  /** The measured snapshot size in bytes. */
+  sizeBytes: number;
+}
+export interface CreateDriveSnapshotResponse {
+  snapshot: DriveSnapshot;
+}
+export interface DeleteDriveSnapshotRequest {
+  /** The source drive name or ID. */
+  driveNameOrId: string;
+  /** The snapshot name or ID within the drive. */
+  snapshotNameOrId: string;
+  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface DeleteDriveSnapshotResponse {
+  snapshot: DriveSnapshot;
+}
 export interface DeleteDriveV1Request {
   /** The drive name or ID. */
   nameOrId: string;
@@ -123,6 +174,21 @@ export interface Drive {
 export interface DeleteDriveV1Response {
   drive: Drive;
 }
+export interface ForkDriveSnapshotV1Request {
+  /** Name of the source drive to fork. */
+  name: string;
+  /** Snapshot name, unique within the drive. */
+  snapshotName: string;
+  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ForkDriveSnapshotV1Response {
+  drive: Drive;
+}
 export interface ForkDriveV1Request {
   /** Name of the source drive to fork. */
   name: string;
@@ -135,6 +201,21 @@ export interface ForkDriveV1Request {
 }
 export interface ForkDriveV1Response {
   drive: Drive;
+}
+export interface GetDriveSnapshotRequest {
+  /** Name of the source drive. */
+  driveName: string;
+  /** Snapshot name, unique within the drive. */
+  snapshotName: string;
+  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface GetDriveSnapshotResponse {
+  snapshot: DriveSnapshot;
 }
 export interface GetDriveV1Request {
   /** The drive name or ID. */
@@ -187,6 +268,37 @@ export interface GetOrCreateDriveV1Request {
 export interface GetOrCreateDriveV1Response {
   drive: Drive;
 }
+/** Field to sort snapshots by. */
+export type ListDriveSnapshotsRequestSortBy = "name" | "createdAt";
+/** Sort direction for results. */
+export type ListDriveSnapshotsRequestSortOrder = "asc" | "desc";
+export interface ListDriveSnapshotsRequest {
+  /** Name of the source drive. */
+  driveName: string;
+  /** The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** Maximum number of snapshots to return in the response. Used for pagination. */
+  limit?: number | undefined;
+  /** Opaque pagination cursor from a previous response. */
+  cursor?: string | undefined;
+  /** Field to sort snapshots by. */
+  sortBy?: ListDriveSnapshotsRequestSortBy | (string & {}) | undefined;
+  /** Sort direction for results. */
+  sortOrder?: ListDriveSnapshotsRequestSortOrder | (string & {}) | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ListDriveSnapshotsResponsePagination {
+  count: number;
+  next: string | null;
+}
+export type ListDriveSnapshotsResponseSnapshotsList = Array<DriveSnapshot>;
+export interface ListDriveSnapshotsResponse {
+  pagination: ListDriveSnapshotsResponsePagination;
+  snapshots: ListDriveSnapshotsResponseSnapshotsList;
+}
 /** Field to sort drives by. */
 export type ListDrivesV1RequestSortBy = "createdAt" | "updatedAt" | "name";
 /** Sort direction for results. */
@@ -210,14 +322,53 @@ export interface ListDrivesV1Request {
   slug?: string | undefined;
 }
 export type ListDrivesV1ResponseDrivesList = Array<Drive>;
-export interface ListDrivesV1ResponsePagination {
-  count: number;
-  next: string | null;
-}
+export type ListDrivesV1ResponsePagination = ListDriveSnapshotsResponsePagination;
 export interface ListDrivesV1Response {
   drives: ListDrivesV1ResponseDrivesList;
-  pagination: ListDrivesV1ResponsePagination;
+  pagination: ListDriveSnapshotsResponsePagination;
 }
+export type CreateDriveSnapshotError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Create a drive snapshot Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive. */
+export const createDriveSnapshot: API.OperationMethod<
+  CreateDriveSnapshotRequest,
+  CreateDriveSnapshotResponse,
+  CreateDriveSnapshotError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<CreateDriveSnapshotRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<CreateDriveSnapshotResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDriveSnapshot",
+}));
+
+export type DeleteDriveSnapshotError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Delete a drive snapshot Deletes a drive snapshot by name or ID from a drive identified by name or ID. */
+export const deleteDriveSnapshot: API.OperationMethod<
+  DeleteDriveSnapshotRequest,
+  DeleteDriveSnapshotResponse,
+  DeleteDriveSnapshotError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<DeleteDriveSnapshotRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<DeleteDriveSnapshotResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDriveSnapshot",
+}));
+
 export type DeleteDriveV1Error = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Delete a drive Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion. */
 export const deleteDriveV1: API.OperationMethod<
@@ -226,14 +377,38 @@ export const deleteDriveV1: API.OperationMethod<
   DeleteDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteDriveV1Request>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteDriveV1Response>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteDriveV1Request>,
+  output: __S(44, __c11, 0) as any as S.Schema<DeleteDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDriveV1",
+}));
+
+export type ForkDriveSnapshotV1Error =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Fork a drive snapshot Create a writable drive from a named snapshot of the source drive. */
+export const forkDriveSnapshotV1: API.OperationMethod<
+  ForkDriveSnapshotV1Request,
+  ForkDriveSnapshotV1Response,
+  ForkDriveSnapshotV1Error,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(52, __c13, 0) as any as S.Schema<ForkDriveSnapshotV1Request>,
+  output: __S(44, __c11, 0) as any as S.Schema<ForkDriveSnapshotV1Response>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ForkDriveSnapshotV1",
 }));
 
 export type ForkDriveV1Error =
@@ -250,14 +425,32 @@ export const forkDriveV1: API.OperationMethod<
   ForkDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ForkDriveV1Request>,
-  output: __S(4, __c1, 0) as any as S.Schema<ForkDriveV1Response>,
+  input: __S(56, __c14, 0) as any as S.Schema<ForkDriveV1Request>,
+  output: __S(44, __c11, 0) as any as S.Schema<ForkDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ForkDriveV1",
+}));
+
+export type GetDriveSnapshotError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get a drive snapshot Retrieves a drive snapshot by its name. */
+export const getDriveSnapshot: API.OperationMethod<
+  GetDriveSnapshotRequest,
+  GetDriveSnapshotResponse,
+  GetDriveSnapshotError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetDriveSnapshotRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<GetDriveSnapshotResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDriveSnapshot",
 }));
 
 export type GetDriveV1Error = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -268,8 +461,8 @@ export const getDriveV1: API.OperationMethod<
   GetDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetDriveV1Request>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetDriveV1Response>,
+  input: __S(4, __c1, 0) as any as S.Schema<GetDriveV1Request>,
+  output: __S(44, __c11, 0) as any as S.Schema<GetDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -292,14 +485,32 @@ export const getOrCreateDriveV1: API.OperationMethod<
   GetOrCreateDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
+  output: __S(44, __c11, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrCreateDriveV1",
+}));
+
+export type ListDriveSnapshotsError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** List drive snapshots Retrieves a paginated list of snapshots from the given drive. */
+export const listDriveSnapshots: API.OperationMethod<
+  ListDriveSnapshotsRequest,
+  ListDriveSnapshotsResponse,
+  ListDriveSnapshotsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<ListDriveSnapshotsRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<ListDriveSnapshotsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDriveSnapshots",
 }));
 
 export type ListDrivesV1Error = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -310,8 +521,8 @@ export const listDrivesV1: API.OperationMethod<
   ListDrivesV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListDrivesV1Request>,
-  output: __S(27, __c6, 3) as any as S.Schema<ListDrivesV1Response>,
+  input: __S(20, __c5, 0) as any as S.Schema<ListDrivesV1Request>,
+  output: __S(22, __c5, 2) as any as S.Schema<ListDrivesV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -326,6 +537,179 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          driveName: S.String.pipe(T.Label()),
+          snapshotName: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/drives/{driveName}/snapshots/{snapshotName}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDriveSnapshotRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nameOrId: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{nameOrId}", code: 200 })),
+      ).annotate({ identifier: "GetDriveV1Request" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          projectId: S.optional(S.String),
+          maxSizeBytes: S.optional(S.Number),
+          region: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}", code: 200 })),
+      ).annotate({ identifier: "GetOrCreateDriveV1Request" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          driveName: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          sortBy: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{driveName}/snapshots", code: 200 })),
+      ).annotate({ identifier: "ListDriveSnapshotsRequest" });
+    case 1:
+      return S.Array(__S(32, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(16, __c4, 0),
+          snapshots: __S(13, __c3, 1),
+        }),
+      ).annotate({ identifier: "ListDriveSnapshotsResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListDriveSnapshotsResponsePagination" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          sortBy: S.optional(S.String.pipe(T.Query())),
+          namePrefix: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives", code: 200 })),
+      ).annotate({ identifier: "ListDrivesV1Request" });
+    case 1:
+      return S.Array(__S(48, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          drives: __S(21, __c5, 1),
+          pagination: __S(16, __c4, 0),
+        }),
+      ).annotate({ identifier: "ListDrivesV1Response" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          driveName: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{driveName}/snapshots", code: 200 })),
+      ).annotate({ identifier: "CreateDriveSnapshotRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          snapshot: __S(32, __c8, 0),
+        }),
+      ).annotate({ identifier: "CreateDriveSnapshotResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          driveId: S.String,
+          driveName: S.String,
+          id: S.String,
+          maxSizeBytes: S.Number,
+          name: S.String,
+          projectId: S.String,
+          region: S.String,
+          sizeBytes: S.Number,
+        }),
+      ).annotate({ identifier: "DriveSnapshot" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          driveNameOrId: S.String.pipe(T.Label()),
+          snapshotNameOrId: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDriveSnapshotRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           nameOrId: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -334,17 +718,17 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteDriveV1Request" });
   }
 }
-function __c1(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          drive: __S(8, __c2, 0),
+          drive: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "DeleteDriveV1Response" });
   }
 }
-function __c2(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -365,7 +749,27 @@ function __c2(j: number): any {
       ).annotate({ identifier: "Drive" });
   }
 }
-function __c3(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          snapshotName: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/drives/{name}/snapshots/{snapshotName}/fork",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ForkDriveSnapshotV1Request" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -376,67 +780,6 @@ function __c3(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fork", code: 200 })),
       ).annotate({ identifier: "ForkDriveV1Request" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nameOrId: S.String.pipe(T.Label()),
-          projectId: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{nameOrId}", code: 200 })),
-      ).annotate({ identifier: "GetDriveV1Request" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String),
-          maxSizeBytes: S.optional(S.Number),
-          region: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}", code: 200 })),
-      ).annotate({ identifier: "GetOrCreateDriveV1Request" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          sortBy: S.optional(S.String.pipe(T.Query())),
-          namePrefix: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/drives", code: 200 })),
-      ).annotate({ identifier: "ListDrivesV1Request" });
-    case 1:
-      return S.Array(__S(8, __c2, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ListDrivesV1ResponsePagination" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          drives: __S(25, __c6, 1),
-          pagination: __S(26, __c6, 2),
-        }),
-      ).annotate({ identifier: "ListDrivesV1Response" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
