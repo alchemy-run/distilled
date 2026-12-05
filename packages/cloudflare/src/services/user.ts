@@ -483,7 +483,12 @@ export interface GetSpectrumAnalyticsZonesReportResultItem {
 export type GetSpectrumAnalyticsZonesReportResultList =
   Array<GetSpectrumAnalyticsZonesReportResultItem>;
 export type GetSpectrumAnalyticsZonesReportResponse = GetSpectrumAnalyticsZonesReportResultList;
-export interface GetSubscriptionRequest {}
+export interface GetSubscriptionRequest {
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of items per page. */
+  perPage?: number | undefined;
+}
 export type SubscriptionsGetResultItemFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
 export type SubscriptionsGetResultItemRatePlanIdCase0 =
   | "free"
@@ -2094,7 +2099,10 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({})
+        S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
           .pipe(T.Http({ method: "GET", uri: "/user/subscriptions", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionRequest" });

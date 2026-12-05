@@ -8,6 +8,16 @@
     },
     {
       "op": "move",
+      "from": "/shapes/com.cloudflare.user#SubscriptionsGetRequest",
+      "path": "/shapes/com.cloudflare.user#GetSubscriptionRequest"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.user#GetSubscription/input/target",
+      "value": "com.cloudflare.user#GetSubscriptionRequest"
+    },
+    {
+      "op": "move",
       "from": "/shapes/com.cloudflare.user#SubscriptionsGetResponse",
       "path": "/shapes/com.cloudflare.user#GetSubscriptionResponse"
     },

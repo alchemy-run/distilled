@@ -627,7 +627,7 @@ export interface ListHistoryRequest {
   accountId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
-  /** Number of items per page. */
+  /** Number of items per page. Values above 50 are capped at 50. */
   perPage?: number | undefined;
   /** Filter billing history by status. */
   status?: string | undefined;
