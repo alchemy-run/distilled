@@ -2221,7 +2221,7 @@ export const updateClickPipeSettings: API.OperationMethod<
 }));
 
 export type UpdateClickPipeStateError = ClickHouseCloudOpError;
-/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. */
+/** Update ClickPipe state Start, stop or resync ClickPipe. Stopping a ClickPipe will stop the ingestion process from any state. Starting is allowed for ClickPipes in the "Stopped" state or with a "Failed" state. Resyncing is only for Postgres and MySQL pipes and can be done from any state. Resyncing also requires database access to the service; starting and stopping do not. */
 export const updateClickPipeState: API.OperationMethod<
   UpdateClickPipeStateRequest,
   ClickPipe,
