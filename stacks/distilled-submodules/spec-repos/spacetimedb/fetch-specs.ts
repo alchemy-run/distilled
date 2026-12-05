@@ -3,11 +3,12 @@
  * Assembles SpacetimeDB's HTTP management API into ../specs/.
  *
  * SpacetimeDB does not publish a first-party OpenAPI file. The official HTTP
- * docs live at https://spacetimedb.com/docs/http and are catalogued from
- * https://spacetimedb.com/llms.txt. This script snapshots those vendor pages
- * (llms.txt + the HTTP markdown derived from each docs page) and writes a
- * minimal OpenAPI document covering /v1/database, /v1/identity, and GET
- * /v1/ping. Generate never crawls live docs.
+ * docs are published at https://spacetimedb.com/docs/http and catalogued from
+ * https://spacetimedb.com/llms.txt; their Markdown source lives in
+ * clockworklabs/SpacetimeDB under docs/docs/00300-resources/00200-http-api/.
+ * This script snapshots llms.txt and that Markdown, and writes a minimal
+ * OpenAPI document covering /v1/database, /v1/identity, and GET /v1/ping.
+ * Generate never crawls live docs.
  *
  * Usage:
  *   node fetch-specs.ts
@@ -30,10 +31,14 @@ const DOCS_DIR = `${SPECS_DIR}/docs`;
 const OUTPUT_PATH = `${SPECS_DIR}/openapi.json`;
 const USER_AGENT = "distilled.cloud-spacetimedb-spec-mirror";
 
+const DOCS_REPO = "clockworklabs/SpacetimeDB";
+const DOCS_REF = "master";
+const HTTP_DOCS_DIR = "docs/docs/00300-resources/00200-http-api";
+
 const HTTP_DOC_PAGES = [
-  { path: "/docs/http/database", file: "http/database.md" },
-  { path: "/docs/http/identity", file: "http/identity.md" },
-  { path: "/docs/http/authorization", file: "http/authorization.md" },
+  { path: "00300-database.md", file: "http/database.md" },
+  { path: "00200-identity.md", file: "http/identity.md" },
+  { path: "00100-authorization.md", file: "http/authorization.md" },
 ] as const;
 
 /** WebSocket upgrade and database-defined catch-all — not the HTTP management API. */
@@ -67,7 +72,7 @@ async function fetchText(url: string, attempts = 8): Promise<string> {
       const response = await fetch(url, {
         headers: {
           "user-agent": USER_AGENT,
-          accept: "text/html, text/plain, text/markdown, */*",
+          accept: "text/plain, text/markdown, */*",
         },
         redirect: "follow",
       });
@@ -93,71 +98,6 @@ async function fetchText(url: string, attempts = 8): Promise<string> {
     }
   }
   throw lastError ?? new FetchError(url);
-}
-
-const decodeEntities = (value: string): string =>
-  value
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
-
-const stripTags = (html: string): string =>
-  decodeEntities(html.replace(/<[^>]+>/g, ""))
-    .replace(/\s+/g, " ")
-    .trim();
-
-/** Deterministic markdown from a Docusaurus HTTP docs page (classes/CDN hashes dropped). */
-function htmlToMarkdown(html: string): string {
-  const article = html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html;
-  let s = article
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<nav[\s\S]*?<\/nav>/gi, "")
-    .replace(/<svg[\s\S]*?<\/svg>/gi, "")
-    .replace(/<footer[\s\S]*?<\/footer>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "");
-
-  s = s.replace(/<pre[^>]*>\s*<code[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/gi, (_, code) => {
-    const text = decodeEntities(String(code).replace(/<[^>]+>/g, "")).replace(/\n+$/, "");
-    return `\n\n\`\`\`\n${text}\n\`\`\`\n\n`;
-  });
-
-  s = s.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, inner) => {
-    return `\n\n${"#".repeat(Number(n))} ${stripTags(inner)}\n\n`;
-  });
-
-  s = s.replace(/<table[\s\S]*?<\/table>/gi, (table) => {
-    const rows = [...table.matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((row) =>
-      [...row[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((cell) =>
-        stripTags(cell[1] ?? ""),
-      ),
-    );
-    if (rows.length === 0) return "";
-    const header = rows[0]!;
-    const sep = header.map(() => "---");
-    const lines = [
-      `| ${header.join(" | ")} |`,
-      `| ${sep.join(" | ")} |`,
-      ...rows.slice(1).map((r) => `| ${r.join(" | ")} |`),
-    ];
-    return `\n\n${lines.join("\n")}\n\n`;
-  });
-
-  s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => `- ${stripTags(inner)}\n`);
-  s = s.replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (_, inner) => `\n${stripTags(inner)}\n`);
-  s = s.replace(/<br\s*\/?>/gi, "\n");
-  s = s.replace(/<[^>]+>/g, "");
-  s = decodeEntities(s);
-  s = s
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-  return `${s}\n`;
 }
 
 function normalizePath(pathTemplate: string): string {
@@ -898,15 +838,11 @@ async function main() {
 
   const kept: Array<{ page: string; file: string; markdown: string }> = [];
   for (const page of HTTP_DOC_PAGES) {
-    const url = `${ORIGIN}${page.path}`;
+    const url = `https://raw.githubusercontent.com/${DOCS_REPO}/${DOCS_REF}/${HTTP_DOCS_DIR}/${page.path}`;
     console.log(`Fetching ${url}...`);
-    const html = await fetchText(url);
-    if (!html.includes("SpacetimeDB") || html.trim().length < 200) {
-      throw new Error(`${url} did not look like SpacetimeDB HTTP docs`);
-    }
-    const markdown = htmlToMarkdown(html);
+    const markdown = await fetchText(url);
     if (!markdown.includes("/v1/")) {
-      throw new Error(`${url} converted to markdown without /v1/ routes — refusing to continue`);
+      throw new Error(`${url} has no /v1/ routes — refusing to continue`);
     }
     const localPath = join(DOCS_DIR, page.file);
     await mkdir(dirname(localPath), { recursive: true });
