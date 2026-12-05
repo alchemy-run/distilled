@@ -658,41 +658,40 @@ export interface ClientAssertionOptions {
  */
 export const fromClientAssertion = (
   options: ClientAssertionOptions,
-): Layer.Layer<Credentials, ConfigError> =>
-  layer(
-    Effect.suspend(() => {
-      const tokenUrl = tokenEndpoint(
-        options.authorityHost ?? DEFAULT_AUTHORITY_HOST,
-        options.tenantId,
-      );
-      if (tokenUrl instanceof ConfigError) return Effect.fail(tokenUrl);
-      const identity = { tokenUrl, clientId: options.clientId };
-      return makeConfig(
-        (scope) =>
-          options.assertion.pipe(
-            Effect.mapError(
-              (e) =>
-                new TokenRequestFailed({
-                  message: `Cannot get the client assertion for client ${options.clientId}: ${e.message}`,
-                  scope,
-                }),
-            ),
-            Effect.flatMap((assertion) =>
-              requestClientAssertionToken(
-                identity,
-                Redacted.isRedacted(assertion) ? Redacted.value(assertion) : assertion,
-                scope,
-              ),
-            ),
+): Layer.Layer<Credentials, ConfigError> => layer(clientAssertionConfig(options));
+
+const clientAssertionConfig = (
+  options: ClientAssertionOptions,
+): Effect.Effect<Config, ConfigError> => {
+  // Built once per layer value, so every build of it shares one token cache.
+  const tokenUrl = tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId);
+  if (tokenUrl instanceof ConfigError) return Effect.fail(tokenUrl);
+  const identity = { tokenUrl, clientId: options.clientId };
+  return makeConfig(
+    (scope) =>
+      options.assertion.pipe(
+        Effect.mapError(
+          (e) =>
+            new TokenRequestFailed({
+              message: `Cannot get the client assertion for client ${options.clientId}: ${e.message}`,
+              scope,
+            }),
+        ),
+        Effect.flatMap((assertion) =>
+          requestClientAssertionToken(
+            identity,
+            Redacted.isRedacted(assertion) ? Redacted.value(assertion) : assertion,
+            scope,
           ),
-        {
-          subscriptionId: Effect.succeed(options.subscriptionId ?? ""),
-          tenantId: options.tenantId,
-          apiBaseUrl: options.apiBaseUrl,
-        },
-      );
-    }),
+        ),
+      ),
+    {
+      subscriptionId: Effect.succeed(options.subscriptionId ?? ""),
+      tenantId: options.tenantId,
+      apiBaseUrl: options.apiBaseUrl,
+    },
   );
+};
 
 /**
  * Credentials of an AKS pod with Microsoft Entra Workload ID: the pod's
