@@ -117,7 +117,7 @@ export interface DetachPrecondition {
 export type DetachRepoResultPreconditionsList = Array<DetachPrecondition>;
 /** Real detach only. The gh/<owner>/<repo> addresses that now answer moved. */
 export type DetachRepoResultReleasedAddressesList = Array<string>;
-/** Real detach only. complete: every step finished. in_progress: the repository is native and frozen while the rewire runs on. stalled: the rewire stopped; the repository stays frozen until the core's sweep resumes it, after the lease expires, or a call resumes it. */
+/** Real detach only. The call answers in_progress as soon as the detach is admitted and writes are frozen. The repository is native and frozen while the rewire runs in the background. Poll statusUrl to follow it to its end. */
 export type DetachRepoResultStatus = "complete" | "in_progress" | "stalled";
 export interface DetachRepoResult {
   /** A URL to the JSON Schema for this object. */
@@ -136,9 +136,9 @@ export interface DetachRepoResult {
   releasedAddresses?: DetachRepoResultReleasedAddressesList | undefined;
   /** Account the checks applied to. */
   requestedBy: string;
-  /** Real detach only. complete: every step finished. in_progress: the repository is native and frozen while the rewire runs on. stalled: the rewire stopped; the repository stays frozen until the core's sweep resumes it, after the lease expires, or a call resumes it. */
+  /** Real detach only. The call answers in_progress as soon as the detach is admitted and writes are frozen. The repository is native and frozen while the rewire runs in the background. Poll statusUrl to follow it to its end. */
   status?: DetachRepoResultStatus | undefined;
-  /** in_progress and stalled only. The path of GET /api/v1/repos/{repoId}/detach. Poll it to follow the rewire to its end. */
+  /** in_progress only. The path of GET /api/v1/repos/{repoId}/detach. Poll it to follow the rewire to its end. */
   statusUrl?: string | undefined;
   targetProject: string;
   [key: string]: unknown;
@@ -802,7 +802,7 @@ export const deleteRepo: API.OperationMethod<
 }));
 
 export type DetachRepoError = EntireOpError;
-/** Detach a GitHub mirror into a native repository Converts the sole placement of a GitHub mirror into a native repository of the target project. The checks apply to the caller. Only a platform admin with an undelegated credential may set requestedBy to run them for another account. A dry run changes nothing and returns a snapshot: the detach checks every precondition again. A real detach freezes writes, waits for the mirror to match GitHub's refs, and rewires the repository. After the detach, only the target project grants member access. A public repository stays public, and platform admins keep access. It answers complete, in_progress while the rewire runs on, or stalled when the rewire stopped; the repository stays frozen until it finishes. An in_progress or stalled answer carries statusUrl, the path of GET /repos/{repoId}/detach. Poll it until it reads complete. A stalled detach reads in_progress again once the sweep or a call resumes it. A call on a detach that stopped after its group rewrite resumes it and skips the preconditions. A requester who fails the authorization rule, or a repo whose GitHub App is not installed, gets a refusal instead of a plan, so the github-app-installed and requester-authorized results always pass in a returned plan. import-complete fails until the placement's data plane marks its initial import complete. A mirror with no completed sync since the mark was introduced needs a resync first; if the check still fails after the sync, ask support. */
+/** Detach a GitHub mirror into a native repository Converts the sole placement of a GitHub mirror into a native repository of the target project. The checks apply to the caller. Only a platform admin with an undelegated credential may set requestedBy to run them for another account. A dry run changes nothing and returns a snapshot: the detach checks every precondition again. A real detach freezes writes, waits for the mirror to match GitHub's refs, and rewires the repository. After the detach, only the target project grants member access. A public repository stays public, and platform admins keep access. A real detach answers in_progress with statusUrl, the path of GET /repos/{repoId}/detach, once the group is rewritten. The rewire runs in the background and the repository stays frozen until it finishes. Poll statusUrl until it reads complete. A detach that stalls reads stalled, and reads in_progress again once the sweep or a call resumes it. A call on a detach that stopped after its group rewrite resumes it and skips the preconditions. A requester who fails the authorization rule, or a repo whose GitHub App is not installed, gets a refusal instead of a plan, so the github-app-installed and requester-authorized results always pass in a returned plan. import-complete fails until the placement's data plane marks its initial import complete. A mirror with no completed sync since the mark was introduced needs a resync first; if the check still fails after the sync, ask support. */
 export const detachRepo: API.OperationMethod<
   DetachRepoRequest,
   DetachRepoResult,
@@ -852,7 +852,7 @@ export const getRepo: API.OperationMethod<GetRepoRequest, Repo, GetRepoError, En
   }));
 
 export type GetRepoDetachError = EntireOpError;
-/** Read the state of a repository's detach Reports whether a detach of the repository is recorded, in progress, stalled, or complete, and its last finished step. Poll it after a detach answers in_progress or stalled: in_progress turns into complete when step 9 finishes. A stalled detach with resumable true reads in_progress again once the core's sweep resumes it. The sweep skips one with resumable false; a call to the detach from an admin of the repo's project or a platform admin resumes it. A requester who cannot see the repository gets 404. No other permission is needed. */
+/** Read the state of a repository's detach Reports whether a detach of the repository is recorded, in progress, stalled, or complete, and its last finished step. Poll it after a detach answers in_progress: in_progress turns into complete when step 9 finishes. A stalled detach with resumable true reads in_progress again once the core's sweep resumes it. The sweep skips one with resumable false; a call to the detach from an admin of the repo's project or a platform admin resumes it. A requester who cannot see the repository gets 404. No other permission is needed. */
 export const getRepoDetach: API.OperationMethod<
   GetRepoDetachRequest,
   RepoDetachState,

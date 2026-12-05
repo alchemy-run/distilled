@@ -456,13 +456,27 @@ export interface ListPluginInstallationRepositoriesRequest {
   plugin: string;
   /** Installation id */
   id: string;
+  /** next_cursor of the previous page */
+  cursor?: string | undefined;
+  /** Page size, 1 to 100. The default is 30. */
+  per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginRepoPlacement {
+  /** Origin of this copy's API. Absent when the server cannot derive it. */
   api_base_url?: string | undefined;
+  /** HTTPS clone URL of this copy. Absent when the server cannot build it. */
+  clone_url?: string | undefined;
+  /** entire:// clone URL of this copy. Absent when the server cannot build it. */
+  entire_clone_url?: string | undefined;
+  /** The region's cell id. */
   region: string;
+  /** processing_primary or mirror. Tolerate roles you do not know. */
   role: string;
   [key: string]: unknown;
 }
+/** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
 export type PluginRepositoryPlacementsList = Array<PluginRepoPlacement>;
 export interface PluginRepository {
   clone_url: string;
@@ -470,6 +484,7 @@ export interface PluginRepository {
   full_name: string;
   id: string;
   path: string;
+  /** The regions holding a copy, the processing_primary first. Git reads work against any placement. Writes go to the processing_primary. */
   placements: PluginRepositoryPlacementsList;
   [key: string]: unknown;
 }
@@ -477,8 +492,8 @@ export type PluginRepositoriesOutputBodyRepositoriesList = Array<PluginRepositor
 export interface PluginRepositoriesOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** Always null: the list is one page. */
-  next_cursor: unknown;
+  /** A cursor string, or null on the last page. Tolerate this field being omitted on the last page. */
+  next_cursor?: unknown | undefined;
   repositories: PluginRepositoriesOutputBodyRepositoriesList;
   [key: string]: unknown;
 }
@@ -614,6 +629,8 @@ export interface ListPluginUserInstallationRepositoriesRequest {
   cursor?: string | undefined;
   /** Page size, 1 to 100. The default is 30. */
   per_page?: string | undefined;
+  /** Literal case-insensitive substring match on the full name (owner/repo). */
+  q?: string | undefined;
 }
 export interface PluginUserInstallation {
   created_at: string;
@@ -1058,22 +1075,32 @@ export const listManagedPluginInstallations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginInstallationRepositoriesError = EntireOpError;
-/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. */
-export const listPluginInstallationRepositories: API.OperationMethod<
+/** List the repositories a plugin installation covers **Accepted credentials:** Plugin JWT, Plugin installation token. Called by the plugin with a JWT it signed for the installation, or with a token this core issued to the installation's automation. A page can be shorter than per_page while next_cursor continues the walk. A token scoped to one repository lists only that repository, on one page. */
+export const listPluginInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginInstallationRepositoriesRequest,
   PluginRepositoriesOutputBody,
   ListPluginInstallationRepositoriesError,
-  EntireOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
-  errors: [],
-  serviceErrors: EntireServiceErrors,
-  protocol: EntireCoreProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListPluginInstallationRepositories",
-}));
+  EntireOpContext,
+  PluginRepository
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c7, 0) as any as S.Schema<ListPluginInstallationRepositoriesRequest>,
+    output: __S(61, __c7, 5) as any as S.Schema<PluginRepositoriesOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPluginInstallationRepositories",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "repositories",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListPluginInstallationsError = EntireOpError;
 /** List the plugin's installations **Accepted credentials:** Plugin JWT. Called by the plugin with a JWT it signed. Lists the plugin's installations in every project and lifecycle state. The JWT's installation_id, if any, does not narrow the list. */
@@ -1533,6 +1560,9 @@ function __c7(j: number): any {
         S.Struct({
           plugin: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1546,6 +1576,8 @@ function __c7(j: number): any {
         S.StructWithRest(
           S.Struct({
             api_base_url: S.optional(S.String),
+            clone_url: S.optional(S.String),
+            entire_clone_url: S.optional(S.String),
             region: S.String,
             role: S.String,
           }),
@@ -1575,7 +1607,7 @@ function __c7(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            next_cursor: S.Unknown,
+            next_cursor: S.optional(S.Unknown),
             repositories: __S(60, __c7, 4),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1744,6 +1776,7 @@ function __c12(j: number): any {
           id: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

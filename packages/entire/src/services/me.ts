@@ -558,6 +558,31 @@ export interface MeProjectTrailCapabilities {
   can_edit: boolean;
   can_manage_scope: boolean;
 }
+export interface MeProjectTrailChangeAutoMergeEnabledBy {
+  id: string;
+  identity: ContributorIdentity;
+  login: string | null;
+}
+/** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+export type MeProjectTrailChangeAutoMergeSource = "requested" | "repo_default";
+export type MeProjectTrailChangeAutoMergeUnavailableReason =
+  | "not_rolled_out"
+  | "not_supported_for_github_repos"
+  | "policy_disabled"
+  | "gates_disabled"
+  | "no_blocking_gate"
+  | "not_open";
+export interface MeProjectTrailChangeAutoMerge {
+  /** Whether auto-merge can be switched on for this Change, apart from who asks. */
+  available: boolean;
+  /** Whether this Change merges by itself once its blocking gates pass. */
+  enabled: boolean;
+  enabled_at: string | null;
+  enabled_by: MeProjectTrailChangeAutoMergeEnabledBy;
+  /** requested when someone asked for it, repo_default when it came from the repository's opt_out policy. Null while off. */
+  source: MeProjectTrailChangeAutoMergeSource | null;
+  unavailable_reason: MeProjectTrailChangeAutoMergeUnavailableReason | null;
+}
 export type MeProjectTrailChangeMergeabilityConflictStatus = "clean" | "conflicting" | "unknown";
 export interface MeProjectTrailChangeMergeability {
   conflict_status: MeProjectTrailChangeMergeabilityConflictStatus;
@@ -571,6 +596,7 @@ export interface MeProjectTrailChangeMergeability {
 /** Stored gate/conflict readiness plus current base-branch checks for Changes on building Trails */
 export type MeProjectTrailChangeReadiness = "ready" | "in_review" | "none" | "unknown";
 export interface MeProjectTrailChange {
+  auto_merge: MeProjectTrailChangeAutoMerge;
   branch: string;
   created_at: string;
   has_code_changes: boolean;
@@ -955,7 +981,7 @@ export const listMyProjectTrails: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c4, 0) as any as S.Schema<ListMyProjectTrailsRequest>,
-    output: __S(145, __c4, 17) as any as S.Schema<MeProjectTrailsResponse>,
+    output: __S(147, __c4, 19) as any as S.Schema<MeProjectTrailsResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1180,6 +1206,25 @@ function __c4(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          identity: __S(134, __c4, 6),
+          login: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "MeProjectTrailChangeAutoMergeEnabledBy" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          available: S.Boolean,
+          enabled: S.Boolean,
+          enabled_at: S.NullOr(S.String),
+          enabled_by: __S(138, __c4, 10),
+          source: S.NullOr(S.String),
+          unavailable_reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "MeProjectTrailChangeAutoMerge" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           conflict_status: S.String,
           forge_merge_block: S.NullOr(S.String),
           head_sha: S.String,
@@ -1187,15 +1232,16 @@ function __c4(j: number): any {
           refreshed_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MeProjectTrailChangeMergeability" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
+          auto_merge: __S(139, __c4, 11),
           branch: S.String,
           created_at: S.String,
           has_code_changes: S.Boolean,
           id: S.String,
           last_activity_at: S.String,
-          mergeability: __S(138, __c4, 10),
+          mergeability: __S(140, __c4, 12),
           number: S.Number,
           readiness: S.String,
           ready_for_review: S.Boolean,
@@ -1206,16 +1252,16 @@ function __c4(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "MeProjectTrailChange" });
-    case 12:
-      return S.Array(__S(139, __c4, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           forge: S.String,
           project: S.String,
         }),
       ).annotate({ identifier: "MeTrailProjectReference" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           can_manage_trails: S.Boolean,
@@ -1223,10 +1269,10 @@ function __c4(j: number): any {
           jurisdiction: S.String,
           name: S.String,
           provider: S.String,
-          reference: __S(141, __c4, 13),
+          reference: __S(143, __c4, 15),
         }),
       ).annotate({ identifier: "MeTrailProject" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           assignee_account_ids: S.NullOr(__S(129, __c4, 1)),
@@ -1236,7 +1282,7 @@ function __c4(j: number): any {
           author_account_id: S.String,
           body: S.String,
           capabilities: __S(137, __c4, 9),
-          changes: S.NullOr(__S(140, __c4, 12)),
+          changes: S.NullOr(__S(142, __c4, 14)),
           closed_at: S.NullOr(S.String),
           created_at: S.String,
           id: S.String,
@@ -1249,7 +1295,7 @@ function __c4(j: number): any {
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: __S(142, __c4, 14),
+          project: __S(144, __c4, 16),
           repository_ids: S.NullOr(__S(320, __c10, 0)),
           status: S.String,
           title: S.String,
@@ -1257,13 +1303,13 @@ function __c4(j: number): any {
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeProjectTrail" });
-    case 16:
-      return S.Array(__S(143, __c4, 15));
-    case 17:
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(144, __c4, 16)),
+          items: S.NullOr(__S(146, __c4, 18)),
           jurisdiction: S.String,
           meta: __S(160, __c5, 0),
           next_cursor: S.NullOr(S.String),
