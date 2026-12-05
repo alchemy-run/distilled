@@ -743,3 +743,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-reddit-ads.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/hashnode/specs/spec-mirror-hashnode"]
+	path = packages/hashnode/specs/spec-mirror-hashnode
+	url = https://github.com/distilled-mirror/spec-mirror-hashnode.git
+	ignore = dirty
+	shallow = true
