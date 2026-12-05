@@ -1,10 +1,6 @@
 {
-  "description": "User in OrganizationMembership, PaginatedOrganizationMembership and User: name is null for some users, and the spec (which now marks it x-nullable) still lists it as required, so the key may be absent; drop name from required.",
+  "description": "User in OrganizationMembership and User: name is null for some users, and the spec (which now marks it x-nullable) still lists it as required, so the key may be absent; drop name from required.",
   "patches": [
-    {
-      "op": "remove",
-      "path": "/shapes/com.planetscale.api#PaginatedOrganizationMembershipDataItemUser/members/name/traits/smithy.api#required"
-    },
     {
       "op": "remove",
       "path": "/shapes/com.planetscale.api#OrganizationMembershipUser/members/name/traits/smithy.api#required"
