@@ -220,8 +220,10 @@ export interface OutboundPolicyTLSRoute {
   redirect?: OutboundPolicyRedirect | undefined;
 }
 export interface OutboundPolicyHeaderReplacement {
-  /** Secret whose keys the header value templates may reference. Empty for static values. */
+  /** Secret whose keys the header value templates may reference. Unset for static values. */
   secretId?: string | undefined;
+  /** Names an entry in the request's `outbound_policy_ephemeral_secrets`. */
+  ephemeralSecretRef?: string | undefined;
   /** Header name -> value template. A $-prefixed key name in the secret is replaced with the secret value; `$$` is a literal `$`. */
   headers?: StringMap | undefined;
 }
@@ -333,6 +335,8 @@ export interface Sandbox {
   rankedGpus?: GPUConfigList | undefined;
   /** If set, a paused Sandbox resumes when a client connects to one of its encrypted tunnels. Only persistent Sandboxes accept it, and only with an encrypted port, network access that isn't blocked, and no custom domain. */
   resumeOnConnect?: boolean | undefined;
+  /** Lifetime in seconds of the Sandbox's identity token, counted from when the token is minted, as the Sandbox's container starts. This is the token exposed as MODAL_IDENTITY_TOKEN when `include_oidc_identity_token` is set, and the one the Sandbox's cloud bucket mounts authenticate with. Must be at least the Sandbox's timeout and at most 2 days (the default). */
+  oidcIdentityTokenTtlSecs?: number | undefined;
 }
 export interface CreateSxSandboxRequest {
   appId?: string | undefined;
@@ -792,6 +796,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secretId: S.optional(S.String),
+          ephemeralSecretRef: S.optional(S.String),
           headers: S.optional(__S(17, __c0, 17)),
         }),
       ).annotate({ identifier: "OutboundPolicyHeaderReplacement" });
@@ -882,6 +887,7 @@ function __c1(j: number): any {
           drainTimeoutSecs: S.optional(S.Number),
           rankedGpus: S.optional(__S(40, __c1, 8)),
           resumeOnConnect: S.optional(S.Boolean),
+          oidcIdentityTokenTtlSecs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Sandbox" });
     case 10:
