@@ -252,7 +252,7 @@ export interface CreateDataCatalogMetricsRunRequest {
   name: string;
   /** Cache/execution behavior, same semantics as /query/. Omit to serve a fresh cache hit and calculate blocking when stale. * `blocking` - blocking * `async` - async * `lazy_async` - lazy_async * `force_blocking` - force_blocking * `force_async` - force_async * `force_cache` - force_cache */
   refresh?: CreateDataCatalogMetricsRunRequestRefresh | (string & {}) | undefined;
-  /** Override the start of the query window (e.g. '-7d'). Rejected for HogQLQuery metrics, whose window is fixed in SQL. */
+  /** Override the start of the query window (e.g. '-7d'). A HogQLQuery metric accepts date overrides only when its {filters} applies the date range. There, a date_from replaces the stored window, so an omitted date_to means up to today. A date_to alone keeps the stored start. */
   date_from?: string | undefined;
   /** Override the end of the query window. */
   date_to?: string | undefined;

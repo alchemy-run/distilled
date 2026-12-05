@@ -512,7 +512,7 @@ export interface ListWorkflowEmailLogRequest {
   date_from?: string | undefined;
   /** Only sends before this time. Defaults to now. */
   date_to?: string | undefined;
-  /** Page size. */
+  /** Page size, at most 200. */
   limit?: number | undefined;
   /** Sends to skip. */
   offset?: number | undefined;
