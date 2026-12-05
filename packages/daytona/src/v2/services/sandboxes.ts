@@ -1863,7 +1863,7 @@ export type GetSandboxError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Get a sandbox */
+/** Get a sandbox Timestamps may briefly trail `status` after a status change. */
 export const getSandbox: API.OperationMethod<
   GetSandboxRequest,
   Sandbox,
@@ -2476,7 +2476,7 @@ export type WaitSandboxesError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Wait for sandboxes */
+/** Wait for sandboxes Timestamps may briefly trail `status` after a status change. */
 export const waitSandboxes: API.OperationMethod<
   WaitSandboxesRequest,
   SandboxList,
