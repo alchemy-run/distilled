@@ -175,6 +175,8 @@ export interface CommentSlackThreadRef {
   url: string;
   /** Whether the requesting user can unlink this thread: it was linked from an existing Slack thread, and they linked it or are an organization admin. */
   can_unlink: boolean;
+  /** When an existing Slack thread was linked to this discussion. Null when the discussion was sent to Slack from PostHog. The root comment's created_at is the Slack thread's start, not this. */
+  linked_at: string | null;
 }
 export interface CommentOutput {
   id?: string | undefined;
@@ -817,6 +819,7 @@ function __c15(j: number): any {
           channel_name: S.String,
           url: S.String,
           can_unlink: S.Boolean,
+          linked_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CommentSlackThreadRef" });
     case 1:
