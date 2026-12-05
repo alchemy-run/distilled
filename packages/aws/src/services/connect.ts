@@ -26147,8 +26147,9 @@ export type UpdateWorkspaceVisibilityError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users
- * only, or none.
+ * Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all
+ * users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no
+ * one.
  */
 export const updateWorkspaceVisibility: API.OperationMethod<
   UpdateWorkspaceVisibilityRequest & RegionInput,

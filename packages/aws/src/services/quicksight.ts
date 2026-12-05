@@ -5557,6 +5557,62 @@ export interface Capabilities {
   CreateAndUpdateGongAction?: CapabilityState | undefined;
   ShareGongAction?: CapabilityState | undefined;
   UseGongAction?: CapabilityState | undefined;
+  AmplitudeAction?: CapabilityState | undefined;
+  CreateAndUpdateAmplitudeAction?: CapabilityState | undefined;
+  ShareAmplitudeAction?: CapabilityState | undefined;
+  UseAmplitudeAction?: CapabilityState | undefined;
+  AmazonSellingPartnerAction?: CapabilityState | undefined;
+  CreateAndUpdateAmazonSellingPartnerAction?: CapabilityState | undefined;
+  ShareAmazonSellingPartnerAction?: CapabilityState | undefined;
+  UseAmazonSellingPartnerAction?: CapabilityState | undefined;
+  DocusignAction?: CapabilityState | undefined;
+  CreateAndUpdateDocusignAction?: CapabilityState | undefined;
+  ShareDocusignAction?: CapabilityState | undefined;
+  UseDocusignAction?: CapabilityState | undefined;
+  EpiqAIAction?: CapabilityState | undefined;
+  CreateAndUpdateEpiqAIAction?: CapabilityState | undefined;
+  ShareEpiqAIAction?: CapabilityState | undefined;
+  UseEpiqAIAction?: CapabilityState | undefined;
+  InformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+  CreateAndUpdateInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+  ShareInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+  UseInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+  InformaticaDataExplorerAction?: CapabilityState | undefined;
+  CreateAndUpdateInformaticaDataExplorerAction?: CapabilityState | undefined;
+  ShareInformaticaDataExplorerAction?: CapabilityState | undefined;
+  UseInformaticaDataExplorerAction?: CapabilityState | undefined;
+  NetDocumentsAction?: CapabilityState | undefined;
+  CreateAndUpdateNetDocumentsAction?: CapabilityState | undefined;
+  ShareNetDocumentsAction?: CapabilityState | undefined;
+  UseNetDocumentsAction?: CapabilityState | undefined;
+  VeriskAction?: CapabilityState | undefined;
+  CreateAndUpdateVeriskAction?: CapabilityState | undefined;
+  ShareVeriskAction?: CapabilityState | undefined;
+  UseVeriskAction?: CapabilityState | undefined;
+  HarveyLegalAIAction?: CapabilityState | undefined;
+  CreateAndUpdateHarveyLegalAIAction?: CapabilityState | undefined;
+  ShareHarveyLegalAIAction?: CapabilityState | undefined;
+  UseHarveyLegalAIAction?: CapabilityState | undefined;
+  AWSEventsCentralAction?: CapabilityState | undefined;
+  CreateAndUpdateAWSEventsCentralAction?: CapabilityState | undefined;
+  ShareAWSEventsCentralAction?: CapabilityState | undefined;
+  UseAWSEventsCentralAction?: CapabilityState | undefined;
+  TableauAction?: CapabilityState | undefined;
+  CreateAndUpdateTableauAction?: CapabilityState | undefined;
+  ShareTableauAction?: CapabilityState | undefined;
+  UseTableauAction?: CapabilityState | undefined;
+  ClioAction?: CapabilityState | undefined;
+  CreateAndUpdateClioAction?: CapabilityState | undefined;
+  ShareClioAction?: CapabilityState | undefined;
+  UseClioAction?: CapabilityState | undefined;
+  LegoraAction?: CapabilityState | undefined;
+  CreateAndUpdateLegoraAction?: CapabilityState | undefined;
+  ShareLegoraAction?: CapabilityState | undefined;
+  UseLegoraAction?: CapabilityState | undefined;
+  MetaAdsAction?: CapabilityState | undefined;
+  CreateAndUpdateMetaAdsAction?: CapabilityState | undefined;
+  ShareMetaAdsAction?: CapabilityState | undefined;
+  UseMetaAdsAction?: CapabilityState | undefined;
   Topic?: CapabilityState | undefined;
   EditVisualWithQ?: CapabilityState | undefined;
   BuildCalculatedFieldWithQ?: CapabilityState | undefined;
@@ -5763,6 +5819,31 @@ export interface Capabilities {
   CreateDynamoDbDataSource?: CapabilityState | undefined;
   UpdateDynamoDbDataSource?: CapabilityState | undefined;
   ShareDynamoDbDataSource?: CapabilityState | undefined;
+  RemoteManagedBrowserAutomation?: CapabilityState | undefined;
+  BrowserAutomation?: CapabilityState | undefined;
+  EngramBuilder?: CapabilityState | undefined;
+  KnowledgeMemory?: CapabilityState | undefined;
+  CreateAndUpdateBrandKit?: CapabilityState | undefined;
+  CodeExecution?: CapabilityState | undefined;
+  ShareFlows?: CapabilityState | undefined;
+  ShareFlowsWithNamespace?: CapabilityState | undefined;
+  ImageGeneration?: CapabilityState | undefined;
+  TaskManagement?: CapabilityState | undefined;
+  QuickDesktop?: CapabilityState | undefined;
+  ChatNotifications?: CapabilityState | undefined;
+  Skill?: CapabilityState | undefined;
+  ShareSkill?: CapabilityState | undefined;
+  ShareSkillWithNamespace?: CapabilityState | undefined;
+  Plugin?: CapabilityState | undefined;
+  SharePlugin?: CapabilityState | undefined;
+  UseSmartApprovals?: CapabilityState | undefined;
+  UseVoiceMode?: CapabilityState | undefined;
+  ManageTriggers?: CapabilityState | undefined;
+  Briefing?: CapabilityState | undefined;
+  ACPAgents?: CapabilityState | undefined;
+  SetSkillDefaultInstall?: CapabilityState | undefined;
+  SetSkillDefaultInstallForNamespace?: CapabilityState | undefined;
+  SetChatAgentDefaultInstall?: CapabilityState | undefined;
 }
 export type GovernanceCategoryName = string;
 export type DefaultCategoryEffect = "DENY_BY_DEFAULT" | (string & {});
@@ -43677,6 +43758,62 @@ function __c380(j: number): any {
           CreateAndUpdateGongAction: S.optional(S.String),
           ShareGongAction: S.optional(S.String),
           UseGongAction: S.optional(S.String),
+          AmplitudeAction: S.optional(S.String),
+          CreateAndUpdateAmplitudeAction: S.optional(S.String),
+          ShareAmplitudeAction: S.optional(S.String),
+          UseAmplitudeAction: S.optional(S.String),
+          AmazonSellingPartnerAction: S.optional(S.String),
+          CreateAndUpdateAmazonSellingPartnerAction: S.optional(S.String),
+          ShareAmazonSellingPartnerAction: S.optional(S.String),
+          UseAmazonSellingPartnerAction: S.optional(S.String),
+          DocusignAction: S.optional(S.String),
+          CreateAndUpdateDocusignAction: S.optional(S.String),
+          ShareDocusignAction: S.optional(S.String),
+          UseDocusignAction: S.optional(S.String),
+          EpiqAIAction: S.optional(S.String),
+          CreateAndUpdateEpiqAIAction: S.optional(S.String),
+          ShareEpiqAIAction: S.optional(S.String),
+          UseEpiqAIAction: S.optional(S.String),
+          InformaticaCatalogDiscoveryAction: S.optional(S.String),
+          CreateAndUpdateInformaticaCatalogDiscoveryAction: S.optional(S.String),
+          ShareInformaticaCatalogDiscoveryAction: S.optional(S.String),
+          UseInformaticaCatalogDiscoveryAction: S.optional(S.String),
+          InformaticaDataExplorerAction: S.optional(S.String),
+          CreateAndUpdateInformaticaDataExplorerAction: S.optional(S.String),
+          ShareInformaticaDataExplorerAction: S.optional(S.String),
+          UseInformaticaDataExplorerAction: S.optional(S.String),
+          NetDocumentsAction: S.optional(S.String),
+          CreateAndUpdateNetDocumentsAction: S.optional(S.String),
+          ShareNetDocumentsAction: S.optional(S.String),
+          UseNetDocumentsAction: S.optional(S.String),
+          VeriskAction: S.optional(S.String),
+          CreateAndUpdateVeriskAction: S.optional(S.String),
+          ShareVeriskAction: S.optional(S.String),
+          UseVeriskAction: S.optional(S.String),
+          HarveyLegalAIAction: S.optional(S.String),
+          CreateAndUpdateHarveyLegalAIAction: S.optional(S.String),
+          ShareHarveyLegalAIAction: S.optional(S.String),
+          UseHarveyLegalAIAction: S.optional(S.String),
+          AWSEventsCentralAction: S.optional(S.String),
+          CreateAndUpdateAWSEventsCentralAction: S.optional(S.String),
+          ShareAWSEventsCentralAction: S.optional(S.String),
+          UseAWSEventsCentralAction: S.optional(S.String),
+          TableauAction: S.optional(S.String),
+          CreateAndUpdateTableauAction: S.optional(S.String),
+          ShareTableauAction: S.optional(S.String),
+          UseTableauAction: S.optional(S.String),
+          ClioAction: S.optional(S.String),
+          CreateAndUpdateClioAction: S.optional(S.String),
+          ShareClioAction: S.optional(S.String),
+          UseClioAction: S.optional(S.String),
+          LegoraAction: S.optional(S.String),
+          CreateAndUpdateLegoraAction: S.optional(S.String),
+          ShareLegoraAction: S.optional(S.String),
+          UseLegoraAction: S.optional(S.String),
+          MetaAdsAction: S.optional(S.String),
+          CreateAndUpdateMetaAdsAction: S.optional(S.String),
+          ShareMetaAdsAction: S.optional(S.String),
+          UseMetaAdsAction: S.optional(S.String),
           Topic: S.optional(S.String),
           EditVisualWithQ: S.optional(S.String),
           BuildCalculatedFieldWithQ: S.optional(S.String),
@@ -43883,6 +44020,31 @@ function __c380(j: number): any {
           CreateDynamoDbDataSource: S.optional(S.String),
           UpdateDynamoDbDataSource: S.optional(S.String),
           ShareDynamoDbDataSource: S.optional(S.String),
+          RemoteManagedBrowserAutomation: S.optional(S.String),
+          BrowserAutomation: S.optional(S.String),
+          EngramBuilder: S.optional(S.String),
+          KnowledgeMemory: S.optional(S.String),
+          CreateAndUpdateBrandKit: S.optional(S.String),
+          CodeExecution: S.optional(S.String),
+          ShareFlows: S.optional(S.String),
+          ShareFlowsWithNamespace: S.optional(S.String),
+          ImageGeneration: S.optional(S.String),
+          TaskManagement: S.optional(S.String),
+          QuickDesktop: S.optional(S.String),
+          ChatNotifications: S.optional(S.String),
+          Skill: S.optional(S.String),
+          ShareSkill: S.optional(S.String),
+          ShareSkillWithNamespace: S.optional(S.String),
+          Plugin: S.optional(S.String),
+          SharePlugin: S.optional(S.String),
+          UseSmartApprovals: S.optional(S.String),
+          UseVoiceMode: S.optional(S.String),
+          ManageTriggers: S.optional(S.String),
+          Briefing: S.optional(S.String),
+          ACPAgents: S.optional(S.String),
+          SetSkillDefaultInstall: S.optional(S.String),
+          SetSkillDefaultInstallForNamespace: S.optional(S.String),
+          SetChatAgentDefaultInstall: S.optional(S.String),
         }),
       ).annotate({ identifier: "Capabilities" });
     case 1:

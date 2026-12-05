@@ -133,7 +133,7 @@ export class ValidationError
     "ValidationError",
     {
       reasons: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(785, __c49, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(945, __c59, 1)).annotate({
           identifier: "ErrorDetailList",
         }),
       ),
@@ -155,11 +155,11 @@ export interface BatchCreateUserRequestItem {
   codeValidation?: boolean | undefined;
 }
 export type BatchCreateUserRequestItems = BatchCreateUserRequestItem[];
-export type ClientToken = string;
+export type ClientToken = string | redacted.Redacted<string>;
 export interface BatchCreateUserRequest {
   networkId: string;
   users: BatchCreateUserRequestItem[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export type UserId = string;
 export interface User {
@@ -199,7 +199,7 @@ export type UserIds = string[];
 export interface BatchDeleteUserRequest {
   networkId: string;
   userIds: string[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export interface BatchUserSuccessResponseItem {
   userId: string;
@@ -214,7 +214,7 @@ export type Unames = string[];
 export interface BatchLookupUserUnameRequest {
   networkId: string;
   unames: string[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export type Uname = string;
 export interface BatchUnameSuccessResponseItem {
@@ -236,7 +236,7 @@ export interface BatchLookupUserUnameResponse {
 export interface BatchReinviteUserRequest {
   networkId: string;
   userIds: string[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export interface BatchReinviteUserResponse {
   message?: string | undefined;
@@ -248,7 +248,7 @@ export interface BatchResetDevicesForUserRequest {
   networkId: string;
   userId: string;
   appIds: string[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export interface BatchDeviceSuccessResponseItem {
   appId: string;
@@ -269,7 +269,7 @@ export interface BatchToggleUserSuspendStatusRequest {
   networkId: string;
   suspend: boolean;
   userIds: string[];
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export interface BatchToggleUserSuspendStatusResponse {
   message?: string | undefined;
@@ -305,11 +305,16 @@ export interface CreateDataRetentionBotChallengeResponse {
   challenge: string | redacted.Redacted<string>;
 }
 export type AccessLevel = "STANDARD" | "PREMIUM" | (string & {});
+export type TagKey = string;
+export type TagValue = string;
+export type NetworkTags = { [key: string]: string | undefined };
 export interface CreateNetworkRequest {
   networkName: string;
   accessLevel: AccessLevel;
   enablePremiumFreeTrial?: boolean | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
+  tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateNetworkResponse {
   networkId?: string | undefined;
@@ -341,7 +346,7 @@ export interface CreateSecurityGroupRequest {
   networkId: string;
   name: string;
   securityGroupSettings: SecurityGroupSettingsRequest;
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export type SecurityGroupStringList = string[];
 export interface CallingSettings {
@@ -426,7 +431,7 @@ export interface DeleteDataRetentionBotResponse {
 }
 export interface DeleteNetworkRequest {
   networkId: string;
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
 }
 export interface DeleteNetworkResponse {
   message?: string | undefined;
@@ -500,6 +505,7 @@ export interface GetNetworkResponse {
   freeTrialExpiration?: string | undefined;
   migrationState?: number | undefined;
   encryptionKeyArn?: string | undefined;
+  tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetNetworkSettingsRequest {
   networkId: string;
@@ -568,6 +574,14 @@ export interface GetSecurityGroupRequest {
 }
 export interface GetSecurityGroupResponse {
   securityGroup: SecurityGroup;
+}
+export interface GetServerlessDataRetentionResourcesRequest {
+  networkId: string;
+}
+export interface GetServerlessDataRetentionResourcesResponse {
+  s3BucketName?: string | undefined;
+  kmsKeyArn?: string | undefined;
+  passwordRecoveryKmsKeyArn?: string | undefined;
 }
 export interface GetUserRequest {
   networkId: string;
@@ -702,6 +716,7 @@ export interface Network {
   freeTrialExpiration?: string | undefined;
   migrationState?: number | undefined;
   encryptionKeyArn?: string | undefined;
+  tags?: { [key: string]: string | undefined } | undefined;
 }
 export type NetworkList = Network[];
 export interface ListNetworksResponse {
@@ -732,6 +747,13 @@ export interface ListSecurityGroupUsersResponse {
   users: User[];
   nextToken?: string | undefined;
 }
+export type NetworkResourceArn = string;
+export interface ListTagsForResourceRequest {
+  arn: string;
+}
+export interface ListTagsForResourceResponse {
+  tags?: { [key: string]: string | undefined } | undefined;
+}
 export type UserStatus = 1 | 2 | (number & {});
 export interface ListUsersRequest {
   networkId: string;
@@ -748,6 +770,15 @@ export interface ListUsersRequest {
 export interface ListUsersResponse {
   nextToken?: string | undefined;
   users?: User[] | undefined;
+}
+export interface PutServerlessDataRetentionResourcesRequest {
+  networkId: string;
+  s3BucketName: string;
+  kmsKeyArn: string;
+  passwordRecoveryKmsKeyArn?: string | undefined;
+}
+export interface PutServerlessDataRetentionResourcesResponse {
+  message?: string | undefined;
 }
 export interface RegisterOidcConfigRequest {
   networkId: string;
@@ -812,6 +843,36 @@ export interface RegisterOpentdfConfigResponse {
   clientSecret: string | redacted.Redacted<string>;
   provider: string;
 }
+export interface RegisterServerlessDataRetentionPortfolioRequest {
+  networkId: string;
+}
+export interface RegisterServerlessDataRetentionPortfolioResponse {
+  portfolioId: string;
+}
+export interface StartServerlessDataRetentionBotDeviceRequest {
+  networkId: string;
+}
+export interface StartServerlessDataRetentionBotDeviceResponse {
+  message?: string | undefined;
+}
+export interface StopDataRetentionBotDeviceRequest {
+  networkId: string;
+  dataRetentionType: string;
+}
+export interface StopDataRetentionBotDeviceResponse {
+  message?: string | undefined;
+}
+export interface TagResourceRequest {
+  arn: string;
+  tags: { [key: string]: string | undefined };
+}
+export interface TagResourceResponse {}
+export type TagKeyList = string[];
+export interface UntagResourceRequest {
+  arn: string;
+  tagKeys: string[];
+}
+export interface UntagResourceResponse {}
 export interface UpdateBotRequest {
   networkId: string;
   botId: string;
@@ -842,7 +903,7 @@ export interface UpdateGuestUserResponse {
 export interface UpdateNetworkRequest {
   networkId: string;
   networkName: string;
-  clientToken?: string | undefined;
+  clientToken?: string | redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
 }
 export interface UpdateNetworkResponse {
@@ -934,8 +995,8 @@ export const batchCreateUser: API.OperationMethod<
   BatchCreateUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(802, __c50, 2) as any as S.Schema<BatchCreateUserRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<BatchCreateUserResponse>,
+  input: __S(962, __c60, 2) as any as S.Schema<BatchCreateUserRequest>,
+  output: __S(963, __c60, 3) as any as S.Schema<BatchCreateUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -971,8 +1032,8 @@ export const batchDeleteUser: API.OperationMethod<
   BatchDeleteUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<BatchDeleteUserRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<BatchDeleteUserResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<BatchDeleteUserRequest>,
+  output: __S(1042, __c65, 2) as any as S.Schema<BatchDeleteUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1008,8 +1069,8 @@ export const batchLookupUserUname: API.OperationMethod<
   BatchLookupUserUnameError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<BatchLookupUserUnameRequest>,
-  output: __S(901, __c56, 5) as any as S.Schema<BatchLookupUserUnameResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<BatchLookupUserUnameRequest>,
+  output: __S(1061, __c66, 5) as any as S.Schema<BatchLookupUserUnameResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1046,7 +1107,7 @@ export const batchReinviteUser: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BatchReinviteUserRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<BatchReinviteUserResponse>,
+  output: __S(1042, __c65, 2) as any as S.Schema<BatchReinviteUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1120,7 +1181,7 @@ export const batchToggleUserSuspendStatus: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<BatchToggleUserSuspendStatusRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<BatchToggleUserSuspendStatusResponse>,
+  output: __S(1042, __c65, 2) as any as S.Schema<BatchToggleUserSuspendStatusResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1304,8 +1365,8 @@ export const createSecurityGroup: API.OperationMethod<
   CreateSecurityGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c8, 1) as any as S.Schema<CreateSecurityGroupRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateSecurityGroupResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<CreateSecurityGroupRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateSecurityGroupResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1341,7 +1402,7 @@ export const deleteBot: API.OperationMethod<
   DeleteBotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteBotRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteBotRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<DeleteBotResponse>,
   errors: [
     BadRequestError,
@@ -1378,7 +1439,7 @@ export const deleteDataRetentionBot: API.OperationMethod<
   DeleteDataRetentionBotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteDataRetentionBotRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteDataRetentionBotRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<DeleteDataRetentionBotResponse>,
   errors: [
     BadRequestError,
@@ -1415,7 +1476,7 @@ export const deleteNetwork: API.OperationMethod<
   DeleteNetworkError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteNetworkRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteNetworkRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<DeleteNetworkResponse>,
   errors: [
     BadRequestError,
@@ -1452,8 +1513,8 @@ export const deleteSecurityGroup: API.OperationMethod<
   DeleteSecurityGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteSecurityGroupRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<DeleteSecurityGroupResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteSecurityGroupRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<DeleteSecurityGroupResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1489,8 +1550,8 @@ export const getBot: API.OperationMethod<
   GetBotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetBotRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetBotResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetBotRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetBotResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1526,8 +1587,8 @@ export const getBotsCount: API.OperationMethod<
   GetBotsCountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetBotsCountRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetBotsCountResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetBotsCountRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<GetBotsCountResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1563,8 +1624,8 @@ export const getDataRetentionBot: API.OperationMethod<
   GetDataRetentionBotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetDataRetentionBotRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<GetDataRetentionBotResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetDataRetentionBotRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetDataRetentionBotResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1600,8 +1661,8 @@ export const getGuestUserHistoryCount: API.OperationMethod<
   GetGuestUserHistoryCountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetGuestUserHistoryCountRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<GetGuestUserHistoryCountResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetGuestUserHistoryCountRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<GetGuestUserHistoryCountResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1637,8 +1698,8 @@ export const getNetwork: API.OperationMethod<
   GetNetworkError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetNetworkRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<GetNetworkResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetNetworkRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<GetNetworkResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1674,8 +1735,8 @@ export const getNetworkSettings: API.OperationMethod<
   GetNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetNetworkSettingsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<GetNetworkSettingsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetNetworkSettingsRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<GetNetworkSettingsResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1703,7 +1764,7 @@ export type GetOidcInfoError =
   | ValidationError
   | CommonErrors;
 /**
- * Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+ * Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
  */
 export const getOidcInfo: API.OperationMethod<
   GetOidcInfoRequest & RegionInput,
@@ -1711,8 +1772,8 @@ export const getOidcInfo: API.OperationMethod<
   GetOidcInfoError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetOidcInfoRequest>,
-  output: __S(386, __c24, 2) as any as S.Schema<GetOidcInfoResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetOidcInfoRequest>,
+  output: __S(402, __c25, 2) as any as S.Schema<GetOidcInfoResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1748,8 +1809,8 @@ export const getOpentdfConfig: API.OperationMethod<
   GetOpentdfConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetOpentdfConfigRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<GetOpentdfConfigResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetOpentdfConfigRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<GetOpentdfConfigResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1785,8 +1846,8 @@ export const getSecurityGroup: API.OperationMethod<
   GetSecurityGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetSecurityGroupRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetSecurityGroupResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetSecurityGroupRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetSecurityGroupResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1802,6 +1863,43 @@ export const getSecurityGroup: API.OperationMethod<
   operationName: "GetSecurityGroup",
   telemetry: TELEMETRY,
   span: "GetSecurityGroup",
+}));
+
+export type GetServerlessDataRetentionResourcesError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+ */
+export const getServerlessDataRetentionResources: API.OperationMethod<
+  GetServerlessDataRetentionResourcesRequest & RegionInput,
+  GetServerlessDataRetentionResourcesResponse,
+  GetServerlessDataRetentionResourcesError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<GetServerlessDataRetentionResourcesRequest>,
+  output: __S(481, __c30, 1) as any as S.Schema<GetServerlessDataRetentionResourcesResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetServerlessDataRetentionResources",
+  telemetry: TELEMETRY,
+  span: "GetServerlessDataRetentionResources",
 }));
 
 export type GetUserError =
@@ -1822,8 +1920,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<GetUserResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<GetUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1859,8 +1957,8 @@ export const getUsersCount: API.OperationMethod<
   GetUsersCountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetUsersCountRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<GetUsersCountResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetUsersCountRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<GetUsersCountResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1897,8 +1995,8 @@ export const listBlockedGuestUsers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   BlockedGuestUser
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ListBlockedGuestUsersRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<ListBlockedGuestUsersResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<ListBlockedGuestUsersRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<ListBlockedGuestUsersResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1941,8 +2039,8 @@ export const listBots: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Bot
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ListBotsRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<ListBotsResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<ListBotsRequest>,
+  output: __S(546, __c34, 2) as any as S.Schema<ListBotsResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -1985,8 +2083,8 @@ export const listDevicesForUser: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   BasicDeviceObject
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ListDevicesForUserRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<ListDevicesForUserResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<ListDevicesForUserRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<ListDevicesForUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2029,8 +2127,8 @@ export const listGuestUsers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GuestUser
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListGuestUsersRequest>,
-  output: __S(547, __c34, 3) as any as S.Schema<ListGuestUsersResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListGuestUsersRequest>,
+  output: __S(579, __c36, 3) as any as S.Schema<ListGuestUsersResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2072,8 +2170,8 @@ export const listNetworks: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Network
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListNetworksRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<ListNetworksResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<ListNetworksRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<ListNetworksResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2115,8 +2213,8 @@ export const listSecurityGroups: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SecurityGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListSecurityGroupsRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<ListSecurityGroupsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListSecurityGroupsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<ListSecurityGroupsResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2159,8 +2257,8 @@ export const listSecurityGroupUsers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   User
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListSecurityGroupUsersRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<ListSecurityGroupUsersResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ListSecurityGroupUsersRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<ListSecurityGroupUsersResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2184,6 +2282,43 @@ export const listSecurityGroupUsers: API.PaginatedOperationMethod<
   span: "ListSecurityGroupUsers",
 })) as any;
 
+export type ListTagsForResourceError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Lists the tags associated with a specified Wickr network.
+ */
+export const listTagsForResource: API.OperationMethod<
+  ListTagsForResourceRequest & RegionInput,
+  ListTagsForResourceResponse,
+  ListTagsForResourceError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListTagsForResource",
+  telemetry: TELEMETRY,
+  span: "ListTagsForResource",
+}));
+
 export type ListUsersError =
   | BadRequestError
   | ForbiddenError
@@ -2203,8 +2338,8 @@ export const listUsers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   User
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<ListUsersResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<ListUsersResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2228,6 +2363,43 @@ export const listUsers: API.PaginatedOperationMethod<
   span: "ListUsers",
 })) as any;
 
+export type PutServerlessDataRetentionResourcesError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+ */
+export const putServerlessDataRetentionResources: API.OperationMethod<
+  PutServerlessDataRetentionResourcesRequest & RegionInput,
+  PutServerlessDataRetentionResourcesResponse,
+  PutServerlessDataRetentionResourcesError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<PutServerlessDataRetentionResourcesRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<PutServerlessDataRetentionResourcesResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutServerlessDataRetentionResources",
+  telemetry: TELEMETRY,
+  span: "PutServerlessDataRetentionResources",
+}));
+
 export type RegisterOidcConfigError =
   | BadRequestError
   | ForbiddenError
@@ -2246,8 +2418,8 @@ export const registerOidcConfig: API.OperationMethod<
   RegisterOidcConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<RegisterOidcConfigRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<RegisterOidcConfigResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<RegisterOidcConfigRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<RegisterOidcConfigResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2283,8 +2455,8 @@ export const registerOidcConfigTest: API.OperationMethod<
   RegisterOidcConfigTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<RegisterOidcConfigTestRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<RegisterOidcConfigTestResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<RegisterOidcConfigTestRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<RegisterOidcConfigTestResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2320,8 +2492,8 @@ export const registerOpentdfConfig: API.OperationMethod<
   RegisterOpentdfConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<RegisterOpentdfConfigRequest>,
-  output: __S(432, __c27, 0) as any as S.Schema<RegisterOpentdfConfigResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<RegisterOpentdfConfigRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<RegisterOpentdfConfigResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2337,6 +2509,191 @@ export const registerOpentdfConfig: API.OperationMethod<
   operationName: "RegisterOpentdfConfig",
   telemetry: TELEMETRY,
   span: "RegisterOpentdfConfig",
+}));
+
+export type RegisterServerlessDataRetentionPortfolioError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+ */
+export const registerServerlessDataRetentionPortfolio: API.OperationMethod<
+  RegisterServerlessDataRetentionPortfolioRequest & RegionInput,
+  RegisterServerlessDataRetentionPortfolioResponse,
+  RegisterServerlessDataRetentionPortfolioError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c46, 0) as any as S.Schema<RegisterServerlessDataRetentionPortfolioRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<RegisterServerlessDataRetentionPortfolioResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "RegisterServerlessDataRetentionPortfolio",
+  telemetry: TELEMETRY,
+  span: "RegisterServerlessDataRetentionPortfolio",
+}));
+
+export type StartServerlessDataRetentionBotDeviceError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Starts the serverless data retention bot device for a Wickr network.
+ */
+export const startServerlessDataRetentionBotDevice: API.OperationMethod<
+  StartServerlessDataRetentionBotDeviceRequest & RegionInput,
+  StartServerlessDataRetentionBotDeviceResponse,
+  StartServerlessDataRetentionBotDeviceError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(752, __c47, 0) as any as S.Schema<StartServerlessDataRetentionBotDeviceRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<StartServerlessDataRetentionBotDeviceResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "StartServerlessDataRetentionBotDevice",
+  telemetry: TELEMETRY,
+  span: "StartServerlessDataRetentionBotDevice",
+}));
+
+export type StopDataRetentionBotDeviceError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Stops the data retention bot device for a Wickr network.
+ */
+export const stopDataRetentionBotDevice: API.OperationMethod<
+  StopDataRetentionBotDeviceRequest & RegionInput,
+  StopDataRetentionBotDeviceResponse,
+  StopDataRetentionBotDeviceError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<StopDataRetentionBotDeviceRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<StopDataRetentionBotDeviceResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "StopDataRetentionBotDevice",
+  telemetry: TELEMETRY,
+  span: "StopDataRetentionBotDevice",
+}));
+
+export type TagResourceError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.
+ */
+export const tagResource: API.OperationMethod<
+  TagResourceRequest & RegionInput,
+  TagResourceResponse,
+  TagResourceError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(784, __c49, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(800, __c50, 0) as any as S.Schema<TagResourceResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "TagResource",
+  telemetry: TELEMETRY,
+  span: "TagResource",
+}));
+
+export type UntagResourceError =
+  | BadRequestError
+  | ForbiddenError
+  | InternalServerError
+  | RateLimitError
+  | ResourceNotFoundError
+  | UnauthorizedError
+  | ValidationError
+  | CommonErrors;
+/**
+ * Removes the specified tag keys from a Wickr network.
+ */
+export const untagResource: API.OperationMethod<
+  UntagResourceRequest & RegionInput,
+  UntagResourceResponse,
+  UntagResourceError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(816, __c51, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(800, __c50, 0) as any as S.Schema<UntagResourceResponse>,
+  errors: [
+    BadRequestError,
+    ForbiddenError,
+    InternalServerError,
+    RateLimitError,
+    ResourceNotFoundError,
+    UnauthorizedError,
+    ValidationError,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UntagResource",
+  telemetry: TELEMETRY,
+  span: "UntagResource",
 }));
 
 export type UpdateBotError =
@@ -2357,7 +2714,7 @@ export const updateBot: API.OperationMethod<
   UpdateBotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UpdateBotRequest>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateBotRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<UpdateBotResponse>,
   errors: [
     BadRequestError,
@@ -2394,7 +2751,7 @@ export const updateDataRetention: API.OperationMethod<
   UpdateDataRetentionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<UpdateDataRetentionRequest>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdateDataRetentionRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<UpdateDataRetentionResponse>,
   errors: [
     BadRequestError,
@@ -2431,7 +2788,7 @@ export const updateGuestUser: API.OperationMethod<
   UpdateGuestUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<UpdateGuestUserRequest>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateGuestUserRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<UpdateGuestUserResponse>,
   errors: [
     BadRequestError,
@@ -2468,7 +2825,7 @@ export const updateNetwork: API.OperationMethod<
   UpdateNetworkError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<UpdateNetworkRequest>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateNetworkRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<UpdateNetworkResponse>,
   errors: [
     BadRequestError,
@@ -2505,8 +2862,8 @@ export const updateNetworkSettings: API.OperationMethod<
   UpdateNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(739, __c46, 3) as any as S.Schema<UpdateNetworkSettingsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<UpdateNetworkSettingsResponse>,
+  input: __S(899, __c56, 3) as any as S.Schema<UpdateNetworkSettingsRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<UpdateNetworkSettingsResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2542,8 +2899,8 @@ export const updateSecurityGroup: API.OperationMethod<
   UpdateSecurityGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateSecurityGroupRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<UpdateSecurityGroupResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdateSecurityGroupRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<UpdateSecurityGroupResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2581,8 +2938,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(769, __c48, 1) as any as S.Schema<UpdateUserRequest>,
-  output: __S(770, __c48, 2) as any as S.Schema<UpdateUserResponse>,
+  input: __S(929, __c58, 1) as any as S.Schema<UpdateUserRequest>,
+  output: __S(930, __c58, 2) as any as S.Schema<UpdateUserResponse>,
   errors: [
     BadRequestError,
     ForbiddenError,
@@ -2607,8 +2964,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          userIds: __S(848, __c53, 0),
-          clientToken: S.optional(S.String).pipe(
+          userIds: __S(1008, __c63, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -2632,8 +2989,8 @@ function __c1(j: number): any {
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           userId: S.String.pipe(T.HttpLabel("userId")),
-          appIds: __S(848, __c53, 0),
-          clientToken: S.optional(S.String).pipe(
+          appIds: __S(1008, __c63, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -2677,8 +3034,8 @@ function __c2(j: number): any {
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           suspend: S.Boolean.pipe(T.HttpQuery("suspend")),
-          userIds: __S(848, __c53, 0),
-          clientToken: S.optional(S.String).pipe(
+          userIds: __S(1008, __c63, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -2783,7 +3140,12 @@ function __c7(j: number): any {
           networkName: S.String,
           accessLevel: S.String,
           enablePremiumFreeTrial: S.optional(S.Boolean),
+          clientToken: S.optional(SensitiveString).pipe(
+            T.HttpHeader("X-Client-Token"),
+            T.IdempotencyToken(),
+          ),
           encryptionKeyArn: S.optional(S.String),
+          tags: S.optional(__S(128, __c8, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/networks" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateNetworkRequest" });
     case 1:
@@ -2799,16 +3161,22 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           lockoutThreshold: S.optional(S.Number),
-          permittedNetworks: S.optional(__S(848, __c53, 0)),
+          permittedNetworks: S.optional(__S(1008, __c63, 0)),
           enableGuestFederation: S.optional(S.Boolean),
           globalFederation: S.optional(S.Boolean),
           federationMode: S.optional(S.Number),
           enableRestrictedGlobalFederation: S.optional(S.Boolean),
-          permittedWickrAwsNetworks: S.optional(__S(145, __c9, 1)),
-          permittedWickrEnterpriseNetworks: S.optional(__S(147, __c9, 3)),
+          permittedWickrAwsNetworks: S.optional(__S(161, __c10, 1)),
+          permittedWickrEnterpriseNetworks: S.optional(__S(163, __c10, 3)),
         }),
       ).annotate({ identifier: "SecurityGroupSettingsRequest" });
     case 1:
@@ -2816,8 +3184,8 @@ function __c8(j: number): any {
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           name: S.String,
-          securityGroupSettings: __S(128, __c8, 0),
-          clientToken: S.optional(S.String).pipe(
+          securityGroupSettings: __S(144, __c9, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -2834,20 +3202,20 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateSecurityGroupRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ region: S.String, networkId: S.String })).annotate({
         identifier: "WickrAwsNetworks",
       });
     case 1:
-      return S.Array(__S(144, __c9, 0));
+      return S.Array(__S(160, __c10, 0));
     case 2:
       return S.suspend(() => S.Struct({ domain: S.String, networkId: S.String })).annotate({
         identifier: "PermittedWickrEnterpriseNetwork",
       });
     case 3:
-      return S.Array(__S(146, __c9, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2874,8 +3242,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alwaysReauthenticate: S.optional(S.Boolean),
-          atakPackageValues: S.optional(__S(848, __c53, 0)),
-          calling: S.optional(__S(148, __c9, 4)),
+          atakPackageValues: S.optional(__S(1008, __c63, 0)),
+          calling: S.optional(__S(164, __c10, 4)),
           checkForUpdates: S.optional(S.Boolean),
           enableAtak: S.optional(S.Boolean),
           enableCrashReports: S.optional(S.Boolean),
@@ -2897,18 +3265,18 @@ function __c9(j: number): any {
           maxBor: S.optional(S.Number),
           maxTtl: S.optional(S.Number),
           messageForwardingEnabled: S.optional(S.Boolean),
-          passwordRequirements: S.optional(__S(149, __c9, 5)),
+          passwordRequirements: S.optional(__S(165, __c10, 5)),
           presenceEnabled: S.optional(S.Boolean),
-          quickResponses: S.optional(__S(848, __c53, 0)),
+          quickResponses: S.optional(__S(1008, __c63, 0)),
           showMasterRecoveryKey: S.optional(S.Boolean),
-          shredder: S.optional(__S(150, __c9, 6)),
+          shredder: S.optional(__S(166, __c10, 6)),
           ssoMaxIdleMinutes: S.optional(S.Number),
           maxNonSsoSessionMinutes: S.optional(S.Number),
           federationMode: S.optional(S.Number),
           lockoutThreshold: S.optional(S.Number),
-          permittedNetworks: S.optional(__S(848, __c53, 0)),
-          permittedWickrAwsNetworks: S.optional(__S(145, __c9, 1)),
-          permittedWickrEnterpriseNetworks: S.optional(__S(147, __c9, 3)),
+          permittedNetworks: S.optional(__S(1008, __c63, 0)),
+          permittedWickrAwsNetworks: S.optional(__S(161, __c10, 1)),
+          permittedWickrEnterpriseNetworks: S.optional(__S(163, __c10, 3)),
         }),
       ).annotate({ identifier: "SecurityGroupSettings" });
     case 8:
@@ -2921,20 +3289,20 @@ function __c9(j: number): any {
           isDefault: S.Boolean,
           name: S.String,
           modified: S.Number,
-          securityGroupSettings: __S(151, __c9, 7),
+          securityGroupSettings: __S(167, __c10, 7),
         }),
       ).annotate({ identifier: "SecurityGroup" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ securityGroup: __S(152, __c9, 8) })).annotate({
+      return S.suspend(() => S.Struct({ securityGroup: __S(168, __c10, 8) })).annotate({
         identifier: "CreateSecurityGroupResponse",
       });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2954,7 +3322,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteBotRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2971,13 +3339,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteDataRetentionBotRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          clientToken: S.optional(S.String).pipe(
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -2994,7 +3362,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteNetworkRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3022,7 +3390,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteSecurityGroupResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3042,7 +3410,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetBotRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3061,7 +3429,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetBotResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3082,7 +3450,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetBotsCountResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3110,7 +3478,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetDataRetentionBotResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,14 +3498,14 @@ function __c19(j: number): any {
         identifier: "GuestUserHistoryCount",
       });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
-      return S.suspend(() => S.Struct({ history: __S(306, __c19, 2) })).annotate({
+      return S.suspend(() => S.Struct({ history: __S(322, __c20, 2) })).annotate({
         identifier: "GetGuestUserHistoryCountResponse",
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3154,7 +3522,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetNetworkRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3168,11 +3536,12 @@ function __c21(j: number): any {
           freeTrialExpiration: S.optional(S.String),
           migrationState: S.optional(S.Number),
           encryptionKeyArn: S.optional(S.String),
+          tags: S.optional(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "GetNetworkResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3189,21 +3558,21 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetNetworkSettingsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ optionName: S.String, value: S.String, type: S.String }),
       ).annotate({ identifier: "Setting" });
     case 1:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(384, __c24, 0));
     case 2:
-      return S.suspend(() => S.Struct({ settings: __S(369, __c23, 1) })).annotate({
+      return S.suspend(() => S.Struct({ settings: __S(385, __c24, 1) })).annotate({
         identifier: "GetNetworkSettingsResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3243,13 +3612,13 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          openidConnectInfo: S.optional(__S(400, __c25, 0)),
-          tokenInfo: S.optional(__S(385, __c24, 1)),
+          openidConnectInfo: S.optional(__S(416, __c26, 0)),
+          tokenInfo: S.optional(__S(401, __c25, 1)),
         }),
       ).annotate({ identifier: "GetOidcInfoResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3272,7 +3641,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "OidcConfigInfo" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3289,7 +3658,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetOpentdfConfigRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3302,7 +3671,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetOpentdfConfigResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3322,7 +3691,35 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetSecurityGroupRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ networkId: S.String.pipe(T.HttpLabel("networkId")) }).pipe(
+          T.all(
+            T.Http({
+              method: "GET",
+              uri: "/networks/{networkId}/data-retention-bots/serverless/resources",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetServerlessDataRetentionResourcesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          s3BucketName: S.optional(S.String),
+          kmsKeyArn: S.optional(S.String),
+          passwordRecoveryKmsKeyArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetServerlessDataRetentionResourcesResponse" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3358,12 +3755,12 @@ function __c29(j: number): any {
           status: S.optional(S.Number),
           lastActivity: S.optional(S.Number),
           lastLogin: S.optional(S.Number),
-          securityGroupIds: S.optional(__S(848, __c53, 0)),
+          securityGroupIds: S.optional(__S(1008, __c63, 0)),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3390,7 +3787,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetUsersCountResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3423,14 +3820,14 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "BlockedGuestUser" });
     case 2:
-      return S.Array(__S(497, __c31, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), blocklist: __S(498, __c31, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), blocklist: __S(530, __c33, 2) }),
       ).annotate({ identifier: "ListBlockedGuestUsersResponse" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3456,14 +3853,14 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "ListBotsRequest" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(272, __c17, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ bots: __S(513, __c32, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ bots: __S(545, __c34, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListBotsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3497,14 +3894,14 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BasicDeviceObject" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), devices: __S(530, __c33, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), devices: __S(562, __c35, 2) }),
       ).annotate({ identifier: "ListDevicesForUserResponse" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3532,14 +3929,14 @@ function __c34(j: number): any {
         S.Struct({ billingPeriod: S.String, username: S.String, usernameHash: S.String }),
       ).annotate({ identifier: "GuestUser" });
     case 2:
-      return S.Array(__S(545, __c34, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), guestlist: __S(546, __c34, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), guestlist: __S(578, __c36, 2) }),
       ).annotate({ identifier: "ListGuestUsersResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3551,14 +3948,14 @@ function __c35(j: number): any {
         }).pipe(T.all(T.Http({ method: "GET", uri: "/networks" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListNetworksRequest" });
     case 1:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ networks: __S(561, __c35, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ networks: __S(593, __c37, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListNetworksResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,17 +3977,17 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "ListSecurityGroupsRequest" });
     case 1:
-      return S.Array(__S(152, __c9, 8));
+      return S.Array(__S(168, __c10, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          securityGroups: S.optional(__S(577, __c36, 1)),
+          securityGroups: S.optional(__S(609, __c38, 1)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSecurityGroupsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3614,11 +4011,25 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ListSecurityGroupUsersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ users: __S(817, __c51, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ users: __S(977, __c61, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSecurityGroupUsersResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ arn: S.String.pipe(T.HttpLabel("arn")) }).pipe(
+          T.all(T.Http({ method: "GET", uri: "/tags/{arn}" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ListTagsForResourceRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(128, __c8, 0)) })).annotate({
+        identifier: "ListTagsForResourceResponse",
+      });
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3646,11 +4057,36 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), users: S.optional(__S(817, __c51, 1)) }),
+        S.Struct({ nextToken: S.optional(S.String), users: S.optional(__S(977, __c61, 1)) }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.HttpLabel("networkId")),
+          s3BucketName: S.String,
+          kmsKeyArn: S.String,
+          passwordRecoveryKmsKeyArn: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "PUT",
+              uri: "/networks/{networkId}/data-retention-bots/serverless/resources",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutServerlessDataRetentionResourcesRequest" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3677,7 +4113,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RegisterOidcConfigRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3703,21 +4139,21 @@ function __c40(j: number): any {
         S.Struct({
           tokenEndpoint: S.optional(S.String),
           userinfoEndpoint: S.optional(S.String),
-          responseTypesSupported: S.optional(__S(848, __c53, 0)),
-          scopesSupported: S.optional(__S(848, __c53, 0)),
+          responseTypesSupported: S.optional(__S(1008, __c63, 0)),
+          scopesSupported: S.optional(__S(1008, __c63, 0)),
           issuer: S.optional(S.String),
           authorizationEndpoint: S.optional(S.String),
           endSessionEndpoint: S.optional(S.String),
           logoutEndpoint: S.optional(S.String),
-          grantTypesSupported: S.optional(__S(848, __c53, 0)),
+          grantTypesSupported: S.optional(__S(1008, __c63, 0)),
           revocationEndpoint: S.optional(S.String),
-          tokenEndpointAuthMethodsSupported: S.optional(__S(848, __c53, 0)),
+          tokenEndpointAuthMethodsSupported: S.optional(__S(1008, __c63, 0)),
           microsoftMultiRefreshToken: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RegisterOidcConfigTestResponse" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3741,7 +4177,103 @@ function __c41(j: number): any {
       ).annotate({ identifier: "RegisterOpentdfConfigRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ networkId: S.String.pipe(T.HttpLabel("networkId")) }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/networks/{networkId}/data-retention-bots/serverless/portfolio",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "RegisterServerlessDataRetentionPortfolioRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ portfolioId: S.String })).annotate({
+        identifier: "RegisterServerlessDataRetentionPortfolioResponse",
+      });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ networkId: S.String.pipe(T.HttpLabel("networkId")) }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/networks/{networkId}/data-retention-bots/device/start",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "StartServerlessDataRetentionBotDeviceRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.HttpLabel("networkId")),
+          dataRetentionType: S.String,
+        }).pipe(
+          T.all(
+            T.Http({
+              method: "POST",
+              uri: "/networks/{networkId}/data-retention-bots/device/stop",
+            }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "StopDataRetentionBotDeviceRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ arn: S.String.pipe(T.HttpLabel("arn")), tags: __S(128, __c8, 0) }).pipe(
+          T.all(T.Http({ method: "POST", uri: "/tags/{arn}" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "TagResourceRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "TagResourceResponse" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          arn: S.String.pipe(T.HttpLabel("arn")),
+          tagKeys: __S(1008, __c63, 0).pipe(T.HttpQuery("tagKeys")),
+        }).pipe(
+          T.all(T.Http({ method: "DELETE", uri: "/tags/{arn}" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "UntagResourceRequest" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3765,7 +4297,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateBotRequest" });
   }
 }
-function __c43(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3782,7 +4314,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateDataRetentionRequest" });
   }
 }
-function __c44(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3803,14 +4335,14 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateGuestUserRequest" });
   }
 }
-function __c45(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           networkName: S.String,
-          clientToken: S.optional(S.String).pipe(
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -3828,7 +4360,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateNetworkRequest" });
   }
 }
-function __c46(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ status: S.optional(S.String) })).annotate({
@@ -3847,17 +4379,17 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableClientMetrics: S.optional(S.Boolean),
-          readReceiptConfig: S.optional(__S(736, __c46, 0)),
+          readReceiptConfig: S.optional(__S(896, __c56, 0)),
           dataRetention: S.optional(S.Boolean),
           enableTrustedDataFormat: S.optional(S.Boolean),
-          consentPopup: S.optional(__S(737, __c46, 1)),
+          consentPopup: S.optional(__S(897, __c56, 1)),
         }),
       ).annotate({ identifier: "NetworkSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          settings: __S(738, __c46, 2),
+          settings: __S(898, __c56, 2),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/networks/{networkId}/settings" }),
@@ -3871,7 +4403,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateNetworkSettingsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3879,7 +4411,7 @@ function __c47(j: number): any {
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           groupId: S.String.pipe(T.HttpLabel("groupId")),
           name: S.optional(S.String),
-          securityGroupSettings: S.optional(__S(151, __c9, 7)),
+          securityGroupSettings: S.optional(__S(167, __c10, 7)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/networks/{networkId}/security-groups/{groupId}" }),
@@ -3893,7 +4425,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateSecurityGroupRequest" });
   }
 }
-function __c48(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3901,7 +4433,7 @@ function __c48(j: number): any {
           firstName: S.optional(SensitiveString),
           lastName: S.optional(SensitiveString),
           username: S.optional(S.String),
-          securityGroupIds: S.optional(__S(848, __c53, 0)),
+          securityGroupIds: S.optional(__S(1008, __c63, 0)),
           inviteCode: S.optional(S.String),
           inviteCodeTtl: S.optional(S.Number),
           codeValidation: S.optional(S.Boolean),
@@ -3912,7 +4444,7 @@ function __c48(j: number): any {
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
           userId: S.String,
-          userDetails: S.optional(__S(768, __c48, 0)),
+          userDetails: S.optional(__S(928, __c58, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/networks/{networkId}/users" }),
@@ -3929,7 +4461,7 @@ function __c48(j: number): any {
         S.Struct({
           userId: S.String,
           networkId: S.String,
-          securityGroupIds: S.optional(__S(848, __c53, 0)),
+          securityGroupIds: S.optional(__S(1008, __c63, 0)),
           firstName: S.optional(SensitiveString),
           lastName: S.optional(SensitiveString),
           middleName: S.optional(S.String),
@@ -3943,24 +4475,24 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateUserResponse" });
   }
 }
-function __c49(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ field: S.optional(S.String), reason: S.optional(S.String) }),
       ).annotate({ identifier: "ErrorDetail" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(944, __c59, 0));
   }
 }
-function __c50(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           firstName: S.optional(SensitiveString),
           lastName: S.optional(SensitiveString),
-          securityGroupIds: __S(848, __c53, 0),
+          securityGroupIds: __S(1008, __c63, 0),
           username: S.String,
           inviteCode: S.optional(S.String),
           inviteCodeTtl: S.optional(S.Number),
@@ -3968,13 +4500,13 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateUserRequestItem" });
     case 1:
-      return S.Array(__S(800, __c50, 0));
+      return S.Array(__S(960, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          users: __S(801, __c50, 1),
-          clientToken: S.optional(S.String).pipe(
+          users: __S(961, __c60, 1),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -3993,13 +4525,13 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          successful: S.optional(__S(817, __c51, 1)),
-          failed: S.optional(__S(833, __c52, 1)),
+          successful: S.optional(__S(977, __c61, 1)),
+          failed: S.optional(__S(993, __c62, 1)),
         }),
       ).annotate({ identifier: "BatchCreateUserResponse" });
   }
 }
-function __c51(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4008,7 +4540,7 @@ function __c51(j: number): any {
           firstName: S.optional(SensitiveString),
           lastName: S.optional(SensitiveString),
           username: S.optional(S.String),
-          securityGroups: S.optional(__S(848, __c53, 0)),
+          securityGroups: S.optional(__S(1008, __c63, 0)),
           isAdmin: S.optional(S.Boolean),
           suspended: S.optional(S.Boolean),
           status: S.optional(S.Number),
@@ -4026,33 +4558,33 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "User" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(976, __c61, 0));
   }
 }
-function __c52(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ field: S.optional(S.String), reason: S.optional(S.String), userId: S.String }),
       ).annotate({ identifier: "BatchUserErrorResponseItem" });
     case 1:
-      return S.Array(__S(832, __c52, 0));
+      return S.Array(__S(992, __c62, 0));
   }
 }
-function __c53(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c54(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          userIds: __S(848, __c53, 0),
-          clientToken: S.optional(S.String).pipe(
+          userIds: __S(1008, __c63, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -4069,32 +4601,32 @@ function __c54(j: number): any {
       ).annotate({ identifier: "BatchDeleteUserRequest" });
   }
 }
-function __c55(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ userId: S.String })).annotate({
         identifier: "BatchUserSuccessResponseItem",
       });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(1040, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          successful: S.optional(__S(881, __c55, 1)),
-          failed: S.optional(__S(833, __c52, 1)),
+          successful: S.optional(__S(1041, __c65, 1)),
+          failed: S.optional(__S(993, __c62, 1)),
         }),
       ).annotate({ identifier: "BatchDeleteUserResponse" });
   }
 }
-function __c56(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.HttpLabel("networkId")),
-          unames: __S(848, __c53, 0),
-          clientToken: S.optional(S.String).pipe(
+          unames: __S(1008, __c63, 0),
+          clientToken: S.optional(SensitiveString).pipe(
             T.HttpHeader("X-Client-Token"),
             T.IdempotencyToken(),
           ),
@@ -4114,19 +4646,19 @@ function __c56(j: number): any {
         identifier: "BatchUnameSuccessResponseItem",
       });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(1057, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ field: S.optional(S.String), reason: S.optional(S.String), uname: S.String }),
       ).annotate({ identifier: "BatchUnameErrorResponseItem" });
     case 4:
-      return S.Array(__S(899, __c56, 3));
+      return S.Array(__S(1059, __c66, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          successful: S.optional(__S(898, __c56, 2)),
-          failed: S.optional(__S(900, __c56, 4)),
+          successful: S.optional(__S(1058, __c66, 2)),
+          failed: S.optional(__S(1060, __c66, 4)),
         }),
       ).annotate({ identifier: "BatchLookupUserUnameResponse" });
   }
