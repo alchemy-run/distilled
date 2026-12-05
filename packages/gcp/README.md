@@ -152,6 +152,30 @@ Each layer caches its own token, so keep one layer per user. Without
 `subject`, `fromImpersonatedServiceAccount` returns the service account's own
 token.
 
+### Signing users in
+
+`@distilled.cloud/gcp/OAuth` makes the two calls of Google's
+[OAuth 2.0 for web server apps](https://developers.google.com/identity/protocols/oauth2/web-server)
+that no discovery document has: `exchangeAuthorizationCode` trades the
+authorize redirect's `code` for the user's tokens, and `revokeToken` revokes
+an access token or a refresh token. Tokens come back `Redacted`. Use the
+refresh token with `fromAuthorizedUser` to call APIs as the user.
+
+```ts
+import * as OAuth from "@distilled.cloud/gcp/OAuth";
+
+const tokens = yield* OAuth.exchangeAuthorizationCode({
+  client_id: "123-abc.apps.googleusercontent.com",
+  client_secret: Redacted.make(secret),
+  code,
+  redirect_uri: "https://example.com/oauth/callback",
+}).pipe(Effect.catchTag("InvalidGrant", () => restartLogin));
+```
+
+A wrong, used or expired code fails with `InvalidGrant`, an unknown client
+with `InvalidClient`, and revoking a token Google does not know with
+`InvalidToken`. Any other refusal is `GCPOAuthError`, with Google's `error`.
+
 ## Uploading files
 
 A method that takes a file (its discovery entry has `mediaUpload`: YouTube's
