@@ -338,6 +338,7 @@ export interface CreateDrainResponseBodyCase0Schemas {
   ai_gateway?: unknown | undefined;
   analytics?: unknown | undefined;
   audit_log?: unknown | undefined;
+  cdn_request?: unknown | undefined;
   connect?: unknown | undefined;
   log?: unknown | undefined;
   speed_insights?: unknown | undefined;
@@ -2267,6 +2268,7 @@ function __c5(j: number): any {
           ai_gateway: S.optional(S.Unknown),
           analytics: S.optional(S.Unknown),
           audit_log: S.optional(S.Unknown),
+          cdn_request: S.optional(S.Unknown),
           connect: S.optional(S.Unknown),
           log: S.optional(S.Unknown),
           speed_insights: S.optional(S.Unknown),

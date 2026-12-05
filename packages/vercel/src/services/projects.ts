@@ -25858,6 +25858,7 @@ export interface UpdateProjectRequest {
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
+  /** Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`. */
   autoExposeSystemEnvs?: boolean | undefined;
   autoAssignCustomDomains?: boolean | undefined;
   autoAssignCustomDomainsUpdatedBy?: string | undefined;
@@ -33278,7 +33279,7 @@ export type AddProjectDomainError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Add a domain to a project Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code. */
+/** Add a domain to a project Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code. */
 export const addProjectDomain: API.OperationMethod<
   AddProjectDomainRequest,
   AddProjectDomainResponse,
