@@ -257,6 +257,7 @@ export interface UpdateComposeRequestServiceNetworksItem {
   serviceName: string;
   networkIds: UpdateComposeRequestServiceNetworksItemNetworkIdsList;
   detachDokployNetwork: boolean;
+  attachDokployNetwork?: boolean | undefined;
 }
 export type UpdateComposeRequestServiceNetworksList =
   Array<UpdateComposeRequestServiceNetworksItem>;
@@ -1179,6 +1180,7 @@ function __c26(j: number): any {
           serviceName: S.String,
           networkIds: __S(104, __c26, 0),
           detachDokployNetwork: S.Boolean,
+          attachDokployNetwork: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateComposeRequestServiceNetworksItem" });
     case 2:
