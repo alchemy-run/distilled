@@ -92,6 +92,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "grafana" },
   { package: "growthbook" },
   { package: "gusto" },
+  { package: "hashnode" },
   { package: "hetzner" },
   { package: "hostinger" },
   { package: "huggingface" },
