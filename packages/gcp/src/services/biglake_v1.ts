@@ -105,10 +105,10 @@ export interface Catalog {
   deleteTime?: string | undefined;
   /** Output only. The time when this catalog is considered expired. Only set after the catalog is deleted. */
   expireTime?: string | undefined;
-  /** Output only. The creation time of the catalog. */
-  createTime?: string | undefined;
   /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} */
   name?: string | undefined;
+  /** Output only. The creation time of the catalog. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCatalogsRequest extends Catalog {
   /** Required. The parent resource where this catalog will be created. Format: projects/{project_id_or_number}/locations/{location_id} */
@@ -116,37 +116,37 @@ export interface CreateProjectsLocationsCatalogsRequest extends Catalog {
   /** Required. The ID to use for the catalog, which will become the final component of the catalog's resource name. */
   catalogId?: string | undefined;
 }
+export type DatabaseTypeEnum = "TYPE_UNSPECIFIED" | "HIVE";
 export type StringMap = { [key: string]: string | undefined };
 /** Options of a Hive database. */
 export interface HiveDatabaseOptions {
-  /** Cloud Storage folder URI where the database data is stored, starting with "gs://". */
-  locationUri?: string | undefined;
   /** Stores user supplied Hive database parameters. */
   parameters?: StringMap | undefined;
+  /** Cloud Storage folder URI where the database data is stored, starting with "gs://". */
+  locationUri?: string | undefined;
 }
-export type DatabaseTypeEnum = "TYPE_UNSPECIFIED" | "HIVE";
 /** Database is the container of tables. */
 export interface Database {
-  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id} */
-  name?: string | undefined;
-  /** Options of a Hive database. */
-  hiveOptions?: HiveDatabaseOptions | undefined;
-  /** Output only. The creation time of the database. */
-  createTime?: string | undefined;
-  /** The database type. */
-  type?: DatabaseTypeEnum | (string & {}) | undefined;
-  /** Output only. The time when this database is considered expired. Only set after the database is deleted. */
-  expireTime?: string | undefined;
   /** Output only. The last modification time of the database. */
   updateTime?: string | undefined;
   /** Output only. The deletion time of the database. Only set after the database is deleted. */
   deleteTime?: string | undefined;
+  /** Output only. The time when this database is considered expired. Only set after the database is deleted. */
+  expireTime?: string | undefined;
+  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id} */
+  name?: string | undefined;
+  /** The database type. */
+  type?: DatabaseTypeEnum | (string & {}) | undefined;
+  /** Options of a Hive database. */
+  hiveOptions?: HiveDatabaseOptions | undefined;
+  /** Output only. The creation time of the database. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCatalogsDatabasesRequest extends Database {
-  /** Required. The ID to use for the database, which will become the final component of the database's resource name. */
-  databaseId?: string | undefined;
   /** Required. The parent resource where this database will be created. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} */
   parent: string;
+  /** Required. The ID to use for the database, which will become the final component of the database's resource name. */
+  databaseId?: string | undefined;
 }
 export type TableTypeEnum = "TYPE_UNSPECIFIED" | "HIVE";
 /** Serializer and deserializer information. */
@@ -156,10 +156,10 @@ export interface SerDeInfo {
 }
 /** Stores physical storage information of the data. */
 export interface StorageDescriptor {
-  /** The fully qualified Java class name of the output format. */
-  outputFormat?: string | undefined;
   /** Cloud Storage folder URI where the table data is stored, starting with "gs://". */
   locationUri?: string | undefined;
+  /** The fully qualified Java class name of the output format. */
+  outputFormat?: string | undefined;
   /** Serializer and deserializer information. */
   serdeInfo?: SerDeInfo | undefined;
   /** The fully qualified Java class name of the input format. */
@@ -176,20 +176,20 @@ export interface HiveTableOptions {
 }
 /** Represents a table. */
 export interface Table {
+  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} */
+  name?: string | undefined;
   /** The table type. */
   type?: TableTypeEnum | (string & {}) | undefined;
-  /** Output only. The time when this table is considered expired. Only set after the table is deleted. */
-  expireTime?: string | undefined;
   /** The checksum of a table object computed by the server based on the value of other fields. It may be sent on update requests to ensure the client has an up-to-date value before proceeding. It is only checked for update table operations. */
   etag?: string | undefined;
   /** Output only. The last modification time of the table. */
   updateTime?: string | undefined;
   /** Output only. The deletion time of the table. Only set after the table is deleted. */
   deleteTime?: string | undefined;
+  /** Output only. The time when this table is considered expired. Only set after the table is deleted. */
+  expireTime?: string | undefined;
   /** Options of a Hive table. */
   hiveOptions?: HiveTableOptions | undefined;
-  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} */
-  name?: string | undefined;
   /** Output only. The creation time of the table. */
   createTime?: string | undefined;
 }
@@ -217,26 +217,26 @@ export interface GetIamPolicyProjectsCatalogsRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
-export type StringList = Array<string>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
+export type StringList = Array<string>;
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
@@ -254,10 +254,10 @@ export interface AuditLogConfig {
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
@@ -278,10 +278,10 @@ export interface GetIamPolicyProjectsCatalogsNamespacesRequest {
   resource: string;
 }
 export interface GetIamPolicyProjectsCatalogsNamespacesTablesRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsCatalogsNamespacesViewsRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -304,10 +304,10 @@ export interface GetProjectsLocationsCatalogsDatabasesTablesRequest {
 export interface ListProjectsLocationsCatalogsRequest {
   /** A page token, received from a previous `ListCatalogs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCatalogs` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** The maximum number of catalogs to return. The service may return fewer than this value. If unspecified, at most 50 catalogs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of catalogs. Format: projects/{project_id_or_number}/locations/{location_id} */
   parent: string;
+  /** The maximum number of catalogs to return. The service may return fewer than this value. If unspecified, at most 50 catalogs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type CatalogList = Array<Catalog>;
 /** Response message for the ListCatalogs method. */
@@ -318,12 +318,12 @@ export interface ListCatalogsResponse {
   catalogs?: CatalogList | undefined;
 }
 export interface ListProjectsLocationsCatalogsDatabasesRequest {
-  /** The maximum number of databases to return. The service may return fewer than this value. If unspecified, at most 50 databases will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListDatabases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDatabases` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of databases. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id} */
   parent: string;
+  /** The maximum number of databases to return. The service may return fewer than this value. If unspecified, at most 50 databases will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type DatabaseList = Array<Database>;
 /** Response message for the ListDatabases method. */
@@ -338,14 +338,14 @@ export type ListProjectsLocationsCatalogsDatabasesTablesViewEnum =
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsCatalogsDatabasesTablesRequest {
-  /** A page token, received from a previous `ListTables` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTables` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of tables. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id} */
   parent: string;
-  /** The view for the returned tables. */
-  view?: ListProjectsLocationsCatalogsDatabasesTablesViewEnum | (string & {}) | undefined;
+  /** A page token, received from a previous `ListTables` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTables` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** The maximum number of tables to return. The service may return fewer than this value. If unspecified, at most 50 tables will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** The view for the returned tables. */
+  view?: ListProjectsLocationsCatalogsDatabasesTablesViewEnum | (string & {}) | undefined;
 }
 export type TableList = Array<Table>;
 /** Response message for the ListTables method. */
@@ -362,10 +362,10 @@ export interface PatchProjectsLocationsCatalogsDatabasesRequest extends Omit<Dat
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCatalogsDatabasesTablesRequest extends Omit<Table, "name"> {
-  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} */
-  name: string;
   /** The list of fields to update. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask If not set, defaults to all of the fields that are allowed to update. */
   updateMask?: string | undefined;
+  /** Output only. The resource name. Format: projects/{project_id_or_number}/locations/{location_id}/catalogs/{catalog_id}/databases/{database_id}/tables/{table_id} */
+  name: string;
 }
 /** Request message for the RenameTable method in MetastoreService */
 export interface RenameTableRequest {
@@ -1113,17 +1113,17 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expression: S.optional(S.String),
-          location: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          condition: S.optional(__S(16, __c2, 0)),
           role: S.optional(S.String),
           members: S.optional(__S(24, __c3, 0)),
-          condition: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -1140,8 +1140,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(20, __c2, 4)),
           service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(20, __c2, 4)),
         }),
       ).annotate({ identifier: "AuditConfig" });
     case 6:
@@ -1185,8 +1185,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1256,8 +1256,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1282,9 +1282,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1309,10 +1309,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1359,8 +1359,8 @@ function __c14(j: number): any {
         S.Extend(
           __S(259, __c32, 3),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1598,8 +1598,8 @@ function __c27(j: number): any {
           updateTime: S.optional(S.String),
           deleteTime: S.optional(S.String),
           expireTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Catalog" });
   }
@@ -1611,8 +1611,8 @@ function __c28(j: number): any {
         S.Extend(
           __S(241, __c30, 1),
           S.Struct({
-            databaseId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            databaseId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1635,20 +1635,20 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationUri: S.optional(S.String),
           parameters: S.optional(__S(232, __c29, 0)),
+          locationUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "HiveDatabaseOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          hiveOptions: S.optional(__S(240, __c30, 0)),
-          createTime: S.optional(S.String),
-          type: S.optional(S.String),
-          expireTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           deleteTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          hiveOptions: S.optional(__S(240, __c30, 0)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Database" });
   }
@@ -1684,8 +1684,8 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          outputFormat: S.optional(S.String),
           locationUri: S.optional(S.String),
+          outputFormat: S.optional(S.String),
           serdeInfo: S.optional(__S(256, __c32, 0)),
           inputFormat: S.optional(S.String),
         }),
@@ -1701,13 +1701,13 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           type: S.optional(S.String),
-          expireTime: S.optional(S.String),
           etag: S.optional(S.String),
           updateTime: S.optional(S.String),
           deleteTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
           hiveOptions: S.optional(__S(258, __c32, 2)),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Table" });

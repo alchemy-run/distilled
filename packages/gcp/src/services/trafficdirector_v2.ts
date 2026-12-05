@@ -82,12 +82,35 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-/** Specifies the segment in a path to retrieve value from Struct. */
-export interface PathSegment {
-  /** If specified, use the key to retrieve the value in a Struct. */
-  key?: string | undefined;
+/** Google's `RE2 `_ regex engine. The regex string must adhere to the documented `syntax `_. The engine is designed to complete execution in linear time as well as limit the amount of memory used. Envoy supports program size checking via runtime. The runtime keys ``re2.max_program_size.error_level`` and ``re2.max_program_size.warn_level`` can be set to integers as the maximum program size or complexity that a compiled regex can have before an exception is thrown or a warning is logged, respectively. ``re2.max_program_size.error_level`` defaults to 100, and ``re2.max_program_size.warn_level`` has no default if unset (will not check/log a warning). Envoy emits two stats for tracking the program size of regexes: the histogram `re2.program_size`, which records the program size, and the counter `re2.exceeded_warn_level`, which is incremented each time the program size exceeds the warn level threshold. */
+export interface GoogleRE2 {
+  /** This field controls the RE2 "program size" which is a rough estimate of how complex a compiled regex is to evaluate. A regex that has a program size greater than the configured value will fail to compile. In this case, the configured max program size can be increased or the regex can be simplified. If not specified, the default is 100. This field is deprecated; regexp validation should be performed on the management server instead of being done by each individual client. */
+  maxProgramSize?: number | undefined;
 }
-export type PathSegmentList = Array<PathSegment>;
+/** A regex matcher designed for safety when used with untrusted input. */
+export interface RegexMatcher {
+  /** Google's RE2 regex engine. */
+  googleRe2?: GoogleRE2 | undefined;
+  /** The regex match string. The string must be supported by the configured engine. */
+  regex?: string | undefined;
+}
+/** Specifies the way to match a string. [#next-free-field: 7] */
+export interface StringMatcher {
+  /** If true, indicates the exact/prefix/suffix matching should be case insensitive. This has no effect for the safe_regex match. For example, the matcher *data* will match both input string *Data* and *data* if set to true. */
+  ignoreCase?: boolean | undefined;
+  /** The input string must match the regular expression specified here. */
+  safeRegex?: RegexMatcher | undefined;
+  /** The input string must match exactly the string specified here. Examples: * *abc* only matches the value *abc*. */
+  exact?: string | undefined;
+  /** The input string must have the suffix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * *abc* matches the value *xyz.abc* */
+  suffix?: string | undefined;
+  /** The input string must match the regular expression specified here. The regex grammar is defined `here `_. Examples: * The regex ``\d{3}`` matches the value *123* * The regex ``\d{3}`` does not match the value *1234* * The regex ``\d{3}`` does not match the value *123.456* .. attention:: This field has been deprecated in favor of `safe_regex` as it is not safe for use with untrusted input in all cases. */
+  regex?: string | undefined;
+  /** The input string must have the prefix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * *abc* matches the value *abc.xyz* */
+  prefix?: string | undefined;
+}
+/** NullMatch is an empty message to specify a null value. */
+export interface NullMatch {}
 /** Specifies the double start and end of the range using half-open interval semantics [start, end). */
 export interface DoubleRange {
   /** start of the range (inclusive) */
@@ -102,69 +125,46 @@ export interface DoubleMatcher {
   /** If specified, the input double value must be equal to the value specified here. */
   exact?: number | undefined;
 }
-/** Google's `RE2 `_ regex engine. The regex string must adhere to the documented `syntax `_. The engine is designed to complete execution in linear time as well as limit the amount of memory used. Envoy supports program size checking via runtime. The runtime keys ``re2.max_program_size.error_level`` and ``re2.max_program_size.warn_level`` can be set to integers as the maximum program size or complexity that a compiled regex can have before an exception is thrown or a warning is logged, respectively. ``re2.max_program_size.error_level`` defaults to 100, and ``re2.max_program_size.warn_level`` has no default if unset (will not check/log a warning). Envoy emits two stats for tracking the program size of regexes: the histogram `re2.program_size`, which records the program size, and the counter `re2.exceeded_warn_level`, which is incremented each time the program size exceeds the warn level threshold. */
-export interface GoogleRE2 {
-  /** This field controls the RE2 "program size" which is a rough estimate of how complex a compiled regex is to evaluate. A regex that has a program size greater than the configured value will fail to compile. In this case, the configured max program size can be increased or the regex can be simplified. If not specified, the default is 100. This field is deprecated; regexp validation should be performed on the management server instead of being done by each individual client. */
-  maxProgramSize?: number | undefined;
-}
-/** A regex matcher designed for safety when used with untrusted input. */
-export interface RegexMatcher {
-  /** The regex match string. The string must be supported by the configured engine. */
-  regex?: string | undefined;
-  /** Google's RE2 regex engine. */
-  googleRe2?: GoogleRE2 | undefined;
-}
-/** Specifies the way to match a string. [#next-free-field: 7] */
-export interface StringMatcher {
-  /** The input string must match exactly the string specified here. Examples: * *abc* only matches the value *abc*. */
-  exact?: string | undefined;
-  /** The input string must match the regular expression specified here. The regex grammar is defined `here `_. Examples: * The regex ``\d{3}`` matches the value *123* * The regex ``\d{3}`` does not match the value *1234* * The regex ``\d{3}`` does not match the value *123.456* .. attention:: This field has been deprecated in favor of `safe_regex` as it is not safe for use with untrusted input in all cases. */
-  regex?: string | undefined;
-  /** The input string must have the suffix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * *abc* matches the value *xyz.abc* */
-  suffix?: string | undefined;
-  /** The input string must match the regular expression specified here. */
-  safeRegex?: RegexMatcher | undefined;
-  /** If true, indicates the exact/prefix/suffix matching should be case insensitive. This has no effect for the safe_regex match. For example, the matcher *data* will match both input string *Data* and *data* if set to true. */
-  ignoreCase?: boolean | undefined;
-  /** The input string must have the prefix specified here. Note: empty prefix is not allowed, please use regex instead. Examples: * *abc* matches the value *abc.xyz* */
-  prefix?: string | undefined;
-}
 /** Specifies the way to match a list value. */
 export interface ListMatcher {
   /** If specified, at least one of the values in the list must match the value specified. */
   oneOf?: ValueMatcher | undefined;
 }
-/** NullMatch is an empty message to specify a null value. */
-export interface NullMatch {}
 /** Specifies the way to match a Protobuf::Value. Primitive values and ListValue are supported. StructValue is not supported and is always not matched. [#next-free-field: 7] */
 export interface ValueMatcher {
-  /** If specified, a match occurs if and only if the target value is a double value and is matched to this field. */
-  doubleMatch?: DoubleMatcher | undefined;
-  /** If specified, a match occurs if and only if the target value is a string value and is matched to this field. */
-  stringMatch?: StringMatcher | undefined;
-  /** If specified, value match will be performed based on whether the path is referring to a valid primitive value in the metadata. If the path is referring to a non-primitive value, the result is always not matched. */
-  presentMatch?: boolean | undefined;
-  /** If specified, a match occurs if and only if the target value is a list value and is matched to this field. */
-  listMatch?: ListMatcher | undefined;
   /** If specified, a match occurs if and only if the target value is a NullValue. */
   nullMatch?: NullMatch | undefined;
   /** If specified, a match occurs if and only if the target value is a bool value and is equal to this field. */
   boolMatch?: boolean | undefined;
+  /** If specified, value match will be performed based on whether the path is referring to a valid primitive value in the metadata. If the path is referring to a non-primitive value, the result is always not matched. */
+  presentMatch?: boolean | undefined;
+  /** If specified, a match occurs if and only if the target value is a double value and is matched to this field. */
+  doubleMatch?: DoubleMatcher | undefined;
+  /** If specified, a match occurs if and only if the target value is a list value and is matched to this field. */
+  listMatch?: ListMatcher | undefined;
+  /** If specified, a match occurs if and only if the target value is a string value and is matched to this field. */
+  stringMatch?: StringMatcher | undefined;
 }
+/** Specifies the segment in a path to retrieve value from Struct. */
+export interface PathSegment {
+  /** If specified, use the key to retrieve the value in a Struct. */
+  key?: string | undefined;
+}
+export type PathSegmentList = Array<PathSegment>;
 /** StructMatcher provides a general interface to check if a given value is matched in google.protobuf.Struct. It uses `path` to retrieve the value from the struct and then check if it's matched to the specified value. For example, for the following Struct: .. code-block:: yaml fields: a: struct_value: fields: b: struct_value: fields: c: string_value: pro t: list_value: values: - string_value: m - string_value: n The following MetadataMatcher is matched as the path [a, b, c] will retrieve a string value "pro" from the Metadata which is matched to the specified prefix match. .. code-block:: yaml path: - key: a - key: b - key: c value: string_match: prefix: pr The following StructMatcher is matched as the code will match one of the string values in the list at the path [a, t]. .. code-block:: yaml path: - key: a - key: t value: list_match: one_of: string_match: exact: m An example use of StructMatcher is to match metadata in envoy.v*.core.Node. */
 export interface StructMatcher {
-  /** The path to retrieve the Value from the Struct. */
-  path?: PathSegmentList | undefined;
   /** The StructMatcher is matched if the value retrieved by path is matched to this value. */
   value?: ValueMatcher | undefined;
+  /** The path to retrieve the Value from the Struct. */
+  path?: PathSegmentList | undefined;
 }
 export type StructMatcherList = Array<StructMatcher>;
 /** Specifies the way to match a Node. The match follows AND semantics. */
 export interface NodeMatcher {
-  /** Specifies match criteria on the node metadata. */
-  nodeMetadatas?: StructMatcherList | undefined;
   /** Specifies match criteria on the node id. */
   nodeId?: StringMatcher | undefined;
+  /** Specifies match criteria on the node metadata. */
+  nodeMetadatas?: StructMatcherList | undefined;
 }
 export type NodeMatcherList = Array<NodeMatcher>;
 /** Request for client status of clients identified by a list of NodeMatchers. */
@@ -173,23 +173,16 @@ export interface ClientStatusRequest {
   nodeMatchers?: NodeMatcherList | undefined;
 }
 export interface Client_statusDiscoveryRequest extends ClientStatusRequest {}
+export type PerXdsConfigStatusEnum = "UNKNOWN" | "SYNCED" | "NOT_SENT" | "STALE" | "ERROR";
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** Describes a statically loaded listener. */
 export interface StaticListener {
-  /** The timestamp when the Listener was last successfully updated. */
-  lastUpdated?: string | undefined;
   /** The listener config. */
   listener?: DocumentMap | undefined;
+  /** The timestamp when the Listener was last successfully updated. */
+  lastUpdated?: string | undefined;
 }
 export type StaticListenerList = Array<StaticListener>;
-export interface DynamicListenerState {
-  /** The timestamp when the Listener was last successfully updated. */
-  lastUpdated?: string | undefined;
-  /** The listener config. */
-  listener?: DocumentMap | undefined;
-  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the listener was loaded. In the future, discrete per-listener versions may be supported by the API. */
-  versionInfo?: string | undefined;
-}
 export interface UpdateFailureState {
   /** Details about the last failed update attempt. */
   details?: string | undefined;
@@ -198,8 +191,18 @@ export interface UpdateFailureState {
   /** What the component configuration would have been if the update had succeeded. */
   failedConfiguration?: DocumentMap | undefined;
 }
+export interface DynamicListenerState {
+  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the listener was loaded. In the future, discrete per-listener versions may be supported by the API. */
+  versionInfo?: string | undefined;
+  /** The listener config. */
+  listener?: DocumentMap | undefined;
+  /** The timestamp when the Listener was last successfully updated. */
+  lastUpdated?: string | undefined;
+}
 /** Describes a dynamically loaded listener via the LDS API. [#next-free-field: 6] */
 export interface DynamicListener {
+  /** Set if the last update failed, cleared after the next successful update. */
+  errorState?: UpdateFailureState | undefined;
   /** The listener state for any warming listener by this name. These are listeners that are currently undergoing warming in preparation to service data plane traffic. Note that if attempting to recreate an Envoy configuration from a configuration dump, the warming listeners should generally be discarded. */
   warmingState?: DynamicListenerState | undefined;
   /** The name or unique id of this listener, pulled from the DynamicListenerState config. */
@@ -208,48 +211,55 @@ export interface DynamicListener {
   activeState?: DynamicListenerState | undefined;
   /** The listener state for any draining listener by this name. These are listeners that are currently undergoing draining in preparation to stop servicing data plane traffic. Note that if attempting to recreate an Envoy configuration from a configuration dump, the draining listeners should generally be discarded. */
   drainingState?: DynamicListenerState | undefined;
-  /** Set if the last update failed, cleared after the next successful update. */
-  errorState?: UpdateFailureState | undefined;
 }
 export type DynamicListenerList = Array<DynamicListener>;
 /** Envoy's listener manager fills this message with all currently known listeners. Listener configuration information can be used to recreate an Envoy configuration by populating all listeners as static listeners or by returning them in a LDS response. */
 export interface ListenersConfigDump {
-  /** This is the :ref:`version_info ` in the last processed LDS discovery response. If there are only static bootstrap listeners, this field will be "". */
-  versionInfo?: string | undefined;
   /** The statically loaded listener configs. */
   staticListeners?: StaticListenerList | undefined;
   /** State for any warming, active, or draining listeners. */
   dynamicListeners?: DynamicListenerList | undefined;
+  /** This is the :ref:`version_info ` in the last processed LDS discovery response. If there are only static bootstrap listeners, this field will be "". */
+  versionInfo?: string | undefined;
 }
 /** Describes a dynamically loaded cluster via the CDS API. */
 export interface DynamicCluster {
-  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the cluster was loaded. In the future, discrete per-cluster versions may be supported by the API. */
-  versionInfo?: string | undefined;
-  /** The timestamp when the Cluster was last updated. */
-  lastUpdated?: string | undefined;
   /** The cluster config. */
   cluster?: DocumentMap | undefined;
+  /** The timestamp when the Cluster was last updated. */
+  lastUpdated?: string | undefined;
+  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the cluster was loaded. In the future, discrete per-cluster versions may be supported by the API. */
+  versionInfo?: string | undefined;
 }
 export type DynamicClusterList = Array<DynamicCluster>;
 /** Describes a statically loaded cluster. */
 export interface StaticCluster {
-  /** The cluster config. */
-  cluster?: DocumentMap | undefined;
   /** The timestamp when the Cluster was last updated. */
   lastUpdated?: string | undefined;
+  /** The cluster config. */
+  cluster?: DocumentMap | undefined;
 }
 export type StaticClusterList = Array<StaticCluster>;
 /** Envoy's cluster manager fills this message with all currently known clusters. Cluster configuration information can be used to recreate an Envoy configuration by populating all clusters as static clusters or by returning them in a CDS response. */
 export interface ClustersConfigDump {
-  /** The dynamically loaded warming clusters. These are clusters that are currently undergoing warming in preparation to service data plane traffic. Note that if attempting to recreate an Envoy configuration from a configuration dump, the warming clusters should generally be discarded. */
-  dynamicWarmingClusters?: DynamicClusterList | undefined;
   /** The dynamically loaded active clusters. These are clusters that are available to service data plane traffic. */
   dynamicActiveClusters?: DynamicClusterList | undefined;
+  /** The dynamically loaded warming clusters. These are clusters that are currently undergoing warming in preparation to service data plane traffic. Note that if attempting to recreate an Envoy configuration from a configuration dump, the warming clusters should generally be discarded. */
+  dynamicWarmingClusters?: DynamicClusterList | undefined;
   /** The statically loaded cluster configs. */
   staticClusters?: StaticClusterList | undefined;
   /** This is the :ref:`version_info ` in the last processed CDS discovery response. If there are only static bootstrap clusters, this field will be "". */
   versionInfo?: string | undefined;
 }
+export interface DynamicRouteConfig {
+  /** The route config. */
+  routeConfig?: DocumentMap | undefined;
+  /** The timestamp when the Route was last updated. */
+  lastUpdated?: string | undefined;
+  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the route configuration was loaded. */
+  versionInfo?: string | undefined;
+}
+export type DynamicRouteConfigList = Array<DynamicRouteConfig>;
 export interface StaticRouteConfig {
   /** The route config. */
   routeConfig?: DocumentMap | undefined;
@@ -257,21 +267,12 @@ export interface StaticRouteConfig {
   lastUpdated?: string | undefined;
 }
 export type StaticRouteConfigList = Array<StaticRouteConfig>;
-export interface DynamicRouteConfig {
-  /** This is the per-resource version information. This version is currently taken from the :ref:`version_info ` field at the time that the route configuration was loaded. */
-  versionInfo?: string | undefined;
-  /** The route config. */
-  routeConfig?: DocumentMap | undefined;
-  /** The timestamp when the Route was last updated. */
-  lastUpdated?: string | undefined;
-}
-export type DynamicRouteConfigList = Array<DynamicRouteConfig>;
 /** Envoy's RDS implementation fills this message with all currently loaded routes, as described by their RouteConfiguration objects. Static routes that are either defined in the bootstrap configuration or defined inline while configuring listeners are separated from those configured dynamically via RDS. Route configuration information can be used to recreate an Envoy configuration by populating all routes as static routes or by returning them in RDS responses. */
 export interface RoutesConfigDump {
-  /** The statically loaded route configs. */
-  staticRouteConfigs?: StaticRouteConfigList | undefined;
   /** The dynamically loaded route configs. */
   dynamicRouteConfigs?: DynamicRouteConfigList | undefined;
+  /** The statically loaded route configs. */
+  staticRouteConfigs?: StaticRouteConfigList | undefined;
 }
 export type DocumentMapList = Array<DocumentMap>;
 export interface DynamicScopedRouteConfigs {
@@ -286,12 +287,12 @@ export interface DynamicScopedRouteConfigs {
 }
 export type DynamicScopedRouteConfigsList = Array<DynamicScopedRouteConfigs>;
 export interface InlineScopedRouteConfigs {
-  /** The scoped route configurations. */
-  scopedRouteConfigs?: DocumentMapList | undefined;
-  /** The timestamp when the scoped route config set was last updated. */
-  lastUpdated?: string | undefined;
   /** The name assigned to the scoped route configurations. */
   name?: string | undefined;
+  /** The timestamp when the scoped route config set was last updated. */
+  lastUpdated?: string | undefined;
+  /** The scoped route configurations. */
+  scopedRouteConfigs?: DocumentMapList | undefined;
 }
 export type InlineScopedRouteConfigsList = Array<InlineScopedRouteConfigs>;
 /** Envoy's scoped RDS implementation fills this message with all currently loaded route configuration scopes (defined via ScopedRouteConfigurationsSet protos). This message lists both the scopes defined inline with the higher order object (i.e., the HttpConnectionManager) and the dynamically obtained scopes via the SRDS API. */
@@ -301,29 +302,55 @@ export interface ScopedRoutesConfigDump {
   /** The statically loaded scoped route configs. */
   inlineScopedRouteConfigs?: InlineScopedRouteConfigsList | undefined;
 }
-export type PerXdsConfigStatusEnum = "UNKNOWN" | "SYNCED" | "NOT_SENT" | "STALE" | "ERROR";
 /** Detailed config (per xDS) with status. [#next-free-field: 6] */
 export interface PerXdsConfig {
+  status?: PerXdsConfigStatusEnum | undefined;
   listenerConfig?: ListenersConfigDump | undefined;
   clusterConfig?: ClustersConfigDump | undefined;
   routeConfig?: RoutesConfigDump | undefined;
   scopedRouteConfig?: ScopedRoutesConfigDump | undefined;
-  status?: PerXdsConfigStatusEnum | undefined;
 }
 export type PerXdsConfigList = Array<PerXdsConfig>;
 /** Envoy uses SemVer (https://semver.org/). Major/minor versions indicate expected behaviors and APIs, the patch version field is used only for security fixes and can be generally ignored. */
 export interface SemanticVersion {
-  minorNumber?: number | undefined;
-  patch?: number | undefined;
   majorNumber?: number | undefined;
+  patch?: number | undefined;
+  minorNumber?: number | undefined;
 }
 /** BuildVersion combines SemVer version of extension with free-form build information (i.e. 'alpha', 'private-build') as a set of strings. */
 export interface BuildVersion {
-  /** SemVer version of extension. */
-  version?: SemanticVersion | undefined;
   /** Free-form build information. Envoy defines several well known keys in the source/common/version/version.h file */
   metadata?: DocumentMap | undefined;
+  /** SemVer version of extension. */
+  version?: SemanticVersion | undefined;
 }
+export interface Pipe {
+  /** Unix Domain Socket path. On Linux, paths starting with '@' will use the abstract namespace. The starting '@' is replaced by a null byte by Envoy. Paths starting with '@' will result in an error in environments other than Linux. */
+  path?: string | undefined;
+  /** The mode for the Pipe. Not applicable for abstract sockets. */
+  mode?: number | undefined;
+}
+export type SocketAddressProtocolEnum = "TCP" | "UDP";
+/** [#next-free-field: 7] */
+export interface SocketAddress {
+  /** This is only valid if :ref:`resolver_name ` is specified below and the named resolver is capable of named port resolution. */
+  namedPort?: string | undefined;
+  portValue?: number | undefined;
+  /** The name of the custom resolver. This must have been registered with Envoy. If this is empty, a context dependent default applies. If the address is a concrete IP address, no resolution will occur. If address is a hostname this should be set for resolution other than DNS. Specifying a custom resolver with *STRICT_DNS* or *LOGICAL_DNS* will generate an error at runtime. */
+  resolverName?: string | undefined;
+  /** When binding to an IPv6 address above, this enables `IPv4 compatibility `_. Binding to ``::`` will allow both IPv4 and IPv6 connections, with peer IPv4 addresses mapped into IPv6 space as ``::FFFF:``. */
+  ipv4Compat?: boolean | undefined;
+  protocol?: SocketAddressProtocolEnum | undefined;
+  /** The address for this socket. :ref:`Listeners ` will bind to the address. An empty address is not allowed. Specify ``0.0.0.0`` or ``::`` to bind to any address. [#comment:TODO(zuercher) reinstate when implemented: It is possible to distinguish a Listener address via the prefix/suffix matching in :ref:`FilterChainMatch `.] When used within an upstream :ref:`BindConfig `, the address controls the source address of outbound connections. For :ref:`clusters `, the cluster type determines whether the address must be an IP (*STATIC* or *EDS* clusters) or a hostname resolved by DNS (*STRICT_DNS* or *LOGICAL_DNS* clusters). Address resolution can be customized via :ref:`resolver_name `. */
+  address?: string | undefined;
+}
+/** Addresses specify either a logical or physical address and port, which are used to tell Envoy where to bind/listen, connect to upstream and find management servers. */
+export interface Address {
+  pipe?: Pipe | undefined;
+  socketAddress?: SocketAddress | undefined;
+}
+export type AddressList = Array<Address>;
+export type StringList = Array<string>;
 /** Identifies location of where either Envoy runs or where upstream hosts run. */
 export interface Locality {
   /** Defines the local service zone where Envoy is running. Though optional, it should be set if discovery service routing is used and the discovery service exposes :ref:`zone data `, either in this message or via :option:`--service-zone`. The meaning of zone is context dependent, e.g. `Availability Zone (AZ) `_ on AWS, `Zone `_ on GCP, etc. */
@@ -333,71 +360,44 @@ export interface Locality {
   /** Region this :ref:`zone ` belongs to. */
   region?: string | undefined;
 }
-export type SocketAddressProtocolEnum = "TCP" | "UDP";
-/** [#next-free-field: 7] */
-export interface SocketAddress {
-  protocol?: SocketAddressProtocolEnum | undefined;
-  portValue?: number | undefined;
-  /** The name of the custom resolver. This must have been registered with Envoy. If this is empty, a context dependent default applies. If the address is a concrete IP address, no resolution will occur. If address is a hostname this should be set for resolution other than DNS. Specifying a custom resolver with *STRICT_DNS* or *LOGICAL_DNS* will generate an error at runtime. */
-  resolverName?: string | undefined;
-  /** When binding to an IPv6 address above, this enables `IPv4 compatibility `_. Binding to ``::`` will allow both IPv4 and IPv6 connections, with peer IPv4 addresses mapped into IPv6 space as ``::FFFF:``. */
-  ipv4Compat?: boolean | undefined;
-  /** The address for this socket. :ref:`Listeners ` will bind to the address. An empty address is not allowed. Specify ``0.0.0.0`` or ``::`` to bind to any address. [#comment:TODO(zuercher) reinstate when implemented: It is possible to distinguish a Listener address via the prefix/suffix matching in :ref:`FilterChainMatch `.] When used within an upstream :ref:`BindConfig `, the address controls the source address of outbound connections. For :ref:`clusters `, the cluster type determines whether the address must be an IP (*STATIC* or *EDS* clusters) or a hostname resolved by DNS (*STRICT_DNS* or *LOGICAL_DNS* clusters). Address resolution can be customized via :ref:`resolver_name `. */
-  address?: string | undefined;
-  /** This is only valid if :ref:`resolver_name ` is specified below and the named resolver is capable of named port resolution. */
-  namedPort?: string | undefined;
-}
-export interface Pipe {
-  /** Unix Domain Socket path. On Linux, paths starting with '@' will use the abstract namespace. The starting '@' is replaced by a null byte by Envoy. Paths starting with '@' will result in an error in environments other than Linux. */
-  path?: string | undefined;
-  /** The mode for the Pipe. Not applicable for abstract sockets. */
-  mode?: number | undefined;
-}
-/** Addresses specify either a logical or physical address and port, which are used to tell Envoy where to bind/listen, connect to upstream and find management servers. */
-export interface Address {
-  socketAddress?: SocketAddress | undefined;
-  pipe?: Pipe | undefined;
-}
-export type AddressList = Array<Address>;
 /** Version and identification for an Envoy extension. [#next-free-field: 6] */
 export interface Extension {
-  /** Indicates that the extension is present but was disabled via dynamic configuration. */
-  disabled?: boolean | undefined;
   /** This is the name of the Envoy filter as specified in the Envoy configuration, e.g. envoy.filters.http.router, com.acme.widget. */
   name?: string | undefined;
-  /** The version is a property of the extension and maintained independently of other extensions and the Envoy API. This field is not set when extension did not provide version information. */
-  version?: BuildVersion | undefined;
-  /** Category of the extension. Extension category names use reverse DNS notation. For instance "envoy.filters.listener" for Envoy's built-in listener filters or "com.acme.filters.http" for HTTP filters from acme.com vendor. [#comment: */
-  category?: string | undefined;
   /** [#not-implemented-hide:] Type descriptor of extension configuration proto. [#comment: */
   typeDescriptor?: string | undefined;
+  /** Indicates that the extension is present but was disabled via dynamic configuration. */
+  disabled?: boolean | undefined;
+  /** Category of the extension. Extension category names use reverse DNS notation. For instance "envoy.filters.listener" for Envoy's built-in listener filters or "com.acme.filters.http" for HTTP filters from acme.com vendor. [#comment: */
+  category?: string | undefined;
+  /** The version is a property of the extension and maintained independently of other extensions and the Envoy API. This field is not set when extension did not provide version information. */
+  version?: BuildVersion | undefined;
 }
 export type ExtensionList = Array<Extension>;
-export type StringList = Array<string>;
 /** Identifies a specific Envoy instance. The node identifier is presented to the management server, which may use this identifier to distinguish per Envoy configuration for serving. [#next-free-field: 12] */
 export interface Node {
+  /** Free-form string that identifies the version of the entity requesting config. E.g. "1.12.2" or "abcd1234", or "SpecialEnvoyBuild" */
+  userAgentVersion?: string | undefined;
   /** Structured version of the entity requesting config. */
   userAgentBuildVersion?: BuildVersion | undefined;
+  /** Known listening ports on the node as a generic hint to the management server for filtering :ref:`listeners ` to be returned. For example, if there is a listener bound to port 80, the list can optionally contain the SocketAddress `(0.0.0.0,80)`. The field is optional and just a hint. */
+  listeningAddresses?: AddressList | undefined;
+  /** Free-form string that identifies the entity requesting config. E.g. "envoy" or "grpc" */
+  userAgentName?: string | undefined;
   /** Opaque metadata extending the node identifier. Envoy will pass this directly to the management server. */
   metadata?: DocumentMap | undefined;
   /** Defines the local service cluster name where Envoy is running. Though optional, it should be set if any of the following features are used: :ref:`statsd `, :ref:`health check cluster verification `, :ref:`runtime override directory `, :ref:`user agent addition `, :ref:`HTTP global rate limiting `, :ref:`CDS `, and :ref:`HTTP tracing `, either in this message or via :option:`--service-cluster`. */
   cluster?: string | undefined;
-  /** Free-form string that identifies the version of the entity requesting config. E.g. "1.12.2" or "abcd1234", or "SpecialEnvoyBuild" */
-  userAgentVersion?: string | undefined;
+  /** Client feature support list. These are well known features described in the Envoy API repository for a given major version of an API. Client features use reverse DNS naming scheme, for example `com.acme.feature`. See :ref:`the list of features ` that xDS client may support. */
+  clientFeatures?: StringList | undefined;
   /** Locality specifying where the Envoy instance is running. */
   locality?: Locality | undefined;
-  /** An opaque node identifier for the Envoy node. This also provides the local service node name. It should be set if any of the following features are used: :ref:`statsd `, :ref:`CDS `, and :ref:`HTTP tracing `, either in this message or via :option:`--service-node`. */
-  id?: string | undefined;
-  /** Free-form string that identifies the entity requesting config. E.g. "envoy" or "grpc" */
-  userAgentName?: string | undefined;
-  /** Known listening ports on the node as a generic hint to the management server for filtering :ref:`listeners ` to be returned. For example, if there is a listener bound to port 80, the list can optionally contain the SocketAddress `(0.0.0.0,80)`. The field is optional and just a hint. */
-  listeningAddresses?: AddressList | undefined;
   /** List of extensions and their versions supported by the node. */
   extensions?: ExtensionList | undefined;
   /** This is motivated by informing a management server during canary which version of Envoy is being tested in a heterogeneous fleet. This will be set by Envoy in management server RPCs. This field is deprecated in favor of the user_agent_name and user_agent_version values. */
   buildVersion?: string | undefined;
-  /** Client feature support list. These are well known features described in the Envoy API repository for a given major version of an API. Client features use reverse DNS naming scheme, for example `com.acme.feature`. See :ref:`the list of features ` that xDS client may support. */
-  clientFeatures?: StringList | undefined;
+  /** An opaque node identifier for the Envoy node. This also provides the local service node name. It should be set if any of the following features are used: :ref:`statsd `, :ref:`CDS `, and :ref:`HTTP tracing `, either in this message or via :option:`--service-node`. */
+  id?: string | undefined;
 }
 /** All xds configs for a particular client. */
 export interface ClientConfig {
@@ -433,73 +433,73 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          maxProgramSize: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PathSegment" });
+      ).annotate({ identifier: "GoogleRE2" });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.suspend(() =>
+        S.Struct({
+          googleRe2: S.optional(__S(0, __c0, 0)),
+          regex: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RegexMatcher" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ignoreCase: S.optional(S.Boolean),
+          safeRegex: S.optional(__S(1, __c0, 1)),
+          exact: S.optional(S.String),
+          suffix: S.optional(S.String),
+          regex: S.optional(S.String),
+          prefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StringMatcher" });
+    case 3:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "NullMatch" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           end: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DoubleRange" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(2, __c0, 2)),
-          exact: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DoubleMatcher" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          maxProgramSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleRE2" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          regex: S.optional(S.String),
-          googleRe2: S.optional(__S(4, __c0, 4)),
+          range: S.optional(__S(4, __c0, 4)),
+          exact: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "RegexMatcher" });
+      ).annotate({ identifier: "DoubleMatcher" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          exact: S.optional(S.String),
-          regex: S.optional(S.String),
-          suffix: S.optional(S.String),
-          safeRegex: S.optional(__S(5, __c0, 5)),
-          ignoreCase: S.optional(S.Boolean),
-          prefix: S.optional(S.String),
+          oneOf: S.optional(S.suspend(() => __S(7, __c0, 7))),
         }),
-      ).annotate({ identifier: "StringMatcher" });
+      ).annotate({ identifier: "ListMatcher" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          oneOf: S.optional(S.suspend(() => __S(9, __c0, 9))),
-        }),
-      ).annotate({ identifier: "ListMatcher" });
-    case 8:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "NullMatch" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          doubleMatch: S.optional(__S(3, __c0, 3)),
-          stringMatch: S.optional(__S(6, __c0, 6)),
-          presentMatch: S.optional(S.Boolean),
-          listMatch: S.optional(__S(7, __c0, 7)),
-          nullMatch: S.optional(__S(8, __c0, 8)),
+          nullMatch: S.optional(__S(3, __c0, 3)),
           boolMatch: S.optional(S.Boolean),
+          presentMatch: S.optional(S.Boolean),
+          doubleMatch: S.optional(__S(5, __c0, 5)),
+          listMatch: S.optional(__S(6, __c0, 6)),
+          stringMatch: S.optional(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "ValueMatcher" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PathSegment" });
+    case 9:
+      return S.Array(__S(8, __c0, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(1, __c0, 1)),
-          value: S.optional(__S(9, __c0, 9)),
+          value: S.optional(__S(7, __c0, 7)),
+          path: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "StructMatcher" });
     case 11:
@@ -507,8 +507,8 @@ function __c0(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
+          nodeId: S.optional(__S(2, __c0, 2)),
           nodeMetadatas: S.optional(__S(11, __c0, 11)),
-          nodeId: S.optional(__S(6, __c0, 6)),
         }),
       ).annotate({ identifier: "NodeMatcher" });
     case 13:
@@ -534,8 +534,8 @@ function __c0(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          lastUpdated: S.optional(S.String),
           listener: S.optional(__S(16, __c0, 16)),
+          lastUpdated: S.optional(S.String),
         }),
       ).annotate({ identifier: "StaticListener" });
     case 18:
@@ -543,27 +543,27 @@ function __c0(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          lastUpdated: S.optional(S.String),
-          listener: S.optional(__S(16, __c0, 16)),
-          versionInfo: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DynamicListenerState" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
           details: S.optional(S.String),
           lastUpdateAttempt: S.optional(S.String),
           failedConfiguration: S.optional(__S(16, __c0, 16)),
         }),
       ).annotate({ identifier: "UpdateFailureState" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          versionInfo: S.optional(S.String),
+          listener: S.optional(__S(16, __c0, 16)),
+          lastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DynamicListenerState" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          warmingState: S.optional(__S(19, __c0, 19)),
+          errorState: S.optional(__S(19, __c0, 19)),
+          warmingState: S.optional(__S(20, __c0, 20)),
           name: S.optional(S.String),
-          activeState: S.optional(__S(19, __c0, 19)),
-          drainingState: S.optional(__S(19, __c0, 19)),
-          errorState: S.optional(__S(20, __c0, 20)),
+          activeState: S.optional(__S(20, __c0, 20)),
+          drainingState: S.optional(__S(20, __c0, 20)),
         }),
       ).annotate({ identifier: "DynamicListener" });
     case 22:
@@ -571,17 +571,17 @@ function __c0(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          versionInfo: S.optional(S.String),
           staticListeners: S.optional(__S(18, __c0, 18)),
           dynamicListeners: S.optional(__S(22, __c0, 22)),
+          versionInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListenersConfigDump" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          versionInfo: S.optional(S.String),
-          lastUpdated: S.optional(S.String),
           cluster: S.optional(__S(16, __c0, 16)),
+          lastUpdated: S.optional(S.String),
+          versionInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicCluster" });
     case 25:
@@ -589,8 +589,8 @@ function __c0(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(16, __c0, 16)),
           lastUpdated: S.optional(S.String),
+          cluster: S.optional(__S(16, __c0, 16)),
         }),
       ).annotate({ identifier: "StaticCluster" });
     case 27:
@@ -598,8 +598,8 @@ function __c0(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          dynamicWarmingClusters: S.optional(__S(25, __c0, 25)),
           dynamicActiveClusters: S.optional(__S(25, __c0, 25)),
+          dynamicWarmingClusters: S.optional(__S(25, __c0, 25)),
           staticClusters: S.optional(__S(27, __c0, 27)),
           versionInfo: S.optional(S.String),
         }),
@@ -609,18 +609,18 @@ function __c0(j: number): any {
         S.Struct({
           routeConfig: S.optional(__S(16, __c0, 16)),
           lastUpdated: S.optional(S.String),
+          versionInfo: S.optional(S.String),
         }),
-      ).annotate({ identifier: "StaticRouteConfig" });
+      ).annotate({ identifier: "DynamicRouteConfig" });
     case 30:
       return S.Array(__S(29, __c0, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          versionInfo: S.optional(S.String),
           routeConfig: S.optional(__S(16, __c0, 16)),
           lastUpdated: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DynamicRouteConfig" });
+      ).annotate({ identifier: "StaticRouteConfig" });
   }
 }
 function __c1(j: number): any {
@@ -630,8 +630,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          staticRouteConfigs: S.optional(__S(30, __c0, 30)),
-          dynamicRouteConfigs: S.optional(__S(32, __c1, 0)),
+          dynamicRouteConfigs: S.optional(__S(30, __c0, 30)),
+          staticRouteConfigs: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "RoutesConfigDump" });
     case 2:
@@ -650,9 +650,9 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          scopedRouteConfigs: S.optional(__S(34, __c1, 2)),
-          lastUpdated: S.optional(S.String),
           name: S.optional(S.String),
+          lastUpdated: S.optional(S.String),
+          scopedRouteConfigs: S.optional(__S(34, __c1, 2)),
         }),
       ).annotate({ identifier: "InlineScopedRouteConfigs" });
     case 6:
@@ -667,11 +667,11 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(S.String),
           listenerConfig: S.optional(__S(23, __c0, 23)),
           clusterConfig: S.optional(__S(28, __c0, 28)),
           routeConfig: S.optional(__S(33, __c1, 1)),
           scopedRouteConfig: S.optional(__S(39, __c1, 7)),
-          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "PerXdsConfig" });
     case 9:
@@ -679,19 +679,48 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          minorNumber: S.optional(S.Number),
-          patch: S.optional(S.Number),
           majorNumber: S.optional(S.Number),
+          patch: S.optional(S.Number),
+          minorNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SemanticVersion" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(42, __c1, 10)),
           metadata: S.optional(__S(16, __c0, 16)),
+          version: S.optional(__S(42, __c1, 10)),
         }),
       ).annotate({ identifier: "BuildVersion" });
     case 12:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          mode: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Pipe" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          namedPort: S.optional(S.String),
+          portValue: S.optional(S.Number),
+          resolverName: S.optional(S.String),
+          ipv4Compat: S.optional(S.Boolean),
+          protocol: S.optional(S.String),
+          address: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SocketAddress" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          pipe: S.optional(__S(44, __c1, 12)),
+          socketAddress: S.optional(__S(45, __c1, 13)),
+        }),
+      ).annotate({ identifier: "Address" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.Array(S.String);
+    case 17:
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String),
@@ -699,61 +728,32 @@ function __c1(j: number): any {
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "Locality" });
-    case 13:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          protocol: S.optional(S.String),
-          portValue: S.optional(S.Number),
-          resolverName: S.optional(S.String),
-          ipv4Compat: S.optional(S.Boolean),
-          address: S.optional(S.String),
-          namedPort: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SocketAddress" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.optional(S.String),
-          mode: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Pipe" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          socketAddress: S.optional(__S(45, __c1, 13)),
-          pipe: S.optional(__S(46, __c1, 14)),
-        }),
-      ).annotate({ identifier: "Address" });
-    case 16:
-      return S.Array(__S(47, __c1, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          disabled: S.optional(S.Boolean),
           name: S.optional(S.String),
-          version: S.optional(__S(43, __c1, 11)),
-          category: S.optional(S.String),
           typeDescriptor: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          category: S.optional(S.String),
+          version: S.optional(__S(43, __c1, 11)),
         }),
       ).annotate({ identifier: "Extension" });
-    case 18:
-      return S.Array(__S(49, __c1, 17));
     case 19:
-      return S.Array(S.String);
+      return S.Array(__S(50, __c1, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
+          userAgentVersion: S.optional(S.String),
           userAgentBuildVersion: S.optional(__S(43, __c1, 11)),
+          listeningAddresses: S.optional(__S(47, __c1, 15)),
+          userAgentName: S.optional(S.String),
           metadata: S.optional(__S(16, __c0, 16)),
           cluster: S.optional(S.String),
-          userAgentVersion: S.optional(S.String),
-          locality: S.optional(__S(44, __c1, 12)),
-          id: S.optional(S.String),
-          userAgentName: S.optional(S.String),
-          listeningAddresses: S.optional(__S(48, __c1, 16)),
-          extensions: S.optional(__S(50, __c1, 18)),
+          clientFeatures: S.optional(__S(48, __c1, 16)),
+          locality: S.optional(__S(49, __c1, 17)),
+          extensions: S.optional(__S(51, __c1, 19)),
           buildVersion: S.optional(S.String),
-          clientFeatures: S.optional(__S(51, __c1, 19)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Node" });
     case 21:

@@ -87,39 +87,79 @@ export class NotFound
 export type StringList = Array<string>;
 /** The Deployment. */
 export interface SasPortalDeployment {
-  /** The deployment's display name. */
-  displayName?: string | undefined;
-  /** Output only. The FCC Registration Numbers (FRNs) copied from its direct parent. */
-  frns?: StringList | undefined;
   /** User ID used by the devices belonging to this deployment. Each deployment should be associated with one unique user ID. */
   sasUserIds?: StringList | undefined;
   /** Output only. Resource name. */
   name?: string | undefined;
+  /** Output only. The FCC Registration Numbers (FRNs) copied from its direct parent. */
+  frns?: StringList | undefined;
+  /** The deployment's display name. */
+  displayName?: string | undefined;
 }
 export interface CreateCustomersDeploymentsRequest extends SasPortalDeployment {
   /** Required. The parent resource name where the deployment is to be created. */
   parent: string;
 }
-export type SasPortalDeviceConfigMeasurementCapabilitiesItemEnum =
-  | "MEASUREMENT_CAPABILITY_UNSPECIFIED"
-  | "MEASUREMENT_CAPABILITY_RECEIVED_POWER_WITH_GRANT"
-  | "MEASUREMENT_CAPABILITY_RECEIVED_POWER_WITHOUT_GRANT";
-export type SasPortalDeviceConfigMeasurementCapabilitiesItemEnumList = Array<
-  SasPortalDeviceConfigMeasurementCapabilitiesItemEnum | (string & {})
->;
-export type SasPortalDeviceConfigStateEnum = "DEVICE_CONFIG_STATE_UNSPECIFIED" | "DRAFT" | "FINAL";
+export type SasPortalDeviceGrantChannelTypeEnum =
+  | "CHANNEL_TYPE_UNSPECIFIED"
+  | "CHANNEL_TYPE_GAA"
+  | "CHANNEL_TYPE_PAL";
+export type SasPortalDeviceGrantStateEnum =
+  | "GRANT_STATE_UNSPECIFIED"
+  | "GRANT_STATE_GRANTED"
+  | "GRANT_STATE_TERMINATED"
+  | "GRANT_STATE_SUSPENDED"
+  | "GRANT_STATE_AUTHORIZED"
+  | "GRANT_STATE_EXPIRED";
+/** Frequency range from `low_frequency` to `high_frequency`. */
+export interface SasPortalFrequencyRange {
+  /** The lowest frequency of the frequency range in MHz. */
+  lowFrequencyMhz?: number | undefined;
+  /** The highest frequency of the frequency range in MHz. */
+  highFrequencyMhz?: number | undefined;
+}
+/** An entry in a DPA's move list. */
+export interface SasPortalDpaMoveList {
+  /** The ID of the DPA. */
+  dpaId?: string | undefined;
+  /** The frequency range that the move list affects. */
+  frequencyRange?: SasPortalFrequencyRange | undefined;
+}
+export type SasPortalDpaMoveListList = Array<SasPortalDpaMoveList>;
+/** Device grant. It is an authorization provided by the Spectrum Access System to a device to transmit using specified operating parameters after a successful heartbeat by the device. */
+export interface SasPortalDeviceGrant {
+  /** Type of channel used. */
+  channelType?: SasPortalDeviceGrantChannelTypeEnum | (string & {}) | undefined;
+  /** State of the grant. */
+  state?: SasPortalDeviceGrantStateEnum | (string & {}) | undefined;
+  /** The transmission frequency range. */
+  frequencyRange?: SasPortalFrequencyRange | undefined;
+  /** Maximum Equivalent Isotropically Radiated Power (EIRP) permitted by the grant. The maximum EIRP is in units of dBm/MHz. The value of `maxEirp` represents the average (RMS) EIRP that would be measured by the procedure defined in FCC part 96.41(e)(3). */
+  maxEirp?: number | undefined;
+  /** The transmit expiration time of the last heartbeat. */
+  lastHeartbeatTransmitExpireTime?: string | undefined;
+  /** The expiration time of the grant. */
+  expireTime?: string | undefined;
+  /** Grant Id. */
+  grantId?: string | undefined;
+  /** If the grant is suspended, the reason(s) for suspension. */
+  suspensionReason?: StringList | undefined;
+  /** The DPA move lists on which this grant appears. */
+  moveList?: SasPortalDpaMoveListList | undefined;
+}
+export type SasPortalDeviceGrantList = Array<SasPortalDeviceGrant>;
 /** Information about the model of the device. */
 export interface SasPortalDeviceModel {
-  /** The software version of the device. */
-  softwareVersion?: string | undefined;
-  /** The name of the device model. */
-  name?: string | undefined;
-  /** The firmware version of the device. */
-  firmwareVersion?: string | undefined;
   /** The name of the device vendor. */
   vendor?: string | undefined;
   /** The hardware version of the device. */
   hardwareVersion?: string | undefined;
+  /** The name of the device model. */
+  name?: string | undefined;
+  /** The software version of the device. */
+  softwareVersion?: string | undefined;
+  /** The firmware version of the device. */
+  firmwareVersion?: string | undefined;
 }
 export type SasPortalDeviceAirInterfaceRadioTechnologyEnum =
   | "RADIO_TECHNOLOGY_UNSPECIFIED"
@@ -143,61 +183,69 @@ export type SasPortalDeviceConfigCategoryEnum =
   | "DEVICE_CATEGORY_UNSPECIFIED"
   | "DEVICE_CATEGORY_A"
   | "DEVICE_CATEGORY_B";
+export type SasPortalDeviceConfigMeasurementCapabilitiesItemEnum =
+  | "MEASUREMENT_CAPABILITY_UNSPECIFIED"
+  | "MEASUREMENT_CAPABILITY_RECEIVED_POWER_WITH_GRANT"
+  | "MEASUREMENT_CAPABILITY_RECEIVED_POWER_WITHOUT_GRANT";
+export type SasPortalDeviceConfigMeasurementCapabilitiesItemEnumList = Array<
+  SasPortalDeviceConfigMeasurementCapabilitiesItemEnum | (string & {})
+>;
+export type SasPortalDeviceConfigStateEnum = "DEVICE_CONFIG_STATE_UNSPECIFIED" | "DRAFT" | "FINAL";
 export type SasPortalInstallationParamsHeightTypeEnum =
   | "HEIGHT_TYPE_UNSPECIFIED"
   | "HEIGHT_TYPE_AGL"
   | "HEIGHT_TYPE_AMSL";
 /** Information about the device installation parameters. */
 export interface SasPortalInstallationParams {
-  /** This parameter is the maximum device EIRP in units of dBm/10MHz and is an integer with a value between -127 and +47 (dBm/10 MHz) inclusive. If not included, SAS interprets it as maximum allowable EIRP in units of dBm/10MHz for device category. */
-  eirpCapability?: number | undefined;
-  /** If present, this parameter specifies whether the CBSD is a CPE-CBSD or not. */
-  cpeCbsdIndication?: boolean | undefined;
-  /** A positive number in meters to indicate accuracy of the device antenna vertical location. This optional parameter should only be present if its value is less than the FCC requirement of 3 meters. */
-  verticalAccuracy?: number | undefined;
-  /** If an external antenna is used, the antenna model is optionally provided in this field. The string has a maximum length of 128 octets. */
-  antennaModel?: string | undefined;
-  /** Specifies how the height is measured. */
-  heightType?: SasPortalInstallationParamsHeightTypeEnum | (string & {}) | undefined;
   /** A positive number in meters to indicate accuracy of the device antenna horizontal location. This optional parameter should only be present if its value is less than the FCC requirement of 50 meters. */
   horizontalAccuracy?: number | undefined;
+  /** Boresight direction of the horizontal plane of the antenna in degrees with respect to true north. The value of this parameter is an integer with a value between 0 and 359 inclusive. A value of 0 degrees means true north; a value of 90 degrees means east. This parameter is optional for Category A devices and conditional for Category B devices. */
+  antennaAzimuth?: number | undefined;
   /** Antenna downtilt in degrees and is an integer with a value between -90 and +90 inclusive; a negative value means the antenna is tilted up (above horizontal). This parameter is optional for Category A devices and conditional for Category B devices. */
   antennaDowntilt?: number | undefined;
   /** 3-dB antenna beamwidth of the antenna in the horizontal-plane in degrees. This parameter is an unsigned integer having a value between 0 and 360 (degrees) inclusive; it is optional for Category A devices and conditional for Category B devices. */
   antennaBeamwidth?: number | undefined;
+  /** This parameter is the maximum device EIRP in units of dBm/10MHz and is an integer with a value between -127 and +47 (dBm/10 MHz) inclusive. If not included, SAS interprets it as maximum allowable EIRP in units of dBm/10MHz for device category. */
+  eirpCapability?: number | undefined;
   /** Device antenna height in meters. When the `heightType` parameter value is "AGL", the antenna height should be given relative to ground level. When the `heightType` parameter value is "AMSL", it is given with respect to WGS84 datum. */
   height?: number | undefined;
-  /** Longitude of the device antenna location in degrees relative to the WGS 84 datum. The allowed range is from -180.000000 to +180.000000. Positive values represent longitudes east of the prime meridian; negative values west of the prime meridian. */
-  longitude?: number | undefined;
+  /** If present, this parameter specifies whether the CBSD is a CPE-CBSD or not. */
+  cpeCbsdIndication?: boolean | undefined;
+  /** Specifies how the height is measured. */
+  heightType?: SasPortalInstallationParamsHeightTypeEnum | (string & {}) | undefined;
+  /** If an external antenna is used, the antenna model is optionally provided in this field. The string has a maximum length of 128 octets. */
+  antennaModel?: string | undefined;
+  /** Whether the device antenna is indoor or not. `true`: indoor. `false`: outdoor. */
+  indoorDeployment?: boolean | undefined;
   /** Peak antenna gain in dBi. This parameter is a double with a value between -127 and +128 (dBi) inclusive. Part of Release 2 to support floating-point value */
   antennaGain?: number | undefined;
   /** Latitude of the device antenna location in degrees relative to the WGS 84 datum. The allowed range is from -90.000000 to +90.000000. Positive values represent latitudes north of the equator; negative values south of the equator. */
   latitude?: number | undefined;
-  /** Boresight direction of the horizontal plane of the antenna in degrees with respect to true north. The value of this parameter is an integer with a value between 0 and 359 inclusive. A value of 0 degrees means true north; a value of 90 degrees means east. This parameter is optional for Category A devices and conditional for Category B devices. */
-  antennaAzimuth?: number | undefined;
-  /** Whether the device antenna is indoor or not. `true`: indoor. `false`: outdoor. */
-  indoorDeployment?: boolean | undefined;
+  /** Longitude of the device antenna location in degrees relative to the WGS 84 datum. The allowed range is from -180.000000 to +180.000000. Positive values represent longitudes east of the prime meridian; negative values west of the prime meridian. */
+  longitude?: number | undefined;
+  /** A positive number in meters to indicate accuracy of the device antenna vertical location. This optional parameter should only be present if its value is less than the FCC requirement of 3 meters. */
+  verticalAccuracy?: number | undefined;
 }
 /** Information about the device configuration. */
 export interface SasPortalDeviceConfig {
-  /** Measurement reporting capabilities of the device. */
-  measurementCapabilities?: SasPortalDeviceConfigMeasurementCapabilitiesItemEnumList | undefined;
-  /** State of the configuration. */
-  state?: SasPortalDeviceConfigStateEnum | (string & {}) | undefined;
-  /** The call sign of the device operator. */
-  callSign?: string | undefined;
-  /** Information about this device model. */
-  model?: SasPortalDeviceModel | undefined;
-  /** Output only. Whether the configuration has been signed by a CPI. */
-  isSigned?: boolean | undefined;
-  /** Information about this device's air interface. */
-  airInterface?: SasPortalDeviceAirInterface | undefined;
   /** The identifier of a device user. */
   userId?: string | undefined;
-  /** Output only. The last time the device configuration was edited. */
-  updateTime?: string | undefined;
+  /** Information about this device model. */
+  model?: SasPortalDeviceModel | undefined;
+  /** Information about this device's air interface. */
+  airInterface?: SasPortalDeviceAirInterface | undefined;
   /** FCC category of the device. */
   category?: SasPortalDeviceConfigCategoryEnum | (string & {}) | undefined;
+  /** The call sign of the device operator. */
+  callSign?: string | undefined;
+  /** Measurement reporting capabilities of the device. */
+  measurementCapabilities?: SasPortalDeviceConfigMeasurementCapabilitiesItemEnumList | undefined;
+  /** Output only. The last time the device configuration was edited. */
+  updateTime?: string | undefined;
+  /** Output only. Whether the configuration has been signed by a CPI. */
+  isSigned?: boolean | undefined;
+  /** State of the configuration. */
+  state?: SasPortalDeviceConfigStateEnum | (string & {}) | undefined;
   /** Installation parameters for the device. */
   installationParams?: SasPortalInstallationParams | undefined;
 }
@@ -206,82 +254,6 @@ export type SasPortalDeviceStateEnum =
   | "RESERVED"
   | "REGISTERED"
   | "DEREGISTERED";
-/** Frequency range from `low_frequency` to `high_frequency`. */
-export interface SasPortalFrequencyRange {
-  /** The lowest frequency of the frequency range in MHz. */
-  lowFrequencyMhz?: number | undefined;
-  /** The highest frequency of the frequency range in MHz. */
-  highFrequencyMhz?: number | undefined;
-}
-export type SasPortalFrequencyRangeList = Array<SasPortalFrequencyRange>;
-export type SasPortalDeviceGrantChannelTypeEnum =
-  | "CHANNEL_TYPE_UNSPECIFIED"
-  | "CHANNEL_TYPE_GAA"
-  | "CHANNEL_TYPE_PAL";
-export type SasPortalDeviceGrantStateEnum =
-  | "GRANT_STATE_UNSPECIFIED"
-  | "GRANT_STATE_GRANTED"
-  | "GRANT_STATE_TERMINATED"
-  | "GRANT_STATE_SUSPENDED"
-  | "GRANT_STATE_AUTHORIZED"
-  | "GRANT_STATE_EXPIRED";
-/** An entry in a DPA's move list. */
-export interface SasPortalDpaMoveList {
-  /** The ID of the DPA. */
-  dpaId?: string | undefined;
-  /** The frequency range that the move list affects. */
-  frequencyRange?: SasPortalFrequencyRange | undefined;
-}
-export type SasPortalDpaMoveListList = Array<SasPortalDpaMoveList>;
-/** Device grant. It is an authorization provided by the Spectrum Access System to a device to transmit using specified operating parameters after a successful heartbeat by the device. */
-export interface SasPortalDeviceGrant {
-  /** Maximum Equivalent Isotropically Radiated Power (EIRP) permitted by the grant. The maximum EIRP is in units of dBm/MHz. The value of `maxEirp` represents the average (RMS) EIRP that would be measured by the procedure defined in FCC part 96.41(e)(3). */
-  maxEirp?: number | undefined;
-  /** The transmission frequency range. */
-  frequencyRange?: SasPortalFrequencyRange | undefined;
-  /** Type of channel used. */
-  channelType?: SasPortalDeviceGrantChannelTypeEnum | (string & {}) | undefined;
-  /** State of the grant. */
-  state?: SasPortalDeviceGrantStateEnum | (string & {}) | undefined;
-  /** The transmit expiration time of the last heartbeat. */
-  lastHeartbeatTransmitExpireTime?: string | undefined;
-  /** Grant Id. */
-  grantId?: string | undefined;
-  /** If the grant is suspended, the reason(s) for suspension. */
-  suspensionReason?: StringList | undefined;
-  /** The DPA move lists on which this grant appears. */
-  moveList?: SasPortalDpaMoveListList | undefined;
-  /** The expiration time of the grant. */
-  expireTime?: string | undefined;
-}
-export type SasPortalDeviceGrantList = Array<SasPortalDeviceGrant>;
-export type SasPortalNrqzValidationStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "FINAL";
-/** Information about National Radio Quiet Zone validation. */
-export interface SasPortalNrqzValidation {
-  /** Device longitude that's associated with the validation. */
-  longitude?: number | undefined;
-  /** State of the NRQZ validation info. */
-  state?: SasPortalNrqzValidationStateEnum | (string & {}) | undefined;
-  /** Device latitude that's associated with the validation. */
-  latitude?: number | undefined;
-  /** Validation case ID. */
-  caseId?: string | undefined;
-  /** CPI who signed the validation. */
-  cpiId?: string | undefined;
-}
-/** Device data overridable by both SAS Portal and registration requests. */
-export interface SasPortalDeviceMetadata {
-  /** Common Channel Group (CCG). A group of CBSDs in the same ICG requesting a common primary channel assignment. For more details, see [CBRSA-TS-2001 V3.0.0](https://ongoalliance.org/wp-content/uploads/2020/02/CBRSA-TS-2001-V3.0.0_Approved-for-publication.pdf). */
-  commonChannelGroup?: string | undefined;
-  /** Output only. Set to `true` if a CPI has validated that they have coordinated with the National Quiet Zone office. */
-  nrqzValidated?: boolean | undefined;
-  /** Interference Coordination Group (ICG). A group of CBSDs that manage their own interference with the group. For more details, see [CBRSA-TS-2001 V3.0.0](https://ongoalliance.org/wp-content/uploads/2020/02/CBRSA-TS-2001-V3.0.0_Approved-for-publication.pdf). */
-  interferenceCoordinationGroup?: string | undefined;
-  /** If populated, the Antenna Model Pattern to use. Format is: `RecordCreatorId:PatternId` */
-  antennaModel?: string | undefined;
-  /** Output only. National Radio Quiet Zone validation info. */
-  nrqzValidation?: SasPortalNrqzValidation | undefined;
-}
 /** The channel with score. */
 export interface SasPortalChannelWithScore {
   /** The frequency range of the channel. */
@@ -290,29 +262,57 @@ export interface SasPortalChannelWithScore {
   score?: number | undefined;
 }
 export type SasPortalChannelWithScoreList = Array<SasPortalChannelWithScore>;
+export type SasPortalFrequencyRangeList = Array<SasPortalFrequencyRange>;
+export type SasPortalNrqzValidationStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "FINAL";
+/** Information about National Radio Quiet Zone validation. */
+export interface SasPortalNrqzValidation {
+  /** Device longitude that's associated with the validation. */
+  longitude?: number | undefined;
+  /** Device latitude that's associated with the validation. */
+  latitude?: number | undefined;
+  /** Validation case ID. */
+  caseId?: string | undefined;
+  /** CPI who signed the validation. */
+  cpiId?: string | undefined;
+  /** State of the NRQZ validation info. */
+  state?: SasPortalNrqzValidationStateEnum | (string & {}) | undefined;
+}
+/** Device data overridable by both SAS Portal and registration requests. */
+export interface SasPortalDeviceMetadata {
+  /** If populated, the Antenna Model Pattern to use. Format is: `RecordCreatorId:PatternId` */
+  antennaModel?: string | undefined;
+  /** Output only. National Radio Quiet Zone validation info. */
+  nrqzValidation?: SasPortalNrqzValidation | undefined;
+  /** Interference Coordination Group (ICG). A group of CBSDs that manage their own interference with the group. For more details, see [CBRSA-TS-2001 V3.0.0](https://ongoalliance.org/wp-content/uploads/2020/02/CBRSA-TS-2001-V3.0.0_Approved-for-publication.pdf). */
+  interferenceCoordinationGroup?: string | undefined;
+  /** Common Channel Group (CCG). A group of CBSDs in the same ICG requesting a common primary channel assignment. For more details, see [CBRSA-TS-2001 V3.0.0](https://ongoalliance.org/wp-content/uploads/2020/02/CBRSA-TS-2001-V3.0.0_Approved-for-publication.pdf). */
+  commonChannelGroup?: string | undefined;
+  /** Output only. Set to `true` if a CPI has validated that they have coordinated with the National Quiet Zone office. */
+  nrqzValidated?: boolean | undefined;
+}
 export interface SasPortalDevice {
-  /** Output only. Current configuration of the device as registered to the SAS. */
-  activeConfig?: SasPortalDeviceConfig | undefined;
-  /** Output only. The resource path name. */
-  name?: string | undefined;
-  /** Configuration of the device, as specified via SAS Portal API. */
-  preloadedConfig?: SasPortalDeviceConfig | undefined;
-  /** Output only. Device state. */
-  state?: SasPortalDeviceStateEnum | (string & {}) | undefined;
-  /** Only ranges that are within the allowlists are available for new grants. */
-  grantRangeAllowlists?: SasPortalFrequencyRangeList | undefined;
   /** Output only. Grants held by the device. */
   grants?: SasPortalDeviceGrantList | undefined;
+  /** Configuration of the device, as specified via SAS Portal API. */
+  preloadedConfig?: SasPortalDeviceConfig | undefined;
+  /** Device display name. */
+  displayName?: string | undefined;
+  /** Output only. The resource path name. */
+  name?: string | undefined;
+  /** Output only. Device state. */
+  state?: SasPortalDeviceStateEnum | (string & {}) | undefined;
   /** A serial number assigned to the device by the device manufacturer. */
   serialNumber?: string | undefined;
   /** The FCC identifier of the device. Refer to https://www.fcc.gov/oet/ea/fccid for FccID format. Accept underscores and periods because some test-SAS customers use them. */
   fccId?: string | undefined;
-  /** Device display name. */
-  displayName?: string | undefined;
-  /** Device parameters that can be overridden by both SAS Portal and SAS registration requests. */
-  deviceMetadata?: SasPortalDeviceMetadata | undefined;
   /** Output only. Current channels with scores. */
   currentChannels?: SasPortalChannelWithScoreList | undefined;
+  /** Only ranges that are within the allowlists are available for new grants. */
+  grantRangeAllowlists?: SasPortalFrequencyRangeList | undefined;
+  /** Device parameters that can be overridden by both SAS Portal and SAS registration requests. */
+  deviceMetadata?: SasPortalDeviceMetadata | undefined;
+  /** Output only. Current configuration of the device as registered to the SAS. */
+  activeConfig?: SasPortalDeviceConfig | undefined;
 }
 export interface CreateCustomersDeploymentsDevicesRequest extends SasPortalDevice {
   /** Required. The name of the parent resource. */
@@ -324,12 +324,12 @@ export interface CreateCustomersDevicesRequest extends SasPortalDevice {
 }
 /** The Node. */
 export interface SasPortalNode {
+  /** The node's display name. */
+  displayName?: string | undefined;
   /** User ids used by the devices belonging to this node. */
   sasUserIds?: StringList | undefined;
   /** Output only. Resource name. */
   name?: string | undefined;
-  /** The node's display name. */
-  displayName?: string | undefined;
 }
 export interface CreateCustomersNodesRequest extends SasPortalNode {
   /** Required. The parent resource name where the node is to be created. */
@@ -373,10 +373,10 @@ export interface CreateNodesNodesNodesRequest extends SasPortalNode {
 }
 /** Request for CreateSignedDevice. */
 export interface SasPortalCreateSignedDeviceRequest {
-  /** Required. JSON Web Token signed using a CPI private key. Payload must be the JSON encoding of the device. The user_id field must be set. */
-  encodedDevice?: string | undefined;
   /** Required. Unique installer id (CPI ID) from the Certified Professional Installers database. */
   installerId?: string | undefined;
+  /** Required. JSON Web Token signed using a CPI private key. Payload must be the JSON encoding of the device. The user_id field must be set. */
+  encodedDevice?: string | undefined;
 }
 export interface CreateSignedCustomersDeploymentsDevicesRequest extends SasPortalCreateSignedDeviceRequest {
   /** Required. The name of the parent resource. */
@@ -500,10 +500,10 @@ export interface SasPortalGetPolicyRequest {
 export interface GetPoliciesRequest extends SasPortalGetPolicyRequest {}
 /** Associates `members` with a `role`. */
 export interface SasPortalAssignment {
-  /** Required. Role that is assigned to `members`. */
-  role?: string | undefined;
   /** The identities the role is assigned to. It can have the following values: * `{user_email}`: An email address that represents a specific Google account. For example: `alice@gmail.com`. * `{group_email}`: An email address that represents a Google group. For example, `viewers@gmail.com`. */
   members?: StringList | undefined;
+  /** Required. Role that is assigned to `members`. */
+  role?: string | undefined;
 }
 export type SasPortalAssignmentList = Array<SasPortalAssignment>;
 /** Defines an access control policy to the resources. */
@@ -522,36 +522,36 @@ export interface ListCustomersRequest {
 export type SasPortalCustomerList = Array<SasPortalCustomer>;
 /** Response for `ListCustomers`. */
 export interface SasPortalListCustomersResponse {
-  /** The list of customers that match the request. */
-  customers?: SasPortalCustomerList | undefined;
   /** A pagination token returned from a previous call to ListCustomers that indicates from where listing should continue. If the field is missing or empty, it means there are no more customers. */
   nextPageToken?: string | undefined;
+  /** The list of customers that match the request. */
+  customers?: SasPortalCustomerList | undefined;
 }
 export interface ListCustomersDeploymentsRequest {
+  /** The maximum number of deployments to return in the response. */
+  pageSize?: number | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
   filter?: string | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
   parent: string;
-  /** The maximum number of deployments to return in the response. */
-  pageSize?: number | undefined;
 }
 export type SasPortalDeploymentList = Array<SasPortalDeployment>;
 /** Response for ListDeployments. */
 export interface SasPortalListDeploymentsResponse {
-  /** The deployments that match the request. */
-  deployments?: SasPortalDeploymentList | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates from where listing should continue. If the field is missing or empty, it means there are no more deployments. */
   nextPageToken?: string | undefined;
+  /** The deployments that match the request. */
+  deployments?: SasPortalDeploymentList | undefined;
 }
 export interface ListCustomersDeploymentsDevicesRequest {
-  /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
-  filter?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
+  filter?: string | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
 }
@@ -564,24 +564,24 @@ export interface SasPortalListDevicesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListCustomersDevicesRequest {
-  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
-  pageSize?: number | undefined;
-  /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
-  filter?: string | undefined;
-  /** Required. The name of the parent resource. */
-  parent: string;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
+  filter?: string | undefined;
+  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
+  pageSize?: number | undefined;
+  /** Required. The name of the parent resource. */
+  parent: string;
 }
 export interface ListCustomersNodesRequest {
-  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
-  filter?: string | undefined;
   /** Required. The parent resource name, for example, "nodes/1". */
   parent: string;
-  /** The maximum number of nodes to return in the response. */
-  pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** The maximum number of nodes to return in the response. */
+  pageSize?: number | undefined;
+  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
+  filter?: string | undefined;
 }
 export type SasPortalNodeList = Array<SasPortalNode>;
 /** Response for ListNodes. */
@@ -594,40 +594,40 @@ export interface SasPortalListNodesResponse {
 export interface ListCustomersNodesDeploymentsRequest {
   /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
   parent: string;
-  /** The maximum number of deployments to return in the response. */
-  pageSize?: number | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
   filter?: string | undefined;
+  /** The maximum number of deployments to return in the response. */
+  pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
   pageToken?: string | undefined;
 }
 export interface ListCustomersNodesDevicesRequest {
-  /** Required. The name of the parent resource. */
-  parent: string;
-  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
   filter?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
+  /** Required. The name of the parent resource. */
+  parent: string;
+  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 export interface ListCustomersNodesNodesRequest {
-  /** Required. The parent resource name, for example, "nodes/1". */
-  parent: string;
-  /** The maximum number of nodes to return in the response. */
-  pageSize?: number | undefined;
-  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
-  filter?: string | undefined;
   /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** The maximum number of nodes to return in the response. */
+  pageSize?: number | undefined;
+  /** Required. The parent resource name, for example, "nodes/1". */
+  parent: string;
+  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
+  filter?: string | undefined;
 }
 export interface ListGcpProjectDeploymentsCustomersRequest {}
 /** Deployment associated with the GCP project. Includes whether SAS analytics has been enabled or not. */
 export interface SasPortalGcpProjectDeployment {
-  /** Whether SAS analytics has been enabled. */
-  hasEnabledAnalytics?: boolean | undefined;
   /** Deployment associated with the GCP project. */
   deployment?: SasPortalDeployment | undefined;
+  /** Whether SAS analytics has been enabled. */
+  hasEnabledAnalytics?: boolean | undefined;
 }
 export type SasPortalGcpProjectDeploymentList = Array<SasPortalGcpProjectDeployment>;
 /** Response for [ListGcpProjectDeployments]. */
@@ -650,34 +650,34 @@ export interface SasPortalListLegacyOrganizationsResponse {
   organizations?: SasPortalOrganizationList | undefined;
 }
 export interface ListNodesDeploymentsRequest {
-  /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
-  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
-  filter?: string | undefined;
   /** The maximum number of deployments to return in the response. */
   pageSize?: number | undefined;
+  /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
+  filter?: string | undefined;
+  /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
   /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
   parent: string;
 }
 export interface ListNodesDeploymentsDevicesRequest {
-  /** Required. The name of the parent resource. */
-  parent: string;
-  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
-  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
-  pageSize?: number | undefined;
   /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
   filter?: string | undefined;
+  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
+  /** Required. The name of the parent resource. */
+  parent: string;
+  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
+  pageSize?: number | undefined;
 }
 export interface ListNodesDevicesRequest {
-  /** Required. The name of the parent resource. */
-  parent: string;
-  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
   pageSize?: number | undefined;
   /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
   filter?: string | undefined;
+  /** Required. The name of the parent resource. */
+  parent: string;
+  /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 export interface ListNodesNodesRequest {
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
@@ -690,34 +690,34 @@ export interface ListNodesNodesRequest {
   pageToken?: string | undefined;
 }
 export interface ListNodesNodesDeploymentsRequest {
-  /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
-  parent: string;
-  /** The maximum number of deployments to return in the response. */
-  pageSize?: number | undefined;
   /** A pagination token returned from a previous call to ListDeployments that indicates where this listing should continue from. */
   pageToken?: string | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no deployments are filtered. */
   filter?: string | undefined;
+  /** The maximum number of deployments to return in the response. */
+  pageSize?: number | undefined;
+  /** Required. The parent resource name, for example, "nodes/1", customer/1/nodes/2. */
+  parent: string;
 }
 export interface ListNodesNodesDevicesRequest {
-  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
-  pageSize?: number | undefined;
   /** Required. The name of the parent resource. */
   parent: string;
   /** The filter expression. The filter should have one of the following formats: "sn=123454" or "display_name=MyDevice". sn corresponds to serial number of the device. The filter is case insensitive. */
   filter?: string | undefined;
   /** A pagination token returned from a previous call to ListDevices that indicates where this listing should continue from. */
   pageToken?: string | undefined;
+  /** The maximum number of devices to return in the response. If empty or zero, all devices will be listed. Must be in the range [0, 1000]. */
+  pageSize?: number | undefined;
 }
 export interface ListNodesNodesNodesRequest {
   /** Required. The parent resource name, for example, "nodes/1". */
   parent: string;
   /** The maximum number of nodes to return in the response. */
   pageSize?: number | undefined;
-  /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
-  pageToken?: string | undefined;
   /** The filter expression. The filter should have the following format: "DIRECT_CHILDREN" or format: "direct_children". The filter is case insensitive. If empty, then no nodes are filtered. */
   filter?: string | undefined;
+  /** A pagination token returned from a previous call to ListNodes that indicates where this listing should continue from. */
+  pageToken?: string | undefined;
 }
 /** Request for [MigrateOrganization]. [spectrum.sas.portal.v1alpha1.Provisioning.MigrateOrganization]. GCP Project, Organization Info, and caller's GAIA ID should be retrieved from the RPC handler, and used to check authorization on SAS Portal organization and to create GCP Projects. */
 export interface SasPortalMigrateOrganizationRequest {
@@ -729,25 +729,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface SasPortalStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface SasPortalOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: SasPortalStatus | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 /** Request for MoveDeployment. */
 export interface SasPortalMoveDeploymentRequest {
@@ -811,16 +811,16 @@ export interface PatchCustomersDevicesRequest extends Omit<SasPortalDevice, "nam
   updateMask?: string | undefined;
 }
 export interface PatchCustomersNodesRequest extends Omit<SasPortalNode, "name"> {
+  /** Fields to be updated. */
+  updateMask?: string | undefined;
   /** Output only. Resource name. */
   name: string;
-  /** Fields to be updated. */
-  updateMask?: string | undefined;
 }
 export interface PatchDeploymentsDevicesRequest extends Omit<SasPortalDevice, "name"> {
-  /** Fields to be updated. */
-  updateMask?: string | undefined;
   /** Output only. The resource path name. */
   name: string;
+  /** Fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchNodesDeploymentsRequest extends Omit<SasPortalDeployment, "name"> {
   /** Fields to be updated. */
@@ -829,10 +829,10 @@ export interface PatchNodesDeploymentsRequest extends Omit<SasPortalDeployment, 
   name: string;
 }
 export interface PatchNodesDevicesRequest extends Omit<SasPortalDevice, "name"> {
-  /** Output only. The resource path name. */
-  name: string;
   /** Fields to be updated. */
   updateMask?: string | undefined;
+  /** Output only. The resource path name. */
+  name: string;
 }
 export interface PatchNodesNodesRequest extends Omit<SasPortalNode, "name"> {
   /** Output only. Resource name. */
@@ -842,12 +842,12 @@ export interface PatchNodesNodesRequest extends Omit<SasPortalNode, "name"> {
 }
 /** Request for [ProvisionDeployment]. [spectrum.sas.portal.v1alpha1.Provisioning.ProvisionDeployment]. GCP Project, Organization Info, and caller's GAIA ID should be retrieved from the RPC handler, and used as inputs to create a new SAS organization (if not exists) and a new SAS deployment. */
 export interface SasPortalProvisionDeploymentRequest {
-  /** Optional. If this field is set, and a new SAS Portal Deployment needs to be created, its display name will be set to the value of this field. */
-  newDeploymentDisplayName?: string | undefined;
-  /** Optional. If this field is set then a new deployment will be created under the organization specified by this id. */
-  organizationId?: string | undefined;
   /** Optional. If this field is set, and a new SAS Portal Organization needs to be created, its display name will be set to the value of this field. */
   newOrganizationDisplayName?: string | undefined;
+  /** Optional. If this field is set then a new deployment will be created under the organization specified by this id. */
+  organizationId?: string | undefined;
+  /** Optional. If this field is set, and a new SAS Portal Deployment needs to be created, its display name will be set to the value of this field. */
+  newDeploymentDisplayName?: string | undefined;
 }
 export interface ProvisionDeploymentCustomersRequest extends SasPortalProvisionDeploymentRequest {}
 /** Response for [ProvisionDeployment]. [spectrum.sas.portal.v1alpha1.Provisioning.ProvisionDeployment]. */
@@ -857,10 +857,10 @@ export interface SasPortalProvisionDeploymentResponse {
 }
 /** Request message for `SetPolicy` method. */
 export interface SasPortalSetPolicyRequest {
-  /** Optional. Set the field as `true` to disable the onboarding notification. */
-  disableNotification?: boolean | undefined;
   /** Required. The resource for which the policy is being specified. This policy replaces any existing policy. */
   resource?: string | undefined;
+  /** Optional. Set the field as `true` to disable the onboarding notification. */
+  disableNotification?: boolean | undefined;
   /** Required. The policy to be applied to the `resource`. */
   policy?: SasPortalPolicy | undefined;
 }
@@ -903,10 +903,10 @@ export interface SasPortalTestPermissionsResponse {
 }
 /** Request for UpdateSignedDevice. */
 export interface SasPortalUpdateSignedDeviceRequest {
-  /** Required. Unique installer ID (CPI ID) from the Certified Professional Installers database. */
-  installerId?: string | undefined;
   /** Required. The JSON Web Token signed using a CPI private key. Payload must be the JSON encoding of the device. The user_id field must be set. */
   encodedDevice?: string | undefined;
+  /** Required. Unique installer ID (CPI ID) from the Certified Professional Installers database. */
+  installerId?: string | undefined;
 }
 export interface UpdateSignedCustomersDevicesRequest extends SasPortalUpdateSignedDeviceRequest {
   /** Required. The name of the device to update. */
@@ -922,12 +922,12 @@ export interface UpdateSignedNodesDevicesRequest extends SasPortalUpdateSignedDe
 }
 /** Request for ValidateInstaller. */
 export interface SasPortalValidateInstallerRequest {
-  /** Required. Secret returned by the GenerateSecret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
-  /** Required. Unique installer id (CPI ID) from the Certified Professional Installers database. */
-  installerId?: string | undefined;
   /** Required. JSON Web Token signed using a CPI private key. Payload must include a "secret" claim whose value is the secret. */
   encodedSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Required. Unique installer id (CPI ID) from the Certified Professional Installers database. */
+  installerId?: string | undefined;
+  /** Required. Secret returned by the GenerateSecret. */
+  secret?: string | Redacted.Redacted<string> | undefined;
 }
 export interface ValidateInstallerRequest extends SasPortalValidateInstallerRequest {}
 /** Response for ValidateInstaller. */
@@ -945,8 +945,8 @@ export const createCustomersDeployments: API.OperationMethod<
   CreateCustomersDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateCustomersDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateCustomersDeploymentsRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1028,7 +1028,7 @@ export const createCustomersNodesDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c88, 0) as any as S.Schema<CreateCustomersNodesDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1156,7 +1156,7 @@ export const createNodesNodesDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<CreateNodesNodesDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1512,7 +1512,7 @@ export const getCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<GetCustomersRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<SasPortalCustomer>,
+  output: __S(1216, __c76, 0) as any as S.Schema<SasPortalCustomer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1529,8 +1529,8 @@ export const getCustomersDeployments: API.OperationMethod<
   GetCustomersDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetCustomersDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetCustomersDeploymentsRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1547,7 +1547,7 @@ export const getCustomersDevices: API.OperationMethod<
   GetCustomersDevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetCustomersDevicesRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetCustomersDevicesRequest>,
   output: __S(831, __c51, 15) as any as S.Schema<SasPortalDevice>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1565,7 +1565,7 @@ export const getCustomersNodes: API.OperationMethod<
   GetCustomersNodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetCustomersNodesRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetCustomersNodesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<SasPortalNode>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1583,8 +1583,8 @@ export const getDeployments: API.OperationMethod<
   GetDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetDeploymentsRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1601,7 +1601,7 @@ export const getDeploymentsDevices: API.OperationMethod<
   GetDeploymentsDevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetDeploymentsDevicesRequest>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetDeploymentsDevicesRequest>,
   output: __S(831, __c51, 15) as any as S.Schema<SasPortalDevice>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1619,7 +1619,7 @@ export const getNodes: API.OperationMethod<
   GetNodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetNodesRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetNodesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<SasPortalNode>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1637,8 +1637,8 @@ export const getNodesDeployments: API.OperationMethod<
   GetNodesDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetNodesDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetNodesDeploymentsRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1655,7 +1655,7 @@ export const getNodesDevices: API.OperationMethod<
   GetNodesDevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetNodesDevicesRequest>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetNodesDevicesRequest>,
   output: __S(831, __c51, 15) as any as S.Schema<SasPortalDevice>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1673,7 +1673,7 @@ export const getNodesNodes: API.OperationMethod<
   GetNodesNodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetNodesNodesRequest>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetNodesNodesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<SasPortalNode>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1691,8 +1691,8 @@ export const getPolicies: API.OperationMethod<
   GetPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(593, __c37, 1) as any as S.Schema<GetPoliciesRequest>,
-  output: __S(610, __c38, 2) as any as S.Schema<SasPortalPolicy>,
+  input: __S(577, __c36, 1) as any as S.Schema<GetPoliciesRequest>,
+  output: __S(594, __c37, 2) as any as S.Schema<SasPortalPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1710,8 +1710,8 @@ export const listCustomers: API.PaginatedOperationMethod<
   GcpOpContext,
   SasPortalListCustomersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListCustomersRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<SasPortalListCustomersResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListCustomersRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<SasPortalListCustomersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1791,7 +1791,7 @@ export const listCustomersNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(720, __c45, 0) as any as S.Schema<ListCustomersNodesRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SasPortalListNodesResponse>,
+  output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1851,7 +1851,7 @@ export const listCustomersNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<ListCustomersNodesNodesRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SasPortalListNodesResponse>,
+  output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1967,7 +1967,7 @@ export const listNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(912, __c57, 0) as any as S.Schema<ListNodesNodesRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SasPortalListNodesResponse>,
+  output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2027,7 +2027,7 @@ export const listNodesNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<ListNodesNodesNodesRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SasPortalListNodesResponse>,
+  output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2200,7 +2200,7 @@ export const patchCustomers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c72, 0) as any as S.Schema<PatchCustomersRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<SasPortalCustomer>,
+  output: __S(1216, __c76, 0) as any as S.Schema<SasPortalCustomer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2223,7 +2223,7 @@ export const patchCustomersDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c73, 0) as any as S.Schema<PatchCustomersDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2300,7 +2300,7 @@ export const patchNodesDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1264, __c79, 0) as any as S.Schema<PatchNodesDeploymentsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<SasPortalDeployment>,
+  output: __S(544, __c34, 0) as any as S.Schema<SasPortalDeployment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2377,7 +2377,7 @@ export const setPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1329, __c83, 1) as any as S.Schema<SetPoliciesRequest>,
-  output: __S(610, __c38, 2) as any as S.Schema<SasPortalPolicy>,
+  output: __S(594, __c37, 2) as any as S.Schema<SasPortalPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2660,7 +2660,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(560, __c35, 0),
+          __S(544, __c34, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -2736,8 +2736,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encodedDevice: S.optional(S.String),
           installerId: S.optional(S.String),
+          encodedDevice: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalCreateSignedDeviceRequest" });
   }
@@ -2998,11 +2998,15 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          sasUserIds: S.optional(__S(544, __c34, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SasPortalCustomer" });
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1alpha1/{+name}",
+            baseUrl: "https://prod-tt-sasportal.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetCustomersDeploymentsRequest" });
   }
 }
 function __c25(j: number): any {
@@ -3018,7 +3022,7 @@ function __c25(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetCustomersDeploymentsRequest" });
+      ).annotate({ identifier: "GetCustomersDevicesRequest" });
   }
 }
 function __c26(j: number): any {
@@ -3034,7 +3038,7 @@ function __c26(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetCustomersDevicesRequest" });
+      ).annotate({ identifier: "GetCustomersNodesRequest" });
   }
 }
 function __c27(j: number): any {
@@ -3050,7 +3054,7 @@ function __c27(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetCustomersNodesRequest" });
+      ).annotate({ identifier: "GetDeploymentsRequest" });
   }
 }
 function __c28(j: number): any {
@@ -3066,7 +3070,7 @@ function __c28(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetDeploymentsRequest" });
+      ).annotate({ identifier: "GetDeploymentsDevicesRequest" });
   }
 }
 function __c29(j: number): any {
@@ -3082,7 +3086,7 @@ function __c29(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetDeploymentsDevicesRequest" });
+      ).annotate({ identifier: "GetNodesRequest" });
   }
 }
 function __c30(j: number): any {
@@ -3098,7 +3102,7 @@ function __c30(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetNodesRequest" });
+      ).annotate({ identifier: "GetNodesDeploymentsRequest" });
   }
 }
 function __c31(j: number): any {
@@ -3114,31 +3118,15 @@ function __c31(j: number): any {
             baseUrl: "https://prod-tt-sasportal.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetNodesDeploymentsRequest" });
+      ).annotate({ identifier: "GetNodesDevicesRequest" });
   }
 }
 function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1alpha1/{+name}",
-            baseUrl: "https://prod-tt-sasportal.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetNodesDevicesRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(560, __c35, 0),
+          __S(544, __c34, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -3152,26 +3140,26 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateCustomersDeploymentsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          frns: S.optional(__S(544, __c34, 0)),
-          sasUserIds: S.optional(__S(544, __c34, 0)),
+          sasUserIds: S.optional(__S(528, __c33, 0)),
           name: S.optional(S.String),
+          frns: S.optional(__S(528, __c33, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalDeployment" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3187,7 +3175,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetNodesNodesRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3197,7 +3185,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "SasPortalGetPolicyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(592, __c37, 0), S.Struct({})).pipe(
+        S.Extend(__S(576, __c36, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1alpha1/policies:get",
@@ -3207,27 +3195,27 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetPoliciesRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          members: S.optional(__S(528, __c33, 0)),
           role: S.optional(S.String),
-          members: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "SasPortalAssignment" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
+      return S.Array(__S(592, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          assignments: S.optional(__S(609, __c38, 1)),
+          assignments: S.optional(__S(593, __c37, 1)),
         }),
       ).annotate({ identifier: "SasPortalPolicy" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3243,14 +3231,18 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListCustomersRequest" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          customers: S.optional(__S(625, __c39, 1)),
           nextPageToken: S.optional(S.String),
+          customers: S.optional(__S(624, __c39, 0)),
         }),
       ).annotate({ identifier: "SasPortalListCustomersResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1216, __c76, 0));
   }
 }
 function __c40(j: number): any {
@@ -3258,10 +3250,10 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3275,12 +3267,12 @@ function __c40(j: number): any {
 function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(544, __c34, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deployments: S.optional(__S(656, __c41, 0)),
           nextPageToken: S.optional(S.String),
+          deployments: S.optional(__S(656, __c41, 0)),
         }),
       ).annotate({ identifier: "SasPortalListDeploymentsResponse" });
   }
@@ -3290,9 +3282,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3322,10 +3314,10 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3341,10 +3333,10 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3358,12 +3350,10 @@ function __c45(j: number): any {
 function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1216, __c76, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          nodes: S.optional(__S(736, __c46, 0)),
+          nodes: S.optional(__S(624, __c39, 0)),
         }),
       ).annotate({ identifier: "SasPortalListNodesResponse" });
   }
@@ -3374,8 +3364,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3392,10 +3382,10 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3411,10 +3401,10 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3447,135 +3437,135 @@ function __c50(j: number): any {
 function __c51(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          softwareVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          firmwareVersion: S.optional(S.String),
-          vendor: S.optional(S.String),
-          hardwareVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SasPortalDeviceModel" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          radioTechnology: S.optional(S.String),
-          supportedSpec: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SasPortalDeviceAirInterface" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          eirpCapability: S.optional(S.Number),
-          cpeCbsdIndication: S.optional(S.Boolean),
-          verticalAccuracy: S.optional(S.Number),
-          antennaModel: S.optional(S.String),
-          heightType: S.optional(S.String),
-          horizontalAccuracy: S.optional(S.Number),
-          antennaDowntilt: S.optional(S.Number),
-          antennaBeamwidth: S.optional(S.Number),
-          height: S.optional(S.Number),
-          longitude: S.optional(S.Number),
-          antennaGain: S.optional(S.Number),
-          latitude: S.optional(S.Number),
-          antennaAzimuth: S.optional(S.Number),
-          indoorDeployment: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SasPortalInstallationParams" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          measurementCapabilities: S.optional(__S(816, __c51, 0)),
-          state: S.optional(S.String),
-          callSign: S.optional(S.String),
-          model: S.optional(__S(817, __c51, 1)),
-          isSigned: S.optional(S.Boolean),
-          airInterface: S.optional(__S(818, __c51, 2)),
-          userId: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          category: S.optional(S.String),
-          installationParams: S.optional(__S(819, __c51, 3)),
-        }),
-      ).annotate({ identifier: "SasPortalDeviceConfig" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           lowFrequencyMhz: S.optional(S.Number),
           highFrequencyMhz: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SasPortalFrequencyRange" });
-    case 6:
-      return S.Array(__S(821, __c51, 5));
-    case 7:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           dpaId: S.optional(S.String),
-          frequencyRange: S.optional(__S(821, __c51, 5)),
+          frequencyRange: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "SasPortalDpaMoveList" });
+    case 2:
+      return S.Array(__S(817, __c51, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          channelType: S.optional(S.String),
+          state: S.optional(S.String),
+          frequencyRange: S.optional(__S(816, __c51, 0)),
+          maxEirp: S.optional(S.Number),
+          lastHeartbeatTransmitExpireTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          grantId: S.optional(S.String),
+          suspensionReason: S.optional(__S(528, __c33, 0)),
+          moveList: S.optional(__S(818, __c51, 2)),
+        }),
+      ).annotate({ identifier: "SasPortalDeviceGrant" });
+    case 4:
+      return S.Array(__S(819, __c51, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          vendor: S.optional(S.String),
+          hardwareVersion: S.optional(S.String),
+          name: S.optional(S.String),
+          softwareVersion: S.optional(S.String),
+          firmwareVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SasPortalDeviceModel" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          radioTechnology: S.optional(S.String),
+          supportedSpec: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SasPortalDeviceAirInterface" });
+    case 7:
+      return S.Array(S.String);
     case 8:
-      return S.Array(__S(823, __c51, 7));
+      return S.suspend(() =>
+        S.Struct({
+          horizontalAccuracy: S.optional(S.Number),
+          antennaAzimuth: S.optional(S.Number),
+          antennaDowntilt: S.optional(S.Number),
+          antennaBeamwidth: S.optional(S.Number),
+          eirpCapability: S.optional(S.Number),
+          height: S.optional(S.Number),
+          cpeCbsdIndication: S.optional(S.Boolean),
+          heightType: S.optional(S.String),
+          antennaModel: S.optional(S.String),
+          indoorDeployment: S.optional(S.Boolean),
+          antennaGain: S.optional(S.Number),
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+          verticalAccuracy: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SasPortalInstallationParams" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          maxEirp: S.optional(S.Number),
-          frequencyRange: S.optional(__S(821, __c51, 5)),
-          channelType: S.optional(S.String),
+          userId: S.optional(S.String),
+          model: S.optional(__S(821, __c51, 5)),
+          airInterface: S.optional(__S(822, __c51, 6)),
+          category: S.optional(S.String),
+          callSign: S.optional(S.String),
+          measurementCapabilities: S.optional(__S(823, __c51, 7)),
+          updateTime: S.optional(S.String),
+          isSigned: S.optional(S.Boolean),
           state: S.optional(S.String),
-          lastHeartbeatTransmitExpireTime: S.optional(S.String),
-          grantId: S.optional(S.String),
-          suspensionReason: S.optional(__S(544, __c34, 0)),
-          moveList: S.optional(__S(824, __c51, 8)),
-          expireTime: S.optional(S.String),
+          installationParams: S.optional(__S(824, __c51, 8)),
         }),
-      ).annotate({ identifier: "SasPortalDeviceGrant" });
+      ).annotate({ identifier: "SasPortalDeviceConfig" });
     case 10:
-      return S.Array(__S(825, __c51, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          longitude: S.optional(S.Number),
-          state: S.optional(S.String),
-          latitude: S.optional(S.Number),
-          caseId: S.optional(S.String),
-          cpiId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SasPortalNrqzValidation" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          commonChannelGroup: S.optional(S.String),
-          nrqzValidated: S.optional(S.Boolean),
-          interferenceCoordinationGroup: S.optional(S.String),
-          antennaModel: S.optional(S.String),
-          nrqzValidation: S.optional(__S(827, __c51, 11)),
-        }),
-      ).annotate({ identifier: "SasPortalDeviceMetadata" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          frequencyRange: S.optional(__S(821, __c51, 5)),
+          frequencyRange: S.optional(__S(816, __c51, 0)),
           score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SasPortalChannelWithScore" });
+    case 11:
+      return S.Array(__S(826, __c51, 10));
+    case 12:
+      return S.Array(__S(816, __c51, 0));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          longitude: S.optional(S.Number),
+          latitude: S.optional(S.Number),
+          caseId: S.optional(S.String),
+          cpiId: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SasPortalNrqzValidation" });
     case 14:
-      return S.Array(__S(829, __c51, 13));
+      return S.suspend(() =>
+        S.Struct({
+          antennaModel: S.optional(S.String),
+          nrqzValidation: S.optional(__S(829, __c51, 13)),
+          interferenceCoordinationGroup: S.optional(S.String),
+          commonChannelGroup: S.optional(S.String),
+          nrqzValidated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SasPortalDeviceMetadata" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          activeConfig: S.optional(__S(820, __c51, 4)),
+          grants: S.optional(__S(820, __c51, 4)),
+          preloadedConfig: S.optional(__S(825, __c51, 9)),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
-          preloadedConfig: S.optional(__S(820, __c51, 4)),
           state: S.optional(S.String),
-          grantRangeAllowlists: S.optional(__S(822, __c51, 6)),
-          grants: S.optional(__S(826, __c51, 10)),
           serialNumber: S.optional(S.String),
           fccId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          deviceMetadata: S.optional(__S(828, __c51, 12)),
-          currentChannels: S.optional(__S(830, __c51, 14)),
+          currentChannels: S.optional(__S(827, __c51, 11)),
+          grantRangeAllowlists: S.optional(__S(828, __c51, 12)),
+          deviceMetadata: S.optional(__S(830, __c51, 14)),
+          activeConfig: S.optional(__S(825, __c51, 9)),
         }),
       ).annotate({ identifier: "SasPortalDevice" });
   }
@@ -3595,8 +3585,8 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          deployment: S.optional(__S(544, __c34, 0)),
           hasEnabledAnalytics: S.optional(S.Boolean),
-          deployment: S.optional(__S(560, __c35, 0)),
         }),
       ).annotate({ identifier: "SasPortalGcpProjectDeployment" });
     case 2:
@@ -3643,9 +3633,9 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3662,10 +3652,10 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3681,10 +3671,10 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3719,10 +3709,10 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3738,10 +3728,10 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3759,8 +3749,8 @@ function __c60(j: number): any {
         S.Struct({
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3800,19 +3790,19 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           details: S.optional(__S(993, __c62, 1)),
+          code: S.optional(S.Number),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(992, __c62, 0)),
           error: S.optional(__S(994, __c62, 2)),
+          response: S.optional(__S(992, __c62, 0)),
           metadata: S.optional(__S(992, __c62, 0)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalOperation" });
   }
@@ -3984,7 +3974,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(384, __c24, 0),
+          __S(1216, __c76, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4004,7 +3994,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(560, __c35, 0),
+          __S(544, __c34, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4063,9 +4053,9 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sasUserIds: S.optional(__S(544, __c34, 0)),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          sasUserIds: S.optional(__S(528, __c33, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalNode" });
   }
@@ -4077,8 +4067,8 @@ function __c77(j: number): any {
         S.Extend(
           __S(1216, __c76, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4097,8 +4087,8 @@ function __c78(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4115,7 +4105,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(560, __c35, 0),
+          __S(544, __c34, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4137,8 +4127,8 @@ function __c80(j: number): any {
         S.Extend(
           __S(831, __c51, 15),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4175,9 +4165,9 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newDeploymentDisplayName: S.optional(S.String),
-          organizationId: S.optional(S.String),
           newOrganizationDisplayName: S.optional(S.String),
+          organizationId: S.optional(S.String),
+          newDeploymentDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalProvisionDeploymentRequest" });
     case 1:
@@ -4203,9 +4193,9 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          disableNotification: S.optional(S.Boolean),
           resource: S.optional(S.String),
-          policy: S.optional(__S(610, __c38, 2)),
+          disableNotification: S.optional(S.Boolean),
+          policy: S.optional(__S(594, __c37, 2)),
         }),
       ).annotate({ identifier: "SasPortalSetPolicyRequest" });
     case 1:
@@ -4293,7 +4283,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(560, __c35, 0),
+          __S(544, __c34, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -4331,7 +4321,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(544, __c34, 0)),
+          permissions: S.optional(__S(528, __c33, 0)),
           resource: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalTestPermissionsRequest" });
@@ -4348,7 +4338,7 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(544, __c34, 0)),
+          permissions: S.optional(__S(528, __c33, 0)),
         }),
       ).annotate({ identifier: "SasPortalTestPermissionsResponse" });
   }
@@ -4377,8 +4367,8 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          installerId: S.optional(S.String),
           encodedDevice: S.optional(S.String),
+          installerId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SasPortalUpdateSignedDeviceRequest" });
   }
@@ -4426,9 +4416,9 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          installerId: S.optional(S.String),
           encodedSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          installerId: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "SasPortalValidateInstallerRequest" });
     case 1:
