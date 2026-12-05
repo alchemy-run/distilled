@@ -117,6 +117,12 @@
       "path": "./packages/github/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/hashnode/tsconfig.json"
+    },
+    {
+      "path": "./packages/hashnode/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/hetzner/tsconfig.json"
     },
     {
