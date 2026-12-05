@@ -754,7 +754,7 @@ export interface ExternalAccountWithVerification {
   label?: string | null | undefined;
   /** Unix timestamp of creation */
   created_at: number;
-  /** Unix timestamp of creation */
+  /** Unix timestamp of last update. */
   updated_at: number;
   verification: ExternalAccountWithVerificationVerification | null;
   [key: string]: unknown;
@@ -971,6 +971,8 @@ export interface User {
   legal_accepted_at: number | null;
   /** When set to `true`, the user will bypass Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. It is the account you give App Store and Google Play reviewers. */
+  app_review_account?: boolean | undefined;
   /** All loaded directory links. Omitted when links were not loaded; an empty array means the user has no directory links. */
   directories?: UserDirectoriesList | undefined;
   /** The most recently updated directory link. Use directories for all links. */
@@ -3163,6 +3165,8 @@ export interface CreateUserRequest {
   created_at?: string | null | undefined;
   /** When set to `true`, the user will bypass Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | null | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | null | undefined;
   /** When set to `true`, the user is created already banned and cannot sign in. Requires the same plan support as the ban user endpoint. */
   banned?: boolean | null | undefined;
   /** When set to `true`, the user is created already locked. Requires the user lockout feature to be enabled on the instance. */
@@ -3789,6 +3793,8 @@ export interface OAuthApplicationSettings {
   aud_claim_refresh_backfill_enabled: boolean;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required: boolean;
+  /** Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. */
+  refresh_token_rotation_grace_period: number;
   /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
   revoke_oauth_grants_on_session_end: boolean;
   /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
@@ -4506,6 +4512,8 @@ export interface SignUp {
 export interface GetUserRequest {
   /** The ID of the user to retrieve */
   user_id: string;
+  /** When `true`, the user includes `directories`, their Directory Sync links and the groups they belong to in each directory. */
+  include_directory_data?: boolean | undefined;
 }
 export interface GetUserBillingCreditBalanceRequest {
   /** The ID of the user whose credit balance to retrieve */
@@ -4573,6 +4581,8 @@ export interface GetUserListRequest {
   provider_user_id?: GetUserListRequestProviderUserIdList | undefined;
   /** Returns users matching every one of the given metadata filters. Repeat it once per filter; each value is a JSON object with these fields: - `scope` (required): `public`, `private` or `unsafe`, the metadata to match against. - `key` (required): a dot-separated path into the metadata, e.g. `settings.theme`. Escape a literal dot in a key as `\.`. - `match` (required): `exists` matches users holding the key, whether it holds a value or nested keys. `equals` matches the whole value, case-insensitively. - `value`: required for `equals`; not allowed for `exists`. - `negate`: `true` inverts the filter. With `exists` it returns the users who do not hold the key. With `equals` it returns the users who hold the key with a different value. Other fields are rejected. With `metadata`, `offset` plus `limit` cannot exceed 1000, and `starting_after` is not accepted. `GET /v1/users/count` does not accept `metadata`. Results are eventually consistent. A user created, updated or deleted a short time ago may not yet be reflected in which users are returned or in their order. To read a user right after writing it, fetch it by ID. */
   metadata?: GetUserListRequestMetadataList | undefined;
+  /** When `true`, each user includes `directories`, their Directory Sync links and the groups they belong to in each directory. */
+  include_directory_data?: boolean | undefined;
   /** Applies a limit to the number of results returned. Can be used for paginating the results together with `offset`. */
   limit?: number | undefined;
   /** Skip the first `offset` results when paginating. Needs to be an integer greater or equal to zero. To be used in conjunction with `limit`. */
@@ -6283,6 +6293,8 @@ export interface UpdateInstanceOAuthApplicationSettingsRequest {
   aud_claim_refresh_backfill_enabled?: boolean | null | undefined;
   /** Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method. */
   pkce_required?: boolean | null | undefined;
+  /** Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. Omit this field to leave the setting unchanged. */
+  refresh_token_rotation_grace_period?: number | undefined;
   /** Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider. */
   revoke_oauth_grants_on_session_end?: boolean | null | undefined;
   /** Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected. */
@@ -6609,6 +6621,8 @@ export interface UpdateUserRequest {
   created_at?: string | null | undefined;
   /** When set to `true`, the user will bypass Device Trust checks during sign-in. */
   bypass_client_trust?: boolean | null | undefined;
+  /** When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication. */
+  app_review_account?: boolean | null | undefined;
 }
 /** Metadata saved on the user, that is visible to both your frontend and backend. The new object will be merged with the existing value. */
 export type UpdateUserMetadataRequestPublicMetadataMap = { [key: string]: unknown | undefined };
@@ -9415,13 +9429,13 @@ export const getSignUp: API.OperationMethod<
   span: "GetSignUp",
 }));
 
-export type GetUserError = BadRequest | NotFound | ClerkOpError;
+export type GetUserError = BadRequest | NotFound | UnprocessableEntity | ClerkOpError;
 /** Retrieve a user Retrieve the details of a user */
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, ClerkOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(2112, __c66, 0) as any as S.Schema<GetUserRequest>,
     output: __S(2417, __c75, 17) as any as S.Schema<User>,
-    errors: [BadRequest, NotFound],
+    errors: [BadRequest, NotFound, UnprocessableEntity],
     serviceErrors: ClerkServiceErrors,
     protocol: ClerkProtocol,
     retry: Retry.Retry,
@@ -12126,6 +12140,7 @@ function __c26(j: number): any {
           aud_claim_enabled: S.Boolean,
           aud_claim_refresh_backfill_enabled: S.Boolean,
           pkce_required: S.Boolean,
+          refresh_token_rotation_grace_period: S.Number,
           revoke_oauth_grants_on_session_end: S.Boolean,
           revoke_oauth_grants_on_password_change: S.Boolean,
           client_id_metadata_documents_advertised: S.Boolean,
@@ -12893,6 +12908,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
+          include_directory_data: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/users/{user_id}", code: 200 })),
       ).annotate({ identifier: "GetUserRequest" });
   }
@@ -13224,6 +13240,7 @@ function __c75(j: number): any {
           last_active_at: S.NullOr(S.Number),
           legal_accepted_at: S.NullOr(S.Number),
           bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
           directories: S.optional(__S(2416, __c75, 16)),
           directory: S.optional(__S(2415, __c75, 15)),
           scim: S.optional(S.NullOr(__S(2415, __c75, 15))),
@@ -13269,6 +13286,7 @@ function __c77(j: number): any {
           provider: S.optional(S.String.pipe(T.Query())),
           provider_user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
           metadata: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          include_directory_data: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
@@ -15460,6 +15478,7 @@ function __c187(j: number): any {
           aud_claim_enabled: S.optional(S.NullOr(S.Boolean)),
           aud_claim_refresh_backfill_enabled: S.optional(S.NullOr(S.Boolean)),
           pkce_required: S.optional(S.NullOr(S.Boolean)),
+          refresh_token_rotation_grace_period: S.optional(S.Number),
           revoke_oauth_grants_on_session_end: S.optional(S.NullOr(S.Boolean)),
           revoke_oauth_grants_on_password_change: S.optional(S.NullOr(S.Boolean)),
           client_id_metadata_documents_advertised: S.optional(S.NullOr(S.Boolean)),
@@ -15976,6 +15995,7 @@ function __c209(j: number): any {
           create_organizations_limit: S.optional(S.NullOr(S.Number)),
           created_at: S.optional(S.NullOr(S.String)),
           bypass_client_trust: S.optional(S.NullOr(S.Boolean)),
+          app_review_account: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PATCH", uri: "/users/{user_id}", code: 200 })),
       ).annotate({ identifier: "UpdateUserRequest" });
   }
@@ -17407,6 +17427,7 @@ function __c280(j: number): any {
           create_organizations_limit: S.optional(S.NullOr(S.Number)),
           created_at: S.optional(S.NullOr(S.String)),
           bypass_client_trust: S.optional(S.NullOr(S.Boolean)),
+          app_review_account: S.optional(S.NullOr(S.Boolean)),
           banned: S.optional(S.NullOr(S.Boolean)),
           locked: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/users", code: 200 })),
