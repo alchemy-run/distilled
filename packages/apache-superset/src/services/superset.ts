@@ -58,7 +58,7 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(82, __c5, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(84, __c5, 4)),
           /*@__PURE__*/ S.suspend(() => __S(85, __c5, 5)),
           /*@__PURE__*/ S.suspend(() => __S(86, __c5, 6)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -3192,6 +3192,7 @@ export interface DeleteRowlevelsecurityResponse {
   message?: string | undefined;
 }
 export interface DeleteRowlevelsecurityByPkRequest {
+  /** The rule id */
   pk: number;
 }
 export interface DeleteRowlevelsecurityByPkResponse {
@@ -7002,7 +7003,7 @@ export interface ListDashboardDatasetsRequest {
 export type DashboardDatasetSchemaChartDisplayLabelsValueMap = {
   [key: string]: string | undefined;
 };
-/** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included; omitted for semantic views, when there are none, or when the caller has datasource access and already receives verbose_map. */
+/** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included. Semantic views get them only for embedded guests. Omitted when there are none, or when the caller has datasource access and already receives verbose_map. */
 export type DashboardDatasetSchemaChartDisplayLabelsMap = {
   [key: string]: DashboardDatasetSchemaChartDisplayLabelsValueMap | undefined;
 };
@@ -7037,7 +7038,7 @@ export type DashboardDatasetSchemaVerboseMapMap = { [key: string]: string | unde
 export interface DashboardDatasetSchema {
   always_filter_main_dttm?: boolean | undefined;
   cache_timeout?: number | undefined;
-  /** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included; omitted for semantic views, when there are none, or when the caller has datasource access and already receives verbose_map. */
+  /** Display labels keyed by member chart ID, then by the raw column or metric ID that chart uses. Only charts the caller can access and labels configured for their saved dimensions and metrics are included. Semantic views get them only for embedded guests. Omitted when there are none, or when the caller has datasource access and already receives verbose_map. */
   chart_display_labels?: DashboardDatasetSchemaChartDisplayLabelsMap | undefined;
   column_formats?: unknown | undefined;
   column_names?: DashboardDatasetSchemaColumnNamesList | undefined;
@@ -11345,22 +11346,6 @@ export interface Error400Body3 {
 export interface Error400Body2 {
   message?: unknown | undefined;
 }
-export type Error409BodyDependentsItemType = "chart" | "dashboard" | "alert" | "report";
-export interface Error409BodyDependentsItem {
-  archived: boolean;
-  id: number;
-  name: string;
-  type: Error409BodyDependentsItemType;
-}
-export type Error409BodyDependentsList = Array<Error409BodyDependentsItem>;
-export interface Error409Body2 {
-  /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
-  archived_count: number;
-  dependents: Error409BodyDependentsList;
-  inaccessible_count: number;
-  message: string;
-  total: number;
-}
 /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
 export type Error409BodyBlockedViewIdsList = Array<number>;
 export type Error409BodyBlockedViewsItemDependentsItemType =
@@ -11385,6 +11370,26 @@ export interface Error409BodyBlockedViewsItem {
 }
 /** Caller-visible dependency details for each blocked view. */
 export type Error409BodyBlockedViewsList = Array<Error409BodyBlockedViewsItem>;
+export type Error409BodyDependentsItemType = "chart" | "dashboard" | "alert" | "report";
+export interface Error409BodyDependentsItem {
+  archived: boolean;
+  id: number;
+  name: string;
+  type: Error409BodyDependentsItemType;
+}
+export type Error409BodyDependentsList = Array<Error409BodyDependentsItem>;
+export interface Error409Body2 {
+  /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
+  archived_count: number;
+  /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
+  blocked_view_ids?: Error409BodyBlockedViewIdsList | undefined;
+  /** Caller-visible dependency details for each blocked view. */
+  blocked_views?: Error409BodyBlockedViewsList | undefined;
+  dependents: Error409BodyDependentsList;
+  inaccessible_count: number;
+  message: string;
+  total: number;
+}
 export type Error409BodyDependentsItemType2 = "chart" | "dashboard" | "alert" | "report";
 export interface Error409BodyDependentsItem2 {
   archived: boolean;
@@ -11396,10 +11401,6 @@ export type Error409BodyDependentsList2 = Array<Error409BodyDependentsItem2>;
 export interface Error409Body3 {
   /** Archived dependents are named only to users who could restore them from Recently Archived; the others are included in inaccessible_count. The counts overlap and must not be added together. */
   archived_count: number;
-  /** The selected views that have dependents. Nothing is deleted; the others can be deleted in a new request. */
-  blocked_view_ids?: Error409BodyBlockedViewIdsList | undefined;
-  /** Caller-visible dependency details for each blocked view. */
-  blocked_views?: Error409BodyBlockedViewsList | undefined;
   dependents: Error409BodyDependentsList2;
   inaccessible_count: number;
   message: string;
@@ -12980,6 +12981,7 @@ export const deleteRowlevelsecurity: API.OperationMethod<
 }));
 
 export type DeleteRowlevelsecurityByPkError =
+  | Forbidden
   | NotFound
   | UnprocessableEntity
   | ApacheSupersetOpError;
@@ -12992,7 +12994,7 @@ export const deleteRowlevelsecurityByPk: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6896, __c431, 0) as any as S.Schema<DeleteRowlevelsecurityByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteRowlevelsecurityByPkResponse>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -13164,7 +13166,6 @@ export const deleteSecurityUserSessions: API.OperationMethod<
 export type DeleteSemanticLayerError =
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | ApacheSupersetOpError;
 /** Delete a semantic layer */
@@ -13176,7 +13177,7 @@ export const deleteSemanticLayer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7072, __c442, 0) as any as S.Schema<DeleteSemanticLayerRequest>,
   output: __S(6448, __c403, 0) as any as S.Schema<DeleteSemanticLayerResponse>,
-  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -14637,7 +14638,7 @@ export const getDatasetVersion: API.OperationMethod<
   span: "GetDatasetVersion",
 }));
 
-export type GetDatasourceError = Forbidden | ApacheSupersetOpError;
+export type GetDatasourceError = BadRequest | Forbidden | ApacheSupersetOpError;
 /** List datasets and semantic views combined */
 export const getDatasource: API.OperationMethod<
   GetDatasourceRequest,
@@ -14647,7 +14648,7 @@ export const getDatasource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1744, __c109, 0) as any as S.Schema<GetDatasourceRequest>,
   output: __S(6448, __c403, 0) as any as S.Schema<GetDatasourceResponse>,
-  errors: [Forbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -18582,20 +18583,10 @@ function __c5(j: number): any {
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "Error409BodyDependentsItem" });
+      ).annotate({ identifier: "Error409BodyBlockedViewsItemDependentsItem" });
     case 1:
       return S.Array(__S(80, __c5, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          archived_count: S.Number,
-          dependents: __S(81, __c5, 1),
-          inaccessible_count: S.Number,
-          message: S.String,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "Error409Body2" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           archived_count: S.Number,
@@ -18605,14 +18596,24 @@ function __c5(j: number): any {
           total: S.Number,
         }),
       ).annotate({ identifier: "Error409BodyBlockedViewsItem" });
+    case 3:
+      return S.Array(__S(82, __c5, 2));
     case 4:
-      return S.Array(__S(83, __c5, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           archived_count: S.Number,
           blocked_view_ids: S.optional(__S(48, __c3, 0)),
-          blocked_views: S.optional(__S(84, __c5, 4)),
+          blocked_views: S.optional(__S(83, __c5, 3)),
+          dependents: __S(81, __c5, 1),
+          inaccessible_count: S.Number,
+          message: S.String,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "Error409Body2" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          archived_count: S.Number,
           dependents: __S(81, __c5, 1),
           inaccessible_count: S.Number,
           message: S.String,
