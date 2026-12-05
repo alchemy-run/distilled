@@ -476,6 +476,15 @@ export type UsageAlertType =
   | "expiringPromoCredit"
   | "spendLimitReached";
 
+/** An AI feature whose usage is billed against credits. */
+export type UsageFeature = "codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview";
+
+/** Dimension used to group AI spend. */
+export type UsageSpendDimension = "feature" | "team" | "source";
+
+/** Time bucket size for AI spend. */
+export type UsageSpendInterval = "none" | "day" | "week" | "month";
+
 /** A built-in user view used by notification subscriptions. */
 export type UserContextViewType = "assigned";
 
@@ -545,6 +554,7 @@ export type UserFlagType =
   | "workspaceSetupCompletedHidden"
   | "pinnedDocumentsEmptyStateDismissed"
   | "homeCardsEmptyStateDismissed"
+  | "privateDocumentMentionToastDismissed"
   | "all";
 
 /** Operations that can be applied to UserFlagType. */
@@ -5038,6 +5048,60 @@ export interface UsageAlertTypeComparator {
     | ReadonlyArray<"lowBalance" | "exhausted" | "expiringPromoCredit" | "spendLimitReached">
     | null
     | undefined;
+}
+
+/** Compares the billed AI feature. All supplied conditions must match. */
+export interface UsageFeatureComparator {
+  readonly eq?:
+    | "codingAgent"
+    | "agentAutomation"
+    | "triageAutopilot"
+    | "linearReview"
+    | null
+    | undefined;
+  readonly neq?:
+    | "codingAgent"
+    | "agentAutomation"
+    | "triageAutopilot"
+    | "linearReview"
+    | null
+    | undefined;
+  readonly in?:
+    | ReadonlyArray<"codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview">
+    | null
+    | undefined;
+  readonly nin?:
+    | ReadonlyArray<"codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview">
+    | null
+    | undefined;
+}
+
+/** Filters stored Loop attribution. All supplied conditions must match. */
+export interface UsageLoopFilter {
+  readonly id?: IDComparator | null | undefined;
+  readonly null?: boolean | null | undefined;
+}
+
+/** Limits AI spend by stored attribution. All supplied conditions must match. Deleted or inaccessible entities retain their attribution IDs. Loop spend has no attributed user. To match workspace spend only, set both user: { null: true } and loop: { null: true }. */
+export interface UsageSpendFilter {
+  readonly feature?: UsageFeatureComparator | null | undefined;
+  readonly team?: UsageTeamFilter | null | undefined;
+  readonly user?: UsageUserFilter | null | undefined;
+  readonly loop?: UsageLoopFilter | null | undefined;
+}
+
+/** Filters the stored team attribution of AI spend. All supplied conditions must match. */
+export interface UsageTeamFilter {
+  readonly id?: IDComparator | null | undefined;
+  readonly null?: boolean | null | undefined;
+  readonly includeSubTeams?: boolean | null | undefined;
+}
+
+/** Filters stored user attribution. All supplied conditions must match. Loops have no user. */
+export interface UsageUserFilter {
+  readonly id?: IDComparator | null | undefined;
+  readonly null?: boolean | null | undefined;
+  readonly isMe?: BooleanComparator | null | undefined;
 }
 
 /** Filters a related collection of users. Use some or every to test its members and length to test its size, for example length: { eq: 0 } for an empty collection. Direct property filters act as some only when no collection clause is supplied. */
@@ -10604,6 +10668,100 @@ export interface UsageAlertNotification {
   readonly user: User;
 }
 
+/** The workspace's AI credit balance. */
+export interface UsageCreditBalance {
+  readonly balanceUsd: number;
+  readonly grants: ReadonlyArray<UsageCreditGrant>;
+}
+
+/** An amount of AI credit added to the workspace. */
+export interface UsageCreditGrant {
+  readonly expiresAt: string;
+  readonly features: ReadonlyArray<
+    "codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview"
+  >;
+  readonly id: string;
+  readonly initialAmountUsd: number;
+  readonly remainingAmountUsd: number;
+  readonly startsAt: string;
+}
+
+/** A page of results. Read `nodes` for the resources, or `edges` if you also need a cursor for each result. Use `pageInfo` to fetch further pages; a connection may contain fewer results than the requested page size. */
+export interface UsageCreditGrantConnection {
+  readonly edges: ReadonlyArray<UsageCreditGrantEdge>;
+  readonly nodes: ReadonlyArray<UsageCreditGrant>;
+  readonly pageInfo: PageInfo;
+}
+
+/** A result and its pagination cursor. */
+export interface UsageCreditGrantEdge {
+  readonly cursor: string;
+  readonly node: UsageCreditGrant;
+}
+
+/** A usage session and its billed spend in the requested period. Multiple usage sessions can refer to the same coding session. */
+export interface UsageSessionSpend {
+  readonly agentSession: AgentSession | null;
+  readonly agentSessionId: string | null;
+  readonly amountUsd: number;
+  readonly feature: "codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview";
+  readonly id: string;
+  readonly issue: Issue | null;
+  readonly issueId: string | null;
+  readonly lastActivityAt: string;
+  readonly loop: WorkflowDefinition | null;
+  readonly loopId: string | null;
+  readonly startedAt: string;
+  readonly team: Team | null;
+  readonly teamId: string | null;
+  readonly totalAmountUsd: number;
+  readonly user: User | null;
+  readonly userId: string | null;
+}
+
+/** A page of results. Read `nodes` for the resources, or `edges` if you also need a cursor for each result. Use `pageInfo` to fetch further pages; a connection may contain fewer results than the requested page size. */
+export interface UsageSessionSpendConnection {
+  readonly edges: ReadonlyArray<UsageSessionSpendEdge>;
+  readonly nodes: ReadonlyArray<UsageSessionSpend>;
+  readonly pageInfo: PageInfo;
+}
+
+/** A result and its pagination cursor. */
+export interface UsageSessionSpendEdge {
+  readonly cursor: string;
+  readonly node: UsageSessionSpend;
+}
+
+/** A page of AI spend rows and totals for the filtered period. */
+export interface UsageSpendConnection {
+  readonly edges: ReadonlyArray<UsageSpendRowEdge>;
+  readonly nodes: ReadonlyArray<UsageSpendRow>;
+  readonly pageInfo: PageInfo;
+  readonly totalAmountUsd: number;
+  readonly totalSessionCount: number;
+}
+
+/** Billed AI spend in one time bucket and attribution group. */
+export interface UsageSpendRow {
+  readonly amountUsd: number;
+  readonly endsAt: string;
+  readonly feature: "codingAgent" | "agentAutomation" | "triageAutopilot" | "linearReview" | null;
+  readonly loop: WorkflowDefinition | null;
+  readonly loopId: string | null;
+  readonly sessionCount: number;
+  readonly startsAt: string;
+  readonly team: Team | null;
+  readonly teamId: string | null;
+  readonly user: User | null;
+  readonly userId: string | null;
+}
+
+/** A result and its pagination cursor. */
+export interface UsageSpendRowEdge {
+  readonly cursor: string;
+  readonly node: UsageSpendRow;
+}
+
 /** A person or application account in a workspace. Workspace roles and team memberships determine which data the account can access; guests are limited to teams they join. Use viewer to identify the account making the current request, including application accounts. */
 export interface User {
   readonly active: boolean;
@@ -14008,6 +14166,66 @@ export const UsageAlertNotification: TypeMeta = {
   name: "UsageAlertNotification",
   get fields() {
     return UsageAlertNotificationFields;
+  },
+};
+export const UsageCreditBalance: TypeMeta = {
+  name: "UsageCreditBalance",
+  get fields() {
+    return UsageCreditBalanceFields;
+  },
+};
+export const UsageCreditGrant: TypeMeta = {
+  name: "UsageCreditGrant",
+  get fields() {
+    return UsageCreditGrantFields;
+  },
+};
+export const UsageCreditGrantConnection: TypeMeta = {
+  name: "UsageCreditGrantConnection",
+  get fields() {
+    return UsageCreditGrantConnectionFields;
+  },
+};
+export const UsageCreditGrantEdge: TypeMeta = {
+  name: "UsageCreditGrantEdge",
+  get fields() {
+    return UsageCreditGrantEdgeFields;
+  },
+};
+export const UsageSessionSpend: TypeMeta = {
+  name: "UsageSessionSpend",
+  get fields() {
+    return UsageSessionSpendFields;
+  },
+};
+export const UsageSessionSpendConnection: TypeMeta = {
+  name: "UsageSessionSpendConnection",
+  get fields() {
+    return UsageSessionSpendConnectionFields;
+  },
+};
+export const UsageSessionSpendEdge: TypeMeta = {
+  name: "UsageSessionSpendEdge",
+  get fields() {
+    return UsageSessionSpendEdgeFields;
+  },
+};
+export const UsageSpendConnection: TypeMeta = {
+  name: "UsageSpendConnection",
+  get fields() {
+    return UsageSpendConnectionFields;
+  },
+};
+export const UsageSpendRow: TypeMeta = {
+  name: "UsageSpendRow",
+  get fields() {
+    return UsageSpendRowFields;
+  },
+};
+export const UsageSpendRowEdge: TypeMeta = {
+  name: "UsageSpendRowEdge",
+  get fields() {
+    return UsageSpendRowEdgeFields;
   },
 };
 export const User: TypeMeta = {
@@ -19498,6 +19716,93 @@ const UsageAlertNotificationFields: TypeMeta["fields"] = {
   user: objectField("user", User),
 };
 
+const UsageCreditBalanceFields: TypeMeta["fields"] = {
+  balanceUsd: scalarField("balanceUsd"),
+  grants: connectionField("grants", UsageCreditGrant, {
+    before: "String",
+    after: "String",
+    first: "Int",
+    last: "Int",
+  }),
+};
+
+const UsageCreditGrantFields: TypeMeta["fields"] = {
+  expiresAt: scalarField("expiresAt"),
+  features: scalarField("features"),
+  id: scalarField("id"),
+  initialAmountUsd: scalarField("initialAmountUsd"),
+  remainingAmountUsd: scalarField("remainingAmountUsd"),
+  startsAt: scalarField("startsAt"),
+};
+
+const UsageCreditGrantConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", UsageCreditGrantEdge),
+  nodes: listField("nodes", UsageCreditGrant),
+  pageInfo: objectField("pageInfo", PageInfo),
+};
+
+const UsageCreditGrantEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", UsageCreditGrant),
+};
+
+const UsageSessionSpendFields: TypeMeta["fields"] = {
+  agentSession: objectField("agentSession", AgentSession),
+  agentSessionId: scalarField("agentSessionId"),
+  amountUsd: scalarField("amountUsd"),
+  feature: scalarField("feature"),
+  id: scalarField("id"),
+  issue: objectField("issue", Issue),
+  issueId: scalarField("issueId"),
+  lastActivityAt: scalarField("lastActivityAt"),
+  loop: objectField("loop", WorkflowDefinition),
+  loopId: scalarField("loopId"),
+  startedAt: scalarField("startedAt"),
+  team: objectField("team", Team),
+  teamId: scalarField("teamId"),
+  totalAmountUsd: scalarField("totalAmountUsd"),
+  user: objectField("user", User),
+  userId: scalarField("userId"),
+};
+
+const UsageSessionSpendConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", UsageSessionSpendEdge),
+  nodes: listField("nodes", UsageSessionSpend),
+  pageInfo: objectField("pageInfo", PageInfo),
+};
+
+const UsageSessionSpendEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", UsageSessionSpend),
+};
+
+const UsageSpendConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", UsageSpendRowEdge),
+  nodes: listField("nodes", UsageSpendRow),
+  pageInfo: objectField("pageInfo", PageInfo),
+  totalAmountUsd: scalarField("totalAmountUsd"),
+  totalSessionCount: scalarField("totalSessionCount"),
+};
+
+const UsageSpendRowFields: TypeMeta["fields"] = {
+  amountUsd: scalarField("amountUsd"),
+  endsAt: scalarField("endsAt"),
+  feature: scalarField("feature"),
+  loop: objectField("loop", WorkflowDefinition),
+  loopId: scalarField("loopId"),
+  sessionCount: scalarField("sessionCount"),
+  startsAt: scalarField("startsAt"),
+  team: objectField("team", Team),
+  teamId: scalarField("teamId"),
+  user: objectField("user", User),
+  userId: scalarField("userId"),
+};
+
+const UsageSpendRowEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", UsageSpendRow),
+};
+
 const UserFields: TypeMeta["fields"] = {
   active: scalarField("active"),
   admin: scalarField("admin"),
@@ -22273,6 +22578,64 @@ export const Linear = {
         last: "Int",
         includeArchived: "Boolean",
         orderBy: "PaginationOrderBy",
+      },
+      globalErrors,
+    ),
+  usageCreditBalance: (): Query<UsageCreditBalance, LinearGlobalError> =>
+    root("query", "usageCreditBalance", UsageCreditBalance, undefined, undefined, globalErrors),
+  usageSessions: (args: {
+    readonly startsAt: string;
+    readonly endsAt: string;
+    readonly first?: number | null | undefined;
+    readonly after?: string | null | undefined;
+    readonly last?: number | null | undefined;
+    readonly before?: string | null | undefined;
+    readonly filter?: UsageSpendFilter | null | undefined;
+  }): Query<ReadonlyArray<UsageSessionSpend>, LinearGlobalError> =>
+    rootConnection(
+      "query",
+      "usageSessions",
+      UsageSessionSpend,
+      args,
+      {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+        startsAt: "DateTime!",
+        endsAt: "DateTime!",
+        filter: "UsageSpendFilter",
+      },
+      globalErrors,
+    ),
+  usageSpend: (args: {
+    readonly startsAt: string;
+    readonly endsAt: string;
+    readonly first?: number | null | undefined;
+    readonly after?: string | null | undefined;
+    readonly last?: number | null | undefined;
+    readonly before?: string | null | undefined;
+    readonly groupBy?: ReadonlyArray<"feature" | "team" | "source"> | null | undefined;
+    readonly interval?: "none" | "day" | "week" | "month" | null | undefined;
+    readonly timeZone?: string | null | undefined;
+    readonly filter?: UsageSpendFilter | null | undefined;
+  }): Query<ReadonlyArray<UsageSpendRow>, LinearGlobalError> =>
+    rootConnection(
+      "query",
+      "usageSpend",
+      UsageSpendRow,
+      args,
+      {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+        startsAt: "DateTime!",
+        endsAt: "DateTime!",
+        groupBy: "[UsageSpendDimension!]",
+        interval: "UsageSpendInterval",
+        timeZone: "String",
+        filter: "UsageSpendFilter",
       },
       globalErrors,
     ),
@@ -26272,6 +26635,7 @@ export const Linear = {
       | "workspaceSetupCompletedHidden"
       | "pinnedDocumentsEmptyStateDismissed"
       | "homeCardsEmptyStateDismissed"
+      | "privateDocumentMentionToastDismissed"
       | "all";
   }): Query<UserSettingsFlagPayload, LinearGlobalError> =>
     root(
@@ -26372,6 +26736,7 @@ export const Linear = {
           | "workspaceSetupCompletedHidden"
           | "pinnedDocumentsEmptyStateDismissed"
           | "homeCardsEmptyStateDismissed"
+          | "privateDocumentMentionToastDismissed"
           | "all"
         >
       | null
