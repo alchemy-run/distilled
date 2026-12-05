@@ -3355,7 +3355,7 @@ export interface IPayPalPaymentInfo {
   decidedByInternalModels?: boolean | undefined;
   /** True when the payment was charged against a vaulted PayPal account. */
   vaulted?: boolean | undefined;
-  /** FraudNet client metadata ID collected on the checkout page and sent to PayPal as the PayPal-Client-Metadata-Id header on the vaulted order. */
+  /** FraudNet client metadata ID from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header on Create Order, Authorize and Capture. */
   clientMetadataId?: string | undefined;
 }
 export type VenmoPaymentStatus =
@@ -3394,7 +3394,7 @@ export interface IVenmoPaymentInfo {
   authCode?: string | undefined;
   /** True when the payment was charged against a vaulted Venmo account. */
   vaulted?: boolean | undefined;
-  /** FraudNet client metadata ID collected on the checkout page and sent to PayPal as the PayPal-Client-Metadata-Id header on the vaulted order. */
+  /** FraudNet client metadata ID from the checkout page, sent to PayPal as the PayPal-Client-Metadata-Id header on Create Order, Authorize and Capture. */
   clientMetadataId?: string | undefined;
   sandboxSimulations?: IPayPalPaymentInfoSandboxSimulations | undefined;
 }
