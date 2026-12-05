@@ -733,3 +733,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-shotstack.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/dev-to/specs/spec-mirror-dev-to"]
+	path = packages/dev-to/specs/spec-mirror-dev-to
+	url = https://github.com/distilled-mirror/spec-mirror-dev-to.git
+	ignore = dirty
+	shallow = true
