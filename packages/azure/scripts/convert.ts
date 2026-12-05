@@ -363,6 +363,43 @@ function compareVersions(a: string, b: string): number {
   return a.localeCompare(b);
 }
 
+/**
+ * Documents converted in addition to the latest-stable selection, as
+ * `<service>/resource-manager/<provider>/<sub>/<stable|preview>/<version>/<file>`.
+ * Azure's merged TypeSpec layouts put every API of a provider under one
+ * `stable/` directory and version each document on its own, so the latest
+ * version directory can hold one API while the rest live in older ones
+ * (Monitor's newest `Insights/stable/2026-03-01` has only scheduled query
+ * rules). Some APIs ship no stable version at all (diagnostic settings). Each
+ * pinned document merges after its service's latest-stable documents, so an
+ * operation both define keeps the newer definition. Mirrors
+ * `PINNED_DOCUMENTS` in the mirror's fetch script — keep the two in step.
+ */
+const PINNED_DOCUMENTS = [
+  "monitor/resource-manager/Microsoft.Insights/Insights/stable/2023-01-01/actionGroups_API.json",
+  "monitor/resource-manager/Microsoft.Insights/Insights/preview/2021-05-01-preview/diagnosticsSettings_API.json",
+  "applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2020-02-02/components_API.json",
+];
+
+function pinnedSpecs(): SpecFile[] {
+  return PINNED_DOCUMENTS.map((doc) => {
+    const [service, , provider, subService, , apiVersion] = doc.split("/");
+    const filePath = path.join(specsRoot, doc);
+    if (!fs.existsSync(filePath)) {
+      console.error(`Pinned spec ${doc} is missing. Run \`pnpm run specs:update\`.`);
+      process.exit(1);
+    }
+    return {
+      service: service!,
+      provider: provider!,
+      subService,
+      apiVersion: apiVersion!,
+      filePath,
+      versionDir: path.dirname(filePath),
+    };
+  });
+}
+
 function discoverSpecs(): SpecFile[] {
   const specs: SpecFile[] = [];
 
@@ -2052,7 +2089,7 @@ async function main() {
   const started = Date.now();
   console.log("🛠️  azure specs → smithy");
   console.log("   Discovering Azure REST API specs...");
-  const specs = discoverSpecs();
+  const specs = [...discoverSpecs(), ...pinnedSpecs()];
   console.log(`   Found ${specs.length} spec files across Azure services.\n`);
 
   if (specs.length === 0) {
