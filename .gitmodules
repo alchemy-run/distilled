@@ -738,3 +738,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-dev-to.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/reddit-ads/specs/spec-mirror-reddit-ads"]
+	path = packages/reddit-ads/specs/spec-mirror-reddit-ads
+	url = https://github.com/distilled-mirror/spec-mirror-reddit-ads.git
+	ignore = dirty
+	shallow = true
