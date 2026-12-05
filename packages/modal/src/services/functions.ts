@@ -346,7 +346,7 @@ export interface AutoscalerSettings {
   bufferContainers?: number | undefined;
   /** Stabilization window (in seconds) before scaling up; requires sustained demand over this period */
   scaleupWindow?: number | undefined;
-  /** Maximum amount of time a container can be idle before being scaled down, in seconds; pka "container_idle_timeout" */
+  /** Seconds of recent demand considered when deciding whether to scale down containers; pka "container_idle_timeout" */
   scaledownWindow?: number | undefined;
   /** Integer-valued target concurrent requests per replica for Flash autoscaling. Superseded by `target_concurrency_float`, which allows non-integer targets. */
   targetConcurrency?: number | undefined;

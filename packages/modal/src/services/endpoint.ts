@@ -115,7 +115,7 @@ export interface AutoscalerSettings {
   bufferContainers?: number | undefined;
   /** Stabilization window (in seconds) before scaling up; requires sustained demand over this period */
   scaleupWindow?: number | undefined;
-  /** Maximum amount of time a container can be idle before being scaled down, in seconds; pka "container_idle_timeout" */
+  /** Seconds of recent demand considered when deciding whether to scale down containers; pka "container_idle_timeout" */
   scaledownWindow?: number | undefined;
   /** Integer-valued target concurrent requests per replica for Flash autoscaling. Superseded by `target_concurrency_float`, which allows non-integer targets. */
   targetConcurrency?: number | undefined;
@@ -140,6 +140,8 @@ export interface CreateEndpointRequest {
   recipeId?: string | undefined;
   /** Dedicated endpoints only. Fields that are set override the model's default autoscaling configuration. Target concurrency and scaledown rate limits are not supported. */
   autoscalerSettings?: AutoscalerSettings | undefined;
+  /** Requires Modal admin access. Dedicated endpoints only; mutually exclusive with recipe_id. */
+  frontierRecipeJson?: string | undefined;
 }
 export interface CreateEndpointResponse {
   endpointId: string;
@@ -504,6 +506,7 @@ function __c0(j: number): any {
           sharedEndpointNoticeAcknowledged: S.optional(S.Boolean),
           recipeId: S.optional(S.String),
           autoscalerSettings: S.optional(__S(7, __c0, 7)),
+          frontierRecipeJson: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/EndpointCreate", code: 200 }),
         ),
