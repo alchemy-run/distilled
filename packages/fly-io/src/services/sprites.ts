@@ -274,6 +274,7 @@ export interface CreateSpriteRequest {
   /** Runtime to create the sprite on (default: `default`) */
   runtime?: SpriteRuntime | (string & {}) | undefined;
 }
+export type SpriteBackend = "sprites_1" | "sprites_2";
 /** Labels assigned to the sprite. Omitted when empty. */
 export type SpriteResponseLabelsList = Array<string>;
 export type SpriteRunningStatus = "cold" | "warm" | "running" | "suspended" | "deleting" | "error";
@@ -286,6 +287,8 @@ export interface UrlSettings {
 }
 /** Sprite resource */
 export interface SpriteResponse {
+  /** Which Sprites generation runs the sprite: `sprites_1` or `sprites_2`. Present on `/v1/sprites` list, get, create, and JSON update responses; null only for a backend this API does not name yet. */
+  backend?: SpriteBackend | null | undefined;
   /** Creation timestamp (ISO 8601) */
   created_at: string;
   /** The same sprite again. Present only when getting a single sprite. */
@@ -580,6 +583,10 @@ export interface UsageBucket {
   hot_storage_byte_sec: number;
   /** Latest observation in the bucket, or null if none exists. */
   last_recorded_at: string | null;
+  /** Bytes sent by the Sprite over its forwarded IP traffic and platform tunnels, excluding managed storage. */
+  network_egress_bytes: number;
+  /** Bytes received by the Sprite over its forwarded IP traffic and platform tunnels, excluding managed storage. */
+  network_ingress_bytes: number;
   /** Reserved memory usage in byte-seconds: configured GiB converted to bytes while running, or for a Sprite running with dynamic memory the memory its host measures it holding. */
   reserved_memory_byte_sec: number;
   /** Sprite reference, present for single-sprite queries and sprite breakdowns. */
@@ -2658,6 +2665,8 @@ function __c23(j: number): any {
           end: S.String,
           hot_storage_byte_sec: S.Number,
           last_recorded_at: S.NullOr(S.String),
+          network_egress_bytes: S.Number,
+          network_ingress_bytes: S.Number,
           reserved_memory_byte_sec: S.Number,
           sprite_ref: S.optional(S.String),
           start: S.String,
@@ -3395,6 +3404,7 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          backend: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           data: S.optional(__S(489, __c61, 1)),
           environment_version: S.NullOr(S.String),
