@@ -198,9 +198,9 @@ export interface CreateAccountBillingCheckoutPurchaseRequest {
   idempotencyKey?: string | undefined;
   /** Credit to buy in USD cents, from 1000 to 1000000. */
   amount_cents: number;
-  /** Trusted HTTPS cancellation URL. */
+  /** Trusted HTTPS cancellation URL. Optionally include purchase_id={PURCHASE_ID} for Core to fill in the purchase ID. */
   cancel_url: string;
-  /** Trusted HTTPS return URL containing {CHECKOUT_SESSION_ID}. */
+  /** Trusted HTTPS return URL. Include {CHECKOUT_SESSION_ID} for Stripe to replace. Optionally include purchase_id={PURCHASE_ID} for Core to fill in the purchase ID. */
   success_url: string;
 }
 /** Safe reason for delayed recovery or terminal failure. */
@@ -297,9 +297,9 @@ export interface CreateOrgBillingCheckoutPurchaseRequest {
   idempotencyKey?: string | undefined;
   /** Credit to buy in USD cents, from 1000 to 1000000. */
   amount_cents: number;
-  /** Trusted HTTPS cancellation URL. */
+  /** Trusted HTTPS cancellation URL. Optionally include purchase_id={PURCHASE_ID} for Core to fill in the purchase ID. */
   cancel_url: string;
-  /** Trusted HTTPS return URL containing {CHECKOUT_SESSION_ID}. */
+  /** Trusted HTTPS return URL. Include {CHECKOUT_SESSION_ID} for Stripe to replace. Optionally include purchase_id={PURCHASE_ID} for Core to fill in the purchase ID. */
   success_url: string;
 }
 export interface CreateOrgBillingPromoRedemptionRequest {
