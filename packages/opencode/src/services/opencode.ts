@@ -144,7 +144,7 @@ export class NotFound
     | Error404Body12
     | Error404Body11
     | Error404Body16
-    | Error404Body24
+    | Error404Body25
     | Error404Body17
     | Error404Body2
     | Error404Body5
@@ -924,6 +924,8 @@ export interface ConfigInfoEncodedEnterprise {
 export type ConfigInfoEncodedPoliciesItemAction =
   | "provider.use"
   | "tool.use"
+  | "experimental.tool.auto"
+  | "experimental.permission.save"
   | "integration.connect"
   | "integration.use"
   | "mcp.use"
@@ -1140,6 +1142,7 @@ export interface ProviderCompatibility {
   supportsPromptCacheKey?: boolean | undefined;
   streamUsage?: boolean | undefined;
   cacheFormat?: ModelCacheFormat | undefined;
+  requireSignature?: boolean | undefined;
   mediaInput?: ModelMediaInput | undefined;
 }
 export type ConfigProviderSettingsTimeout = number | boolean;
@@ -1175,6 +1178,7 @@ export interface ModelCompatibility {
   supportsPromptCacheKey?: boolean | undefined;
   streamUsage?: boolean | undefined;
   cacheFormat?: ModelCacheFormat | undefined;
+  requireSignature?: boolean | undefined;
   supportsThinkingBlockBinding?: boolean | undefined;
   supportsEffortUpdates?: boolean | undefined;
   supportsSystemUpdates?: boolean | undefined;
@@ -1304,6 +1308,8 @@ export type ConfigInfoEncodedExperimentalLocationIdleTimeout = string | boolean;
 export type ConfigInfoEncodedExperimentalPoliciesItemAction =
   | "provider.use"
   | "tool.use"
+  | "experimental.tool.auto"
+  | "experimental.permission.save"
   | "integration.connect"
   | "integration.use"
   | "mcp.use"
@@ -1333,7 +1339,6 @@ export interface ConfigInfoEncodedExperimental {
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
-  mcp_resilience?: boolean | undefined;
   mcp_skills?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
@@ -1735,6 +1740,7 @@ export interface SessionMessageToolStateRunning {
   status: SessionMessageToolStateRunningStatus;
   input: unknown;
   metadata: unknown;
+  data?: unknown | undefined;
 }
 export type SessionMessageToolStateCompletedStatus = "completed";
 export type ToolTextContentType = "text";
@@ -3011,6 +3017,7 @@ export type SubscribeEventRequestTypesCase0 =
   | "session.tool.input.delta"
   | "session.tool.input.ended"
   | "session.tool.called"
+  | "session.tool.durable"
   | "session.tool.progress"
   | "session.tool.success"
   | "session.tool.failed"
@@ -3112,6 +3119,7 @@ export type SubscribeEventRequestTypesCase2ItemCase0 =
   | "session.tool.input.delta"
   | "session.tool.input.ended"
   | "session.tool.called"
+  | "session.tool.durable"
   | "session.tool.progress"
   | "session.tool.success"
   | "session.tool.failed"
@@ -3494,7 +3502,7 @@ export interface ShellNotFoundErrorEncoded {
   id: string;
   message: string;
 }
-export type Error404Body24 = ShellNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
+export type Error404Body25 = ShellNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
 export type FileNotFoundErrorEncodedTag = "FileNotFoundError";
 export interface FileNotFoundErrorEncoded {
   _tag: FileNotFoundErrorEncodedTag;
@@ -3871,7 +3879,7 @@ export const createSessionForm: API.OperationMethod<
   span: "CreateSessionForm",
 }));
 
-export type CreateSessionPermissionError = BadRequest | NotFound | OpencodeOpError;
+export type CreateSessionPermissionError = BadRequest | NotFound | Conflict | OpencodeOpError;
 /** Create permission request Evaluate and, when approval is required, create a permission request for a session. */
 export const createSessionPermission: API.OperationMethod<
   CreateSessionPermissionRequest,
@@ -3881,7 +3889,7 @@ export const createSessionPermission: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c54, 0) as any as S.Schema<CreateSessionPermissionRequest>,
   output: __S(866, __c54, 2) as any as S.Schema<CreateSessionPermissionResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
@@ -5257,7 +5265,7 @@ export const sessionRevertStage: API.OperationMethod<
   span: "SessionRevertStage",
 }));
 
-export type SessionShellError = BadRequest | NotFound | OpencodeOpError;
+export type SessionShellError = BadRequest | NotFound | Conflict | OpencodeOpError;
 /** Run shell command Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. */
 export const sessionShell: API.OperationMethod<
   SessionShellRequest,
@@ -5267,7 +5275,7 @@ export const sessionShell: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<SessionShellRequest>,
   output: __S(1328, __c83, 0) as any as S.Schema<SessionShellResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Conflict],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
@@ -6999,6 +7007,7 @@ function __c77(j: number): any {
           supportsPromptCacheKey: S.optional(S.Boolean),
           streamUsage: S.optional(S.Boolean),
           cacheFormat: S.optional(S.String),
+          requireSignature: S.optional(S.Boolean),
           mediaInput: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProviderCompatibility" });
@@ -7496,6 +7505,7 @@ function __c104(j: number): any {
           supportsPromptCacheKey: S.optional(S.Boolean),
           streamUsage: S.optional(S.Boolean),
           cacheFormat: S.optional(S.String),
+          requireSignature: S.optional(S.Boolean),
           supportsThinkingBlockBinding: S.optional(S.Boolean),
           supportsEffortUpdates: S.optional(S.Boolean),
           supportsSystemUpdates: S.optional(S.Boolean),
