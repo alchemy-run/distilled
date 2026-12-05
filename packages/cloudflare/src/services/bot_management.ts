@@ -41,6 +41,15 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   usingLatestModel: "using_latest_model",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  aiAgents: "ai_agents",
+  anthropicAgent: "anthropic_agent",
+  googleAgent: "google_agent",
+  jsdApiResultsEnabled: "jsd_api_results_enabled",
+  openaiAgent: "openai_agent",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1411,10 +1420,11 @@ function __c2(j: number): any {
             "usingLatestModel",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(17, __c2, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(17, __c2, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "GetBotManagementResponse" });
   }
 }
@@ -1606,10 +1616,11 @@ function __c4(j: number): any {
             "usingLatestModel",
           ],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 4:
       return S.suspend(() =>
-        __S(35, __c4, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(35, __c4, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "PutBotManagementResponse" });
   }
 }
