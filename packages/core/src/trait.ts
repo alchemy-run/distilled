@@ -129,6 +129,12 @@ export const Header = (name?: string) => makeAnnotation(headerSymbol, name ?? tr
 
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
+/** Value supplied when a JSON response omits this member. */
+export const jsonResponseDefaultSymbol = /*@__PURE__*/ Symbol.for(
+  "@distilled.cloud/core/http/json-response-default",
+);
+export const JsonResponseDefault = (value: unknown) =>
+  makeAnnotation(jsonResponseDefaultSymbol, value);
 
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);

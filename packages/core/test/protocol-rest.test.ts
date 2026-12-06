@@ -21,6 +21,7 @@ import {
   ServiceUnavailable,
   TooManyRequests,
 } from "../src/errors.ts";
+import { ndjson } from "../src/ndjson.ts";
 import {
   BinaryResponse,
   RawBody,
@@ -241,6 +242,31 @@ const bodyText = (request: HttpClientRequest.HttpClientRequest): string | undefi
 // =============================================================================
 
 describe("restProtocol request encoding", () => {
+  test("preserves the framing method receiver when encoding and sending", async () => {
+    const framing = {
+      ...ndjson,
+      contentType: "application/x-test-stream",
+      request(request: HttpClientRequest.HttpClientRequest) {
+        return HttpClientRequest.setHeader(request, "content-type", this.contentType);
+      },
+    };
+    const op = API.makeStreaming(() => ({
+      input: ThingInput,
+      output: S.Struct({ items: S.Array(S.String) }),
+      protocol: DefaultProtocol,
+      framing,
+    }));
+    const recorded: Recorded = { requests: [] };
+    const client = fakeClient(() => new Response('"ok"\n'), recorded);
+    const input = { id: "stream" };
+
+    expect(await succeed(Stream.runCollect(op.stream(input)), client, creds())).toEqual(["ok"]);
+    const encoded = await succeed(API.encodeRequest(op, input), client, creds());
+    expect(recorded.requests).toHaveLength(1);
+    expect(recorded.requests[0]?.headers["content-type"]).toBe(framing.contentType);
+    expect(encoded.headers["content-type"]).toBe(framing.contentType);
+  });
+
   test("builds path, query, header and JSON body members from the input schema", async () => {
     const recorded: Recorded = { requests: [] };
     await succeed(
