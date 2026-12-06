@@ -1023,6 +1023,8 @@ export interface InsightsAgentRun {
   html_summary: string | null;
   /** Why the run failed or was cancelled */
   failure_message: string | null;
+  /** Why no deploy request could be opened for the migration in the run's pull request */
+  deploy_request_error: string | null;
   /** The PlanetScale app URL for the run */
   html_url: string;
   actor: OrganizationTeamMembershipActor;
@@ -22076,6 +22078,7 @@ function __c77(j: number): any {
           summary: S.NullOr(S.String),
           html_summary: S.NullOr(S.String),
           failure_message: S.NullOr(S.String),
+          deploy_request_error: S.NullOr(S.String),
           html_url: S.String,
           actor: __S(5248, __c328, 0),
           branch: __S(5264, __c329, 0),
