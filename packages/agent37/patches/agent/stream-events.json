@@ -1,0 +1,30 @@
+{
+  "description": "Stream a turn's Server-Sent Events (https://www.agent37.com/docs/agents-api/streaming). `GET /v1/responses/{id}/stream`, and `POST /v1/responses` with `stream: true`, answer `text/event-stream`, one `AgentStreamEvent` per event. The converter reads only JSON bodies, so streamResponse converts with no output and createResponse with only its JSON one. Mark streamResponse server-streaming with `AgentStreamEvents` (rooted by scripts/convert.ts) as its output, and createResponse streaming when `stream` is set, so both generate as API.makeStreaming over src/sse.ts's framing, as packages/boat-dev does for its NDJSON streams.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#AgentStreamEvents/traits/smithy.api#output",
+      "value": {}
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#StreamResponse/output/target",
+      "value": "com.agent37.agent#AgentStreamEvents"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#StreamResponse/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#CreateResponse/traits/com.distilled.openapi#streamWhen",
+      "value": { "input": { "stream": true }, "items": "com.agent37.agent#AgentStreamEvent" }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.agent#CreateResponseRequest/members/stream/traits/smithy.api#documentation",
+      "value": "Stream the turn as Server-Sent Events instead of one JSON body. `createResponse.stream(input)` sends it for you and emits each `AgentStreamEvent`; a plain call with it set fails to decode the stream."
+    }
+  ]
+}
