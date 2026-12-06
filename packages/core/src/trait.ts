@@ -104,6 +104,38 @@ export const httpSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http")
  */
 export const Http = (trait: HttpTrait) => makeAnnotation(httpSymbol, trait);
 
+/**
+ * How an operation authenticates, when not with the SDK's credentials:
+ *
+ * - `"none"`: the request carries no `Authorization` header (a route that
+ *   authenticates by a token in its path, or not at all).
+ * - `"basic"`: the request carries `Authorization: Basic base64(user:pass)`
+ *   (RFC 7617), from the input members marked {@link BasicAuth}, in place of
+ *   the credentials' header (an OAuth token route that takes the client id
+ *   and secret).
+ *
+ * An operation without the trait authenticates with the credentials, as the
+ * SDK's protocol sets them.
+ */
+export type AuthScheme = "none" | "basic";
+
+export const authSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/auth");
+/**
+ * Operation-level authentication scheme ({@link AuthScheme}), stamped on the
+ * input schema. `buildRequest` drops the `Authorization` header the
+ * protocol's credentials give, and for `"basic"` sets its own.
+ */
+export const Auth = (scheme: AuthScheme) => makeAnnotation(authSymbol, scheme);
+
+export const basicAuthSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/basic-auth");
+/**
+ * Marks the input member that holds the user id (`"username"`) or the
+ * password (`"password"`) of an operation's HTTP Basic authentication
+ * (`Auth("basic")`). The member goes only into the `Authorization` header,
+ * never into the path, query or body.
+ */
+export const BasicAuth = (part: "username" | "password") => makeAnnotation(basicAuthSymbol, part);
+
 export const labelSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/label");
 /** Bind a member to a `{name}` placeholder in the operation's URI template. */
 export const Label = (name?: string) => makeAnnotation(labelSymbol, name ?? true);
