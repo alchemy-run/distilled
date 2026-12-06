@@ -291,7 +291,7 @@ export interface AeoKeywordsModifiersRequest {
   topic?: string | undefined;
 }
 export interface AEOModifierEngineCount {
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** Answers from this engine whose searches used the modifier. */
   answers: number;
@@ -491,7 +491,7 @@ export interface AEOPromptCheck {
   id: string;
   /** Groups the checks of one daily run across prompts and engines. */
   run_id: string;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** 'web_search' when the engine could search the web, 'no_search' when it answered from training data alone and so never cites. * `web_search` - Web search * `no_search` - No search */
   mode: CheckModeEnum;
@@ -579,7 +579,7 @@ export interface AEOPromptCitation {
   id: string;
   /** Groups the checks of one daily run across prompts and engines. */
   run_id: string;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** 'web_search' when the engine could search the web, 'no_search' when it answered from training data alone and so never cites. * `web_search` - Web search * `no_search` - No search */
   mode: CheckModeEnum;
@@ -833,7 +833,7 @@ export interface AEOPromptSetEngineCounts {
   prompts_cited: number;
   /** Citation position: mean 1-based rank of the first target-domain URL among the cited URLs, over the checks that cited one. Lower is better. Null when no check cited a target domain. For the order in which the answer text names brands, see 'avg_mention_place' on the overview. */
   avg_position: number | null;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
 }
 /** The current window split per answer engine, ordered by engine. Engines that did not run are left out. */
@@ -841,7 +841,7 @@ export type AEOPromptSetOverviewEnginesList = Array<AEOPromptSetEngineCounts>;
 export interface AEOPromptDailyEngineStats {
   /** Day, in the project's timezone. */
   date: string;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** Checks on this engine that day, failed ones included. */
   checks: number;
@@ -885,7 +885,7 @@ export type AEOPromptSetOverviewTopicsList = Array<AEOPromptSetTopicCounts>;
 export interface AEOPromptSetEngineTopicCounts {
   /** Share (0-1) of the answers that name the brand: 'mentioned' over 'answers'. */
   mention_rate: number;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** Topic the checks ran with. Empty for prompts that have no topic. Matches 'topic' in 'topics'. */
   topic: string;
@@ -1042,8 +1042,14 @@ export interface AEORankedBrand {
   visibility: number | null;
   /** The same share for the window before. Null without answers. */
   previous_visibility: number | null;
-  /** The share (0-1) of scored answers naming the brand whose sentences about it were positive. Null when none of them was scored yet. */
+  /** Answers in the current window that name the brand and have a sentiment for it: the base of 'positive_share', 'neutral_share' and 'negative_share'. */
+  sentiment_scored: number;
+  /** Share (0-1) of the scored answers naming the brand whose sentences about it were positive. Null when none of them was scored yet. */
   positive_share: number | null;
+  /** Share (0-1) of the scored answers naming the brand whose sentences about it were neutral. Null when none of them was scored yet. */
+  neutral_share: number | null;
+  /** Share (0-1) of the scored answers naming the brand whose sentences about it were negative. Null when none of them was scored yet. */
+  negative_share: number | null;
 }
 /** The project's brand and up to 10 competitors, most visible first. Competitors are the ones confirmed in the brand catalog, matched by name and aliases. Until any are confirmed, they are the competitors setup suggested, and without those the brands behind the domains the engines cite most, leaving out the project's own brand on any domain and a fixed list of review sites, forums and social networks, and a common-word domain name can over-count. */
 export type AEOPromptSetRankingsBrandsList = Array<AEORankedBrand>;
@@ -1143,7 +1149,7 @@ export interface AEOPromptEngineStats {
   citation_rate: number | null;
   /** Share (0-1) of answered checks whose answer names the brand. Failed checks are left out. Null when no check was answered. */
   mention_rate: number | null;
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** Checks of the prompt on this engine, failed ones included. */
   checks: number;
@@ -1165,7 +1171,7 @@ export type AEOPromptStatsEnginesList = Array<AEOPromptEngineStats>;
 /** Counts per day and engine from 'daily_from' to 'daily_to' (30 days). Days and engines without a check are left out. */
 export type AEOPromptStatsDailyList = Array<AEOPromptDailyEngineStats>;
 export interface AEOPromptEngineDomainShare {
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** One of the most cited domains across all engines in the window. */
   domain: string;
@@ -1177,7 +1183,7 @@ export interface AEOPromptEngineDomainShare {
 /** One row per engine and per domain for the 10 most cited domains of the last 30 days: how many of the engine's answers cited the domain. Shows which sources the engines agree on. */
 export type AEOPromptStatsConsensusList = Array<AEOPromptEngineDomainShare>;
 export interface AEOPromptEngineSentiment {
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** Answers in the last 30 days whose brand sentences read positive. */
   positive: number;
@@ -1372,7 +1378,7 @@ export type AEOSetupContextFirstRunChecksList = Array<AEOEngineCheckCount>;
 /** * `daily` - Daily * `every_3_days` - Every 72 hours * `weekly` - Weekly */
 export type CheckFrequencyEnum = "daily" | "every_3_days" | "weekly";
 export interface AEOEngineSetting {
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** 'web_search' when the engine searches the web while answering, 'no_search' when it answers from training data alone. A no-search engine never cites, so read its mention rate. * `web_search` - Web search * `no_search` - No search */
   mode: CheckModeEnum;
@@ -1932,7 +1938,7 @@ export interface GetAeoPromptRequest {
 /** The web searches the engine ran while answering, in the order it ran them. Empty when it ran none or the check failed. */
 export type AEOPromptEngineCheckSearchQueriesList = Array<string>;
 export interface AEOPromptEngineCheck {
-  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'claude-no-search' and 'openai-no-search' answer from training data alone, without web search. */
+  /** Answer engine that ran the prompt, for example 'claude-web-search' or 'openai-web-search'. 'openai-no-search' answers from training data alone, without web search. */
   engine: string;
   /** 'web_search' when the engine could search the web, 'no_search' when it answered from training data alone. * `web_search` - Web search * `no_search` - No search */
   mode: CheckModeEnum;
@@ -4136,7 +4142,10 @@ function __c11(j: number): any {
           answers_mentioning: S.Number,
           visibility: S.NullOr(S.Number),
           previous_visibility: S.NullOr(S.Number),
+          sentiment_scored: S.Number,
           positive_share: S.NullOr(S.Number),
+          neutral_share: S.NullOr(S.Number),
+          negative_share: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "AEORankedBrand" });
     case 5:
