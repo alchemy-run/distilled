@@ -16,6 +16,11 @@ const __s: any[] = [];
 
 export type { CloudflareOpError, CloudflareOpContext };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  expiresIn: "expires_in",
+  importError: "import_error",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1244,7 +1249,10 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "CreateVulnerabilityDiscoveryRepositoryRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["repository", "upload"], ["repository"]]));
+      return S.Unknown.pipe(
+        /*@__PURE__*/ T.UnionCases([["repository", "upload"], ["repository"]]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
+      );
     case 2:
       return S.suspend(() => __S(1, __c0, 1).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "CreateVulnerabilityDiscoveryRepositoryResponse",

@@ -347,6 +347,11 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   writesMerged: "writes_merged",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  preferredWans: "preferred_wans",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -9567,10 +9572,11 @@ function __c5(j: number): any {
           ["accountAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
           ["managedAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(161, __c5, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(161, __c5, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "UpdateSitesAppConfigurationResponse" });
   }
 }
@@ -10962,10 +10968,11 @@ function __c58(j: number): any {
           ["accountAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
           ["managedAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(1857, __c58, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1857, __c58, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "CreateSitesAppConfigurationResponse" });
   }
 }
@@ -11483,10 +11490,11 @@ function __c78(j: number): any {
           ["accountAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
           ["managedAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(2497, __c78, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2497, __c78, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "DeleteSitesAppConfigurationResponse" });
   }
 }
@@ -11567,10 +11575,11 @@ function __c81(j: number): any {
           ["accountAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
           ["managedAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.suspend(() =>
-        __S(2593, __c81, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2593, __c81, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY_1)),
       ).annotate({ identifier: "EditSitesAppConfigurationResponse" });
   }
 }
@@ -13648,6 +13657,7 @@ function __c120(j: number): any {
           ["accountAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
           ["managedAppId", "id", "breakout", "preferredWans", "priority", "siteId"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.Array(__S(3841, __c120, 1));

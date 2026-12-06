@@ -74,6 +74,23 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   xZoneName: "x_ZoneName",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  abuseContactEmail: "abuse_contact_email",
+  accessApprovalExpiry: "access_approval_expiry",
+  accountPubname: "account_pubname",
+  accountTag: "account_tag",
+  accountType: "account_type",
+  apiAccessEnabled: "api_access_enabled",
+  createdOn: "created_on",
+  defaultNameservers: "default_nameservers",
+  enforceTwoFactor: "enforce_two_factor",
+  enforceTwofactor: "enforce_twofactor",
+  enterpriseProvisioningStatus: "enterprise_provisioning_status",
+  provisioningMode: "provisioning_mode",
+  useAccountCustomNsByDefault: "use_account_custom_ns_by_default",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -1962,6 +1979,7 @@ function __c24(j: number): any {
           ],
           ["accountPubname", "accountTag", "accountType", "createdOn", "settings"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.Array(__S(193, __c24, 1));

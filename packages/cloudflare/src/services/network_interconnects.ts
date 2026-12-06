@@ -28,6 +28,12 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   slotId: "slot_id",
 };
 
+const KEY_DICTIONARY_1: Record<string, string | ReadonlyArray<string>> = {
+  ...KEY_DICTIONARY,
+  ccrDeviceName: "ccr_device_name",
+  virtualPortReservationId: "virtual_port_reservation_id",
+};
+
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
   system: "cloudflare-api",
@@ -871,6 +877,7 @@ function __c6(j: number): any {
           ],
           ["name", "region", "type", "virtualPortReservationId", "speed"],
         ]),
+        /*@__PURE__*/ T.KeyDictionary(KEY_DICTIONARY_1),
       );
     case 2:
       return S.Array(__S(25, __c6, 1));
