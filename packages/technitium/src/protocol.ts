@@ -153,6 +153,7 @@ function readEnvelopeWith<Failure>(
     case "2fa-required":
       return failed(build(TwoFactorAuthRequired, { message }), message);
     default:
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `json.status` is part of the response's JSON, which is not checked. `JSON.stringify` throws `RangeError` on a value nested thousands of levels deep, and the defect boundary then fails the call with `SdkError`
       return unknownError(`Unknown status ${JSON.stringify(json.status)}`);
   }
 }

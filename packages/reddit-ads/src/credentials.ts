@@ -65,7 +65,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   if (!isBaseUrl(apiBaseUrl)) {
     return Effect.fail(
       new ConfigError({
-        message: `The configured Reddit Ads API base URL ${JSON.stringify(config.apiBaseUrl)} is not an absolute http(s) URL without credentials, query or fragment`,
+        message: `The configured Reddit Ads API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query or fragment`,
       }),
     );
   }

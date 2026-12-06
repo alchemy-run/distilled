@@ -357,6 +357,7 @@ export const openSignaling = (): Effect.Effect<
           SignalingRequestFailed | GuestSocketError | LimrunParseError
         >();
         pending.set(id, { type, reply });
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `params` holds the caller's strings, numbers and booleans, by the types of this connection's methods (a bundle id, launch arguments, recording options): they always serialize
         yield* socket.write(JSON.stringify({ ...params, type, id }));
         const json = yield* Deferred.await(reply).pipe(
           Effect.timeoutOrElse({
@@ -402,6 +403,7 @@ export const openSignaling = (): Effect.Effect<
 
     return {
       request,
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `sessionId` is the text this function made above (`distilled-<uuid>`)
       keepAlive: socket.write(JSON.stringify({ type: "keepAlive", sessionId })),
       enableSsh: (publicKey) => request("enableSsh", { publicKey }, SshAccess),
       screenshot: Effect.map(request("screenshot", {}, ScreenshotResult), (shot) => ({

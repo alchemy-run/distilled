@@ -30,8 +30,6 @@ const encoder = /*@__PURE__*/ new TextEncoder();
 export const base64url = (bytes: Uint8Array | ArrayBuffer): string =>
   toBase64Url(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
 
-const base64urlJson = (value: unknown): string => toBase64Url(JSON.stringify(value));
-
 const sha256 = (data: Uint8Array | string): Effect.Effect<Uint8Array, JoseError> =>
   Effect.tryPromise({
     try: async () => {
@@ -97,6 +95,7 @@ export const publicJwk = (jwk: Jwk): Jwk =>
 
 /** RFC 7638 JWK thumbprint (base64url SHA-256 of the canonical public JWK). */
 export const thumbprint = (jwk: Jwk): Effect.Effect<string, JoseError> =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the public JWK is the key's `kty`, `n`, `e`, `crv`, `x` and `y`: strings by their type (`Jwk`), which always serialize
   sha256(JSON.stringify(publicJwk(jwk))).pipe(Effect.map(base64url));
 
 /** `<token>.<thumbprint>` -- what a challenge proves the client holds. */
@@ -134,8 +133,9 @@ export const signRequest = (options: SignOptions): Effect.Effect<FlattenedJws, J
         url: options.url,
         ...(options.kid !== undefined ? { kid: options.kid } : { jwk: publicJwk(options.jwk) }),
       };
-      const protectedB64 = base64urlJson(header);
-      const payloadB64 = options.payload === undefined ? "" : base64urlJson(options.payload);
+      const protectedB64 = toBase64Url(JSON.stringify(header));
+      const payloadB64 =
+        options.payload === undefined ? "" : toBase64Url(JSON.stringify(options.payload));
       const key = await crypto.subtle.importKey(
         "jwk",
         options.jwk as JsonWebKey,
@@ -182,12 +182,10 @@ export const signExternalAccountBinding = (options: {
         false,
         ["sign"],
       );
-      const protectedB64 = base64urlJson({
-        alg: "HS256",
-        kid: options.keyId,
-        url: options.url,
-      });
-      const payloadB64 = base64urlJson(publicJwk(options.jwk));
+      const protectedB64 = toBase64Url(
+        JSON.stringify({ alg: "HS256", kid: options.keyId, url: options.url }),
+      );
+      const payloadB64 = toBase64Url(JSON.stringify(publicJwk(options.jwk)));
       const signature = await crypto.subtle.sign(
         "HMAC",
         key,
