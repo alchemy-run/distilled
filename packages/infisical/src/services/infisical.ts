@@ -2674,6 +2674,7 @@ export type BulkImportKmsKeysRequestKeysItemKeyUsage =
 export type BulkImportKmsKeysRequestKeysItemAlgorithm =
   | "aes-256-gcm"
   | "aes-128-gcm"
+  | "RSA_2048"
   | "RSA_4096"
   | "ECC_NIST_P256"
   | "ECC_NIST_P384"
@@ -27053,6 +27054,7 @@ export type CreateKmsKeyRequestKeyUsage = "encrypt-decrypt" | "sign-verify" | "g
 export type CreateKmsKeyRequestAlgorithm =
   | "aes-256-gcm"
   | "aes-128-gcm"
+  | "RSA_2048"
   | "RSA_4096"
   | "ECC_NIST_P256"
   | "ECC_NIST_P384"
