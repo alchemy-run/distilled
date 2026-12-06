@@ -467,7 +467,7 @@ export interface CreatePayoutMethodRequest {
   is_default?: boolean | undefined;
   /** A label for the payout method, unique per destination. */
   nickname?: string | undefined;
-  /** The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup. An account PayPal reports as unverified, or with an unconfirmed email, is saved and flagged on the method's log rather than refused. Single use; expires 15 minutes after the login. */
+  /** The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup, and the PayPal email address must be confirmed. An account PayPal reports as unverified is saved and flagged on the method's log rather than refused. Single use. Expires 15 minutes after the login. */
   paypal_link_token?: string | Redacted.Redacted<string> | undefined;
   /** Creates a recipient payout account linked to the funding ledger as a non-default account, then saves the bank method on it. No Whop user, Whop account, or recipient ledger is created. A valid recipient email is required. Recipient methods cannot be default or recurring methods and cannot use Plaid. */
   recipient?: CreatePayoutMethodRequestRecipient | undefined;
@@ -1022,6 +1022,25 @@ export interface ListPayoutMethodsResponseDataItem {
   unavailable_reason: ListPayoutMethodsResponseDataItemUnavailableReason | null;
 }
 export type ListPayoutMethodsResponseDataList = Array<ListPayoutMethodsResponseDataItem>;
+/** Why instant card deposits are unavailable for this account, or null when they are available. */
+export type ListPayoutMethodsResponseLimitsCardDepositErrorCode =
+  | "amount_too_high"
+  | "account_daily_limit_reached"
+  | "restricted_account"
+  | "feature_disabled";
+/** Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card. */
+export interface ListPayoutMethodsResponseLimitsCardDeposit {
+  /** How much of the account's daily card deposit allowance is left, in the requested currency. Null when the account is exempt from the daily cap. */
+  daily_amount_remaining: number | null;
+  /** Why instant card deposits are unavailable for this account, or null when they are available. */
+  error_code: ListPayoutMethodsResponseLimitsCardDepositErrorCode | null;
+  /** Human-readable form of error_code, or null when instant card deposits are available. */
+  error_message: string | null;
+  /** The maximum amount an instant card deposit can move right now, in whole currency units. Already bounded by the remaining daily card deposit allowance, and by settled funds alone for an account that cannot yet use pending funds. */
+  max_amount: number;
+  /** When the daily card deposit allowance resets, or null when the account is exempt from the daily cap. */
+  resets_at: string | null;
+}
 /** Why instant payouts are unavailable for this account, or null when they are available. */
 export type ListPayoutMethodsResponseLimitsInstantErrorCode =
   | "amount_too_high"
@@ -1067,6 +1086,8 @@ export interface ListPayoutMethodsResponseLimitsStandard {
 }
 /** The live per-speed payout caps for the account in the requested currency -- the numbers a payout request is validated against at submit time, so clients can cap an amount input at a value the request will accept. Only present when include_limits is true. */
 export interface ListPayoutMethodsResponseLimits {
+  /** Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card. */
+  card_deposit: ListPayoutMethodsResponseLimitsCardDeposit | null;
   /** The currency the caps are denominated in. */
   currency: string;
   /** Caps for instant-speed payouts, which additionally draw on pending funds. */
@@ -1934,7 +1955,7 @@ function __c2(j: number): any {
           max_amount: S.Number,
           resets_at: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "ListPayoutMethodsResponseLimitsInstant" });
+      ).annotate({ identifier: "ListPayoutMethodsResponseLimitsCardDeposit" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1946,6 +1967,7 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          card_deposit: S.NullOr(__S(39, __c2, 7)),
           currency: S.String,
           instant: __S(39, __c2, 7),
           object: S.String,
