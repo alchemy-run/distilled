@@ -91,12 +91,12 @@ export interface BorrowShelvesBooksRequest {
 export interface GoogleExampleLibraryagentV1Book {
   /** The title of the book. */
   title?: string | undefined;
-  /** The name of the book author. */
-  author?: string | undefined;
   /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
   name?: string | undefined;
   /** Value indicating whether the book has been read. */
   read?: boolean | undefined;
+  /** The name of the book author. */
+  author?: string | undefined;
 }
 export interface GetShelvesRequest {
   /** Required. The name of the shelf to retrieve. */
@@ -138,10 +138,10 @@ export interface ListShelvesBooksRequest {
 export type GoogleExampleLibraryagentV1BookList = Array<GoogleExampleLibraryagentV1Book>;
 /** Response message for LibraryAgent.ListBooks. */
 export interface GoogleExampleLibraryagentV1ListBooksResponse {
-  /** A token to retrieve next page of results. Pass this value in the ListBooksRequest.page_token field in the subsequent call to `ListBooks` method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of books. */
   books?: GoogleExampleLibraryagentV1BookList | undefined;
+  /** A token to retrieve next page of results. Pass this value in the ListBooksRequest.page_token field in the subsequent call to `ListBooks` method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ReturnShelvesBooksRequest {
   /** Required. The name of the book to return. */
@@ -282,9 +282,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
-          author: S.optional(S.String),
           name: S.optional(S.String),
           read: S.optional(S.Boolean),
+          author: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Book" });
   }
@@ -379,8 +379,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           books: S.optional(__S(25, __c6, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1ListBooksResponse" });
   }
