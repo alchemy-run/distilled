@@ -18,6 +18,7 @@
  */
 export * from "./credentials.ts";
 export * from "./errors.ts";
+export * as OAuth from "./oauth.ts";
 export * as T from "./traits.ts";
 export { XProtocol, type XOpError, type XOpContext } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
