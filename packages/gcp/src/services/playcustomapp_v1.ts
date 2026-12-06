@@ -94,12 +94,12 @@ export interface Organization {
 export type OrganizationList = Array<Organization>;
 /** This resource represents a custom app. */
 export interface CustomApp {
+  /** Organizations to which the custom app should be made available. If the request contains any organizations, then the app will be restricted to only these organizations. To support the organization linked to the developer account, the organization ID should be provided explicitly together with other organizations. If no organizations are provided, then the app is only available to the organization linked to the developer account. */
+  organizations?: OrganizationList | undefined;
   /** Title for the Android app. */
   title?: string | undefined;
   /** Default listing language in BCP 47 format. */
   languageCode?: string | undefined;
-  /** Organizations to which the custom app should be made available. If the request contains any organizations, then the app will be restricted to only these organizations. To support the organization linked to the developer account, the organization ID should be provided explicitly together with other organizations. If no organizations are provided, then the app is only available to the organization linked to the developer account. */
-  organizations?: OrganizationList | undefined;
   /** Output only. Package name of the created Android app. Only present in the API response. */
   packageName?: string | undefined;
 }
@@ -149,9 +149,9 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          organizations: S.optional(__S(1, __c0, 1)),
           title: S.optional(S.String),
           languageCode: S.optional(S.String),
-          organizations: S.optional(__S(1, __c0, 1)),
           packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomApp" });

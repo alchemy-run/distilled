@@ -106,12 +106,12 @@ export interface CheckAuthorizationProjectsLocationsInstancesRequest extends Che
 }
 /** Response message for checking authorization for the instance owner. */
 export interface CheckAuthorizationResponse {
-  /** Output only. Timestamp when this Authorization request was created. */
-  createTime?: string | undefined;
-  /** If the user has not completed OAuth consent, then the oauth_url is returned. Otherwise, this field is not set. */
-  oauth_uri?: string | undefined;
   /** Success indicates that the user completed OAuth consent and access tokens can be generated. */
   success?: boolean | undefined;
+  /** If the user has not completed OAuth consent, then the oauth_url is returned. Otherwise, this field is not set. */
+  oauth_uri?: string | undefined;
+  /** Output only. Timestamp when this Authorization request was created. */
+  createTime?: string | undefined;
 }
 export interface CheckUpgradabilityProjectsLocationsInstancesRequest {
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -119,105 +119,35 @@ export interface CheckUpgradabilityProjectsLocationsInstancesRequest {
 }
 /** Response for checking if a notebook instance is upgradeable. */
 export interface CheckInstanceUpgradabilityResponse {
+  /** The new image self link this instance will be upgraded to if calling the upgrade endpoint. This field will only be populated if field upgradeable is true. */
+  upgradeImage?: string | undefined;
+  /** The version this instance will be upgraded to if calling the upgrade endpoint. This field will only be populated if field upgradeable is true. */
+  upgradeVersion?: string | undefined;
   /** If an instance is upgradeable. */
   upgradeable?: boolean | undefined;
   /** Additional information about upgrade. */
   upgradeInfo?: string | undefined;
-  /** The version this instance will be upgraded to if calling the upgrade endpoint. This field will only be populated if field upgradeable is true. */
-  upgradeVersion?: string | undefined;
-  /** The new image self link this instance will be upgraded to if calling the upgrade endpoint. This field will only be populated if field upgradeable is true. */
-  upgradeImage?: string | undefined;
 }
-export type BootDiskDiskEncryptionEnum = "DISK_ENCRYPTION_UNSPECIFIED" | "GMEK" | "CMEK";
-export type BootDiskDiskTypeEnum =
-  | "DISK_TYPE_UNSPECIFIED"
-  | "PD_STANDARD"
-  | "PD_SSD"
-  | "PD_BALANCED"
-  | "PD_EXTREME"
-  | "HYPERDISK_BALANCED"
-  | "HYPERDISK_EXTREME"
-  | "HYPERDISK_THROUGHPUT"
-  | "HYPERDISK_BALANCED_HIGH_AVAILABILITY"
-  | "HYPERDISK_ML";
-/** The definition of a boot disk. */
-export interface BootDisk {
-  /** Optional. The KMS key used to encrypt the disks, only applicable if disk_encryption is CMEK. Format: `projects/{project_id}/locations/{location}/keyRings/{key_ring_id}/cryptoKeys/{key_id}` Learn more about using your own encryption keys. */
-  kmsKey?: string | undefined;
-  /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
-  diskEncryption?: BootDiskDiskEncryptionEnum | (string & {}) | undefined;
-  /** Optional. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to the recommended value of 150GB. */
-  diskSizeGb?: string | undefined;
-  /** Optional. Indicates the type of the disk. */
-  diskType?: BootDiskDiskTypeEnum | (string & {}) | undefined;
-}
-/** Definition of a custom Compute Engine virtual machine image for starting a notebook instance with the environment installed directly on the VM. */
-export interface VmImage {
-  /** Optional. Use VM image name to find the image. */
-  name?: string | undefined;
-  /** Required. The name of the Google Cloud project that this VM image belongs to. Format: `{project_id}` */
-  project?: string | undefined;
-  /** Output only. A human-readable description of the image running on the instance (for example, "Debian 11, Python 3.10"), derived at read time from the image release configuration (the source of truth). Set to "Custom" for unrecognized boot-disk images. */
-  imageDescription?: string | undefined;
-  /** Optional. Use this VM image family to find the image; the newest image in this family will be used. */
-  family?: string | undefined;
-  /** Output only. The ID of the specific Compute Engine VM image the instance is currently running (for example, "workbench-instances-2603-20260918-2130-rc0"). */
-  imageId?: string | undefined;
-}
+export type InstanceHealthStateEnum =
+  | "HEALTH_STATE_UNSPECIFIED"
+  | "HEALTHY"
+  | "UNHEALTHY"
+  | "AGENT_NOT_INSTALLED"
+  | "AGENT_NOT_RUNNING";
+export type InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STARTING"
+  | "PROVISIONING"
+  | "ACTIVE"
+  | "STOPPING"
+  | "STOPPED"
+  | "DELETED"
+  | "UPGRADING"
+  | "INITIALIZING"
+  | "SUSPENDING"
+  | "SUSPENDED"
+  | "ORPHANED";
 export type StringList = Array<string>;
-/** A service account that acts as an identity. */
-export interface ServiceAccount {
-  /** Optional. Email address of the service account. */
-  email?: string | undefined;
-  /** Output only. The list of scopes to be made available for this service account. Set by the CLH to https://www.googleapis.com/auth/cloud-platform */
-  scopes?: StringList | undefined;
-}
-export type ServiceAccountList = Array<ServiceAccount>;
-/** A GPU driver configuration */
-export interface GPUDriverConfig {
-  /** Optional. Specify a custom Cloud Storage path where the GPU driver is stored. If not specified, we'll automatically choose from official GPU drivers. */
-  customGpuDriverPath?: string | undefined;
-  /** Optional. Whether the end user authorizes Google Cloud to install GPU driver on this VM instance. If this field is empty or set to false, the GPU driver won't be installed. Only applicable to instances with GPUs. */
-  enableGpuDriver?: boolean | undefined;
-}
-export type NetworkInterfaceNicTypeEnum = "NIC_TYPE_UNSPECIFIED" | "VIRTIO_NET" | "GVNIC";
-/** An access configuration attached to an instance's network interface. */
-export interface AccessConfig {
-  /** Optional. An external IP address associated with this instance. Specify an unused static external IP address available to the project or leave this field undefined to use an IP from a shared ephemeral IP address pool. If you specify a static external IP address, it must live in the same region as the zone of the instance. */
-  externalIp?: string | undefined;
-}
-export type AccessConfigList = Array<AccessConfig>;
-/** The definition of a network interface resource attached to a VM. */
-export interface NetworkInterface {
-  /** Optional. The name of the VPC that this VM instance is in. Format: `projects/{project_id}/global/networks/{network_id}` */
-  network?: string | undefined;
-  /** Optional. The type of vNIC to be used on this interface. This may be gVNIC or VirtioNet. */
-  nicType?: NetworkInterfaceNicTypeEnum | (string & {}) | undefined;
-  /** Optional. An array of configurations for this interface. Currently, only one access config, ONE_TO_ONE_NAT, is supported. If no accessConfigs specified, the instance will have an external internet access through an ephemeral external IP address. */
-  accessConfigs?: AccessConfigList | undefined;
-  /** Optional. An internal IP address associated with this instance. Specify an unused static internal IP address available to the subnet this instance is in, or leave this field undefined to use an IP from the subnet's ephemeral range. */
-  internalIp?: string | undefined;
-  /** Optional. The name of the subnet that this VM instance is in. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` */
-  subnet?: string | undefined;
-}
-export type NetworkInterfaceList = Array<NetworkInterface>;
-export type ReservationAffinityConsumeReservationTypeEnum =
-  | "RESERVATION_UNSPECIFIED"
-  | "RESERVATION_NONE"
-  | "RESERVATION_ANY"
-  | "RESERVATION_SPECIFIC";
-/** A reservation that an instance can consume from. */
-export interface ReservationAffinity {
-  /** Optional. Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. */
-  values?: StringList | undefined;
-  /** Optional. Corresponds to the label key of a reservation resource. To target a RESERVATION_SPECIFIC by name, use compute.googleapis.com/reservation-name as the key and specify the name of your reservation as its value. */
-  key?: string | undefined;
-  /** Required. Specifies the type of reservation from which this instance can consume resources: RESERVATION_ANY (default), RESERVATION_SPECIFIC, or RESERVATION_NONE. See Consuming reserved instances for examples. */
-  consumeReservationType?:
-    | ReservationAffinityConsumeReservationTypeEnum
-    | (string & {})
-    | undefined;
-}
 export type DataDiskDiskTypeEnum =
   | "DISK_TYPE_UNSPECIFIED"
   | "PD_STANDARD"
@@ -232,18 +162,49 @@ export type DataDiskDiskTypeEnum =
 export type DataDiskDiskEncryptionEnum = "DISK_ENCRYPTION_UNSPECIFIED" | "GMEK" | "CMEK";
 /** An instance-attached disk resource. */
 export interface DataDisk {
-  /** Optional. The KMS key used to encrypt the disks, only applicable if disk_encryption is CMEK. Format: `projects/{project_id}/locations/{location}/keyRings/{key_ring_id}/cryptoKeys/{key_id}` Learn more about using your own encryption keys. */
-  kmsKey?: string | undefined;
-  /** Optional. The size of the disk in GB attached to this VM instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to 100. */
-  diskSizeGb?: string | undefined;
-  /** Optional. Indicates the type of the disk. */
-  diskType?: DataDiskDiskTypeEnum | (string & {}) | undefined;
-  /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
-  diskEncryption?: DataDiskDiskEncryptionEnum | (string & {}) | undefined;
   /** Optional. The resource policies to apply to the data disk. */
   resourcePolicies?: StringList | undefined;
+  /** Optional. Indicates the type of the disk. */
+  diskType?: DataDiskDiskTypeEnum | (string & {}) | undefined;
+  /** Optional. The size of the disk in GB attached to this VM instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to 100. */
+  diskSizeGb?: string | undefined;
+  /** Optional. The KMS key used to encrypt the disks, only applicable if disk_encryption is CMEK. Format: `projects/{project_id}/locations/{location}/keyRings/{key_ring_id}/cryptoKeys/{key_id}` Learn more about using your own encryption keys. */
+  kmsKey?: string | undefined;
+  /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
+  diskEncryption?: DataDiskDiskEncryptionEnum | (string & {}) | undefined;
 }
 export type DataDiskList = Array<DataDisk>;
+export type BootDiskDiskEncryptionEnum = "DISK_ENCRYPTION_UNSPECIFIED" | "GMEK" | "CMEK";
+export type BootDiskDiskTypeEnum =
+  | "DISK_TYPE_UNSPECIFIED"
+  | "PD_STANDARD"
+  | "PD_SSD"
+  | "PD_BALANCED"
+  | "PD_EXTREME"
+  | "HYPERDISK_BALANCED"
+  | "HYPERDISK_EXTREME"
+  | "HYPERDISK_THROUGHPUT"
+  | "HYPERDISK_BALANCED_HIGH_AVAILABILITY"
+  | "HYPERDISK_ML";
+/** The definition of a boot disk. */
+export interface BootDisk {
+  /** Optional. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to the recommended value of 150GB. */
+  diskSizeGb?: string | undefined;
+  /** Optional. The KMS key used to encrypt the disks, only applicable if disk_encryption is CMEK. Format: `projects/{project_id}/locations/{location}/keyRings/{key_ring_id}/cryptoKeys/{key_id}` Learn more about using your own encryption keys. */
+  kmsKey?: string | undefined;
+  /** Optional. Disk encryption method used on the boot and data disks, defaults to GMEK. */
+  diskEncryption?: BootDiskDiskEncryptionEnum | (string & {}) | undefined;
+  /** Optional. Indicates the type of the disk. */
+  diskType?: BootDiskDiskTypeEnum | (string & {}) | undefined;
+}
+/** A service account that acts as an identity. */
+export interface ServiceAccount {
+  /** Optional. Email address of the service account. */
+  email?: string | undefined;
+  /** Output only. The list of scopes to be made available for this service account. Set by the CLH to https://www.googleapis.com/auth/cloud-platform */
+  scopes?: StringList | undefined;
+}
+export type ServiceAccountList = Array<ServiceAccount>;
 /** A set of Shielded Instance options. See [Images using supported Shielded VM features](https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). Not all combinations are valid. */
 export interface ShieldedInstanceConfig {
   /** Optional. Defines whether the VM instance has Secure Boot enabled. Secure Boot helps ensure that the system only runs authentic software by verifying the digital signature of all boot components, and halting the boot process if signature verification fails. Disabled by default. */
@@ -252,6 +213,71 @@ export interface ShieldedInstanceConfig {
   enableIntegrityMonitoring?: boolean | undefined;
   /** Optional. Defines whether the VM instance has the vTPM enabled. */
   enableVtpm?: boolean | undefined;
+}
+/** Definition of a custom Compute Engine virtual machine image for starting a notebook instance with the environment installed directly on the VM. */
+export interface VmImage {
+  /** Optional. Use this VM image family to find the image; the newest image in this family will be used. */
+  family?: string | undefined;
+  /** Required. The name of the Google Cloud project that this VM image belongs to. Format: `{project_id}` */
+  project?: string | undefined;
+  /** Output only. A human-readable description of the image running on the instance (for example, "Debian 11, Python 3.10"), derived at read time from the image release configuration (the source of truth). Set to "Custom" for unrecognized boot-disk images. */
+  imageDescription?: string | undefined;
+  /** Optional. Use VM image name to find the image. */
+  name?: string | undefined;
+  /** Output only. The ID of the specific Compute Engine VM image the instance is currently running (for example, "workbench-instances-2603-20260918-2130-rc0"). */
+  imageId?: string | undefined;
+}
+/** A GPU driver configuration */
+export interface GPUDriverConfig {
+  /** Optional. Whether the end user authorizes Google Cloud to install GPU driver on this VM instance. If this field is empty or set to false, the GPU driver won't be installed. Only applicable to instances with GPUs. */
+  enableGpuDriver?: boolean | undefined;
+  /** Optional. Specify a custom Cloud Storage path where the GPU driver is stored. If not specified, we'll automatically choose from official GPU drivers. */
+  customGpuDriverPath?: string | undefined;
+}
+/** An access configuration attached to an instance's network interface. */
+export interface AccessConfig {
+  /** Optional. An external IP address associated with this instance. Specify an unused static external IP address available to the project or leave this field undefined to use an IP from a shared ephemeral IP address pool. If you specify a static external IP address, it must live in the same region as the zone of the instance. */
+  externalIp?: string | undefined;
+}
+export type AccessConfigList = Array<AccessConfig>;
+export type NetworkInterfaceNicTypeEnum = "NIC_TYPE_UNSPECIFIED" | "VIRTIO_NET" | "GVNIC";
+/** The definition of a network interface resource attached to a VM. */
+export interface NetworkInterface {
+  /** Optional. An internal IP address associated with this instance. Specify an unused static internal IP address available to the subnet this instance is in, or leave this field undefined to use an IP from the subnet's ephemeral range. */
+  internalIp?: string | undefined;
+  /** Optional. An array of configurations for this interface. Currently, only one access config, ONE_TO_ONE_NAT, is supported. If no accessConfigs specified, the instance will have an external internet access through an ephemeral external IP address. */
+  accessConfigs?: AccessConfigList | undefined;
+  /** Optional. The name of the VPC that this VM instance is in. Format: `projects/{project_id}/global/networks/{network_id}` */
+  network?: string | undefined;
+  /** Optional. The type of vNIC to be used on this interface. This may be gVNIC or VirtioNet. */
+  nicType?: NetworkInterfaceNicTypeEnum | (string & {}) | undefined;
+  /** Optional. The name of the subnet that this VM instance is in. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` */
+  subnet?: string | undefined;
+}
+export type NetworkInterfaceList = Array<NetworkInterface>;
+export type ReservationAffinityConsumeReservationTypeEnum =
+  | "RESERVATION_UNSPECIFIED"
+  | "RESERVATION_NONE"
+  | "RESERVATION_ANY"
+  | "RESERVATION_SPECIFIC";
+/** A reservation that an instance can consume from. */
+export interface ReservationAffinity {
+  /** Optional. Corresponds to the label key of a reservation resource. To target a RESERVATION_SPECIFIC by name, use compute.googleapis.com/reservation-name as the key and specify the name of your reservation as its value. */
+  key?: string | undefined;
+  /** Required. Specifies the type of reservation from which this instance can consume resources: RESERVATION_ANY (default), RESERVATION_SPECIFIC, or RESERVATION_NONE. See Consuming reserved instances for examples. */
+  consumeReservationType?:
+    | ReservationAffinityConsumeReservationTypeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. */
+  values?: StringList | undefined;
+}
+/** Definition of a container image for starting a notebook instance with the environment installed in a container. */
+export interface ContainerImage {
+  /** Optional. The tag of the container image. If not specified, this defaults to the latest tag. */
+  tag?: string | undefined;
+  /** Required. The path to the container image repository. For example: `gcr.io/{project_id}/{image_name}` */
+  repository?: string | undefined;
 }
 export type AcceleratorConfigTypeEnum =
   | "ACCELERATOR_TYPE_UNSPECIFIED"
@@ -272,10 +298,10 @@ export type AcceleratorConfigTypeEnum =
   | "NVIDIA_RTX6000";
 /** An accelerator configuration for a VM instance Definition of a hardware accelerator. Note that there is no check on `type` and `core_count` combinations. TPUs are not supported. See [GPUs on Compute Engine](https://cloud.google.com/compute/docs/gpus/#gpus-list) to find a valid combination. */
 export interface AcceleratorConfig {
-  /** Optional. Count of cores of this accelerator. */
-  coreCount?: string | undefined;
   /** Optional. Type of this accelerator. */
   type?: AcceleratorConfigTypeEnum | (string & {}) | undefined;
+  /** Optional. Count of cores of this accelerator. */
+  coreCount?: string | undefined;
 }
 export type AcceleratorConfigList = Array<AcceleratorConfig>;
 export type ConfidentialInstanceConfigConfidentialInstanceTypeEnum =
@@ -289,147 +315,121 @@ export interface ConfidentialInstanceConfig {
     | (string & {})
     | undefined;
 }
-/** Definition of a container image for starting a notebook instance with the environment installed in a container. */
-export interface ContainerImage {
-  /** Optional. The tag of the container image. If not specified, this defaults to the latest tag. */
-  tag?: string | undefined;
-  /** Required. The path to the container image repository. For example: `gcr.io/{project_id}/{image_name}` */
-  repository?: string | undefined;
-}
 /** The definition of how to configure a VM instance outside of Resources and Identity. */
 export interface GceSetup {
-  /** Optional. Flag to enable ip forwarding or not, default false/off. https://cloud.google.com/vpc/docs/using-routes#canipforward */
-  enableIpForwarding?: boolean | undefined;
-  /** Optional. The boot disk for the VM. */
-  bootDisk?: BootDisk | undefined;
-  /** Optional. Use a Compute Engine VM image to start the notebook instance. */
-  vmImage?: VmImage | undefined;
-  /** Optional. If true, no external IP will be assigned to this VM instance. */
-  disablePublicIp?: boolean | undefined;
-  /** Optional. Custom metadata to apply to this instance. */
-  metadata?: StringMap | undefined;
+  /** Optional. The Compute Engine network tags to add to runtime (see [Add network tags](https://cloud.google.com/vpc/docs/add-remove-network-tags)). */
+  tags?: StringList | undefined;
   /** Output only. The unique ID of the Compute Engine instance resource. */
   instanceId?: string | undefined;
-  /** Optional. The service account that serves as an identity for the VM instance. Currently supports only one service account. */
-  serviceAccounts?: ServiceAccountList | undefined;
   /** Optional. The minimum CPU platform to use for this instance. The list of valid values can be found in https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform#availablezones */
   minCpuPlatform?: string | undefined;
+  /** Optional. Data disks attached to the VM instance. Currently supports only one data disk. */
+  dataDisks?: DataDiskList | undefined;
+  /** Optional. Flag to enable ip forwarding or not, default false/off. https://cloud.google.com/vpc/docs/using-routes#canipforward */
+  enableIpForwarding?: boolean | undefined;
+  /** Optional. If true, no external IP will be assigned to this VM instance. */
+  disablePublicIp?: boolean | undefined;
+  /** Optional. The boot disk for the VM. */
+  bootDisk?: BootDisk | undefined;
+  /** Optional. The service account that serves as an identity for the VM instance. Currently supports only one service account. */
+  serviceAccounts?: ServiceAccountList | undefined;
+  /** Optional. Shielded VM configuration. [Images using supported Shielded VM features](https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
+  /** Optional. Use a Compute Engine VM image to start the notebook instance. */
+  vmImage?: VmImage | undefined;
+  /** Optional. Custom metadata to apply to this instance. */
+  metadata?: StringMap | undefined;
   /** Optional. Configuration for GPU drivers. */
   gpuDriverConfig?: GPUDriverConfig | undefined;
   /** Optional. The network interfaces for the VM. Supports only one interface. */
   networkInterfaces?: NetworkInterfaceList | undefined;
+  /** Output only. Represents system-managed metadata for this instance: the subset of `metadata` whose keys are recognized Workbench system keys. */
+  systemMetadata?: StringMap | undefined;
   /** Optional. Specifies the reservations that this instance can consume from. */
   reservationAffinity?: ReservationAffinity | undefined;
-  /** Optional. Data disks attached to the VM instance. Currently supports only one data disk. */
-  dataDisks?: DataDiskList | undefined;
-  /** Optional. Shielded VM configuration. [Images using supported Shielded VM features](https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** Optional. The Compute Engine network tags to add to runtime (see [Add network tags](https://cloud.google.com/vpc/docs/add-remove-network-tags)). */
-  tags?: StringList | undefined;
-  /** Optional. The hardware accelerators used on this instance. If you use accelerators, make sure that your configuration has [enough vCPUs and memory to support the `machine_type` you have selected](https://cloud.google.com/compute/docs/gpus/#gpus-list). Currently supports only one accelerator configuration. */
-  acceleratorConfigs?: AcceleratorConfigList | undefined;
-  /** Optional. Confidential instance configuration. */
-  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
   /** Optional. Use a container image to start the notebook instance. */
   containerImage?: ContainerImage | undefined;
   /** Optional. The machine type of the VM instance. https://cloud.google.com/compute/docs/machine-resource */
   machineType?: string | undefined;
-  /** Output only. Represents system-managed metadata for this instance: the subset of `metadata` whose keys are recognized Workbench system keys. */
-  systemMetadata?: StringMap | undefined;
+  /** Optional. The hardware accelerators used on this instance. If you use accelerators, make sure that your configuration has [enough vCPUs and memory to support the `machine_type` you have selected](https://cloud.google.com/compute/docs/gpus/#gpus-list). Currently supports only one accelerator configuration. */
+  acceleratorConfigs?: AcceleratorConfigList | undefined;
+  /** Optional. Confidential instance configuration. */
+  confidentialInstanceConfig?: ConfidentialInstanceConfig | undefined;
 }
 export type UpgradeHistoryEntryActionEnum = "ACTION_UNSPECIFIED" | "UPGRADE" | "ROLLBACK";
 export type UpgradeHistoryEntryStateEnum = "STATE_UNSPECIFIED" | "STARTED" | "SUCCEEDED" | "FAILED";
 /** The entry of VM image upgrade history. */
 export interface UpgradeHistoryEntry {
-  /** Optional. Action. Rolloback or Upgrade. */
-  action?: UpgradeHistoryEntryActionEnum | (string & {}) | undefined;
-  /** Optional. The version of the notebook instance before this upgrade. */
-  version?: string | undefined;
-  /** Immutable. The time that this instance upgrade history entry is created. */
-  createTime?: string | undefined;
-  /** Optional. The VM image before this instance upgrade. */
-  vmImage?: string | undefined;
-  /** Optional. The container image before this instance upgrade. */
-  containerImage?: string | undefined;
-  /** Output only. The state of this instance upgrade history entry. */
-  state?: UpgradeHistoryEntryStateEnum | (string & {}) | undefined;
   /** Optional. The snapshot of the boot disk of this notebook instance before upgrade. */
   snapshot?: string | undefined;
+  /** Optional. The version of the notebook instance before this upgrade. */
+  version?: string | undefined;
+  /** Optional. The container image before this instance upgrade. */
+  containerImage?: string | undefined;
   /** Optional. The framework of this notebook instance. */
   framework?: string | undefined;
+  /** Immutable. The time that this instance upgrade history entry is created. */
+  createTime?: string | undefined;
+  /** Optional. Action. Rolloback or Upgrade. */
+  action?: UpgradeHistoryEntryActionEnum | (string & {}) | undefined;
+  /** Optional. The VM image before this instance upgrade. */
+  vmImage?: string | undefined;
+  /** Output only. The state of this instance upgrade history entry. */
+  state?: UpgradeHistoryEntryStateEnum | (string & {}) | undefined;
   /** Optional. Target VM Version, like m63. */
   targetVersion?: string | undefined;
 }
 export type UpgradeHistoryEntryList = Array<UpgradeHistoryEntry>;
-export type InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STARTING"
-  | "PROVISIONING"
-  | "ACTIVE"
-  | "STOPPING"
-  | "STOPPED"
-  | "DELETED"
-  | "UPGRADING"
-  | "INITIALIZING"
-  | "SUSPENDING"
-  | "SUSPENDED"
-  | "ORPHANED";
-export type InstanceHealthStateEnum =
-  | "HEALTH_STATE_UNSPECIFIED"
-  | "HEALTHY"
-  | "UNHEALTHY"
-  | "AGENT_NOT_INSTALLED"
-  | "AGENT_NOT_RUNNING";
 /** The definition of a notebook instance. */
 export interface Instance {
-  /** Optional. Compute Engine setup for the notebook. Uses notebook-defined fields. */
-  gceSetup?: GceSetup | undefined;
-  /** Output only. The proxy endpoint that is used to access the Jupyter notebook. */
-  proxyUri?: string | undefined;
-  /** Output only. The upgrade history of this instance. */
-  upgradeHistory?: UpgradeHistoryEntryList | undefined;
-  /** Output only. Instance update time. */
-  updateTime?: string | undefined;
-  /** Optional. The owner of this instance after creation. Format: `alias@example.com` Currently supports one owner only. If not specified, all of the service account users of your VM instance's service account can use the instance. */
-  instanceOwners?: StringList | undefined;
-  /** Optional. If true, the notebook instance will not register with the proxy. */
-  disableProxyAccess?: boolean | undefined;
+  /** Optional. If true, deletion protection will be enabled for this Workbench Instance. If false, deletion protection will be disabled for this Workbench Instance. */
+  enableDeletionProtection?: boolean | undefined;
+  /** Optional. Flag that specifies that a notebook can be accessed with third party identity provider. */
+  enableThirdPartyIdentity?: boolean | undefined;
+  /** Optional. Flag to enable managed end user credentials for the instance. */
+  enableManagedEuc?: boolean | undefined;
+  /** Output only. Instance creation time. */
+  createTime?: string | undefined;
+  /** Output only. Additional information about instance health. Example: healthInfo": { "docker_proxy_agent_status": "1", "docker_status": "1", "jupyterlab_api_status": "-1", "jupyterlab_status": "-1", "updated": "2020-10-18 09:40:03.573409" } */
+  healthInfo?: StringMap | undefined;
+  /** Output only. Instance health_state. */
+  healthState?: InstanceHealthStateEnum | (string & {}) | undefined;
   /** Output only. The state of this instance. */
   state?: InstanceStateEnum | (string & {}) | undefined;
   /** Output only. The workforce pools proxy endpoint that is used to access the Jupyter notebook. */
   thirdPartyProxyUrl?: string | undefined;
-  /** Optional. Flag that specifies that a notebook can be accessed with third party identity provider. */
-  enableThirdPartyIdentity?: boolean | undefined;
-  /** Output only. Identifier. The name of this notebook instance. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
-  name?: string | undefined;
-  /** Optional. Labels to apply to this instance. These can be later modified by the UpdateInstance method. */
-  labels?: StringMap | undefined;
   /** Output only. Reserved for future use for Zone Separation. */
   satisfiesPzs?: boolean | undefined;
+  /** Output only. Identifier. The name of this notebook instance. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
+  name?: string | undefined;
   /** Output only. Unique ID of the resource. */
   id?: string | undefined;
-  /** Output only. Additional information about instance health. Example: healthInfo": { "docker_proxy_agent_status": "1", "docker_status": "1", "jupyterlab_api_status": "-1", "jupyterlab_status": "-1", "updated": "2020-10-18 09:40:03.573409" } */
-  healthInfo?: StringMap | undefined;
-  /** Output only. Instance creation time. */
-  createTime?: string | undefined;
+  /** Optional. If true, the notebook instance will not register with the proxy. */
+  disableProxyAccess?: boolean | undefined;
+  /** Optional. Compute Engine setup for the notebook. Uses notebook-defined fields. */
+  gceSetup?: GceSetup | undefined;
   /** Output only. Email address of entity that sent original CreateInstance request. */
   creator?: string | undefined;
+  /** Output only. The upgrade history of this instance. */
+  upgradeHistory?: UpgradeHistoryEntryList | undefined;
+  /** Optional. Labels to apply to this instance. These can be later modified by the UpdateInstance method. */
+  labels?: StringMap | undefined;
   /** Output only. Reserved for future use for Zone Isolation. */
   satisfiesPzi?: boolean | undefined;
-  /** Optional. If true, deletion protection will be enabled for this Workbench Instance. If false, deletion protection will be disabled for this Workbench Instance. */
-  enableDeletionProtection?: boolean | undefined;
-  /** Optional. Flag to enable managed end user credentials for the instance. */
-  enableManagedEuc?: boolean | undefined;
-  /** Output only. Instance health_state. */
-  healthState?: InstanceHealthStateEnum | (string & {}) | undefined;
+  /** Output only. Instance update time. */
+  updateTime?: string | undefined;
+  /** Optional. The owner of this instance after creation. Format: `alias@example.com` Currently supports one owner only. If not specified, all of the service account users of your VM instance's service account can use the instance. */
+  instanceOwners?: StringList | undefined;
+  /** Output only. The proxy endpoint that is used to access the Jupyter notebook. */
+  proxyUri?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
-  /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
-  parent: string;
-  /** Optional. Idempotent request UUID. */
-  requestId?: string | undefined;
   /** Required. User-defined unique ID of this instance. */
   instanceId?: string | undefined;
+  /** Optional. Idempotent request UUID. */
+  requestId?: string | undefined;
+  /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -437,23 +437,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -467,23 +467,23 @@ export interface DeleteProjectsLocationsOperationsRequest {
 }
 /** Defines flags that are used to run the diagnostic tool */
 export interface DiagnosticConfig {
-  /** Optional. Enables flag to repair service for instance */
-  enableRepairFlag?: boolean | undefined;
   /** Optional. Defines the relative storage path in the Cloud Storage bucket where the diagnostic logs will be written: Default path will be the root directory of the Cloud Storage bucket (`gs://$GCS_BUCKET/$DATE_$TIME.tar.gz`) Example of full path where Log file will be written: `gs://$GCS_BUCKET/$RELATIVE_PATH/` */
   relativePath?: string | undefined;
+  /** Optional. Enables flag to repair service for instance */
+  enableRepairFlag?: boolean | undefined;
+  /** Required. User Cloud Storage bucket location (REQUIRED). Must be formatted with path prefix (`gs://$GCS_BUCKET`). Permissions: User Managed Notebooks: - storage.buckets.writer: Must be given to the project's service account attached to VM. Google Managed Notebooks: - storage.buckets.writer: Must be given to the project's service account or user credentials attached to VM depending on authentication mode. Cloud Storage bucket Log file will be written to `gs://$GCS_BUCKET/$RELATIVE_PATH/$VM_DATE_$TIME.tar.gz` */
+  gcsBucket?: string | undefined;
   /** Optional. Enables flag to capture packets from the instance for 30 seconds */
   enablePacketCaptureFlag?: boolean | undefined;
   /** Optional. Enables flag to copy all `/home/jupyter` folder contents */
   enableCopyHomeFilesFlag?: boolean | undefined;
-  /** Required. User Cloud Storage bucket location (REQUIRED). Must be formatted with path prefix (`gs://$GCS_BUCKET`). Permissions: User Managed Notebooks: - storage.buckets.writer: Must be given to the project's service account attached to VM. Google Managed Notebooks: - storage.buckets.writer: Must be given to the project's service account or user credentials attached to VM depending on authentication mode. Cloud Storage bucket Log file will be written to `gs://$GCS_BUCKET/$RELATIVE_PATH/$VM_DATE_$TIME.tar.gz` */
-  gcsBucket?: string | undefined;
 }
 /** Request for creating a notebook instance diagnostic file. */
 export interface DiagnoseInstanceRequest {
-  /** Required. Defines flags that are used to run the diagnostic tool */
-  diagnosticConfig?: DiagnosticConfig | undefined;
   /** Optional. Maximum amount of time in minutes before the operation times out. */
   timeoutMinutes?: number | undefined;
+  /** Required. Defines flags that are used to run the diagnostic tool */
+  diagnosticConfig?: DiagnosticConfig | undefined;
 }
 export interface DiagnoseProjectsLocationsInstancesRequest extends DiagnoseInstanceRequest {
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -500,12 +500,12 @@ export interface GenerateAccessTokenProjectsLocationsInstancesRequest extends Ge
 }
 /** Response message for generating an EUC for the instance owner. */
 export interface GenerateAccessTokenResponse {
+  /** Short-lived access token string which may be used to access Google APIs. */
+  access_token?: string | Redacted.Redacted<string> | undefined;
   /** The time in seconds when the access token expires. Typically that's 3600. */
   expires_in?: number | undefined;
   /** Type of the returned access token (e.g. "Bearer"). It specifies how the token must be used. Bearer tokens may be used by any entity without proof of identity. */
   token_type?: string | undefined;
-  /** Short-lived access token string which may be used to access Google APIs. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
   /** Space-separated list of scopes contained in the returned token. https://cloud.google.com/docs/authentication/token-types#access-contents */
   scope?: string | undefined;
 }
@@ -520,10 +520,10 @@ export interface DefaultValues {
 }
 /** SupportedValues represents the values supported by the configuration. */
 export interface SupportedValues {
-  /** Output only. The accelerator types supported by WbI. */
-  acceleratorTypes?: StringList | undefined;
   /** Output only. The machine types supported by WbI. */
   machineTypes?: StringList | undefined;
+  /** Output only. The accelerator types supported by WbI. */
+  acceleratorTypes?: StringList | undefined;
 }
 /** ConfigImage represents an image release available to create a WbI */
 export interface ImageRelease {
@@ -539,48 +539,48 @@ export interface ImageRelease {
 export type ImageReleaseList = Array<ImageRelease>;
 /** Response for getting WbI configurations in a location */
 export interface Config {
-  /** Output only. Flag to disable the creation of legacy Workbench notebooks (User-managed notebooks and Google-managed notebooks). */
-  disableWorkbenchLegacyCreation?: boolean | undefined;
   /** Output only. The default values for configuration. */
   defaultValues?: DefaultValues | undefined;
+  /** Output only. Flag to disable the creation of legacy Workbench notebooks (User-managed notebooks and Google-managed notebooks). */
+  disableWorkbenchLegacyCreation?: boolean | undefined;
   /** Output only. The supported values for configuration. */
   supportedValues?: SupportedValues | undefined;
   /** Output only. The list of available images to create a WbI. */
   availableImages?: ImageReleaseList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsInstancesRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
 }
@@ -590,16 +590,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -624,32 +624,32 @@ export interface ListProjectsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** Optional. A previous returned page token that can be used to continue listing from the last result. */
-  pageToken?: string | undefined;
   /** Optional. Maximum return size of the list call. */
   pageSize?: number | undefined;
-  /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
-  parent: string;
+  /** Optional. A previous returned page token that can be used to continue listing from the last result. */
+  pageToken?: string | undefined;
   /** Optional. Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
   /** Optional. List filter. */
   filter?: string | undefined;
+  /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
+  parent: string;
 }
 export type InstanceList = Array<Instance>;
 /** Response for listing notebook instances. */
 export interface ListInstancesResponse {
-  /** Page token that can be used to continue listing from the last result in the next list call. */
-  nextPageToken?: string | undefined;
   /** A list of returned instances. */
   instances?: InstanceList | undefined;
   /** Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-central1-b']. A ListInstancesResponse will only contain either instances or unreachables, */
   unreachable?: StringList | undefined;
+  /** Page token that can be used to continue listing from the last result in the next list call. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** The standard list filter. */
@@ -658,28 +658,28 @@ export interface ListProjectsLocationsOperationsRequest {
   name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
+  /** Output only. Identifier. The name of this notebook instance. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
+  name: string;
   /** Required. Mask used to update an instance. Updatable fields: * `labels` * `gce_setup.min_cpu_platform` * `gce_setup.metadata` * `gce_setup.machine_type` * `gce_setup.accelerator_configs` * `gce_setup.accelerator_configs.type` * `gce_setup.accelerator_configs.core_count` * `gce_setup.gpu_driver_config` * `gce_setup.gpu_driver_config.enable_gpu_driver` * `gce_setup.gpu_driver_config.custom_gpu_driver_path` * `gce_setup.shielded_instance_config` * `gce_setup.shielded_instance_config.enable_secure_boot` * `gce_setup.shielded_instance_config.enable_vtpm` * `gce_setup.shielded_instance_config.enable_integrity_monitoring` * `gce_setup.reservation_affinity` * `gce_setup.reservation_affinity.consume_reservation_type` * `gce_setup.reservation_affinity.key` * `gce_setup.reservation_affinity.values` * `gce_setup.tags` * `gce_setup.container_image` * `gce_setup.container_image.repository` * `gce_setup.container_image.tag` * `gce_setup.disable_public_ip` * `disable_proxy_access` Note: `gce_setup.disable_public_ip` and `disable_proxy_access` are one-way on update -- they can only be used to *disable* the feature (set the field to `true`). Requests that set either field back to `false` (re-enabling the external IP or proxy access) are rejected with `INVALID_ARGUMENT`. */
   updateMask?: string | undefined;
   /** Optional. Idempotent request UUID. */
   requestId?: string | undefined;
-  /** Output only. Identifier. The name of this notebook instance. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
-  name: string;
 }
 export type EventTypeEnum =
   | "EVENT_TYPE_UNSPECIFIED"
@@ -690,12 +690,12 @@ export type EventTypeEnum =
   | "METADATA_CHANGE";
 /** The definition of an Event for a managed / semi-managed notebook instance. */
 export interface Event {
+  /** Optional. Event type. */
+  type?: EventTypeEnum | (string & {}) | undefined;
   /** Optional. Event details. This field is used to pass event information. */
   details?: StringMap | undefined;
   /** Optional. Event report time. */
   reportTime?: string | undefined;
-  /** Optional. Event type. */
-  type?: EventTypeEnum | (string & {}) | undefined;
 }
 /** Request for notebook instances to report information to Notebooks API. */
 export interface ReportInstanceInfoSystemRequest {
@@ -708,147 +708,10 @@ export interface ReportInfoSystemProjectsLocationsInstancesRequest extends Repor
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
   name: string;
 }
-export type RuntimeSessionEndReasonEnum = "END_REASON_UNSPECIFIED" | "SHUT_DOWN" | "SERVER_STOPPED";
-export type RuntimeSessionTypeEnum = "TYPE_UNSPECIFIED" | "NOTEBOOK" | "CONSOLE" | "OTHER_TYPE";
-export type KernelOriginEnum =
-  | "ORIGIN_UNSPECIFIED"
-  | "IMAGE_PROVIDED"
-  | "USER_CREATED"
-  | "DATAPROC_CLUSTER"
-  | "DATAPROC_SERVERLESS"
-  | "OTHER_REMOTE";
-export type KernelLanguageEnum =
-  | "LANGUAGE_UNSPECIFIED"
-  | "PYTHON"
-  | "R"
-  | "SCALA"
-  | "JULIA"
-  | "OTHER_LANGUAGE";
-/** A kernel. */
-export interface Kernel {
-  /** Optional. Where the kernel spec comes from. */
-  origin?: KernelOriginEnum | (string & {}) | undefined;
-  /** Optional. The kernel's language. */
-  language?: KernelLanguageEnum | (string & {}) | undefined;
-}
-/** A Jupyter Server session ended. */
-export interface RuntimeSession {
-  /** Optional. Why the session ended. */
-  endReason?: RuntimeSessionEndReasonEnum | (string & {}) | undefined;
-  /** Optional. What the session connects to the kernel. */
-  type?: RuntimeSessionTypeEnum | (string & {}) | undefined;
-  /** Optional. How long the session lasted, in milliseconds. */
+/** A notebook was open in JupyterLab until the user closed it or left it idle. */
+export interface EditingSession {
+  /** Optional. How long the notebook was open, in milliseconds. */
   durationMs?: string | undefined;
-  /** Optional. The kernel when the session ended. */
-  kernel?: Kernel | undefined;
-}
-export type AgentSessionStartSurfaceEnum =
-  | "SURFACE_UNSPECIFIED"
-  | "TERMINAL"
-  | "NON_INTERACTIVE"
-  | "NOTEBOOK_MAGIC";
-export type AgentSessionStartAgentEnum = "AGENT_UNSPECIFIED" | "ANTIGRAVITY";
-/** An AI agent session started on the instance. */
-export interface AgentSessionStart {
-  /** Required. Where the user started the session. */
-  surface?: AgentSessionStartSurfaceEnum | (string & {}) | undefined;
-  /** Required. The agent. */
-  agent?: AgentSessionStartAgentEnum | (string & {}) | undefined;
-}
-/** A notebook cell finished running. */
-export interface CellExecution {
-  /** Optional. Tags on the cell that are on a Google-maintained allowlist. */
-  cellTags?: StringList | undefined;
-  /** Optional. Packages that the cell imports and that are on a Google-maintained allowlist. */
-  importedPackages?: StringList | undefined;
-}
-export type BigQueryFeatureUseFeatureEnum =
-  | "FEATURE_UNSPECIFIED"
-  | "FORMAT_SQL"
-  | "COPY_DATAFRAME_CODE"
-  | "COPY_TABLE_ID"
-  | "COPY_SELECT_STATEMENT"
-  | "SEARCH"
-  | "TABLE_PREVIEW"
-  | "OPEN_DETAILS"
-  | "OPEN_HISTORY"
-  | "GENERATE_STATS"
-  | "OTHER_FEATURE";
-/** A use of a feature of the BigQuery JupyterLab plugin. */
-export interface BigQueryFeatureUse {
-  /** Required. The feature that was used. */
-  feature?: BigQueryFeatureUseFeatureEnum | (string & {}) | undefined;
-}
-export type InstalledPackageManagerEnum =
-  | "MANAGER_UNSPECIFIED"
-  | "PIP"
-  | "CONDA"
-  | "R"
-  | "OTHER_MANAGER";
-/** An installed package. */
-export interface InstalledPackage {
-  /** Optional. The public release version. */
-  version?: string | undefined;
-  /** Optional. The package manager that installed the package. */
-  manager?: InstalledPackageManagerEnum | (string & {}) | undefined;
-  /** Optional. The package name. */
-  name?: string | undefined;
-}
-export type InstalledPackageList = Array<InstalledPackage>;
-/** The packages installed in one kernel environment on the instance. */
-export interface InstalledPackages {
-  /** Optional. Packages whose names are on a Google-maintained allowlist. */
-  packages?: InstalledPackageList | undefined;
-}
-/** Number of notebooks on the instance. */
-export interface NotebookInventory {
-  /** Notebook (.ipynb) files under the Jupyter root directory. */
-  notebookCount?: number | undefined;
-}
-export type BigQueryJobFailureReasonEnum =
-  | "FAILURE_REASON_UNSPECIFIED"
-  | "ACCESS_DENIED"
-  | "NOT_FOUND"
-  | "INVALID_REQUEST"
-  | "QUOTA_EXCEEDED"
-  | "OTHER_FAILURE"
-  | "RESOURCES_EXCEEDED"
-  | "RESPONSE_TOO_LARGE"
-  | "BILLING_NOT_ENABLED"
-  | "POLICY_VIOLATION"
-  | "BACKEND_ERROR";
-export type BigQueryJobSurfaceEnum = "SURFACE_UNSPECIFIED" | "QUERY_EDITOR" | "TABLE_STATS";
-export type BigQueryJobOutcomeEnum =
-  | "OUTCOME_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "CANCELLED"
-  | "TIMED_OUT";
-export type BigQueryJobStatementKindEnum =
-  | "STATEMENT_KIND_UNSPECIFIED"
-  | "SELECT"
-  | "DML"
-  | "DDL"
-  | "SCRIPT"
-  | "OTHER_STATEMENT";
-/** A query that the BigQuery JupyterLab plugin ran. */
-export interface BigQueryJob {
-  /** Bytes that BigQuery reported as processed. */
-  processedBytes?: string | undefined;
-  /** Whether the query editor ran only the selected text. */
-  ranSelection?: boolean | undefined;
-  /** Optional. Why the query failed. Set only when it failed. */
-  failureReason?: BigQueryJobFailureReasonEnum | (string & {}) | undefined;
-  /** Required. Where in the plugin the query ran. */
-  surface?: BigQueryJobSurfaceEnum | (string & {}) | undefined;
-  /** Optional. Time from submitting the query until it ended, in milliseconds. */
-  durationMs?: string | undefined;
-  /** Required. How the query ended. */
-  outcome?: BigQueryJobOutcomeEnum | (string & {}) | undefined;
-  /** Optional. The kind of statement. Set whatever the outcome when the kind is known. */
-  statementKind?: BigQueryJobStatementKindEnum | (string & {}) | undefined;
-  /** Whether BigQuery answered from its cache of query results. */
-  cacheHit?: boolean | undefined;
 }
 export type NotebookFileActionActionEnum =
   | "ACTION_UNSPECIFIED"
@@ -864,39 +727,18 @@ export interface NotebookFileAction {
   /** Required. The operation. */
   action?: NotebookFileActionActionEnum | (string & {}) | undefined;
 }
+/** A notebook cell finished running. */
+export interface CellExecution {
+  /** Optional. Packages that the cell imports and that are on a Google-maintained allowlist. */
+  importedPackages?: StringList | undefined;
+  /** Optional. Tags on the cell that are on a Google-maintained allowlist. */
+  cellTags?: StringList | undefined;
+}
 /** The user used a JupyterLab extension. */
 export interface ExtensionUsage {
-  /** Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command. */
-  durationMs?: string | undefined;
   /** Optional. Package name of the extension, when it is on a Google-maintained allowlist. */
   extensionName?: string | undefined;
-}
-/** CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers. */
-export interface ResourceUsage {
-  /** Number of GPUs sampled. Unset when there are none. */
-  gpuCount?: number | undefined;
-  /** Highest share of the data disk's space in use, from 0 to 100. */
-  dataDiskUsedPercent?: number | undefined;
-  /** Share of GPU memory in use, from 0 to 100, averaged over the GPUs. */
-  gpuMemoryUsedPercent?: number | undefined;
-  /** Share of the time that the vCPUs were busy, from 0 to 100. */
-  cpuUtilizationPercent?: number | undefined;
-  /** GPU utilization, from 0 to 100, averaged over the GPUs. */
-  gpuUtilizationPercent?: number | undefined;
-  /** The highest CPU utilization over a single sample, from 0 to 100. */
-  cpuUtilizationMaxPercent?: number | undefined;
-  /** Size of the data disk's filesystem, in bytes. */
-  dataDiskTotalBytes?: string | undefined;
-  /** Highest share of the boot disk's space in use, from 0 to 100. */
-  bootDiskUsedPercent?: number | undefined;
-  /** Size of the boot disk's filesystem, in bytes. */
-  bootDiskTotalBytes?: string | undefined;
-  /** Optional. Length of the window, in milliseconds. */
-  windowMs?: string | undefined;
-}
-/** A notebook was open in JupyterLab until the user closed it or left it idle. */
-export interface EditingSession {
-  /** Optional. How long the notebook was open, in milliseconds. */
+  /** Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command. */
   durationMs?: string | undefined;
 }
 export type SaveAttemptFailureReasonEnum =
@@ -917,41 +759,199 @@ export type SaveAttemptStorageTypeEnum =
 export interface SaveAttempt {
   /** Optional. Why the save failed. Set only when it failed. */
   failureReason?: SaveAttemptFailureReasonEnum | (string & {}) | undefined;
-  /** Whether the save succeeded. */
-  succeeded?: boolean | undefined;
-  /** Optional. Where the notebook is stored. */
-  storageType?: SaveAttemptStorageTypeEnum | (string & {}) | undefined;
   /** Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds. */
   durationMs?: string | undefined;
+  /** Optional. Where the notebook is stored. */
+  storageType?: SaveAttemptStorageTypeEnum | (string & {}) | undefined;
+  /** Whether the save succeeded. */
+  succeeded?: boolean | undefined;
+}
+/** CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers. */
+export interface ResourceUsage {
+  /** Size of the boot disk's filesystem, in bytes. */
+  bootDiskTotalBytes?: string | undefined;
+  /** Share of the time that the vCPUs were busy, from 0 to 100. */
+  cpuUtilizationPercent?: number | undefined;
+  /** GPU utilization, from 0 to 100, averaged over the GPUs. */
+  gpuUtilizationPercent?: number | undefined;
+  /** Share of GPU memory in use, from 0 to 100, averaged over the GPUs. */
+  gpuMemoryUsedPercent?: number | undefined;
+  /** The highest CPU utilization over a single sample, from 0 to 100. */
+  cpuUtilizationMaxPercent?: number | undefined;
+  /** Highest share of the data disk's space in use, from 0 to 100. */
+  dataDiskUsedPercent?: number | undefined;
+  /** Optional. Length of the window, in milliseconds. */
+  windowMs?: string | undefined;
+  /** Size of the data disk's filesystem, in bytes. */
+  dataDiskTotalBytes?: string | undefined;
+  /** Number of GPUs sampled. Unset when there are none. */
+  gpuCount?: number | undefined;
+  /** Highest share of the boot disk's space in use, from 0 to 100. */
+  bootDiskUsedPercent?: number | undefined;
+}
+export type AgentSessionStartAgentEnum = "AGENT_UNSPECIFIED" | "ANTIGRAVITY";
+export type AgentSessionStartSurfaceEnum =
+  | "SURFACE_UNSPECIFIED"
+  | "TERMINAL"
+  | "NON_INTERACTIVE"
+  | "NOTEBOOK_MAGIC";
+/** An AI agent session started on the instance. */
+export interface AgentSessionStart {
+  /** Required. The agent. */
+  agent?: AgentSessionStartAgentEnum | (string & {}) | undefined;
+  /** Required. Where the user started the session. */
+  surface?: AgentSessionStartSurfaceEnum | (string & {}) | undefined;
+}
+export type InstalledPackageManagerEnum =
+  | "MANAGER_UNSPECIFIED"
+  | "PIP"
+  | "CONDA"
+  | "R"
+  | "OTHER_MANAGER";
+/** An installed package. */
+export interface InstalledPackage {
+  /** Optional. The package manager that installed the package. */
+  manager?: InstalledPackageManagerEnum | (string & {}) | undefined;
+  /** Optional. The public release version. */
+  version?: string | undefined;
+  /** Optional. The package name. */
+  name?: string | undefined;
+}
+export type InstalledPackageList = Array<InstalledPackage>;
+/** The packages installed in one kernel environment on the instance. */
+export interface InstalledPackages {
+  /** Optional. Packages whose names are on a Google-maintained allowlist. */
+  packages?: InstalledPackageList | undefined;
+}
+export type KernelLanguageEnum =
+  | "LANGUAGE_UNSPECIFIED"
+  | "PYTHON"
+  | "R"
+  | "SCALA"
+  | "JULIA"
+  | "OTHER_LANGUAGE";
+export type KernelOriginEnum =
+  | "ORIGIN_UNSPECIFIED"
+  | "IMAGE_PROVIDED"
+  | "USER_CREATED"
+  | "DATAPROC_CLUSTER"
+  | "DATAPROC_SERVERLESS"
+  | "OTHER_REMOTE";
+/** A kernel. */
+export interface Kernel {
+  /** Optional. The kernel's language. */
+  language?: KernelLanguageEnum | (string & {}) | undefined;
+  /** Optional. Where the kernel spec comes from. */
+  origin?: KernelOriginEnum | (string & {}) | undefined;
+}
+export type RuntimeSessionTypeEnum = "TYPE_UNSPECIFIED" | "NOTEBOOK" | "CONSOLE" | "OTHER_TYPE";
+export type RuntimeSessionEndReasonEnum = "END_REASON_UNSPECIFIED" | "SHUT_DOWN" | "SERVER_STOPPED";
+/** A Jupyter Server session ended. */
+export interface RuntimeSession {
+  /** Optional. The kernel when the session ended. */
+  kernel?: Kernel | undefined;
+  /** Optional. How long the session lasted, in milliseconds. */
+  durationMs?: string | undefined;
+  /** Optional. What the session connects to the kernel. */
+  type?: RuntimeSessionTypeEnum | (string & {}) | undefined;
+  /** Optional. Why the session ended. */
+  endReason?: RuntimeSessionEndReasonEnum | (string & {}) | undefined;
+}
+export type BigQueryFeatureUseFeatureEnum =
+  | "FEATURE_UNSPECIFIED"
+  | "FORMAT_SQL"
+  | "COPY_DATAFRAME_CODE"
+  | "COPY_TABLE_ID"
+  | "COPY_SELECT_STATEMENT"
+  | "SEARCH"
+  | "TABLE_PREVIEW"
+  | "OPEN_DETAILS"
+  | "OPEN_HISTORY"
+  | "GENERATE_STATS"
+  | "OTHER_FEATURE";
+/** A use of a feature of the BigQuery JupyterLab plugin. */
+export interface BigQueryFeatureUse {
+  /** Required. The feature that was used. */
+  feature?: BigQueryFeatureUseFeatureEnum | (string & {}) | undefined;
+}
+/** Number of notebooks on the instance. */
+export interface NotebookInventory {
+  /** Notebook (.ipynb) files under the Jupyter root directory. */
+  notebookCount?: number | undefined;
+}
+export type BigQueryJobStatementKindEnum =
+  | "STATEMENT_KIND_UNSPECIFIED"
+  | "SELECT"
+  | "DML"
+  | "DDL"
+  | "SCRIPT"
+  | "OTHER_STATEMENT";
+export type BigQueryJobFailureReasonEnum =
+  | "FAILURE_REASON_UNSPECIFIED"
+  | "ACCESS_DENIED"
+  | "NOT_FOUND"
+  | "INVALID_REQUEST"
+  | "QUOTA_EXCEEDED"
+  | "OTHER_FAILURE"
+  | "RESOURCES_EXCEEDED"
+  | "RESPONSE_TOO_LARGE"
+  | "BILLING_NOT_ENABLED"
+  | "POLICY_VIOLATION"
+  | "BACKEND_ERROR";
+export type BigQueryJobSurfaceEnum = "SURFACE_UNSPECIFIED" | "QUERY_EDITOR" | "TABLE_STATS";
+export type BigQueryJobOutcomeEnum =
+  | "OUTCOME_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "CANCELLED"
+  | "TIMED_OUT";
+/** A query that the BigQuery JupyterLab plugin ran. */
+export interface BigQueryJob {
+  /** Bytes that BigQuery reported as processed. */
+  processedBytes?: string | undefined;
+  /** Optional. The kind of statement. Set whatever the outcome when the kind is known. */
+  statementKind?: BigQueryJobStatementKindEnum | (string & {}) | undefined;
+  /** Optional. Why the query failed. Set only when it failed. */
+  failureReason?: BigQueryJobFailureReasonEnum | (string & {}) | undefined;
+  /** Optional. Time from submitting the query until it ended, in milliseconds. */
+  durationMs?: string | undefined;
+  /** Required. Where in the plugin the query ran. */
+  surface?: BigQueryJobSurfaceEnum | (string & {}) | undefined;
+  /** Required. How the query ended. */
+  outcome?: BigQueryJobOutcomeEnum | (string & {}) | undefined;
+  /** Whether the query editor ran only the selected text. */
+  ranSelection?: boolean | undefined;
+  /** Whether BigQuery answered from its cache of query results. */
+  cacheHit?: boolean | undefined;
 }
 /** A usage event from a Workbench instance. */
 export interface UsageEvent {
-  /** A Jupyter Server session ended. */
-  runtimeSession?: RuntimeSession | undefined;
+  /** A notebook was open in JupyterLab. */
+  editingSession?: EditingSession | undefined;
+  /** A file operation on a notebook. */
+  notebookFileAction?: NotebookFileAction | undefined;
+  /** A notebook cell finished running. */
+  cellExecution?: CellExecution | undefined;
+  /** The user used a JupyterLab extension. */
+  extensionUsage?: ExtensionUsage | undefined;
+  /** JupyterLab tried to save a notebook. */
+  saveAttempt?: SaveAttempt | undefined;
+  /** CPU, GPU and disk use on the instance over a window of time. */
+  resourceUsage?: ResourceUsage | undefined;
   /** An AI agent session started on the instance. */
   agentSessionStart?: AgentSessionStart | undefined;
   /** Required. When the event happened on the instance. */
   eventTime?: string | undefined;
-  /** A notebook cell finished running. */
-  cellExecution?: CellExecution | undefined;
-  /** The user used a feature of the BigQuery JupyterLab plugin. */
-  bigqueryFeatureUse?: BigQueryFeatureUse | undefined;
   /** The packages installed in one kernel environment. */
   installedPackages?: InstalledPackages | undefined;
+  /** A Jupyter Server session ended. */
+  runtimeSession?: RuntimeSession | undefined;
+  /** The user used a feature of the BigQuery JupyterLab plugin. */
+  bigqueryFeatureUse?: BigQueryFeatureUse | undefined;
   /** Number of notebooks on the instance. */
   notebookInventory?: NotebookInventory | undefined;
   /** The BigQuery JupyterLab plugin ran a query. */
   bigqueryJob?: BigQueryJob | undefined;
-  /** A file operation on a notebook. */
-  notebookFileAction?: NotebookFileAction | undefined;
-  /** The user used a JupyterLab extension. */
-  extensionUsage?: ExtensionUsage | undefined;
-  /** CPU, GPU and disk use on the instance over a window of time. */
-  resourceUsage?: ResourceUsage | undefined;
-  /** A notebook was open in JupyterLab. */
-  editingSession?: EditingSession | undefined;
-  /** JupyterLab tried to save a notebook. */
-  saveAttempt?: SaveAttempt | undefined;
 }
 export type UsageEventList = Array<UsageEvent>;
 /** Request for a Workbench instance to report usage events. */
@@ -1007,10 +1007,10 @@ export interface RestoreProjectsLocationsInstancesRequest extends RestoreInstanc
 }
 /** Request for rollbacking a notebook instance */
 export interface RollbackInstanceRequest {
-  /** Required. Output only. Revision Id */
-  revisionId?: string | undefined;
   /** Required. The snapshot for rollback. Example: "projects/test-project/global/snapshots/krwlzipynril". */
   targetSnapshot?: string | undefined;
+  /** Required. Output only. Revision Id */
+  revisionId?: string | undefined;
 }
 export interface RollbackProjectsLocationsInstancesRequest extends RollbackInstanceRequest {
   /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}` */
@@ -1714,18 +1714,18 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableRepairFlag: S.optional(S.Boolean),
           relativePath: S.optional(S.String),
+          enableRepairFlag: S.optional(S.Boolean),
+          gcsBucket: S.optional(S.String),
           enablePacketCaptureFlag: S.optional(S.Boolean),
           enableCopyHomeFilesFlag: S.optional(S.Boolean),
-          gcsBucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiagnosticConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          diagnosticConfig: S.optional(__S(0, __c0, 0)),
           timeoutMinutes: S.optional(S.Number),
+          diagnosticConfig: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "DiagnoseInstanceRequest" });
     case 2:
@@ -1771,9 +1771,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_in: S.optional(S.Number),
           token_type: S.optional(S.String),
-          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAccessTokenResponse" });
@@ -1802,8 +1802,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          acceleratorTypes: S.optional(__S(992, __c31, 0)),
           machineTypes: S.optional(__S(992, __c31, 0)),
+          acceleratorTypes: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "SupportedValues" });
     case 3:
@@ -1820,8 +1820,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          disableWorkbenchLegacyCreation: S.optional(S.Boolean),
           defaultValues: S.optional(__S(65, __c2, 1)),
+          disableWorkbenchLegacyCreation: S.optional(S.Boolean),
           supportedValues: S.optional(__S(66, __c2, 2)),
           availableImages: S.optional(__S(68, __c2, 4)),
         }),
@@ -1833,8 +1833,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1851,17 +1851,17 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
           location: S.optional(S.String),
+          expression: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(992, __c31, 0)),
-          role: S.optional(S.String),
           condition: S.optional(__S(128, __c4, 0)),
+          role: S.optional(S.String),
+          members: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -1869,8 +1869,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           bindings: S.optional(__S(130, __c4, 2)),
+          version: S.optional(S.Number),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
@@ -1897,11 +1897,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(896, __c28, 0)),
-          metadata: S.optional(__S(1088, __c34, 0)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(1088, __c34, 0)),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(896, __c28, 0)),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1961,8 +1961,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(289, __c9, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1972,11 +1972,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1990,9 +1990,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           instances: S.optional(__S(321, __c10, 1)),
           unreachable: S.optional(__S(992, __c31, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -2005,8 +2005,8 @@ function __c11(j: number): any {
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2020,9 +2020,9 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(353, __c11, 1)),
-          unreachable: S.optional(__S(992, __c31, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(992, __c31, 0)),
+          operations: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2034,9 +2034,9 @@ function __c12(j: number): any {
         S.Extend(
           __S(1042, __c32, 18),
           S.Struct({
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2053,9 +2053,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
           details: S.optional(__S(896, __c28, 0)),
           reportTime: S.optional(S.String),
-          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Event" });
     case 1:
@@ -2087,133 +2087,133 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          origin: S.optional(S.String),
-          language: S.optional(S.String),
+          durationMs: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Kernel" });
+      ).annotate({ identifier: "EditingSession" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          endReason: S.optional(S.String),
-          type: S.optional(S.String),
-          durationMs: S.optional(S.String),
-          kernel: S.optional(__S(448, __c14, 0)),
-        }),
-      ).annotate({ identifier: "RuntimeSession" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          surface: S.optional(S.String),
-          agent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentSessionStart" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cellTags: S.optional(__S(992, __c31, 0)),
-          importedPackages: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "CellExecution" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          feature: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryFeatureUse" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.String),
-          manager: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstalledPackage" });
-    case 6:
-      return S.Array(__S(453, __c14, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          packages: S.optional(__S(454, __c14, 6)),
-        }),
-      ).annotate({ identifier: "InstalledPackages" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          notebookCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NotebookInventory" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          processedBytes: S.optional(S.String),
-          ranSelection: S.optional(S.Boolean),
-          failureReason: S.optional(S.String),
-          surface: S.optional(S.String),
-          durationMs: S.optional(S.String),
-          outcome: S.optional(S.String),
-          statementKind: S.optional(S.String),
-          cacheHit: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BigQueryJob" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "NotebookFileAction" });
-    case 11:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          durationMs: S.optional(S.String),
+          importedPackages: S.optional(__S(992, __c31, 0)),
+          cellTags: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "CellExecution" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           extensionName: S.optional(S.String),
+          durationMs: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtensionUsage" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          gpuCount: S.optional(S.Number),
-          dataDiskUsedPercent: S.optional(S.Number),
-          gpuMemoryUsedPercent: S.optional(S.Number),
-          cpuUtilizationPercent: S.optional(S.Number),
-          gpuUtilizationPercent: S.optional(S.Number),
-          cpuUtilizationMaxPercent: S.optional(S.Number),
-          dataDiskTotalBytes: S.optional(S.String),
-          bootDiskUsedPercent: S.optional(S.Number),
-          bootDiskTotalBytes: S.optional(S.String),
-          windowMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceUsage" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          durationMs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EditingSession" });
-    case 14:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           failureReason: S.optional(S.String),
-          succeeded: S.optional(S.Boolean),
-          storageType: S.optional(S.String),
           durationMs: S.optional(S.String),
+          storageType: S.optional(S.String),
+          succeeded: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SaveAttempt" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          bootDiskTotalBytes: S.optional(S.String),
+          cpuUtilizationPercent: S.optional(S.Number),
+          gpuUtilizationPercent: S.optional(S.Number),
+          gpuMemoryUsedPercent: S.optional(S.Number),
+          cpuUtilizationMaxPercent: S.optional(S.Number),
+          dataDiskUsedPercent: S.optional(S.Number),
+          windowMs: S.optional(S.String),
+          dataDiskTotalBytes: S.optional(S.String),
+          gpuCount: S.optional(S.Number),
+          bootDiskUsedPercent: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ResourceUsage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.optional(S.String),
+          surface: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentSessionStart" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          manager: S.optional(S.String),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstalledPackage" });
+    case 8:
+      return S.Array(__S(455, __c14, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          packages: S.optional(__S(456, __c14, 8)),
+        }),
+      ).annotate({ identifier: "InstalledPackages" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          language: S.optional(S.String),
+          origin: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Kernel" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          kernel: S.optional(__S(458, __c14, 10)),
+          durationMs: S.optional(S.String),
+          type: S.optional(S.String),
+          endReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RuntimeSession" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          feature: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryFeatureUse" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          notebookCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NotebookInventory" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          processedBytes: S.optional(S.String),
+          statementKind: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          durationMs: S.optional(S.String),
+          surface: S.optional(S.String),
+          outcome: S.optional(S.String),
+          ranSelection: S.optional(S.Boolean),
+          cacheHit: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BigQueryJob" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          runtimeSession: S.optional(__S(449, __c14, 1)),
-          agentSessionStart: S.optional(__S(450, __c14, 2)),
+          editingSession: S.optional(__S(448, __c14, 0)),
+          notebookFileAction: S.optional(__S(449, __c14, 1)),
+          cellExecution: S.optional(__S(450, __c14, 2)),
+          extensionUsage: S.optional(__S(451, __c14, 3)),
+          saveAttempt: S.optional(__S(452, __c14, 4)),
+          resourceUsage: S.optional(__S(453, __c14, 5)),
+          agentSessionStart: S.optional(__S(454, __c14, 6)),
           eventTime: S.optional(S.String),
-          cellExecution: S.optional(__S(451, __c14, 3)),
-          bigqueryFeatureUse: S.optional(__S(452, __c14, 4)),
-          installedPackages: S.optional(__S(455, __c14, 7)),
-          notebookInventory: S.optional(__S(456, __c14, 8)),
-          bigqueryJob: S.optional(__S(457, __c14, 9)),
-          notebookFileAction: S.optional(__S(458, __c14, 10)),
-          extensionUsage: S.optional(__S(459, __c14, 11)),
-          resourceUsage: S.optional(__S(460, __c14, 12)),
-          editingSession: S.optional(__S(461, __c14, 13)),
-          saveAttempt: S.optional(__S(462, __c14, 14)),
+          installedPackages: S.optional(__S(457, __c14, 9)),
+          runtimeSession: S.optional(__S(459, __c14, 11)),
+          bigqueryFeatureUse: S.optional(__S(460, __c14, 12)),
+          notebookInventory: S.optional(__S(461, __c14, 13)),
+          bigqueryJob: S.optional(__S(462, __c14, 14)),
         }),
       ).annotate({ identifier: "UsageEvent" });
     case 16:
@@ -2270,8 +2270,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bootDisk: S.optional(__S(1056, __c33, 0)),
-          dataDisk: S.optional(__S(1057, __c33, 1)),
+          bootDisk: S.optional(__S(1057, __c33, 1)),
+          dataDisk: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "ResizeDiskRequest" });
     case 1:
@@ -2328,8 +2328,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revisionId: S.optional(S.String),
           targetSnapshot: S.optional(S.String),
+          revisionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackInstanceRequest" });
     case 1:
@@ -2532,9 +2532,9 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          oauth_uri: S.optional(S.String),
           success: S.optional(S.Boolean),
+          oauth_uri: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckAuthorizationResponse" });
   }
@@ -2562,10 +2562,10 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          upgradeImage: S.optional(S.String),
+          upgradeVersion: S.optional(S.String),
           upgradeable: S.optional(S.Boolean),
           upgradeInfo: S.optional(S.String),
-          upgradeVersion: S.optional(S.String),
-          upgradeImage: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckInstanceUpgradabilityResponse" });
   }
@@ -2577,9 +2577,9 @@ function __c30(j: number): any {
         S.Extend(
           __S(1042, __c32, 18),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             instanceId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2600,15 +2600,7 @@ function __c31(j: number): any {
 function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          project: S.optional(S.String),
-          imageDescription: S.optional(S.String),
-          family: S.optional(S.String),
-          imageId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmImage" });
+      return S.Array(__S(1056, __c33, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2621,105 +2613,113 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          customGpuDriverPath: S.optional(S.String),
-          enableGpuDriver: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GPUDriverConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          externalIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessConfig" });
-    case 5:
-      return S.Array(__S(1028, __c32, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          network: S.optional(S.String),
-          nicType: S.optional(S.String),
-          accessConfigs: S.optional(__S(1029, __c32, 5)),
-          internalIp: S.optional(S.String),
-          subnet: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkInterface" });
-    case 7:
-      return S.Array(__S(1030, __c32, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(992, __c31, 0)),
-          key: S.optional(S.String),
-          consumeReservationType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReservationAffinity" });
-    case 9:
-      return S.Array(__S(1057, __c33, 1));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
           enableSecureBoot: S.optional(S.Boolean),
           enableIntegrityMonitoring: S.optional(S.Boolean),
           enableVtpm: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ShieldedInstanceConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          family: S.optional(S.String),
+          project: S.optional(S.String),
+          imageDescription: S.optional(S.String),
+          name: S.optional(S.String),
+          imageId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmImage" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enableGpuDriver: S.optional(S.Boolean),
+          customGpuDriverPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GPUDriverConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          externalIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessConfig" });
+    case 7:
+      return S.Array(__S(1030, __c32, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          internalIp: S.optional(S.String),
+          accessConfigs: S.optional(__S(1031, __c32, 7)),
+          network: S.optional(S.String),
+          nicType: S.optional(S.String),
+          subnet: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkInterface" });
+    case 9:
+      return S.Array(__S(1032, __c32, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          consumeReservationType: S.optional(S.String),
+          values: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "ReservationAffinity" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          coreCount: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AcceleratorConfig" });
-    case 12:
-      return S.Array(__S(1035, __c32, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          confidentialInstanceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfidentialInstanceConfig" });
-    case 14:
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String),
           repository: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerImage" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          coreCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AcceleratorConfig" });
+    case 13:
+      return S.Array(__S(1036, __c32, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          confidentialInstanceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfidentialInstanceConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          enableIpForwarding: S.optional(S.Boolean),
-          bootDisk: S.optional(__S(1056, __c33, 0)),
-          vmImage: S.optional(__S(1024, __c32, 0)),
-          disablePublicIp: S.optional(S.Boolean),
-          metadata: S.optional(__S(896, __c28, 0)),
-          instanceId: S.optional(S.String),
-          serviceAccounts: S.optional(__S(1026, __c32, 2)),
-          minCpuPlatform: S.optional(S.String),
-          gpuDriverConfig: S.optional(__S(1027, __c32, 3)),
-          networkInterfaces: S.optional(__S(1031, __c32, 7)),
-          reservationAffinity: S.optional(__S(1032, __c32, 8)),
-          dataDisks: S.optional(__S(1033, __c32, 9)),
-          shieldedInstanceConfig: S.optional(__S(1034, __c32, 10)),
           tags: S.optional(__S(992, __c31, 0)),
-          acceleratorConfigs: S.optional(__S(1036, __c32, 12)),
-          confidentialInstanceConfig: S.optional(__S(1037, __c32, 13)),
-          containerImage: S.optional(__S(1038, __c32, 14)),
-          machineType: S.optional(S.String),
+          instanceId: S.optional(S.String),
+          minCpuPlatform: S.optional(S.String),
+          dataDisks: S.optional(__S(1024, __c32, 0)),
+          enableIpForwarding: S.optional(S.Boolean),
+          disablePublicIp: S.optional(S.Boolean),
+          bootDisk: S.optional(__S(1057, __c33, 1)),
+          serviceAccounts: S.optional(__S(1026, __c32, 2)),
+          shieldedInstanceConfig: S.optional(__S(1027, __c32, 3)),
+          vmImage: S.optional(__S(1028, __c32, 4)),
+          metadata: S.optional(__S(896, __c28, 0)),
+          gpuDriverConfig: S.optional(__S(1029, __c32, 5)),
+          networkInterfaces: S.optional(__S(1033, __c32, 9)),
           systemMetadata: S.optional(__S(896, __c28, 0)),
+          reservationAffinity: S.optional(__S(1034, __c32, 10)),
+          containerImage: S.optional(__S(1035, __c32, 11)),
+          machineType: S.optional(S.String),
+          acceleratorConfigs: S.optional(__S(1037, __c32, 13)),
+          confidentialInstanceConfig: S.optional(__S(1038, __c32, 14)),
         }),
       ).annotate({ identifier: "GceSetup" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          version: S.optional(S.String),
-          createTime: S.optional(S.String),
-          vmImage: S.optional(S.String),
-          containerImage: S.optional(S.String),
-          state: S.optional(S.String),
           snapshot: S.optional(S.String),
+          version: S.optional(S.String),
+          containerImage: S.optional(S.String),
           framework: S.optional(S.String),
+          createTime: S.optional(S.String),
+          action: S.optional(S.String),
+          vmImage: S.optional(S.String),
+          state: S.optional(S.String),
           targetVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeHistoryEntry" });
@@ -2728,26 +2728,26 @@ function __c32(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          gceSetup: S.optional(__S(1039, __c32, 15)),
-          proxyUri: S.optional(S.String),
-          upgradeHistory: S.optional(__S(1041, __c32, 17)),
-          updateTime: S.optional(S.String),
-          instanceOwners: S.optional(__S(992, __c31, 0)),
-          disableProxyAccess: S.optional(S.Boolean),
+          enableDeletionProtection: S.optional(S.Boolean),
+          enableThirdPartyIdentity: S.optional(S.Boolean),
+          enableManagedEuc: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          healthInfo: S.optional(__S(896, __c28, 0)),
+          healthState: S.optional(S.String),
           state: S.optional(S.String),
           thirdPartyProxyUrl: S.optional(S.String),
-          enableThirdPartyIdentity: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          labels: S.optional(__S(896, __c28, 0)),
           satisfiesPzs: S.optional(S.Boolean),
+          name: S.optional(S.String),
           id: S.optional(S.String),
-          healthInfo: S.optional(__S(896, __c28, 0)),
-          createTime: S.optional(S.String),
+          disableProxyAccess: S.optional(S.Boolean),
+          gceSetup: S.optional(__S(1039, __c32, 15)),
           creator: S.optional(S.String),
+          upgradeHistory: S.optional(__S(1041, __c32, 17)),
+          labels: S.optional(__S(896, __c28, 0)),
           satisfiesPzi: S.optional(S.Boolean),
-          enableDeletionProtection: S.optional(S.Boolean),
-          enableManagedEuc: S.optional(S.Boolean),
-          healthState: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          instanceOwners: S.optional(__S(992, __c31, 0)),
+          proxyUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -2757,22 +2757,22 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourcePolicies: S.optional(__S(992, __c31, 0)),
+          diskType: S.optional(S.String),
+          diskSizeGb: S.optional(S.String),
           kmsKey: S.optional(S.String),
           diskEncryption: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
-          diskType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BootDisk" });
+      ).annotate({ identifier: "DataDisk" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kmsKey: S.optional(S.String),
           diskSizeGb: S.optional(S.String),
-          diskType: S.optional(S.String),
+          kmsKey: S.optional(S.String),
           diskEncryption: S.optional(S.String),
-          resourcePolicies: S.optional(__S(992, __c31, 0)),
+          diskType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataDisk" });
+      ).annotate({ identifier: "BootDisk" });
   }
 }
 function __c34(j: number): any {
@@ -2789,18 +2789,18 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          details: S.optional(__S(1120, __c35, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           response: S.optional(__S(1088, __c34, 0)),
-          error: S.optional(__S(1121, __c35, 1)),
-          metadata: S.optional(__S(1088, __c34, 0)),
           done: S.optional(S.Boolean),
+          metadata: S.optional(__S(1088, __c34, 0)),
           name: S.optional(S.String),
+          error: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }

@@ -63,10 +63,10 @@ export interface GetBillingAccountsServicesRequest {
 }
 /** Encapsulates a Google Cloud service visible to a billing account. */
 export interface GoogleCloudBillingBillingaccountservicesV1betaBillingAccountService {
-  /** Identifier for the service. It is the string after the collection identifier "services/". Example: "DA34-426B-A397". */
-  serviceId?: string | undefined;
   /** Resource name for the BillingAccountService. Example: "billingAccounts/012345-567890-ABCDEF/services/DA34-426B-A397". */
   name?: string | undefined;
+  /** Identifier for the service. It is the string after the collection identifier "services/". Example: "DA34-426B-A397". */
+  serviceId?: string | undefined;
   /** Description of the BillingAccountService. Example: "BigQuery", "Compute Engine". */
   displayName?: string | undefined;
 }
@@ -76,14 +76,53 @@ export interface GetBillingAccountsSkuGroupsRequest {
 }
 /** Encapsulates a stock keeping (SKU) group visible to a billing account. A SKU group represents a collection of SKUs that are related to each other. For example, the `AI Platform APIs` SKU group includes SKUs from the Cloud Dialogflow API, the Cloud Text-to-Speech API, and additional related APIs. */
 export interface GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup {
-  /** Description of the BillingAccountSkuGroup. Example: "A2 VMs (1 Year CUD)". */
-  displayName?: string | undefined;
   /** Resource name for the BillingAccountSkuGroup. Example: "billingAccounts/012345-567890-ABCDEF/skuGroups/0e6403d1-4694-44d2-a696-7a78b1a69301". */
   name?: string | undefined;
+  /** Description of the BillingAccountSkuGroup. Example: "A2 VMs (1 Year CUD)". */
+  displayName?: string | undefined;
 }
 export interface GetBillingAccountsSkuGroupsSkusRequest {
   /** Required. The name of the billing account SKU group SKU to retrieve. Format: billingAccounts/{billing_account}/skuGroups/{sku_group}/skus/{sku} */
   name: string;
+}
+/** Encapsulates a global geographic taxonomy. */
+export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal {}
+export type GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_GLOBAL"
+  | "TYPE_REGIONAL"
+  | "TYPE_MULTI_REGIONAL";
+/** Encapsulates a Google Cloud region. */
+export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion {
+  /** Description of a Google Cloud region. Example: "us-west2". */
+  region?: string | undefined;
+}
+export type GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegionList =
+  Array<GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion>;
+/** Encapsulates a multi-regional geographic taxonomy. */
+export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyMultiRegional {
+  /** Google Cloud regions associated with the multi-regional geographic taxonomy. */
+  regions?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegionList | undefined;
+}
+/** Encapsulates a regional geographic taxonomy. */
+export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional {
+  /** Google Cloud region associated with the regional geographic taxonomy. */
+  region?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion | undefined;
+}
+/** Encapsulates geographic metadata, such as regions and multi-regions like `us-east4` or `European Union`. */
+export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomy {
+  /** Global geographic metadata with no regions. */
+  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
+  /** Type of geographic taxonomy associated with the billing account SKU group SKU. */
+  type?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyTypeEnum | undefined;
+  /** Multi-regional geographic metadata with 2 or more regions. */
+  multiRegionalMetadata?:
+    | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyMultiRegional
+    | undefined;
+  /** Regional geographic metadata with 1 region. */
+  regionalMetadata?:
+    | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional
+    | undefined;
 }
 /** Encapsulates a product category. */
 export interface GoogleCloudBillingBillingaccountskugroupskusV1betaTaxonomyCategory {
@@ -99,72 +138,25 @@ export interface GoogleCloudBillingBillingaccountskugroupskusV1betaProductTaxono
     | GoogleCloudBillingBillingaccountskugroupskusV1betaTaxonomyCategoryList
     | undefined;
 }
-export type GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_GLOBAL"
-  | "TYPE_REGIONAL"
-  | "TYPE_MULTI_REGIONAL";
-/** Encapsulates a global geographic taxonomy. */
-export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal {}
-/** Encapsulates a Google Cloud region. */
-export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion {
-  /** Description of a Google Cloud region. Example: "us-west2". */
-  region?: string | undefined;
-}
-/** Encapsulates a regional geographic taxonomy. */
-export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional {
-  /** Google Cloud region associated with the regional geographic taxonomy. */
-  region?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion | undefined;
-}
-export type GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegionList =
-  Array<GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion>;
-/** Encapsulates a multi-regional geographic taxonomy. */
-export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyMultiRegional {
-  /** Google Cloud regions associated with the multi-regional geographic taxonomy. */
-  regions?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegionList | undefined;
-}
-/** Encapsulates geographic metadata, such as regions and multi-regions like `us-east4` or `European Union`. */
-export interface GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomy {
-  /** Type of geographic taxonomy associated with the billing account SKU group SKU. */
-  type?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyTypeEnum | undefined;
-  /** Global geographic metadata with no regions. */
-  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
-  /** Regional geographic metadata with 1 region. */
-  regionalMetadata?:
-    | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional
-    | undefined;
-  /** Multi-regional geographic metadata with 2 or more regions. */
-  multiRegionalMetadata?:
-    | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyMultiRegional
-    | undefined;
-}
 /** Encapsulates a SKU that is part of a billing account SKU group. */
 export interface GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku {
+  /** Geographic metadata that applies to the BillingAccountSkuGroupSku. */
+  geoTaxonomy?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomy | undefined;
+  /** Resource name for the BillingAccountSkuGroupSku. Example: "billingAccounts/012345-567890-ABCDEF/skuGroups/0e6403d1-4694-44d2-a696-7a78b1a69301/skus/AA95-CD31-42FE". */
+  name?: string | undefined;
   /** List of product categories that apply to the BillingAccountSkuGroupSku. */
   productTaxonomy?: GoogleCloudBillingBillingaccountskugroupskusV1betaProductTaxonomy | undefined;
   /** Description of the BillingAccountSkuGroupSku. Example: "A2 Instance Core running in Hong Kong". */
   displayName?: string | undefined;
   /** Unique identifier for the SKU. It is the string after the collection identifier "skus/" Example: "AA95-CD31-42FE". */
   skuId?: string | undefined;
-  /** Geographic metadata that applies to the BillingAccountSkuGroupSku. */
-  geoTaxonomy?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomy | undefined;
   /** BillingAccountService that the BillingAccountSkuGroupSku belongs to. */
   billingAccountService?: string | undefined;
-  /** Resource name for the BillingAccountSkuGroupSku. Example: "billingAccounts/012345-567890-ABCDEF/skuGroups/0e6403d1-4694-44d2-a696-7a78b1a69301/skus/AA95-CD31-42FE". */
-  name?: string | undefined;
 }
 export interface GetBillingAccountsSkusRequest {
   /** Required. The name of the billing account SKU to retrieve. Format: billingAccounts/{billing_account}/skus/{sku} */
   name: string;
 }
-/** Encapsulates a global geographic taxonomy. */
-export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyGlobal =
-  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
-export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_GLOBAL"
-  | "TYPE_REGIONAL"
-  | "TYPE_MULTI_REGIONAL";
 /** Encapsulates a Google Cloud region. */
 export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyRegion =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion;
@@ -175,23 +167,31 @@ export interface GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyMultiRegio
   /** Google Cloud regions associated with the multi-regional geographic taxonomy. */
   regions?: GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyRegionList | undefined;
 }
+export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_GLOBAL"
+  | "TYPE_REGIONAL"
+  | "TYPE_MULTI_REGIONAL";
 /** Encapsulates a regional geographic taxonomy. */
 export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyRegional =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional;
+/** Encapsulates a global geographic taxonomy. */
+export type GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyGlobal =
+  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
 /** Encapsulates geographic metadata, such as regions and multi-regions like `us-east4` or `European Union`. */
 export interface GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomy {
-  /** Global geographic metadata with no regions. */
-  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
-  /** Type of geographic taxonomy associated with the billing account SKU. */
-  type?: GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyTypeEnum | undefined;
   /** Multi-regional geographic metadata with 2 or more regions. */
   multiRegionalMetadata?:
     | GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyMultiRegional
     | undefined;
+  /** Type of geographic taxonomy associated with the billing account SKU. */
+  type?: GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomyTypeEnum | undefined;
   /** Regional geographic metadata with 1 region. */
   regionalMetadata?:
     | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional
     | undefined;
+  /** Global geographic metadata with no regions. */
+  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
 }
 /** Encapsulates a product category. */
 export type GoogleCloudBillingBillingaccountskusV1betaTaxonomyCategory =
@@ -205,18 +205,18 @@ export interface GoogleCloudBillingBillingaccountskusV1betaProductTaxonomy {
 }
 /** Encapsulates a stock keeping unit (SKU) visible to a billing account. A SKU distinctly identifies a resource that you can purchase. For a list of available SKUs, see [SKUs](https://cloud.google.com/skus). */
 export interface GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku {
-  /** Unique identifier for the SKU. It is the string after the collection identifier "skus/" Example: "AA95-CD31-42FE". */
-  skuId?: string | undefined;
   /** Geographic metadata that applies to the BillingAccountSku. */
   geoTaxonomy?: GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomy | undefined;
-  /** Resource name for the BillingAccountSku. Example: "billingAccounts/012345-567890-ABCDEF/skus/AA95-CD31-42FE". */
-  name?: string | undefined;
-  /** Description of the BillingAccountSku. Example: "A2 Instance Core running in Hong Kong". */
-  displayName?: string | undefined;
   /** List of product categories that apply to the BillingAccountSku. */
   productTaxonomy?: GoogleCloudBillingBillingaccountskusV1betaProductTaxonomy | undefined;
   /** BillingAccountService that the BillingAccountSku belongs to. */
   billingAccountService?: string | undefined;
+  /** Description of the BillingAccountSku. Example: "A2 Instance Core running in Hong Kong". */
+  displayName?: string | undefined;
+  /** Resource name for the BillingAccountSku. Example: "billingAccounts/012345-567890-ABCDEF/skus/AA95-CD31-42FE". */
+  name?: string | undefined;
+  /** Unique identifier for the SKU. It is the string after the collection identifier "skus/" Example: "AA95-CD31-42FE". */
+  skuId?: string | undefined;
 }
 export interface GetBillingAccountsSkusPriceRequest {
   /** Required. Name of the billing account price to retrieve. Format: billingAccounts/{billing_account}/skus/{sku}/price */
@@ -229,28 +229,15 @@ export interface Decimal {
   /** The decimal value, as a string. The string representation consists of an optional sign, `+` (`U+002B`) or `-` (`U+002D`), followed by a sequence of zero or more decimal digits ("the integer"), optionally followed by a fraction, optionally followed by an exponent. An empty string **should** be interpreted as `0`. The fraction consists of a decimal point followed by zero or more decimal digits. The string must contain at least one digit in either the integer or the fraction. The number formed by the sign, the integer and the fraction is referred to as the significand. The exponent consists of the character `e` (`U+0065`) or `E` (`U+0045`) followed by one or more decimal digits. Services **should** normalize decimal values before storing them by: - Removing an explicitly-provided `+` sign (`+2.5` -> `2.5`). - Replacing a zero-length integer value with `0` (`.5` -> `0.5`). - Coercing the exponent character to upper-case, with explicit sign (`2.5e8` -> `2.5E+8`). - Removing an explicitly-provided zero exponent (`2.5E0` -> `2.5`). Services **may** perform additional normalization based on its own needs and the internal decimal implementation selected, such as shifting the decimal point and exponent value together (example: `2.5E-1` <-> `0.25`). Additionally, services **may** preserve trailing zeroes in the fraction to indicate increased precision, but are not required to do so. Note that only the `.` character is supported to divide the integer and the fraction; `,` **should not** be supported regardless of locale. Additionally, thousand separators **should not** be supported. If a service does support them, values **must** be normalized. The ENBF grammar is: DecimalString = '' | [Sign] Significand [Exponent]; Sign = '+' | '-'; Significand = Digits '.' | [Digits] '.' Digits; Exponent = ('e' | 'E') [Sign] Digits; Digits = { '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' }; Services **should** clearly document the range of supported values, the maximum supported precision (total number of digits), and, if applicable, the scale (number of digits after the decimal point), as well as how it behaves when receiving out-of-bounds values. Services **may** choose to accept values passed as input even when the value has a higher precision or scale than the service supports, and **should** round the value to fit the supported scale. Alternatively, the service **may** error with `400 Bad Request` (`INVALID_ARGUMENT` in gRPC) if precision would be lost. Services **should** error with `400 Bad Request` (`INVALID_ARGUMENT` in gRPC) if the service receives a value outside of the supported range. */
   value?: string | undefined;
 }
-/** Represents an amount of money with its currency type. */
-export interface Money {
-  /** The three-letter currency code defined in ISO 4217. */
-  currencyCode?: string | undefined;
-  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
-  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
-  nanos?: number | undefined;
+/** Encapsulates the unit information for a Rate */
+export interface GoogleCloudBillingBillingaccountpricesV1betaUnitInfo {
+  /** Shorthand for the unit. Example: GiBy.mo. */
+  unit?: string | undefined;
+  /** Unit quantity for the tier. Example: if the RateTier price is $1 per 1000000 Bytes, then `unit_quantity` is set to 1000000. */
+  unitQuantity?: Decimal | undefined;
+  /** Human-readable description of the unit. Example: gibibyte month. */
+  unitDescription?: string | undefined;
 }
-/** Encapsulates a rate price tier. */
-export interface GoogleCloudBillingBillingaccountpricesV1betaRateTier {
-  /** Percentage of effective discount calculated using the current list price per pricing tier. Formula used: effective_discount_percent = (list_price - contract_price) / list_price × 100 If list_price and contract_price are zero, this field is the same as `discount_percent` of FixedDiscount and FloatingDiscount. If your contract does NOT have the feature LIST_PRICE_AS_CEILING enabled, the effective_discount_percent can be negative if the SKU has a FixedDiscount and the current list price is lower than the list price on the date of the contract agreement. See the `FixedDiscount.fix_time` on when the discount was set. If you have questions regarding pricing per SKU, contact your Account team for more details. */
-  effectiveDiscountPercent?: Decimal | undefined;
-  /** List price of one tier. */
-  listPrice?: Money | undefined;
-  /** Lower bound amount for a tier. Tiers 0-100, 100-200 will be represented with two tiers with `start_amount` 0 and 100. */
-  startAmount?: Decimal | undefined;
-  /** Negotiated contract price specific for a billing account. */
-  contractPrice?: Money | undefined;
-}
-export type GoogleCloudBillingBillingaccountpricesV1betaRateTierList =
-  Array<GoogleCloudBillingBillingaccountpricesV1betaRateTier>;
 export type GoogleCloudBillingBillingaccountpricesV1betaAggregationInfoIntervalEnum =
   | "INTERVAL_UNSPECIFIED"
   | "INTERVAL_MONTHLY"
@@ -266,95 +253,108 @@ export interface GoogleCloudBillingBillingaccountpricesV1betaAggregationInfo {
   /** Level at which usage is aggregated to compute cost. Example: "ACCOUNT" level indicates that usage is aggregated across all projects in a single account. */
   level?: GoogleCloudBillingBillingaccountpricesV1betaAggregationInfoLevelEnum | undefined;
 }
-/** Encapsulates the unit information for a Rate */
-export interface GoogleCloudBillingBillingaccountpricesV1betaUnitInfo {
-  /** Shorthand for the unit. Example: GiBy.mo. */
-  unit?: string | undefined;
-  /** Human-readable description of the unit. Example: gibibyte month. */
-  unitDescription?: string | undefined;
-  /** Unit quantity for the tier. Example: if the RateTier price is $1 per 1000000 Bytes, then `unit_quantity` is set to 1000000. */
-  unitQuantity?: Decimal | undefined;
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
 }
+/** Encapsulates a rate price tier. */
+export interface GoogleCloudBillingBillingaccountpricesV1betaRateTier {
+  /** List price of one tier. */
+  listPrice?: Money | undefined;
+  /** Negotiated contract price specific for a billing account. */
+  contractPrice?: Money | undefined;
+  /** Percentage of effective discount calculated using the current list price per pricing tier. Formula used: effective_discount_percent = (list_price - contract_price) / list_price × 100 If list_price and contract_price are zero, this field is the same as `discount_percent` of FixedDiscount and FloatingDiscount. If your contract does NOT have the feature LIST_PRICE_AS_CEILING enabled, the effective_discount_percent can be negative if the SKU has a FixedDiscount and the current list price is lower than the list price on the date of the contract agreement. See the `FixedDiscount.fix_time` on when the discount was set. If you have questions regarding pricing per SKU, contact your Account team for more details. */
+  effectiveDiscountPercent?: Decimal | undefined;
+  /** Lower bound amount for a tier. Tiers 0-100, 100-200 will be represented with two tiers with `start_amount` 0 and 100. */
+  startAmount?: Decimal | undefined;
+}
+export type GoogleCloudBillingBillingaccountpricesV1betaRateTierList =
+  Array<GoogleCloudBillingBillingaccountpricesV1betaRateTier>;
 /** Encapsulates a `Rate` price. Billing account SKUs with `Rate` price are offered by pricing tiers. The price have 1 or more rate pricing tiers. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaRate {
-  /** All tiers associated with the `Rate` price. */
-  tiers?: GoogleCloudBillingBillingaccountpricesV1betaRateTierList | undefined;
-  /** Aggregation info for tiers such as aggregation level and interval. */
-  aggregationInfo?: GoogleCloudBillingBillingaccountpricesV1betaAggregationInfo | undefined;
   /** Unit info such as name and quantity. */
   unitInfo?: GoogleCloudBillingBillingaccountpricesV1betaUnitInfo | undefined;
+  /** Aggregation info for tiers such as aggregation level and interval. */
+  aggregationInfo?: GoogleCloudBillingBillingaccountpricesV1betaAggregationInfo | undefined;
+  /** All tiers associated with the `Rate` price. */
+  tiers?: GoogleCloudBillingBillingaccountpricesV1betaRateTierList | undefined;
 }
-/** Encapsulates a default price which is the current list price. */
-export type GoogleCloudBillingBillingaccountpricesV1betaDefaultPrice =
-  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
 /** Encapsulates a discount off the list price, anchored to the list price as of a fixed time. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaFixedDiscount {
-  /** Type of the fixed discount scope which indicates the source of the discount. It can have values such as 'unspecified' and 'sku-group'. */
-  discountScopeType?: string | undefined;
-  /** Percentage of the fixed discount. */
-  discountPercent?: Decimal | undefined;
   /** Time that the fixed discount is anchored to. */
   fixTime?: string | undefined;
+  /** Type of the fixed discount scope which indicates the source of the discount. It can have values such as 'unspecified' and 'sku-group'. */
+  discountScopeType?: string | undefined;
   /** SKU group where the fixed discount comes from. */
   skuGroup?: string | undefined;
+  /** Percentage of the fixed discount. */
+  discountPercent?: Decimal | undefined;
 }
 /** Encapsulates a price migrated from other SKUs. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaMigratedPrice {
   /** Source SKU where the discount is migrated from. Format: billingAccounts/{billing_account}/skus/{sku} */
   sourceSku?: string | undefined;
 }
-/** Encapsulates a contract feature that the list price (DefaultPrice) will be used for the price if the current list price drops lower than the custom fixed price. Available to new contracts after March 21, 2022. Applies to all fixed price SKUs in the contract, including FixedPrice, FixedDiscount, MigratedPrice, and MergedPrice. */
-export type GoogleCloudBillingBillingaccountpricesV1betaListPriceAsCeiling =
-  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
-/** Encapsulates a price after merging from multiple sources. With merged tiers, each individual tier can be from a different source with different discount types. */
-export type GoogleCloudBillingBillingaccountpricesV1betaMergedPrice =
+/** Encapsulates a discount off the current list price, not anchored to any list price as of a fixed time. */
+export interface GoogleCloudBillingBillingaccountpricesV1betaFloatingDiscount {
+  /** SKU group where the floating discount comes from. */
+  skuGroup?: string | undefined;
+  /** Type of the floating discount scope which indicates the source of the discount. It can have values such as 'unspecified' and 'sku-group'. */
+  discountScopeType?: string | undefined;
+  /** Percentage of the floating discount. */
+  discountPercent?: Decimal | undefined;
+}
+/** Encapsulates a default price which is the current list price. */
+export type GoogleCloudBillingBillingaccountpricesV1betaDefaultPrice =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
 /** Encapsulates contracted price protection applicable during a billing model migration. */
 export type GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
+/** Encapsulates a price after merging from multiple sources. With merged tiers, each individual tier can be from a different source with different discount types. */
+export type GoogleCloudBillingBillingaccountpricesV1betaMergedPrice =
+  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
+/** Encapsulates a contract feature that the list price (DefaultPrice) will be used for the price if the current list price drops lower than the custom fixed price. Available to new contracts after March 21, 2022. Applies to all fixed price SKUs in the contract, including FixedPrice, FixedDiscount, MigratedPrice, and MergedPrice. */
+export type GoogleCloudBillingBillingaccountpricesV1betaListPriceAsCeiling =
+  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
 /** Encapsulates a set fixed price applicable during the terms of a contract agreement. */
 export type GoogleCloudBillingBillingaccountpricesV1betaFixedPrice =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
-/** Encapsulates a discount off the current list price, not anchored to any list price as of a fixed time. */
-export interface GoogleCloudBillingBillingaccountpricesV1betaFloatingDiscount {
-  /** Type of the floating discount scope which indicates the source of the discount. It can have values such as 'unspecified' and 'sku-group'. */
-  discountScopeType?: string | undefined;
-  /** SKU group where the floating discount comes from. */
-  skuGroup?: string | undefined;
-  /** Percentage of the floating discount. */
-  discountPercent?: Decimal | undefined;
-}
 /** Encapsulates a price reason which contains background information about the origin of the price. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaPriceReason {
-  /** Default price which is the current list price. */
-  defaultPrice?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
   /** Discount off the list price, anchored to the list price as of a fixed time. */
   fixedDiscount?: GoogleCloudBillingBillingaccountpricesV1betaFixedDiscount | undefined;
   /** Price migrated from other SKUs. */
   migratedPrice?: GoogleCloudBillingBillingaccountpricesV1betaMigratedPrice | undefined;
-  /** Contract feature that the list price (DefaultPrice) will be used for the price if the current list price drops lower than the custom fixed price. Available to new contracts after March 21, 2022. Applies to all fixed price SKUs in the contract, including FixedPrice, FixedDiscount, MigratedPrice, and MergedPrice. */
-  listPriceAsCeiling?:
+  /** Discount off the current list price, not anchored to any list price as of a fixed time. */
+  floatingDiscount?: GoogleCloudBillingBillingaccountpricesV1betaFloatingDiscount | undefined;
+  /** Default price which is the current list price. */
+  defaultPrice?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
+  /** Contracted price protection applicable during a billing model migration. */
+  contractedPriceProtection?:
     | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal
     | undefined;
   /** Type of the price reason. It can have values such as 'unspecified', 'default-price', 'fixed-price', 'fixed-discount', 'floating-discount', 'migrated-price', 'merged-price', 'list-price-as-ceiling', 'contracted-price-protection'. */
   type?: string | undefined;
   /** Price after merging from multiple sources. */
   mergedPrice?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
-  /** Contracted price protection applicable during a billing model migration. */
-  contractedPriceProtection?:
+  /** Contract feature that the list price (DefaultPrice) will be used for the price if the current list price drops lower than the custom fixed price. Available to new contracts after March 21, 2022. Applies to all fixed price SKUs in the contract, including FixedPrice, FixedDiscount, MigratedPrice, and MergedPrice. */
+  listPriceAsCeiling?:
     | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal
     | undefined;
   /** Fixed price applicable during the terms of a contract agreement. */
   fixedPrice?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
-  /** Discount off the current list price, not anchored to any list price as of a fixed time. */
-  floatingDiscount?: GoogleCloudBillingBillingaccountpricesV1betaFloatingDiscount | undefined;
 }
 /** Encapsulates the latest price for a billing account SKU. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice {
-  /** Type of the price. The possible values are: ["unspecified", "rate"]. */
-  valueType?: string | undefined;
   /** Rate price metadata. Billing account SKUs with `Rate` price are offered by pricing tiers. The price can have 1 or more rate pricing tiers. */
   rate?: GoogleCloudBillingBillingaccountpricesV1betaRate | undefined;
+  /** Type of the price. The possible values are: ["unspecified", "rate"]. */
+  valueType?: string | undefined;
   /** ISO-4217 currency code for the price. */
   currencyCode?: string | undefined;
   /** Background information on the origin of the price. */
@@ -377,14 +377,15 @@ export interface GetSkuGroupsSkusRequest {
   /** Required. The name of the SKU group SKU to retrieve. Format: skuGroups/{sku_group}/skus/{sku} */
   name: string;
 }
-export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "TYPE_GLOBAL"
-  | "TYPE_REGIONAL"
-  | "TYPE_MULTI_REGIONAL";
+/** Encapsulates a global geographic taxonomy. */
+export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyGlobal =
+  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
 /** Encapsulates a Google Cloud region. */
 export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyRegion =
   GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion;
+/** Encapsulates a regional geographic taxonomy. */
+export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyRegional =
+  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional;
 export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyRegionList =
   Array<GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion>;
 /** Encapsulates a multi-regional geographic taxonomy. */
@@ -392,24 +393,23 @@ export interface GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyMultiRegional {
   /** Google Cloud regions associated with the multi-regional geographic taxonomy. */
   regions?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyRegionList | undefined;
 }
-/** Encapsulates a regional geographic taxonomy. */
-export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyRegional =
-  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional;
-/** Encapsulates a global geographic taxonomy. */
-export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyGlobal =
-  GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal;
+export type GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "TYPE_GLOBAL"
+  | "TYPE_REGIONAL"
+  | "TYPE_MULTI_REGIONAL";
 /** Encapsulates geographic metadata, such as regions and multi-regions like `us-east4` or `European Union`. */
 export interface GoogleCloudBillingSkugroupskusV1betaGeoTaxonomy {
-  /** Type of geographic taxonomy associated with the SKU group SKU. */
-  type?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyTypeEnum | undefined;
-  /** Multi-regional geographic metadata with 2 or more regions. */
-  multiRegionalMetadata?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyMultiRegional | undefined;
+  /** Global geographic metadata with no regions. */
+  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
   /** Regional geographic metadata with 1 region. */
   regionalMetadata?:
     | GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional
     | undefined;
-  /** Global geographic metadata with no regions. */
-  globalMetadata?: GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyGlobal | undefined;
+  /** Multi-regional geographic metadata with 2 or more regions. */
+  multiRegionalMetadata?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyMultiRegional | undefined;
+  /** Type of geographic taxonomy associated with the SKU group SKU. */
+  type?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomyTypeEnum | undefined;
 }
 /** Encapsulates a product category. */
 export type GoogleCloudBillingSkugroupskusV1betaTaxonomyCategory =
@@ -423,18 +423,18 @@ export interface GoogleCloudBillingSkugroupskusV1betaProductTaxonomy {
 }
 /** Encapsulates a publicly listed stock keeping unit (SKU) that is part of a publicly listed SKU group. A SKU group represents a collection of SKUs that are related to each other. For example, the `AI Platform APIs` SKU group includes SKUs from the Cloud Dialogflow API, the Cloud Text-to-Speech API, and additional related APIs. */
 export interface GoogleCloudBillingSkugroupskusV1betaSkuGroupSku {
-  /** Geographic metadata that applies to the SkuGroupSku. */
-  geoTaxonomy?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomy | undefined;
   /** Service that the SkuGroupSku belongs to. */
   service?: string | undefined;
-  /** List of product categories that apply to the SkuGroupSku. */
-  productTaxonomy?: GoogleCloudBillingSkugroupskusV1betaProductTaxonomy | undefined;
-  /** Unique identifier for the SKU. It is the string after the collection identifier "skus/" Example: "AA95-CD31-42FE". */
-  skuId?: string | undefined;
   /** Description of the SkuGroupSku. Example: "A2 Instance Core running in Hong Kong". */
   displayName?: string | undefined;
   /** Resource name for the SkuGroupSku. Example: "skuGroups/0e6403d1-4694-44d2-a696-7a78b1a69301/skus/AA95-CD31-42FE". */
   name?: string | undefined;
+  /** Geographic metadata that applies to the SkuGroupSku. */
+  geoTaxonomy?: GoogleCloudBillingSkugroupskusV1betaGeoTaxonomy | undefined;
+  /** List of product categories that apply to the SkuGroupSku. */
+  productTaxonomy?: GoogleCloudBillingSkugroupskusV1betaProductTaxonomy | undefined;
+  /** Unique identifier for the SKU. It is the string after the collection identifier "skus/" Example: "AA95-CD31-42FE". */
+  skuId?: string | undefined;
 }
 export interface GetSkusPriceRequest {
   /** Optional. ISO-4217 currency code for the price. If not specified, USD will be used. */
@@ -444,22 +444,13 @@ export interface GetSkusPriceRequest {
 }
 /** Encapsulates a rate price tier. */
 export interface GoogleCloudBillingPricesV1betaRateTier {
-  /** List price of one tier. */
-  listPrice?: Money | undefined;
   /** Lower bound amount for a tier. Tiers 0-100, 100-200 will be represented with two tiers with `start_amount` 0 and 100. */
   startAmount?: Decimal | undefined;
+  /** List price of one tier. */
+  listPrice?: Money | undefined;
 }
 export type GoogleCloudBillingPricesV1betaRateTierList =
   Array<GoogleCloudBillingPricesV1betaRateTier>;
-/** Encapsulates the unit information for a Rate */
-export interface GoogleCloudBillingPricesV1betaUnitInfo {
-  /** Shorthand for the unit. Example: GiBy.mo. */
-  unit?: string | undefined;
-  /** Unit quantity for the tier. Example: if the RateTier price is $1 per 1000000 Bytes, then `unit_quantity` is set to 1000000. */
-  unitQuantity?: Decimal | undefined;
-  /** Human-readable description of the unit. Example: gibibyte month. */
-  unitDescription?: string | undefined;
-}
 export type GoogleCloudBillingPricesV1betaAggregationInfoIntervalEnum =
   | "INTERVAL_UNSPECIFIED"
   | "INTERVAL_MONTHLY"
@@ -475,31 +466,40 @@ export interface GoogleCloudBillingPricesV1betaAggregationInfo {
   /** Level at which usage is aggregated to compute cost. Example: "ACCOUNT" level indicates that usage is aggregated across all projects in a single account. */
   level?: GoogleCloudBillingPricesV1betaAggregationInfoLevelEnum | undefined;
 }
+/** Encapsulates the unit information for a Rate */
+export interface GoogleCloudBillingPricesV1betaUnitInfo {
+  /** Human-readable description of the unit. Example: gibibyte month. */
+  unitDescription?: string | undefined;
+  /** Unit quantity for the tier. Example: if the RateTier price is $1 per 1000000 Bytes, then `unit_quantity` is set to 1000000. */
+  unitQuantity?: Decimal | undefined;
+  /** Shorthand for the unit. Example: GiBy.mo. */
+  unit?: string | undefined;
+}
 /** Encapsulates a `Rate` price. SKUs with `Rate` price are offered by pricing tiers. The price have 1 or more rate pricing tiers. */
 export interface GoogleCloudBillingPricesV1betaRate {
   /** All tiers associated with the `Rate` price. */
   tiers?: GoogleCloudBillingPricesV1betaRateTierList | undefined;
-  /** Unit info such as name and quantity. */
-  unitInfo?: GoogleCloudBillingPricesV1betaUnitInfo | undefined;
   /** Aggregation info for tiers such as aggregation level and interval. */
   aggregationInfo?: GoogleCloudBillingPricesV1betaAggregationInfo | undefined;
+  /** Unit info such as name and quantity. */
+  unitInfo?: GoogleCloudBillingPricesV1betaUnitInfo | undefined;
 }
 /** Encapsulates the latest price for a SKU. */
 export interface GoogleCloudBillingPricesV1betaPrice {
-  /** ISO-4217 currency code for the price. */
-  currencyCode?: string | undefined;
-  /** Type of the price. It can have values: ["unspecified", "rate"]. */
-  valueType?: string | undefined;
   /** Resource name for the latest price. */
   name?: string | undefined;
+  /** Type of the price. It can have values: ["unspecified", "rate"]. */
+  valueType?: string | undefined;
+  /** ISO-4217 currency code for the price. */
+  currencyCode?: string | undefined;
   /** Rate price metadata. SKUs with `Rate` price are offered by pricing tiers. The price can have 1 or more rate pricing tiers. */
   rate?: GoogleCloudBillingPricesV1betaRate | undefined;
 }
 export interface ListBillingAccountsServicesRequest {
-  /** Maximum number of billing account service to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
   /** Page token received from a previous ListBillingAccountServices call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
+  /** Maximum number of billing account service to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
   /** Required. The billing account to list billing account service from. Format: billingAccounts/{billing_account} */
   parent: string;
 }
@@ -515,52 +515,52 @@ export interface GoogleCloudBillingBillingaccountservicesV1betaListBillingAccoun
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkuGroupsRequest {
-  /** Maximum number of billing account SKU groups to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
-  /** Page token received from a previous ListBillingAccountSkuGroups call to retrieve the next page of results. If this field is empty, the first page is returned. */
-  pageToken?: string | undefined;
   /** Required. The billing account to list billing account SKU groups from. Format: billingAccounts/{billing_account} */
   parent: string;
+  /** Page token received from a previous ListBillingAccountSkuGroups call to retrieve the next page of results. If this field is empty, the first page is returned. */
+  pageToken?: string | undefined;
+  /** Maximum number of billing account SKU groups to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroupList =
   Array<GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup>;
 /** Response message for ListBillingAccountSkuGroups. */
 export interface GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccountSkuGroupsResponse {
-  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The returned publicly listed billing account SKU groups. */
   billingAccountSkuGroups?:
     | GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroupList
     | undefined;
+  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkuGroupsSkusRequest {
   /** Required. The billing account SKU group to list billing account SKU group SKUs from. Format: billingAccounts/{billing_account}/skuGroups/{sku_group} */
   parent: string;
-  /** Maximum number of billing account SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
   /** Page token received from a previous ListBillingAccountSkuGroupSkus call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
+  /** Maximum number of billing account SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSkuList =
   Array<GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku>;
 /** Response message for ListBillingAccountSkuGroupSkus. */
 export interface GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse {
-  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The returned billing account SKU group SKUs. */
   billingAccountSkuGroupSkus?:
     | GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSkuList
     | undefined;
+  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkusRequest {
-  /** Page token received from a previous ListBillingAccountSkus call to retrieve the next page of results. If this field is empty, the first page is returned. */
-  pageToken?: string | undefined;
-  /** Required. The billing account to list billing account SKU from. Format: billingAccounts/{billing_account} */
-  parent: string;
-  /** Maximum number of billing account SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
   /** Options for how to filter the billing account SKUs. Currently, only filter on `billing_account_service` is supported. Only !=, = operators are supported. Examples: - billing_account_service = "billingAccounts/012345-567890-ABCDEF/services/DA34-426B-A397" */
   filter?: string | undefined;
+  /** Required. The billing account to list billing account SKU from. Format: billingAccounts/{billing_account} */
+  parent: string;
+  /** Page token received from a previous ListBillingAccountSkus call to retrieve the next page of results. If this field is empty, the first page is returned. */
+  pageToken?: string | undefined;
+  /** Maximum number of billing account SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudBillingBillingaccountskusV1betaBillingAccountSkuList =
   Array<GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku>;
@@ -572,12 +572,12 @@ export interface GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSku
   nextPageToken?: string | undefined;
 }
 export interface ListBillingAccountsSkusPricesRequest {
-  /** Optional. Maximum number of billing account price to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
   /** Optional. ISO-4217 currency code for the price. If not specified, currency of billing account will be used. */
   currencyCode?: string | undefined;
   /** Optional. Page token received from a previous ListBillingAccountPrices call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of billing account price to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
   /** Required. To list all Billing Account SKUs, use `-` as the SKU ID. Format: `billingAccounts/{billing_account}/skus/-` Note: Specifying an actual SKU resource id will return a collection of one Billing Account Price. */
   parent: string;
 }
@@ -585,52 +585,52 @@ export type GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPriceList 
   Array<GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice>;
 /** Response message for ListBillingAccountPrices. */
 export interface GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse {
+  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** The returned billing account prices. */
   billingAccountPrices?:
     | GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPriceList
     | undefined;
-  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListSkuGroupsRequest {
-  /** Maximum number of SKU groups to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
-  pageSize?: number | undefined;
   /** Page token received from a previous ListSkuGroups call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
+  /** Maximum number of SKU groups to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudBillingSkugroupsV1betaSkuGroupList =
   Array<GoogleCloudBillingSkugroupsV1betaSkuGroup>;
 /** Response message for ListSkuGroups. */
 export interface GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse {
-  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The returned publicly listed SKU groups. */
   skuGroups?: GoogleCloudBillingSkugroupsV1betaSkuGroupList | undefined;
+  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSkuGroupsSkusRequest {
-  /** Required. The SkuGroup to list SkuGroupSku from. Format: skuGroups/{sku_group} */
-  parent: string;
   /** Page token received from a previous ListSkuGroupSkus call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
   /** Maximum number of SKU group SKUs to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
+  /** Required. The SkuGroup to list SkuGroupSku from. Format: skuGroups/{sku_group} */
+  parent: string;
 }
 export type GoogleCloudBillingSkugroupskusV1betaSkuGroupSkuList =
   Array<GoogleCloudBillingSkugroupskusV1betaSkuGroupSku>;
 /** Response message for ListSkuGroupSkus. */
 export interface GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse {
-  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The returned SKU group SKUs. */
   skuGroupSkus?: GoogleCloudBillingSkugroupskusV1betaSkuGroupSkuList | undefined;
+  /** Token that can be sent as `page_token` in the subsequent request to retrieve the next page. If this field is empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSkusPricesRequest {
-  /** Required. To list the prices for all SKUs, use `-` as the SKU ID. Format: `skus/-` Specifying a specific SKU ID returns a collection with one Price object for the SKU. */
-  parent: string;
-  /** Optional. ISO-4217 currency code for the price. If not specified, USD will be used. */
-  currencyCode?: string | undefined;
   /** Optional. Maximum number of prices to return. Results may return fewer than this value. Default value is 50 and maximum value is 5000. */
   pageSize?: number | undefined;
+  /** Optional. ISO-4217 currency code for the price. If not specified, USD will be used. */
+  currencyCode?: string | undefined;
+  /** Required. To list the prices for all SKUs, use `-` as the SKU ID. Format: `skus/-` Specifying a specific SKU ID returns a collection with one Price object for the SKU. */
+  parent: string;
   /** Optional. Page token received from a previous ListPrices call to retrieve the next page of results. If this field is empty, the first page is returned. */
   pageToken?: string | undefined;
 }
@@ -650,10 +650,10 @@ export const getBillingAccountsServices: API.OperationMethod<
   GetBillingAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetBillingAccountsServicesRequest>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetBillingAccountsServicesRequest>,
   output: __S(
-    144,
-    __c9,
+    160,
+    __c10,
     0,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountservicesV1betaBillingAccountService>,
   errors: [NotFound, Forbidden],
@@ -672,10 +672,10 @@ export const getBillingAccountsSkuGroups: API.OperationMethod<
   GetBillingAccountsSkuGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetBillingAccountsSkuGroupsRequest>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetBillingAccountsSkuGroupsRequest>,
   output: __S(
-    176,
-    __c11,
+    192,
+    __c12,
     0,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup>,
   errors: [NotFound, Forbidden],
@@ -694,10 +694,10 @@ export const getBillingAccountsSkuGroupsSkus: API.OperationMethod<
   GetBillingAccountsSkuGroupsSkusError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetBillingAccountsSkuGroupsSkusRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetBillingAccountsSkuGroupsSkusRequest>,
   output: __S(
-    209,
-    __c13,
+    225,
+    __c14,
     1,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku>,
   errors: [NotFound, Forbidden],
@@ -716,10 +716,10 @@ export const getBillingAccountsSkus: API.OperationMethod<
   GetBillingAccountsSkusError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetBillingAccountsSkusRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetBillingAccountsSkusRequest>,
   output: __S(
-    273,
-    __c17,
+    289,
+    __c18,
     1,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku>,
   errors: [NotFound, Forbidden],
@@ -738,10 +738,10 @@ export const getBillingAccountsSkusPrice: API.OperationMethod<
   GetBillingAccountsSkusPriceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetBillingAccountsSkusPriceRequest>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetBillingAccountsSkusPriceRequest>,
   output: __S(
-    312,
-    __c19,
+    328,
+    __c20,
     8,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice>,
   errors: [NotFound, Forbidden],
@@ -760,8 +760,8 @@ export const getSkuGroups: API.OperationMethod<
   GetSkuGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetSkuGroupsRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<GoogleCloudBillingSkugroupsV1betaSkuGroup>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetSkuGroupsRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<GoogleCloudBillingSkugroupsV1betaSkuGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -841,9 +841,9 @@ export const listBillingAccountsSkuGroups: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListBillingAccountsSkuGroupsRequest>,
   output: __S(
-    18,
+    17,
     __c1,
-    2,
+    1,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccountSkuGroupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -863,10 +863,10 @@ export const listBillingAccountsSkuGroupsSkus: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ListBillingAccountsSkuGroupsSkusRequest>,
+  input: __S(48, __c3, 0) as any as S.Schema<ListBillingAccountsSkuGroupsSkusRequest>,
   output: __S(
-    34,
-    __c2,
+    50,
+    __c3,
     2,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse>,
   errors: [NotFound, Forbidden],
@@ -887,10 +887,10 @@ export const listBillingAccountsSkus: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ListBillingAccountsSkusRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListBillingAccountsSkusRequest>,
   output: __S(
-    50,
-    __c3,
+    66,
+    __c4,
     2,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse>,
   errors: [NotFound, Forbidden],
@@ -911,10 +911,10 @@ export const listBillingAccountsSkusPrices: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListBillingAccountsSkusPricesRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<ListBillingAccountsSkusPricesRequest>,
   output: __S(
-    66,
-    __c4,
+    82,
+    __c5,
     2,
   ) as any as S.Schema<GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse>,
   errors: [NotFound, Forbidden],
@@ -935,11 +935,11 @@ export const listSkuGroups: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListSkuGroupsRequest>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListSkuGroupsRequest>,
   output: __S(
-    82,
-    __c5,
-    2,
+    97,
+    __c6,
+    1,
   ) as any as S.Schema<GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -959,10 +959,10 @@ export const listSkuGroupsSkus: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListSkuGroupsSkusRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListSkuGroupsSkusRequest>,
   output: __S(
-    98,
-    __c6,
+    114,
+    __c7,
     2,
   ) as any as S.Schema<GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse>,
   errors: [NotFound, Forbidden],
@@ -983,8 +983,8 @@ export const listSkusPrices: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudBillingPricesV1betaListPricesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListSkusPricesRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<GoogleCloudBillingPricesV1betaListPricesResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListSkusPricesRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<GoogleCloudBillingPricesV1betaListPricesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1000,8 +1000,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1012,7 +1012,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAccountsServicesRequest" });
     case 1:
-      return S.Array(__S(144, __c9, 0));
+      return S.Array(__S(160, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1030,9 +1030,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1042,12 +1042,10 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAccountsSkuGroupsRequest" });
     case 1:
-      return S.Array(__S(176, __c11, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
+          billingAccountSkuGroups: S.optional(__S(32, __c2, 0)),
           nextPageToken: S.optional(S.String),
-          billingAccountSkuGroups: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({
         identifier:
@@ -1058,11 +1056,17 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(192, __c12, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1072,12 +1076,12 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAccountsSkuGroupsSkusRequest" });
     case 1:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          billingAccountSkuGroupSkus: S.optional(__S(49, __c3, 1)),
           nextPageToken: S.optional(S.String),
-          billingAccountSkuGroupSkus: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({
         identifier:
@@ -1085,15 +1089,15 @@ function __c2(j: number): any {
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1103,11 +1107,11 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAccountsSkusRequest" });
     case 1:
-      return S.Array(__S(273, __c17, 1));
+      return S.Array(__S(289, __c18, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          billingAccountSkus: S.optional(__S(49, __c3, 1)),
+          billingAccountSkus: S.optional(__S(65, __c4, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({
@@ -1115,14 +1119,14 @@ function __c3(j: number): any {
       });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1133,25 +1137,25 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAccountsSkusPricesRequest" });
     case 1:
-      return S.Array(__S(312, __c19, 8));
+      return S.Array(__S(328, __c20, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          billingAccountPrices: S.optional(__S(65, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          billingAccountPrices: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1161,24 +1165,22 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListSkuGroupsRequest" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
+          skuGroups: S.optional(__S(32, __c2, 0)),
           nextPageToken: S.optional(S.String),
-          skuGroups: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1192,20 +1194,20 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          skuGroupSkus: S.optional(__S(113, __c7, 1)),
           nextPageToken: S.optional(S.String),
-          skuGroupSkus: S.optional(__S(97, __c6, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          currencyCode: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          currencyCode: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1221,12 +1223,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          prices: S.optional(__S(113, __c7, 1)),
+          prices: S.optional(__S(129, __c8, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingPricesV1betaListPricesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1242,13 +1244,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsServicesRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceId: S.optional(S.String),
           name: S.optional(S.String),
+          serviceId: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({
@@ -1256,7 +1258,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1272,20 +1274,20 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsSkuGroupsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1301,33 +1303,33 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsSkuGroupsSkusRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          globalMetadata: S.optional(__S(240, __c15, 0)),
           type: S.optional(S.String),
-          globalMetadata: S.optional(__S(224, __c14, 0)),
-          regionalMetadata: S.optional(__S(244, __c15, 4)),
-          multiRegionalMetadata: S.optional(__S(246, __c15, 6)),
+          multiRegionalMetadata: S.optional(__S(258, __c16, 2)),
+          regionalMetadata: S.optional(__S(259, __c16, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          productTaxonomy: S.optional(__S(242, __c15, 2)),
+          geoTaxonomy: S.optional(__S(224, __c14, 0)),
+          name: S.optional(S.String),
+          productTaxonomy: S.optional(__S(262, __c16, 6)),
           displayName: S.optional(S.String),
           skuId: S.optional(S.String),
-          geoTaxonomy: S.optional(__S(208, __c13, 0)),
           billingAccountService: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku",
       });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1335,27 +1337,9 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaTaxonomyCategory",
-      });
-    case 1:
-      return S.Array(__S(240, __c15, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          taxonomyCategories: S.optional(__S(241, __c15, 1)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaProductTaxonomy",
-      });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           region: S.optional(S.String),
@@ -1363,27 +1347,45 @@ function __c15(j: number): any {
       ).annotate({
         identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegion",
       });
-    case 4:
+    case 1:
+      return S.Array(__S(256, __c16, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          region: S.optional(__S(243, __c15, 3)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional",
-      });
-    case 5:
-      return S.Array(__S(243, __c15, 3));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          regions: S.optional(__S(245, __c15, 5)),
+          regions: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyMultiRegional",
       });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(__S(256, __c16, 0)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaGeoTaxonomyRegional",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaTaxonomyCategory",
+      });
+    case 5:
+      return S.Array(__S(260, __c16, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          taxonomyCategories: S.optional(__S(261, __c16, 5)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudBillingBillingaccountskugroupskusV1betaProductTaxonomy",
+      });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1399,31 +1401,31 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsSkusRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          globalMetadata: S.optional(__S(224, __c14, 0)),
+          multiRegionalMetadata: S.optional(__S(258, __c16, 2)),
           type: S.optional(S.String),
-          multiRegionalMetadata: S.optional(__S(246, __c15, 6)),
-          regionalMetadata: S.optional(__S(244, __c15, 4)),
+          regionalMetadata: S.optional(__S(259, __c16, 3)),
+          globalMetadata: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountskusV1betaGeoTaxonomy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          skuId: S.optional(S.String),
-          geoTaxonomy: S.optional(__S(272, __c17, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          productTaxonomy: S.optional(__S(242, __c15, 2)),
+          geoTaxonomy: S.optional(__S(288, __c18, 0)),
+          productTaxonomy: S.optional(__S(262, __c16, 6)),
           billingAccountService: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          skuId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1440,42 +1442,42 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetBillingAccountsSkusPriceRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          effectiveDiscountPercent: S.optional(__S(320, __c20, 0)),
-          listPrice: S.optional(__S(321, __c20, 1)),
-          startAmount: S.optional(__S(320, __c20, 0)),
-          contractPrice: S.optional(__S(321, __c20, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaRateTier" });
-    case 1:
-      return S.Array(__S(304, __c19, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           unit: S.optional(S.String),
+          unitQuantity: S.optional(__S(336, __c21, 0)),
           unitDescription: S.optional(S.String),
-          unitQuantity: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaUnitInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          listPrice: S.optional(__S(338, __c21, 2)),
+          contractPrice: S.optional(__S(338, __c21, 2)),
+          effectiveDiscountPercent: S.optional(__S(336, __c21, 0)),
+          startAmount: S.optional(__S(336, __c21, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaRateTier" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tiers: S.optional(__S(305, __c19, 1)),
-          aggregationInfo: S.optional(__S(322, __c20, 2)),
-          unitInfo: S.optional(__S(306, __c19, 2)),
+          unitInfo: S.optional(__S(320, __c20, 0)),
+          aggregationInfo: S.optional(__S(337, __c21, 1)),
+          tiers: S.optional(__S(322, __c20, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaRate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          discountScopeType: S.optional(S.String),
-          discountPercent: S.optional(__S(320, __c20, 0)),
           fixTime: S.optional(S.String),
+          discountScopeType: S.optional(S.String),
           skuGroup: S.optional(S.String),
+          discountPercent: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaFixedDiscount" });
     case 5:
@@ -1487,38 +1489,38 @@ function __c19(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          discountScopeType: S.optional(S.String),
           skuGroup: S.optional(S.String),
-          discountPercent: S.optional(__S(320, __c20, 0)),
+          discountScopeType: S.optional(S.String),
+          discountPercent: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaFloatingDiscount" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          defaultPrice: S.optional(__S(224, __c14, 0)),
-          fixedDiscount: S.optional(__S(308, __c19, 4)),
-          migratedPrice: S.optional(__S(309, __c19, 5)),
-          listPriceAsCeiling: S.optional(__S(224, __c14, 0)),
+          fixedDiscount: S.optional(__S(324, __c20, 4)),
+          migratedPrice: S.optional(__S(325, __c20, 5)),
+          floatingDiscount: S.optional(__S(326, __c20, 6)),
+          defaultPrice: S.optional(__S(240, __c15, 0)),
+          contractedPriceProtection: S.optional(__S(240, __c15, 0)),
           type: S.optional(S.String),
-          mergedPrice: S.optional(__S(224, __c14, 0)),
-          contractedPriceProtection: S.optional(__S(224, __c14, 0)),
-          fixedPrice: S.optional(__S(224, __c14, 0)),
-          floatingDiscount: S.optional(__S(310, __c19, 6)),
+          mergedPrice: S.optional(__S(240, __c15, 0)),
+          listPriceAsCeiling: S.optional(__S(240, __c15, 0)),
+          fixedPrice: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaPriceReason" });
     case 8:
       return S.suspend(() =>
         S.Struct({
+          rate: S.optional(__S(323, __c20, 3)),
           valueType: S.optional(S.String),
-          rate: S.optional(__S(307, __c19, 3)),
           currencyCode: S.optional(S.String),
-          priceReason: S.optional(__S(311, __c19, 7)),
+          priceReason: S.optional(__S(327, __c20, 7)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1529,21 +1531,21 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
-          nanos: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Money" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           interval: S.optional(S.String),
           level: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBillingBillingaccountpricesV1betaAggregationInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          units: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          nanos: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Money" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1557,17 +1559,6 @@ function __c21(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetSkuGroupsRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudBillingSkugroupsV1betaSkuGroup" });
   }
 }
 function __c23(j: number): any {
@@ -1591,21 +1582,21 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          globalMetadata: S.optional(__S(240, __c15, 0)),
+          regionalMetadata: S.optional(__S(259, __c16, 3)),
+          multiRegionalMetadata: S.optional(__S(258, __c16, 2)),
           type: S.optional(S.String),
-          multiRegionalMetadata: S.optional(__S(246, __c15, 6)),
-          regionalMetadata: S.optional(__S(244, __c15, 4)),
-          globalMetadata: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingSkugroupskusV1betaGeoTaxonomy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          geoTaxonomy: S.optional(__S(384, __c24, 0)),
           service: S.optional(S.String),
-          productTaxonomy: S.optional(__S(242, __c15, 2)),
-          skuId: S.optional(S.String),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
+          geoTaxonomy: S.optional(__S(384, __c24, 0)),
+          productTaxonomy: S.optional(__S(262, __c16, 6)),
+          skuId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBillingSkugroupskusV1betaSkuGroupSku" });
   }
@@ -1632,8 +1623,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          listPrice: S.optional(__S(321, __c20, 1)),
-          startAmount: S.optional(__S(320, __c20, 0)),
+          startAmount: S.optional(__S(336, __c21, 0)),
+          listPrice: S.optional(__S(338, __c21, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingPricesV1betaRateTier" });
     case 1:
@@ -1641,25 +1632,25 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unit: S.optional(S.String),
-          unitQuantity: S.optional(__S(320, __c20, 0)),
           unitDescription: S.optional(S.String),
+          unitQuantity: S.optional(__S(336, __c21, 0)),
+          unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBillingPricesV1betaUnitInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           tiers: S.optional(__S(417, __c26, 1)),
+          aggregationInfo: S.optional(__S(337, __c21, 1)),
           unitInfo: S.optional(__S(418, __c26, 2)),
-          aggregationInfo: S.optional(__S(322, __c20, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingPricesV1betaRate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
-          valueType: S.optional(S.String),
           name: S.optional(S.String),
+          valueType: S.optional(S.String),
+          currencyCode: S.optional(S.String),
           rate: S.optional(__S(419, __c26, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudBillingPricesV1betaPrice" });

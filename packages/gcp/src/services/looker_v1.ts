@@ -94,14 +94,16 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-/** Metadata about users for a Looker instance. */
-export interface UserMetadata {
-  /** Optional. The number of additional standard users the instance owner has purchased. */
-  additionalStandardUserCount?: number | undefined;
-  /** Optional. The number of additional developer users the instance owner has purchased. */
-  additionalDeveloperUserCount?: number | undefined;
-  /** Optional. The number of additional viewer users the instance owner has purchased. */
-  additionalViewerUserCount?: number | undefined;
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
 }
 export type MaintenanceWindowDayOfWeekEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -112,48 +114,50 @@ export type MaintenanceWindowDayOfWeekEnum =
   | "FRIDAY"
   | "SATURDAY"
   | "SUNDAY";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-}
 /** Specifies the recurring maintenance window. */
 export interface MaintenanceWindow {
-  /** Required. Day of the week for this MaintenanceWindow (in UTC). */
-  dayOfWeek?: MaintenanceWindowDayOfWeekEnum | (string & {}) | undefined;
   /** Required. Time in UTC when the period starts. Maintenance will be scheduled within 60 minutes. */
   startTime?: TimeOfDay | undefined;
+  /** Required. Day of the week for this MaintenanceWindow (in UTC). */
+  dayOfWeek?: MaintenanceWindowDayOfWeekEnum | (string & {}) | undefined;
 }
 /** Published upcoming future maintenance schedule. */
 export interface MaintenanceSchedule {
-  /** The scheduled end time for the maintenance. */
-  endTime?: string | undefined;
   /** The scheduled start time for the maintenance. */
   startTime?: string | undefined;
+  /** The scheduled end time for the maintenance. */
+  endTime?: string | undefined;
 }
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Looker_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
+export type StringList = Array<string>;
+export type ServiceAttachmentConnectionStatusEnum =
+  | "UNKNOWN"
+  | "ACCEPTED"
+  | "PENDING"
+  | "REJECTED"
+  | "NEEDS_ATTENTION"
+  | "CLOSED";
+/** Service attachment configuration. */
+export interface ServiceAttachment {
+  /** Optional. List of fully qualified domain names that will be used in the private DNS record created for the service attachment. */
+  localFqdns?: StringList | undefined;
+  /** Required. URI of the service attachment to connect to. Format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment} */
+  targetServiceAttachmentUri?: string | undefined;
+  /** Output only. Connection status. */
+  connectionStatus?: ServiceAttachmentConnectionStatusEnum | (string & {}) | undefined;
+  /** Output only. Reason the service attachment creation failed. This value will only be populated if the service attachment encounters an issue during provisioning. */
+  failureReason?: string | undefined;
+  /** Optional. Fully qualified domain name that will be used in the private DNS record created for the service attachment. */
+  localFqdn?: string | undefined;
 }
-/** Specifies the maintenance denial period. */
-export interface DenyMaintenancePeriod {
-  /** Required. Time in UTC when the period starts and ends. */
-  time?: TimeOfDay | undefined;
-  /** Required. Start date of the deny maintenance period. */
-  startDate?: Looker_Date | undefined;
-  /** Required. End date of the deny maintenance period. */
-  endDate?: Looker_Date | undefined;
+export type ServiceAttachmentList = Array<ServiceAttachment>;
+/** Information for Private Service Connect (PSC) setup for a Looker instance. */
+export interface PscConfig {
+  /** Optional. List of VPCs that are allowed ingress into looker. Format: projects/{project}/global/networks/{network} */
+  allowedVpcs?: StringList | undefined;
+  /** Output only. URI of the Looker service attachment. */
+  lookerServiceAttachmentUri?: string | undefined;
+  /** Optional. List of egress service attachment configurations. */
+  serviceAttachments?: ServiceAttachmentList | undefined;
 }
 export type InstanceStateEnum =
   | "STATE_UNSPECIFIED"
@@ -165,6 +169,77 @@ export type InstanceStateEnum =
   | "DELETING"
   | "EXPORTING"
   | "IMPORTING";
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Looker_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+}
+/** Specifies the maintenance denial period. */
+export interface DenyMaintenancePeriod {
+  /** Required. End date of the deny maintenance period. */
+  endDate?: Looker_Date | undefined;
+  /** Required. Start date of the deny maintenance period. */
+  startDate?: Looker_Date | undefined;
+  /** Required. Time in UTC when the period starts and ends. */
+  time?: TimeOfDay | undefined;
+}
+/** Configuration for periodic export. */
+export interface PeriodicExportConfig {
+  /** Required. Cloud Storage bucket URI for periodic export. Format: gs://{bucket_name} */
+  gcsUri?: string | undefined;
+  /** Required. Name of the CMEK key in KMS. Format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key} */
+  kmsKey?: string | undefined;
+  /** Required. Time in UTC to start the periodic export job. */
+  startTime?: TimeOfDay | undefined;
+}
+/** Looker instance Admin settings fields. */
+export interface AdminSettings {
+  /** Optional. Email domain allowlist for the instance. */
+  allowedEmailDomains?: StringList | undefined;
+}
+/** Controlled egress configuration. */
+export interface ControlledEgressConfig {
+  /** Optional. List of fully qualified domain names to be added to the allowlist for outbound traffic. */
+  egressFqdns?: StringList | undefined;
+  /** Optional. Whether marketplace is enabled. */
+  marketplaceEnabled?: boolean | undefined;
+  /** Output only. The list of IP addresses used by Secure Web Proxy for outbound traffic. */
+  webProxyIps?: StringList | undefined;
+}
+export type InstanceSoftDeleteReasonEnum =
+  | "SOFT_DELETE_REASON_UNSPECIFIED"
+  | "BILLING_ACCOUNT_ISSUE"
+  | "TRIAL_EXPIRED"
+  | "CUSTOMER_REQUEST";
+export type InstancePlatformEditionEnum =
+  | "PLATFORM_EDITION_UNSPECIFIED"
+  | "LOOKER_CORE_TRIAL"
+  | "LOOKER_CORE_STANDARD"
+  | "LOOKER_CORE_STANDARD_ANNUAL"
+  | "LOOKER_CORE_ENTERPRISE_ANNUAL"
+  | "LOOKER_CORE_EMBED_ANNUAL"
+  | "LOOKER_CORE_NONPROD_STANDARD_ANNUAL"
+  | "LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL"
+  | "LOOKER_CORE_NONPROD_EMBED_ANNUAL"
+  | "LOOKER_CORE_TRIAL_STANDARD"
+  | "LOOKER_CORE_TRIAL_ENTERPRISE"
+  | "LOOKER_CORE_TRIAL_EMBED";
+/** Auth type for the Looker instance. */
+export interface AuthType {
+  /** Optional. Whether google auth is enabled on the Looker instance. */
+  googleAuthEnabled?: boolean | undefined;
+  /** Optional. Whether Workforce auth is enabled on the Looker instance. */
+  workforceAuthEnabled?: boolean | undefined;
+}
+export type InstanceReleaseChannelEnum =
+  | "RELEASE_CHANNEL_UNSPECIFIED"
+  | "RAPID"
+  | "REGULAR"
+  | "STABLE";
 export type InstanceClassTypeEnum = "CLASS_TYPE_UNSPECIFIED" | "R1" | "P1";
 export type CustomDomainStateEnum =
   | "CUSTOM_DOMAIN_STATE_UNSPECIFIED"
@@ -181,41 +256,15 @@ export interface CustomDomain {
   /** Optional. Domain name. */
   domain?: string | undefined;
 }
-/** Configuration for periodic export. */
-export interface PeriodicExportConfig {
-  /** Required. Time in UTC to start the periodic export job. */
-  startTime?: TimeOfDay | undefined;
-  /** Required. Name of the CMEK key in KMS. Format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key} */
-  kmsKey?: string | undefined;
-  /** Required. Cloud Storage bucket URI for periodic export. Format: gs://{bucket_name} */
-  gcsUri?: string | undefined;
+/** Looker instance OAuth login settings. */
+export interface OAuthConfig {
+  /** Input only. Client ID from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
+  clientId?: string | undefined;
+  /** Input only. Client secret from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Whether to use the shared OAuth client. Instances specifying this field do not need to provide client_id and client_secret. */
+  sharedOauthClientEnabled?: boolean | undefined;
 }
-/** Auth type for the Looker instance. */
-export interface AuthType {
-  /** Optional. Whether google auth is enabled on the Looker instance. */
-  googleAuthEnabled?: boolean | undefined;
-  /** Optional. Whether Workforce auth is enabled on the Looker instance. */
-  workforceAuthEnabled?: boolean | undefined;
-}
-export type StringList = Array<string>;
-/** Looker instance Admin settings fields. */
-export interface AdminSettings {
-  /** Optional. Email domain allowlist for the instance. */
-  allowedEmailDomains?: StringList | undefined;
-}
-export type InstancePlatformEditionEnum =
-  | "PLATFORM_EDITION_UNSPECIFIED"
-  | "LOOKER_CORE_TRIAL"
-  | "LOOKER_CORE_STANDARD"
-  | "LOOKER_CORE_STANDARD_ANNUAL"
-  | "LOOKER_CORE_ENTERPRISE_ANNUAL"
-  | "LOOKER_CORE_EMBED_ANNUAL"
-  | "LOOKER_CORE_NONPROD_STANDARD_ANNUAL"
-  | "LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL"
-  | "LOOKER_CORE_NONPROD_EMBED_ANNUAL"
-  | "LOOKER_CORE_TRIAL_STANDARD"
-  | "LOOKER_CORE_TRIAL_ENTERPRISE"
-  | "LOOKER_CORE_TRIAL_EMBED";
 export type EncryptionConfigKmsKeyStateEnum = "KMS_KEY_STATE_UNSPECIFIED" | "VALID" | "REVOKED";
 /** Encryption configuration (i.e. CMEK). */
 export interface EncryptionConfig {
@@ -226,34 +275,15 @@ export interface EncryptionConfig {
   /** Output only. Full name and version of the CMEK key currently in use to encrypt Looker data. Format: `projects/{project}/locations/{location}/keyRings/{ring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. Empty if CMEK is not configured in this instance. */
   kmsKeyNameVersion?: string | undefined;
 }
-export type InstanceSoftDeleteReasonEnum =
-  | "SOFT_DELETE_REASON_UNSPECIFIED"
-  | "BILLING_ACCOUNT_ISSUE"
-  | "TRIAL_EXPIRED"
-  | "CUSTOMER_REQUEST";
-/** Controlled egress configuration. */
-export interface ControlledEgressConfig {
-  /** Optional. Whether marketplace is enabled. */
-  marketplaceEnabled?: boolean | undefined;
-  /** Output only. The list of IP addresses used by Secure Web Proxy for outbound traffic. */
-  webProxyIps?: StringList | undefined;
-  /** Optional. List of fully qualified domain names to be added to the allowlist for outbound traffic. */
-  egressFqdns?: StringList | undefined;
+/** Metadata about users for a Looker instance. */
+export interface UserMetadata {
+  /** Optional. The number of additional developer users the instance owner has purchased. */
+  additionalDeveloperUserCount?: number | undefined;
+  /** Optional. The number of additional standard users the instance owner has purchased. */
+  additionalStandardUserCount?: number | undefined;
+  /** Optional. The number of additional viewer users the instance owner has purchased. */
+  additionalViewerUserCount?: number | undefined;
 }
-/** Looker instance OAuth login settings. */
-export interface OAuthConfig {
-  /** Optional. Whether to use the shared OAuth client. Instances specifying this field do not need to provide client_id and client_secret. */
-  sharedOauthClientEnabled?: boolean | undefined;
-  /** Input only. Client ID from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
-  clientId?: string | undefined;
-  /** Input only. Client secret from an external OAuth application. This is an input-only field, and thus will not be set in any responses. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type InstanceReleaseChannelEnum =
-  | "RELEASE_CHANNEL_UNSPECIFIED"
-  | "RAPID"
-  | "REGULAR"
-  | "STABLE";
 /** Ingress IP allowlist rule. */
 export interface IngressIpAllowlistRule {
   /** Optional. Description for the IP range. */
@@ -266,131 +296,101 @@ export type IngressIpAllowlistRuleList = Array<IngressIpAllowlistRule>;
 export interface IngressIpAllowlistConfig {
   /** Optional. Whether ingress IP allowlist functionality is enabled on the Looker instance. */
   enabled?: boolean | undefined;
-  /** Optional. List of IP range rules to allow ingress traffic. */
-  allowlistRules?: IngressIpAllowlistRuleList | undefined;
   /** Optional. Whether google service connections are enabled for the instance. */
   googleServicesEnabled?: boolean | undefined;
-}
-export type ServiceAttachmentConnectionStatusEnum =
-  | "UNKNOWN"
-  | "ACCEPTED"
-  | "PENDING"
-  | "REJECTED"
-  | "NEEDS_ATTENTION"
-  | "CLOSED";
-/** Service attachment configuration. */
-export interface ServiceAttachment {
-  /** Optional. List of fully qualified domain names that will be used in the private DNS record created for the service attachment. */
-  localFqdns?: StringList | undefined;
-  /** Required. URI of the service attachment to connect to. Format: projects/{project}/regions/{region}/serviceAttachments/{service_attachment} */
-  targetServiceAttachmentUri?: string | undefined;
-  /** Output only. Reason the service attachment creation failed. This value will only be populated if the service attachment encounters an issue during provisioning. */
-  failureReason?: string | undefined;
-  /** Optional. Fully qualified domain name that will be used in the private DNS record created for the service attachment. */
-  localFqdn?: string | undefined;
-  /** Output only. Connection status. */
-  connectionStatus?: ServiceAttachmentConnectionStatusEnum | (string & {}) | undefined;
-}
-export type ServiceAttachmentList = Array<ServiceAttachment>;
-/** Information for Private Service Connect (PSC) setup for a Looker instance. */
-export interface PscConfig {
-  /** Output only. URI of the Looker service attachment. */
-  lookerServiceAttachmentUri?: string | undefined;
-  /** Optional. List of VPCs that are allowed ingress into looker. Format: projects/{project}/global/networks/{network} */
-  allowedVpcs?: StringList | undefined;
-  /** Optional. List of egress service attachment configurations. */
-  serviceAttachments?: ServiceAttachmentList | undefined;
+  /** Optional. List of IP range rules to allow ingress traffic. */
+  allowlistRules?: IngressIpAllowlistRuleList | undefined;
 }
 /** A Looker instance. */
 export interface Instance {
-  /** Output only. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
-  name?: string | undefined;
-  /** Optional. User metadata. */
-  userMetadata?: UserMetadata | undefined;
-  /** Optional. Whether public IP is enabled on the Looker instance. */
-  publicIpEnabled?: boolean | undefined;
-  /** Output only. The time when the Looker instance was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Whether to use Private Service Connect (PSC) for private IP connectivity. If true, neither `public_ip_enabled` nor `private_ip_enabled` can be true. */
-  pscEnabled?: boolean | undefined;
-  /** Output only. The time when the Looker instance provisioning was first requested. */
-  createTime?: string | undefined;
-  /** Optional. Whether FIPS is enabled on the Looker instance. */
-  fipsEnabled?: boolean | undefined;
   /** Optional. Maintenance window for this instance. */
   maintenanceWindow?: MaintenanceWindow | undefined;
-  /** Output only. Maintenance schedule for this instance. */
-  maintenanceSchedule?: MaintenanceSchedule | undefined;
-  /** Output only. Last computed maintenance denial period for this instance. */
-  lastDenyMaintenancePeriod?: DenyMaintenancePeriod | undefined;
-  /** Output only. The state of the instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Optional. Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request. */
-  reservedRange?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Storage class of the instance. */
-  classType?: InstanceClassTypeEnum | (string & {}) | undefined;
-  /** Output only. Public Ingress IP (IPv4). */
-  ingressPublicIp?: string | undefined;
-  /** Optional. Custom domain configuration for the instance. */
-  customDomain?: CustomDomain | undefined;
-  /** Output only. Looker instance URI which can be used to access the Looker Instance UI. */
-  lookerUri?: string | undefined;
-  /** Optional. Configuration for periodic export. */
-  periodicExportConfig?: PeriodicExportConfig | undefined;
-  /** Optional. Auth type for the Looker instance. */
-  authType?: AuthType | undefined;
-  /** Optional. Looker Instance Admin settings. */
-  adminSettings?: AdminSettings | undefined;
-  /** Optional. Whether Gemini feature is enabled on the Looker instance or not. */
-  geminiEnabled?: boolean | undefined;
-  /** Optional. Platform edition. Marked as OPTIONAL for backward compatibility, though it is required during instance creation. */
-  platformEdition?: InstancePlatformEditionEnum | (string & {}) | undefined;
-  /** Optional. Accelerated security patch enabled for the instance. */
-  acceleratedSecurityPatchEnabled?: boolean | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. The Looker version that the instance is using. */
-  lookerVersion?: string | undefined;
-  /** Optional. Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. */
-  encryptionConfig?: EncryptionConfig | undefined;
-  /** Output only. Private Ingress IP (IPv4). */
-  ingressPrivateIp?: string | undefined;
-  /** Output only. The reason for the instance being in a soft-deleted state. */
-  softDeleteReason?: InstanceSoftDeleteReasonEnum | (string & {}) | undefined;
-  /** Optional. Whether private IP is enabled on the Looker instance. */
-  privateIpEnabled?: boolean | undefined;
-  /** Optional. Maintenance denial period for this instance. */
-  denyMaintenancePeriod?: DenyMaintenancePeriod | undefined;
-  /** Optional. Controlled egress configuration. */
-  controlledEgressConfig?: ControlledEgressConfig | undefined;
-  /** Optional. Looker instance OAuth login settings. */
-  oauthConfig?: OAuthConfig | undefined;
-  /** Optional. Linked Google Cloud Project Number for Looker Studio Pro. */
-  linkedLspProjectNumber?: string | undefined;
-  /** Optional. The selected release channel for the instance. */
-  releaseChannel?: InstanceReleaseChannelEnum | (string & {}) | undefined;
-  /** Optional. Ingress IP allowlist configuration for the Looker instance. */
-  ingressIpAllowlistConfig?: IngressIpAllowlistConfig | undefined;
-  /** Optional. Indicates whether catalog integration is disabled for the Looker instance. */
-  catalogIntegrationOptOut?: boolean | undefined;
-  /** Output only. Public Egress IP (IPv4). */
-  egressPublicIp?: string | undefined;
-  /** Output only. The time when the Looker instance was suspended (soft deleted). */
-  suspendedTime?: string | undefined;
   /** Optional. Network name in the consumer project. Format: `projects/{project}/global/networks/{network}`. Note that the consumer network may be in a different GCP project than the consumer project that is hosting the Looker Instance. */
   consumerNetwork?: string | undefined;
-  /** Optional. Whether controlled egress is enabled on the Looker instance. */
-  controlledEgressEnabled?: boolean | undefined;
+  /** Output only. Maintenance schedule for this instance. */
+  maintenanceSchedule?: MaintenanceSchedule | undefined;
   /** Optional. PSC configuration. Used when `psc_enabled` is true. */
   pscConfig?: PscConfig | undefined;
+  /** Output only. Public Ingress IP (IPv4). */
+  ingressPublicIp?: string | undefined;
+  /** Optional. Whether private IP is enabled on the Looker instance. */
+  privateIpEnabled?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Whether public IP is enabled on the Looker instance. */
+  publicIpEnabled?: boolean | undefined;
+  /** Output only. The state of the instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Output only. The time when the Looker instance provisioning was first requested. */
+  createTime?: string | undefined;
+  /** Output only. Last computed maintenance denial period for this instance. */
+  lastDenyMaintenancePeriod?: DenyMaintenancePeriod | undefined;
+  /** Optional. Configuration for periodic export. */
+  periodicExportConfig?: PeriodicExportConfig | undefined;
+  /** Output only. The time when the Looker instance was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Looker Instance Admin settings. */
+  adminSettings?: AdminSettings | undefined;
+  /** Optional. Whether to use Private Service Connect (PSC) for private IP connectivity. If true, neither `public_ip_enabled` nor `private_ip_enabled` can be true. */
+  pscEnabled?: boolean | undefined;
+  /** Optional. Name of a reserved IP address range within the Instance.consumer_network, to be used for private services access connection. May or may not be specified in a create request. */
+  reservedRange?: string | undefined;
+  /** Optional. Controlled egress configuration. */
+  controlledEgressConfig?: ControlledEgressConfig | undefined;
+  /** Optional. Whether FIPS is enabled on the Looker instance. */
+  fipsEnabled?: boolean | undefined;
+  /** Output only. The reason for the instance being in a soft-deleted state. */
+  softDeleteReason?: InstanceSoftDeleteReasonEnum | (string & {}) | undefined;
+  /** Optional. Platform edition. Marked as OPTIONAL for backward compatibility, though it is required during instance creation. */
+  platformEdition?: InstancePlatformEditionEnum | (string & {}) | undefined;
+  /** Optional. Auth type for the Looker instance. */
+  authType?: AuthType | undefined;
+  /** Output only. Looker instance URI which can be used to access the Looker Instance UI. */
+  lookerUri?: string | undefined;
+  /** Output only. The time when the Looker instance was suspended (soft deleted). */
+  suspendedTime?: string | undefined;
+  /** Output only. The Looker version that the instance is using. */
+  lookerVersion?: string | undefined;
+  /** Optional. Accelerated security patch enabled for the instance. */
+  acceleratedSecurityPatchEnabled?: boolean | undefined;
+  /** Optional. Whether Gemini feature is enabled on the Looker instance or not. */
+  geminiEnabled?: boolean | undefined;
+  /** Output only. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
+  name?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. The selected release channel for the instance. */
+  releaseChannel?: InstanceReleaseChannelEnum | (string & {}) | undefined;
+  /** Optional. Storage class of the instance. */
+  classType?: InstanceClassTypeEnum | (string & {}) | undefined;
+  /** Output only. Private Ingress IP (IPv4). */
+  ingressPrivateIp?: string | undefined;
+  /** Optional. Custom domain configuration for the instance. */
+  customDomain?: CustomDomain | undefined;
+  /** Optional. Looker instance OAuth login settings. */
+  oauthConfig?: OAuthConfig | undefined;
+  /** Optional. Whether controlled egress is enabled on the Looker instance. */
+  controlledEgressEnabled?: boolean | undefined;
+  /** Optional. Encryption configuration (CMEK). Only set if CMEK has been enabled on the instance. */
+  encryptionConfig?: EncryptionConfig | undefined;
+  /** Optional. User metadata. */
+  userMetadata?: UserMetadata | undefined;
+  /** Optional. Ingress IP allowlist configuration for the Looker instance. */
+  ingressIpAllowlistConfig?: IngressIpAllowlistConfig | undefined;
+  /** Optional. Linked Google Cloud Project Number for Looker Studio Pro. */
+  linkedLspProjectNumber?: string | undefined;
+  /** Optional. Indicates whether catalog integration is disabled for the Looker instance. */
+  catalogIntegrationOptOut?: boolean | undefined;
+  /** Optional. Maintenance denial period for this instance. */
+  denyMaintenancePeriod?: DenyMaintenancePeriod | undefined;
+  /** Output only. Public Egress IP (IPv4). */
+  egressPublicIp?: string | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
-  /** Required. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Required. The unique instance identifier. Must contain only lowercase letters, numbers, or hyphens, with the first character a letter and the last a letter or a number. 63 characters maximum. */
   instanceId?: string | undefined;
+  /** Required. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -411,10 +411,10 @@ export interface Operation {
   done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type InstanceBackupStateEnum =
   | "STATE_UNSPECIFIED"
@@ -424,12 +424,12 @@ export type InstanceBackupStateEnum =
   | "FAILED";
 /** The details of a backup resource. */
 export interface InstanceBackup {
-  /** Output only. The time when the backup will be deleted. */
-  expireTime?: string | undefined;
-  /** Immutable. The relative resource name of the backup, in the following form: `projects/{project_number}/locations/{location_id}/instances/{instance_id}/backups/{backup}` */
-  name?: string | undefined;
   /** Output only. The time when the backup was started. */
   createTime?: string | undefined;
+  /** Immutable. The relative resource name of the backup, in the following form: `projects/{project_number}/locations/{location_id}/instances/{instance_id}/backups/{backup}` */
+  name?: string | undefined;
+  /** Output only. The time when the backup will be deleted. */
+  expireTime?: string | undefined;
   /** Output only. The current state of the backup. */
   state?: InstanceBackupStateEnum | (string & {}) | undefined;
   /** Output only. Current status of the CMEK encryption */
@@ -440,10 +440,10 @@ export interface CreateProjectsLocationsInstancesBackupsRequest extends Instance
   parent: string;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
-  /** Whether to force cascading delete. */
-  force?: boolean | undefined;
   /** Required. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
   name: string;
+  /** Whether to force cascading delete. */
+  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsInstancesBackupsRequest {
   /** Required. Format: projects/{project}/locations/{location}/instances/{instance}/backups/{backup} */
@@ -460,10 +460,10 @@ export interface ExportEncryptionConfig {
 }
 /** Request options for exporting data of an Instance. */
 export interface ExportInstanceRequest {
-  /** The path to the folder in Google Cloud Storage where the export will be stored. The URI is in the form `gs://bucketName/folderName`. */
-  gcsUri?: string | undefined;
   /** Required. Encryption configuration (CMEK). For CMEK enabled instances it should be same as looker CMEK. */
   encryptionConfig?: ExportEncryptionConfig | undefined;
+  /** The path to the folder in Google Cloud Storage where the export will be stored. The URI is in the form `gs://bucketName/folderName`. */
+  gcsUri?: string | undefined;
 }
 export interface ExportProjectsLocationsInstancesRequest extends ExportInstanceRequest {
   /** Required. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
@@ -476,16 +476,16 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Required. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
@@ -509,16 +509,16 @@ export interface ImportProjectsLocationsInstancesRequest extends ImportInstanceR
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -529,72 +529,72 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** A page token received from a previous ListInstancesRequest. */
-  pageToken?: string | undefined;
   /** The maximum number of instances to return. If unspecified at most 256 will be returned. The maximum possible value is 2048. */
   pageSize?: number | undefined;
-  /** Required. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. Whether to include deleted instances in the response. */
   showDeleted?: boolean | undefined;
+  /** A page token received from a previous ListInstancesRequest. */
+  pageToken?: string | undefined;
+  /** Required. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type InstanceList = Array<Instance>;
 /** Response from ListInstances. */
 export interface ListInstancesResponse {
+  /** If provided, a page token that can look up the next `pageSize` results. If empty, the results list is exhausted. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of instances matching the request filters, up to the requested `pageSize`. */
   instances?: InstanceList | undefined;
-  /** If provided, a page token that can look up the next `pageSize` results. If empty, the results list is exhausted. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsInstancesBackupsRequest {
-  /** Required. Format: projects/{project}/locations/{location}/instances/{instance}. */
-  parent: string;
   /** Sort results. Default order is "create_time desc". Other supported fields are "state" and "expire_time". https://google.aip.dev/132#ordering */
   orderBy?: string | undefined;
   /** A page token received from a previous ListInstances request. */
   pageToken?: string | undefined;
+  /** Required. Format: projects/{project}/locations/{location}/instances/{instance}. */
+  parent: string;
   /** The maximum number of instances to return. */
   pageSize?: number | undefined;
 }
 export type InstanceBackupList = Array<InstanceBackup>;
 /** Response from listing Looker instance backups. */
 export interface ListInstanceBackupsResponse {
-  /** The list of instances matching the request filters, up to the requested `page_size`. */
-  instanceBackups?: InstanceBackupList | undefined;
-  /** If provided, a page token that can look up the next `page_size` results. If empty, the results list is exhausted. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** If provided, a page token that can look up the next `page_size` results. If empty, the results list is exhausted. */
+  nextPageToken?: string | undefined;
+  /** The list of instances matching the request filters, up to the requested `page_size`. */
+  instanceBackups?: InstanceBackupList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
-  /** Output only. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
-  name: string;
   /** Required. Field mask used to specify the fields to be overwritten in the Instance resource by the update. The fields specified in the mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. */
   updateMask?: string | undefined;
+  /** Output only. Format: `projects/{project}/locations/{location}/instances/{instance}`. */
+  name: string;
 }
 /** Request options for restarting an instance. */
 export type RestartInstanceRequest = CancelOperationRequest;
@@ -1060,8 +1060,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gcsUri: S.optional(S.String),
           encryptionConfig: S.optional(__S(0, __c0, 0)),
+          gcsUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportInstanceRequest" });
     case 2:
@@ -1100,11 +1100,11 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
           metadata: S.optional(__S(672, __c21, 0)),
           labels: S.optional(__S(64, __c2, 0)),
-          locationId: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1175,11 +1175,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(576, __c18, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(576, __c18, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1204,10 +1204,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1221,9 +1221,9 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(576, __c18, 0)),
           instances: S.optional(__S(257, __c8, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -1233,9 +1233,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1250,9 +1250,9 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instanceBackups: S.optional(__S(289, __c9, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(576, __c18, 0)),
+          nextPageToken: S.optional(S.String),
+          instanceBackups: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "ListInstanceBackupsResponse" });
   }
@@ -1262,11 +1262,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1280,9 +1280,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          operations: S.optional(__S(321, __c10, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(576, __c18, 0)),
-          operations: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1294,8 +1294,8 @@ function __c11(j: number): any {
         S.Extend(
           __S(626, __c19, 18),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://looker.googleapis.com/" }),
@@ -1392,8 +1392,8 @@ function __c17(j: number): any {
         S.Extend(
           __S(626, __c19, 18),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             instanceId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1416,72 +1416,70 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalStandardUserCount: S.optional(S.Number),
-          additionalDeveloperUserCount: S.optional(S.Number),
-          additionalViewerUserCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UserMetadata" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          minutes: S.optional(S.Number),
           seconds: S.optional(S.Number),
           hours: S.optional(S.Number),
           nanos: S.optional(S.Number),
+          minutes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(608, __c19, 0)),
+          dayOfWeek: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dayOfWeek: S.optional(S.String),
-          startTime: S.optional(__S(609, __c19, 1)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceWindow" });
+      ).annotate({ identifier: "MaintenanceSchedule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
+          localFqdns: S.optional(__S(576, __c18, 0)),
+          targetServiceAttachmentUri: S.optional(S.String),
+          connectionStatus: S.optional(S.String),
+          failureReason: S.optional(S.String),
+          localFqdn: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaintenanceSchedule" });
+      ).annotate({ identifier: "ServiceAttachment" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          year: S.optional(S.Number),
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Looker_Date" });
+      return S.Array(__S(611, __c19, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          time: S.optional(__S(609, __c19, 1)),
-          startDate: S.optional(__S(612, __c19, 4)),
-          endDate: S.optional(__S(612, __c19, 4)),
+          allowedVpcs: S.optional(__S(576, __c18, 0)),
+          lookerServiceAttachmentUri: S.optional(S.String),
+          serviceAttachments: S.optional(__S(612, __c19, 4)),
         }),
-      ).annotate({ identifier: "DenyMaintenancePeriod" });
+      ).annotate({ identifier: "PscConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          domain: S.optional(S.String),
+          day: S.optional(S.Number),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CustomDomain" });
+      ).annotate({ identifier: "Looker_Date" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(__S(609, __c19, 1)),
-          kmsKey: S.optional(S.String),
-          gcsUri: S.optional(S.String),
+          endDate: S.optional(__S(614, __c19, 6)),
+          startDate: S.optional(__S(614, __c19, 6)),
+          time: S.optional(__S(608, __c19, 0)),
         }),
-      ).annotate({ identifier: "PeriodicExportConfig" });
+      ).annotate({ identifier: "DenyMaintenancePeriod" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          googleAuthEnabled: S.optional(S.Boolean),
-          workforceAuthEnabled: S.optional(S.Boolean),
+          gcsUri: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          startTime: S.optional(__S(608, __c19, 0)),
         }),
-      ).annotate({ identifier: "AuthType" });
+      ).annotate({ identifier: "PeriodicExportConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1491,100 +1489,102 @@ function __c19(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          egressFqdns: S.optional(__S(576, __c18, 0)),
           marketplaceEnabled: S.optional(S.Boolean),
           webProxyIps: S.optional(__S(576, __c18, 0)),
-          egressFqdns: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "ControlledEgressConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          sharedOauthClientEnabled: S.optional(S.Boolean),
+          googleAuthEnabled: S.optional(S.Boolean),
+          workforceAuthEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AuthType" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          domain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomDomain" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           clientId: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sharedOauthClientEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OAuthConfig" });
-    case 12:
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          additionalDeveloperUserCount: S.optional(S.Number),
+          additionalStandardUserCount: S.optional(S.Number),
+          additionalViewerUserCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserMetadata" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           ipRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngressIpAllowlistRule" });
-    case 13:
-      return S.Array(__S(620, __c19, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          allowlistRules: S.optional(__S(621, __c19, 13)),
-          googleServicesEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "IngressIpAllowlistConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          localFqdns: S.optional(__S(576, __c18, 0)),
-          targetServiceAttachmentUri: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          localFqdn: S.optional(S.String),
-          connectionStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAttachment" });
     case 16:
       return S.Array(__S(623, __c19, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          lookerServiceAttachmentUri: S.optional(S.String),
-          allowedVpcs: S.optional(__S(576, __c18, 0)),
-          serviceAttachments: S.optional(__S(624, __c19, 16)),
+          enabled: S.optional(S.Boolean),
+          googleServicesEnabled: S.optional(S.Boolean),
+          allowlistRules: S.optional(__S(624, __c19, 16)),
         }),
-      ).annotate({ identifier: "PscConfig" });
+      ).annotate({ identifier: "IngressIpAllowlistConfig" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          userMetadata: S.optional(__S(608, __c19, 0)),
-          publicIpEnabled: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          pscEnabled: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          fipsEnabled: S.optional(S.Boolean),
-          maintenanceWindow: S.optional(__S(610, __c19, 2)),
-          maintenanceSchedule: S.optional(__S(611, __c19, 3)),
-          lastDenyMaintenancePeriod: S.optional(__S(613, __c19, 5)),
-          state: S.optional(S.String),
-          reservedRange: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          classType: S.optional(S.String),
-          ingressPublicIp: S.optional(S.String),
-          customDomain: S.optional(__S(614, __c19, 6)),
-          lookerUri: S.optional(S.String),
-          periodicExportConfig: S.optional(__S(615, __c19, 7)),
-          authType: S.optional(__S(616, __c19, 8)),
-          adminSettings: S.optional(__S(617, __c19, 9)),
-          geminiEnabled: S.optional(S.Boolean),
-          platformEdition: S.optional(S.String),
-          acceleratedSecurityPatchEnabled: S.optional(S.Boolean),
-          satisfiesPzi: S.optional(S.Boolean),
-          lookerVersion: S.optional(S.String),
-          encryptionConfig: S.optional(__S(640, __c20, 0)),
-          ingressPrivateIp: S.optional(S.String),
-          softDeleteReason: S.optional(S.String),
-          privateIpEnabled: S.optional(S.Boolean),
-          denyMaintenancePeriod: S.optional(__S(613, __c19, 5)),
-          controlledEgressConfig: S.optional(__S(618, __c19, 10)),
-          oauthConfig: S.optional(__S(619, __c19, 11)),
-          linkedLspProjectNumber: S.optional(S.String),
-          releaseChannel: S.optional(S.String),
-          ingressIpAllowlistConfig: S.optional(__S(622, __c19, 14)),
-          catalogIntegrationOptOut: S.optional(S.Boolean),
-          egressPublicIp: S.optional(S.String),
-          suspendedTime: S.optional(S.String),
+          maintenanceWindow: S.optional(__S(609, __c19, 1)),
           consumerNetwork: S.optional(S.String),
+          maintenanceSchedule: S.optional(__S(610, __c19, 2)),
+          pscConfig: S.optional(__S(613, __c19, 5)),
+          ingressPublicIp: S.optional(S.String),
+          privateIpEnabled: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
+          publicIpEnabled: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          lastDenyMaintenancePeriod: S.optional(__S(615, __c19, 7)),
+          periodicExportConfig: S.optional(__S(616, __c19, 8)),
+          updateTime: S.optional(S.String),
+          adminSettings: S.optional(__S(617, __c19, 9)),
+          pscEnabled: S.optional(S.Boolean),
+          reservedRange: S.optional(S.String),
+          controlledEgressConfig: S.optional(__S(618, __c19, 10)),
+          fipsEnabled: S.optional(S.Boolean),
+          softDeleteReason: S.optional(S.String),
+          platformEdition: S.optional(S.String),
+          authType: S.optional(__S(619, __c19, 11)),
+          lookerUri: S.optional(S.String),
+          suspendedTime: S.optional(S.String),
+          lookerVersion: S.optional(S.String),
+          acceleratedSecurityPatchEnabled: S.optional(S.Boolean),
+          geminiEnabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          releaseChannel: S.optional(S.String),
+          classType: S.optional(S.String),
+          ingressPrivateIp: S.optional(S.String),
+          customDomain: S.optional(__S(620, __c19, 12)),
+          oauthConfig: S.optional(__S(621, __c19, 13)),
           controlledEgressEnabled: S.optional(S.Boolean),
-          pscConfig: S.optional(__S(625, __c19, 17)),
+          encryptionConfig: S.optional(__S(640, __c20, 0)),
+          userMetadata: S.optional(__S(622, __c19, 14)),
+          ingressIpAllowlistConfig: S.optional(__S(625, __c19, 17)),
+          linkedLspProjectNumber: S.optional(S.String),
+          catalogIntegrationOptOut: S.optional(S.Boolean),
+          denyMaintenancePeriod: S.optional(__S(615, __c19, 7)),
+          egressPublicIp: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -1625,8 +1625,8 @@ function __c22(j: number): any {
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
           response: S.optional(__S(672, __c21, 0)),
-          error: S.optional(__S(705, __c22, 1)),
           metadata: S.optional(__S(672, __c21, 0)),
+          error: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1655,9 +1655,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          expireTime: S.optional(S.String),
           state: S.optional(S.String),
           encryptionConfig: S.optional(__S(640, __c20, 0)),
         }),
@@ -1669,8 +1669,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

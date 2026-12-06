@@ -84,149 +84,6 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export type CreativeCustomEventTargetTypeEnum =
-  | "TARGET_BLANK"
-  | "TARGET_TOP"
-  | "TARGET_SELF"
-  | "TARGET_PARENT"
-  | "TARGET_POPUP";
-export type PopupWindowPropertiesPositionTypeEnum = "CENTER" | "COORDINATES";
-/** Represents the dimensions of ads, placements, creatives, or creative assets. */
-export interface Size {
-  /** IAB standard size. This is a read-only, auto-generated field. */
-  iab?: boolean | undefined;
-  /** ID of this size. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
-  kind?: string | undefined;
-  /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
-  width?: number | undefined;
-  /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
-  height?: number | undefined;
-}
-/** Offset Position. */
-export interface OffsetPosition {
-  /** Offset distance from left side of an asset or a window. */
-  left?: number | undefined;
-  /** Offset distance from top side of an asset or a window. */
-  top?: number | undefined;
-}
-/** Popup Window Properties. */
-export interface PopupWindowProperties {
-  /** Whether to display the browser tool bar. */
-  showToolBar?: boolean | undefined;
-  /** Popup window position either centered or at specific coordinate. */
-  positionType?: PopupWindowPropertiesPositionTypeEnum | (string & {}) | undefined;
-  /** Popup dimension for a creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID */
-  dimension?: Size | undefined;
-  /** Whether to display the browser menu bar. */
-  showMenuBar?: boolean | undefined;
-  /** Title of popup window. */
-  title?: string | undefined;
-  /** Upper-left corner coordinates of the popup window. Applicable if positionType is COORDINATES. */
-  offset?: OffsetPosition | undefined;
-  /** Whether to display the browser address bar. */
-  showAddressBar?: boolean | undefined;
-  /** Whether to display the browser scroll bar. */
-  showScrollBar?: boolean | undefined;
-  /** Whether to display the browser status bar. */
-  showStatusBar?: boolean | undefined;
-}
-export type CreativeCustomEventArtworkTypeEnum =
-  | "ARTWORK_TYPE_FLASH"
-  | "ARTWORK_TYPE_HTML5"
-  | "ARTWORK_TYPE_MIXED"
-  | "ARTWORK_TYPE_IMAGE";
-export type CreativeCustomEventAdvertiserCustomEventTypeEnum =
-  | "ADVERTISER_EVENT_TIMER"
-  | "ADVERTISER_EVENT_EXIT"
-  | "ADVERTISER_EVENT_COUNTER";
-/** Click-through URL */
-export interface CreativeClickThroughUrl {
-  /** Custom click-through URL. Applicable if the landingPageId field is left unset. */
-  customClickThroughUrl?: string | undefined;
-  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If landingPageId is specified then that landing page's URL is assigned to this field. - Otherwise, the customClickThroughUrl is assigned to this field. */
-  computedClickThroughUrl?: string | undefined;
-  /** ID of the landing page for the click-through URL. */
-  landingPageId?: string | undefined;
-}
-/** Creative Custom Event. */
-export interface CreativeCustomEvent {
-  /** Target type used by the event. */
-  targetType?: CreativeCustomEventTargetTypeEnum | (string & {}) | undefined;
-  /** ID of this event. This is a required field and should not be modified after insertion. */
-  id?: string | undefined;
-  /** Properties for rich media popup windows. This field is used only for exit events. */
-  popupWindowProperties?: PopupWindowProperties | undefined;
-  /** Artwork type used by the creative.This is a read-only field. */
-  artworkType?: CreativeCustomEventArtworkTypeEnum | (string & {}) | undefined;
-  /** Artwork label column, used to link events in Campaign Manager back to events in Studio. This is a required field and should not be modified after insertion. */
-  artworkLabel?: string | undefined;
-  /** Video reporting ID, used to differentiate multiple videos in a single creative. This is a read-only field. */
-  videoReportingId?: string | undefined;
-  /** User-entered name for the event. */
-  advertiserCustomEventName?: string | undefined;
-  /** Type of the event. This is a read-only field. */
-  advertiserCustomEventType?:
-    | CreativeCustomEventAdvertiserCustomEventTypeEnum
-    | (string & {})
-    | undefined;
-  /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
-  advertiserCustomEventId?: string | undefined;
-  /** Exit click-through URL for the event. This field is used only for exit events. */
-  exitClickThroughUrl?: CreativeClickThroughUrl | undefined;
-}
-export type CreativeCustomEventList = Array<CreativeCustomEvent>;
-export type CreativeAssetMetadataWarnedValidationRulesItemEnum =
-  | "CLICK_TAG_NON_TOP_LEVEL"
-  | "CLICK_TAG_MISSING"
-  | "CLICK_TAG_MORE_THAN_ONE"
-  | "CLICK_TAG_INVALID"
-  | "ORPHANED_ASSET"
-  | "PRIMARY_HTML_MISSING"
-  | "EXTERNAL_FILE_REFERENCED"
-  | "MRAID_REFERENCED"
-  | "ADMOB_REFERENCED"
-  | "FILE_TYPE_INVALID"
-  | "ZIP_INVALID"
-  | "LINKED_FILE_NOT_FOUND"
-  | "MAX_FLASH_VERSION_11"
-  | "NOT_SSL_COMPLIANT"
-  | "FILE_DETAIL_EMPTY"
-  | "ASSET_INVALID"
-  | "GWD_PROPERTIES_INVALID"
-  | "ENABLER_UNSUPPORTED_METHOD_DCM"
-  | "ASSET_FORMAT_UNSUPPORTED_DCM"
-  | "COMPONENT_UNSUPPORTED_DCM"
-  | "HTML5_FEATURE_UNSUPPORTED"
-  | "CLICK_TAG_IN_GWD"
-  | "CLICK_TAG_HARD_CODED"
-  | "SVG_INVALID"
-  | "CLICK_TAG_IN_RICH_MEDIA"
-  | "MISSING_ENABLER_REFERENCE";
-export type CreativeAssetMetadataWarnedValidationRulesItemEnumList = Array<
-  CreativeAssetMetadataWarnedValidationRulesItemEnum | (string & {})
->;
-export type DimensionValueMatchTypeEnum =
-  | "EXACT"
-  | "BEGINS_WITH"
-  | "CONTAINS"
-  | "WILDCARD_EXPRESSION";
-/** Represents a DimensionValue resource. */
-export interface DimensionValue {
-  /** The eTag of this response for caching purposes. */
-  etag?: string | undefined;
-  /** The name of the dimension. */
-  dimensionName?: string | undefined;
-  /** The value of the dimension. */
-  value?: string | undefined;
-  /** The kind of resource this is, in this case dfareporting#dimensionValue. */
-  kind?: string | undefined;
-  /** The ID associated with the value if available. */
-  id?: string | undefined;
-  /** Determines how the 'value' field is matched when filtering. If not specified, defaults to EXACT. If set to WILDCARD_EXPRESSION, '*' is allowed as a placeholder for variable length character sequences, and it can be escaped with a backslash. Note, only paid search dimensions ('dfa:paidSearch*') allow a matchType other than EXACT. */
-  matchType?: DimensionValueMatchTypeEnum | (string & {}) | undefined;
-}
 export type CreativeAssetMetadataDetectedFeaturesItemEnum =
   | "CSS_FONT_FACE"
   | "CSS_BACKGROUND_SIZE"
@@ -297,6 +154,129 @@ export type CreativeAssetMetadataDetectedFeaturesItemEnum =
 export type CreativeAssetMetadataDetectedFeaturesItemEnumList = Array<
   CreativeAssetMetadataDetectedFeaturesItemEnum | (string & {})
 >;
+export type CreativeAssetMetadataWarnedValidationRulesItemEnum =
+  | "CLICK_TAG_NON_TOP_LEVEL"
+  | "CLICK_TAG_MISSING"
+  | "CLICK_TAG_MORE_THAN_ONE"
+  | "CLICK_TAG_INVALID"
+  | "ORPHANED_ASSET"
+  | "PRIMARY_HTML_MISSING"
+  | "EXTERNAL_FILE_REFERENCED"
+  | "MRAID_REFERENCED"
+  | "ADMOB_REFERENCED"
+  | "FILE_TYPE_INVALID"
+  | "ZIP_INVALID"
+  | "LINKED_FILE_NOT_FOUND"
+  | "MAX_FLASH_VERSION_11"
+  | "NOT_SSL_COMPLIANT"
+  | "FILE_DETAIL_EMPTY"
+  | "ASSET_INVALID"
+  | "GWD_PROPERTIES_INVALID"
+  | "ENABLER_UNSUPPORTED_METHOD_DCM"
+  | "ASSET_FORMAT_UNSUPPORTED_DCM"
+  | "COMPONENT_UNSUPPORTED_DCM"
+  | "HTML5_FEATURE_UNSUPPORTED"
+  | "CLICK_TAG_IN_GWD"
+  | "CLICK_TAG_HARD_CODED"
+  | "SVG_INVALID"
+  | "CLICK_TAG_IN_RICH_MEDIA"
+  | "MISSING_ENABLER_REFERENCE";
+export type CreativeAssetMetadataWarnedValidationRulesItemEnumList = Array<
+  CreativeAssetMetadataWarnedValidationRulesItemEnum | (string & {})
+>;
+/** Offset Position. */
+export interface OffsetPosition {
+  /** Offset distance from left side of an asset or a window. */
+  left?: number | undefined;
+  /** Offset distance from top side of an asset or a window. */
+  top?: number | undefined;
+}
+export type PopupWindowPropertiesPositionTypeEnum = "CENTER" | "COORDINATES";
+/** Represents the dimensions of ads, placements, creatives, or creative assets. */
+export interface Size {
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
+  kind?: string | undefined;
+  /** IAB standard size. This is a read-only, auto-generated field. */
+  iab?: boolean | undefined;
+  /** ID of this size. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
+  height?: number | undefined;
+  /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
+  width?: number | undefined;
+}
+/** Popup Window Properties. */
+export interface PopupWindowProperties {
+  /** Whether to display the browser status bar. */
+  showStatusBar?: boolean | undefined;
+  /** Title of popup window. */
+  title?: string | undefined;
+  /** Whether to display the browser tool bar. */
+  showToolBar?: boolean | undefined;
+  /** Upper-left corner coordinates of the popup window. Applicable if positionType is COORDINATES. */
+  offset?: OffsetPosition | undefined;
+  /** Popup window position either centered or at specific coordinate. */
+  positionType?: PopupWindowPropertiesPositionTypeEnum | (string & {}) | undefined;
+  /** Popup dimension for a creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID */
+  dimension?: Size | undefined;
+  /** Whether to display the browser scroll bar. */
+  showScrollBar?: boolean | undefined;
+  /** Whether to display the browser address bar. */
+  showAddressBar?: boolean | undefined;
+  /** Whether to display the browser menu bar. */
+  showMenuBar?: boolean | undefined;
+}
+export type CreativeCustomEventArtworkTypeEnum =
+  | "ARTWORK_TYPE_FLASH"
+  | "ARTWORK_TYPE_HTML5"
+  | "ARTWORK_TYPE_MIXED"
+  | "ARTWORK_TYPE_IMAGE";
+/** Click-through URL */
+export interface CreativeClickThroughUrl {
+  /** Custom click-through URL. Applicable if the landingPageId field is left unset. */
+  customClickThroughUrl?: string | undefined;
+  /** ID of the landing page for the click-through URL. */
+  landingPageId?: string | undefined;
+  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If landingPageId is specified then that landing page's URL is assigned to this field. - Otherwise, the customClickThroughUrl is assigned to this field. */
+  computedClickThroughUrl?: string | undefined;
+}
+export type CreativeCustomEventTargetTypeEnum =
+  | "TARGET_BLANK"
+  | "TARGET_TOP"
+  | "TARGET_SELF"
+  | "TARGET_PARENT"
+  | "TARGET_POPUP";
+export type CreativeCustomEventAdvertiserCustomEventTypeEnum =
+  | "ADVERTISER_EVENT_TIMER"
+  | "ADVERTISER_EVENT_EXIT"
+  | "ADVERTISER_EVENT_COUNTER";
+/** Creative Custom Event. */
+export interface CreativeCustomEvent {
+  /** Properties for rich media popup windows. This field is used only for exit events. */
+  popupWindowProperties?: PopupWindowProperties | undefined;
+  /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
+  advertiserCustomEventId?: string | undefined;
+  /** Video reporting ID, used to differentiate multiple videos in a single creative. This is a read-only field. */
+  videoReportingId?: string | undefined;
+  /** Artwork type used by the creative.This is a read-only field. */
+  artworkType?: CreativeCustomEventArtworkTypeEnum | (string & {}) | undefined;
+  /** Exit click-through URL for the event. This field is used only for exit events. */
+  exitClickThroughUrl?: CreativeClickThroughUrl | undefined;
+  /** Target type used by the event. */
+  targetType?: CreativeCustomEventTargetTypeEnum | (string & {}) | undefined;
+  /** Artwork label column, used to link events in Campaign Manager back to events in Studio. This is a required field and should not be modified after insertion. */
+  artworkLabel?: string | undefined;
+  /** Type of the event. This is a read-only field. */
+  advertiserCustomEventType?:
+    | CreativeCustomEventAdvertiserCustomEventTypeEnum
+    | (string & {})
+    | undefined;
+  /** User-entered name for the event. */
+  advertiserCustomEventName?: string | undefined;
+  /** ID of this event. This is a required field and should not be modified after insertion. */
+  id?: string | undefined;
+}
+export type CreativeCustomEventList = Array<CreativeCustomEvent>;
 /** Creative Click Tag. */
 export interface ClickTag {
   /** Advertiser event name associated with the click tag. This field is used by DISPLAY_IMAGE_GALLERY and HTML5_BANNER creatives. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
@@ -307,6 +287,26 @@ export interface ClickTag {
   clickThroughUrl?: CreativeClickThroughUrl | undefined;
 }
 export type ClickTagList = Array<ClickTag>;
+export type DimensionValueMatchTypeEnum =
+  | "EXACT"
+  | "BEGINS_WITH"
+  | "CONTAINS"
+  | "WILDCARD_EXPRESSION";
+/** Represents a DimensionValue resource. */
+export interface DimensionValue {
+  /** The ID associated with the value if available. */
+  id?: string | undefined;
+  /** The value of the dimension. */
+  value?: string | undefined;
+  /** The name of the dimension. */
+  dimensionName?: string | undefined;
+  /** Determines how the 'value' field is matched when filtering. If not specified, defaults to EXACT. If set to WILDCARD_EXPRESSION, '*' is allowed as a placeholder for variable length character sequences, and it can be escaped with a backslash. Note, only paid search dimensions ('dfa:paidSearch*') allow a matchType other than EXACT. */
+  matchType?: DimensionValueMatchTypeEnum | (string & {}) | undefined;
+  /** The kind of resource this is, in this case dfareporting#dimensionValue. */
+  kind?: string | undefined;
+  /** The eTag of this response for caching purposes. */
+  etag?: string | undefined;
+}
 export type CreativeAssetIdTypeEnum = "IMAGE" | "FLASH" | "VIDEO" | "HTML" | "HTML_IMAGE" | "AUDIO";
 /** Creative Asset ID. */
 export interface CreativeAssetId {
@@ -317,28 +317,28 @@ export interface CreativeAssetId {
 }
 /** CreativeAssets contains properties of a creative asset file which will be uploaded or has already been uploaded. Refer to the creative sample code for how to upload assets and insert a creative. */
 export interface CreativeAssetMetadata {
-  /** List of counter events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
-  counterCustomEvents?: CreativeCustomEventList | undefined;
-  /** Rules validated during code generation that generated a warning. This is a read-only, auto-generated field. Possible values are: - "ADMOB_REFERENCED" - "ASSET_FORMAT_UNSUPPORTED_DCM" - "ASSET_INVALID" - "CLICK_TAG_HARD_CODED" - "CLICK_TAG_INVALID" - "CLICK_TAG_IN_GWD" - "CLICK_TAG_MISSING" - "CLICK_TAG_MORE_THAN_ONE" - "CLICK_TAG_NON_TOP_LEVEL" - "COMPONENT_UNSUPPORTED_DCM" - "ENABLER_UNSUPPORTED_METHOD_DCM" - "EXTERNAL_FILE_REFERENCED" - "FILE_DETAIL_EMPTY" - "FILE_TYPE_INVALID" - "GWD_PROPERTIES_INVALID" - "HTML5_FEATURE_UNSUPPORTED" - "LINKED_FILE_NOT_FOUND" - "MAX_FLASH_VERSION_11" - "MRAID_REFERENCED" - "NOT_SSL_COMPLIANT" - "ORPHANED_ASSET" - "PRIMARY_HTML_MISSING" - "SVG_INVALID" - "ZIP_INVALID" */
-  warnedValidationRules?: CreativeAssetMetadataWarnedValidationRulesItemEnumList | undefined;
-  /** Dimension value for the numeric ID of the asset. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** List of exit events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
-  exitCustomEvents?: CreativeCustomEventList | undefined;
-  /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. */
-  detectedFeatures?: CreativeAssetMetadataDetectedFeaturesItemEnumList | undefined;
-  /** List of detected click tags for assets. This is a read-only, auto-generated field. This field is empty for a rich media asset. */
-  clickTags?: ClickTagList | undefined;
   /** True if the uploaded asset is a rich media asset. This is a read-only, auto-generated field. */
   richMedia?: boolean | undefined;
+  /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. */
+  detectedFeatures?: CreativeAssetMetadataDetectedFeaturesItemEnumList | undefined;
   /** Numeric ID of the asset. This is a read-only, auto-generated field. */
   id?: string | undefined;
-  /** ID of the creative asset. This is a required field. */
-  assetIdentifier?: CreativeAssetId | undefined;
-  /** List of timer events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
-  timerCustomEvents?: CreativeCustomEventList | undefined;
+  /** Rules validated during code generation that generated a warning. This is a read-only, auto-generated field. Possible values are: - "ADMOB_REFERENCED" - "ASSET_FORMAT_UNSUPPORTED_DCM" - "ASSET_INVALID" - "CLICK_TAG_HARD_CODED" - "CLICK_TAG_INVALID" - "CLICK_TAG_IN_GWD" - "CLICK_TAG_MISSING" - "CLICK_TAG_MORE_THAN_ONE" - "CLICK_TAG_NON_TOP_LEVEL" - "COMPONENT_UNSUPPORTED_DCM" - "ENABLER_UNSUPPORTED_METHOD_DCM" - "EXTERNAL_FILE_REFERENCED" - "FILE_DETAIL_EMPTY" - "FILE_TYPE_INVALID" - "GWD_PROPERTIES_INVALID" - "HTML5_FEATURE_UNSUPPORTED" - "LINKED_FILE_NOT_FOUND" - "MAX_FLASH_VERSION_11" - "MRAID_REFERENCED" - "NOT_SSL_COMPLIANT" - "ORPHANED_ASSET" - "PRIMARY_HTML_MISSING" - "SVG_INVALID" - "ZIP_INVALID" */
+  warnedValidationRules?: CreativeAssetMetadataWarnedValidationRulesItemEnumList | undefined;
+  /** List of exit events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
+  exitCustomEvents?: CreativeCustomEventList | undefined;
+  /** List of detected click tags for assets. This is a read-only, auto-generated field. This field is empty for a rich media asset. */
+  clickTags?: ClickTagList | undefined;
+  /** Dimension value for the numeric ID of the asset. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeAssetMetadata". */
   kind?: string | undefined;
+  /** ID of the creative asset. This is a required field. */
+  assetIdentifier?: CreativeAssetId | undefined;
+  /** List of counter events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
+  counterCustomEvents?: CreativeCustomEventList | undefined;
+  /** List of timer events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
+  timerCustomEvents?: CreativeCustomEventList | undefined;
 }
 export interface UploadMediaRequest extends CreativeAssetMetadata {
   /** User profile ID associated with this request. */
@@ -372,15 +372,7 @@ export const uploadMedia: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          iab: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Size" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -391,65 +383,73 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          showToolBar: S.optional(S.Boolean),
-          positionType: S.optional(S.String),
-          dimension: S.optional(__S(0, __c0, 0)),
-          showMenuBar: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          offset: S.optional(__S(1, __c0, 1)),
-          showAddressBar: S.optional(S.Boolean),
-          showScrollBar: S.optional(S.Boolean),
-          showStatusBar: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          iab: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          height: S.optional(S.Number),
+          width: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PopupWindowProperties" });
+      ).annotate({ identifier: "Size" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          customClickThroughUrl: S.optional(S.String),
-          computedClickThroughUrl: S.optional(S.String),
-          landingPageId: S.optional(S.String),
+          showStatusBar: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          showToolBar: S.optional(S.Boolean),
+          offset: S.optional(__S(1, __c0, 1)),
+          positionType: S.optional(S.String),
+          dimension: S.optional(__S(2, __c0, 2)),
+          showScrollBar: S.optional(S.Boolean),
+          showAddressBar: S.optional(S.Boolean),
+          showMenuBar: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CreativeClickThroughUrl" });
+      ).annotate({ identifier: "PopupWindowProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          targetType: S.optional(S.String),
-          id: S.optional(S.String),
-          popupWindowProperties: S.optional(__S(2, __c0, 2)),
-          artworkType: S.optional(S.String),
-          artworkLabel: S.optional(S.String),
-          videoReportingId: S.optional(S.String),
-          advertiserCustomEventName: S.optional(S.String),
-          advertiserCustomEventType: S.optional(S.String),
-          advertiserCustomEventId: S.optional(S.String),
-          exitClickThroughUrl: S.optional(__S(3, __c0, 3)),
+          customClickThroughUrl: S.optional(S.String),
+          landingPageId: S.optional(S.String),
+          computedClickThroughUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreativeCustomEvent" });
+      ).annotate({ identifier: "CreativeClickThroughUrl" });
     case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
-      return S.Array(S.String);
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          dimensionName: S.optional(S.String),
-          value: S.optional(S.String),
-          kind: S.optional(S.String),
+          popupWindowProperties: S.optional(__S(3, __c0, 3)),
+          advertiserCustomEventId: S.optional(S.String),
+          videoReportingId: S.optional(S.String),
+          artworkType: S.optional(S.String),
+          exitClickThroughUrl: S.optional(__S(4, __c0, 4)),
+          targetType: S.optional(S.String),
+          artworkLabel: S.optional(S.String),
+          advertiserCustomEventType: S.optional(S.String),
+          advertiserCustomEventName: S.optional(S.String),
           id: S.optional(S.String),
-          matchType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DimensionValue" });
-    case 8:
+      ).annotate({ identifier: "CreativeCustomEvent" });
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           eventName: S.optional(S.String),
           name: S.optional(S.String),
-          clickThroughUrl: S.optional(__S(3, __c0, 3)),
+          clickThroughUrl: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "ClickTag" });
+    case 8:
+      return S.Array(__S(7, __c0, 7));
     case 9:
-      return S.Array(__S(8, __c0, 8));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: S.optional(S.String),
+          dimensionName: S.optional(S.String),
+          matchType: S.optional(S.String),
+          kind: S.optional(S.String),
+          etag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DimensionValue" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -460,17 +460,17 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          counterCustomEvents: S.optional(__S(5, __c0, 5)),
-          warnedValidationRules: S.optional(__S(6, __c0, 6)),
-          idDimensionValue: S.optional(__S(7, __c0, 7)),
-          exitCustomEvents: S.optional(__S(5, __c0, 5)),
-          detectedFeatures: S.optional(__S(6, __c0, 6)),
-          clickTags: S.optional(__S(9, __c0, 9)),
           richMedia: S.optional(S.Boolean),
+          detectedFeatures: S.optional(__S(0, __c0, 0)),
           id: S.optional(S.String),
-          assetIdentifier: S.optional(__S(10, __c0, 10)),
-          timerCustomEvents: S.optional(__S(5, __c0, 5)),
+          warnedValidationRules: S.optional(__S(0, __c0, 0)),
+          exitCustomEvents: S.optional(__S(6, __c0, 6)),
+          clickTags: S.optional(__S(8, __c0, 8)),
+          idDimensionValue: S.optional(__S(9, __c0, 9)),
           kind: S.optional(S.String),
+          assetIdentifier: S.optional(__S(10, __c0, 10)),
+          counterCustomEvents: S.optional(__S(6, __c0, 6)),
+          timerCustomEvents: S.optional(__S(6, __c0, 6)),
         }),
       ).annotate({ identifier: "CreativeAssetMetadata" });
     case 12:
