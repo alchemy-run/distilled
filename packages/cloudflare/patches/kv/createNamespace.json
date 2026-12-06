@@ -34,6 +34,9 @@
           "target": "com.cloudflare.kv#TitleRequired"
         },
         {
+          "target": "com.cloudflare.kv#TitleTooLong"
+        },
+        {
           "target": "com.cloudflare.kv#InvalidObjectIdentifier"
         },
         {
