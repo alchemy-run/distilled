@@ -83,6 +83,12 @@
         },
         {
           "target": "com.cloudflare.workers#UnknownWorkerEntrypoint"
+        },
+        {
+          "target": "com.cloudflare.workers#DurableObjectExportNotInCode"
+        },
+        {
+          "target": "com.cloudflare.workers#DurableObjectDeletedClassStillInCode"
         }
       ]
     }
