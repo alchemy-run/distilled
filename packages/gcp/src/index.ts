@@ -14,4 +14,5 @@ export * as Retry from "./retry.ts";
 export * as Region from "./region.ts";
 export * as Endpoint from "./endpoint.ts";
 export * as ResumableUpload from "./resumable-upload.ts";
+export * as OAuth from "./oauth.ts";
 export { GcpProtocol, type GcpOpError, type GcpOpContext } from "./protocol.ts";
