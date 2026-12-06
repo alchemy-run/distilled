@@ -228,9 +228,13 @@ export interface MeDeletion {
   [key: string]: unknown;
 }
 export interface MeIdentityHandle {
+  /** The email domain of a WorkOS handle. Clients pass it as login_hint to start SSO sign-in. Absent for other providers. */
+  domain?: string | undefined;
   /** The provider's publicly-visible profile email (from the provider at login; may be empty). NOT the account's contact email. */
   email?: string | undefined;
   handle: string;
+  /** True for a GitHub handle whose authorization has expired. The client should offer to authorize GitHub again. Absent otherwise. */
+  needs_relink?: boolean | undefined;
   provider: string;
   providerUserId: string;
   /** False for a linked handle, which never signs in to the account. Clients that predate this field treat a handle as signing in. */
@@ -1458,8 +1462,10 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            domain: S.optional(S.String),
             email: S.optional(S.String),
             handle: S.String,
+            needs_relink: S.optional(S.Boolean),
             provider: S.String,
             providerUserId: S.String,
             signs_in: S.Boolean,
