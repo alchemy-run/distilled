@@ -7343,8 +7343,7 @@ export interface IndicesCommonIndexRoutingAllocationInitialRecovery {
 export interface IndicesCommonIndexRoutingAllocationDisk {
   threshold_enabled?: CommonStringifiedBoolean | undefined;
 }
-/** The configuration for shard allocation. */
-export interface IndicesCommonIndexRoutingAllocation {
+export interface IndicesCommonIndexRoutingAllocationBase {
   enable?: string | undefined;
   include?: IndicesCommonIndexRoutingAllocationInclude | undefined;
   initial_recovery?: IndicesCommonIndexRoutingAllocationInitialRecovery | undefined;
@@ -7360,7 +7359,7 @@ export interface IndicesCommonIndexRoutingRebalance {
 }
 /** The routing configuration for index operations. */
 export interface IndicesCommonIndexRouting {
-  allocation?: IndicesCommonIndexRoutingAllocation | undefined;
+  allocation?: IndicesCommonIndexRoutingAllocationBase | undefined;
   rebalance?: IndicesCommonIndexRoutingRebalance | undefined;
 }
 /** The configuration for the lifecycle step execution. */
@@ -70597,7 +70596,7 @@ function __c701(j: number): any {
           total_remote_capable_shards_per_node: S.optional(S.Unknown),
           total_remote_capable_primary_shards_per_node: S.optional(S.Unknown),
         }),
-      ).annotate({ identifier: "IndicesCommonIndexRoutingAllocation" });
+      ).annotate({ identifier: "IndicesCommonIndexRoutingAllocationBase" });
     case 19:
       return S.suspend(() =>
         S.Struct({
