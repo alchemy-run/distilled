@@ -422,6 +422,7 @@ export interface AutomationInfo {
   lastRunAt?: number | undefined;
   lastOutcome?: AutomationOutcome | undefined;
   lastOutput?: string | undefined;
+  running?: boolean | undefined;
   state?: unknown | undefined;
   time: ArtifactTime;
 }
@@ -4160,6 +4161,7 @@ function __c10(j: number): any {
           lastRunAt: S.optional(S.Number),
           lastOutcome: S.optional(S.String),
           lastOutput: S.optional(S.String),
+          running: S.optional(S.Boolean),
           state: S.optional(S.Unknown),
           time: __S(80, __c5, 0),
         }),
