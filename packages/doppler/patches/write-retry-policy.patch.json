@@ -1,0 +1,488 @@
+{
+  "description": "RFC 9110 section 9.2.2 (https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) advises against automatically replaying non-idempotent requests without evidence the original was not applied. The Doppler API mirror documents no idempotency key or replay guarantee for these POST/PATCH operations. Token minting, secret rotation, imports, share links, change request application and rollback can create or mutate remote state even when the response is lost. The official CLI GenerateAuthCode creates a fresh authorization challenge; the secrets list, names and download endpoints can issue fresh dynamic leases when include_dynamic_secrets is true (https://docs.doppler.com/docs/dynamic-secrets and https://docs.doppler.com/reference/secrets-names). Set one attempt by default using the existing core retry trait. A caller's explicit Retry policy can override this, including when retrying a read without dynamic leases.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ShareSecretEncrypted/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ShareSecret/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthOidc/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthRevoke/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsClone/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#DynamicSecretsIssueLease/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsInheritable/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsInherits/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsLock/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigLogsRollback/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SecretsList/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SecretsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SecretsDownload/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SecretsNames/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SyncsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ServiceTokensCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsAddTrustedIp/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigsUnlock/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#EnvironmentsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#IntegrationsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3IntegrationsIntegrationMembers/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PatchV3IntegrationsIntegrationMembersTypeSlug/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectMembersAdd/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectMembersUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectMembersRolesAdd/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectMembersRolesUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SecretsUpdateNote/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectTagsAssign/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectRolesCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ProjectRolesUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksAdd/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksDisable/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksEnable/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WorkplaceUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3workplacechangeRequests/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PutV3workplacechangeRequestschangeRequestChangeRequestId/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3workplacechangeRequestschangeRequestChangeRequestIdClose/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdApply/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3workplacechangeRequestschangeRequestChangeRequestIdUnitsunitUnitIdReview/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsAddMember/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WorkplaceRolesCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WorkplaceRolesUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ServiceAccountsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#PostV3workplaceserviceAccountsserviceAccountServiceAccountIdentities/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ServiceAccountTokensCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ServiceAccountsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#TagsCreate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#TagsUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UsersUpdate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RollCliAuth/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GenerateCliAuth/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#AuthorizeCliAuth/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#RevokeCliAuth/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UpdateConfigSecretNote/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#UploadSecrets/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ImportTemplate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#InitiateMfaRecovery/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#DownloadSecretFile/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#CreateIntegrationExternalId/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#CreateRotatedSecret/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

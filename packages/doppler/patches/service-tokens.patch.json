@@ -1,5 +1,5 @@
 {
-  "description": "A service token's `key` is the bearer credential (example `dp.st.…`) and is returned only by create (DopplerHQ/terraform-provider-doppler doppler/resource_service_token.go:117; DopplerHQ/cli pkg/models/parse.go:308-309). Delete accepts the same credential as `token` instead of `slug`: the spec describes it as \"The token value.\", and `doppler configs tokens revoke` sends any argument that is not a UUID slug as `token` (DopplerHQ/cli pkg/cmd/configs_tokens.go:151-157, pkg/http/api.go:1594-1601). Neither is marked sensitive. `expires_at` has no type because its examples are null, which is what a token without an expiry returns; the CLI reads it only when non-null (DopplerHQ/cli pkg/models/parse.go:326-328).",
+  "description": "A service token's `key` is the bearer credential (example `dp.st.…`) and is returned only by create (DopplerHQ/terraform-provider-doppler doppler/resource_service_token.go:117; DopplerHQ/cli pkg/models/parse.go:308-309). Delete accepts the same credential as `token` instead of `slug`: the spec describes it as \"The token value.\", and `doppler configs tokens revoke` sends any argument that is not a UUID slug as `token` (DopplerHQ/cli pkg/cmd/configs_tokens.go:151-157, pkg/http/api.go:1594-1601). Neither is marked sensitive. `expires_at` has no type because its examples are null, which is what a token without an expiry returns; the CLI reads it only when non-null (DopplerHQ/cli pkg/models/parse.go:326-328). For config service token creation (not service-account tokens), the mirror models expire_at as a Unix timestamp string, while the official CLI sends the Unix seconds as a JSON integer (https://github.com/DopplerHQ/cli/blob/4af248f8626b13da8fef4e307c6e2377d124a287/pkg/http/api.go#L1399-L1419). Preserve both input representations without coercing the request. The official Terraform provider reads each listed token’s access (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/resource_service_token.go#L87-L117); its bearer key is not readable after creation.",
   "patches": [
     {
       "op": "add",
@@ -31,6 +31,35 @@
         "traits": {
           "com.distilled.openapi#nullable": {}
         }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ConfigServiceTokenExpiry",
+      "before": "com.doppler.api#ServiceTokensCreateRequest",
+      "value": {
+        "type": "union",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "seconds": {
+            "target": "smithy.api#Long"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ServiceTokensCreateRequest/members/expire_at/target",
+      "value": "com.doppler.api#ConfigServiceTokenExpiry"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ServiceTokensListResponseTokensItem/members/access",
+      "value": {
+        "target": "smithy.api#String"
       }
     }
   ]

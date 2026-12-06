@@ -1,0 +1,50 @@
+{
+  "description": "The official Doppler Terraform provider models IntegrationData, SyncData and RotatedSecretParameters as map[string]interface{}, and RotatedSecretCredentials as []map[string]interface{}. Use JSON object and object-array shapes, not arbitrary strings or unrestricted scalar values. Provider-specific fields remain opaque. See https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/models.go and api.go.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#IntegrationData",
+      "before": "com.doppler.api#IntegrationsCreateRequest",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#SyncData",
+      "before": "com.doppler.api#SyncsCreateRequest",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#IntegrationsCreateRequest/members/data/target",
+      "value": "com.doppler.api#IntegrationData"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#IntegrationsUpdateRequest/members/data/target",
+      "value": "com.doppler.api#IntegrationData"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#SyncsCreateRequest/members/data/target",
+      "value": "com.doppler.api#SyncData"
+    }
+  ]
+}
