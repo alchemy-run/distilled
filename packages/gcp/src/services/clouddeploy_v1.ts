@@ -151,15 +151,14 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringMap = { [key: string]: string | undefined };
 /** Cloud Build V2 Repository containing Skaffold Configs. */
 export interface SkaffoldGCBRepoSource {
-  /** Optional. Branch or tag to use when cloning the repository. */
-  ref?: string | undefined;
   /** Optional. Relative path from the repository root to the Skaffold Config file. */
   path?: string | undefined;
   /** Required. Name of the Cloud Build V2 Repository. Format is projects/{project}/locations/{location}/connections/{connection}/repositories/{repository}. */
   repository?: string | undefined;
+  /** Optional. Branch or tag to use when cloning the repository. */
+  ref?: string | undefined;
 }
 /** Git repository containing Skaffold Config modules. */
 export interface SkaffoldGitSource {
@@ -179,10 +178,10 @@ export interface SkaffoldGCSSource {
 }
 /** Skaffold Config modules and their remote source. */
 export interface SkaffoldModules {
-  /** Optional. The Skaffold Config modules to use from the specified source. */
-  configs?: StringList | undefined;
   /** Optional. Cloud Build V2 repository containing the Skaffold Config modules. */
   googleCloudBuildRepo?: SkaffoldGCBRepoSource | undefined;
+  /** Optional. The Skaffold Config modules to use from the specified source. */
+  configs?: StringList | undefined;
   /** Optional. Remote git repository containing the Skaffold Config modules. */
   git?: SkaffoldGitSource | undefined;
   /** Optional. Cloud Storage bucket containing the Skaffold Config modules. */
@@ -191,23 +190,24 @@ export interface SkaffoldModules {
 export type SkaffoldModulesList = Array<SkaffoldModules>;
 /** CustomTargetSkaffoldActions represents the `CustomTargetType` configuration using Skaffold custom actions. */
 export interface CustomTargetSkaffoldActions {
-  /** Optional. The Skaffold custom action responsible for render operations. If not provided then Cloud Deploy will perform the render operations via `skaffold render`. */
-  renderAction?: string | undefined;
-  /** Optional. List of Skaffold modules Cloud Deploy will include in the Skaffold Config as required before performing diagnose. */
-  includeSkaffoldModules?: SkaffoldModulesList | undefined;
   /** Required. The Skaffold custom action responsible for deploy operations. */
   deployAction?: string | undefined;
+  /** Optional. List of Skaffold modules Cloud Deploy will include in the Skaffold Config as required before performing diagnose. */
+  includeSkaffoldModules?: SkaffoldModulesList | undefined;
+  /** Optional. The Skaffold custom action responsible for render operations. If not provided then Cloud Deploy will perform the render operations via `skaffold render`. */
+  renderAction?: string | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** This task is represented by a container that is executed in the Cloud Build execution environment. */
 export interface ContainerTask {
-  /** Optional. Args is the container arguments to use. This overrides the default arguments defined in the container image. */
-  args?: StringList | undefined;
-  /** Required. Image is the container image to use. */
-  image?: string | undefined;
   /** Optional. Environment variables that are set in the container. */
   env?: StringMap | undefined;
+  /** Required. Image is the container image to use. */
+  image?: string | undefined;
   /** Optional. Command is the container entrypoint to use. This overrides the default entrypoint defined in the container image. */
   command?: StringList | undefined;
+  /** Optional. Args is the container arguments to use. This overrides the default arguments defined in the container image. */
+  args?: StringList | undefined;
 }
 /** A Task represents a unit of work that is executed as part of a Job. */
 export interface Task {
@@ -216,35 +216,35 @@ export interface Task {
 }
 /** CustomTargetTasks represents the `CustomTargetType` configuration using tasks. */
 export interface CustomTargetTasks {
-  /** Optional. The task responsible for render operations. If not provided then Cloud Deploy will perform its default rendering operation. */
-  render?: Task | undefined;
   /** Required. The task responsible for deploy operations. */
   deploy?: Task | undefined;
+  /** Optional. The task responsible for render operations. If not provided then Cloud Deploy will perform its default rendering operation. */
+  render?: Task | undefined;
 }
 /** A `CustomTargetType` resource in the Cloud Deploy API. A `CustomTargetType` defines a type of custom target that can be referenced in a `Target` in order to facilitate deploying to other systems besides the supported runtimes. */
 export interface CustomTargetType {
   /** Output only. Unique identifier of the `CustomTargetType`. */
   uid?: string | undefined;
+  /** Optional. Configures render and deploy for the `CustomTargetType` using Skaffold custom actions. */
+  customActions?: CustomTargetSkaffoldActions | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
   /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
   labels?: StringMap | undefined;
-  /** Optional. Configures render and deploy for the `CustomTargetType` using Skaffold custom actions. */
-  customActions?: CustomTargetSkaffoldActions | undefined;
-  /** Optional. Configures render and deploy for the `CustomTargetType` using tasks. */
-  tasks?: CustomTargetTasks | undefined;
-  /** Output only. Most recent time at which the `CustomTargetType` was updated. */
-  updateTime?: string | undefined;
-  /** Output only. Time at which the `CustomTargetType` was created. */
-  createTime?: string | undefined;
-  /** Identifier. Name of the `CustomTargetType`. Format is `projects/{project}/locations/{location}/customTargetTypes/{customTargetType}`. The `customTargetType` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
-  name?: string | undefined;
   /** Optional. Description of the `CustomTargetType`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
   annotations?: StringMap | undefined;
   /** Output only. Resource id of the `CustomTargetType`. */
   customTargetTypeId?: string | undefined;
+  /** Optional. Configures render and deploy for the `CustomTargetType` using tasks. */
+  tasks?: CustomTargetTasks | undefined;
+  /** Output only. Most recent time at which the `CustomTargetType` was updated. */
+  updateTime?: string | undefined;
+  /** Identifier. Name of the `CustomTargetType`. Format is `projects/{project}/locations/{location}/customTargetTypes/{customTargetType}`. The `customTargetType` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  name?: string | undefined;
+  /** Output only. Time at which the `CustomTargetType` was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCustomTargetTypesRequest extends Omit<
   CustomTargetType,
@@ -263,36 +263,86 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
 }
-/** CustomCheck configures a third-party metric provider to run the analysis, via a Task that runs at a specified frequency. */
-export interface CustomCheck {
-  /** Required. The Task to be run for this custom check. */
-  task?: Task | undefined;
-  /** Optional. The frequency at which the custom check will be run, with a minimum and default of 5 minutes. */
-  frequency?: string | undefined;
-  /** Required. The ID of the custom Analysis check. */
-  id?: string | undefined;
+/** PipelineReadyCondition contains information around the status of the Pipeline. */
+export interface PipelineReadyCondition {
+  /** True if the Pipeline is in a valid state. Otherwise at least one condition in `PipelineCondition` is in an invalid state. Iterate over those conditions and see which condition(s) has status = false to find out what is wrong with the Pipeline. */
+  status?: boolean | undefined;
+  /** Last time the condition was updated. */
+  updateTime?: string | undefined;
 }
-export type CustomCheckList = Array<CustomCheck>;
+/** TargetsTypeCondition contains information on whether the Targets defined in the Delivery Pipeline are of the same type. */
+export interface TargetsTypeCondition {
+  /** True if the targets are all a comparable type. For example this is true if all targets are GKE clusters. This is false if some targets are Cloud Run targets and others are GKE clusters. */
+  status?: boolean | undefined;
+  /** Human readable error message. */
+  errorDetails?: string | undefined;
+}
+/** `TargetsPresentCondition` contains information on any Targets referenced in the Delivery Pipeline that do not actually exist. */
+export interface TargetsPresentCondition {
+  /** True if there aren't any missing Targets. */
+  status?: boolean | undefined;
+  /** The list of Target names that do not exist. For example, `projects/{project_id}/locations/{location_name}/targets/{target_name}`. */
+  missingTargets?: StringList | undefined;
+  /** Last time the condition was updated. */
+  updateTime?: string | undefined;
+}
+/** PipelineCondition contains all conditions relevant to a Delivery Pipeline. */
+export interface PipelineCondition {
+  /** Details around the Pipeline's overall status. */
+  pipelineReadyCondition?: PipelineReadyCondition | undefined;
+  /** Details on the whether the targets enumerated in the pipeline are of the same type. */
+  targetsTypeCondition?: TargetsTypeCondition | undefined;
+  /** Details around targets enumerated in the pipeline. */
+  targetsPresentCondition?: TargetsPresentCondition | undefined;
+}
+/** DeployParameters contains deploy parameters information. */
+export interface DeployParameters {
+  /** Required. Values are deploy parameters in key-value pairs. */
+  values?: StringMap | undefined;
+  /** Optional. Deploy parameters are applied to targets with match labels. If unspecified, deploy parameters are applied to all targets (including child targets of a multi-target). */
+  matchTargetLabels?: StringMap | undefined;
+}
+export type DeployParametersList = Array<DeployParameters>;
+export type TaskList = Array<Task>;
+/** Predeploy contains the predeploy job configuration information. */
+export interface Predeploy {
+  /** Optional. The tasks that will run as a part of the predeploy job. The tasks are executed sequentially in the order specified. Only one of `actions` or `tasks` can be specified. */
+  tasks?: TaskList | undefined;
+  /** Optional. A sequence of Skaffold custom actions to invoke during execution of the predeploy job. */
+  actions?: StringList | undefined;
+}
+/** Postdeploy contains the postdeploy job configuration information. */
+export interface Postdeploy {
+  /** Optional. A sequence of Skaffold custom actions to invoke during execution of the postdeploy job. */
+  actions?: StringList | undefined;
+  /** Optional. The tasks that will run as a part of the postdeploy job. The tasks are executed sequentially in the order specified. Only one of `actions` or `tasks` can be specified. */
+  tasks?: TaskList | undefined;
+}
+/** Verify contains the verify job configuration information. */
+export interface Verify {
+  /** Optional. The tasks that will run as a part of the verify job. The tasks are executed sequentially in the order specified. */
+  tasks?: TaskList | undefined;
+}
 /** AlertPolicyCheck configures a set of Cloud Monitoring alerting policies that will be periodically polled for alerts. If any of the listed policies have an active alert, the analysis check will fail. */
 export interface AlertPolicyCheck {
   /** Optional. A set of labels to filter active alerts. If set, only alerts having all of the specified labels will be considered. Otherwise, all active alerts will be considered. */
@@ -308,58 +358,64 @@ export interface GoogleCloudAnalysis {
   /** Optional. A list of Cloud Monitoring Alert Policy checks to perform as part of the analysis. */
   alertPolicyChecks?: AlertPolicyCheckList | undefined;
 }
+/** CustomCheck configures a third-party metric provider to run the analysis, via a Task that runs at a specified frequency. */
+export interface CustomCheck {
+  /** Required. The Task to be run for this custom check. */
+  task?: Task | undefined;
+  /** Required. The ID of the custom Analysis check. */
+  id?: string | undefined;
+  /** Optional. The frequency at which the custom check will be run, with a minimum and default of 5 minutes. */
+  frequency?: string | undefined;
+}
+export type CustomCheckList = Array<CustomCheck>;
 /** Analysis contains the configuration for the set of analyses to be performed on the target. */
 export interface Analysis {
+  /** Optional. Google Cloud - based analysis checks. */
+  googleCloud?: GoogleCloudAnalysis | undefined;
   /** Required. The amount of time in minutes the analysis on the target will last. If all analysis checks have successfully completed before the specified duration, the analysis is successful. If a check is still running while the specified duration passes, it will wait for that check to complete to determine if the analysis is successful. The maximum duration is 48 hours. */
   duration?: string | undefined;
   /** Optional. Custom analysis checks from 3P metric providers. */
   customChecks?: CustomCheckList | undefined;
-  /** Optional. Google Cloud - based analysis checks. */
-  googleCloud?: GoogleCloudAnalysis | undefined;
-}
-export type TaskList = Array<Task>;
-/** Postdeploy contains the postdeploy job configuration information. */
-export interface Postdeploy {
-  /** Optional. The tasks that will run as a part of the postdeploy job. The tasks are executed sequentially in the order specified. Only one of `actions` or `tasks` can be specified. */
-  tasks?: TaskList | undefined;
-  /** Optional. A sequence of Skaffold custom actions to invoke during execution of the postdeploy job. */
-  actions?: StringList | undefined;
-}
-/** Verify contains the verify job configuration information. */
-export interface Verify {
-  /** Optional. The tasks that will run as a part of the verify job. The tasks are executed sequentially in the order specified. */
-  tasks?: TaskList | undefined;
-}
-/** Predeploy contains the predeploy job configuration information. */
-export interface Predeploy {
-  /** Optional. A sequence of Skaffold custom actions to invoke during execution of the predeploy job. */
-  actions?: StringList | undefined;
-  /** Optional. The tasks that will run as a part of the predeploy job. The tasks are executed sequentially in the order specified. Only one of `actions` or `tasks` can be specified. */
-  tasks?: TaskList | undefined;
 }
 /** Standard represents the standard deployment strategy. */
 export interface Standard {
-  /** Optional. Configuration for the analysis job. If this is not configured, the analysis job will not be present. */
-  analysis?: Analysis | undefined;
-  /** Optional. Configuration for the postdeploy job. If this is not configured, the postdeploy job will not be present. */
-  postdeploy?: Postdeploy | undefined;
-  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
-  verifyConfig?: Verify | undefined;
-  /** Optional. Whether to verify a deployment via `skaffold verify`. */
-  verify?: boolean | undefined;
   /** Optional. Configuration for the predeploy job. If this is not configured, the predeploy job will not be present. */
   predeploy?: Predeploy | undefined;
+  /** Optional. Configuration for the postdeploy job. If this is not configured, the postdeploy job will not be present. */
+  postdeploy?: Postdeploy | undefined;
+  /** Optional. Whether to verify a deployment via `skaffold verify`. */
+  verify?: boolean | undefined;
+  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
+  verifyConfig?: Verify | undefined;
+  /** Optional. Configuration for the analysis job. If this is not configured, the analysis job will not be present. */
+  analysis?: Analysis | undefined;
 }
-/** CloudRunConfig contains the Cloud Run runtime configuration. */
-export interface CloudRunConfig {
-  /** Optional. A list of tags that are added to the prior revision while the canary phase is in progress. */
-  priorRevisionTags?: StringList | undefined;
-  /** Optional. Whether Cloud Deploy should update the traffic stanza in a Cloud Run Service on the user's behalf to facilitate traffic splitting. This is required to be true for CanaryDeployments, but optional for CustomCanaryDeployments. */
-  automaticTrafficControl?: boolean | undefined;
-  /** Optional. A list of tags that are added to the canary revision while the canary phase is in progress. */
-  canaryRevisionTags?: StringList | undefined;
-  /** Optional. A list of tags that are added to the final stable revision when the stable phase is applied. */
-  stableRevisionTags?: StringList | undefined;
+export type IntegerList = Array<number>;
+/** CanaryDeployment represents the canary deployment configuration */
+export interface CanaryDeployment {
+  /** Optional. Configuration for the postdeploy job of the last phase. If this is not configured, there will be no postdeploy job for this phase. */
+  postdeploy?: Postdeploy | undefined;
+  /** Optional. Whether to run verify tests after each percentage deployment via `skaffold verify`. */
+  verify?: boolean | undefined;
+  /** Optional. Configuration for the analysis job. If configured, the analysis will run after each percentage deployment. */
+  analysis?: Analysis | undefined;
+  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
+  verifyConfig?: Verify | undefined;
+  /** Optional. Configuration for the predeploy job of the first phase. If this is not configured, there will be no predeploy job for this phase. */
+  predeploy?: Predeploy | undefined;
+  /** Required. The percentage based deployments that will occur as a part of a `Rollout`. List is expected in ascending order and each integer n is 0 <= n < 100. If the GatewayServiceMesh is configured for Kubernetes, then the range for n is 0 <= n <= 100. */
+  percentages?: IntegerList | undefined;
+}
+/** Information about the Kubernetes Service networking configuration. */
+export interface ServiceNetworking {
+  /** Required. Name of the Kubernetes Deployment whose traffic is managed by the specified Service. */
+  deployment?: string | undefined;
+  /** Optional. The label to use when selecting Pods for the Deployment resource. This label must already be present in the Deployment. */
+  podSelectorLabel?: string | undefined;
+  /** Required. Name of the Kubernetes Service. */
+  service?: string | undefined;
+  /** Optional. Whether to disable Pod overprovisioning. If Pod overprovisioning is disabled then Cloud Deploy will limit the number of total Pods used for the deployment strategy to the number of Pods the Deployment has on the cluster. */
+  disablePodOverprovisioning?: boolean | undefined;
 }
 /** Information about route destinations for the Gateway API service mesh. */
 export interface RouteDestinations {
@@ -370,80 +426,64 @@ export interface RouteDestinations {
 }
 /** Information about the Kubernetes Gateway API service mesh configuration. */
 export interface GatewayServiceMesh {
-  /** Required. Name of the Gateway API HTTPRoute. */
-  httpRoute?: string | undefined;
-  /** Required. Name of the Kubernetes Deployment whose traffic is managed by the specified HTTPRoute and Service. */
-  deployment?: string | undefined;
-  /** Optional. The amount of time to migrate traffic back from the canary Service to the original Service during the stable phase deployment. If specified, must be between 15s and 3600s. If unspecified, there is no cutback time. */
-  stableCutbackDuration?: string | undefined;
-  /** Optional. The time to wait for route updates to propagate. The maximum configurable time is 3 hours, in seconds format. If unspecified, there is no wait time. */
-  routeUpdateWaitTime?: string | undefined;
-  /** Optional. Route destinations allow configuring the Gateway API HTTPRoute to be deployed to additional clusters. This option is available for multi-cluster service mesh set ups that require the route to exist in the clusters that call the service. If unspecified, the HTTPRoute will only be deployed to the Target cluster. */
-  routeDestinations?: RouteDestinations | undefined;
   /** Optional. The label to use when selecting Pods for the Deployment and Service resources. This label must already be present in both resources. */
   podSelectorLabel?: string | undefined;
-  /** Required. Name of the Kubernetes Service. */
-  service?: string | undefined;
-}
-/** Information about the Kubernetes Service networking configuration. */
-export interface ServiceNetworking {
-  /** Required. Name of the Kubernetes Deployment whose traffic is managed by the specified Service. */
+  /** Required. Name of the Kubernetes Deployment whose traffic is managed by the specified HTTPRoute and Service. */
   deployment?: string | undefined;
-  /** Optional. Whether to disable Pod overprovisioning. If Pod overprovisioning is disabled then Cloud Deploy will limit the number of total Pods used for the deployment strategy to the number of Pods the Deployment has on the cluster. */
-  disablePodOverprovisioning?: boolean | undefined;
-  /** Optional. The label to use when selecting Pods for the Deployment resource. This label must already be present in the Deployment. */
-  podSelectorLabel?: string | undefined;
+  /** Required. Name of the Gateway API HTTPRoute. */
+  httpRoute?: string | undefined;
+  /** Optional. The time to wait for route updates to propagate. The maximum configurable time is 3 hours, in seconds format. If unspecified, there is no wait time. */
+  routeUpdateWaitTime?: string | undefined;
   /** Required. Name of the Kubernetes Service. */
   service?: string | undefined;
+  /** Optional. The amount of time to migrate traffic back from the canary Service to the original Service during the stable phase deployment. If specified, must be between 15s and 3600s. If unspecified, there is no cutback time. */
+  stableCutbackDuration?: string | undefined;
+  /** Optional. Route destinations allow configuring the Gateway API HTTPRoute to be deployed to additional clusters. This option is available for multi-cluster service mesh set ups that require the route to exist in the clusters that call the service. If unspecified, the HTTPRoute will only be deployed to the Target cluster. */
+  routeDestinations?: RouteDestinations | undefined;
 }
 /** KubernetesConfig contains the Kubernetes runtime configuration. */
 export interface KubernetesConfig {
-  /** Optional. Kubernetes Gateway API service mesh configuration. */
-  gatewayServiceMesh?: GatewayServiceMesh | undefined;
   /** Optional. Kubernetes Service networking configuration. */
   serviceNetworking?: ServiceNetworking | undefined;
+  /** Optional. Kubernetes Gateway API service mesh configuration. */
+  gatewayServiceMesh?: GatewayServiceMesh | undefined;
+}
+/** CloudRunConfig contains the Cloud Run runtime configuration. */
+export interface CloudRunConfig {
+  /** Optional. A list of tags that are added to the canary revision while the canary phase is in progress. */
+  canaryRevisionTags?: StringList | undefined;
+  /** Optional. A list of tags that are added to the final stable revision when the stable phase is applied. */
+  stableRevisionTags?: StringList | undefined;
+  /** Optional. A list of tags that are added to the prior revision while the canary phase is in progress. */
+  priorRevisionTags?: StringList | undefined;
+  /** Optional. Whether Cloud Deploy should update the traffic stanza in a Cloud Run Service on the user's behalf to facilitate traffic splitting. This is required to be true for CanaryDeployments, but optional for CustomCanaryDeployments. */
+  automaticTrafficControl?: boolean | undefined;
 }
 /** RuntimeConfig contains the runtime specific configurations for a deployment strategy. */
 export interface RuntimeConfig {
-  /** Optional. Cloud Run runtime configuration. */
-  cloudRun?: CloudRunConfig | undefined;
   /** Optional. Kubernetes runtime configuration. */
   kubernetes?: KubernetesConfig | undefined;
-}
-export type IntegerList = Array<number>;
-/** CanaryDeployment represents the canary deployment configuration */
-export interface CanaryDeployment {
-  /** Optional. Configuration for the predeploy job of the first phase. If this is not configured, there will be no predeploy job for this phase. */
-  predeploy?: Predeploy | undefined;
-  /** Optional. Whether to run verify tests after each percentage deployment via `skaffold verify`. */
-  verify?: boolean | undefined;
-  /** Optional. Configuration for the analysis job. If configured, the analysis will run after each percentage deployment. */
-  analysis?: Analysis | undefined;
-  /** Required. The percentage based deployments that will occur as a part of a `Rollout`. List is expected in ascending order and each integer n is 0 <= n < 100. If the GatewayServiceMesh is configured for Kubernetes, then the range for n is 0 <= n <= 100. */
-  percentages?: IntegerList | undefined;
-  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
-  verifyConfig?: Verify | undefined;
-  /** Optional. Configuration for the postdeploy job of the last phase. If this is not configured, there will be no postdeploy job for this phase. */
-  postdeploy?: Postdeploy | undefined;
+  /** Optional. Cloud Run runtime configuration. */
+  cloudRun?: CloudRunConfig | undefined;
 }
 /** PhaseConfig represents the configuration for a phase in the custom canary deployment. */
 export interface PhaseConfig {
-  /** Required. The ID to assign to the `Rollout` phase. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
-  phaseId?: string | undefined;
-  /** Optional. Configuration for the predeploy job of this phase. If this is not configured, there will be no predeploy job for this phase. */
-  predeploy?: Predeploy | undefined;
   /** Optional. Skaffold profiles to use when rendering the manifest for this phase. These are in addition to the profiles list specified in the `DeliveryPipeline` stage. */
   profiles?: StringList | undefined;
-  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
-  verifyConfig?: Verify | undefined;
+  /** Optional. Configuration for the analysis job of this phase. If this is not configured, there will be no analysis job for this phase. */
+  analysis?: Analysis | undefined;
   /** Optional. Whether to run verify tests after the deployment via `skaffold verify`. */
   verify?: boolean | undefined;
   /** Required. Percentage deployment for the phase. */
   percentage?: number | undefined;
   /** Optional. Configuration for the postdeploy job of this phase. If this is not configured, there will be no postdeploy job for this phase. */
   postdeploy?: Postdeploy | undefined;
-  /** Optional. Configuration for the analysis job of this phase. If this is not configured, there will be no analysis job for this phase. */
-  analysis?: Analysis | undefined;
+  /** Optional. Configuration for the predeploy job of this phase. If this is not configured, there will be no predeploy job for this phase. */
+  predeploy?: Predeploy | undefined;
+  /** Required. The ID to assign to the `Rollout` phase. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
+  phaseId?: string | undefined;
+  /** Optional. Configuration for the verify job. Cannot be set if `verify` is set to true. */
+  verifyConfig?: Verify | undefined;
 }
 export type PhaseConfigList = Array<PhaseConfig>;
 /** CustomCanaryDeployment represents the custom canary deployment configuration. */
@@ -453,10 +493,10 @@ export interface CustomCanaryDeployment {
 }
 /** Canary represents the canary deployment strategy. */
 export interface Canary {
-  /** Optional. Runtime specific configurations for the deployment strategy. The runtime configuration is used to determine how Cloud Deploy will split traffic to enable a progressive deployment. */
-  runtimeConfig?: RuntimeConfig | undefined;
   /** Optional. Configures the progressive based deployment for a Target. */
   canaryDeployment?: CanaryDeployment | undefined;
+  /** Optional. Runtime specific configurations for the deployment strategy. The runtime configuration is used to determine how Cloud Deploy will split traffic to enable a progressive deployment. */
+  runtimeConfig?: RuntimeConfig | undefined;
   /** Optional. Configures the progressive based deployment for a Target, but allows customizing at the phase level where a phase represents each of the percentage deployments. */
   customCanaryDeployment?: CustomCanaryDeployment | undefined;
 }
@@ -467,24 +507,16 @@ export interface Strategy {
   /** Optional. Canary deployment strategy provides progressive percentage based deployments to a Target. */
   canary?: Canary | undefined;
 }
-/** DeployParameters contains deploy parameters information. */
-export interface DeployParameters {
-  /** Optional. Deploy parameters are applied to targets with match labels. If unspecified, deploy parameters are applied to all targets (including child targets of a multi-target). */
-  matchTargetLabels?: StringMap | undefined;
-  /** Required. Values are deploy parameters in key-value pairs. */
-  values?: StringMap | undefined;
-}
-export type DeployParametersList = Array<DeployParameters>;
 /** Stage specifies a location to which to deploy. */
 export interface Stage {
+  /** Optional. The target_id to which this stage points. This field refers exclusively to the last segment of a target name. For example, this field would just be `my-target` (rather than `projects/project/locations/location/targets/my-target`). The location of the `Target` is inferred to be the same as the location of the `DeliveryPipeline` that contains this `Stage`. */
+  targetId?: string | undefined;
+  /** Optional. The deploy parameters to use for the target in this stage. */
+  deployParameters?: DeployParametersList | undefined;
   /** Optional. Skaffold profiles to use when rendering the manifest for this stage's `Target`. */
   profiles?: StringList | undefined;
   /** Optional. The strategy to use for a `Rollout` to this stage. */
   strategy?: Strategy | undefined;
-  /** Optional. The deploy parameters to use for the target in this stage. */
-  deployParameters?: DeployParametersList | undefined;
-  /** Optional. The target_id to which this stage points. This field refers exclusively to the last segment of a target name. For example, this field would just be `my-target` (rather than `projects/project/locations/location/targets/my-target`). The location of the `Target` is inferred to be the same as the location of the `DeliveryPipeline` that contains this `Stage`. */
-  targetId?: string | undefined;
 }
 export type StageList = Array<Stage>;
 /** SerialPipeline defines a sequential set of stages for a `DeliveryPipeline`. */
@@ -492,72 +524,40 @@ export interface SerialPipeline {
   /** Optional. Each stage specifies configuration for a `Target`. The ordering of this list defines the promotion flow. */
   stages?: StageList | undefined;
 }
-/** TargetsTypeCondition contains information on whether the Targets defined in the Delivery Pipeline are of the same type. */
-export interface TargetsTypeCondition {
-  /** True if the targets are all a comparable type. For example this is true if all targets are GKE clusters. This is false if some targets are Cloud Run targets and others are GKE clusters. */
-  status?: boolean | undefined;
-  /** Human readable error message. */
-  errorDetails?: string | undefined;
-}
-/** PipelineReadyCondition contains information around the status of the Pipeline. */
-export interface PipelineReadyCondition {
-  /** True if the Pipeline is in a valid state. Otherwise at least one condition in `PipelineCondition` is in an invalid state. Iterate over those conditions and see which condition(s) has status = false to find out what is wrong with the Pipeline. */
-  status?: boolean | undefined;
-  /** Last time the condition was updated. */
-  updateTime?: string | undefined;
-}
-/** `TargetsPresentCondition` contains information on any Targets referenced in the Delivery Pipeline that do not actually exist. */
-export interface TargetsPresentCondition {
-  /** Last time the condition was updated. */
-  updateTime?: string | undefined;
-  /** True if there aren't any missing Targets. */
-  status?: boolean | undefined;
-  /** The list of Target names that do not exist. For example, `projects/{project_id}/locations/{location_name}/targets/{target_name}`. */
-  missingTargets?: StringList | undefined;
-}
-/** PipelineCondition contains all conditions relevant to a Delivery Pipeline. */
-export interface PipelineCondition {
-  /** Details on the whether the targets enumerated in the pipeline are of the same type. */
-  targetsTypeCondition?: TargetsTypeCondition | undefined;
-  /** Details around the Pipeline's overall status. */
-  pipelineReadyCondition?: PipelineReadyCondition | undefined;
-  /** Details around targets enumerated in the pipeline. */
-  targetsPresentCondition?: TargetsPresentCondition | undefined;
-}
 /** A `DeliveryPipeline` resource in the Cloud Deploy API. A `DeliveryPipeline` defines a pipeline through which a Skaffold configuration can progress. */
 export interface DeliveryPipeline {
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. SerialPipeline defines a sequential set of stages for a `DeliveryPipeline`. */
-  serialPipeline?: SerialPipeline | undefined;
-  /** Output only. Time at which the pipeline was created. */
-  createTime?: string | undefined;
-  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
-  labels?: StringMap | undefined;
   /** Output only. Most recent time at which the pipeline was updated. */
   updateTime?: string | undefined;
-  /** Output only. Unique identifier of the `DeliveryPipeline`. */
-  uid?: string | undefined;
   /** Optional. Description of the `DeliveryPipeline`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. */
   annotations?: StringMap | undefined;
+  /** Output only. Time at which the pipeline was created. */
+  createTime?: string | undefined;
   /** Output only. Information around the state of the Delivery Pipeline. */
   condition?: PipelineCondition | undefined;
   /** Optional. When suspended, no new releases or rollouts can be created, but in-progress ones will complete. */
   suspended?: boolean | undefined;
   /** Identifier. Name of the `DeliveryPipeline`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}`. The `deliveryPipeline` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
   name?: string | undefined;
+  /** Optional. SerialPipeline defines a sequential set of stages for a `DeliveryPipeline`. */
+  serialPipeline?: SerialPipeline | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Unique identifier of the `DeliveryPipeline`. */
+  uid?: string | undefined;
+  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsDeliveryPipelinesRequest extends DeliveryPipeline {
-  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
-  validateOnly?: boolean | undefined;
-  /** Required. The parent collection in which the `DeliveryPipeline` must be created. The format is `projects/{project_id}/locations/{location_name}`. */
-  parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
+  validateOnly?: boolean | undefined;
   /** Required. ID of the `DeliveryPipeline`. */
   deliveryPipelineId?: string | undefined;
+  /** Required. The parent collection in which the `DeliveryPipeline` must be created. The format is `projects/{project_id}/locations/{location_name}`. */
+  parent: string;
 }
 /** Contains criteria for selecting Targets. This could be used to select targets for a Deploy Policy or for an Automation. */
 export interface TargetAttribute {
@@ -582,63 +582,24 @@ export interface Targets {
 export type TargetsList = Array<Targets>;
 /** `TimedPromoteReleaseCondition` contains conditions specific to an Automation with a Timed Promote Release rule defined. */
 export interface TimedPromoteReleaseCondition {
-  /** Output only. A list of targets involved in the upcoming timed promotion(s). */
-  targetsList?: TargetsList | undefined;
   /** Output only. When the next scheduled promotion(s) will occur. */
   nextPromotionTime?: string | undefined;
+  /** Output only. A list of targets involved in the upcoming timed promotion(s). */
+  targetsList?: TargetsList | undefined;
 }
 /** `AutomationRuleCondition` contains conditions relevant to an `Automation` rule. */
 export interface AutomationRuleCondition {
-  /** Optional. TimedPromoteReleaseCondition contains rule conditions specific to a an Automation with a timed promote release rule defined. */
-  timedPromoteReleaseCondition?: TimedPromoteReleaseCondition | undefined;
   /** Optional. Details around targets enumerated in the rule. */
   targetsPresentCondition?: TargetsPresentCondition | undefined;
-}
-/** The `AdvanceRollout` automation rule will automatically advance a successful Rollout to the next phase. */
-export interface AdvanceRolloutRule {
-  /** Output only. Information around the state of the Automation rule. */
-  condition?: AutomationRuleCondition | undefined;
-  /** Optional. Proceeds only after phase name matched any one in the list. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
-  sourcePhases?: StringList | undefined;
-  /** Optional. How long to wait after a rollout is finished. */
-  wait?: string | undefined;
-  /** Required. ID of the rule. This id must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  id?: string | undefined;
-}
-/** The `TimedPromoteReleaseRule` will automatically promote a release from the current target(s) to the specified target(s) on a configured schedule. */
-export interface TimedPromoteReleaseRule {
-  /** Required. The time zone in IANA format [IANA Time Zone Database](https://www.iana.org/time-zones) (e.g. America/New_York). */
-  timeZone?: string | undefined;
-  /** Required. ID of the rule. This ID must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  id?: string | undefined;
-  /** Output only. Information around the state of the Automation rule. */
-  condition?: AutomationRuleCondition | undefined;
-  /** Optional. The ID of the stage in the pipeline to which this `Release` is deploying. If unspecified, default it to the next stage in the promotion flow. The value of this field could be one of the following: * The last segment of a target name * "@next", the next target in the promotion sequence */
-  destinationTargetId?: string | undefined;
-  /** Optional. The starting phase of the rollout created by this rule. Default to the first phase. */
-  destinationPhase?: string | undefined;
-  /** Required. Schedule in crontab format. e.g. "0 9 * * 1" for every Monday at 9am. */
-  schedule?: string | undefined;
-}
-/** The `PromoteRelease` rule will automatically promote a release from the current target to a specified target. */
-export interface PromoteReleaseRule {
-  /** Optional. How long the release need to be paused until being promoted to the next target. */
-  wait?: string | undefined;
-  /** Output only. Information around the state of the Automation rule. */
-  condition?: AutomationRuleCondition | undefined;
-  /** Required. ID of the rule. This id must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
-  id?: string | undefined;
-  /** Optional. The ID of the stage in the pipeline to which this `Release` is deploying. If unspecified, default it to the next stage in the promotion flow. The value of this field could be one of the following: * The last segment of a target name * "@next", the next target in the promotion sequence */
-  destinationTargetId?: string | undefined;
-  /** Optional. The starting phase of the rollout created by this operation. Default to the first phase. */
-  destinationPhase?: string | undefined;
+  /** Optional. TimedPromoteReleaseCondition contains rule conditions specific to a an Automation with a timed promote release rule defined. */
+  timedPromoteReleaseCondition?: TimedPromoteReleaseCondition | undefined;
 }
 /** Rolls back a `Rollout`. */
 export interface Rollback {
-  /** Optional. If pending rollout exists on the target, the rollback operation will be aborted. */
-  disableRollbackIfRolloutPending?: boolean | undefined;
   /** Optional. The starting phase ID for the `Rollout`. If unspecified, the `Rollout` will start in the stable phase. */
   destinationPhase?: string | undefined;
+  /** Optional. If pending rollout exists on the target, the rollback operation will be aborted. */
+  disableRollbackIfRolloutPending?: boolean | undefined;
 }
 export type Clouddeploy_RetryBackoffModeEnum =
   | "BACKOFF_MODE_UNSPECIFIED"
@@ -646,10 +607,10 @@ export type Clouddeploy_RetryBackoffModeEnum =
   | "BACKOFF_MODE_EXPONENTIAL";
 /** Retries the failed job. */
 export interface Clouddeploy_Retry {
-  /** Optional. How long to wait for the first retry. Default is 0, and the maximum value is 14d. */
-  wait?: string | undefined;
   /** Optional. The pattern of how wait time will be increased. Default is linear. Backoff mode will be ignored if `wait` is 0. */
   backoffMode?: Clouddeploy_RetryBackoffModeEnum | (string & {}) | undefined;
+  /** Optional. How long to wait for the first retry. Default is 0, and the maximum value is 14d. */
+  wait?: string | undefined;
   /** Required. Total number of retries. Retry is skipped if set to 0; The minimum value is 1, and the maximum value is 10. */
   attempts?: string | undefined;
 }
@@ -663,184 +624,132 @@ export interface RepairPhaseConfig {
 export type RepairPhaseConfigList = Array<RepairPhaseConfig>;
 /** The `RepairRolloutRule` automation rule will automatically repair a failed `Rollout`. */
 export interface RepairRolloutRule {
+  /** Optional. Phases within which jobs are subject to automatic repair actions on failure. Proceeds only after phase name matched any one in the list, or for all phases if unspecified. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
+  phases?: StringList | undefined;
   /** Output only. Information around the state of the 'Automation' rule. */
   condition?: AutomationRuleCondition | undefined;
+  /** Optional. Jobs to repair. Proceeds only after job name matched any one in the list, or for all jobs if unspecified or empty. The phase that includes the job must match the phase ID specified in `source_phase`. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
+  jobs?: StringList | undefined;
   /** Required. ID of the rule. This id must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
   id?: string | undefined;
   /** Required. Defines the types of automatic repair phases for failed jobs. */
   repairPhases?: RepairPhaseConfigList | undefined;
-  /** Optional. Phases within which jobs are subject to automatic repair actions on failure. Proceeds only after phase name matched any one in the list, or for all phases if unspecified. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
-  phases?: StringList | undefined;
-  /** Optional. Jobs to repair. Proceeds only after job name matched any one in the list, or for all jobs if unspecified or empty. The phase that includes the job must match the phase ID specified in `source_phase`. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
-  jobs?: StringList | undefined;
+}
+/** The `AdvanceRollout` automation rule will automatically advance a successful Rollout to the next phase. */
+export interface AdvanceRolloutRule {
+  /** Optional. How long to wait after a rollout is finished. */
+  wait?: string | undefined;
+  /** Required. ID of the rule. This id must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  id?: string | undefined;
+  /** Optional. Proceeds only after phase name matched any one in the list. This value must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
+  sourcePhases?: StringList | undefined;
+  /** Output only. Information around the state of the Automation rule. */
+  condition?: AutomationRuleCondition | undefined;
+}
+/** The `TimedPromoteReleaseRule` will automatically promote a release from the current target(s) to the specified target(s) on a configured schedule. */
+export interface TimedPromoteReleaseRule {
+  /** Required. Schedule in crontab format. e.g. "0 9 * * 1" for every Monday at 9am. */
+  schedule?: string | undefined;
+  /** Optional. The starting phase of the rollout created by this rule. Default to the first phase. */
+  destinationPhase?: string | undefined;
+  /** Required. ID of the rule. This ID must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  id?: string | undefined;
+  /** Output only. Information around the state of the Automation rule. */
+  condition?: AutomationRuleCondition | undefined;
+  /** Required. The time zone in IANA format [IANA Time Zone Database](https://www.iana.org/time-zones) (e.g. America/New_York). */
+  timeZone?: string | undefined;
+  /** Optional. The ID of the stage in the pipeline to which this `Release` is deploying. If unspecified, default it to the next stage in the promotion flow. The value of this field could be one of the following: * The last segment of a target name * "@next", the next target in the promotion sequence */
+  destinationTargetId?: string | undefined;
+}
+/** The `PromoteRelease` rule will automatically promote a release from the current target to a specified target. */
+export interface PromoteReleaseRule {
+  /** Optional. The starting phase of the rollout created by this operation. Default to the first phase. */
+  destinationPhase?: string | undefined;
+  /** Optional. The ID of the stage in the pipeline to which this `Release` is deploying. If unspecified, default it to the next stage in the promotion flow. The value of this field could be one of the following: * The last segment of a target name * "@next", the next target in the promotion sequence */
+  destinationTargetId?: string | undefined;
+  /** Output only. Information around the state of the Automation rule. */
+  condition?: AutomationRuleCondition | undefined;
+  /** Optional. How long the release need to be paused until being promoted to the next target. */
+  wait?: string | undefined;
+  /** Required. ID of the rule. This id must be unique in the `Automation` resource to which this rule belongs. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
+  id?: string | undefined;
 }
 /** `AutomationRule` defines the automation activities. */
 export interface AutomationRule {
+  /** Optional. The `RepairRolloutRule` will automatically repair a failed rollout. */
+  repairRolloutRule?: RepairRolloutRule | undefined;
   /** Optional. The `AdvanceRolloutRule` will automatically advance a successful Rollout. */
   advanceRolloutRule?: AdvanceRolloutRule | undefined;
   /** Optional. The `TimedPromoteReleaseRule` will automatically promote a release from the current target(s) to the specified target(s) on a configured schedule. */
   timedPromoteReleaseRule?: TimedPromoteReleaseRule | undefined;
   /** Optional. `PromoteReleaseRule` will automatically promote a release from the current target to a specified target. */
   promoteReleaseRule?: PromoteReleaseRule | undefined;
-  /** Optional. The `RepairRolloutRule` will automatically repair a failed rollout. */
-  repairRolloutRule?: RepairRolloutRule | undefined;
 }
 export type AutomationRuleList = Array<AutomationRule>;
 /** An `Automation` resource in the Cloud Deploy API. An `Automation` enables the automation of manually driven actions for a Delivery Pipeline, which includes Release promotion among Targets, Rollout repair and Rollout deployment strategy advancement. The intention of Automation is to reduce manual intervention in the continuous delivery process. */
 export interface Automation {
-  /** Output only. Time at which the automation was created. */
-  createTime?: string | undefined;
+  /** Optional. The weak etag of the `Automation` resource. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Required. Selected resources to which the automation will be applied. */
+  selector?: AutomationResourceSelector | undefined;
   /** Optional. Description of the `Automation`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. Annotations must meet the following constraints: * Annotations are key/value pairs. * Valid annotation keys have two segments: an optional prefix and name, separated by a slash (`/`). * The name segment is required and must be 63 characters or less, beginning and ending with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between. * The prefix is optional. If specified, the prefix must be a DNS subdomain: a series of DNS labels separated by dots(`.`), not longer than 253 characters in total, followed by a slash (`/`). See https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/#syntax-and-character-set for more details. */
   annotations?: StringMap | undefined;
+  /** Output only. Unique identifier of the `Automation`. */
+  uid?: string | undefined;
+  /** Optional. When Suspended, automation is deactivated from execution. */
+  suspended?: boolean | undefined;
+  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 63 characters. */
+  labels?: StringMap | undefined;
+  /** Required. Email address of the user-managed IAM service account that creates Cloud Deploy release and rollout resources. */
+  serviceAccount?: string | undefined;
   /** Output only. Time at which the automation was updated. */
   updateTime?: string | undefined;
   /** Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`. */
   name?: string | undefined;
-  /** Required. Selected resources to which the automation will be applied. */
-  selector?: AutomationResourceSelector | undefined;
-  /** Optional. When Suspended, automation is deactivated from execution. */
-  suspended?: boolean | undefined;
   /** Required. List of Automation rules associated with the Automation resource. Must have at least one rule and limited to 250 rules per Delivery Pipeline. Note: the order of the rules here is not the same as the order of execution. */
   rules?: AutomationRuleList | undefined;
-  /** Optional. The weak etag of the `Automation` resource. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 63 characters. */
-  labels?: StringMap | undefined;
-  /** Output only. Unique identifier of the `Automation`. */
-  uid?: string | undefined;
-  /** Required. Email address of the user-managed IAM service account that creates Cloud Deploy release and rollout resources. */
-  serviceAccount?: string | undefined;
+  /** Output only. Time at which the automation was created. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsDeliveryPipelinesAutomationsRequest extends Automation {
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. ID of the `Automation`. */
   automationId?: string | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
   /** Required. The parent collection in which the `Automation` must be created. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}`. */
   parent: string;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
-export type TargetRenderFailureCauseEnum =
-  | "FAILURE_CAUSE_UNSPECIFIED"
-  | "CLOUD_BUILD_UNAVAILABLE"
-  | "EXECUTION_FAILED"
-  | "CLOUD_BUILD_REQUEST_FAILED"
-  | "VERIFICATION_CONFIG_NOT_FOUND"
-  | "CUSTOM_ACTION_NOT_FOUND"
-  | "DEPLOYMENT_STRATEGY_NOT_SUPPORTED"
-  | "RENDER_FEATURE_NOT_SUPPORTED";
-/** CustomMetadata contains information from a user-defined operation. */
-export interface CustomMetadata {
-  /** Output only. Key-value pairs provided by the user-defined operation. */
-  values?: StringMap | undefined;
+/** Details of ToolVersions for the release. */
+export interface ToolVersions {
+  /** Optional. The kpt version to use for Cloud Deploy operations. */
+  kpt?: string | undefined;
+  /** Optional. The Docker version to use for Cloud Deploy operations. */
+  docker?: string | undefined;
+  /** Optional. The Helm version to use for Cloud Deploy operations. */
+  helm?: string | undefined;
+  /** Optional. The Kubectl version to use for Cloud Deploy operations. */
+  kubectl?: string | undefined;
+  /** Optional. The Kustomize version to use for Cloud Deploy operations. */
+  kustomize?: string | undefined;
+  /** Optional. The Skaffold version to use for Cloud Deploy operations. */
+  skaffold?: string | undefined;
 }
-/** KubernetesRenderMetadata contains Kubernetes information associated with a `Release` render. */
-export interface KubernetesRenderMetadata {
-  /** Output only. Name of the canary version of the Kubernetes Deployment that will be applied to the GKE cluster. Only set if a canary deployment strategy was configured. */
-  canaryDeployment?: string | undefined;
-  /** Output only. Namespace the Kubernetes resources will be applied to in the GKE cluster. Only set if applying resources to a single namespace. */
-  kubernetesNamespace?: string | undefined;
-  /** Output only. Name of the Kubernetes Deployment that will be applied to the GKE cluster. Only set if a single Deployment was provided in the rendered manifest. */
-  deployment?: string | undefined;
+/** Description of an a image to use during Skaffold rendering. */
+export interface BuildArtifact {
+  /** Optional. Image name in Skaffold configuration. */
+  image?: string | undefined;
+  /** Optional. Image tag to use. This will generally be the full path to an image, such as "gcr.io/my-project/busybox:1.2.3" or "gcr.io/my-project/busybox@sha256:abc123". */
+  tag?: string | undefined;
 }
-/** CloudRunRenderMetadata contains Cloud Run information associated with a `Release` render. */
-export interface CloudRunRenderMetadata {
-  /** Output only. The name of the Cloud Run Job in the rendered manifest. Format is `projects/{project}/locations/{location}/jobs/{job}`. */
-  job?: string | undefined;
-  /** Output only. The name of the Cloud Run Service in the rendered manifest. Format is `projects/{project}/locations/{location}/services/{service}`. */
-  service?: string | undefined;
-  /** Output only. The name of the Cloud Run Revision in the rendered manifest. Format is `projects/{project}/locations/{location}/services/{service}/revisions/{revision}`. */
-  revision?: string | undefined;
-  /** Output only. The name of the Cloud Run Worker Pool in the rendered manifest. Format is `projects/{project}/locations/{location}/workerPools/{worker_pool}`. */
-  workerPool?: string | undefined;
-}
-/** RenderMetadata includes information associated with a `Release` render. */
-export interface RenderMetadata {
-  /** Output only. Custom metadata provided by user-defined render operation. */
-  custom?: CustomMetadata | undefined;
-  /** Output only. Metadata associated with rendering for a Kubernetes cluster (GKE or GKE Enterprise target). */
-  kubernetes?: KubernetesRenderMetadata | undefined;
-  /** Output only. Metadata associated with rendering for Cloud Run. */
-  cloudRun?: CloudRunRenderMetadata | undefined;
-}
-export type TargetRenderRenderingStateEnum =
-  | "TARGET_RENDER_STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "IN_PROGRESS";
-/** Details of rendering for a single target. */
-export interface TargetRender {
-  /** Output only. Additional information about the render failure, if available. */
-  failureMessage?: string | undefined;
-  /** Output only. Reason this render failed. This will always be unspecified while the render in progress. */
-  failureCause?: TargetRenderFailureCauseEnum | (string & {}) | undefined;
-  /** Output only. The resource name of the Cloud Build `Build` object that is used to render the manifest for this target. Format is `projects/{project}/locations/{location}/builds/{build}`. */
-  renderingBuild?: string | undefined;
-  /** Output only. Metadata related to the `Release` render for this Target. */
-  metadata?: RenderMetadata | undefined;
-  /** Output only. Current state of the render operation for this Target. */
-  renderingState?: TargetRenderRenderingStateEnum | (string & {}) | undefined;
-}
-export type TargetRenderMap = { [key: string]: TargetRender | undefined };
-/** Execution using the default Cloud Build pool. */
-export interface DefaultPool {
-  /** Optional. Cloud Storage location where execution outputs should be stored. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
-  artifactStorage?: string | undefined;
-  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) will be used. */
-  serviceAccount?: string | undefined;
-}
-export type ExecutionConfigUsagesItemEnum =
-  | "EXECUTION_ENVIRONMENT_USAGE_UNSPECIFIED"
-  | "RENDER"
-  | "DEPLOY"
-  | "VERIFY"
-  | "PREDEPLOY"
-  | "POSTDEPLOY"
-  | "ANALYSIS";
-export type ExecutionConfigUsagesItemEnumList = Array<
-  ExecutionConfigUsagesItemEnum | (string & {})
->;
-/** Execution using a private Cloud Build pool. */
-export interface PrivatePool {
-  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) will be used. */
-  serviceAccount?: string | undefined;
-  /** Required. Resource name of the Cloud Build worker pool to use. The format is `projects/{project}/locations/{location}/workerPools/{pool}`. */
-  workerPool?: string | undefined;
-  /** Optional. Cloud Storage location where execution outputs should be stored. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
-  artifactStorage?: string | undefined;
-}
-/** Configuration of the environment to use when calling Skaffold. */
-export interface ExecutionConfig {
-  /** Optional. Use default Cloud Build pool. */
-  defaultPool?: DefaultPool | undefined;
-  /** Optional. Execution timeout for a Cloud Build Execution. This must be between 10m and 24h in seconds format. If unspecified, a default timeout of 1h is used. */
-  executionTimeout?: string | undefined;
-  /** Required. Usages when this configuration should be applied. */
-  usages?: ExecutionConfigUsagesItemEnumList | undefined;
-  /** Optional. If true, additional logging will be enabled when running builds in this execution environment. */
-  verbose?: boolean | undefined;
-  /** Optional. Cloud Storage location in which to store execution outputs. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
-  artifactStorage?: string | undefined;
-  /** Optional. The resource name of the `WorkerPool`, with the format `projects/{project}/locations/{location}/workerPools/{worker_pool}`. If this optional field is unspecified, the default Cloud Build pool will be used. */
-  workerPool?: string | undefined;
-  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) is used. */
-  serviceAccount?: string | undefined;
-  /** Optional. Use private Cloud Build pool. */
-  privatePool?: PrivatePool | undefined;
-}
-export type ExecutionConfigList = Array<ExecutionConfig>;
+export type BuildArtifactList = Array<BuildArtifact>;
 /** Information specifying a Custom Target. */
 export interface CustomTarget {
   /** Required. The name of the CustomTargetType. Format must be `projects/{project}/locations/{location}/customTargetTypes/{custom_target_type}`. */
   customTargetType?: string | undefined;
-}
-/** Information specifying a multiTarget. */
-export interface MultiTarget {
-  /** Required. The target_ids of this multiTarget. */
-  targetIds?: StringList | undefined;
 }
 /** Information specifying an Anthos Cluster. */
 export interface AnthosCluster {
@@ -850,14 +759,14 @@ export interface AnthosCluster {
 export type AnthosClusterList = Array<AnthosCluster>;
 /** Information specifying a GKE Cluster. */
 export interface GkeCluster {
-  /** Optional. Information specifying a GKE Cluster. Format is `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}`. */
-  cluster?: string | undefined;
   /** Optional. If set, used to configure a [proxy](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/#proxy) to the Kubernetes server. */
   proxyUrl?: string | undefined;
-  /** Optional. If set, the cluster will be accessed using the DNS endpoint. Note that both `dns_endpoint` and `internal_ip` cannot be set to true. */
-  dnsEndpoint?: boolean | undefined;
   /** Optional. If true, `cluster` is accessed using the private IP address of the control plane endpoint. Otherwise, the default IP address of the control plane endpoint is used. The default IP address is the private IP address for clusters with private control-plane endpoints and the public IP address otherwise. Only specify this option when `cluster` is a [private GKE cluster](https://cloud.google.com/kubernetes-engine/docs/concepts/private-cluster-concept). Note that `internal_ip` and `dns_endpoint` cannot both be set to true. */
   internalIp?: boolean | undefined;
+  /** Optional. Information specifying a GKE Cluster. Format is `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}`. */
+  cluster?: string | undefined;
+  /** Optional. If set, the cluster will be accessed using the DNS endpoint. Note that both `dns_endpoint` and `internal_ip` cannot be set to true. */
+  dnsEndpoint?: boolean | undefined;
 }
 export type GkeClusterList = Array<GkeCluster>;
 /** Information about entities associated with a `Target`. */
@@ -873,46 +782,144 @@ export interface CloudRunLocation {
   /** Required. The location for the Cloud Run Service. Format must be `projects/{project}/locations/{location}`. */
   location?: string | undefined;
 }
+/** Information specifying a multiTarget. */
+export interface MultiTarget {
+  /** Required. The target_ids of this multiTarget. */
+  targetIds?: StringList | undefined;
+}
+/** Execution using a private Cloud Build pool. */
+export interface PrivatePool {
+  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) will be used. */
+  serviceAccount?: string | undefined;
+  /** Required. Resource name of the Cloud Build worker pool to use. The format is `projects/{project}/locations/{location}/workerPools/{pool}`. */
+  workerPool?: string | undefined;
+  /** Optional. Cloud Storage location where execution outputs should be stored. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
+  artifactStorage?: string | undefined;
+}
+export type ExecutionConfigUsagesItemEnum =
+  | "EXECUTION_ENVIRONMENT_USAGE_UNSPECIFIED"
+  | "RENDER"
+  | "DEPLOY"
+  | "VERIFY"
+  | "PREDEPLOY"
+  | "POSTDEPLOY"
+  | "ANALYSIS";
+export type ExecutionConfigUsagesItemEnumList = Array<
+  ExecutionConfigUsagesItemEnum | (string & {})
+>;
+/** Execution using the default Cloud Build pool. */
+export interface DefaultPool {
+  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) will be used. */
+  serviceAccount?: string | undefined;
+  /** Optional. Cloud Storage location where execution outputs should be stored. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
+  artifactStorage?: string | undefined;
+}
+/** Configuration of the environment to use when calling Skaffold. */
+export interface ExecutionConfig {
+  /** Optional. Use private Cloud Build pool. */
+  privatePool?: PrivatePool | undefined;
+  /** Optional. Execution timeout for a Cloud Build Execution. This must be between 10m and 24h in seconds format. If unspecified, a default timeout of 1h is used. */
+  executionTimeout?: string | undefined;
+  /** Optional. Cloud Storage location in which to store execution outputs. This can either be a bucket ("gs://my-bucket") or a path within a bucket ("gs://my-bucket/my-dir"). If unspecified, a default bucket located in the same region will be used. */
+  artifactStorage?: string | undefined;
+  /** Optional. The resource name of the `WorkerPool`, with the format `projects/{project}/locations/{location}/workerPools/{worker_pool}`. If this optional field is unspecified, the default Cloud Build pool will be used. */
+  workerPool?: string | undefined;
+  /** Optional. If true, additional logging will be enabled when running builds in this execution environment. */
+  verbose?: boolean | undefined;
+  /** Required. Usages when this configuration should be applied. */
+  usages?: ExecutionConfigUsagesItemEnumList | undefined;
+  /** Optional. Use default Cloud Build pool. */
+  defaultPool?: DefaultPool | undefined;
+  /** Optional. Google service account to use for execution. If unspecified, the project execution service account (-compute@developer.gserviceaccount.com) is used. */
+  serviceAccount?: string | undefined;
+}
+export type ExecutionConfigList = Array<ExecutionConfig>;
 /** A `Target` resource in the Cloud Deploy API. A `Target` defines a location to which a Skaffold configuration can be deployed. */
 export interface Target {
-  /** Output only. Resource id of the `Target`. */
-  targetId?: string | undefined;
-  /** Optional. Configurations for all execution that relates to this `Target`. Each `ExecutionEnvironmentUsage` value may only be used in a single configuration; using the same value multiple times is an error. When one or more configurations are specified, they must include the `RENDER` and `DEPLOY` `ExecutionEnvironmentUsage` values. When no configurations are specified, execution will use the default specified in `DefaultPool`. */
-  executionConfigs?: ExecutionConfigList | undefined;
-  /** Optional. Information specifying a Custom Target. */
-  customTarget?: CustomTarget | undefined;
-  /** Optional. Information specifying a multiTarget. */
-  multiTarget?: MultiTarget | undefined;
-  /** Output only. Most recent time at which the `Target` was updated. */
-  updateTime?: string | undefined;
-  /** Optional. The deploy parameters to use for this target. */
-  deployParameters?: StringMap | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
-  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
-  labels?: StringMap | undefined;
+  /** Output only. Most recent time at which the `Target` was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Information specifying a Custom Target. */
+  customTarget?: CustomTarget | undefined;
   /** Optional. Map of entity IDs to their associated entities. Associated entities allows specifying places other than the deployment target for specific features. For example, the Gateway API canary can be configured to deploy the HTTPRoute to a different cluster(s) than the deployment cluster using associated entities. An entity ID must consist of lower-case letters, numbers, and hyphens, start with a letter and end with a letter or a number, and have a max length of 63 characters. In other words, it must match the following regex: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. */
   associatedEntities?: AssociatedEntitiesMap | undefined;
-  /** Output only. Unique identifier of the `Target`. */
-  uid?: string | undefined;
-  /** Optional. Information specifying a Cloud Run deployment target. */
-  run?: CloudRunLocation | undefined;
-  /** Output only. Time at which the `Target` was created. */
-  createTime?: string | undefined;
-  /** Optional. Information specifying a GKE Cluster. */
-  gke?: GkeCluster | undefined;
   /** Optional. Information specifying an Anthos Cluster. */
   anthosCluster?: AnthosCluster | undefined;
-  /** Optional. Whether or not the `Target` requires approval. */
-  requireApproval?: boolean | undefined;
-  /** Identifier. Name of the `Target`. Format is `projects/{project}/locations/{location}/targets/{target}`. The `target` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
-  name?: string | undefined;
   /** Optional. Description of the `Target`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
   annotations?: StringMap | undefined;
+  /** Output only. Unique identifier of the `Target`. */
+  uid?: string | undefined;
+  /** Optional. Information specifying a Cloud Run deployment target. */
+  run?: CloudRunLocation | undefined;
+  /** Identifier. Name of the `Target`. Format is `projects/{project}/locations/{location}/targets/{target}`. The `target` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  name?: string | undefined;
+  /** Output only. Resource id of the `Target`. */
+  targetId?: string | undefined;
+  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
+  labels?: StringMap | undefined;
+  /** Optional. Information specifying a GKE Cluster. */
+  gke?: GkeCluster | undefined;
+  /** Optional. Information specifying a multiTarget. */
+  multiTarget?: MultiTarget | undefined;
+  /** Optional. Configurations for all execution that relates to this `Target`. Each `ExecutionEnvironmentUsage` value may only be used in a single configuration; using the same value multiple times is an error. When one or more configurations are specified, they must include the `RENDER` and `DEPLOY` `ExecutionEnvironmentUsage` values. When no configurations are specified, execution will use the default specified in `DefaultPool`. */
+  executionConfigs?: ExecutionConfigList | undefined;
+  /** Optional. Whether or not the `Target` requires approval. */
+  requireApproval?: boolean | undefined;
+  /** Output only. Time at which the `Target` was created. */
+  createTime?: string | undefined;
+  /** Optional. The deploy parameters to use for this target. */
+  deployParameters?: StringMap | undefined;
 }
 export type TargetList = Array<Target>;
+export type ReleaseRenderStateEnum =
+  | "RENDER_STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "IN_PROGRESS";
+/** Contains the paths to the artifacts, relative to the URI, for a phase. */
+export interface PhaseArtifact {
+  /** Output only. File path of the resolved Skaffold configuration relative to the URI. */
+  skaffoldConfigPath?: string | undefined;
+  /** Output only. File path of the directory of rendered job manifests relative to the URI. This is only set if it is applicable. */
+  jobManifestsPath?: string | undefined;
+  /** Output only. File path of the rendered manifest relative to the URI. */
+  manifestPath?: string | undefined;
+}
+export type PhaseArtifactMap = { [key: string]: PhaseArtifact | undefined };
+/** The artifacts produced by a target render operation. */
+export interface TargetArtifact {
+  /** Output only. URI of a directory containing the artifacts. This contains deployment configuration used by Skaffold during a rollout, and all paths are relative to this location. */
+  artifactUri?: string | undefined;
+  /** Output only. File path of the rendered manifest relative to the URI for the stable phase. */
+  manifestPath?: string | undefined;
+  /** Output only. Map from the phase ID to the phase artifacts for the `Target`. */
+  phaseArtifacts?: PhaseArtifactMap | undefined;
+  /** Output only. File path of the resolved Skaffold configuration for the stable phase, relative to the URI. */
+  skaffoldConfigPath?: string | undefined;
+}
+export type TargetArtifactMap = { [key: string]: TargetArtifact | undefined };
+export type SkaffoldSupportedConditionSkaffoldSupportStateEnum =
+  | "SKAFFOLD_SUPPORT_STATE_UNSPECIFIED"
+  | "SKAFFOLD_SUPPORT_STATE_SUPPORTED"
+  | "SKAFFOLD_SUPPORT_STATE_MAINTENANCE_MODE"
+  | "SKAFFOLD_SUPPORT_STATE_UNSUPPORTED";
+/** SkaffoldSupportedCondition contains information about when support for the release's version of Skaffold ends. */
+export interface SkaffoldSupportedCondition {
+  /** The time at which this release's version of Skaffold will no longer be supported. */
+  supportExpirationTime?: string | undefined;
+  /** The time at which this release's version of Skaffold will enter maintenance mode. */
+  maintenanceModeTime?: string | undefined;
+  /** The Skaffold support state for this release's version of Skaffold. */
+  skaffoldSupportState?:
+    | SkaffoldSupportedConditionSkaffoldSupportStateEnum
+    | (string & {})
+    | undefined;
+  /** True if the version of Skaffold used by this release is supported. */
+  status?: boolean | undefined;
+}
 export type ToolVersionSupportedConditionToolVersionSupportStateEnum =
   | "TOOL_VERSION_SUPPORT_STATE_UNSPECIFIED"
   | "TOOL_VERSION_SUPPORT_STATE_SUPPORTED"
@@ -920,8 +927,6 @@ export type ToolVersionSupportedConditionToolVersionSupportStateEnum =
   | "TOOL_VERSION_SUPPORT_STATE_UNSUPPORTED";
 /** ToolVersionSupportedCondition contains information about when support for the release's version of a tool ends. */
 export interface ToolVersionSupportedCondition {
-  /** Output only. The time at which this release's version of the tool will no longer be supported. */
-  supportExpirationTime?: string | undefined;
   /** Output only. The time at which this release's version of the tool will enter maintenance mode. */
   maintenanceModeTime?: string | undefined;
   /** Output only. True if the version of Tool used by this release is supported. */
@@ -931,25 +936,8 @@ export interface ToolVersionSupportedCondition {
     | ToolVersionSupportedConditionToolVersionSupportStateEnum
     | (string & {})
     | undefined;
-}
-export type SkaffoldSupportedConditionSkaffoldSupportStateEnum =
-  | "SKAFFOLD_SUPPORT_STATE_UNSPECIFIED"
-  | "SKAFFOLD_SUPPORT_STATE_SUPPORTED"
-  | "SKAFFOLD_SUPPORT_STATE_MAINTENANCE_MODE"
-  | "SKAFFOLD_SUPPORT_STATE_UNSUPPORTED";
-/** SkaffoldSupportedCondition contains information about when support for the release's version of Skaffold ends. */
-export interface SkaffoldSupportedCondition {
-  /** The time at which this release's version of Skaffold will enter maintenance mode. */
-  maintenanceModeTime?: string | undefined;
-  /** True if the version of Skaffold used by this release is supported. */
-  status?: boolean | undefined;
-  /** The time at which this release's version of Skaffold will no longer be supported. */
+  /** Output only. The time at which this release's version of the tool will no longer be supported. */
   supportExpirationTime?: string | undefined;
-  /** The Skaffold support state for this release's version of Skaffold. */
-  skaffoldSupportState?:
-    | SkaffoldSupportedConditionSkaffoldSupportStateEnum
-    | (string & {})
-    | undefined;
 }
 /** ReleaseReadyCondition contains information around the status of the Release. If a release is not ready, you cannot create a rollout with the release. */
 export interface ReleaseReadyCondition {
@@ -958,286 +946,147 @@ export interface ReleaseReadyCondition {
 }
 /** ReleaseCondition contains all conditions relevant to a Release. */
 export interface ReleaseCondition {
-  /** Output only. Details around the support state of the release's kpt version. */
-  kptVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
   /** Details around the support state of the release's Skaffold version. */
   skaffoldSupportedCondition?: SkaffoldSupportedCondition | undefined;
-  /** Output only. Details around the support state of the release's Helm version. */
-  helmVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
+  /** Output only. Details around the support state of the release's kpt version. */
+  kptVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
   /** Output only. Details around the support state of the release's Docker version. */
   dockerVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
+  /** Output only. Details around the support state of the release's Kubectl version. */
+  kubectlVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
   /** Output only. Details around the support state of the release's Skaffold version. */
   skaffoldVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
   /** Details around the Releases's overall status. */
   releaseReadyCondition?: ReleaseReadyCondition | undefined;
   /** Output only. Details around the support state of the release's Kustomize version. */
   kustomizeVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
-  /** Output only. Details around the support state of the release's Kubectl version. */
-  kubectlVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
+  /** Output only. Details around the support state of the release's Helm version. */
+  helmVersionSupportedCondition?: ToolVersionSupportedCondition | undefined;
 }
-export type ReleaseRenderStateEnum =
-  | "RENDER_STATE_UNSPECIFIED"
+export type TargetRenderRenderingStateEnum =
+  | "TARGET_RENDER_STATE_UNSPECIFIED"
   | "SUCCEEDED"
   | "FAILED"
   | "IN_PROGRESS";
-/** Contains the paths to the artifacts, relative to the URI, for a phase. */
-export interface PhaseArtifact {
-  /** Output only. File path of the directory of rendered job manifests relative to the URI. This is only set if it is applicable. */
-  jobManifestsPath?: string | undefined;
-  /** Output only. File path of the rendered manifest relative to the URI. */
-  manifestPath?: string | undefined;
-  /** Output only. File path of the resolved Skaffold configuration relative to the URI. */
-  skaffoldConfigPath?: string | undefined;
+export type TargetRenderFailureCauseEnum =
+  | "FAILURE_CAUSE_UNSPECIFIED"
+  | "CLOUD_BUILD_UNAVAILABLE"
+  | "EXECUTION_FAILED"
+  | "CLOUD_BUILD_REQUEST_FAILED"
+  | "VERIFICATION_CONFIG_NOT_FOUND"
+  | "CUSTOM_ACTION_NOT_FOUND"
+  | "DEPLOYMENT_STRATEGY_NOT_SUPPORTED"
+  | "RENDER_FEATURE_NOT_SUPPORTED";
+/** CloudRunRenderMetadata contains Cloud Run information associated with a `Release` render. */
+export interface CloudRunRenderMetadata {
+  /** Output only. The name of the Cloud Run Revision in the rendered manifest. Format is `projects/{project}/locations/{location}/services/{service}/revisions/{revision}`. */
+  revision?: string | undefined;
+  /** Output only. The name of the Cloud Run Service in the rendered manifest. Format is `projects/{project}/locations/{location}/services/{service}`. */
+  service?: string | undefined;
+  /** Output only. The name of the Cloud Run Job in the rendered manifest. Format is `projects/{project}/locations/{location}/jobs/{job}`. */
+  job?: string | undefined;
+  /** Output only. The name of the Cloud Run Worker Pool in the rendered manifest. Format is `projects/{project}/locations/{location}/workerPools/{worker_pool}`. */
+  workerPool?: string | undefined;
 }
-export type PhaseArtifactMap = { [key: string]: PhaseArtifact | undefined };
-/** The artifacts produced by a target render operation. */
-export interface TargetArtifact {
-  /** Output only. Map from the phase ID to the phase artifacts for the `Target`. */
-  phaseArtifacts?: PhaseArtifactMap | undefined;
-  /** Output only. File path of the rendered manifest relative to the URI for the stable phase. */
-  manifestPath?: string | undefined;
-  /** Output only. File path of the resolved Skaffold configuration for the stable phase, relative to the URI. */
-  skaffoldConfigPath?: string | undefined;
-  /** Output only. URI of a directory containing the artifacts. This contains deployment configuration used by Skaffold during a rollout, and all paths are relative to this location. */
-  artifactUri?: string | undefined;
+/** CustomMetadata contains information from a user-defined operation. */
+export interface CustomMetadata {
+  /** Output only. Key-value pairs provided by the user-defined operation. */
+  values?: StringMap | undefined;
 }
-export type TargetArtifactMap = { [key: string]: TargetArtifact | undefined };
-/** Description of an a image to use during Skaffold rendering. */
-export interface BuildArtifact {
-  /** Optional. Image tag to use. This will generally be the full path to an image, such as "gcr.io/my-project/busybox:1.2.3" or "gcr.io/my-project/busybox@sha256:abc123". */
-  tag?: string | undefined;
-  /** Optional. Image name in Skaffold configuration. */
-  image?: string | undefined;
+/** KubernetesRenderMetadata contains Kubernetes information associated with a `Release` render. */
+export interface KubernetesRenderMetadata {
+  /** Output only. Namespace the Kubernetes resources will be applied to in the GKE cluster. Only set if applying resources to a single namespace. */
+  kubernetesNamespace?: string | undefined;
+  /** Output only. Name of the canary version of the Kubernetes Deployment that will be applied to the GKE cluster. Only set if a canary deployment strategy was configured. */
+  canaryDeployment?: string | undefined;
+  /** Output only. Name of the Kubernetes Deployment that will be applied to the GKE cluster. Only set if a single Deployment was provided in the rendered manifest. */
+  deployment?: string | undefined;
 }
-export type BuildArtifactList = Array<BuildArtifact>;
+/** RenderMetadata includes information associated with a `Release` render. */
+export interface RenderMetadata {
+  /** Output only. Metadata associated with rendering for Cloud Run. */
+  cloudRun?: CloudRunRenderMetadata | undefined;
+  /** Output only. Custom metadata provided by user-defined render operation. */
+  custom?: CustomMetadata | undefined;
+  /** Output only. Metadata associated with rendering for a Kubernetes cluster (GKE or GKE Enterprise target). */
+  kubernetes?: KubernetesRenderMetadata | undefined;
+}
+/** Details of rendering for a single target. */
+export interface TargetRender {
+  /** Output only. Current state of the render operation for this Target. */
+  renderingState?: TargetRenderRenderingStateEnum | (string & {}) | undefined;
+  /** Output only. Reason this render failed. This will always be unspecified while the render in progress. */
+  failureCause?: TargetRenderFailureCauseEnum | (string & {}) | undefined;
+  /** Output only. The resource name of the Cloud Build `Build` object that is used to render the manifest for this target. Format is `projects/{project}/locations/{location}/builds/{build}`. */
+  renderingBuild?: string | undefined;
+  /** Output only. Additional information about the render failure, if available. */
+  failureMessage?: string | undefined;
+  /** Output only. Metadata related to the `Release` render for this Target. */
+  metadata?: RenderMetadata | undefined;
+}
+export type TargetRenderMap = { [key: string]: TargetRender | undefined };
 export type CustomTargetTypeList = Array<CustomTargetType>;
-/** Details of ToolVersions for the release. */
-export interface ToolVersions {
-  /** Optional. The Kubectl version to use for Cloud Deploy operations. */
-  kubectl?: string | undefined;
-  /** Optional. The kpt version to use for Cloud Deploy operations. */
-  kpt?: string | undefined;
-  /** Optional. The Helm version to use for Cloud Deploy operations. */
-  helm?: string | undefined;
-  /** Optional. The Docker version to use for Cloud Deploy operations. */
-  docker?: string | undefined;
-  /** Optional. The Skaffold version to use for Cloud Deploy operations. */
-  skaffold?: string | undefined;
-  /** Optional. The Kustomize version to use for Cloud Deploy operations. */
-  kustomize?: string | undefined;
-}
 /** A `Release` resource in the Cloud Deploy API. A `Release` defines a specific Skaffold configuration instance that can be deployed. */
 export interface Release {
-  /** Output only. Unique identifier of the `Release`. */
-  uid?: string | undefined;
   /** Identifier. Name of the `Release`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}`. The `release` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
   name?: string | undefined;
-  /** Output only. Map from target ID to details of the render operation for that target. */
-  targetRenders?: TargetRenderMap | undefined;
+  /** Optional. The tool versions to use for this release and all subsequent operations involving this release. If unset, tool versions are frozen when the release is created. */
+  toolVersions?: ToolVersions | undefined;
+  /** Output only. Snapshot of the parent pipeline taken at release creation time. */
+  deliveryPipelineSnapshot?: DeliveryPipeline | undefined;
+  /** Output only. Unique identifier of the `Release`. */
+  uid?: string | undefined;
+  /** Optional. Cloud Storage URI of tar.gz archive containing Skaffold configuration. */
+  skaffoldConfigUri?: string | undefined;
+  /** Optional. List of artifacts to pass through to Skaffold command. */
+  buildArtifacts?: BuildArtifactList | undefined;
+  /** Output only. Time at which the render completed. */
+  renderEndTime?: string | undefined;
   /** Optional. The deploy parameters to use for all targets in this release. */
   deployParameters?: StringMap | undefined;
-  /** Output only. Snapshot of the targets taken at release creation time. */
-  targetSnapshots?: TargetList | undefined;
-  /** Output only. Information around the state of the Release. */
-  condition?: ReleaseCondition | undefined;
-  /** Output only. Current state of the render operation. */
-  renderState?: ReleaseRenderStateEnum | (string & {}) | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
+  /** Optional. Filepath of the Skaffold config inside of the config URI. */
+  skaffoldConfigPath?: string | undefined;
+  /** Output only. Indicates whether this is an abandoned release. */
+  abandoned?: boolean | undefined;
   /** Optional. Description of the `Release`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
   annotations?: StringMap | undefined;
-  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
-  labels?: StringMap | undefined;
-  /** Optional. Cloud Storage URI of tar.gz archive containing Skaffold configuration. */
-  skaffoldConfigUri?: string | undefined;
-  /** Output only. Time at which the render began. */
-  renderStartTime?: string | undefined;
-  /** Optional. Filepath of the Skaffold config inside of the config URI. */
-  skaffoldConfigPath?: string | undefined;
+  /** Output only. Snapshot of the targets taken at release creation time. */
+  targetSnapshots?: TargetList | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Current state of the render operation. */
+  renderState?: ReleaseRenderStateEnum | (string & {}) | undefined;
   /** Output only. Map from target ID to the target artifacts created during the render operation. */
   targetArtifacts?: TargetArtifactMap | undefined;
-  /** Output only. Snapshot of the parent pipeline taken at release creation time. */
-  deliveryPipelineSnapshot?: DeliveryPipeline | undefined;
-  /** Optional. The Skaffold version to use when operating on this release, such as "1.20.0". Not all versions are valid; Cloud Deploy supports a specific set of versions. If unset, the most recent supported Skaffold version will be used. */
-  skaffoldVersion?: string | undefined;
-  /** Output only. Indicates whether this is an abandoned release. */
-  abandoned?: boolean | undefined;
-  /** Optional. List of artifacts to pass through to Skaffold command. */
-  buildArtifacts?: BuildArtifactList | undefined;
-  /** Output only. Snapshot of the custom target types referenced by the targets taken at release creation time. */
-  customTargetTypeSnapshots?: CustomTargetTypeList | undefined;
-  /** Optional. The tool versions to use for this release and all subsequent operations involving this release. If unset, tool versions are frozen when the release is created. */
-  toolVersions?: ToolVersions | undefined;
   /** Output only. Time at which the `Release` was created. */
   createTime?: string | undefined;
-  /** Output only. Time at which the render completed. */
-  renderEndTime?: string | undefined;
+  /** Output only. Time at which the render began. */
+  renderStartTime?: string | undefined;
+  /** Optional. Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
+  labels?: StringMap | undefined;
+  /** Output only. Information around the state of the Release. */
+  condition?: ReleaseCondition | undefined;
+  /** Optional. The Skaffold version to use when operating on this release, such as "1.20.0". Not all versions are valid; Cloud Deploy supports a specific set of versions. If unset, the most recent supported Skaffold version will be used. */
+  skaffoldVersion?: string | undefined;
+  /** Output only. Map from target ID to details of the render operation for that target. */
+  targetRenders?: TargetRenderMap | undefined;
+  /** Output only. Snapshot of the custom target types referenced by the targets taken at release creation time. */
+  customTargetTypeSnapshots?: CustomTargetTypeList | undefined;
 }
 export interface CreateProjectsLocationsDeliveryPipelinesReleasesRequest extends Release {
-  /** Required. ID of the `Release`. */
-  releaseId?: string | undefined;
   /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. */
   overrideDeployPolicy?: StringList | undefined;
+  /** Required. ID of the `Release`. */
+  releaseId?: string | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The parent collection in which the `Release` is created. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}`. */
   parent: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
-export type RolloutApprovalStateEnum =
-  | "APPROVAL_STATE_UNSPECIFIED"
-  | "NEEDS_APPROVAL"
-  | "DOES_NOT_NEED_APPROVAL"
-  | "APPROVED"
-  | "REJECTED";
-/** AutomationRolloutMetadata contains Automation-related actions that were performed on a rollout. */
-export interface AutomationRolloutMetadata {
-  /** Output only. The names of the AutomationRuns initiated by a repair rollout rule. */
-  repairAutomationRuns?: StringList | undefined;
-  /** Output only. The names of the AutomationRuns initiated by an advance rollout rule. */
-  advanceAutomationRuns?: StringList | undefined;
-  /** Output only. The name of the AutomationRun initiated by a promote release rule. */
-  promoteAutomationRun?: string | undefined;
-}
-/** CloudRunMetadata contains information from a Cloud Run deployment. */
-export interface CloudRunMetadata {
-  /** Output only. The Cloud Run Revision id associated with a `Rollout`. */
-  revision?: string | undefined;
-  /** Output only. The Cloud Run Service urls that are associated with a `Rollout`. */
-  serviceUrls?: StringList | undefined;
-  /** Output only. The Cloud Run worker pool associated with a `Rollout`. Format is `projects/{project}/locations/{location}/workerPools/{worker_pool}`. */
-  workerPool?: string | undefined;
-  /** Output only. The name of the Cloud Run Service that is associated with a `Rollout`. Format is `projects/{project}/locations/{location}/services/{service}`. */
-  service?: string | undefined;
-  /** Output only. The name of the Cloud Run job that is associated with a `Rollout`. Format is `projects/{project}/locations/{location}/jobs/{job_name}`. */
-  job?: string | undefined;
-  /** Output only. The previous Cloud Run Revision name associated with a `Rollout`. Only set when a canary deployment strategy is configured. Format for service is projects/{project}/locations/{location}/services/{service}/revisions/{revision}. Format for worker pool is projects/{project}/locations/{location}/workerPools/{workerpool}/revisions/{revision}. */
-  previousRevision?: string | undefined;
-}
-/** Metadata includes information associated with a `Rollout`. */
-export interface Metadata {
-  /** Output only. AutomationRolloutMetadata contains the information about the interactions between Automation service and this rollout. */
-  automation?: AutomationRolloutMetadata | undefined;
-  /** Output only. The name of the Cloud Run Service that is associated with a `Rollout`. */
-  cloudRun?: CloudRunMetadata | undefined;
-  /** Output only. Custom metadata provided by user-defined `Rollout` operations. */
-  custom?: CustomMetadata | undefined;
-}
-export type PhaseStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "IN_PROGRESS"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "ABORTED"
-  | "SKIPPED";
-/** A postdeploy Job. */
-export interface PostdeployJob {
-  /** Output only. The custom actions that the postdeploy Job executes. */
-  actions?: StringList | undefined;
-  /** Output only. The tasks that are executed as part of the postdeploy Job. */
-  tasks?: TaskList | undefined;
-}
-/** An analysis Job. */
-export interface AnalysisJob {
-  /** Output only. The amount of time in minutes the analysis Job will run, up to a maximum of 48 hours. If any check in this Job is still running when the duration ends, the Job keeps running until that check completes. */
-  duration?: string | undefined;
-  /** Output only. Custom analysis checks from 3P metric providers that are run as part of the analysis Job. */
-  customChecks?: CustomCheckList | undefined;
-  /** Output only. Google Cloud - based analysis checks that are run as part of the analysis Job. */
-  googleCloud?: GoogleCloudAnalysis | undefined;
-}
-/** A createChildRollout Job. */
-export type CreateChildRolloutJob = AbandonReleaseRequest;
-export type JobStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "DISABLED"
-  | "IN_PROGRESS"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "ABORTED"
-  | "SKIPPED"
-  | "IGNORED";
-/** An advanceChildRollout Job. */
-export type AdvanceChildRolloutJob = AbandonReleaseRequest;
-/** A verify Job. */
-export interface VerifyJob {
-  /** Output only. The tasks that are executed as part of the verify Job. */
-  tasks?: TaskList | undefined;
-}
-/** A deploy Job. */
-export type DeployJob = AbandonReleaseRequest;
-/** A predeploy Job. */
-export interface PredeployJob {
-  /** Output only. The custom actions that the predeploy Job executes. */
-  actions?: StringList | undefined;
-  /** Output only. The tasks that are executed as part of the predeploy Job. */
-  tasks?: TaskList | undefined;
-}
-/** Job represents an operation for a `Rollout`. */
-export interface Job {
-  /** Output only. The name of the `JobRun` responsible for the most recent invocation of this Job. */
-  jobRun?: string | undefined;
-  /** Output only. A postdeploy Job. */
-  postdeployJob?: PostdeployJob | undefined;
-  /** Output only. Additional information on why the Job was skipped, if available. */
-  skipMessage?: string | undefined;
-  /** Output only. An analysis Job. */
-  analysisJob?: AnalysisJob | undefined;
-  /** Output only. A createChildRollout Job. */
-  createChildRolloutJob?: AbandonReleaseRequest | undefined;
-  /** Output only. The current state of the Job. */
-  state?: JobStateEnum | (string & {}) | undefined;
-  /** Output only. An advanceChildRollout Job. */
-  advanceChildRolloutJob?: AbandonReleaseRequest | undefined;
-  /** Output only. The ID of the Job. */
-  id?: string | undefined;
-  /** Output only. A verify Job. */
-  verifyJob?: VerifyJob | undefined;
-  /** Output only. A deploy Job. */
-  deployJob?: AbandonReleaseRequest | undefined;
-  /** Output only. A predeploy Job. */
-  predeployJob?: PredeployJob | undefined;
-}
-export type JobList = Array<Job>;
-/** ChildRollouts job composition */
-export interface ChildRolloutJobs {
-  /** Output only. List of AdvanceChildRolloutJobs */
-  advanceRolloutJobs?: JobList | undefined;
-  /** Output only. List of CreateChildRolloutJobs */
-  createRolloutJobs?: JobList | undefined;
-}
-/** Deployment job composition. */
-export interface DeploymentJobs {
-  /** Output only. The deploy Job. This is the deploy job in the phase. */
-  deployJob?: Job | undefined;
-  /** Output only. The verify Job. Runs after a deploy if the deploy succeeds. */
-  verifyJob?: Job | undefined;
-  /** Output only. The predeploy Job, which is the first job on the phase. */
-  predeployJob?: Job | undefined;
-  /** Output only. The analysis Job. Runs after a verify if there is a verify job and the verify job succeeds. */
-  analysisJob?: Job | undefined;
-  /** Output only. The postdeploy Job, which is the last job on the phase. */
-  postdeployJob?: Job | undefined;
-}
-/** Phase represents a collection of jobs that are logically grouped together for a `Rollout`. */
-export interface Phase {
-  /** Output only. Additional information on why the Phase was skipped, if available. */
-  skipMessage?: string | undefined;
-  /** Output only. The ID of the Phase. */
-  id?: string | undefined;
-  /** Output only. Current state of the Phase. */
-  state?: PhaseStateEnum | (string & {}) | undefined;
-  /** Output only. ChildRollout job composition. */
-  childRolloutJobs?: ChildRolloutJobs | undefined;
-  /** Output only. Deployment job composition. */
-  deploymentJobs?: DeploymentJobs | undefined;
-}
-export type PhaseList = Array<Phase>;
 export type RolloutDeployFailureCauseEnum =
   | "FAILURE_CAUSE_UNSPECIFIED"
   | "CLOUD_BUILD_UNAVAILABLE"
@@ -1260,106 +1109,278 @@ export type RolloutStateEnum =
   | "CANCELLING"
   | "CANCELLED"
   | "HALTED";
+export type RolloutApprovalStateEnum =
+  | "APPROVAL_STATE_UNSPECIFIED"
+  | "NEEDS_APPROVAL"
+  | "DOES_NOT_NEED_APPROVAL"
+  | "APPROVED"
+  | "REJECTED";
+export type PhaseStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "ABORTED"
+  | "SKIPPED";
+/** An analysis Job. */
+export interface AnalysisJob {
+  /** Output only. Custom analysis checks from 3P metric providers that are run as part of the analysis Job. */
+  customChecks?: CustomCheckList | undefined;
+  /** Output only. Google Cloud - based analysis checks that are run as part of the analysis Job. */
+  googleCloud?: GoogleCloudAnalysis | undefined;
+  /** Output only. The amount of time in minutes the analysis Job will run, up to a maximum of 48 hours. If any check in this Job is still running when the duration ends, the Job keeps running until that check completes. */
+  duration?: string | undefined;
+}
+/** A deploy Job. */
+export type DeployJob = AbandonReleaseRequest;
+/** A verify Job. */
+export interface VerifyJob {
+  /** Output only. The tasks that are executed as part of the verify Job. */
+  tasks?: TaskList | undefined;
+}
+/** A postdeploy Job. */
+export interface PostdeployJob {
+  /** Output only. The custom actions that the postdeploy Job executes. */
+  actions?: StringList | undefined;
+  /** Output only. The tasks that are executed as part of the postdeploy Job. */
+  tasks?: TaskList | undefined;
+}
+export type JobStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "DISABLED"
+  | "IN_PROGRESS"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "ABORTED"
+  | "SKIPPED"
+  | "IGNORED";
+/** A predeploy Job. */
+export interface PredeployJob {
+  /** Output only. The custom actions that the predeploy Job executes. */
+  actions?: StringList | undefined;
+  /** Output only. The tasks that are executed as part of the predeploy Job. */
+  tasks?: TaskList | undefined;
+}
+/** A createChildRollout Job. */
+export type CreateChildRolloutJob = AbandonReleaseRequest;
+/** An advanceChildRollout Job. */
+export type AdvanceChildRolloutJob = AbandonReleaseRequest;
+/** Job represents an operation for a `Rollout`. */
+export interface Job {
+  /** Output only. Additional information on why the Job was skipped, if available. */
+  skipMessage?: string | undefined;
+  /** Output only. An analysis Job. */
+  analysisJob?: AnalysisJob | undefined;
+  /** Output only. The name of the `JobRun` responsible for the most recent invocation of this Job. */
+  jobRun?: string | undefined;
+  /** Output only. A deploy Job. */
+  deployJob?: AbandonReleaseRequest | undefined;
+  /** Output only. A verify Job. */
+  verifyJob?: VerifyJob | undefined;
+  /** Output only. A postdeploy Job. */
+  postdeployJob?: PostdeployJob | undefined;
+  /** Output only. The current state of the Job. */
+  state?: JobStateEnum | (string & {}) | undefined;
+  /** Output only. A predeploy Job. */
+  predeployJob?: PredeployJob | undefined;
+  /** Output only. A createChildRollout Job. */
+  createChildRolloutJob?: AbandonReleaseRequest | undefined;
+  /** Output only. An advanceChildRollout Job. */
+  advanceChildRolloutJob?: AbandonReleaseRequest | undefined;
+  /** Output only. The ID of the Job. */
+  id?: string | undefined;
+}
+export type JobList = Array<Job>;
+/** ChildRollouts job composition */
+export interface ChildRolloutJobs {
+  /** Output only. List of AdvanceChildRolloutJobs */
+  advanceRolloutJobs?: JobList | undefined;
+  /** Output only. List of CreateChildRolloutJobs */
+  createRolloutJobs?: JobList | undefined;
+}
+/** Deployment job composition. */
+export interface DeploymentJobs {
+  /** Output only. The analysis Job. Runs after a verify if there is a verify job and the verify job succeeds. */
+  analysisJob?: Job | undefined;
+  /** Output only. The predeploy Job, which is the first job on the phase. */
+  predeployJob?: Job | undefined;
+  /** Output only. The verify Job. Runs after a deploy if the deploy succeeds. */
+  verifyJob?: Job | undefined;
+  /** Output only. The deploy Job. This is the deploy job in the phase. */
+  deployJob?: Job | undefined;
+  /** Output only. The postdeploy Job, which is the last job on the phase. */
+  postdeployJob?: Job | undefined;
+}
+/** Phase represents a collection of jobs that are logically grouped together for a `Rollout`. */
+export interface Phase {
+  /** Output only. Current state of the Phase. */
+  state?: PhaseStateEnum | (string & {}) | undefined;
+  /** Output only. Additional information on why the Phase was skipped, if available. */
+  skipMessage?: string | undefined;
+  /** Output only. ChildRollout job composition. */
+  childRolloutJobs?: ChildRolloutJobs | undefined;
+  /** Output only. The ID of the Phase. */
+  id?: string | undefined;
+  /** Output only. Deployment job composition. */
+  deploymentJobs?: DeploymentJobs | undefined;
+}
+export type PhaseList = Array<Phase>;
+/** AutomationRolloutMetadata contains Automation-related actions that were performed on a rollout. */
+export interface AutomationRolloutMetadata {
+  /** Output only. The names of the AutomationRuns initiated by an advance rollout rule. */
+  advanceAutomationRuns?: StringList | undefined;
+  /** Output only. The names of the AutomationRuns initiated by a repair rollout rule. */
+  repairAutomationRuns?: StringList | undefined;
+  /** Output only. The name of the AutomationRun initiated by a promote release rule. */
+  promoteAutomationRun?: string | undefined;
+}
+/** CloudRunMetadata contains information from a Cloud Run deployment. */
+export interface CloudRunMetadata {
+  /** Output only. The name of the Cloud Run job that is associated with a `Rollout`. Format is `projects/{project}/locations/{location}/jobs/{job_name}`. */
+  job?: string | undefined;
+  /** Output only. The Cloud Run Service urls that are associated with a `Rollout`. */
+  serviceUrls?: StringList | undefined;
+  /** Output only. The name of the Cloud Run Service that is associated with a `Rollout`. Format is `projects/{project}/locations/{location}/services/{service}`. */
+  service?: string | undefined;
+  /** Output only. The previous Cloud Run Revision name associated with a `Rollout`. Only set when a canary deployment strategy is configured. Format for service is projects/{project}/locations/{location}/services/{service}/revisions/{revision}. Format for worker pool is projects/{project}/locations/{location}/workerPools/{workerpool}/revisions/{revision}. */
+  previousRevision?: string | undefined;
+  /** Output only. The Cloud Run Revision id associated with a `Rollout`. */
+  revision?: string | undefined;
+  /** Output only. The Cloud Run worker pool associated with a `Rollout`. Format is `projects/{project}/locations/{location}/workerPools/{worker_pool}`. */
+  workerPool?: string | undefined;
+}
+/** Metadata includes information associated with a `Rollout`. */
+export interface Metadata {
+  /** Output only. AutomationRolloutMetadata contains the information about the interactions between Automation service and this rollout. */
+  automation?: AutomationRolloutMetadata | undefined;
+  /** Output only. The name of the Cloud Run Service that is associated with a `Rollout`. */
+  cloudRun?: CloudRunMetadata | undefined;
+  /** Output only. Custom metadata provided by user-defined `Rollout` operations. */
+  custom?: CustomMetadata | undefined;
+}
 /** A `Rollout` resource in the Cloud Deploy API. A `Rollout` contains information around a specific deployment to a `Target`. */
 export interface Rollout {
-  /** Output only. Time at which the `Rollout` finished deploying. */
-  deployEndTime?: string | undefined;
-  /** Output only. Time at which the `Rollout` was created. */
-  createTime?: string | undefined;
-  /** Output only. Name of the `Rollout` that is rolled back by this `Rollout`. Empty if this `Rollout` wasn't created as a rollback. */
-  rollbackOfRollout?: string | undefined;
-  /** Output only. Approval state of the `Rollout`. */
-  approvalState?: RolloutApprovalStateEnum | (string & {}) | undefined;
-  /** Output only. Metadata contains information about the rollout. */
-  metadata?: Metadata | undefined;
-  /** Output only. Names of `Rollouts` that rolled back this `Rollout`. */
-  rolledBackByRollouts?: StringList | undefined;
+  /** Output only. The reason this rollout failed. This will always be unspecified while the rollout is in progress. */
+  deployFailureCause?: RolloutDeployFailureCauseEnum | (string & {}) | undefined;
+  /** Output only. The AutomationRun actively repairing the rollout. */
+  activeRepairAutomationRun?: string | undefined;
+  /** Output only. Time at which the `Rollout` was enqueued. */
+  enqueueTime?: string | undefined;
+  /** Output only. Current state of the `Rollout`. */
+  state?: RolloutStateEnum | (string & {}) | undefined;
   /** Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
   labels?: StringMap | undefined;
+  /** Identifier. Name of the `Rollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. The `rollout` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  name?: string | undefined;
+  /** Output only. Time at which the `Rollout` finished deploying. */
+  deployEndTime?: string | undefined;
   /** Optional. Description of the `Rollout` for user purposes. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
   annotations?: StringMap | undefined;
   /** Output only. Time at which the `Rollout` was approved. */
   approveTime?: string | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Identifier. Name of the `Rollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. The `rollout` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
-  name?: string | undefined;
-  /** Output only. The phases that represent the workflows of this `Rollout`. */
-  phases?: PhaseList | undefined;
-  /** Output only. Time at which the `Rollout` was enqueued. */
-  enqueueTime?: string | undefined;
-  /** Output only. The AutomationRun actively repairing the rollout. */
-  activeRepairAutomationRun?: string | undefined;
-  /** Output only. Unique identifier of the `Rollout`. */
-  uid?: string | undefined;
-  /** Output only. Time at which the `Rollout` started deploying. */
-  deployStartTime?: string | undefined;
-  /** Output only. The resource name of the Cloud Build `Build` object that is used to deploy the Rollout. Format is `projects/{project}/locations/{location}/builds/{build}`. */
-  deployingBuild?: string | undefined;
-  /** Output only. Additional information about the rollout failure, if available. */
-  failureReason?: string | undefined;
-  /** Output only. The reason this rollout failed. This will always be unspecified while the rollout is in progress. */
-  deployFailureCause?: RolloutDeployFailureCauseEnum | (string & {}) | undefined;
   /** Output only. Name of the `ControllerRollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
   controllerRollout?: string | undefined;
-  /** Output only. Current state of the `Rollout`. */
-  state?: RolloutStateEnum | (string & {}) | undefined;
+  /** Output only. Approval state of the `Rollout`. */
+  approvalState?: RolloutApprovalStateEnum | (string & {}) | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
   /** Required. The ID of Target to which this `Rollout` is deploying. */
   targetId?: string | undefined;
+  /** Output only. Names of `Rollouts` that rolled back this `Rollout`. */
+  rolledBackByRollouts?: StringList | undefined;
+  /** Output only. The resource name of the Cloud Build `Build` object that is used to deploy the Rollout. Format is `projects/{project}/locations/{location}/builds/{build}`. */
+  deployingBuild?: string | undefined;
+  /** Output only. The phases that represent the workflows of this `Rollout`. */
+  phases?: PhaseList | undefined;
+  /** Output only. Time at which the `Rollout` was created. */
+  createTime?: string | undefined;
+  /** Output only. Name of the `Rollout` that is rolled back by this `Rollout`. Empty if this `Rollout` wasn't created as a rollback. */
+  rollbackOfRollout?: string | undefined;
+  /** Output only. Metadata contains information about the rollout. */
+  metadata?: Metadata | undefined;
+  /** Output only. Additional information about the rollout failure, if available. */
+  failureReason?: string | undefined;
+  /** Output only. Time at which the `Rollout` started deploying. */
+  deployStartTime?: string | undefined;
+  /** Output only. Unique identifier of the `Rollout`. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest extends Rollout {
-  /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. */
-  overrideDeployPolicy?: StringList | undefined;
-  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
-  validateOnly?: boolean | undefined;
-  /** Required. The parent collection in which the `Rollout` must be created. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}/releases/{release_name}`. */
-  parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. The starting phase ID for the `Rollout`. If empty the `Rollout` will start at the first phase. */
-  startingPhaseId?: string | undefined;
+  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
+  validateOnly?: boolean | undefined;
+  /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. */
+  overrideDeployPolicy?: StringList | undefined;
   /** Required. ID of the `Rollout`. */
   rolloutId?: string | undefined;
+  /** Required. The parent collection in which the `Rollout` must be created. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}/releases/{release_name}`. */
+  parent: string;
+  /** Optional. The starting phase ID for the `Rollout`. If empty the `Rollout` will start at the first phase. */
+  startingPhaseId?: string | undefined;
 }
-export type RolloutRestrictionInvokersItemEnum =
-  | "INVOKER_UNSPECIFIED"
-  | "USER"
-  | "DEPLOY_AUTOMATION";
-export type RolloutRestrictionInvokersItemEnumList = Array<
-  RolloutRestrictionInvokersItemEnum | (string & {})
+/** Contains criteria for selecting DeliveryPipelines. */
+export interface DeliveryPipelineAttribute {
+  /** Optional. ID of the `DeliveryPipeline`. The value of this field could be one of the following: * The last segment of a pipeline name * "*", all delivery pipelines in a location */
+  id?: string | undefined;
+  /** DeliveryPipeline labels. */
+  labels?: StringMap | undefined;
+}
+/** Contains information on the resources to select for a deploy policy. Attributes provided must all match the resource in order for policy restrictions to apply. For example, if delivery pipelines attributes given are an id "prod" and labels "foo: bar", a delivery pipeline resource must match both that id and have that label in order to be subject to the policy. */
+export interface DeployPolicyResourceSelector {
+  /** Optional. Contains attributes about a delivery pipeline. */
+  deliveryPipeline?: DeliveryPipelineAttribute | undefined;
+  /** Optional. Contains attributes about a target. */
+  target?: TargetAttribute | undefined;
+}
+export type DeployPolicyResourceSelectorList = Array<DeployPolicyResourceSelector>;
+export type RolloutRestrictionActionsItemEnum =
+  | "ROLLOUT_ACTIONS_UNSPECIFIED"
+  | "ADVANCE"
+  | "APPROVE"
+  | "CANCEL"
+  | "CREATE"
+  | "IGNORE_JOB"
+  | "RETRY_JOB"
+  | "ROLLBACK"
+  | "TERMINATE_JOBRUN";
+export type RolloutRestrictionActionsItemEnumList = Array<
+  RolloutRestrictionActionsItemEnum | (string & {})
 >;
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Clouddeploy_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
 }
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
   /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
   minutes?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
 }
 /** One-time window within which actions are restricted. For example, blocking actions over New Year's Eve from December 31st at 5pm to January 1st at 9am. */
 export interface OneTimeWindow {
-  /** Required. Start date. */
-  startDate?: Clouddeploy_Date | undefined;
-  /** Required. End time (exclusive). You may use 24:00 for the end of the day. */
-  endTime?: TimeOfDay | undefined;
   /** Required. End date. */
   endDate?: Clouddeploy_Date | undefined;
+  /** Required. Start date. */
+  startDate?: Clouddeploy_Date | undefined;
   /** Required. Start time (inclusive). Use 00:00 for the beginning of the day. */
   startTime?: TimeOfDay | undefined;
+  /** Required. End time (exclusive). You may use 24:00 for the end of the day. */
+  endTime?: TimeOfDay | undefined;
 }
 export type OneTimeWindowList = Array<OneTimeWindow>;
 export type WeeklyWindowDaysOfWeekItemEnum =
@@ -1376,46 +1397,40 @@ export type WeeklyWindowDaysOfWeekItemEnumList = Array<
 >;
 /** Weekly windows. For example, blocking actions every Saturday and Sunday. Another example would be blocking actions every weekday from 5pm to midnight. */
 export interface WeeklyWindow {
-  /** Optional. End time (exclusive). Use 24:00 to indicate midnight. If you specify end_time you must also specify start_time. If left empty, this will block for the entire day for the days specified in days_of_week. */
-  endTime?: TimeOfDay | undefined;
-  /** Optional. Days of week. If left empty, all days of the week will be included. */
-  daysOfWeek?: WeeklyWindowDaysOfWeekItemEnumList | undefined;
   /** Optional. Start time (inclusive). Use 00:00 for the beginning of the day. If you specify start_time you must also specify end_time. If left empty, this will block for the entire day for the days specified in days_of_week. */
   startTime?: TimeOfDay | undefined;
+  /** Optional. Days of week. If left empty, all days of the week will be included. */
+  daysOfWeek?: WeeklyWindowDaysOfWeekItemEnumList | undefined;
+  /** Optional. End time (exclusive). Use 24:00 to indicate midnight. If you specify end_time you must also specify start_time. If left empty, this will block for the entire day for the days specified in days_of_week. */
+  endTime?: TimeOfDay | undefined;
 }
 export type WeeklyWindowList = Array<WeeklyWindow>;
 /** Time windows within which actions are restricted. See the [documentation](https://cloud.google.com/deploy/docs/deploy-policy#dates_times) for more information on how to configure dates/times. */
 export interface TimeWindows {
-  /** Required. The time zone in IANA format [IANA Time Zone Database](https://www.iana.org/time-zones) (e.g. America/New_York). */
-  timeZone?: string | undefined;
   /** Optional. One-time windows within which actions are restricted. */
   oneTimeWindows?: OneTimeWindowList | undefined;
   /** Optional. Recurring weekly windows within which actions are restricted. */
   weeklyWindows?: WeeklyWindowList | undefined;
+  /** Required. The time zone in IANA format [IANA Time Zone Database](https://www.iana.org/time-zones) (e.g. America/New_York). */
+  timeZone?: string | undefined;
 }
-export type RolloutRestrictionActionsItemEnum =
-  | "ROLLOUT_ACTIONS_UNSPECIFIED"
-  | "ADVANCE"
-  | "APPROVE"
-  | "CANCEL"
-  | "CREATE"
-  | "IGNORE_JOB"
-  | "RETRY_JOB"
-  | "ROLLBACK"
-  | "TERMINATE_JOBRUN";
-export type RolloutRestrictionActionsItemEnumList = Array<
-  RolloutRestrictionActionsItemEnum | (string & {})
+export type RolloutRestrictionInvokersItemEnum =
+  | "INVOKER_UNSPECIFIED"
+  | "USER"
+  | "DEPLOY_AUTOMATION";
+export type RolloutRestrictionInvokersItemEnumList = Array<
+  RolloutRestrictionInvokersItemEnum | (string & {})
 >;
 /** Rollout restrictions. */
 export interface RolloutRestriction {
-  /** Optional. What invoked the action. If left empty, all invoker types will be restricted. */
-  invokers?: RolloutRestrictionInvokersItemEnumList | undefined;
-  /** Required. Time window within which actions are restricted. */
-  timeWindows?: TimeWindows | undefined;
   /** Optional. Rollout actions to be restricted as part of the policy. If left empty, all actions will be restricted. */
   actions?: RolloutRestrictionActionsItemEnumList | undefined;
+  /** Required. Time window within which actions are restricted. */
+  timeWindows?: TimeWindows | undefined;
   /** Required. Restriction rule ID. Required and must be unique within a DeployPolicy. The format is `[a-z]([a-z0-9-]{0,61}[a-z0-9])?`. */
   id?: string | undefined;
+  /** Optional. What invoked the action. If left empty, all invoker types will be restricted. */
+  invokers?: RolloutRestrictionInvokersItemEnumList | undefined;
 }
 /** Deploy Policy rule. */
 export interface PolicyRule {
@@ -1423,113 +1438,98 @@ export interface PolicyRule {
   rolloutRestriction?: RolloutRestriction | undefined;
 }
 export type PolicyRuleList = Array<PolicyRule>;
-/** Contains criteria for selecting DeliveryPipelines. */
-export interface DeliveryPipelineAttribute {
-  /** Optional. ID of the `DeliveryPipeline`. The value of this field could be one of the following: * The last segment of a pipeline name * "*", all delivery pipelines in a location */
-  id?: string | undefined;
-  /** DeliveryPipeline labels. */
-  labels?: StringMap | undefined;
-}
-/** Contains information on the resources to select for a deploy policy. Attributes provided must all match the resource in order for policy restrictions to apply. For example, if delivery pipelines attributes given are an id "prod" and labels "foo: bar", a delivery pipeline resource must match both that id and have that label in order to be subject to the policy. */
-export interface DeployPolicyResourceSelector {
-  /** Optional. Contains attributes about a target. */
-  target?: TargetAttribute | undefined;
-  /** Optional. Contains attributes about a delivery pipeline. */
-  deliveryPipeline?: DeliveryPipelineAttribute | undefined;
-}
-export type DeployPolicyResourceSelectorList = Array<DeployPolicyResourceSelector>;
 /** A `DeployPolicy` resource in the Cloud Deploy API. A `DeployPolicy` inhibits manual or automation-driven actions within a Delivery Pipeline or Target. */
 export interface DeployPolicy {
-  /** Output only. Time at which the deploy policy was created. */
-  createTime?: string | undefined;
   /** Labels are attributes that can be set and used by both the user and by Cloud Deploy. Labels must meet the following constraints: * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. * All characters must use UTF-8 encoding, and international characters are allowed. * Keys must start with a lowercase letter or international character. * Each resource is limited to a maximum of 64 labels. Both keys and values are additionally constrained to be <= 128 bytes. */
   labels?: StringMap | undefined;
-  /** Output only. Most recent time at which the deploy policy was updated. */
-  updateTime?: string | undefined;
   /** Output only. Name of the `DeployPolicy`. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. The `deployPolicy` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
   name?: string | undefined;
-  /** Required. Rules to apply. At least one rule must be present. */
-  rules?: PolicyRuleList | undefined;
+  /** Output only. Time at which the deploy policy was created. */
+  createTime?: string | undefined;
+  /** Output only. Most recent time at which the deploy policy was updated. */
+  updateTime?: string | undefined;
   /** Output only. Unique identifier of the `DeployPolicy`. */
   uid?: string | undefined;
-  /** The weak etag of the `DeployPolicy` resource. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
+  /** Required. Selected resources to which the policy will be applied. At least one selector is required. If one selector matches the resource the policy applies. For example, if there are two selectors and the action being attempted matches one of them, the policy will apply to that action. */
+  selectors?: DeployPolicyResourceSelectorList | undefined;
+  /** Required. Rules to apply. At least one rule must be present. */
+  rules?: PolicyRuleList | undefined;
   /** Optional. Description of the `DeployPolicy`. Max length is 255 characters. */
   description?: string | undefined;
   /** Optional. User annotations. These attributes can only be set and used by the user, and not by Cloud Deploy. Annotations must meet the following constraints: * Annotations are key/value pairs. * Valid annotation keys have two segments: an optional prefix and name, separated by a slash (`/`). * The name segment is required and must be 63 characters or less, beginning and ending with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between. * The prefix is optional. If specified, the prefix must be a DNS subdomain: a series of DNS labels separated by dots(`.`), not longer than 253 characters in total, followed by a slash (`/`). See https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/#syntax-and-character-set for more details. */
   annotations?: StringMap | undefined;
   /** Optional. When suspended, the policy will not prevent actions from occurring, even if the action violates the policy. */
   suspended?: boolean | undefined;
-  /** Required. Selected resources to which the policy will be applied. At least one selector is required. If one selector matches the resource the policy applies. For example, if there are two selectors and the action being attempted matches one of them, the policy will apply to that action. */
-  selectors?: DeployPolicyResourceSelectorList | undefined;
+  /** The weak etag of the `DeployPolicy` resource. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
 }
 export interface CreateProjectsLocationsDeployPoliciesRequest extends DeployPolicy {
-  /** Required. ID of the `DeployPolicy`. */
-  deployPolicyId?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
-  validateOnly?: boolean | undefined;
+  /** Required. ID of the `DeployPolicy`. */
+  deployPolicyId?: string | undefined;
   /** Required. The parent collection in which the `DeployPolicy` must be created. The format is `projects/{project_id}/locations/{location_name}`. */
   parent: string;
+  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
+  validateOnly?: boolean | undefined;
 }
 export interface CreateProjectsLocationsTargetsRequest extends Omit<Target, "targetId"> {
+  /** Required. ID of the `Target`. */
+  targetId?: string | undefined;
   /** Required. The parent collection in which the `Target` must be created. The format is `projects/{project_id}/locations/{location_name}`. */
   parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
-  /** Required. ID of the `Target`. */
-  targetId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCustomTargetTypesRequest {
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
   /** Required. The name of the `CustomTargetType` to delete. Format must be `projects/{project_id}/locations/{location_name}/customTargetTypes/{custom_target_type}`. */
   name: string;
-  /** Optional. If set to true, then deleting an already deleted or non-existing `CustomTargetType` will succeed. */
-  allowMissing?: boolean | undefined;
   /** Optional. If set to true, the request is validated but no actual change is made. */
   validateOnly?: boolean | undefined;
-}
-export interface DeleteProjectsLocationsDeliveryPipelinesRequest {
+  /** Optional. If set to true, then deleting an already deleted or non-existing `CustomTargetType` will succeed. */
+  allowMissing?: boolean | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set to true, then deleting an already deleted or non-existing `DeliveryPipeline` will succeed. */
-  allowMissing?: boolean | undefined;
-  /** Required. The name of the `DeliveryPipeline` to delete. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}`. */
-  name: string;
+}
+export interface DeleteProjectsLocationsDeliveryPipelinesRequest {
   /** Optional. If set to true, all child resources under this pipeline will also be deleted. Otherwise, the request will only work if the pipeline has no child resources. */
   force?: boolean | undefined;
+  /** Required. The name of the `DeliveryPipeline` to delete. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}`. */
+  name: string;
+  /** Optional. If set to true, then deleting an already deleted or non-existing `DeliveryPipeline` will succeed. */
+  allowMissing?: boolean | undefined;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. If set, validate the request and preview the review, but do not actually post it. */
   validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsDeliveryPipelinesAutomationsRequest {
-  /** Optional. If set, validate the request and verify whether the resource exists, but do not actually post it. */
-  validateOnly?: boolean | undefined;
-  /** Optional. If set to true, then deleting an already deleted or non-existing `Automation` will succeed. */
-  allowMissing?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. The weak etag of the request. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** Optional. If set, validate the request and verify whether the resource exists, but do not actually post it. */
+  validateOnly?: boolean | undefined;
   /** Required. The name of the `Automation` to delete. The format is `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}/automations/{automation_name}`. */
   name: string;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Optional. If set to true, then deleting an already deleted or non-existing `Automation` will succeed. */
+  allowMissing?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsDeployPoliciesRequest {
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set to true, then deleting an already deleted or non-existing `DeployPolicy` will succeed. */
-  allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the review, but do not actually post it. */
   validateOnly?: boolean | undefined;
+  /** Optional. If set to true, then deleting an already deleted or non-existing `DeployPolicy` will succeed. */
+  allowMissing?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
   /** Required. The name of the `DeployPolicy` to delete. The format is `projects/{project_id}/locations/{location_name}/deployPolicies/{deploy_policy_name}`. */
   name: string;
 }
@@ -1538,16 +1538,16 @@ export interface DeleteProjectsLocationsOperationsRequest {
   name: string;
 }
 export interface DeleteProjectsLocationsTargetsRequest {
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. If set, validate the request and preview the review, but do not actually post it. */
+  validateOnly?: boolean | undefined;
   /** Optional. If set to true, then deleting an already deleted or non-existing `Target` will succeed. */
   allowMissing?: boolean | undefined;
   /** Required. The name of the `Target` to delete. The format is `projects/{project_id}/locations/{location_name}/targets/{target_name}`. */
   name: string;
-  /** Optional. If set, validate the request and preview the review, but do not actually post it. */
-  validateOnly?: boolean | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
 }
 export interface GetConfigProjectsLocationsRequest {
   /** Required. Name of requested configuration. */
@@ -1567,21 +1567,42 @@ export interface SkaffoldVersion {
 export type SkaffoldVersionList = Array<SkaffoldVersion>;
 /** Service-wide configuration. */
 export interface Config {
-  /** Output only. Default tool versions. These tool versions are assigned when a Release is created without specifying tool versions. */
-  defaultToolVersions?: ToolVersions | undefined;
-  /** All supported versions of Skaffold. */
-  supportedVersions?: SkaffoldVersionList | undefined;
   /** Default Skaffold version that is assigned when a Release is created without specifying a Skaffold version. */
   defaultSkaffoldVersion?: string | undefined;
   /** Name of the configuration. */
   name?: string | undefined;
+  /** Output only. Default tool versions. These tool versions are assigned when a Release is created without specifying tool versions. */
+  defaultToolVersions?: ToolVersions | undefined;
+  /** All supported versions of Skaffold. */
+  supportedVersions?: SkaffoldVersionList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsCustomTargetTypesRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
+export type AuditLogConfigLogTypeEnum =
+  | "LOG_TYPE_UNSPECIFIED"
+  | "ADMIN_READ"
+  | "DATA_WRITE"
+  | "DATA_READ";
+/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
+export interface AuditLogConfig {
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+}
+export type AuditLogConfigList = Array<AuditLogConfig>;
+/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
+export interface AuditConfig {
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
+}
+export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
@@ -1595,63 +1616,42 @@ export interface Expr {
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
-export type AuditLogConfigLogTypeEnum =
-  | "LOG_TYPE_UNSPECIFIED"
-  | "ADMIN_READ"
-  | "DATA_WRITE"
-  | "DATA_READ";
-/** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
-export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
-}
-export type AuditLogConfigList = Array<AuditLogConfig>;
-/** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
-export interface AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
-}
-export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsDeliveryPipelinesRequest {
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsDeployPoliciesRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsTargetsRequest {
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Resource name for the location. */
@@ -1659,14 +1659,14 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
 }
@@ -1684,10 +1684,10 @@ export interface GetProjectsLocationsDeliveryPipelinesAutomationRunsRequest {
 }
 /** Policy violation details. */
 export interface PolicyViolationDetails {
-  /** Name of the policy that was violated. Policy resource will be in the format of `projects/{project}/locations/{location}/policies/{policy}`. */
-  policy?: string | undefined;
   /** User readable message about why the request violated a policy. This is not intended for machine parsing. */
   failureMessage?: string | undefined;
+  /** Name of the policy that was violated. Policy resource will be in the format of `projects/{project}/locations/{location}/policies/{policy}`. */
+  policy?: string | undefined;
   /** Id of the rule that triggered the policy violation. */
   ruleId?: string | undefined;
 }
@@ -1697,26 +1697,44 @@ export interface PolicyViolation {
   /** Policy violation details. */
   policyViolationDetails?: PolicyViolationDetailsList | undefined;
 }
-export type RollbackAttemptStateEnum =
-  | "REPAIR_STATE_UNSPECIFIED"
-  | "REPAIR_STATE_SUCCEEDED"
-  | "REPAIR_STATE_CANCELLED"
-  | "REPAIR_STATE_FAILED"
-  | "REPAIR_STATE_IN_PROGRESS"
-  | "REPAIR_STATE_PENDING"
-  | "REPAIR_STATE_ABORTED";
-/** RollbackAttempt represents an action of rolling back a Cloud Deploy 'Target'. */
-export interface RollbackAttempt {
-  /** Output only. The phase to which the rollout will be rolled back to. */
+/** Contains the information of an automated timed promote-release operation. */
+export interface TimedPromoteReleaseOperation {
+  /** Output only. The name of the release to be promoted. */
+  release?: string | undefined;
+  /** Output only. The ID of the target that represents the promotion stage to which the release will be promoted. The value of this field is the last segment of a target name. */
+  targetId?: string | undefined;
+  /** Output only. The starting phase of the rollout created by this operation. */
+  phase?: string | undefined;
+}
+export type AutomationRunStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "SUCCEEDED"
+  | "CANCELLED"
+  | "FAILED"
+  | "IN_PROGRESS"
+  | "PENDING"
+  | "ABORTED";
+/** Contains the information of an automated promote-release operation. */
+export interface PromoteReleaseOperation {
+  /** Output only. The starting phase of the rollout created by this operation. */
+  phase?: string | undefined;
+  /** Output only. The name of the rollout that initiates the `AutomationRun`. */
+  rollout?: string | undefined;
+  /** Output only. The ID of the target that represents the promotion stage to which the release will be promoted. The value of this field is the last segment of a target name. */
+  targetId?: string | undefined;
+  /** Output only. How long the operation will be paused. */
+  wait?: string | undefined;
+}
+/** Contains the information of an automated advance-rollout operation. */
+export interface AdvanceRolloutOperation {
+  /** Output only. How long the operation will be paused. */
+  wait?: string | undefined;
+  /** Output only. The phase the rollout will be advanced to. */
   destinationPhase?: string | undefined;
-  /** Output only. Description of the state of the Rollback. */
-  stateDesc?: string | undefined;
-  /** Output only. If active rollout exists on the target, abort this rollback. */
-  disableRollbackIfRolloutPending?: boolean | undefined;
-  /** Output only. Valid state of this rollback action. */
-  state?: RollbackAttemptStateEnum | undefined;
-  /** Output only. ID of the rollback `Rollout` to create. */
-  rolloutId?: string | undefined;
+  /** Output only. The phase of a deployment that initiated the operation. */
+  sourcePhase?: string | undefined;
+  /** Output only. The name of the rollout that initiates the `AutomationRun`. */
+  rollout?: string | undefined;
 }
 export type RetryAttemptStateEnum =
   | "REPAIR_STATE_UNSPECIFIED"
@@ -1744,113 +1762,95 @@ export type RetryPhaseBackoffModeEnum =
   | "BACKOFF_MODE_EXPONENTIAL";
 /** RetryPhase contains the retry attempts and the metadata for initiating a new attempt. */
 export interface RetryPhase {
-  /** Output only. The number of attempts that have been made. */
-  totalAttempts?: string | undefined;
   /** Output only. Detail of a retry action. */
   attempts?: RetryAttemptList | undefined;
+  /** Output only. The number of attempts that have been made. */
+  totalAttempts?: string | undefined;
   /** Output only. The pattern of how the wait time of the retry attempt is calculated. */
   backoffMode?: RetryPhaseBackoffModeEnum | undefined;
 }
+export type RollbackAttemptStateEnum =
+  | "REPAIR_STATE_UNSPECIFIED"
+  | "REPAIR_STATE_SUCCEEDED"
+  | "REPAIR_STATE_CANCELLED"
+  | "REPAIR_STATE_FAILED"
+  | "REPAIR_STATE_IN_PROGRESS"
+  | "REPAIR_STATE_PENDING"
+  | "REPAIR_STATE_ABORTED";
+/** RollbackAttempt represents an action of rolling back a Cloud Deploy 'Target'. */
+export interface RollbackAttempt {
+  /** Output only. If active rollout exists on the target, abort this rollback. */
+  disableRollbackIfRolloutPending?: boolean | undefined;
+  /** Output only. ID of the rollback `Rollout` to create. */
+  rolloutId?: string | undefined;
+  /** Output only. Valid state of this rollback action. */
+  state?: RollbackAttemptStateEnum | undefined;
+  /** Output only. The phase to which the rollout will be rolled back to. */
+  destinationPhase?: string | undefined;
+  /** Output only. Description of the state of the Rollback. */
+  stateDesc?: string | undefined;
+}
 /** RepairPhase tracks the repair attempts that have been made for each `RepairPhaseConfig` specified in the `Automation` resource. */
 export interface RepairPhase {
-  /** Output only. Rollback attempt for rollback repair mode . */
-  rollback?: RollbackAttempt | undefined;
   /** Output only. Records of the retry attempts for retry repair mode. */
   retry?: RetryPhase | undefined;
+  /** Output only. Rollback attempt for rollback repair mode . */
+  rollback?: RollbackAttempt | undefined;
 }
 export type RepairPhaseList = Array<RepairPhase>;
 /** Contains the information for an automated `repair rollout` operation. */
 export interface RepairRolloutOperation {
+  /** Output only. The job ID for the Job to repair. */
+  jobId?: string | undefined;
   /** Output only. The name of the rollout that initiates the `AutomationRun`. */
   rollout?: string | undefined;
   /** Output only. The phase ID of the phase that includes the job being repaired. */
   phaseId?: string | undefined;
-  /** Output only. The job ID for the Job to repair. */
-  jobId?: string | undefined;
   /** Output only. The index of the current repair action in the repair sequence. */
   currentRepairPhaseIndex?: string | undefined;
   /** Output only. Records of the repair attempts. Each repair phase may have multiple retry attempts or single rollback attempt. */
   repairPhases?: RepairPhaseList | undefined;
 }
-export type AutomationRunStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "SUCCEEDED"
-  | "CANCELLED"
-  | "FAILED"
-  | "IN_PROGRESS"
-  | "PENDING"
-  | "ABORTED";
-/** Contains the information of an automated advance-rollout operation. */
-export interface AdvanceRolloutOperation {
-  /** Output only. How long the operation will be paused. */
-  wait?: string | undefined;
-  /** Output only. The name of the rollout that initiates the `AutomationRun`. */
-  rollout?: string | undefined;
-  /** Output only. The phase the rollout will be advanced to. */
-  destinationPhase?: string | undefined;
-  /** Output only. The phase of a deployment that initiated the operation. */
-  sourcePhase?: string | undefined;
-}
-/** Contains the information of an automated timed promote-release operation. */
-export interface TimedPromoteReleaseOperation {
-  /** Output only. The starting phase of the rollout created by this operation. */
-  phase?: string | undefined;
-  /** Output only. The ID of the target that represents the promotion stage to which the release will be promoted. The value of this field is the last segment of a target name. */
-  targetId?: string | undefined;
-  /** Output only. The name of the release to be promoted. */
-  release?: string | undefined;
-}
-/** Contains the information of an automated promote-release operation. */
-export interface PromoteReleaseOperation {
-  /** Output only. The ID of the target that represents the promotion stage to which the release will be promoted. The value of this field is the last segment of a target name. */
-  targetId?: string | undefined;
-  /** Output only. How long the operation will be paused. */
-  wait?: string | undefined;
-  /** Output only. The starting phase of the rollout created by this operation. */
-  phase?: string | undefined;
-  /** Output only. The name of the rollout that initiates the `AutomationRun`. */
-  rollout?: string | undefined;
-}
 /** An `AutomationRun` resource in the Cloud Deploy API. An `AutomationRun` represents an execution instance of an automation rule. */
 export interface AutomationRun {
   /** Output only. Contains information about what policies prevented the `AutomationRun` from proceeding. */
   policyViolation?: PolicyViolation | undefined;
-  /** Output only. Email address of the user-managed IAM service account that performs the operations against Cloud Deploy resources. */
-  serviceAccount?: string | undefined;
-  /** Output only. Time at which the automationRun was updated. */
-  updateTime?: string | undefined;
   /** Output only. The ID of the automation that initiated the operation. */
   automationId?: string | undefined;
-  /** Output only. The ID of the source target that initiates the `AutomationRun`. The value of this field is the last segment of a target name. */
-  targetId?: string | undefined;
-  /** Output only. The ID of the automation rule that initiated the operation. */
-  ruleId?: string | undefined;
-  /** Output only. Repairs a failed 'Rollout'. */
-  repairRolloutOperation?: RepairRolloutOperation | undefined;
-  /** Output only. Name of the `AutomationRun`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automationRuns/{automation_run}`. */
-  name?: string | undefined;
+  /** Output only. Explains the current state of the `AutomationRun`. Present only when an explanation is needed. */
+  stateDescription?: string | undefined;
+  /** Output only. Time at which the automationRun was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Promotes a release to a specified 'Target' as defined in a Timed Promote Release rule. */
+  timedPromoteReleaseOperation?: TimedPromoteReleaseOperation | undefined;
   /** Output only. Current state of the `AutomationRun`. */
   state?: AutomationRunStateEnum | undefined;
-  /** Output only. Unique identifier of the `AutomationRun`. */
-  uid?: string | undefined;
+  /** Output only. Earliest time the `AutomationRun` will attempt to resume. Wait-time is configured by `wait` in automation rule. */
+  waitUntilTime?: string | undefined;
+  /** Output only. Promotes a release to a specified 'Target'. */
+  promoteReleaseOperation?: PromoteReleaseOperation | undefined;
+  /** Output only. Email address of the user-managed IAM service account that performs the operations against Cloud Deploy resources. */
+  serviceAccount?: string | undefined;
+  /** Output only. Name of the `AutomationRun`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automationRuns/{automation_run}`. */
+  name?: string | undefined;
+  /** Output only. The ID of the source target that initiates the `AutomationRun`. The value of this field is the last segment of a target name. */
+  targetId?: string | undefined;
+  /** Output only. Time the `AutomationRun` expires. An `AutomationRun` expires after 14 days from its creation date. */
+  expireTime?: string | undefined;
   /** Output only. Advances a rollout to the next phase. */
   advanceRolloutOperation?: AdvanceRolloutOperation | undefined;
+  /** Output only. Unique identifier of the `AutomationRun`. */
+  uid?: string | undefined;
+  /** Output only. Repairs a failed 'Rollout'. */
+  repairRolloutOperation?: RepairRolloutOperation | undefined;
   /** Output only. Time at which the `AutomationRun` was created. */
   createTime?: string | undefined;
   /** Output only. Snapshot of the Automation taken at AutomationRun creation time. */
   automationSnapshot?: Automation | undefined;
-  /** Output only. Earliest time the `AutomationRun` will attempt to resume. Wait-time is configured by `wait` in automation rule. */
-  waitUntilTime?: string | undefined;
-  /** Output only. Time the `AutomationRun` expires. An `AutomationRun` expires after 14 days from its creation date. */
-  expireTime?: string | undefined;
-  /** Output only. Promotes a release to a specified 'Target' as defined in a Timed Promote Release rule. */
-  timedPromoteReleaseOperation?: TimedPromoteReleaseOperation | undefined;
-  /** Output only. Promotes a release to a specified 'Target'. */
-  promoteReleaseOperation?: PromoteReleaseOperation | undefined;
-  /** Output only. Explains the current state of the `AutomationRun`. Present only when an explanation is needed. */
-  stateDescription?: string | undefined;
   /** Output only. The weak etag of the `AutomationRun` resource. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** Output only. The ID of the automation rule that initiated the operation. */
+  ruleId?: string | undefined;
 }
 export interface GetProjectsLocationsDeliveryPipelinesAutomationsRequest {
   /** Required. Name of the `Automation`. Format must be `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}/automations/{automation_name}`. */
@@ -1868,6 +1868,13 @@ export interface GetProjectsLocationsDeliveryPipelinesReleasesRolloutsJobRunsReq
   /** Required. Name of the `JobRun`. Format must be `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}/releases/{release_name}/rollouts/{rollout_name}/jobRuns/{job_run_name}`. */
   name: string;
 }
+export type JobRunStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "TERMINATING"
+  | "TERMINATED";
 export type CustomCheckStatusFailureCauseEnum =
   | "FAILURE_CAUSE_UNSPECIFIED"
   | "CLOUD_BUILD_UNAVAILABLE"
@@ -1878,18 +1885,18 @@ export type CustomCheckStatusFailureCauseEnum =
 export interface CustomCheckStatus {
   /** Output only. The frequency in minutes at which the custom check is run. */
   frequency?: string | undefined;
+  /** Output only. Additional information about the analysis failure, if available. */
+  failureMessage?: string | undefined;
+  /** Output only. Custom metadata provided by the user-defined custom check operation. result. */
+  metadata?: CustomMetadata | undefined;
+  /** Output only. The task that ran for this custom check. */
+  task?: Task | undefined;
+  /** Output only. The reason the analysis failed. This will always be unspecified while the analysis is in progress or if it succeeded. */
+  failureCause?: CustomCheckStatusFailureCauseEnum | undefined;
   /** Output only. The resource name of the Cloud Build `Build` object that was used to execute the latest run of this custom action check. Format is `projects/{project}/locations/{location}/builds/{build}`. */
   latestBuild?: string | undefined;
   /** Output only. The ID of the custom check. */
   id?: string | undefined;
-  /** Output only. The reason the analysis failed. This will always be unspecified while the analysis is in progress or if it succeeded. */
-  failureCause?: CustomCheckStatusFailureCauseEnum | undefined;
-  /** Output only. Custom metadata provided by the user-defined custom check operation. result. */
-  metadata?: CustomMetadata | undefined;
-  /** Output only. Additional information about the analysis failure, if available. */
-  failureMessage?: string | undefined;
-  /** Output only. The task that ran for this custom check. */
-  task?: Task | undefined;
 }
 export type CustomCheckStatusList = Array<CustomCheckStatus>;
 /** FailedAlertPolicy contains information about an alert policy that was found to be firing during an alert policy check. */
@@ -1902,16 +1909,16 @@ export interface FailedAlertPolicy {
 export type FailedAlertPolicyList = Array<FailedAlertPolicy>;
 /** AlertPolicyCheckStatus contains information specific to a single run of an alert policy check. */
 export interface AlertPolicyCheckStatus {
-  /** Output only. The alert policies that were found to be firing during this check. This will be empty if no incidents were found. */
-  failedAlertPolicies?: FailedAlertPolicyList | undefined;
-  /** Output only. The alert policies that this analysis monitors. Format is `projects/{project}/locations/{location}/alertPolicies/{alertPolicy}`. */
-  alertPolicies?: StringList | undefined;
   /** Output only. The resolved labels used to filter for specific incidents. */
   labels?: StringMap | undefined;
-  /** Output only. The ID of this analysis. */
-  id?: string | undefined;
+  /** Output only. The alert policies that this analysis monitors. Format is `projects/{project}/locations/{location}/alertPolicies/{alertPolicy}`. */
+  alertPolicies?: StringList | undefined;
   /** Output only. Additional information about the alert policy check failure, if available. This will be empty if the alert policy check succeeded. */
   failureMessage?: string | undefined;
+  /** Output only. The alert policies that were found to be firing during this check. This will be empty if no incidents were found. */
+  failedAlertPolicies?: FailedAlertPolicyList | undefined;
+  /** Output only. The ID of this analysis. */
+  id?: string | undefined;
 }
 export type AlertPolicyCheckStatusList = Array<AlertPolicyCheckStatus>;
 /** AnalysisJobRun contains information specific to an analysis `JobRun`. */
@@ -1923,32 +1930,12 @@ export interface AnalysisJobRun {
   /** Output only. The status of the running alert policy checks configured for this analysis. */
   alertPolicyAnalyses?: AlertPolicyCheckStatusList | undefined;
 }
-/** VerifyJobRunMetadata contains metadata about the verify `JobRun`. */
-export interface VerifyJobRunMetadata {
-  /** Output only. Custom metadata provided by user-defined verify operation. */
-  custom?: CustomMetadata | undefined;
-}
-export type VerifyJobRunFailureCauseEnum =
-  | "FAILURE_CAUSE_UNSPECIFIED"
-  | "CLOUD_BUILD_UNAVAILABLE"
-  | "EXECUTION_FAILED"
-  | "DEADLINE_EXCEEDED"
-  | "VERIFICATION_CONFIG_NOT_FOUND"
-  | "CLOUD_BUILD_REQUEST_FAILED";
-/** VerifyJobRun contains information specific to a verify `JobRun`. */
-export interface VerifyJobRun {
-  /** Output only. URI of a directory containing the verify artifacts. This contains the Skaffold event log. */
-  artifactUri?: string | undefined;
-  /** Output only. Metadata containing information about the verify `JobRun`. */
-  metadata?: VerifyJobRunMetadata | undefined;
-  /** Output only. The resource name of the Cloud Build `Build` object that is used to verify. Format is `projects/{project}/locations/{location}/builds/{build}`. */
-  build?: string | undefined;
-  /** Output only. File path of the Skaffold event log relative to the artifact URI. */
-  eventLogPath?: string | undefined;
-  /** Output only. Additional information about the verify failure, if available. */
-  failureMessage?: string | undefined;
-  /** Output only. The reason the verify failed. This will always be unspecified while the verify is in progress or if it succeeded. */
-  failureCause?: VerifyJobRunFailureCauseEnum | undefined;
+/** CreateChildRolloutJobRun contains information specific to a createChildRollout `JobRun`. */
+export interface CreateChildRolloutJobRun {
+  /** Output only. Name of the `ChildRollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
+  rollout?: string | undefined;
+  /** Output only. The ID of the childRollout Phase initiated by this JobRun. */
+  rolloutPhaseId?: string | undefined;
 }
 /** PredeployJobRunMetadata contains metadata about the predeploy `JobRun`. */
 export interface PredeployJobRunMetadata {
@@ -1963,30 +1950,56 @@ export type PredeployJobRunFailureCauseEnum =
   | "CLOUD_BUILD_REQUEST_FAILED";
 /** PredeployJobRun contains information specific to a predeploy `JobRun`. */
 export interface PredeployJobRun {
-  /** Output only. Metadata containing information about the predeploy `JobRun`. */
-  metadata?: PredeployJobRunMetadata | undefined;
-  /** Output only. Additional information about the predeploy failure, if available. */
-  failureMessage?: string | undefined;
   /** Output only. The resource name of the Cloud Build `Build` object that is used to execute the custom actions associated with the predeploy Job. Format is `projects/{project}/locations/{location}/builds/{build}`. */
   build?: string | undefined;
+  /** Output only. Metadata containing information about the predeploy `JobRun`. */
+  metadata?: PredeployJobRunMetadata | undefined;
   /** Output only. The reason the predeploy failed. This will always be unspecified while the predeploy is in progress or if it succeeded. */
   failureCause?: PredeployJobRunFailureCauseEnum | undefined;
+  /** Output only. Additional information about the predeploy failure, if available. */
+  failureMessage?: string | undefined;
 }
-/** The artifacts produced by a deploy operation. */
-export interface DeployArtifact {
-  /** Output only. URI of a directory containing the artifacts. All paths are relative to this location. */
-  artifactUri?: string | undefined;
-  /** Output only. File paths of the manifests applied during the deploy operation relative to the URI. */
-  manifestPaths?: StringList | undefined;
-}
-export type DeployJobRunFailureCauseEnum =
+export type VerifyJobRunFailureCauseEnum =
   | "FAILURE_CAUSE_UNSPECIFIED"
   | "CLOUD_BUILD_UNAVAILABLE"
   | "EXECUTION_FAILED"
   | "DEADLINE_EXCEEDED"
-  | "MISSING_RESOURCES_FOR_CANARY"
-  | "CLOUD_BUILD_REQUEST_FAILED"
-  | "DEPLOY_FEATURE_NOT_SUPPORTED";
+  | "VERIFICATION_CONFIG_NOT_FOUND"
+  | "CLOUD_BUILD_REQUEST_FAILED";
+/** VerifyJobRunMetadata contains metadata about the verify `JobRun`. */
+export interface VerifyJobRunMetadata {
+  /** Output only. Custom metadata provided by user-defined verify operation. */
+  custom?: CustomMetadata | undefined;
+}
+/** VerifyJobRun contains information specific to a verify `JobRun`. */
+export interface VerifyJobRun {
+  /** Output only. Additional information about the verify failure, if available. */
+  failureMessage?: string | undefined;
+  /** Output only. The reason the verify failed. This will always be unspecified while the verify is in progress or if it succeeded. */
+  failureCause?: VerifyJobRunFailureCauseEnum | undefined;
+  /** Output only. URI of a directory containing the verify artifacts. This contains the Skaffold event log. */
+  artifactUri?: string | undefined;
+  /** Output only. File path of the Skaffold event log relative to the artifact URI. */
+  eventLogPath?: string | undefined;
+  /** Output only. Metadata containing information about the verify `JobRun`. */
+  metadata?: VerifyJobRunMetadata | undefined;
+  /** Output only. The resource name of the Cloud Build `Build` object that is used to verify. Format is `projects/{project}/locations/{location}/builds/{build}`. */
+  build?: string | undefined;
+}
+/** AdvanceChildRolloutJobRun contains information specific to a advanceChildRollout `JobRun`. */
+export interface AdvanceChildRolloutJobRun {
+  /** Output only. the ID of the ChildRollout's Phase. */
+  rolloutPhaseId?: string | undefined;
+  /** Output only. Name of the `ChildRollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
+  rollout?: string | undefined;
+}
+/** The artifacts produced by a deploy operation. */
+export interface DeployArtifact {
+  /** Output only. File paths of the manifests applied during the deploy operation relative to the URI. */
+  manifestPaths?: StringList | undefined;
+  /** Output only. URI of a directory containing the artifacts. All paths are relative to this location. */
+  artifactUri?: string | undefined;
+}
 /** CustomTargetDeployMetadata contains information from a Custom Target deploy operation. */
 export interface CustomTargetDeployMetadata {
   /** Output only. Skip message provided in the results of a custom deploy operation. */
@@ -1996,23 +2009,36 @@ export interface CustomTargetDeployMetadata {
 export interface DeployJobRunMetadata {
   /** Output only. The name of the Cloud Run Service that is associated with a `DeployJobRun`. */
   cloudRun?: CloudRunMetadata | undefined;
-  /** Output only. Custom metadata provided by user-defined deploy operation. */
-  custom?: CustomMetadata | undefined;
   /** Output only. Custom Target metadata associated with a `DeployJobRun`. */
   customTarget?: CustomTargetDeployMetadata | undefined;
+  /** Output only. Custom metadata provided by user-defined deploy operation. */
+  custom?: CustomMetadata | undefined;
 }
+export type DeployJobRunFailureCauseEnum =
+  | "FAILURE_CAUSE_UNSPECIFIED"
+  | "CLOUD_BUILD_UNAVAILABLE"
+  | "EXECUTION_FAILED"
+  | "DEADLINE_EXCEEDED"
+  | "MISSING_RESOURCES_FOR_CANARY"
+  | "CLOUD_BUILD_REQUEST_FAILED"
+  | "DEPLOY_FEATURE_NOT_SUPPORTED";
 /** DeployJobRun contains information specific to a deploy `JobRun`. */
 export interface DeployJobRun {
+  /** Output only. The resource name of the Cloud Build `Build` object that is used to deploy. Format is `projects/{project}/locations/{location}/builds/{build}`. */
+  build?: string | undefined;
   /** Output only. Additional information about the deploy failure, if available. */
   failureMessage?: string | undefined;
   /** Output only. The artifact of a deploy job run, if available. */
   artifact?: DeployArtifact | undefined;
-  /** Output only. The reason the deploy failed. This will always be unspecified while the deploy is in progress or if it succeeded. */
-  failureCause?: DeployJobRunFailureCauseEnum | undefined;
-  /** Output only. The resource name of the Cloud Build `Build` object that is used to deploy. Format is `projects/{project}/locations/{location}/builds/{build}`. */
-  build?: string | undefined;
   /** Output only. Metadata containing information about the deploy job run. */
   metadata?: DeployJobRunMetadata | undefined;
+  /** Output only. The reason the deploy failed. This will always be unspecified while the deploy is in progress or if it succeeded. */
+  failureCause?: DeployJobRunFailureCauseEnum | undefined;
+}
+/** PostdeployJobRunMetadata contains metadata about the postdeploy `JobRun`. */
+export interface PostdeployJobRunMetadata {
+  /** Output only. Custom metadata provided by user-defined postdeploy operation. */
+  custom?: CustomMetadata | undefined;
 }
 export type PostdeployJobRunFailureCauseEnum =
   | "FAILURE_CAUSE_UNSPECIFIED"
@@ -2020,77 +2046,51 @@ export type PostdeployJobRunFailureCauseEnum =
   | "EXECUTION_FAILED"
   | "DEADLINE_EXCEEDED"
   | "CLOUD_BUILD_REQUEST_FAILED";
-/** PostdeployJobRunMetadata contains metadata about the postdeploy `JobRun`. */
-export interface PostdeployJobRunMetadata {
-  /** Output only. Custom metadata provided by user-defined postdeploy operation. */
-  custom?: CustomMetadata | undefined;
-}
 /** PostdeployJobRun contains information specific to a postdeploy `JobRun`. */
 export interface PostdeployJobRun {
-  /** Output only. The reason the postdeploy failed. This will always be unspecified while the postdeploy is in progress or if it succeeded. */
-  failureCause?: PostdeployJobRunFailureCauseEnum | undefined;
-  /** Output only. The resource name of the Cloud Build `Build` object that is used to execute the custom actions associated with the postdeploy Job. Format is `projects/{project}/locations/{location}/builds/{build}`. */
-  build?: string | undefined;
-  /** Output only. Additional information about the postdeploy failure, if available. */
-  failureMessage?: string | undefined;
   /** Output only. Metadata containing information about the postdeploy `JobRun`. */
   metadata?: PostdeployJobRunMetadata | undefined;
+  /** Output only. Additional information about the postdeploy failure, if available. */
+  failureMessage?: string | undefined;
+  /** Output only. The resource name of the Cloud Build `Build` object that is used to execute the custom actions associated with the postdeploy Job. Format is `projects/{project}/locations/{location}/builds/{build}`. */
+  build?: string | undefined;
+  /** Output only. The reason the postdeploy failed. This will always be unspecified while the postdeploy is in progress or if it succeeded. */
+  failureCause?: PostdeployJobRunFailureCauseEnum | undefined;
 }
-/** CreateChildRolloutJobRun contains information specific to a createChildRollout `JobRun`. */
-export interface CreateChildRolloutJobRun {
-  /** Output only. The ID of the childRollout Phase initiated by this JobRun. */
-  rolloutPhaseId?: string | undefined;
-  /** Output only. Name of the `ChildRollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
-  rollout?: string | undefined;
-}
-/** AdvanceChildRolloutJobRun contains information specific to a advanceChildRollout `JobRun`. */
-export interface AdvanceChildRolloutJobRun {
-  /** Output only. Name of the `ChildRollout`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
-  rollout?: string | undefined;
-  /** Output only. the ID of the ChildRollout's Phase. */
-  rolloutPhaseId?: string | undefined;
-}
-export type JobRunStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "TERMINATING"
-  | "TERMINATED";
 /** A `JobRun` resource in the Cloud Deploy API. A `JobRun` contains information of a single `Rollout` job evaluation. */
 export interface JobRun {
-  /** Output only. ID of the `Rollout` job this `JobRun` corresponds to. */
-  jobId?: string | undefined;
-  /** Output only. Information specific to an analysis `JobRun`. */
-  analysisJobRun?: AnalysisJobRun | undefined;
-  /** Output only. Name of the `JobRun`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{releases}/rollouts/{rollouts}/jobRuns/{uuid}`. */
-  name?: string | undefined;
+  /** Output only. ID of the `Rollout` phase this `JobRun` belongs in. */
+  phaseId?: string | undefined;
+  /** Output only. The current state of the `JobRun`. */
+  state?: JobRunStateEnum | undefined;
   /** Output only. Time at which the `JobRun` was created. */
   createTime?: string | undefined;
-  /** Output only. Information specific to a verify `JobRun`. */
-  verifyJobRun?: VerifyJobRun | undefined;
+  /** Output only. Information specific to an analysis `JobRun`. */
+  analysisJobRun?: AnalysisJobRun | undefined;
+  /** Output only. Information specific to a createChildRollout `JobRun`. */
+  createChildRolloutJobRun?: CreateChildRolloutJobRun | undefined;
+  /** Output only. Time at which the `JobRun` ended. */
+  endTime?: string | undefined;
   /** Output only. Information specific to a predeploy `JobRun`. */
   predeployJobRun?: PredeployJobRun | undefined;
+  /** Output only. Information specific to a verify `JobRun`. */
+  verifyJobRun?: VerifyJobRun | undefined;
+  /** Output only. Unique identifier of the `JobRun`. */
+  uid?: string | undefined;
+  /** Output only. Information specific to an advanceChildRollout `JobRun` */
+  advanceChildRolloutJobRun?: AdvanceChildRolloutJobRun | undefined;
   /** Output only. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
   /** Output only. Information specific to a deploy `JobRun`. */
   deployJobRun?: DeployJobRun | undefined;
-  /** Output only. Unique identifier of the `JobRun`. */
-  uid?: string | undefined;
   /** Output only. Information specific to a postdeploy `JobRun`. */
   postdeployJobRun?: PostdeployJobRun | undefined;
   /** Output only. Time at which the `JobRun` was started. */
   startTime?: string | undefined;
-  /** Output only. Time at which the `JobRun` ended. */
-  endTime?: string | undefined;
-  /** Output only. Information specific to a createChildRollout `JobRun`. */
-  createChildRolloutJobRun?: CreateChildRolloutJobRun | undefined;
-  /** Output only. Information specific to an advanceChildRollout `JobRun` */
-  advanceChildRolloutJobRun?: AdvanceChildRolloutJobRun | undefined;
-  /** Output only. The current state of the `JobRun`. */
-  state?: JobRunStateEnum | undefined;
-  /** Output only. ID of the `Rollout` phase this `JobRun` belongs in. */
-  phaseId?: string | undefined;
+  /** Output only. ID of the `Rollout` job this `JobRun` corresponds to. */
+  jobId?: string | undefined;
+  /** Output only. Name of the `JobRun`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{releases}/rollouts/{rollouts}/jobRuns/{uuid}`. */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsDeployPoliciesRequest {
   /** Required. Name of the `DeployPolicy`. Format must be `projects/{project_id}/locations/{location_name}/deployPolicies/{deploy_policy_name}`. */
@@ -2106,12 +2106,12 @@ export interface GetProjectsLocationsTargetsRequest {
 }
 /** The request object used by `IgnoreJob`. */
 export interface IgnoreJobRequest {
-  /** Required. The phase ID the Job to ignore belongs to. */
-  phaseId?: string | undefined;
-  /** Required. The job ID for the Job to ignore. */
-  jobId?: string | undefined;
   /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. */
   overrideDeployPolicy?: StringList | undefined;
+  /** Required. The job ID for the Job to ignore. */
+  jobId?: string | undefined;
+  /** Required. The phase ID the Job to ignore belongs to. */
+  phaseId?: string | undefined;
 }
 export interface IgnoreJobProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest extends IgnoreJobRequest {
   /** Required. Name of the Rollout. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
@@ -2120,16 +2120,16 @@ export interface IgnoreJobProjectsLocationsDeliveryPipelinesReleasesRolloutsRequ
 /** The response object from `IgnoreJob`. */
 export interface IgnoreJobResponse {}
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -2140,81 +2140,81 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCustomTargetTypesRequest {
-  /** Optional. A page token, received from a previous `ListCustomTargetTypes` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
+  /** Optional. The maximum number of `CustomTargetType` objects to return. The service may return fewer than this value. If unspecified, at most 50 `CustomTargetType` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListCustomTargetTypes` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent that owns this collection of custom target types. Format must be `projects/{project_id}/locations/{location_name}`. */
   parent: string;
   /** Optional. Filter custom target types to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
-  /** Optional. The maximum number of `CustomTargetType` objects to return. The service may return fewer than this value. If unspecified, at most 50 `CustomTargetType` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
 }
 /** The response object from `ListCustomTargetTypes.` */
 export interface ListCustomTargetTypesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The `CustomTargetType` objects. */
   customTargetTypes?: CustomTargetTypeList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesRequest {
-  /** A page token, received from a previous `ListDeliveryPipelines` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** The maximum number of pipelines to return. The service may return fewer than this value. If unspecified, at most 50 pipelines will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
+  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Required. The parent, which owns this collection of pipelines. Format must be `projects/{project_id}/locations/{location_name}`. */
   parent: string;
   /** Filter pipelines to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
-  /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
+  /** A page token, received from a previous `ListDeliveryPipelines` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of pipelines to return. The service may return fewer than this value. If unspecified, at most 50 pipelines will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
 }
 export type DeliveryPipelineList = Array<DeliveryPipeline>;
 /** The response object from `ListDeliveryPipelines`. */
 export interface ListDeliveryPipelinesResponse {
-  /** The `DeliveryPipeline` objects. */
-  deliveryPipelines?: DeliveryPipelineList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The `DeliveryPipeline` objects. */
+  deliveryPipelines?: DeliveryPipelineList | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesAutomationRunsRequest {
-  /** Required. The parent `Delivery Pipeline`, which owns this collection of automationRuns. Format must be `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}`. */
-  parent: string;
-  /** Filter automationRuns to be returned. All fields can be used in the filter. */
-  filter?: string | undefined;
   /** A page token, received from a previous `ListAutomationRuns` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of automationRuns to return. The service may return fewer than this value. If unspecified, at most 50 automationRuns will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent `Delivery Pipeline`, which owns this collection of automationRuns. Format must be `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}`. */
+  parent: string;
+  /** Filter automationRuns to be returned. All fields can be used in the filter. */
+  filter?: string | undefined;
   /** Field to sort by. */
   orderBy?: string | undefined;
 }
 export type AutomationRunList = Array<AutomationRun>;
 /** The response object from `ListAutomationRuns`. */
 export interface ListAutomationRunsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The `AutomationRuns` objects. */
   automationRuns?: AutomationRunList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesAutomationsRequest {
+  /** The maximum number of automations to return. The service may return fewer than this value. If unspecified, at most 50 automations will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListAutomations` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent `Delivery Pipeline`, which owns this collection of automations. Format must be `projects/{project_id}/locations/{location_name}/deliveryPipelines/{pipeline_name}`. */
   parent: string;
   /** Filter automations to be returned. All fields can be used in the filter. */
   filter?: string | undefined;
   /** Field to sort by. */
   orderBy?: string | undefined;
-  /** A page token, received from a previous `ListAutomations` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** The maximum number of automations to return. The service may return fewer than this value. If unspecified, at most 50 automations will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
 }
 export type AutomationList = Array<Automation>;
 /** The response object from `ListAutomations`. */
@@ -2227,16 +2227,16 @@ export interface ListAutomationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesReleasesRequest {
-  /** Optional. The maximum number of `Release` objects to return. The service may return fewer than this value. If unspecified, at most 50 `Release` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The `DeliveryPipeline` which owns this collection of `Release` objects. */
   parent: string;
   /** Optional. Filter releases to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
   /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `ListReleases` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of `Release` objects to return. The service may return fewer than this value. If unspecified, at most 50 `Release` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
 }
 export type ReleaseList = Array<Release>;
 /** The response object from `ListReleases`. */
@@ -2249,60 +2249,60 @@ export interface ListReleasesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest {
-  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
-  /** Optional. The maximum number of `Rollout` objects to return. The service may return fewer than this value. If unspecified, at most 50 `Rollout` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
   /** Required. The `Release` which owns this collection of `Rollout` objects. */
   parent: string;
   /** Optional. Filter rollouts to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListRollouts` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of `Rollout` objects to return. The service may return fewer than this value. If unspecified, at most 50 `Rollout` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
 }
 export type RolloutList = Array<Rollout>;
 /** ListRolloutsResponse is the response object returned by `ListRollouts`. */
 export interface ListRolloutsResponse {
-  /** The `Rollout` objects. */
-  rollouts?: RolloutList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The `Rollout` objects. */
+  rollouts?: RolloutList | undefined;
 }
 export interface ListProjectsLocationsDeliveryPipelinesReleasesRolloutsJobRunsRequest {
-  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListJobRuns` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of `JobRun` objects to return. The service may return fewer than this value. If unspecified, at most 50 `JobRun` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
   /** Required. The `Rollout` which owns this collection of `JobRun` objects. */
   parent: string;
   /** Optional. Filter results to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
+  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
+  /** Optional. The maximum number of `JobRun` objects to return. The service may return fewer than this value. If unspecified, at most 50 `JobRun` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
 }
 export type JobRunList = Array<JobRun>;
 /** ListJobRunsResponse is the response object returned by `ListJobRuns`. */
 export interface ListJobRunsResponse {
   /** The `JobRun` objects. */
   jobRuns?: JobRunList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeployPoliciesRequest {
-  /** Required. The parent, which owns this collection of deploy policies. Format must be `projects/{project_id}/locations/{location_name}`. */
-  parent: string;
-  /** Filter deploy policies to be returned. See https://google.aip.dev/160 for more details. All fields can be used in the filter. */
-  filter?: string | undefined;
-  /** The maximum number of deploy policies to return. The service may return fewer than this value. If unspecified, at most 50 deploy policies will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListDeployPolicies` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Field to sort by. See https://google.aip.dev/132#ordering for more details. */
   orderBy?: string | undefined;
+  /** The maximum number of deploy policies to return. The service may return fewer than this value. If unspecified, at most 50 deploy policies will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The parent, which owns this collection of deploy policies. Format must be `projects/{project_id}/locations/{location_name}`. */
+  parent: string;
+  /** Filter deploy policies to be returned. See https://google.aip.dev/160 for more details. All fields can be used in the filter. */
+  filter?: string | undefined;
 }
 export type DeployPolicyList = Array<DeployPolicy>;
 /** The response object from `ListDeployPolicies`. */
@@ -2315,47 +2315,47 @@ export interface ListDeployPoliciesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsTargetsRequest {
+  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
+  orderBy?: string | undefined;
   /** Optional. The maximum number of `Target` objects to return. The service may return fewer than this value. If unspecified, at most 50 `Target` objects will be returned. The maximum value is 1000; values above 1000 will be set to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListTargets` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of targets. Format must be `projects/{project_id}/locations/{location_name}`. */
   parent: string;
   /** Optional. Filter targets to be returned. See https://google.aip.dev/160 for more details. */
   filter?: string | undefined;
-  /** Optional. Field to sort by. See https://google.aip.dev/132#ordering for more details. */
-  orderBy?: string | undefined;
+  /** Optional. A page token, received from a previous `ListTargets` call. Provide this to retrieve the subsequent page. When paginating, all other provided parameters match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** The response object from `ListTargets`. */
 export interface ListTargetsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** The `Target` objects. */
-  targets?: TargetList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The `Target` objects. */
+  targets?: TargetList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsCustomTargetTypesRequest extends Omit<
   CustomTargetType,
@@ -2363,29 +2363,29 @@ export interface PatchProjectsLocationsCustomTargetTypesRequest extends Omit<
 > {
   /** Required. Field mask is used to specify the fields to be overwritten by the update in the `CustomTargetType` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
   updateMask?: string | undefined;
-  /** Identifier. Name of the `CustomTargetType`. Format is `projects/{project}/locations/{location}/customTargetTypes/{customTargetType}`. The `customTargetType` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
-  name: string;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Identifier. Name of the `CustomTargetType`. Format is `projects/{project}/locations/{location}/customTargetTypes/{customTargetType}`. The `customTargetType` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  name: string;
   /** Optional. If set to true, updating a `CustomTargetType` that does not exist will result in the creation of a new `CustomTargetType`. */
   allowMissing?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsDeliveryPipelinesRequest extends Omit<
   DeliveryPipeline,
   "name"
 > {
-  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
-  validateOnly?: boolean | undefined;
-  /** Optional. If set to true, updating a `DeliveryPipeline` that does not exist will result in the creation of a new `DeliveryPipeline`. */
-  allowMissing?: boolean | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten by the update in the `DeliveryPipeline` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
   updateMask?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set to true, updating a `DeliveryPipeline` that does not exist will result in the creation of a new `DeliveryPipeline`. */
+  allowMissing?: boolean | undefined;
   /** Identifier. Name of the `DeliveryPipeline`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}`. The `deliveryPipeline` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
   name: string;
+  /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
+  validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsDeliveryPipelinesAutomationsRequest extends Omit<
   Automation,
@@ -2393,47 +2393,47 @@ export interface PatchProjectsLocationsDeliveryPipelinesAutomationsRequest exten
 > {
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set to true, updating a `Automation` that does not exist will result in the creation of a new `Automation`. */
-  allowMissing?: boolean | undefined;
-  /** Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`. */
-  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten by the update in the `Automation` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
   updateMask?: string | undefined;
+  /** Optional. If set to true, updating a `Automation` that does not exist will result in the creation of a new `Automation`. */
+  allowMissing?: boolean | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
+  /** Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`. */
+  name: string;
 }
 export interface PatchProjectsLocationsDeployPoliciesRequest extends Omit<DeployPolicy, "name"> {
-  /** Output only. Name of the `DeployPolicy`. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. The `deployPolicy` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
-  name: string;
-  /** Required. Field mask is used to specify the fields to be overwritten by the update in the `DeployPolicy` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
-  updateMask?: string | undefined;
   /** Optional. If set to true, updating a `DeployPolicy` that does not exist will result in the creation of a new `DeployPolicy`. */
   allowMissing?: boolean | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
-}
-export interface PatchProjectsLocationsTargetsRequest extends Omit<Target, "name"> {
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Identifier. Name of the `Target`. Format is `projects/{project}/locations/{location}/targets/{target}`. The `target` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  /** Required. Field mask is used to specify the fields to be overwritten by the update in the `DeployPolicy` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
+  updateMask?: string | undefined;
+  /** Output only. Name of the `DeployPolicy`. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. The `deployPolicy` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
   name: string;
-  /** Optional. If set to true, updating a `Target` that does not exist will result in the creation of a new `Target`. */
-  allowMissing?: boolean | undefined;
+}
+export interface PatchProjectsLocationsTargetsRequest extends Omit<Target, "name"> {
   /** Required. Field mask is used to specify the fields to be overwritten by the update in the `Target` resource. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it's in the mask. If the user doesn't provide a mask then all fields are overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the `Target`. Format is `projects/{project}/locations/{location}/targets/{target}`. The `target` component must match `[a-z]([a-z0-9-]{0,61}[a-z0-9])?` */
+  name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server knows to ignore the request if it has already been completed. The server guarantees that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Optional. If set to true, updating a `Target` that does not exist will result in the creation of a new `Target`. */
+  allowMissing?: boolean | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with an expected result, but no actual change is made. */
   validateOnly?: boolean | undefined;
 }
 /** RetryJobRequest is the request object used by `RetryJob`. */
 export interface RetryJobRequest {
+  /** Required. The job ID for the Job to retry. */
+  jobId?: string | undefined;
   /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deployPolicy}`. */
   overrideDeployPolicy?: StringList | undefined;
   /** Required. The phase ID the Job to retry belongs to. */
   phaseId?: string | undefined;
-  /** Required. The job ID for the Job to retry. */
-  jobId?: string | undefined;
 }
 export interface RetryJobProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest extends RetryJobRequest {
   /** Required. Name of the Rollout. Format is `projects/{project}/locations/{location}/deliveryPipelines/{deliveryPipeline}/releases/{release}/rollouts/{rollout}`. */
@@ -2452,16 +2452,16 @@ export interface RollbackTargetConfig {
 export interface RollbackTargetRequest {
   /** Required. ID of the `Target` that is being rolled back. */
   targetId?: string | undefined;
-  /** Optional. If provided, this must be the latest `Rollout` that is on the `Target`. */
-  rolloutToRollBack?: string | undefined;
   /** Optional. ID of the `Release` to roll back to. If this isn't specified, the previous successful `Rollout` to the specified target will be used to determine the `Release`. */
   releaseId?: string | undefined;
+  /** Optional. Configs for the rollback `Rollout`. */
+  rollbackConfig?: RollbackTargetConfig | undefined;
   /** Optional. If set to true, the request is validated and the user is provided with a `RollbackTargetResponse`. */
   validateOnly?: boolean | undefined;
   /** Required. ID of the rollback `Rollout` to create. */
   rolloutId?: string | undefined;
-  /** Optional. Configs for the rollback `Rollout`. */
-  rollbackConfig?: RollbackTargetConfig | undefined;
+  /** Optional. If provided, this must be the latest `Rollout` that is on the `Target`. */
+  rolloutToRollBack?: string | undefined;
   /** Optional. Deploy policies to override. Format is `projects/{project}/locations/{location}/deployPolicies/{deploy_policy}`. */
   overrideDeployPolicy?: StringList | undefined;
 }
@@ -3156,7 +3156,7 @@ export const getProjectsLocationsDeliveryPipelines: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetProjectsLocationsDeliveryPipelinesRequest>,
-  output: __S(311, __c9, 23) as any as S.Schema<DeliveryPipeline>,
+  output: __S(312, __c9, 24) as any as S.Schema<DeliveryPipeline>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3253,7 +3253,7 @@ export const getProjectsLocationsDeliveryPipelinesReleasesRollouts: API.Operatio
     __c48,
     0,
   ) as any as S.Schema<GetProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest>,
-  output: __S(744, __c23, 8) as any as S.Schema<Rollout>,
+  output: __S(745, __c23, 9) as any as S.Schema<Rollout>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4014,17 +4014,17 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
           details: S.optional(__S(64, __c2, 0)),
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          done: S.optional(S.Boolean),
           error: S.optional(__S(65, __c2, 1)),
           response: S.optional(__S(32, __c1, 0)),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(32, __c1, 0)),
           name: S.optional(S.String),
         }),
@@ -4042,10 +4042,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(2176, __c68, 0)),
-          image: S.optional(S.String),
           env: S.optional(__S(96, __c3, 0)),
+          image: S.optional(S.String),
           command: S.optional(__S(2176, __c68, 0)),
+          args: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ContainerTask" });
     case 1:
@@ -4061,9 +4061,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ref: S.optional(S.String),
           path: S.optional(S.String),
           repository: S.optional(S.String),
+          ref: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkaffoldGCBRepoSource" });
     case 1:
@@ -4084,8 +4084,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          configs: S.optional(__S(2176, __c68, 0)),
           googleCloudBuildRepo: S.optional(__S(160, __c5, 0)),
+          configs: S.optional(__S(2176, __c68, 0)),
           git: S.optional(__S(161, __c5, 1)),
           googleCloudStorage: S.optional(__S(162, __c5, 2)),
         }),
@@ -4095,32 +4095,32 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          renderAction: S.optional(S.String),
-          includeSkaffoldModules: S.optional(__S(164, __c5, 4)),
           deployAction: S.optional(S.String),
+          includeSkaffoldModules: S.optional(__S(164, __c5, 4)),
+          renderAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomTargetSkaffoldActions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          render: S.optional(__S(129, __c4, 1)),
           deploy: S.optional(__S(129, __c4, 1)),
+          render: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "CustomTargetTasks" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           uid: S.optional(S.String),
+          customActions: S.optional(__S(165, __c5, 5)),
           etag: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          customActions: S.optional(__S(165, __c5, 5)),
-          tasks: S.optional(__S(166, __c5, 6)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
           customTargetTypeId: S.optional(S.String),
+          tasks: S.optional(__S(166, __c5, 6)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomTargetType" });
   }
@@ -4130,12 +4130,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(311, __c9, 23),
+          __S(312, __c9, 24),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             deliveryPipelineId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4152,9 +4152,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
           status: S.optional(S.Boolean),
           missingTargets: S.optional(__S(2176, __c68, 0)),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetsPresentCondition" });
   }
@@ -4162,16 +4162,21 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(129, __c4, 1));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          task: S.optional(__S(129, __c4, 1)),
-          frequency: S.optional(S.String),
-          id: S.optional(S.String),
+          actions: S.optional(__S(2176, __c68, 0)),
+          tasks: S.optional(__S(256, __c8, 0)),
         }),
-      ).annotate({ identifier: "CustomCheck" });
-    case 1:
-      return S.Array(__S(256, __c8, 0));
+      ).annotate({ identifier: "Postdeploy" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          tasks: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "Verify" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(96, __c3, 0)),
@@ -4179,37 +4184,24 @@ function __c8(j: number): any {
           alertPolicies: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "AlertPolicyCheck" });
-    case 3:
-      return S.Array(__S(258, __c8, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          alertPolicyChecks: S.optional(__S(259, __c8, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudAnalysis" });
+      return S.Array(__S(259, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          duration: S.optional(S.String),
-          customChecks: S.optional(__S(257, __c8, 1)),
-          googleCloud: S.optional(__S(260, __c8, 4)),
+          alertPolicyChecks: S.optional(__S(260, __c8, 4)),
         }),
-      ).annotate({ identifier: "Analysis" });
+      ).annotate({ identifier: "GoogleCloudAnalysis" });
     case 6:
-      return S.Array(__S(129, __c4, 1));
+      return S.suspend(() =>
+        S.Struct({
+          task: S.optional(__S(129, __c4, 1)),
+          id: S.optional(S.String),
+          frequency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomCheck" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          tasks: S.optional(__S(262, __c8, 6)),
-        }),
-      ).annotate({ identifier: "Verify" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(__S(2176, __c68, 0)),
-          tasks: S.optional(__S(262, __c8, 6)),
-        }),
-      ).annotate({ identifier: "Predeploy" });
+      return S.Array(__S(262, __c8, 6));
   }
 }
 function __c9(j: number): any {
@@ -4217,182 +4209,190 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tasks: S.optional(__S(262, __c8, 6)),
-          actions: S.optional(__S(2176, __c68, 0)),
+          status: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Postdeploy" });
+      ).annotate({ identifier: "PipelineReadyCondition" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          analysis: S.optional(__S(261, __c8, 5)),
-          postdeploy: S.optional(__S(288, __c9, 0)),
-          verifyConfig: S.optional(__S(263, __c8, 7)),
-          verify: S.optional(S.Boolean),
-          predeploy: S.optional(__S(264, __c8, 8)),
-        }),
-      ).annotate({ identifier: "Standard" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          priorRevisionTags: S.optional(__S(2176, __c68, 0)),
-          automaticTrafficControl: S.optional(S.Boolean),
-          canaryRevisionTags: S.optional(__S(2176, __c68, 0)),
-          stableRevisionTags: S.optional(__S(2176, __c68, 0)),
-        }),
-      ).annotate({ identifier: "CloudRunConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          propagateService: S.optional(S.Boolean),
-          destinationIds: S.optional(__S(2176, __c68, 0)),
-        }),
-      ).annotate({ identifier: "RouteDestinations" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          httpRoute: S.optional(S.String),
-          deployment: S.optional(S.String),
-          stableCutbackDuration: S.optional(S.String),
-          routeUpdateWaitTime: S.optional(S.String),
-          routeDestinations: S.optional(__S(291, __c9, 3)),
-          podSelectorLabel: S.optional(S.String),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GatewayServiceMesh" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          deployment: S.optional(S.String),
-          disablePodOverprovisioning: S.optional(S.Boolean),
-          podSelectorLabel: S.optional(S.String),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceNetworking" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          gatewayServiceMesh: S.optional(__S(292, __c9, 4)),
-          serviceNetworking: S.optional(__S(293, __c9, 5)),
-        }),
-      ).annotate({ identifier: "KubernetesConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cloudRun: S.optional(__S(290, __c9, 2)),
-          kubernetes: S.optional(__S(294, __c9, 6)),
-        }),
-      ).annotate({ identifier: "RuntimeConfig" });
-    case 8:
-      return S.Array(S.Number);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          predeploy: S.optional(__S(264, __c8, 8)),
-          verify: S.optional(S.Boolean),
-          analysis: S.optional(__S(261, __c8, 5)),
-          percentages: S.optional(__S(296, __c9, 8)),
-          verifyConfig: S.optional(__S(263, __c8, 7)),
-          postdeploy: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "CanaryDeployment" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          phaseId: S.optional(S.String),
-          predeploy: S.optional(__S(264, __c8, 8)),
-          profiles: S.optional(__S(2176, __c68, 0)),
-          verifyConfig: S.optional(__S(263, __c8, 7)),
-          verify: S.optional(S.Boolean),
-          percentage: S.optional(S.Number),
-          postdeploy: S.optional(__S(288, __c9, 0)),
-          analysis: S.optional(__S(261, __c8, 5)),
-        }),
-      ).annotate({ identifier: "PhaseConfig" });
-    case 11:
-      return S.Array(__S(298, __c9, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          phaseConfigs: S.optional(__S(299, __c9, 11)),
-        }),
-      ).annotate({ identifier: "CustomCanaryDeployment" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          runtimeConfig: S.optional(__S(295, __c9, 7)),
-          canaryDeployment: S.optional(__S(297, __c9, 9)),
-          customCanaryDeployment: S.optional(__S(300, __c9, 12)),
-        }),
-      ).annotate({ identifier: "Canary" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          standard: S.optional(__S(289, __c9, 1)),
-          canary: S.optional(__S(301, __c9, 13)),
-        }),
-      ).annotate({ identifier: "Strategy" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          matchTargetLabels: S.optional(__S(96, __c3, 0)),
-          values: S.optional(__S(96, __c3, 0)),
-        }),
-      ).annotate({ identifier: "DeployParameters" });
-    case 16:
-      return S.Array(__S(303, __c9, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          profiles: S.optional(__S(2176, __c68, 0)),
-          strategy: S.optional(__S(302, __c9, 14)),
-          deployParameters: S.optional(__S(304, __c9, 16)),
-          targetId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Stage" });
-    case 18:
-      return S.Array(__S(305, __c9, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          stages: S.optional(__S(306, __c9, 18)),
-        }),
-      ).annotate({ identifier: "SerialPipeline" });
-    case 20:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.Boolean),
           errorDetails: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetsTypeCondition" });
-    case 21:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PipelineReadyCondition" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          targetsTypeCondition: S.optional(__S(308, __c9, 20)),
-          pipelineReadyCondition: S.optional(__S(309, __c9, 21)),
+          pipelineReadyCondition: S.optional(__S(288, __c9, 0)),
+          targetsTypeCondition: S.optional(__S(289, __c9, 1)),
           targetsPresentCondition: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "PipelineCondition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(96, __c3, 0)),
+          matchTargetLabels: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "DeployParameters" });
+    case 4:
+      return S.Array(__S(291, __c9, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          tasks: S.optional(__S(256, __c8, 0)),
+          actions: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "Predeploy" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          googleCloud: S.optional(__S(261, __c8, 5)),
+          duration: S.optional(S.String),
+          customChecks: S.optional(__S(263, __c8, 7)),
+        }),
+      ).annotate({ identifier: "Analysis" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          predeploy: S.optional(__S(293, __c9, 5)),
+          postdeploy: S.optional(__S(257, __c8, 1)),
+          verify: S.optional(S.Boolean),
+          verifyConfig: S.optional(__S(258, __c8, 2)),
+          analysis: S.optional(__S(294, __c9, 6)),
+        }),
+      ).annotate({ identifier: "Standard" });
+    case 8:
+      return S.Array(S.Number);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          postdeploy: S.optional(__S(257, __c8, 1)),
+          verify: S.optional(S.Boolean),
+          analysis: S.optional(__S(294, __c9, 6)),
+          verifyConfig: S.optional(__S(258, __c8, 2)),
+          predeploy: S.optional(__S(293, __c9, 5)),
+          percentages: S.optional(__S(296, __c9, 8)),
+        }),
+      ).annotate({ identifier: "CanaryDeployment" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          deployment: S.optional(S.String),
+          podSelectorLabel: S.optional(S.String),
+          service: S.optional(S.String),
+          disablePodOverprovisioning: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ServiceNetworking" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          propagateService: S.optional(S.Boolean),
+          destinationIds: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "RouteDestinations" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          podSelectorLabel: S.optional(S.String),
+          deployment: S.optional(S.String),
+          httpRoute: S.optional(S.String),
+          routeUpdateWaitTime: S.optional(S.String),
+          service: S.optional(S.String),
+          stableCutbackDuration: S.optional(S.String),
+          routeDestinations: S.optional(__S(299, __c9, 11)),
+        }),
+      ).annotate({ identifier: "GatewayServiceMesh" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          serviceNetworking: S.optional(__S(298, __c9, 10)),
+          gatewayServiceMesh: S.optional(__S(300, __c9, 12)),
+        }),
+      ).annotate({ identifier: "KubernetesConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          canaryRevisionTags: S.optional(__S(2176, __c68, 0)),
+          stableRevisionTags: S.optional(__S(2176, __c68, 0)),
+          priorRevisionTags: S.optional(__S(2176, __c68, 0)),
+          automaticTrafficControl: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CloudRunConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          kubernetes: S.optional(__S(301, __c9, 13)),
+          cloudRun: S.optional(__S(302, __c9, 14)),
+        }),
+      ).annotate({ identifier: "RuntimeConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          profiles: S.optional(__S(2176, __c68, 0)),
+          analysis: S.optional(__S(294, __c9, 6)),
+          verify: S.optional(S.Boolean),
+          percentage: S.optional(S.Number),
+          postdeploy: S.optional(__S(257, __c8, 1)),
+          predeploy: S.optional(__S(293, __c9, 5)),
+          phaseId: S.optional(S.String),
+          verifyConfig: S.optional(__S(258, __c8, 2)),
+        }),
+      ).annotate({ identifier: "PhaseConfig" });
+    case 17:
+      return S.Array(__S(304, __c9, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          phaseConfigs: S.optional(__S(305, __c9, 17)),
+        }),
+      ).annotate({ identifier: "CustomCanaryDeployment" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          canaryDeployment: S.optional(__S(297, __c9, 9)),
+          runtimeConfig: S.optional(__S(303, __c9, 15)),
+          customCanaryDeployment: S.optional(__S(306, __c9, 18)),
+        }),
+      ).annotate({ identifier: "Canary" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          standard: S.optional(__S(295, __c9, 7)),
+          canary: S.optional(__S(307, __c9, 19)),
+        }),
+      ).annotate({ identifier: "Strategy" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          targetId: S.optional(S.String),
+          deployParameters: S.optional(__S(292, __c9, 4)),
+          profiles: S.optional(__S(2176, __c68, 0)),
+          strategy: S.optional(__S(308, __c9, 20)),
+        }),
+      ).annotate({ identifier: "Stage" });
+    case 22:
+      return S.Array(__S(309, __c9, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          serialPipeline: S.optional(__S(307, __c9, 19)),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(96, __c3, 0)),
+          stages: S.optional(__S(310, __c9, 22)),
+        }),
+      ).annotate({ identifier: "SerialPipeline" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
           updateTime: S.optional(S.String),
-          uid: S.optional(S.String),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
-          condition: S.optional(__S(310, __c9, 22)),
+          createTime: S.optional(S.String),
+          condition: S.optional(__S(290, __c9, 2)),
           suspended: S.optional(S.Boolean),
           name: S.optional(S.String),
+          serialPipeline: S.optional(__S(311, __c9, 23)),
+          etag: S.optional(S.String),
+          uid: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "DeliveryPipeline" });
   }
@@ -4404,10 +4404,10 @@ function __c10(j: number): any {
         S.Extend(
           __S(400, __c12, 16),
           S.Struct({
+            requestId: S.optional(S.String.pipe(T.Query())),
             automationId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4452,88 +4452,88 @@ function __c12(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          targetsList: S.optional(__S(387, __c12, 3)),
           nextPromotionTime: S.optional(S.String),
+          targetsList: S.optional(__S(387, __c12, 3)),
         }),
       ).annotate({ identifier: "TimedPromoteReleaseCondition" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          timedPromoteReleaseCondition: S.optional(__S(388, __c12, 4)),
           targetsPresentCondition: S.optional(__S(224, __c7, 0)),
+          timedPromoteReleaseCondition: S.optional(__S(388, __c12, 4)),
         }),
       ).annotate({ identifier: "AutomationRuleCondition" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(389, __c12, 5)),
-          sourcePhases: S.optional(__S(2176, __c68, 0)),
-          wait: S.optional(S.String),
-          id: S.optional(S.String),
+          destinationPhase: S.optional(S.String),
+          disableRollbackIfRolloutPending: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AdvanceRolloutRule" });
+      ).annotate({ identifier: "Rollback" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(S.String),
-          id: S.optional(S.String),
-          condition: S.optional(__S(389, __c12, 5)),
-          destinationTargetId: S.optional(S.String),
-          destinationPhase: S.optional(S.String),
-          schedule: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimedPromoteReleaseRule" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          wait: S.optional(S.String),
-          condition: S.optional(__S(389, __c12, 5)),
-          id: S.optional(S.String),
-          destinationTargetId: S.optional(S.String),
-          destinationPhase: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PromoteReleaseRule" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          disableRollbackIfRolloutPending: S.optional(S.Boolean),
-          destinationPhase: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Rollback" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          wait: S.optional(S.String),
           backoffMode: S.optional(S.String),
+          wait: S.optional(S.String),
           attempts: S.optional(S.String),
         }),
       ).annotate({ identifier: "Clouddeploy_Retry" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          rollback: S.optional(__S(390, __c12, 6)),
+          retry: S.optional(__S(391, __c12, 7)),
+        }),
+      ).annotate({ identifier: "RepairPhaseConfig" });
+    case 9:
+      return S.Array(__S(392, __c12, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          phases: S.optional(__S(2176, __c68, 0)),
+          condition: S.optional(__S(389, __c12, 5)),
+          jobs: S.optional(__S(2176, __c68, 0)),
+          id: S.optional(S.String),
+          repairPhases: S.optional(__S(393, __c12, 9)),
+        }),
+      ).annotate({ identifier: "RepairRolloutRule" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          rollback: S.optional(__S(393, __c12, 9)),
-          retry: S.optional(__S(394, __c12, 10)),
+          wait: S.optional(S.String),
+          id: S.optional(S.String),
+          sourcePhases: S.optional(__S(2176, __c68, 0)),
+          condition: S.optional(__S(389, __c12, 5)),
         }),
-      ).annotate({ identifier: "RepairPhaseConfig" });
+      ).annotate({ identifier: "AdvanceRolloutRule" });
     case 12:
-      return S.Array(__S(395, __c12, 11));
+      return S.suspend(() =>
+        S.Struct({
+          schedule: S.optional(S.String),
+          destinationPhase: S.optional(S.String),
+          id: S.optional(S.String),
+          condition: S.optional(__S(389, __c12, 5)),
+          timeZone: S.optional(S.String),
+          destinationTargetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimedPromoteReleaseRule" });
     case 13:
       return S.suspend(() =>
         S.Struct({
+          destinationPhase: S.optional(S.String),
+          destinationTargetId: S.optional(S.String),
           condition: S.optional(__S(389, __c12, 5)),
+          wait: S.optional(S.String),
           id: S.optional(S.String),
-          repairPhases: S.optional(__S(396, __c12, 12)),
-          phases: S.optional(__S(2176, __c68, 0)),
-          jobs: S.optional(__S(2176, __c68, 0)),
         }),
-      ).annotate({ identifier: "RepairRolloutRule" });
+      ).annotate({ identifier: "PromoteReleaseRule" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          advanceRolloutRule: S.optional(__S(390, __c12, 6)),
-          timedPromoteReleaseRule: S.optional(__S(391, __c12, 7)),
-          promoteReleaseRule: S.optional(__S(392, __c12, 8)),
-          repairRolloutRule: S.optional(__S(397, __c12, 13)),
+          repairRolloutRule: S.optional(__S(394, __c12, 10)),
+          advanceRolloutRule: S.optional(__S(395, __c12, 11)),
+          timedPromoteReleaseRule: S.optional(__S(396, __c12, 12)),
+          promoteReleaseRule: S.optional(__S(397, __c12, 13)),
         }),
       ).annotate({ identifier: "AutomationRule" });
     case 15:
@@ -4541,18 +4541,18 @@ function __c12(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          selector: S.optional(__S(385, __c12, 1)),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
+          uid: S.optional(S.String),
+          suspended: S.optional(S.Boolean),
+          labels: S.optional(__S(96, __c3, 0)),
+          serviceAccount: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          selector: S.optional(__S(385, __c12, 1)),
-          suspended: S.optional(S.Boolean),
           rules: S.optional(__S(399, __c12, 15)),
-          etag: S.optional(S.String),
-          labels: S.optional(__S(96, __c3, 0)),
-          uid: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Automation" });
   }
@@ -4564,11 +4564,11 @@ function __c13(j: number): any {
         S.Extend(
           __S(623, __c19, 15),
           S.Struct({
-            releaseId: S.optional(S.String.pipe(T.Query())),
             overrideDeployPolicy: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+            releaseId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4601,11 +4601,50 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          artifactStorage: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
+          customTargetType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DefaultPool" });
+      ).annotate({ identifier: "CustomTarget" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          membership: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnthosCluster" });
+    case 2:
+      return S.Array(__S(513, __c16, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          proxyUrl: S.optional(S.String),
+          internalIp: S.optional(S.Boolean),
+          cluster: S.optional(S.String),
+          dnsEndpoint: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GkeCluster" });
+    case 4:
+      return S.Array(__S(515, __c16, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          anthosClusters: S.optional(__S(514, __c16, 2)),
+          gkeClusters: S.optional(__S(516, __c16, 4)),
+        }),
+      ).annotate({ identifier: "AssociatedEntities" });
+    case 6:
+      return S.Record(S.String, __S(517, __c16, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudRunLocation" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          targetIds: S.optional(__S(2176, __c68, 0)),
+        }),
+      ).annotate({ identifier: "MultiTarget" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           serviceAccount: S.optional(S.String),
@@ -4613,88 +4652,49 @@ function __c16(j: number): any {
           artifactStorage: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivatePool" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          defaultPool: S.optional(__S(512, __c16, 0)),
-          executionTimeout: S.optional(S.String),
-          usages: S.optional(__S(480, __c15, 0)),
-          verbose: S.optional(S.Boolean),
-          artifactStorage: S.optional(S.String),
-          workerPool: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          privatePool: S.optional(__S(513, __c16, 1)),
-        }),
-      ).annotate({ identifier: "ExecutionConfig" });
-    case 3:
-      return S.Array(__S(514, __c16, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          customTargetType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomTarget" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          targetIds: S.optional(__S(2176, __c68, 0)),
-        }),
-      ).annotate({ identifier: "MultiTarget" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          membership: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnthosCluster" });
-    case 7:
-      return S.Array(__S(518, __c16, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          cluster: S.optional(S.String),
-          proxyUrl: S.optional(S.String),
-          dnsEndpoint: S.optional(S.Boolean),
-          internalIp: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GkeCluster" });
-    case 9:
-      return S.Array(__S(520, __c16, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          anthosClusters: S.optional(__S(519, __c16, 7)),
-          gkeClusters: S.optional(__S(521, __c16, 9)),
+          serviceAccount: S.optional(S.String),
+          artifactStorage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AssociatedEntities" });
+      ).annotate({ identifier: "DefaultPool" });
     case 11:
-      return S.Record(S.String, __S(522, __c16, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
+          privatePool: S.optional(__S(521, __c16, 9)),
+          executionTimeout: S.optional(S.String),
+          artifactStorage: S.optional(S.String),
+          workerPool: S.optional(S.String),
+          verbose: S.optional(S.Boolean),
+          usages: S.optional(__S(480, __c15, 0)),
+          defaultPool: S.optional(__S(522, __c16, 10)),
+          serviceAccount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudRunLocation" });
+      ).annotate({ identifier: "ExecutionConfig" });
+    case 12:
+      return S.Array(__S(523, __c16, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          targetId: S.optional(S.String),
-          executionConfigs: S.optional(__S(515, __c16, 3)),
-          customTarget: S.optional(__S(516, __c16, 4)),
-          multiTarget: S.optional(__S(517, __c16, 5)),
-          updateTime: S.optional(S.String),
-          deployParameters: S.optional(__S(96, __c3, 0)),
           etag: S.optional(S.String),
-          labels: S.optional(__S(96, __c3, 0)),
-          associatedEntities: S.optional(__S(523, __c16, 11)),
-          uid: S.optional(S.String),
-          run: S.optional(__S(524, __c16, 12)),
-          createTime: S.optional(S.String),
-          gke: S.optional(__S(520, __c16, 8)),
-          anthosCluster: S.optional(__S(518, __c16, 6)),
-          requireApproval: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          customTarget: S.optional(__S(512, __c16, 0)),
+          associatedEntities: S.optional(__S(518, __c16, 6)),
+          anthosCluster: S.optional(__S(513, __c16, 1)),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
+          uid: S.optional(S.String),
+          run: S.optional(__S(519, __c16, 7)),
+          name: S.optional(S.String),
+          targetId: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
+          gke: S.optional(__S(515, __c16, 3)),
+          multiTarget: S.optional(__S(520, __c16, 8)),
+          executionConfigs: S.optional(__S(524, __c16, 12)),
+          requireApproval: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          deployParameters: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "Target" });
   }
@@ -4704,12 +4704,12 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kubectl: S.optional(S.String),
           kpt: S.optional(S.String),
-          helm: S.optional(S.String),
           docker: S.optional(S.String),
-          skaffold: S.optional(S.String),
+          helm: S.optional(S.String),
+          kubectl: S.optional(S.String),
           kustomize: S.optional(S.String),
+          skaffold: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolVersions" });
   }
@@ -4725,133 +4725,133 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          canaryDeployment: S.optional(S.String),
-          kubernetesNamespace: S.optional(S.String),
-          deployment: S.optional(S.String),
+          image: S.optional(S.String),
+          tag: S.optional(S.String),
         }),
-      ).annotate({ identifier: "KubernetesRenderMetadata" });
+      ).annotate({ identifier: "BuildArtifact" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          job: S.optional(S.String),
-          service: S.optional(S.String),
-          revision: S.optional(S.String),
-          workerPool: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudRunRenderMetadata" });
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          custom: S.optional(__S(448, __c14, 0)),
-          kubernetes: S.optional(__S(608, __c19, 0)),
-          cloudRun: S.optional(__S(609, __c19, 1)),
+          skaffoldConfigPath: S.optional(S.String),
+          jobManifestsPath: S.optional(S.String),
+          manifestPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RenderMetadata" });
+      ).annotate({ identifier: "PhaseArtifact" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          failureMessage: S.optional(S.String),
-          failureCause: S.optional(S.String),
-          renderingBuild: S.optional(S.String),
-          metadata: S.optional(__S(610, __c19, 2)),
-          renderingState: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TargetRender" });
+      return S.Record(S.String, __S(610, __c19, 2));
     case 4:
-      return S.Record(S.String, __S(611, __c19, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          supportExpirationTime: S.optional(S.String),
-          maintenanceModeTime: S.optional(S.String),
-          status: S.optional(S.Boolean),
-          toolVersionSupportState: S.optional(S.String),
+          artifactUri: S.optional(S.String),
+          manifestPath: S.optional(S.String),
+          phaseArtifacts: S.optional(__S(611, __c19, 3)),
+          skaffoldConfigPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ToolVersionSupportedCondition" });
+      ).annotate({ identifier: "TargetArtifact" });
+    case 5:
+      return S.Record(S.String, __S(612, __c19, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maintenanceModeTime: S.optional(S.String),
-          status: S.optional(S.Boolean),
           supportExpirationTime: S.optional(S.String),
+          maintenanceModeTime: S.optional(S.String),
           skaffoldSupportState: S.optional(S.String),
+          status: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SkaffoldSupportedCondition" });
     case 7:
       return S.suspend(() =>
         S.Struct({
+          maintenanceModeTime: S.optional(S.String),
           status: S.optional(S.Boolean),
+          toolVersionSupportState: S.optional(S.String),
+          supportExpirationTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReleaseReadyCondition" });
+      ).annotate({ identifier: "ToolVersionSupportedCondition" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          kptVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
-          skaffoldSupportedCondition: S.optional(__S(614, __c19, 6)),
-          helmVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
-          dockerVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
-          skaffoldVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
-          releaseReadyCondition: S.optional(__S(615, __c19, 7)),
-          kustomizeVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
-          kubectlVersionSupportedCondition: S.optional(__S(613, __c19, 5)),
+          status: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ReleaseCondition" });
+      ).annotate({ identifier: "ReleaseReadyCondition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          jobManifestsPath: S.optional(S.String),
-          manifestPath: S.optional(S.String),
-          skaffoldConfigPath: S.optional(S.String),
+          skaffoldSupportedCondition: S.optional(__S(614, __c19, 6)),
+          kptVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
+          dockerVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
+          kubectlVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
+          skaffoldVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
+          releaseReadyCondition: S.optional(__S(616, __c19, 8)),
+          kustomizeVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
+          helmVersionSupportedCondition: S.optional(__S(615, __c19, 7)),
         }),
-      ).annotate({ identifier: "PhaseArtifact" });
+      ).annotate({ identifier: "ReleaseCondition" });
     case 10:
-      return S.Record(S.String, __S(617, __c19, 9));
+      return S.suspend(() =>
+        S.Struct({
+          revision: S.optional(S.String),
+          service: S.optional(S.String),
+          job: S.optional(S.String),
+          workerPool: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudRunRenderMetadata" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          phaseArtifacts: S.optional(__S(618, __c19, 10)),
-          manifestPath: S.optional(S.String),
-          skaffoldConfigPath: S.optional(S.String),
-          artifactUri: S.optional(S.String),
+          kubernetesNamespace: S.optional(S.String),
+          canaryDeployment: S.optional(S.String),
+          deployment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TargetArtifact" });
+      ).annotate({ identifier: "KubernetesRenderMetadata" });
     case 12:
-      return S.Record(S.String, __S(619, __c19, 11));
+      return S.suspend(() =>
+        S.Struct({
+          cloudRun: S.optional(__S(618, __c19, 10)),
+          custom: S.optional(__S(448, __c14, 0)),
+          kubernetes: S.optional(__S(619, __c19, 11)),
+        }),
+      ).annotate({ identifier: "RenderMetadata" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
-          image: S.optional(S.String),
+          renderingState: S.optional(S.String),
+          failureCause: S.optional(S.String),
+          renderingBuild: S.optional(S.String),
+          failureMessage: S.optional(S.String),
+          metadata: S.optional(__S(620, __c19, 12)),
         }),
-      ).annotate({ identifier: "BuildArtifact" });
+      ).annotate({ identifier: "TargetRender" });
     case 14:
-      return S.Array(__S(621, __c19, 13));
+      return S.Record(S.String, __S(621, __c19, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
           name: S.optional(S.String),
-          targetRenders: S.optional(__S(612, __c19, 4)),
+          toolVersions: S.optional(__S(544, __c17, 0)),
+          deliveryPipelineSnapshot: S.optional(__S(312, __c9, 24)),
+          uid: S.optional(S.String),
+          skaffoldConfigUri: S.optional(S.String),
+          buildArtifacts: S.optional(__S(609, __c19, 1)),
+          renderEndTime: S.optional(S.String),
           deployParameters: S.optional(__S(96, __c3, 0)),
-          targetSnapshots: S.optional(__S(640, __c20, 0)),
-          condition: S.optional(__S(616, __c19, 8)),
-          renderState: S.optional(S.String),
-          etag: S.optional(S.String),
+          skaffoldConfigPath: S.optional(S.String),
+          abandoned: S.optional(S.Boolean),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
-          labels: S.optional(__S(96, __c3, 0)),
-          skaffoldConfigUri: S.optional(S.String),
-          renderStartTime: S.optional(S.String),
-          skaffoldConfigPath: S.optional(S.String),
-          targetArtifacts: S.optional(__S(620, __c19, 12)),
-          deliveryPipelineSnapshot: S.optional(__S(311, __c9, 23)),
-          skaffoldVersion: S.optional(S.String),
-          abandoned: S.optional(S.Boolean),
-          buildArtifacts: S.optional(__S(622, __c19, 14)),
-          customTargetTypeSnapshots: S.optional(__S(576, __c18, 0)),
-          toolVersions: S.optional(__S(544, __c17, 0)),
+          targetSnapshots: S.optional(__S(640, __c20, 0)),
+          etag: S.optional(S.String),
+          renderState: S.optional(S.String),
+          targetArtifacts: S.optional(__S(613, __c19, 5)),
           createTime: S.optional(S.String),
-          renderEndTime: S.optional(S.String),
+          renderStartTime: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
+          condition: S.optional(__S(617, __c19, 9)),
+          skaffoldVersion: S.optional(S.String),
+          targetRenders: S.optional(__S(622, __c19, 14)),
+          customTargetTypeSnapshots: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "Release" });
   }
@@ -4867,14 +4867,14 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(744, __c23, 8),
+          __S(745, __c23, 9),
           S.Struct({
-            overrideDeployPolicy: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            startingPhaseId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            overrideDeployPolicy: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
             rolloutId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            startingPhaseId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4891,12 +4891,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.optional(S.String),
-          serviceUrls: S.optional(__S(2176, __c68, 0)),
-          workerPool: S.optional(S.String),
-          service: S.optional(S.String),
           job: S.optional(S.String),
+          serviceUrls: S.optional(__S(2176, __c68, 0)),
+          service: S.optional(S.String),
           previousRevision: S.optional(S.String),
+          revision: S.optional(S.String),
+          workerPool: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudRunMetadata" });
   }
@@ -4906,92 +4906,100 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repairAutomationRuns: S.optional(__S(2176, __c68, 0)),
-          advanceAutomationRuns: S.optional(__S(2176, __c68, 0)),
-          promoteAutomationRun: S.optional(S.String),
+          customChecks: S.optional(__S(263, __c8, 7)),
+          googleCloud: S.optional(__S(261, __c8, 5)),
+          duration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutomationRolloutMetadata" });
+      ).annotate({ identifier: "AnalysisJob" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          automation: S.optional(__S(736, __c23, 0)),
+          skipMessage: S.optional(S.String),
+          analysisJob: S.optional(__S(736, __c23, 0)),
+          jobRun: S.optional(S.String),
+          deployJob: S.optional(__S(1792, __c56, 0)),
+          verifyJob: S.optional(__S(258, __c8, 2)),
+          postdeployJob: S.optional(__S(257, __c8, 1)),
+          state: S.optional(S.String),
+          predeployJob: S.optional(__S(257, __c8, 1)),
+          createChildRolloutJob: S.optional(__S(1792, __c56, 0)),
+          advanceChildRolloutJob: S.optional(__S(1792, __c56, 0)),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Job" });
+    case 2:
+      return S.Array(__S(737, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          advanceRolloutJobs: S.optional(__S(738, __c23, 2)),
+          createRolloutJobs: S.optional(__S(738, __c23, 2)),
+        }),
+      ).annotate({ identifier: "ChildRolloutJobs" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          analysisJob: S.optional(__S(737, __c23, 1)),
+          predeployJob: S.optional(__S(737, __c23, 1)),
+          verifyJob: S.optional(__S(737, __c23, 1)),
+          deployJob: S.optional(__S(737, __c23, 1)),
+          postdeployJob: S.optional(__S(737, __c23, 1)),
+        }),
+      ).annotate({ identifier: "DeploymentJobs" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          skipMessage: S.optional(S.String),
+          childRolloutJobs: S.optional(__S(739, __c23, 3)),
+          id: S.optional(S.String),
+          deploymentJobs: S.optional(__S(740, __c23, 4)),
+        }),
+      ).annotate({ identifier: "Phase" });
+    case 6:
+      return S.Array(__S(741, __c23, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          advanceAutomationRuns: S.optional(__S(2176, __c68, 0)),
+          repairAutomationRuns: S.optional(__S(2176, __c68, 0)),
+          promoteAutomationRun: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutomationRolloutMetadata" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          automation: S.optional(__S(743, __c23, 7)),
           cloudRun: S.optional(__S(704, __c22, 0)),
           custom: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "Metadata" });
-    case 2:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          jobRun: S.optional(S.String),
-          postdeployJob: S.optional(__S(264, __c8, 8)),
-          skipMessage: S.optional(S.String),
-          analysisJob: S.optional(__S(261, __c8, 5)),
-          createChildRolloutJob: S.optional(__S(1792, __c56, 0)),
+          deployFailureCause: S.optional(S.String),
+          activeRepairAutomationRun: S.optional(S.String),
+          enqueueTime: S.optional(S.String),
           state: S.optional(S.String),
-          advanceChildRolloutJob: S.optional(__S(1792, __c56, 0)),
-          id: S.optional(S.String),
-          verifyJob: S.optional(__S(263, __c8, 7)),
-          deployJob: S.optional(__S(1792, __c56, 0)),
-          predeployJob: S.optional(__S(264, __c8, 8)),
-        }),
-      ).annotate({ identifier: "Job" });
-    case 3:
-      return S.Array(__S(738, __c23, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          advanceRolloutJobs: S.optional(__S(739, __c23, 3)),
-          createRolloutJobs: S.optional(__S(739, __c23, 3)),
-        }),
-      ).annotate({ identifier: "ChildRolloutJobs" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          deployJob: S.optional(__S(738, __c23, 2)),
-          verifyJob: S.optional(__S(738, __c23, 2)),
-          predeployJob: S.optional(__S(738, __c23, 2)),
-          analysisJob: S.optional(__S(738, __c23, 2)),
-          postdeployJob: S.optional(__S(738, __c23, 2)),
-        }),
-      ).annotate({ identifier: "DeploymentJobs" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          skipMessage: S.optional(S.String),
-          id: S.optional(S.String),
-          state: S.optional(S.String),
-          childRolloutJobs: S.optional(__S(740, __c23, 4)),
-          deploymentJobs: S.optional(__S(741, __c23, 5)),
-        }),
-      ).annotate({ identifier: "Phase" });
-    case 7:
-      return S.Array(__S(742, __c23, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          deployEndTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          rollbackOfRollout: S.optional(S.String),
-          approvalState: S.optional(S.String),
-          metadata: S.optional(__S(737, __c23, 1)),
-          rolledBackByRollouts: S.optional(__S(2176, __c68, 0)),
           labels: S.optional(__S(96, __c3, 0)),
+          name: S.optional(S.String),
+          deployEndTime: S.optional(S.String),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
           approveTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          name: S.optional(S.String),
-          phases: S.optional(__S(743, __c23, 7)),
-          enqueueTime: S.optional(S.String),
-          activeRepairAutomationRun: S.optional(S.String),
-          uid: S.optional(S.String),
-          deployStartTime: S.optional(S.String),
-          deployingBuild: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          deployFailureCause: S.optional(S.String),
           controllerRollout: S.optional(S.String),
-          state: S.optional(S.String),
+          approvalState: S.optional(S.String),
+          etag: S.optional(S.String),
           targetId: S.optional(S.String),
+          rolledBackByRollouts: S.optional(__S(2176, __c68, 0)),
+          deployingBuild: S.optional(S.String),
+          phases: S.optional(__S(742, __c23, 6)),
+          createTime: S.optional(S.String),
+          rollbackOfRollout: S.optional(S.String),
+          metadata: S.optional(__S(744, __c23, 8)),
+          failureReason: S.optional(S.String),
+          deployStartTime: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "Rollout" });
   }
@@ -5003,10 +5011,10 @@ function __c24(j: number): any {
         S.Extend(
           __S(844, __c26, 12),
           S.Struct({
-            deployPolicyId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            deployPolicyId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5023,8 +5031,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
           day: S.optional(S.Number),
+          year: S.optional(S.Number),
           month: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Clouddeploy_Date" });
@@ -5035,88 +5043,88 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minutes: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-          hours: S.optional(S.Number),
-          seconds: S.optional(S.Number),
+          id: S.optional(S.String),
+          labels: S.optional(__S(96, __c3, 0)),
         }),
-      ).annotate({ identifier: "TimeOfDay" });
+      ).annotate({ identifier: "DeliveryPipelineAttribute" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(800, __c25, 0)),
-          endTime: S.optional(__S(832, __c26, 0)),
-          endDate: S.optional(__S(800, __c25, 0)),
-          startTime: S.optional(__S(832, __c26, 0)),
+          deliveryPipeline: S.optional(__S(832, __c26, 0)),
+          target: S.optional(__S(352, __c11, 0)),
         }),
-      ).annotate({ identifier: "OneTimeWindow" });
+      ).annotate({ identifier: "DeployPolicyResourceSelector" });
     case 2:
       return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(__S(832, __c26, 0)),
-          daysOfWeek: S.optional(__S(480, __c15, 0)),
-          startTime: S.optional(__S(832, __c26, 0)),
+          seconds: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          nanos: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WeeklyWindow" });
+      ).annotate({ identifier: "TimeOfDay" });
     case 4:
-      return S.Array(__S(835, __c26, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(S.String),
-          oneTimeWindows: S.optional(__S(834, __c26, 2)),
-          weeklyWindows: S.optional(__S(836, __c26, 4)),
+          endDate: S.optional(__S(800, __c25, 0)),
+          startDate: S.optional(__S(800, __c25, 0)),
+          startTime: S.optional(__S(835, __c26, 3)),
+          endTime: S.optional(__S(835, __c26, 3)),
         }),
-      ).annotate({ identifier: "TimeWindows" });
+      ).annotate({ identifier: "OneTimeWindow" });
+    case 5:
+      return S.Array(__S(836, __c26, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          invokers: S.optional(__S(480, __c15, 0)),
-          timeWindows: S.optional(__S(837, __c26, 5)),
-          actions: S.optional(__S(480, __c15, 0)),
-          id: S.optional(S.String),
+          startTime: S.optional(__S(835, __c26, 3)),
+          daysOfWeek: S.optional(__S(480, __c15, 0)),
+          endTime: S.optional(__S(835, __c26, 3)),
         }),
-      ).annotate({ identifier: "RolloutRestriction" });
+      ).annotate({ identifier: "WeeklyWindow" });
     case 7:
+      return S.Array(__S(838, __c26, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          rolloutRestriction: S.optional(__S(838, __c26, 6)),
+          oneTimeWindows: S.optional(__S(837, __c26, 5)),
+          weeklyWindows: S.optional(__S(839, __c26, 7)),
+          timeZone: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PolicyRule" });
-    case 8:
-      return S.Array(__S(839, __c26, 7));
+      ).annotate({ identifier: "TimeWindows" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          actions: S.optional(__S(480, __c15, 0)),
+          timeWindows: S.optional(__S(840, __c26, 8)),
           id: S.optional(S.String),
-          labels: S.optional(__S(96, __c3, 0)),
+          invokers: S.optional(__S(480, __c15, 0)),
         }),
-      ).annotate({ identifier: "DeliveryPipelineAttribute" });
+      ).annotate({ identifier: "RolloutRestriction" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          target: S.optional(__S(352, __c11, 0)),
-          deliveryPipeline: S.optional(__S(841, __c26, 9)),
+          rolloutRestriction: S.optional(__S(841, __c26, 9)),
         }),
-      ).annotate({ identifier: "DeployPolicyResourceSelector" });
+      ).annotate({ identifier: "PolicyRule" });
     case 11:
       return S.Array(__S(842, __c26, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(840, __c26, 8)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           uid: S.optional(S.String),
-          etag: S.optional(S.String),
+          selectors: S.optional(__S(834, __c26, 2)),
+          rules: S.optional(__S(843, __c26, 11)),
           description: S.optional(S.String),
           annotations: S.optional(__S(96, __c3, 0)),
           suspended: S.optional(S.Boolean),
-          selectors: S.optional(__S(843, __c26, 11)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeployPolicy" });
   }
@@ -5128,10 +5136,10 @@ function __c27(j: number): any {
         S.Extend(
           __S(525, __c16, 13),
           S.Struct({
+            targetId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            targetId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5148,11 +5156,11 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5168,11 +5176,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5189,11 +5197,11 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5209,10 +5217,10 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
-          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5245,11 +5253,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5288,10 +5296,10 @@ function __c34(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultToolVersions: S.optional(__S(544, __c17, 0)),
-          supportedVersions: S.optional(__S(1090, __c34, 2)),
           defaultSkaffoldVersion: S.optional(S.String),
           name: S.optional(S.String),
+          defaultToolVersions: S.optional(__S(544, __c17, 0)),
+          supportedVersions: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "Config" });
   }
@@ -5301,8 +5309,8 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5318,47 +5326,47 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          exemptedMembers: S.optional(__S(2176, __c68, 0)),
+          logType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 1:
+      return S.Array(__S(1152, __c36, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(1153, __c36, 1)),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
+    case 3:
+      return S.Array(__S(1154, __c36, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           title: S.optional(S.String),
           description: S.optional(S.String),
           location: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(S.String),
-          members: S.optional(__S(2176, __c68, 0)),
-          condition: S.optional(__S(1152, __c36, 0)),
-        }),
-      ).annotate({ identifier: "Binding" });
-    case 2:
-      return S.Array(__S(1153, __c36, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(2176, __c68, 0)),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 4:
-      return S.Array(__S(1155, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(1156, __c36, 4)),
+          members: S.optional(__S(2176, __c68, 0)),
+          role: S.optional(S.String),
+          condition: S.optional(__S(1156, __c36, 4)),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 6:
       return S.Array(__S(1157, __c36, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(1154, __c36, 2)),
+          auditConfigs: S.optional(__S(1155, __c36, 3)),
           etag: S.optional(S.String),
+          bindings: S.optional(__S(1158, __c36, 6)),
           version: S.optional(S.Number),
-          auditConfigs: S.optional(__S(1158, __c36, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -5368,8 +5376,8 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5385,8 +5393,8 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5402,8 +5410,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5435,10 +5443,10 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(32, __c1, 0)),
-          locationId: S.optional(S.String),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(32, __c1, 0)),
           labels: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "Location" });
@@ -5497,8 +5505,8 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(S.String),
           failureMessage: S.optional(S.String),
+          policy: S.optional(S.String),
           ruleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PolicyViolationDetails" });
@@ -5513,14 +5521,30 @@ function __c45(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          destinationPhase: S.optional(S.String),
-          stateDesc: S.optional(S.String),
-          disableRollbackIfRolloutPending: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          rolloutId: S.optional(S.String),
+          release: S.optional(S.String),
+          targetId: S.optional(S.String),
+          phase: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RollbackAttempt" });
+      ).annotate({ identifier: "TimedPromoteReleaseOperation" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.String),
+          rollout: S.optional(S.String),
+          targetId: S.optional(S.String),
+          wait: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromoteReleaseOperation" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          wait: S.optional(S.String),
+          destinationPhase: S.optional(S.String),
+          sourcePhase: S.optional(S.String),
+          rollout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdvanceRolloutOperation" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           wait: S.optional(S.String),
@@ -5529,83 +5553,67 @@ function __c45(j: number): any {
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryAttempt" });
-    case 5:
-      return S.Array(__S(1444, __c45, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(1446, __c45, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
+          attempts: S.optional(__S(1447, __c45, 7)),
           totalAttempts: S.optional(S.String),
-          attempts: S.optional(__S(1445, __c45, 5)),
           backoffMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryPhase" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          rollback: S.optional(__S(1443, __c45, 3)),
-          retry: S.optional(__S(1446, __c45, 6)),
-        }),
-      ).annotate({ identifier: "RepairPhase" });
-    case 8:
-      return S.Array(__S(1447, __c45, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          rollout: S.optional(S.String),
-          phaseId: S.optional(S.String),
-          jobId: S.optional(S.String),
-          currentRepairPhaseIndex: S.optional(S.String),
-          repairPhases: S.optional(__S(1448, __c45, 8)),
+          disableRollbackIfRolloutPending: S.optional(S.Boolean),
+          rolloutId: S.optional(S.String),
+          state: S.optional(S.String),
+          destinationPhase: S.optional(S.String),
+          stateDesc: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RepairRolloutOperation" });
+      ).annotate({ identifier: "RollbackAttempt" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          wait: S.optional(S.String),
-          rollout: S.optional(S.String),
-          destinationPhase: S.optional(S.String),
-          sourcePhase: S.optional(S.String),
+          retry: S.optional(__S(1448, __c45, 8)),
+          rollback: S.optional(__S(1449, __c45, 9)),
         }),
-      ).annotate({ identifier: "AdvanceRolloutOperation" });
+      ).annotate({ identifier: "RepairPhase" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          phase: S.optional(S.String),
-          targetId: S.optional(S.String),
-          release: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimedPromoteReleaseOperation" });
+      return S.Array(__S(1450, __c45, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          targetId: S.optional(S.String),
-          wait: S.optional(S.String),
-          phase: S.optional(S.String),
+          jobId: S.optional(S.String),
           rollout: S.optional(S.String),
+          phaseId: S.optional(S.String),
+          currentRepairPhaseIndex: S.optional(S.String),
+          repairPhases: S.optional(__S(1451, __c45, 11)),
         }),
-      ).annotate({ identifier: "PromoteReleaseOperation" });
+      ).annotate({ identifier: "RepairRolloutOperation" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           policyViolation: S.optional(__S(1442, __c45, 2)),
-          serviceAccount: S.optional(S.String),
-          updateTime: S.optional(S.String),
           automationId: S.optional(S.String),
-          targetId: S.optional(S.String),
-          ruleId: S.optional(S.String),
-          repairRolloutOperation: S.optional(__S(1449, __c45, 9)),
-          name: S.optional(S.String),
+          stateDescription: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          timedPromoteReleaseOperation: S.optional(__S(1443, __c45, 3)),
           state: S.optional(S.String),
+          waitUntilTime: S.optional(S.String),
+          promoteReleaseOperation: S.optional(__S(1444, __c45, 4)),
+          serviceAccount: S.optional(S.String),
+          name: S.optional(S.String),
+          targetId: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          advanceRolloutOperation: S.optional(__S(1445, __c45, 5)),
           uid: S.optional(S.String),
-          advanceRolloutOperation: S.optional(__S(1450, __c45, 10)),
+          repairRolloutOperation: S.optional(__S(1452, __c45, 12)),
           createTime: S.optional(S.String),
           automationSnapshot: S.optional(__S(400, __c12, 16)),
-          waitUntilTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          timedPromoteReleaseOperation: S.optional(__S(1451, __c45, 11)),
-          promoteReleaseOperation: S.optional(__S(1452, __c45, 12)),
-          stateDescription: S.optional(S.String),
           etag: S.optional(S.String),
+          ruleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutomationRun" });
   }
@@ -5682,12 +5690,12 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           frequency: S.optional(S.String),
+          failureMessage: S.optional(S.String),
+          metadata: S.optional(__S(448, __c14, 0)),
+          task: S.optional(__S(129, __c4, 1)),
+          failureCause: S.optional(S.String),
           latestBuild: S.optional(S.String),
           id: S.optional(S.String),
-          failureCause: S.optional(S.String),
-          metadata: S.optional(__S(448, __c14, 0)),
-          failureMessage: S.optional(S.String),
-          task: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "CustomCheckStatus" });
     case 1:
@@ -5704,11 +5712,11 @@ function __c50(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          failedAlertPolicies: S.optional(__S(1603, __c50, 3)),
-          alertPolicies: S.optional(__S(2176, __c68, 0)),
           labels: S.optional(__S(96, __c3, 0)),
-          id: S.optional(S.String),
+          alertPolicies: S.optional(__S(2176, __c68, 0)),
           failureMessage: S.optional(S.String),
+          failedAlertPolicies: S.optional(__S(1603, __c50, 3)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlertPolicyCheckStatus" });
     case 5:
@@ -5724,102 +5732,102 @@ function __c50(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          custom: S.optional(__S(448, __c14, 0)),
+          rollout: S.optional(S.String),
+          rolloutPhaseId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VerifyJobRunMetadata" });
+      ).annotate({ identifier: "CreateChildRolloutJobRun" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          artifactUri: S.optional(S.String),
-          metadata: S.optional(__S(1607, __c50, 7)),
-          build: S.optional(S.String),
-          eventLogPath: S.optional(S.String),
-          failureMessage: S.optional(S.String),
-          failureCause: S.optional(S.String),
+          custom: S.optional(__S(448, __c14, 0)),
         }),
-      ).annotate({ identifier: "VerifyJobRun" });
+      ).annotate({ identifier: "PredeployJobRunMetadata" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1607, __c50, 7)),
-          failureMessage: S.optional(S.String),
           build: S.optional(S.String),
+          metadata: S.optional(__S(1608, __c50, 8)),
           failureCause: S.optional(S.String),
+          failureMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "PredeployJobRun" });
     case 10:
       return S.suspend(() =>
         S.Struct({
+          failureMessage: S.optional(S.String),
+          failureCause: S.optional(S.String),
           artifactUri: S.optional(S.String),
+          eventLogPath: S.optional(S.String),
+          metadata: S.optional(__S(1608, __c50, 8)),
+          build: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerifyJobRun" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          rolloutPhaseId: S.optional(S.String),
+          rollout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdvanceChildRolloutJobRun" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           manifestPaths: S.optional(__S(2176, __c68, 0)),
+          artifactUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeployArtifact" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           skipMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomTargetDeployMetadata" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          cloudRun: S.optional(__S(704, __c22, 0)),
-          custom: S.optional(__S(448, __c14, 0)),
-          customTarget: S.optional(__S(1611, __c50, 11)),
-        }),
-      ).annotate({ identifier: "DeployJobRunMetadata" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          failureMessage: S.optional(S.String),
-          artifact: S.optional(__S(1610, __c50, 10)),
-          failureCause: S.optional(S.String),
-          build: S.optional(S.String),
-          metadata: S.optional(__S(1612, __c50, 12)),
-        }),
-      ).annotate({ identifier: "DeployJobRun" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          failureCause: S.optional(S.String),
-          build: S.optional(S.String),
-          failureMessage: S.optional(S.String),
-          metadata: S.optional(__S(1607, __c50, 7)),
+          cloudRun: S.optional(__S(704, __c22, 0)),
+          customTarget: S.optional(__S(1613, __c50, 13)),
+          custom: S.optional(__S(448, __c14, 0)),
         }),
-      ).annotate({ identifier: "PostdeployJobRun" });
+      ).annotate({ identifier: "DeployJobRunMetadata" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          rolloutPhaseId: S.optional(S.String),
-          rollout: S.optional(S.String),
+          build: S.optional(S.String),
+          failureMessage: S.optional(S.String),
+          artifact: S.optional(__S(1612, __c50, 12)),
+          metadata: S.optional(__S(1614, __c50, 14)),
+          failureCause: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateChildRolloutJobRun" });
+      ).annotate({ identifier: "DeployJobRun" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          rollout: S.optional(S.String),
-          rolloutPhaseId: S.optional(S.String),
+          metadata: S.optional(__S(1608, __c50, 8)),
+          failureMessage: S.optional(S.String),
+          build: S.optional(S.String),
+          failureCause: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdvanceChildRolloutJobRun" });
+      ).annotate({ identifier: "PostdeployJobRun" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.optional(S.String),
-          analysisJobRun: S.optional(__S(1606, __c50, 6)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          verifyJobRun: S.optional(__S(1608, __c50, 8)),
-          predeployJobRun: S.optional(__S(1609, __c50, 9)),
-          etag: S.optional(S.String),
-          deployJobRun: S.optional(__S(1613, __c50, 13)),
-          uid: S.optional(S.String),
-          postdeployJobRun: S.optional(__S(1614, __c50, 14)),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          createChildRolloutJobRun: S.optional(__S(1615, __c50, 15)),
-          advanceChildRolloutJobRun: S.optional(__S(1616, __c50, 16)),
-          state: S.optional(S.String),
           phaseId: S.optional(S.String),
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          analysisJobRun: S.optional(__S(1606, __c50, 6)),
+          createChildRolloutJobRun: S.optional(__S(1607, __c50, 7)),
+          endTime: S.optional(S.String),
+          predeployJobRun: S.optional(__S(1609, __c50, 9)),
+          verifyJobRun: S.optional(__S(1610, __c50, 10)),
+          uid: S.optional(S.String),
+          advanceChildRolloutJobRun: S.optional(__S(1611, __c50, 11)),
+          etag: S.optional(S.String),
+          deployJobRun: S.optional(__S(1615, __c50, 15)),
+          postdeployJobRun: S.optional(__S(1616, __c50, 16)),
+          startTime: S.optional(S.String),
+          jobId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobRun" });
   }
@@ -5877,9 +5885,9 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          phaseId: S.optional(S.String),
-          jobId: S.optional(S.String),
           overrideDeployPolicy: S.optional(__S(2176, __c68, 0)),
+          jobId: S.optional(S.String),
+          phaseId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IgnoreJobRequest" });
     case 1:
@@ -5929,11 +5937,11 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5958,11 +5966,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5974,9 +5982,9 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           customTargetTypes: S.optional(__S(576, __c18, 0)),
           unreachable: S.optional(__S(2176, __c68, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCustomTargetTypesResponse" });
   }
@@ -5986,11 +5994,11 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6000,13 +6008,13 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDeliveryPipelinesRequest" });
     case 1:
-      return S.Array(__S(311, __c9, 23));
+      return S.Array(__S(312, __c9, 24));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deliveryPipelines: S.optional(__S(1889, __c59, 1)),
           unreachable: S.optional(__S(2176, __c68, 0)),
           nextPageToken: S.optional(S.String),
+          deliveryPipelines: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "ListDeliveryPipelinesResponse" });
   }
@@ -6016,10 +6024,10 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6034,9 +6042,9 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2176, __c68, 0)),
           automationRuns: S.optional(__S(1921, __c60, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutomationRunsResponse" });
   }
@@ -6046,11 +6054,11 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6076,11 +6084,11 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6106,11 +6114,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6120,13 +6128,13 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDeliveryPipelinesReleasesRolloutsRequest" });
     case 1:
-      return S.Array(__S(744, __c23, 8));
+      return S.Array(__S(745, __c23, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rollouts: S.optional(__S(2017, __c63, 1)),
-          unreachable: S.optional(__S(2176, __c68, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2176, __c68, 0)),
+          rollouts: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "ListRolloutsResponse" });
   }
@@ -6136,11 +6144,11 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6157,8 +6165,8 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jobRuns: S.optional(__S(2049, __c64, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2176, __c68, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListJobRunsResponse" });
   }
@@ -6168,11 +6176,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6198,10 +6206,10 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6216,9 +6224,9 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(2113, __c66, 1)),
           unreachable: S.optional(__S(2176, __c68, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -6262,11 +6270,11 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6278,9 +6286,9 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2176, __c68, 0)),
-          targets: S.optional(__S(640, __c20, 0)),
           nextPageToken: S.optional(S.String),
+          targets: S.optional(__S(640, __c20, 0)),
+          unreachable: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "ListTargetsResponse" });
   }
@@ -6293,10 +6301,10 @@ function __c70(j: number): any {
           __S(167, __c5, 7),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6313,13 +6321,13 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(311, __c9, 23),
+          __S(312, __c9, 24),
           S.Struct({
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6339,10 +6347,10 @@ function __c72(j: number): any {
           __S(400, __c12, 16),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6361,11 +6369,11 @@ function __c73(j: number): any {
         S.Extend(
           __S(844, __c26, 12),
           S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6384,10 +6392,10 @@ function __c74(j: number): any {
         S.Extend(
           __S(525, __c16, 13),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -6405,9 +6413,9 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          jobId: S.optional(S.String),
           overrideDeployPolicy: S.optional(__S(2176, __c68, 0)),
           phaseId: S.optional(S.String),
-          jobId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryJobRequest" });
     case 1:
@@ -6435,18 +6443,18 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startingPhaseId: S.optional(S.String),
-          rollout: S.optional(__S(744, __c23, 8)),
+          rollout: S.optional(__S(745, __c23, 9)),
         }),
       ).annotate({ identifier: "RollbackTargetConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           targetId: S.optional(S.String),
-          rolloutToRollBack: S.optional(S.String),
           releaseId: S.optional(S.String),
+          rollbackConfig: S.optional(__S(2432, __c76, 0)),
           validateOnly: S.optional(S.Boolean),
           rolloutId: S.optional(S.String),
-          rollbackConfig: S.optional(__S(2432, __c76, 0)),
+          rolloutToRollBack: S.optional(S.String),
           overrideDeployPolicy: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "RollbackTargetRequest" });

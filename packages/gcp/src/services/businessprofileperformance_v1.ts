@@ -76,22 +76,63 @@ export type FetchMultiDailyMetricsTimeSeriesLocationsDailyMetricsEnumList = Arra
 >;
 export interface FetchMultiDailyMetricsTimeSeriesLocationsRequest {
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "dailyRange.endDate.year"?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "dailyRange.startDate.year"?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "dailyRange.endDate.day"?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "dailyRange.startDate.month"?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "dailyRange.startDate.day"?: number | undefined;
   /** Required. The metrics to retrieve time series for. */
   dailyMetrics?: FetchMultiDailyMetricsTimeSeriesLocationsDailyMetricsEnumList | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "dailyRange.startDate.month"?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "dailyRange.endDate.year"?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "dailyRange.startDate.day"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "dailyRange.endDate.month"?: number | undefined;
   /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
   location: string;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "dailyRange.endDate.day"?: number | undefined;
 }
+export type DailySubEntityTypeDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+/** Represents all possible subentity types that are associated with DailyMetrics. Note: Currently, all metrics are returned as daily aggregates and sub-entity breakdowns are not supported. */
+export interface DailySubEntityType {
+  /** Represents the day of the week. Eg: MONDAY. Currently supported DailyMetrics = NONE. */
+  dayOfWeek?: DailySubEntityTypeDayOfWeekEnum | undefined;
+  /** Represents the time of the day in 24 hour format. Eg: 13:34:20 Currently supported DailyMetrics = NONE. */
+  timeOfDay?: TimeOfDay | undefined;
+}
+export type DailyMetricTimeSeriesDailyMetricEnum =
+  | "DAILY_METRIC_UNKNOWN"
+  | "BUSINESS_IMPRESSIONS_DESKTOP_MAPS"
+  | "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH"
+  | "BUSINESS_IMPRESSIONS_MOBILE_MAPS"
+  | "BUSINESS_IMPRESSIONS_MOBILE_SEARCH"
+  | "BUSINESS_CONVERSATIONS"
+  | "BUSINESS_DIRECTION_REQUESTS"
+  | "CALL_CLICKS"
+  | "WEBSITE_CLICKS"
+  | "MESSAGING_CLICKS"
+  | "BUSINESS_BOOKINGS"
+  | "BUSINESS_FOOD_ORDERS"
+  | "BUSINESS_FOOD_MENU_CLICKS";
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Businessprofileperformance_Date {
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
@@ -114,55 +155,14 @@ export interface TimeSeries {
   /** List of datapoints in the timeseries, where each datapoint is a date-value pair. */
   datedValues?: DatedValueList | undefined;
 }
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-}
-export type DailySubEntityTypeDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents all possible subentity types that are associated with DailyMetrics. Note: Currently, all metrics are returned as daily aggregates and sub-entity breakdowns are not supported. */
-export interface DailySubEntityType {
-  /** Represents the time of the day in 24 hour format. Eg: 13:34:20 Currently supported DailyMetrics = NONE. */
-  timeOfDay?: TimeOfDay | undefined;
-  /** Represents the day of the week. Eg: MONDAY. Currently supported DailyMetrics = NONE. */
-  dayOfWeek?: DailySubEntityTypeDayOfWeekEnum | undefined;
-}
-export type DailyMetricTimeSeriesDailyMetricEnum =
-  | "DAILY_METRIC_UNKNOWN"
-  | "BUSINESS_IMPRESSIONS_DESKTOP_MAPS"
-  | "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH"
-  | "BUSINESS_IMPRESSIONS_MOBILE_MAPS"
-  | "BUSINESS_IMPRESSIONS_MOBILE_SEARCH"
-  | "BUSINESS_CONVERSATIONS"
-  | "BUSINESS_DIRECTION_REQUESTS"
-  | "CALL_CLICKS"
-  | "WEBSITE_CLICKS"
-  | "MESSAGING_CLICKS"
-  | "BUSINESS_BOOKINGS"
-  | "BUSINESS_FOOD_ORDERS"
-  | "BUSINESS_FOOD_MENU_CLICKS";
 /** Represents a single datapoint, where each datapoint is a DailyMetric-DailySubEntityType-TimeSeries tuple. */
 export interface DailyMetricTimeSeries {
-  /** List of datapoints where each datapoint is a date-value pair. */
-  timeSeries?: TimeSeries | undefined;
   /** The DailySubEntityType that the TimeSeries represents. Will not be present when breakdown does not exist. */
   dailySubEntityType?: DailySubEntityType | undefined;
   /** The DailyMetric that the TimeSeries represents. */
   dailyMetric?: DailyMetricTimeSeriesDailyMetricEnum | undefined;
+  /** List of datapoints where each datapoint is a date-value pair. */
+  timeSeries?: TimeSeries | undefined;
 }
 export type DailyMetricTimeSeriesList = Array<DailyMetricTimeSeries>;
 /** Represents a list of tuples of DailyMetric-DailySubEntityType-TimeSeries. */
@@ -201,34 +201,34 @@ export type GetDailyMetricsTimeSeriesLocationsDailySubEntityType_dayOfWeekEnum =
   | "SUNDAY";
 export interface GetDailyMetricsTimeSeriesLocationsRequest {
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "dailyRange.startDate.month"?: number | undefined;
+  "dailyRange.endDate.month"?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "dailyRange.endDate.day"?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "dailyRange.endDate.year"?: number | undefined;
+  "dailyRange.startDate.year"?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  "dailySubEntityType.timeOfDay.minutes"?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  "dailySubEntityType.timeOfDay.seconds"?: number | undefined;
   /** Required. The metric to retrieve time series. */
   dailyMetric?: GetDailyMetricsTimeSeriesLocationsDailyMetricEnum | (string & {}) | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  "dailySubEntityType.timeOfDay.hours"?: number | undefined;
+  /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
+  name: string;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "dailyRange.startDate.day"?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "dailyRange.startDate.year"?: number | undefined;
+  "dailyRange.endDate.year"?: number | undefined;
   /** Represents the day of the week. Eg: MONDAY. Currently supported DailyMetrics = NONE. */
   "dailySubEntityType.dayOfWeek"?:
     | GetDailyMetricsTimeSeriesLocationsDailySubEntityType_dayOfWeekEnum
     | (string & {})
     | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  "dailySubEntityType.timeOfDay.seconds"?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "dailyRange.endDate.day"?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "dailyRange.endDate.month"?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  "dailySubEntityType.timeOfDay.minutes"?: number | undefined;
-  /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
-  name: string;
+  "dailyRange.startDate.month"?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   "dailySubEntityType.timeOfDay.nanos"?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  "dailySubEntityType.timeOfDay.hours"?: number | undefined;
 }
 /** Represents the response for GetDailyMetricsTimeSeries. */
 export interface GetDailyMetricsTimeSeriesResponse {
@@ -236,38 +236,38 @@ export interface GetDailyMetricsTimeSeriesResponse {
   timeSeries?: TimeSeries | undefined;
 }
 export interface ListLocationsSearchkeywordsImpressionsMonthlyRequest {
-  /** Optional. A token indicating the next paginated result to be returned. */
-  pageToken?: string | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  "monthlyRange.startMonth.day"?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   "monthlyRange.startMonth.year"?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  "monthlyRange.startMonth.month"?: number | undefined;
-  /** Optional. The number of results requested. The default page size is 100. Page size can be set to a maximum of 100. */
-  pageSize?: number | undefined;
-  /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
-  parent: string;
+  /** Optional. A token indicating the next paginated result to be returned. */
+  pageToken?: string | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   "monthlyRange.endMonth.month"?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  "monthlyRange.endMonth.year"?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   "monthlyRange.endMonth.day"?: number | undefined;
+  /** Required. The location for which the time series should be fetched. Format: locations/{location_id} where location_id is an unobfuscated listing id. */
+  parent: string;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  "monthlyRange.endMonth.year"?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  "monthlyRange.startMonth.month"?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  "monthlyRange.startMonth.day"?: number | undefined;
+  /** Optional. The number of results requested. The default page size is 100. Page size can be set to a maximum of 100. */
+  pageSize?: number | undefined;
 }
 /** Represents an insights value. */
 export interface InsightsValue {
-  /** Represents the actual value. */
-  value?: string | undefined;
   /** Represents the threshold below which the actual value falls. */
   threshold?: string | undefined;
+  /** Represents the actual value. */
+  value?: string | undefined;
 }
 /** Represents a single search keyword and its value. */
 export interface SearchKeywordCount {
-  /** The lower-cased string that the user entered. */
-  searchKeyword?: string | undefined;
   /** One of either: 1) The sum of the number of unique users that used the keyword in a month, aggregated for each month requested. 2) A threshold that indicates that the actual value is below this threshold. */
   insightsValue?: InsightsValue | undefined;
+  /** The lower-cased string that the user entered. */
+  searchKeyword?: string | undefined;
 }
 export type SearchKeywordCountList = Array<SearchKeywordCount>;
 /** Represents the response for ListSearchKeywordImpressionsMonthly. */
@@ -341,14 +341,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          "dailyRange.endDate.year": S.optional(S.Number.pipe(T.Query())),
           "dailyRange.startDate.year": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.endDate.day": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.startDate.month": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.startDate.day": S.optional(S.Number.pipe(T.Query())),
           dailyMetrics: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+          "dailyRange.startDate.month": S.optional(S.Number.pipe(T.Query())),
+          "dailyRange.endDate.year": S.optional(S.Number.pipe(T.Query())),
+          "dailyRange.startDate.day": S.optional(S.Number.pipe(T.Query())),
           "dailyRange.endDate.month": S.optional(S.Number.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
+          "dailyRange.endDate.day": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -360,25 +360,25 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
           hours: S.optional(S.Number),
           minutes: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timeOfDay: S.optional(__S(2, __c0, 2)),
           dayOfWeek: S.optional(S.String),
+          timeOfDay: S.optional(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "DailySubEntityType" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timeSeries: S.optional(__S(19, __c1, 3)),
           dailySubEntityType: S.optional(__S(3, __c0, 3)),
           dailyMetric: S.optional(S.String),
+          timeSeries: S.optional(__S(19, __c1, 3)),
         }),
       ).annotate({ identifier: "DailyMetricTimeSeries" });
     case 5:
@@ -431,19 +431,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "dailyRange.startDate.month": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.endDate.year": S.optional(S.Number.pipe(T.Query())),
-          dailyMetric: S.optional(S.String.pipe(T.Query())),
-          "dailySubEntityType.timeOfDay.hours": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.startDate.day": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.startDate.year": S.optional(S.Number.pipe(T.Query())),
-          "dailySubEntityType.dayOfWeek": S.optional(S.String.pipe(T.Query())),
-          "dailySubEntityType.timeOfDay.seconds": S.optional(S.Number.pipe(T.Query())),
-          "dailyRange.endDate.day": S.optional(S.Number.pipe(T.Query())),
           "dailyRange.endDate.month": S.optional(S.Number.pipe(T.Query())),
+          "dailyRange.endDate.day": S.optional(S.Number.pipe(T.Query())),
+          "dailyRange.startDate.year": S.optional(S.Number.pipe(T.Query())),
           "dailySubEntityType.timeOfDay.minutes": S.optional(S.Number.pipe(T.Query())),
+          "dailySubEntityType.timeOfDay.seconds": S.optional(S.Number.pipe(T.Query())),
+          dailyMetric: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          "dailyRange.startDate.day": S.optional(S.Number.pipe(T.Query())),
+          "dailyRange.endDate.year": S.optional(S.Number.pipe(T.Query())),
+          "dailySubEntityType.dayOfWeek": S.optional(S.String.pipe(T.Query())),
+          "dailyRange.startDate.month": S.optional(S.Number.pipe(T.Query())),
           "dailySubEntityType.timeOfDay.nanos": S.optional(S.Number.pipe(T.Query())),
+          "dailySubEntityType.timeOfDay.hours": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -465,15 +465,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "monthlyRange.startMonth.day": S.optional(S.Number.pipe(T.Query())),
           "monthlyRange.startMonth.year": S.optional(S.Number.pipe(T.Query())),
-          "monthlyRange.startMonth.month": S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           "monthlyRange.endMonth.month": S.optional(S.Number.pipe(T.Query())),
-          "monthlyRange.endMonth.year": S.optional(S.Number.pipe(T.Query())),
           "monthlyRange.endMonth.day": S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          "monthlyRange.endMonth.year": S.optional(S.Number.pipe(T.Query())),
+          "monthlyRange.startMonth.month": S.optional(S.Number.pipe(T.Query())),
+          "monthlyRange.startMonth.day": S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -485,15 +485,15 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           threshold: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "InsightsValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          searchKeyword: S.optional(S.String),
           insightsValue: S.optional(__S(49, __c3, 1)),
+          searchKeyword: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchKeywordCount" });
     case 3:
