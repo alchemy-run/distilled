@@ -155,7 +155,7 @@ export type CreatePluginRegistrationRequestOauthRedirectUrisList = Array<string>
 export type CreatePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type CreatePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type CreatePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface CreatePluginRegistrationRequest {
   description?: string | undefined;
@@ -182,7 +182,7 @@ export interface CreatePluginRegistrationRequest {
   permissions: CreatePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: CreatePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: CreatePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -203,7 +203,7 @@ export type PluginRegistrationOauthRedirectUrisList = Array<string>;
 export type PluginRegistrationPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type PluginRegistrationPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type PluginRegistrationPublicKeysList = Array<string>;
 export type PluginInstallLevelsItem = "project";
 /** Where the plugin installs */
@@ -285,7 +285,7 @@ export interface PluginRegistration {
   permissions: PluginRegistrationPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: PluginRegistrationPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: PluginRegistrationPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -684,7 +684,7 @@ export type ReplacePluginRegistrationRequestOauthRedirectUrisList = Array<string
 export type ReplacePluginRegistrationRequestPermissionsList = Array<string>;
 /** Exact redirect_uri values an install may return its receipt to. */
 export type ReplacePluginRegistrationRequestPostInstallUrlsList = Array<string>;
-/** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+/** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
 export type ReplacePluginRegistrationRequestPublicKeysList = Array<string>;
 export interface ReplacePluginRegistrationRequest {
   /** plugin_ followed by a ULID. */
@@ -713,7 +713,7 @@ export interface ReplacePluginRegistrationRequest {
   permissions: ReplacePluginRegistrationRequestPermissionsList;
   /** Exact redirect_uri values an install may return its receipt to. */
   post_install_urls?: ReplacePluginRegistrationRequestPostInstallUrlsList | undefined;
-  /** PEM-encoded Ed25519 public keys that sign the plugin's tokens. */
+  /** PEM-encoded public keys that sign the plugin's tokens. Ed25519 keys sign EdDSA. RSA keys of 3072 to 8192 bits, exponent 65537, sign RS256, RS384, RS512, PS256, PS384 or PS512. ML-DSA-87 keys sign ML-DSA-87. */
   public_keys?: ReplacePluginRegistrationRequestPublicKeysList | undefined;
   /** aud claim of core's install receipts: urn:entire:plugin:<slug>, or an older plugin's own value. Omit to keep, or set the standard. */
   receipt_audience?: string | undefined;
@@ -1205,7 +1205,7 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginUserInstallationRepositoriesError = EntireOpError;
-/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. A page can be short or empty while next_cursor continues the walk. */
+/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. */
 export const listPluginUserInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginUserInstallationRepositoriesRequest,
   PluginUserInstallationsOutputBody,
@@ -1233,7 +1233,7 @@ export const listPluginUserInstallationRepositories: API.PaginatedOperationMetho
 ) as any;
 
 export type ListPluginUserInstallationsError = EntireOpError;
-/** List the plugin's installations the user can read **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user can read. */
+/** List the plugin's installations in the user's projects **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists active project installations in projects the user belongs to. A project role, membership of the owning organization, or forge-synced membership counts. */
 export const listPluginUserInstallations: API.PaginatedOperationMethod<
   ListPluginUserInstallationsRequest,
   PluginUserInstallationsOutputBody,
