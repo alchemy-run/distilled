@@ -748,3 +748,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-hashnode.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/multica/specs/spec-mirror-multica"]
+	path = packages/multica/specs/spec-mirror-multica
+	url = https://github.com/distilled-mirror/spec-mirror-multica.git
+	ignore = dirty
+	shallow = true
