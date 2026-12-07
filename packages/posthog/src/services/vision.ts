@@ -1030,6 +1030,8 @@ export interface SignalScoutConfigOptions {
   max_report_actions_per_day?: number | undefined;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day?: number | null | undefined;
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages?: boolean | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -1220,13 +1222,15 @@ export interface SignalScoutConfig {
   max_report_actions_per_day: number;
   /** Messages this scout may send in any 24 hours. Null uses the project default, 0 stops sending. At most the project ceiling. Changing it needs skill editor access. */
   max_messages_per_day: number | null;
+  /** Whether a run's messages to the same Slack channel or member go out as one post, up to five messages a post. Null uses the default, which is on. Each message still counts toward `max_messages_per_day`. */
+  combine_messages: boolean | null;
   /** The message limit this scout's runs apply in any 24 hours: `max_messages_per_day`, or the project default when it is null, capped at the project's ceiling. */
   message_cap: number;
   /** The project default message limit, which applies while `max_messages_per_day` is null. */
   message_cap_default: number;
   /** The highest `max_messages_per_day` this project allows. */
   message_cap_ceiling: number;
-  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts, so one run can take the scout over it. Set it together with `spend_limit_window`, or set both to null. */
+  /** The most this scout may spend in its window, in USD. Null means no limit. The limit is soft: it is checked before each run starts and never during a run, so the scout can go over it by the cost of one run. Set it together with `spend_limit_window`, or set both to null. */
   spend_limit_usd: number | null;
   /** The rolling window `spend_limit_usd` covers: `day` (the last 24 hours), `week` (the last 7 days), or `month` (the last 30 days). Set it together with `spend_limit_usd`, or set both to null. * `day` - Day * `week` - Week * `month` - Month */
   spend_limit_window: CalendarUnitEnum | null;
@@ -4889,6 +4893,7 @@ function __c17(j: number): any {
           report_actions: S.optional(__S(1376, __c43, 0)),
           max_report_actions_per_day: S.optional(S.Number),
           max_messages_per_day: S.optional(S.NullOr(S.Number)),
+          combine_messages: S.optional(S.NullOr(S.Boolean)),
           lifecycle_locked: S.optional(S.Boolean),
           allowed_mcp_tools: S.optional(S.NullOr(__S(1376, __c43, 0))),
           tool_preset: S.optional(S.String),
@@ -4990,6 +4995,7 @@ function __c17(j: number): any {
           report_actions: __S(1376, __c43, 0),
           max_report_actions_per_day: S.Number,
           max_messages_per_day: S.NullOr(S.Number),
+          combine_messages: S.NullOr(S.Boolean),
           message_cap: S.Number,
           message_cap_default: S.Number,
           message_cap_ceiling: S.Number,
