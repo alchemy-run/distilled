@@ -753,3 +753,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-multica.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/mcp-registry/specs/spec-mirror-mcp-registry"]
+	path = packages/mcp-registry/specs/spec-mirror-mcp-registry
+	url = https://github.com/distilled-mirror/spec-mirror-mcp-registry.git
+	ignore = dirty
+	shallow = true
