@@ -105,30 +105,30 @@ export type ConversionTypeList = Array<ConversionType>;
 export interface AttributionSettings {
   /** Required. Attribution model. */
   attributionModel?: AttributionSettingsAttributionModelEnum | (string & {}) | undefined;
-  /** Required. Lookback window (in days) used for attribution in this source. Supported values are `7`, `30` & `40`. */
-  attributionLookbackWindowDays?: number | undefined;
   /** Immutable. Unordered list. List of different conversion types a conversion event can be classified as. A standard "purchase" type will be automatically created if this list is empty at creation time. */
   conversionType?: ConversionTypeList | undefined;
+  /** Required. Lookback window (in days) used for attribution in this source. Supported values are `7`, `30` & `40`. */
+  attributionLookbackWindowDays?: number | undefined;
 }
 /** "Merchant Center Destination" sources can be used to send conversion events from an online store using a Google tag directly to a Merchant Center account where the source is created. */
 export interface MerchantCenterDestination {
   /** Required. Attribution settings used for the Merchant Center Destination. */
   attributionSettings?: AttributionSettings | undefined;
+  /** Output only. Merchant Center Destination ID. */
+  destination?: string | undefined;
   /** Required. Merchant-specified display name for the destination. This is the name that identifies the conversion source within the Merchant Center UI. The maximum length is 64 characters. */
   displayName?: string | undefined;
   /** Required. Three-letter currency code (ISO 4217). The currency code defines in which currency the conversions sent to this destination will be reported in Merchant Center. */
   currencyCode?: string | undefined;
-  /** Output only. Merchant Center Destination ID. */
-  destination?: string | undefined;
 }
 /** "Google Analytics Link" sources can be used to get conversion data from an existing Google Analytics property into the linked Merchant Center account. */
 export interface GoogleAnalyticsLink {
+  /** Required. Immutable. ID of the Google Analytics property the merchant is linked to. */
+  propertyId?: string | undefined;
   /** Output only. Name of the Google Analytics property the merchant is linked to. */
   property?: string | undefined;
   /** Output only. Attribution settings for the linked Google Analytics property. */
   attributionSettings?: AttributionSettings | undefined;
-  /** Required. Immutable. ID of the Google Analytics property the merchant is linked to. */
-  propertyId?: string | undefined;
 }
 export type ConversionSourceControllerEnum =
   | "CONTROLLER_UNSPECIFIED"
@@ -166,20 +166,20 @@ export interface GetAccountsConversionSourcesRequest {
 export interface ListAccountsConversionSourcesRequest {
   /** Optional. Page token. */
   pageToken?: string | undefined;
+  /** Required. The merchant account who owns the collection of conversion sources. Format: `accounts/{account}` */
+  parent: string;
   /** Optional. The maximum number of conversion sources to return in a page. If no `page_size` is specified, `100` is used as the default value. The maximum value is `200`. Values above `200` will be coerced to `200`. Regardless of pagination, at most `200` conversion sources are returned in total. */
   pageSize?: number | undefined;
   /** Optional. Show deleted (archived) conversion sources. By default, deleted conversion sources are not returned. */
   showDeleted?: boolean | undefined;
-  /** Required. The merchant account who owns the collection of conversion sources. Format: `accounts/{account}` */
-  parent: string;
 }
 export type ConversionSourceList = Array<ConversionSource>;
 /** Response message for the ListConversionSources method. */
 export interface ListConversionSourcesResponse {
-  /** List of conversion sources. */
-  conversionSources?: ConversionSourceList | undefined;
   /** Token to be used to fetch the next results page. */
   nextPageToken?: string | undefined;
+  /** List of conversion sources. */
+  conversionSources?: ConversionSourceList | undefined;
 }
 export interface PatchAccountsConversionSourcesRequest extends Omit<ConversionSource, "name"> {
   /** Optional. List of fields being updated. */
@@ -360,25 +360,25 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attributionModel: S.optional(S.String),
-          attributionLookbackWindowDays: S.optional(S.Number),
           conversionType: S.optional(__S(9, __c1, 1)),
+          attributionLookbackWindowDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AttributionSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           attributionSettings: S.optional(__S(10, __c1, 2)),
+          destination: S.optional(S.String),
           displayName: S.optional(S.String),
           currencyCode: S.optional(S.String),
-          destination: S.optional(S.String),
         }),
       ).annotate({ identifier: "MerchantCenterDestination" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          propertyId: S.optional(S.String),
           property: S.optional(S.String),
           attributionSettings: S.optional(__S(10, __c1, 2)),
-          propertyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAnalyticsLink" });
     case 5:
@@ -438,9 +438,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -454,8 +454,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conversionSources: S.optional(__S(41, __c5, 1)),
           nextPageToken: S.optional(S.String),
+          conversionSources: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "ListConversionSourcesResponse" });
   }

@@ -140,16 +140,16 @@ export type PortabilityArchiveStateStateEnum =
   | "CANCELLED";
 /** Resource that contains the state of an Archive job. */
 export interface PortabilityArchiveState {
-  /** If the state is complete, this method returns the signed URLs of the objects in the Cloud Storage bucket. */
-  urls?: StringList | undefined;
   /** The resource name of ArchiveJob's PortabilityArchiveState singleton. The format is: archiveJobs/{archive_job}/portabilityArchiveState. archive_job is the job ID provided in the request. */
   name?: string | undefined;
+  /** Resource that represents the state of the Archive job. */
+  state?: PortabilityArchiveStateStateEnum | undefined;
+  /** If the state is complete, this method returns the signed URLs of the objects in the Cloud Storage bucket. */
+  urls?: StringList | undefined;
   /** The timestamp that represents the end point for the data you are exporting. If the end_time value is set in the InitiatePortabilityArchiveRequest, this field is set to that value. If end_time is not set, this value is set to the time the export was requested. */
   exportTime?: string | undefined;
   /** The timestamp that represents the starting point for the data you are exporting. This field is set only if the start_time field is specified in the InitiatePortabilityArchiveRequest. */
   startTime?: string | undefined;
-  /** Resource that represents the state of the Archive job. */
-  state?: PortabilityArchiveStateStateEnum | undefined;
 }
 /** Request to reset exhausted OAuth scopes. */
 export type ResetAuthorizationRequest = CancelPortabilityArchiveRequest;
@@ -386,11 +386,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          urls: S.optional(__S(4, __c1, 0)),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          urls: S.optional(__S(4, __c1, 0)),
           exportTime: S.optional(S.String),
           startTime: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "PortabilityArchiveState" });
   }

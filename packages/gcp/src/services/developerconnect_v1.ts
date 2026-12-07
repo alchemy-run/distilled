@@ -86,16 +86,16 @@ export class NotFound
 
 /** Message representing a SCM Pull Request Comment. */
 export interface PullRequestComment {
-  /** Required. The body of the comment. */
-  body?: string | undefined;
-  /** Output only. When the comment was updated. */
-  updateTime?: string | undefined;
-  /** Output only. When the comment was created. */
-  createTime?: string | undefined;
   /** Output only. The ID of the comment. */
   id?: string | undefined;
   /** Output only. The username of the author. */
   author?: string | undefined;
+  /** Output only. When the comment was updated. */
+  updateTime?: string | undefined;
+  /** Output only. When the comment was created. */
+  createTime?: string | undefined;
+  /** Required. The body of the comment. */
+  body?: string | undefined;
 }
 /** Request message for AddGitRepositoryLinkPullRequestComment. */
 export interface AddGitRepositoryLinkPullRequestCommentRequest {
@@ -111,33 +111,33 @@ export interface AddPullRequestCommentProjectsLocationsConnectionsGitRepositoryL
 export type PullRequestReviewCommentSideEnum = "DIFF_SIDE_UNSPECIFIED" | "BASE" | "HEAD";
 /** Message representing a SCM Pull Request Review Comment (inline on diff). */
 export interface PullRequestReviewComment {
-  /** Required. The body of the comment. */
-  body?: string | undefined;
-  /** Output only. When the comment was created. */
-  createTime?: string | undefined;
-  /** Optional. The side of the diff to comment on. Defaults to HEAD. */
-  side?: PullRequestReviewCommentSideEnum | (string & {}) | undefined;
-  /** Output only. When the comment was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id` or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`. */
-  commitId?: string | undefined;
   /** Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the comment applies only to this line. Required when adding a new review comment on a diff. */
   lastLine?: number | undefined;
   /** Optional. The first line of the comment range (inclusive). If not specified, the comment applies only to the `last_line`. */
   firstLine?: number | undefined;
-  /** Output only. The ID of the comment. */
-  id?: string | undefined;
+  /** Output only. When the comment was updated. */
+  updateTime?: string | undefined;
   /** Optional. The file path to comment on. Required when adding a new review comment on a diff. */
   path?: string | undefined;
+  /** Output only. When the comment was created. */
+  createTime?: string | undefined;
+  /** Required. The body of the comment. */
+  body?: string | undefined;
+  /** Output only. The ID of the comment. */
+  id?: string | undefined;
   /** Output only. The username of the author. */
   author?: string | undefined;
+  /** Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id` or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`. */
+  commitId?: string | undefined;
+  /** Optional. The side of the diff to comment on. Defaults to HEAD. */
+  side?: PullRequestReviewCommentSideEnum | (string & {}) | undefined;
 }
 /** Request message for AddGitRepositoryLinkPullRequestReviewComment. */
 export interface AddGitRepositoryLinkPullRequestReviewCommentRequest {
-  /** Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to the HEAD commit of the pull request. Set this only to comment on a specific, known commit in the pull request. */
-  commitId?: string | undefined;
   /** Required. The review comment to add. Input fields used: `body`, `path`, `first_line`, `last_line`, `side`. */
   comment?: PullRequestReviewComment | undefined;
+  /** Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to the HEAD commit of the pull request. Set this only to comment on a specific, known commit in the pull request. */
+  commitId?: string | undefined;
   /** Required. The ID of the Pull Request. */
   pullRequestId?: string | undefined;
 }
@@ -155,26 +155,14 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringMap = { [key: string]: string | undefined };
-export type ProviderOAuthConfigSystemProviderIdEnum =
-  | "SYSTEM_PROVIDER_UNSPECIFIED"
-  | "GITHUB"
-  | "GITLAB"
-  | "GOOGLE"
-  | "SENTRY"
-  | "ROVO"
-  | "NEW_RELIC"
-  | "DATASTAX"
-  | "DYNATRACE"
-  | "BITBUCKET_CLOUD";
-export type StringList = Array<string>;
-/** ProviderOAuthConfig is the OAuth config for a provider. */
-export interface ProviderOAuthConfig {
-  /** Optional. Immutable. Developer Connect provided OAuth. */
-  systemProviderId?: ProviderOAuthConfigSystemProviderIdEnum | (string & {}) | undefined;
-  /** Required. User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. */
-  scopes?: StringList | undefined;
+/** The proxy configuration. */
+export interface ProxyConfig {
+  /** Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-a-h-{shortRegion}.developerconnect.dev` Populated only when `enabled` is set to `true`. This endpoint is used by other Google services that integrate with Developer Connect. */
+  httpProxyBaseUri?: string | undefined;
+  /** Optional. Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. */
+  enabled?: boolean | undefined;
 }
+export type StringList = Array<string>;
 /** ServiceDirectoryConfig represents Service Directory configuration for a connection. */
 export interface ServiceDirectoryConfig {
   /** Required. The Service Directory service name. Format: projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}. */
@@ -187,70 +175,82 @@ export type CustomOAuthConfigScmProviderEnum =
   | "BITBUCKET_DATA_CENTER";
 /** Message for a customized OAuth config. */
 export interface CustomOAuthConfig {
+  /** Required. Immutable. The OAuth2 token request URL. */
+  tokenUri?: string | undefined;
   /** Required. The host URI of the OAuth application. */
   hostUri?: string | undefined;
   /** Optional. SSL certificate to use for requests to a private service. */
   sslCaCertificate?: string | undefined;
+  /** Required. The scopes to be requested during OAuth. */
+  scopes?: StringList | undefined;
   /** Optional. Configuration for using Service Directory to connect to a private service. */
   serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Required. The type of the SCM provider. */
+  scmProvider?: CustomOAuthConfigScmProviderEnum | (string & {}) | undefined;
+  /** Required. The client ID of the OAuth application. */
+  clientId?: string | undefined;
+  /** Output only. SCM server version installed at the host URI. */
+  serverVersion?: string | undefined;
+  /** Optional. Disable PKCE for this OAuth config. PKCE is enabled by default. */
+  pkceDisabled?: boolean | undefined;
   /** Required. Input only. The client secret of the OAuth application. It will be provided as plain text, but encrypted and stored in developer connect. As INPUT_ONLY field, it will not be included in the output. */
   clientSecret?: string | Redacted.Redacted<string> | undefined;
   /** Required. Immutable. The OAuth2 authorization server URL. */
   authUri?: string | undefined;
-  /** Required. The client ID of the OAuth application. */
-  clientId?: string | undefined;
-  /** Required. The type of the SCM provider. */
-  scmProvider?: CustomOAuthConfigScmProviderEnum | (string & {}) | undefined;
-  /** Required. Immutable. The OAuth2 token request URL. */
-  tokenUri?: string | undefined;
-  /** Required. The scopes to be requested during OAuth. */
+}
+export type ProviderOAuthConfigSystemProviderIdEnum =
+  | "SYSTEM_PROVIDER_UNSPECIFIED"
+  | "GITHUB"
+  | "GITLAB"
+  | "GOOGLE"
+  | "SENTRY"
+  | "ROVO"
+  | "NEW_RELIC"
+  | "DATASTAX"
+  | "DYNATRACE"
+  | "BITBUCKET_CLOUD";
+/** ProviderOAuthConfig is the OAuth config for a provider. */
+export interface ProviderOAuthConfig {
+  /** Required. User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again. */
   scopes?: StringList | undefined;
-  /** Optional. Disable PKCE for this OAuth config. PKCE is enabled by default. */
-  pkceDisabled?: boolean | undefined;
-  /** Output only. SCM server version installed at the host URI. */
-  serverVersion?: string | undefined;
+  /** Optional. Immutable. Developer Connect provided OAuth. */
+  systemProviderId?: ProviderOAuthConfigSystemProviderIdEnum | (string & {}) | undefined;
 }
-/** The proxy configuration. */
-export interface ProxyConfig {
-  /** Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-a-h-{shortRegion}.developerconnect.dev` Populated only when `enabled` is set to `true`. This endpoint is used by other Google services that integrate with Developer Connect. */
-  httpProxyBaseUri?: string | undefined;
-  /** Optional. Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. */
-  enabled?: boolean | undefined;
-}
+export type StringMap = { [key: string]: string | undefined };
 /** AccountConnector encapsulates what a platform administrator needs to configure for users to connect to the service providers, which includes, among other fields, the OAuth client ID, client secret, and authorization and token endpoints. */
 export interface AccountConnector {
-  /** Optional. Allows users to store small amounts of arbitrary data. */
-  annotations?: StringMap | undefined;
+  /** Optional. Configuration for the http and git proxy features. */
+  proxyConfig?: ProxyConfig | undefined;
+  /** Custom OAuth config. */
+  customOauthConfig?: CustomOAuthConfig | undefined;
+  /** Output only. A system-assigned unique identifier for the Account Connector. */
+  uid?: string | undefined;
+  /** Optional. Provider OAuth config. */
+  providerOauthConfig?: ProviderOAuthConfig | undefined;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Start OAuth flow by clicking on this URL. */
+  oauthStartUri?: string | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. The timestamp when the accountConnector was updated. */
+  updateTime?: string | undefined;
   /** Output only. The timestamp when the accountConnector was created. */
   createTime?: string | undefined;
   /** Identifier. The resource name of the accountConnector, in the format `projects/{project}/locations/{location}/accountConnectors/{account_connector_id}`. */
   name?: string | undefined;
-  /** Output only. The timestamp when the accountConnector was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Provider OAuth config. */
-  providerOauthConfig?: ProviderOAuthConfig | undefined;
-  /** Custom OAuth config. */
-  customOauthConfig?: CustomOAuthConfig | undefined;
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. Configuration for the http and git proxy features. */
-  proxyConfig?: ProxyConfig | undefined;
-  /** Output only. Start OAuth flow by clicking on this URL. */
-  oauthStartUri?: string | undefined;
-  /** Output only. A system-assigned unique identifier for the Account Connector. */
-  uid?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
+  /** Optional. Allows users to store small amounts of arbitrary data. */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsAccountConnectorsRequest extends AccountConnector {
   /** Required. Location resource name as the account_connector's parent. */
   parent: string;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The ID to use for the AccountConnector, which will become the final component of the AccountConnector's resource name. Its format should adhere to https://google.aip.dev/122#resource-id-segments Names must be unique per-project per-location. */
   accountConnectorId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -258,113 +258,37 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
-/** Represents a personal access token that authorized the Connection, and associated metadata. */
-export interface UserCredential {
-  /** Required. A SecretManager resource containing the user token that authorizes the Developer Connect connection. Format: `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
-  userTokenSecretVersion?: string | undefined;
+/** Configuration for proxies. For legacy reasons, this message is named `GitProxyConfig`, but it includes settings for both Git and HTTP proxy. */
+export interface GitProxyConfig {
+  /** Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-c-h-{shortRegion}.developerconnect.dev` Populated only when enabled is set to true. This endpoint is used by other Google services that integrate with Developer Connect. */
+  httpProxyBaseUri?: string | undefined;
+  /** Optional. Setting this to true allows the Git proxy to be used for performing Git operations on the repositories linked in the connection. */
+  enabled?: boolean | undefined;
+}
+/** Represents an OAuth token of the account that authorized the Connection, and associated metadata. */
+export interface OAuthCredential {
   /** Output only. The username associated with this token. */
   username?: string | undefined;
-}
-/** Configuration for connections to an instance of Bitbucket Cloud. */
-export interface BitbucketCloudConfig {
-  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate and create webhooks. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Required. An access token with the minimum `repository`, `pullrequest` and `webhook` scope access. It can either be a workspace, project or repository access token. This is needed to create webhooks. It's recommended to use a system account to generate these credentials. */
-  authorizerCredential?: UserCredential | undefined;
-  /** Required. An access token with the minimum `repository` access. It can either be a workspace, project or repository access token. It's recommended to use a system account to generate the credentials. */
-  readAuthorizerCredential?: UserCredential | undefined;
-  /** Required. The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. */
-  workspace?: string | undefined;
-}
-/** Configuration for connections to an instance of GitHub Enterprise. */
-export interface GitHubEnterpriseConfig {
-  /** Optional. SSL certificate to use for requests to GitHub Enterprise. */
-  sslCaCertificate?: string | undefined;
-  /** Optional. ID of the installation of the GitHub App. */
-  appInstallationId?: string | undefined;
-  /** Optional. SecretManager resource containing the webhook secret of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Optional. SecretManager resource containing the private key of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
-  privateKeySecretVersion?: string | undefined;
-  /** Required. The URI of the GitHub Enterprise host this connection is for. */
-  hostUri?: string | undefined;
-  /** Optional. Configuration for using Service Directory to privately connect to a GitHub Enterprise server. This should only be set if the GitHub Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitHub Enterprise server will be made over the public internet. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-  /** Optional. ID of the GitHub App created from the manifest. */
-  appId?: string | undefined;
-  /** Output only. GitHub Enterprise version installed at the host_uri. */
-  serverVersion?: string | undefined;
-  /** Optional. Immutable. GitHub Enterprise organization in which the GitHub App is created. */
-  organization?: string | undefined;
-  /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubEnterpriseConfig. */
-  installationUri?: string | undefined;
-  /** Output only. The URL-friendly name of the GitHub App. */
-  appSlug?: string | undefined;
-}
-/** Configuration for connections to an instance of GitLab Enterprise. */
-export interface GitLabEnterpriseConfig {
-  /** Optional. Configuration for using Service Directory to privately connect to a GitLab Enterprise instance. This should only be set if the GitLab Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitLab Enterprise server will be made over the public internet. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-  /** Required. The URI of the GitLab Enterprise host this connection is for. */
-  hostUri?: string | undefined;
-  /** Required. A GitLab personal access token with the minimum `api` scope access and a minimum role of `maintainer`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
-  authorizerCredential?: UserCredential | undefined;
-  /** Optional. SSL Certificate Authority certificate to use for requests to GitLab Enterprise instance. */
-  sslCaCertificate?: string | undefined;
-  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Required. A GitLab personal access token with the minimum `read_api` scope access and a minimum role of `reporter`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
-  readAuthorizerCredential?: UserCredential | undefined;
-  /** Output only. Version of the GitLab Enterprise server running on the `host_uri`. */
-  serverVersion?: string | undefined;
-}
-/** Basic authentication with username and password. */
-export interface BasicAuthentication {
-  /** The password SecretManager secret version to authenticate as. */
-  passwordSecretVersion?: string | undefined;
-  /** Required. The username to authenticate as. */
-  username?: string | undefined;
-}
-/** Bearer token authentication with a token. */
-export interface BearerTokenAuthentication {
-  /** Optional. The token SecretManager secret version to authenticate as. */
-  tokenSecretVersion?: string | undefined;
-}
-/** Defines the configuration for connections to an HTTP service provider. */
-export interface GenericHTTPEndpointConfig {
-  /** Required. Immutable. The service provider's https endpoint. */
-  hostUri?: string | undefined;
-  /** Optional. Configuration for using Service Directory to privately connect to a HTTP service provider. This should only be set if the Http service provider is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the HTTP service provider will be made over the public internet. */
-  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-  /** Optional. Basic authentication with username and password. */
-  basicAuthentication?: BasicAuthentication | undefined;
-  /** Optional. The SSL certificate to use for requests to the HTTP service provider. */
-  sslCaCertificate?: string | undefined;
-  /** Optional. Bearer token authentication with a token. */
-  bearerTokenAuthentication?: BearerTokenAuthentication | undefined;
-}
-/** Configuration for connections to Secure Source Manager instance */
-export interface SecureSourceManagerInstanceConfig {
-  /** Required. Immutable. Secure Source Manager instance resource, formatted as `projects/*\/locations/*\/instances/*` */
-  instance?: string | undefined;
+  /** Required. A SecretManager resource containing the OAuth token that authorizes the connection. Format: `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
+  oauthTokenSecretVersion?: string | undefined;
 }
 export type GitHubConfigGithubAppEnum =
   | "GIT_HUB_APP_UNSPECIFIED"
@@ -373,23 +297,101 @@ export type GitHubConfigGithubAppEnum =
   | "GEMINI_CODE_ASSIST"
   | "DATAFORM"
   | "CX_AGENT_STUDIO";
-/** Represents an OAuth token of the account that authorized the Connection, and associated metadata. */
-export interface OAuthCredential {
-  /** Required. A SecretManager resource containing the OAuth token that authorizes the connection. Format: `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
-  oauthTokenSecretVersion?: string | undefined;
-  /** Output only. The username associated with this token. */
-  username?: string | undefined;
-}
 /** Configuration for connections to github.com. */
 export interface GitHubConfig {
-  /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubConfig. */
-  installationUri?: string | undefined;
-  /** Optional. GitHub App installation id. */
-  appInstallationId?: string | undefined;
-  /** Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. */
-  githubApp?: GitHubConfigGithubAppEnum | (string & {}) | undefined;
   /** Optional. OAuth credential of the account that authorized the GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the GitHub App of this config. */
   authorizerCredential?: OAuthCredential | undefined;
+  /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubConfig. */
+  installationUri?: string | undefined;
+  /** Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. */
+  githubApp?: GitHubConfigGithubAppEnum | (string & {}) | undefined;
+  /** Optional. GitHub App installation id. */
+  appInstallationId?: string | undefined;
+}
+/** Represents a personal access token that authorized the Connection, and associated metadata. */
+export interface UserCredential {
+  /** Output only. The username associated with this token. */
+  username?: string | undefined;
+  /** Required. A SecretManager resource containing the user token that authorizes the Developer Connect connection. Format: `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
+  userTokenSecretVersion?: string | undefined;
+}
+/** Configuration for connections to gitlab.com. */
+export interface GitLabConfig {
+  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
+  webhookSecretSecretVersion?: string | undefined;
+  /** Required. A GitLab personal access token with the minimum `read_api` scope access and a minimum role of `reporter`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. A GitLab personal access token with the minimum `api` scope access and a minimum role of `maintainer`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
+  authorizerCredential?: UserCredential | undefined;
+}
+/** Configuration for connections to an instance of Bitbucket Data Center. */
+export interface BitbucketDataCenterConfig {
+  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
+  webhookSecretSecretVersion?: string | undefined;
+  /** Output only. Version of the Bitbucket Data Center server running on the `host_uri`. */
+  serverVersion?: string | undefined;
+  /** Optional. Configuration for using Service Directory to privately connect to a Bitbucket Data Center instance. This should only be set if the Bitbucket Data Center is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the Bitbucket Data Center will be made over the public internet. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Required. An http access token with the minimum `Repository admin` scope access. This is needed to create webhooks. It's recommended to use a system account to generate these credentials. */
+  authorizerCredential?: UserCredential | undefined;
+  /** Required. An http access token with the minimum `Repository read` access. It's recommended to use a system account to generate the credentials. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. The URI of the Bitbucket Data Center host this connection is for. */
+  hostUri?: string | undefined;
+  /** Optional. SSL certificate authority to trust when making requests to Bitbucket Data Center. */
+  sslCaCertificate?: string | undefined;
+}
+/** Configuration for connections to an instance of GitLab Enterprise. */
+export interface GitLabEnterpriseConfig {
+  /** Required. A GitLab personal access token with the minimum `read_api` scope access and a minimum role of `reporter`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. The URI of the GitLab Enterprise host this connection is for. */
+  hostUri?: string | undefined;
+  /** Optional. SSL Certificate Authority certificate to use for requests to GitLab Enterprise instance. */
+  sslCaCertificate?: string | undefined;
+  /** Required. A GitLab personal access token with the minimum `api` scope access and a minimum role of `maintainer`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
+  authorizerCredential?: UserCredential | undefined;
+  /** Optional. Configuration for using Service Directory to privately connect to a GitLab Enterprise instance. This should only be set if the GitLab Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitLab Enterprise server will be made over the public internet. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Output only. Version of the GitLab Enterprise server running on the `host_uri`. */
+  serverVersion?: string | undefined;
+  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
+  webhookSecretSecretVersion?: string | undefined;
+}
+/** Bearer token authentication with a token. */
+export interface BearerTokenAuthentication {
+  /** Optional. The token SecretManager secret version to authenticate as. */
+  tokenSecretVersion?: string | undefined;
+}
+/** Basic authentication with username and password. */
+export interface BasicAuthentication {
+  /** Required. The username to authenticate as. */
+  username?: string | undefined;
+  /** The password SecretManager secret version to authenticate as. */
+  passwordSecretVersion?: string | undefined;
+}
+/** Defines the configuration for connections to an HTTP service provider. */
+export interface GenericHTTPEndpointConfig {
+  /** Optional. Configuration for using Service Directory to privately connect to a HTTP service provider. This should only be set if the Http service provider is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the HTTP service provider will be made over the public internet. */
+  serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
+  /** Optional. Bearer token authentication with a token. */
+  bearerTokenAuthentication?: BearerTokenAuthentication | undefined;
+  /** Optional. Basic authentication with username and password. */
+  basicAuthentication?: BasicAuthentication | undefined;
+  /** Required. Immutable. The service provider's https endpoint. */
+  hostUri?: string | undefined;
+  /** Optional. The SSL certificate to use for requests to the HTTP service provider. */
+  sslCaCertificate?: string | undefined;
+}
+/** Configuration for connections to Secure Source Manager instance */
+export interface SecureSourceManagerInstanceConfig {
+  /** Required. Immutable. Secure Source Manager instance resource, formatted as `projects/*\/locations/*\/instances/*` */
+  instance?: string | undefined;
+}
+/** The crypto key configuration. This field is used by the Customer-managed encryption keys (CMEK) feature. */
+export interface CryptoKeyConfig {
+  /** Required. The name of the key which is used to encrypt/decrypt customer data. For key in Cloud KMS, the key should be in the format of `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
+  keyReference?: string | undefined;
 }
 export type InstallationStateStageEnum =
   | "STAGE_UNSPECIFIED"
@@ -401,195 +403,193 @@ export type InstallationStateStageEnum =
 export interface InstallationState {
   /** Output only. Message of what the user should do next to continue the installation. Empty string if the installation is already complete. */
   message?: string | undefined;
-  /** Output only. Link to follow for next action. Empty string if the installation is already complete. */
-  actionUri?: string | undefined;
   /** Output only. Current step of the installation process. */
   stage?: InstallationStateStageEnum | (string & {}) | undefined;
+  /** Output only. Link to follow for next action. Empty string if the installation is already complete. */
+  actionUri?: string | undefined;
 }
-/** The crypto key configuration. This field is used by the Customer-managed encryption keys (CMEK) feature. */
-export interface CryptoKeyConfig {
-  /** Required. The name of the key which is used to encrypt/decrypt customer data. For key in Cloud KMS, the key should be in the format of `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
-  keyReference?: string | undefined;
-}
-/** Configuration for connections to an instance of Bitbucket Data Center. */
-export interface BitbucketDataCenterConfig {
-  /** Required. An http access token with the minimum `Repository admin` scope access. This is needed to create webhooks. It's recommended to use a system account to generate these credentials. */
-  authorizerCredential?: UserCredential | undefined;
-  /** Output only. Version of the Bitbucket Data Center server running on the `host_uri`. */
-  serverVersion?: string | undefined;
-  /** Required. An http access token with the minimum `Repository read` access. It's recommended to use a system account to generate the credentials. */
-  readAuthorizerCredential?: UserCredential | undefined;
-  /** Required. The URI of the Bitbucket Data Center host this connection is for. */
-  hostUri?: string | undefined;
-  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
+/** Configuration for connections to an instance of Bitbucket Cloud. */
+export interface BitbucketCloudConfig {
+  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate and create webhooks. */
   webhookSecretSecretVersion?: string | undefined;
-  /** Optional. SSL certificate authority to trust when making requests to Bitbucket Data Center. */
-  sslCaCertificate?: string | undefined;
-  /** Optional. Configuration for using Service Directory to privately connect to a Bitbucket Data Center instance. This should only be set if the Bitbucket Data Center is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the Bitbucket Data Center will be made over the public internet. */
+  /** Required. The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. */
+  workspace?: string | undefined;
+  /** Required. An access token with the minimum `repository` access. It can either be a workspace, project or repository access token. It's recommended to use a system account to generate the credentials. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. An access token with the minimum `repository`, `pullrequest` and `webhook` scope access. It can either be a workspace, project or repository access token. This is needed to create webhooks. It's recommended to use a system account to generate these credentials. */
+  authorizerCredential?: UserCredential | undefined;
+}
+/** Configuration for connections to an instance of GitHub Enterprise. */
+export interface GitHubEnterpriseConfig {
+  /** Optional. SecretManager resource containing the private key of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
+  privateKeySecretVersion?: string | undefined;
+  /** Optional. SecretManager resource containing the webhook secret of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). */
+  webhookSecretSecretVersion?: string | undefined;
+  /** Optional. Configuration for using Service Directory to privately connect to a GitHub Enterprise server. This should only be set if the GitHub Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitHub Enterprise server will be made over the public internet. */
   serviceDirectoryConfig?: ServiceDirectoryConfig | undefined;
-}
-/** Configuration for proxies. For legacy reasons, this message is named `GitProxyConfig`, but it includes settings for both Git and HTTP proxy. */
-export interface GitProxyConfig {
-  /** Output only. The base URI for the HTTP proxy endpoint. Has the format `https://{generatedID}-c-h-{shortRegion}.developerconnect.dev` Populated only when enabled is set to true. This endpoint is used by other Google services that integrate with Developer Connect. */
-  httpProxyBaseUri?: string | undefined;
-  /** Optional. Setting this to true allows the Git proxy to be used for performing Git operations on the repositories linked in the connection. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for connections to gitlab.com. */
-export interface GitLabConfig {
-  /** Required. A GitLab personal access token with the minimum `api` scope access and a minimum role of `maintainer`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
-  authorizerCredential?: UserCredential | undefined;
-  /** Required. A GitLab personal access token with the minimum `read_api` scope access and a minimum role of `reporter`. The GitLab Projects visible to this Personal Access Token will control which Projects Developer Connect has access to. */
-  readAuthorizerCredential?: UserCredential | undefined;
-  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab project, formatted as `projects/*\/secrets/*\/versions/*` or `projects/*\/locations/*\/secrets/*\/versions/*` (if regional secrets are supported in that location). This is used to validate webhooks. */
-  webhookSecretSecretVersion?: string | undefined;
+  /** Optional. ID of the GitHub App created from the manifest. */
+  appId?: string | undefined;
+  /** Optional. ID of the installation of the GitHub App. */
+  appInstallationId?: string | undefined;
+  /** Optional. Immutable. GitHub Enterprise organization in which the GitHub App is created. */
+  organization?: string | undefined;
+  /** Output only. The URI to navigate to in order to manage the installation associated with this GitHubEnterpriseConfig. */
+  installationUri?: string | undefined;
+  /** Required. The URI of the GitHub Enterprise host this connection is for. */
+  hostUri?: string | undefined;
+  /** Optional. SSL certificate to use for requests to GitHub Enterprise. */
+  sslCaCertificate?: string | undefined;
+  /** Output only. The URL-friendly name of the GitHub App. */
+  appSlug?: string | undefined;
+  /** Output only. GitHub Enterprise version installed at the host_uri. */
+  serverVersion?: string | undefined;
 }
 /** Message describing Connection object */
 export interface Connection {
-  /** Output only. Delete timestamp. */
-  deleteTime?: string | undefined;
-  /** Configuration for connections to an instance of Bitbucket Clouds. */
-  bitbucketCloudConfig?: BitbucketCloudConfig | undefined;
-  /** Configuration for connections to an instance of GitHub Enterprise. */
-  githubEnterpriseConfig?: GitHubEnterpriseConfig | undefined;
-  /** Optional. If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. */
-  disabled?: boolean | undefined;
-  /** Configuration for connections to an instance of GitLab Enterprise. */
-  gitlabEnterpriseConfig?: GitLabEnterpriseConfig | undefined;
-  /** Identifier. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
-  name?: string | undefined;
-  /** Output only. Set to true when the connection is being set up or updated in the background. */
-  reconciling?: boolean | undefined;
-  /** Optional. Configuration for connections to an HTTP service provider. */
-  httpConfig?: GenericHTTPEndpointConfig | undefined;
-  /** Configuration for connections to an instance of Secure Source Manager. */
-  secureSourceManagerInstanceConfig?: SecureSourceManagerInstanceConfig | undefined;
+  /** Optional. Configuration for the Git proxy feature. Enabling the Git proxy allows clients to perform Git operations on the repositories linked in the connection. [Learn more](https://docs.cloud.google.com/developer-connect/docs/configure-git-proxy). */
+  gitProxyConfig?: GitProxyConfig | undefined;
   /** Configuration for connections to github.com. */
   githubConfig?: GitHubConfig | undefined;
   /** Optional. Allows clients to store small amounts of arbitrary data. */
   annotations?: StringMap | undefined;
-  /** Output only. Installation state of the Connection. */
-  installationState?: InstallationState | undefined;
-  /** Output only. A system-assigned unique identifier for the Connection. */
-  uid?: string | undefined;
-  /** Optional. The crypto key configuration. This field is used by the Customer-Managed Encryption Keys (CMEK) feature. */
-  cryptoKeyConfig?: CryptoKeyConfig | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Configuration for connections to an instance of Bitbucket Data Center. */
-  bitbucketDataCenterConfig?: BitbucketDataCenterConfig | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. Configuration for the Git proxy feature. Enabling the Git proxy allows clients to perform Git operations on the repositories linked in the connection. [Learn more](https://docs.cloud.google.com/developer-connect/docs/configure-git-proxy). */
-  gitProxyConfig?: GitProxyConfig | undefined;
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
+  /** Identifier. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
+  name?: string | undefined;
   /** Configuration for connections to gitlab.com. */
   gitlabConfig?: GitLabConfig | undefined;
+  /** Configuration for connections to an instance of Bitbucket Data Center. */
+  bitbucketDataCenterConfig?: BitbucketDataCenterConfig | undefined;
+  /** Optional. If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. */
+  disabled?: boolean | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
+  /** Configuration for connections to an instance of GitLab Enterprise. */
+  gitlabEnterpriseConfig?: GitLabEnterpriseConfig | undefined;
+  /** Optional. Configuration for connections to an HTTP service provider. */
+  httpConfig?: GenericHTTPEndpointConfig | undefined;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Configuration for connections to an instance of Secure Source Manager. */
+  secureSourceManagerInstanceConfig?: SecureSourceManagerInstanceConfig | undefined;
+  /** Optional. The crypto key configuration. This field is used by the Customer-Managed Encryption Keys (CMEK) feature. */
+  cryptoKeyConfig?: CryptoKeyConfig | undefined;
+  /** Output only. Installation state of the Connection. */
+  installationState?: InstallationState | undefined;
+  /** Configuration for connections to an instance of Bitbucket Clouds. */
+  bitbucketCloudConfig?: BitbucketCloudConfig | undefined;
+  /** Output only. Delete timestamp. */
+  deleteTime?: string | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
+  /** Output only. A system-assigned unique identifier for the Connection. */
+  uid?: string | undefined;
+  /** Configuration for connections to an instance of GitHub Enterprise. */
+  githubEnterpriseConfig?: GitHubEnterpriseConfig | undefined;
+  /** Output only. Set to true when the connection is being set up or updated in the background. */
+  reconciling?: boolean | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
-  /** Required. Value for parent. */
-  parent: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The ID to use for the connection, which becomes the final component of the connection's resource name. */
   connectionId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
 }
 /** Message describing the GitRepositoryLink object */
 export interface GitRepositoryLink {
-  /** Output only. External ID of the webhook created for the repository. */
-  webhookId?: string | undefined;
-  /** Identifier. Resource name of the repository, in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
-  name?: string | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
+  /** Output only. A system-assigned unique identifier for the GitRepositoryLink. */
+  uid?: string | undefined;
+  /** Output only. Delete timestamp. */
+  deleteTime?: string | undefined;
   /** Optional. Allows clients to store small amounts of arbitrary data. */
   annotations?: StringMap | undefined;
   /** Required. Git Clone URI. */
   cloneUri?: string | undefined;
-  /** Optional. Labels as key value pairs */
-  labels?: StringMap | undefined;
-  /** Output only. Delete timestamp. */
-  deleteTime?: string | undefined;
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
+  /** Identifier. Resource name of the repository, in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
+  name?: string | undefined;
+  /** Output only. External ID of the webhook created for the repository. */
+  webhookId?: string | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
   /** Output only. URI to access the linked repository through the Git proxy. This field is only populated if the Git proxy is enabled for the connection. */
   gitProxyUri?: string | undefined;
   /** Output only. Set to true when the connection is being set up or updated in the background. */
   reconciling?: boolean | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
-  /** Output only. A system-assigned unique identifier for the GitRepositoryLink. */
-  uid?: string | undefined;
+  /** Optional. Labels as key value pairs */
+  labels?: StringMap | undefined;
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsGitRepositoryLinksRequest extends GitRepositoryLink {
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. This ID should be unique in the connection. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
-  gitRepositoryLinkId?: string | undefined;
   /** Required. Value for parent. */
   parent: string;
+  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. This ID should be unique in the connection. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
+  gitRepositoryLinkId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
-export type InsightsConfigStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "COMPLETE" | "ERROR";
 export type StatusList = Array<Status>;
-/** AppHubService represents the App Hub Service. */
-export interface AppHubService {
-  /** Required. Output only. Immutable. The name of the App Hub Service. Format: `projects/{project}/locations/{location}/applications/{application}/services/{service}`. */
-  apphubService?: string | undefined;
-  /** Output only. The criticality of the App Hub Service. */
-  criticality?: string | undefined;
-  /** Output only. The environment of the App Hub Service. */
-  environment?: string | undefined;
-}
-export type RuntimeConfigStateEnum = "STATE_UNSPECIFIED" | "LINKED" | "UNLINKED";
-/** GoogleCloudRun represents the Cloud Run runtime. */
-export interface GoogleCloudRun {
-  /** Required. Immutable. The name of the Cloud Run service. Format: `projects/{project}/locations/{location}/services/{service}`. */
-  serviceUri?: string | undefined;
-}
-/** GKEWorkload represents the Google Kubernetes Engine runtime. */
-export interface GKEWorkload {
-  /** Output only. The name of the GKE deployment. Format: `projects/{project}/locations/{location}/clusters/{cluster}/namespaces/{namespace}/deployments/{deployment}`. */
-  deployment?: string | undefined;
-  /** Required. Immutable. The name of the GKE cluster. Format: `projects/{project}/locations/{location}/clusters/{cluster}`. */
-  cluster?: string | undefined;
-}
-/** AppHubWorkload represents the App Hub Workload. */
-export interface AppHubWorkload {
-  /** Required. Output only. Immutable. The name of the App Hub Workload. Format: `projects/{project}/locations/{location}/applications/{application}/workloads/{workload}`. */
-  workload?: string | undefined;
-  /** Output only. The criticality of the App Hub Workload. */
-  criticality?: string | undefined;
-  /** Output only. The environment of the App Hub Workload. */
-  environment?: string | undefined;
-}
-/** RuntimeConfig represents the runtimes where the application is deployed. */
-export interface RuntimeConfig {
-  /** Output only. App Hub Service. */
-  appHubService?: AppHubService | undefined;
-  /** Output only. The state of the Runtime. */
-  state?: RuntimeConfigStateEnum | (string & {}) | undefined;
-  /** Output only. Cloud Run runtime. */
-  googleCloudRun?: GoogleCloudRun | undefined;
-  /** Output only. Google Kubernetes Engine runtime. */
-  gkeWorkload?: GKEWorkload | undefined;
-  /** Output only. App Hub Workload. */
-  appHubWorkload?: AppHubWorkload | undefined;
-  /** Required. Immutable. The URI of the runtime configuration. For GKE, this is the cluster name. For Cloud Run, this is the service name. */
-  uri?: string | undefined;
-}
-export type RuntimeConfigList = Array<RuntimeConfig>;
+export type InsightsConfigStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "COMPLETE" | "ERROR";
 /** Projects represents the projects to track with the InsightsConfig. */
 export interface Projects {
   /** Optional. The project IDs. Format: {project} */
   projectIds?: StringList | undefined;
 }
+/** GoogleCloudRun represents the Cloud Run runtime. */
+export interface GoogleCloudRun {
+  /** Required. Immutable. The name of the Cloud Run service. Format: `projects/{project}/locations/{location}/services/{service}`. */
+  serviceUri?: string | undefined;
+}
+export type RuntimeConfigStateEnum = "STATE_UNSPECIFIED" | "LINKED" | "UNLINKED";
+/** AppHubWorkload represents the App Hub Workload. */
+export interface AppHubWorkload {
+  /** Output only. The environment of the App Hub Workload. */
+  environment?: string | undefined;
+  /** Required. Output only. Immutable. The name of the App Hub Workload. Format: `projects/{project}/locations/{location}/applications/{application}/workloads/{workload}`. */
+  workload?: string | undefined;
+  /** Output only. The criticality of the App Hub Workload. */
+  criticality?: string | undefined;
+}
+/** GKEWorkload represents the Google Kubernetes Engine runtime. */
+export interface GKEWorkload {
+  /** Required. Immutable. The name of the GKE cluster. Format: `projects/{project}/locations/{location}/clusters/{cluster}`. */
+  cluster?: string | undefined;
+  /** Output only. The name of the GKE deployment. Format: `projects/{project}/locations/{location}/clusters/{cluster}/namespaces/{namespace}/deployments/{deployment}`. */
+  deployment?: string | undefined;
+}
+/** AppHubService represents the App Hub Service. */
+export interface AppHubService {
+  /** Output only. The environment of the App Hub Service. */
+  environment?: string | undefined;
+  /** Required. Output only. Immutable. The name of the App Hub Service. Format: `projects/{project}/locations/{location}/applications/{application}/services/{service}`. */
+  apphubService?: string | undefined;
+  /** Output only. The criticality of the App Hub Service. */
+  criticality?: string | undefined;
+}
+/** RuntimeConfig represents the runtimes where the application is deployed. */
+export interface RuntimeConfig {
+  /** Required. Immutable. The URI of the runtime configuration. For GKE, this is the cluster name. For Cloud Run, this is the service name. */
+  uri?: string | undefined;
+  /** Output only. Cloud Run runtime. */
+  googleCloudRun?: GoogleCloudRun | undefined;
+  /** Output only. The state of the Runtime. */
+  state?: RuntimeConfigStateEnum | (string & {}) | undefined;
+  /** Output only. App Hub Workload. */
+  appHubWorkload?: AppHubWorkload | undefined;
+  /** Output only. Google Kubernetes Engine runtime. */
+  gkeWorkload?: GKEWorkload | undefined;
+  /** Output only. App Hub Service. */
+  appHubService?: AppHubService | undefined;
+}
+export type RuntimeConfigList = Array<RuntimeConfig>;
 /** Google Artifact Analysis configurations. */
 export interface GoogleArtifactAnalysis {
   /** Required. The project id of the project where the provenance is stored. */
@@ -606,98 +606,98 @@ export interface GoogleArtifactRegistry {
 export interface ArtifactConfig {
   /** Optional. Set if the artifact metadata is stored in Artifact analysis. */
   googleArtifactAnalysis?: GoogleArtifactAnalysis | undefined;
-  /** Required. Immutable. The URI of the artifact that is deployed. e.g. `us-docker.pkg.dev/my-project/my-repo/image`. The URI does not include the tag / digest because it captures a lineage of artifacts. */
-  uri?: string | undefined;
   /** Optional. Set if the artifact is stored in Artifact registry. */
   googleArtifactRegistry?: GoogleArtifactRegistry | undefined;
+  /** Required. Immutable. The URI of the artifact that is deployed. e.g. `us-docker.pkg.dev/my-project/my-repo/image`. The URI does not include the tag / digest because it captures a lineage of artifacts. */
+  uri?: string | undefined;
 }
 export type ArtifactConfigList = Array<ArtifactConfig>;
 /** The InsightsConfig resource is the core configuration object to capture events from your Software Development Lifecycle. It acts as the central hub for managing how Developer Connect understands your application, its runtime environments, and the artifacts deployed within them. */
 export interface InsightsConfig {
-  /** Optional. The name of the App Hub Application. Format: projects/{project}/locations/{location}/applications/{application} */
-  appHubApplication?: string | undefined;
-  /** Optional. Output only. The state of the InsightsConfig. */
-  state?: InsightsConfigStateEnum | (string & {}) | undefined;
-  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of InsightsConfig does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
-  reconciling?: boolean | undefined;
-  /** Output only. Update timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. Create timestamp. */
-  createTime?: string | undefined;
+  /** Optional. User specified annotations. See https://google.aip.dev/148#annotations for more details such as format and size limitations. */
+  annotations?: StringMap | undefined;
   /** Output only. Any errors that occurred while setting up the InsightsConfig. Each error will be in the format: `field_name: error_message`, e.g. GetAppHubApplication: Permission denied while getting App Hub application. Please grant permissions to the P4SA. */
   errors?: StatusList | undefined;
+  /** Optional. Output only. The state of the InsightsConfig. */
+  state?: InsightsConfigStateEnum | (string & {}) | undefined;
+  /** Output only. Create timestamp. */
+  createTime?: string | undefined;
+  /** Optional. The projects to track with the InsightsConfig. */
+  projects?: Projects | undefined;
+  /** Optional. Set of labels associated with an InsightsConfig. */
+  labels?: StringMap | undefined;
   /** Identifier. The name of the InsightsConfig. Format: projects/{project}/locations/{location}/insightsConfigs/{insightsConfig} */
   name?: string | undefined;
   /** Output only. The runtime configurations where the application is deployed. */
   runtimeConfigs?: RuntimeConfigList | undefined;
-  /** Optional. The projects to track with the InsightsConfig. */
-  projects?: Projects | undefined;
-  /** Optional. User specified annotations. See https://google.aip.dev/148#annotations for more details such as format and size limitations. */
-  annotations?: StringMap | undefined;
-  /** Optional. Set of labels associated with an InsightsConfig. */
-  labels?: StringMap | undefined;
+  /** Optional. The name of the App Hub Application. Format: projects/{project}/locations/{location}/applications/{application} */
+  appHubApplication?: string | undefined;
   /** Optional. The artifact configurations of the artifacts that are deployed. */
   artifactConfigs?: ArtifactConfigList | undefined;
+  /** Output only. Reconciling (https://google.aip.dev/128#reconciliation). Set to true if the current state of InsightsConfig does not match the user's intended state, and the service is actively updating the resource to reconcile them. This can happen due to user-triggered updates or system actions like failover or maintenance. */
+  reconciling?: boolean | undefined;
+  /** Output only. Update timestamp. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsInsightsConfigsRequest extends InsightsConfig {
-  /** Required. Value for parent. */
-  parent: string;
   /** Required. ID of the requesting InsightsConfig. */
   insightsConfigId?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
+  /** Required. Value for parent. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsAccountConnectorsRequest {
-  /** Optional. If set, validate the request, but do not actually post it. */
-  validateOnly?: boolean | undefined;
   /** Optional. The current etag of the AccountConnectorn. If an etag is provided and does not match the current etag of the AccountConnector, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, any Users from this AccountConnector will also be deleted. (Otherwise, the request will only work if the AccountConnector has no Users.) */
   force?: boolean | undefined;
   /** Required. Name of the resource */
   name: string;
-}
-export interface DeleteProjectsLocationsAccountConnectorsUsersRequest {
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+}
+export interface DeleteProjectsLocationsAccountConnectorsUsersRequest {
   /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set, validate the request, but do not actually post it. */
+  validateOnly?: boolean | undefined;
   /** Required. Name of the resource */
   name: string;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set, validate the request, but do not actually post it. */
-  validateOnly?: boolean | undefined;
   /** Required. Name of the resource */
   name: string;
+  /** Optional. If set, validate the request, but do not actually post it. */
+  validateOnly?: boolean | undefined;
   /** Optional. The current etag of the Connection. If an etag is provided and does not match the current etag of the Connection, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. If set, validate the request, but do not actually post it. */
-  validateOnly?: boolean | undefined;
   /** Required. Name of the resource */
   name: string;
-}
-export interface DeleteProjectsLocationsInsightsConfigsRequest {
-  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Required. Value for parent. */
-  name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+}
+export interface DeleteProjectsLocationsInsightsConfigsRequest {
+  /** Optional. If set, validate the request, but do not actually post it. */
+  validateOnly?: boolean | undefined;
+  /** Required. Value for parent. */
+  name: string;
+  /** Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** The name of the operation resource to be deleted. */
@@ -708,21 +708,21 @@ export interface DeleteSelfProjectsLocationsAccountConnectorsUsersRequest {
   name: string;
 }
 export interface DiffCommitProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Optional. Path patterns or exact paths to filter returned files. When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
-  pathFilters?: StringList | undefined;
   /** Required. The base commit SHA or ref. */
   baseSha?: string | undefined;
-  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
-  name: string;
   /** Required. The head commit SHA or ref. */
   headSha?: string | undefined;
+  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
+  name: string;
+  /** Optional. Path patterns or exact paths to filter returned files. When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
+  pathFilters?: StringList | undefined;
 }
 /** Message for a file diff. */
 export interface FileDiff {
-  /** Standard unified diff patch hunk for the file. Only populated when `path_filters` is specified in the request; otherwise empty. */
-  patch?: string | undefined;
   /** Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED". */
   status?: string | undefined;
+  /** Standard unified diff patch hunk for the file. Only populated when `path_filters` is specified in the request; otherwise empty. */
+  patch?: string | undefined;
   /** Relative path to the file in the repository. */
   path?: string | undefined;
 }
@@ -749,101 +749,101 @@ export interface ExchangeError {
 }
 /** Message for responding to getting an OAuth access token. */
 export interface FetchAccessTokenResponse {
-  /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
-  /** The error resulted from exchanging OAuth tokens from the service provider. */
-  exchangeError?: ExchangeError | undefined;
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
   /** The scopes of the access token. */
   scopes?: StringList | undefined;
+  /** The error resulted from exchanging OAuth tokens from the service provider. */
+  exchangeError?: ExchangeError | undefined;
+  /** The token content. */
+  token?: string | Redacted.Redacted<string> | undefined;
 }
 export type FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksViewEnum =
   | "COMMIT_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
-  name: string;
-  /** Optional. The commit SHA, or symbolic revision (for example, branch name, tag, or Git reference) from which to start listing commits. */
-  ref?: string | undefined;
   /** Optional. Number of results to return in the list. Default is 50. Max is 100. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `FetchGitRepositoryLinkCommitList` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchGitRepositoryLinkCommitList` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The level of commit details to return in the response. Only `BASIC` is supported; `FULL` returns `INVALID_ARGUMENT`. Defaults to `BASIC` if unspecified. Use `FetchGitRepositoryLinkCommit` to get file diffs for a single commit. */
   view?:
     | FetchCommitListProjectsLocationsConnectionsGitRepositoryLinksViewEnum
     | (string & {})
     | undefined;
+  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
+  name: string;
+  /** Optional. A page token, received from a previous `FetchGitRepositoryLinkCommitList` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchGitRepositoryLinkCommitList` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The commit SHA, or symbolic revision (for example, branch name, tag, or Git reference) from which to start listing commits. */
+  ref?: string | undefined;
 }
 /** SCMCommit represents commit metadata. */
 export interface SCMCommit {
-  /** The SCM provider's HTML URL link for this commit. */
-  url?: string | undefined;
-  /** The author's email address. */
-  authorEmail?: string | undefined;
-  /** Timestamp when the commit was authored. */
-  commitTime?: string | undefined;
   /** Full 40-character SCM commit SHA. */
   sha?: string | undefined;
-  /** Commit message text. */
-  message?: string | undefined;
   /** The author's display name. */
   author?: string | undefined;
+  /** The SCM provider's HTML URL link for this commit. */
+  url?: string | undefined;
+  /** Commit message text. */
+  message?: string | undefined;
+  /** Timestamp when the commit was authored. */
+  commitTime?: string | undefined;
+  /** The author's email address. */
+  authorEmail?: string | undefined;
 }
 export type SCMCommitList = Array<SCMCommit>;
 /** Response message for FetchGitRepositoryLinkCommitList. */
 export interface FetchGitRepositoryLinkCommitListResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of commit metadata. */
   commits?: SCMCommitList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type FetchCommitProjectsLocationsConnectionsGitRepositoryLinksViewEnum =
   | "COMMIT_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface FetchCommitProjectsLocationsConnectionsGitRepositoryLinksRequest {
+  /** Optional. Path patterns or exact paths to filter returned files (only applicable in `FULL` view). When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
+  pathFilters?: StringList | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
-  /** Required. The commit SHA, or symbolic revision (for example, branch name, tag, or Git reference). */
-  commitSha?: string | undefined;
   /** Optional. The level of commit details to return in the response. Defaults to `FULL` if unspecified. In `FULL` view, `files` metadata (paths and statuses) are returned; `path_filters` must also be specified to populate line patch hunks. */
   view?:
     | FetchCommitProjectsLocationsConnectionsGitRepositoryLinksViewEnum
     | (string & {})
     | undefined;
-  /** Optional. Path patterns or exact paths to filter returned files (only applicable in `FULL` view). When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). */
-  pathFilters?: StringList | undefined;
+  /** Required. The commit SHA, or symbolic revision (for example, branch name, tag, or Git reference). */
+  commitSha?: string | undefined;
 }
 /** Response message for FetchGitRepositoryLinkCommit. */
 export interface FetchGitRepositoryLinkCommitResponse {
-  /** List of file changes and patch diffs. Omitted when view is `BASIC`. Patch diffs (`FileDiff.patch`) are only populated when `path_filters` is specified in the request. */
-  files?: FileDiffList | undefined;
   /** The commit metadata. */
   commit?: SCMCommit | undefined;
+  /** List of file changes and patch diffs. Omitted when view is `BASIC`. Patch diffs (`FileDiff.patch`) are only populated when `path_filters` is specified in the request. */
+  files?: FileDiffList | undefined;
 }
 export interface FetchFileBlameProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Optional. The 1-indexed starting line number of the range to blame (inclusive). If not specified, blame begins at line 1. */
-  firstLine?: number | undefined;
   /** Optional. The 1-indexed ending line number of the range to blame (inclusive). If not specified, blame extends to the end of the file. */
   lastLine?: number | undefined;
-  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
-  name: string;
   /** Required. The file path within the repository. */
   path?: string | undefined;
   /** Required. The SCM commit SHA, or symbolic revision (for example, branch name, tag) from which to fetch the blame. */
   ref?: string | undefined;
+  /** Optional. The 1-indexed starting line number of the range to blame (inclusive). If not specified, blame begins at line 1. */
+  firstLine?: number | undefined;
+  /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
+  name: string;
 }
 /** BlameRange represents blame information for a range of lines. */
 export interface BlameRange {
-  /** The 1-indexed starting line number of the range (inclusive). */
-  firstLine?: number | undefined;
   /** The 1-indexed ending line number of the range (inclusive). */
   lastLine?: number | undefined;
   /** The commit metadata for this line range. */
   commit?: SCMCommit | undefined;
+  /** The 1-indexed starting line number of the range (inclusive). */
+  firstLine?: number | undefined;
 }
 export type BlameRangeList = Array<BlameRange>;
 /** Response message for FetchGitRepositoryLinkFileBlame. */
@@ -857,12 +857,12 @@ export interface FetchGitHubInstallationsProjectsLocationsConnectionsRequest {
 }
 /** Represents an installation of the GitHub App. */
 export interface Installation {
-  /** ID of the installation in GitHub. */
-  id?: string | undefined;
   /** Name of the GitHub user or organization that owns this installation. */
   name?: string | undefined;
   /** Either "user" or "organization". */
   type?: string | undefined;
+  /** ID of the installation in GitHub. */
+  id?: string | undefined;
 }
 export type InstallationList = Array<Installation>;
 /** Response of fetching github installations. */
@@ -880,27 +880,27 @@ export interface FetchGitRefsProjectsLocationsConnectionsGitRepositoryLinksReque
     | FetchGitRefsProjectsLocationsConnectionsGitRepositoryLinksRefTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Page start. */
-  pageToken?: string | undefined;
   /** Required. The resource name of GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   gitRepositoryLink: string;
+  /** Optional. Page start. */
+  pageToken?: string | undefined;
   /** Optional. Number of results to return in the list. Default to 20. */
   pageSize?: number | undefined;
 }
 /** Response for fetching git refs. */
 export interface FetchGitRefsResponse {
-  /** Name of the refs fetched. */
-  refNames?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Name of the refs fetched. */
+  refNames?: StringList | undefined;
 }
 export interface FetchLinkableGitRepositoriesProjectsLocationsConnectionsRequest {
+  /** Optional. Number of results to return in the list. Defaults to 20. */
+  pageSize?: number | undefined;
   /** Required. The name of the Connection. Format: `projects/*\/locations/*\/connections/*`. */
   connection: string;
   /** Optional. Page start. */
   pageToken?: string | undefined;
-  /** Optional. Number of results to return in the list. Defaults to 20. */
-  pageSize?: number | undefined;
 }
 /** LinkableGitRepository represents a git repository that can be linked to a connection. */
 export interface LinkableGitRepository {
@@ -916,65 +916,65 @@ export interface FetchLinkableGitRepositoriesResponse {
   linkableGitRepositories?: LinkableGitRepositoryList | undefined;
 }
 export interface FetchPullRequestListProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Optional. A filter expression that filters the pull requests returned in the response. Only a single equality comparison on `state` is supported, for example `state = "OPEN"`. Supported values are `OPEN`, `CLOSED`, and `MERGED`. `DECLINED` is only supported for SCM providers that support declining pull requests, and returns `INVALID_ARGUMENT` for GitHub, GitHub Enterprise, GitLab, and GitLab Enterprise. Other values or expressions return `INVALID_ARGUMENT`. Defaults to `state = "OPEN"` if unspecified. */
-  filter?: string | undefined;
-  /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
-  name: string;
   /** Optional. A page token, received from a previous `FetchGitRepositoryLinkPullRequestList` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Number of results to return in the list. Default is 20. Max is 100. A page may contain fewer than `page_size` results even when more results are available; use `next_page_token` to check for more pages. */
   pageSize?: number | undefined;
+  /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
+  name: string;
+  /** Optional. A filter expression that filters the pull requests returned in the response. Only a single equality comparison on `state` is supported, for example `state = "OPEN"`. Supported values are `OPEN`, `CLOSED`, and `MERGED`. `DECLINED` is only supported for SCM providers that support declining pull requests, and returns `INVALID_ARGUMENT` for GitHub, GitHub Enterprise, GitLab, and GitLab Enterprise. Other values or expressions return `INVALID_ARGUMENT`. Defaults to `state = "OPEN"` if unspecified. */
+  filter?: string | undefined;
 }
+export type PullRequestStateEnum = "STATE_UNSPECIFIED" | "OPEN" | "CLOSED" | "MERGED" | "DECLINED";
 export type PullRequestMergeabilityEnum =
   | "MERGEABILITY_UNSPECIFIED"
   | "MERGEABLE"
   | "CONFLICTING"
   | "COMPUTING";
-export type PullRequestStateEnum = "STATE_UNSPECIFIED" | "OPEN" | "CLOSED" | "MERGED" | "DECLINED";
 /** Message representing a SCM Pull Request. */
 export interface PullRequest {
-  /** Output only. When the PR was created. */
-  createTime?: string | undefined;
-  /** Optional. The body description of the PR. */
-  body?: string | undefined;
-  /** Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by `OpenGitRepositoryLinkPullRequest`. */
-  id?: string | undefined;
-  /** Required. The name of the target (base) branch that the changes are merged into. */
-  baseRef?: string | undefined;
-  /** Output only. When the PR was updated. */
-  updateTime?: string | undefined;
-  /** Required. The title of the PR. */
-  title?: string | undefined;
-  /** Output only. When the PR was merged. */
-  mergeTime?: string | undefined;
-  /** Required. The name of the source (head) branch that contains the changes. */
-  headRef?: string | undefined;
-  /** Output only. The mergeability state of the pull request. */
-  mergeability?: PullRequestMergeabilityEnum | (string & {}) | undefined;
-  /** Output only. The HTML URL of the pull request on the SCM provider. */
-  htmlUrl?: string | undefined;
-  /** Output only. When the PR was declined. Only set for SCM providers that support declining pull requests. Never set for GitHub, GitHub Enterprise, GitLab, or GitLab Enterprise, where a pull request closed without being merged is `CLOSED`. */
-  declineTime?: string | undefined;
   /** Output only. When the PR was closed. */
   closeTime?: string | undefined;
-  /** Output only. The username of the author. */
-  author?: string | undefined;
+  /** Output only. The HTML URL of the pull request on the SCM provider. */
+  htmlUrl?: string | undefined;
+  /** Optional. The body description of the PR. */
+  body?: string | undefined;
+  /** Required. The name of the source (head) branch that contains the changes. */
+  headRef?: string | undefined;
+  /** Output only. When the PR was merged. */
+  mergeTime?: string | undefined;
+  /** Required. The title of the PR. */
+  title?: string | undefined;
+  /** Output only. When the PR was created. */
+  createTime?: string | undefined;
   /** Output only. The current state of the PR. */
   state?: PullRequestStateEnum | (string & {}) | undefined;
+  /** Required. The name of the target (base) branch that the changes are merged into. */
+  baseRef?: string | undefined;
+  /** Output only. When the PR was declined. Only set for SCM providers that support declining pull requests. Never set for GitHub, GitHub Enterprise, GitLab, or GitLab Enterprise, where a pull request closed without being merged is `CLOSED`. */
+  declineTime?: string | undefined;
+  /** Output only. When the PR was updated. */
+  updateTime?: string | undefined;
+  /** Output only. The mergeability state of the pull request. */
+  mergeability?: PullRequestMergeabilityEnum | (string & {}) | undefined;
+  /** Output only. The username of the author. */
+  author?: string | undefined;
+  /** Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by `OpenGitRepositoryLinkPullRequest`. */
+  id?: string | undefined;
 }
 export type PullRequestList = Array<PullRequest>;
 /** Response message for FetchGitRepositoryLinkPullRequestList. */
 export interface FetchGitRepositoryLinkPullRequestListResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of pull requests. */
   pullRequests?: PullRequestList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface FetchPullRequestProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Required. The ID of the Pull Request. */
-  pullRequestId?: string | undefined;
   /** Required. The resource name of the GitRepositoryLink in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
   name: string;
+  /** Required. The ID of the Pull Request. */
+  pullRequestId?: string | undefined;
 }
 /** Message for fetching SCM read token. */
 export type FetchReadTokenRequest = CancelOperationRequest;
@@ -986,12 +986,12 @@ export interface FetchReadTokenProjectsLocationsConnectionsGitRepositoryLinksReq
 }
 /** Message for responding to get read token. */
 export interface FetchReadTokenResponse {
-  /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
-  gitUsername?: string | undefined;
-  /** Expiration timestamp. Can be empty if unknown or non-expiring. */
-  expirationTime?: string | undefined;
   /** The token content. */
   token?: string | Redacted.Redacted<string> | undefined;
+  /** Expiration timestamp. Can be empty if unknown or non-expiring. */
+  expirationTime?: string | undefined;
+  /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
+  gitUsername?: string | undefined;
 }
 /** Message for fetching SCM read/write token. */
 export type FetchReadWriteTokenRequest = CancelOperationRequest;
@@ -1003,10 +1003,10 @@ export interface FetchReadWriteTokenProjectsLocationsConnectionsGitRepositoryLin
 }
 /** Message for responding to get read/write token. */
 export interface FetchReadWriteTokenResponse {
-  /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
-  gitUsername?: string | undefined;
   /** The token content. */
   token?: string | Redacted.Redacted<string> | undefined;
+  /** The git_username to specify when making a git clone with the token. For example, for GitHub GitRepositoryLinks, this would be "x-access-token" */
+  gitUsername?: string | undefined;
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
 }
@@ -1016,31 +1016,31 @@ export interface FetchSelfProjectsLocationsAccountConnectorsUsersRequest {
 }
 /** User represents a user connected to the service providers through a AccountConnector. */
 export interface User {
-  /** Output only. The timestamp when the token was last requested. */
-  lastTokenRequestTime?: string | undefined;
-  /** Identifier. Resource name of the user, in the format `projects/*\/locations/*\/accountConnectors/*\/users/*`. */
-  name?: string | undefined;
-  /** Output only. Developer Connect automatically converts user identity to some human readable description, e.g., email address. */
-  displayName?: string | undefined;
   /** Output only. The timestamp when the user was created. */
   createTime?: string | undefined;
+  /** Output only. Developer Connect automatically converts user identity to some human readable description, e.g., email address. */
+  displayName?: string | undefined;
+  /** Identifier. Resource name of the user, in the format `projects/*\/locations/*\/accountConnectors/*\/users/*`. */
+  name?: string | undefined;
+  /** Output only. The timestamp when the token was last requested. */
+  lastTokenRequestTime?: string | undefined;
 }
 export interface FetchUserRepositoriesProjectsLocationsAccountConnectorsRequest {
-  /** Optional. The name of the repository. When specified, only the UserRepository with this name will be returned if the repository is accessible under this Account Connector for the calling user. */
-  repository?: string | undefined;
-  /** Optional. Number of results to return in the list. Defaults to 20. */
-  pageSize?: number | undefined;
-  /** Required. The name of the Account Connector resource in the format: `projects/*\/locations/*\/accountConnectors/*`. */
-  accountConnector: string;
   /** Optional. Page start. */
   pageToken?: string | undefined;
+  /** Required. The name of the Account Connector resource in the format: `projects/*\/locations/*\/accountConnectors/*`. */
+  accountConnector: string;
+  /** Optional. Number of results to return in the list. Defaults to 20. */
+  pageSize?: number | undefined;
+  /** Optional. The name of the repository. When specified, only the UserRepository with this name will be returned if the repository is accessible under this Account Connector for the calling user. */
+  repository?: string | undefined;
 }
 /** A user repository that can be linked to the account connector. Consists of the repo name and the git proxy URL to forward requests to this repo. */
 export interface UserRepository {
-  /** Output only. The user friendly repo name (e.g., myuser/myrepo) */
-  displayName?: string | undefined;
   /** Output only. The Git proxy URL for this repo. For example: https://us-west1-git.developerconnect.dev/a/my-proj/my-ac/myuser/myrepo.git. Populated only when `proxy_config.enabled` is set to `true` in the Account Connector. This URL is used by other Google services that integrate with Developer Connect. */
   gitProxyUri?: string | undefined;
+  /** Output only. The user friendly repo name (e.g., myuser/myrepo) */
+  displayName?: string | undefined;
   /** Output only. The git clone URL of the repo. For example: https://github.com/myuser/myrepo.git */
   cloneUri?: string | undefined;
 }
@@ -1053,18 +1053,18 @@ export interface FetchUserRepositoriesResponse {
   userRepos?: UserRepositoryList | undefined;
 }
 export interface FinishOAuthFlowProjectsLocationsAccountConnectorsUsersRequest {
-  /** Required. The ticket to be used for post processing the callback from Google OAuth flow. */
-  "googleOauthParams.ticket"?: string | undefined;
   /** Required. The resource name of the AccountConnector in the format `projects/*\/locations/*\/accountConnectors/*`. */
   accountConnector: string;
   /** Required. The scopes returned by Google OAuth flow. */
   "googleOauthParams.scopes"?: StringList | undefined;
-  /** Required. The ticket to be used for post processing the callback from SCM provider. */
-  "oauthParams.ticket"?: string | undefined;
-  /** Optional. The version info returned by Google OAuth flow. */
-  "googleOauthParams.versionInfo"?: string | undefined;
   /** Required. The code to be used for getting the token from SCM provider. */
   "oauthParams.code"?: string | undefined;
+  /** Optional. The version info returned by Google OAuth flow. */
+  "googleOauthParams.versionInfo"?: string | undefined;
+  /** Required. The ticket to be used for post processing the callback from Google OAuth flow. */
+  "googleOauthParams.ticket"?: string | undefined;
+  /** Required. The ticket to be used for post processing the callback from SCM provider. */
+  "oauthParams.ticket"?: string | undefined;
 }
 /** Message for responding to finishing an OAuth flow. */
 export interface FinishOAuthResponse {
@@ -1077,16 +1077,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsAccountConnectorsRequest {
   /** Required. Name of the resource */
@@ -1108,83 +1108,83 @@ export interface GetProjectsLocationsInsightsConfigsDeploymentEventsRequest {
   /** Required. The name of the deployment event to retrieve. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config}/deploymentEvents/{uuid} */
   name: string;
 }
-export type DeploymentEventStateEnum = "STATE_UNSPECIFIED" | "STATE_ACTIVE" | "STATE_INACTIVE";
 /** The ArtifactDeployment resource represents the deployment of the artifact within the InsightsConfig resource. */
 export interface ArtifactDeployment {
-  /** Output only. The artifact alias in the deployment spec, with Tag/SHA. e.g. us-docker.pkg.dev/my-project/my-repo/image:1.0.0 */
-  artifactAlias?: string | undefined;
-  /** Output only. The artifact that is deployed. */
-  artifactReference?: string | undefined;
   /** Output only. The summary of container status of the artifact deployment. Format as `ContainerStatusState-Reason : restartCount` e.g. "Waiting-ImagePullBackOff : 3" */
   containerStatusSummary?: string | undefined;
+  /** Output only. The artifact alias in the deployment spec, with Tag/SHA. e.g. us-docker.pkg.dev/my-project/my-repo/image:1.0.0 */
+  artifactAlias?: string | undefined;
+  /** Output only. The URIs of the source code, if available. For Cloud Run source deploy for example: `gs://my-bucket/my-folder/1234567890.abcde-fdbe.zip#1234567890` */
+  sourceCodeUris?: StringList | undefined;
   /** Output only. The time at which the deployment was deployed. */
   deployTime?: string | undefined;
   /** Output only. The source commits at which this artifact was built. Extracted from provenance. */
   sourceCommitUris?: StringList | undefined;
   /** Output only. The time at which the deployment was undeployed, all artifacts are considered undeployed once this time is set. */
   undeployTime?: string | undefined;
-  /** Output only. The URIs of the source code, if available. For Cloud Run source deploy for example: `gs://my-bucket/my-folder/1234567890.abcde-fdbe.zip#1234567890` */
-  sourceCodeUris?: StringList | undefined;
   /** Output only. Unique identifier of `ArtifactDeployment`. */
   id?: string | undefined;
+  /** Output only. The artifact that is deployed. */
+  artifactReference?: string | undefined;
 }
 export type ArtifactDeploymentList = Array<ArtifactDeployment>;
+export type DeploymentEventStateEnum = "STATE_UNSPECIFIED" | "STATE_ACTIVE" | "STATE_INACTIVE";
 /** The DeploymentEvent resource represents the deployment of the artifact within the InsightsConfig resource. */
 export interface DeploymentEvent {
-  /** Output only. The create time of the DeploymentEvent. */
-  createTime?: string | undefined;
-  /** Output only. The state of the DeploymentEvent. */
-  state?: DeploymentEventStateEnum | undefined;
-  /** Output only. The time at which the DeploymentEvent was deployed. This would be the min of all ArtifactDeployment deploy_times. */
-  deployTime?: string | undefined;
-  /** Output only. The update time of the DeploymentEvent. */
-  updateTime?: string | undefined;
-  /** Output only. The runtime configurations where the DeploymentEvent happened. */
-  runtimeConfig?: RuntimeConfig | undefined;
   /** Identifier. The name of the DeploymentEvent. This name is provided by Developer Connect insights. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config}/deploymentEvents/{uuid} */
   name?: string | undefined;
-  /** Output only. The runtime assigned URI of the DeploymentEvent. For GKE, this is the fully qualified replica set uri. e.g. container.googleapis.com/projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/apps/replicasets/{replica-set-id} For Cloud Run, this is the revision name. */
-  runtimeDeploymentUri?: string | undefined;
-  /** Output only. The time at which the DeploymentEvent was undeployed, all artifacts are considered undeployed once this time is set. This would be the max of all ArtifactDeployment undeploy_times. If any ArtifactDeployment is still active (i.e. does not have an undeploy_time), this field will be empty. */
-  undeployTime?: string | undefined;
+  /** Output only. The runtime configurations where the DeploymentEvent happened. */
+  runtimeConfig?: RuntimeConfig | undefined;
   /** Output only. The artifact deployments of the DeploymentEvent. Each artifact deployment contains the artifact uri and the runtime configuration uri. For GKE, this would be all the containers images that are deployed in the pod. */
   artifactDeployments?: ArtifactDeploymentList | undefined;
+  /** Output only. The update time of the DeploymentEvent. */
+  updateTime?: string | undefined;
+  /** Output only. The create time of the DeploymentEvent. */
+  createTime?: string | undefined;
+  /** Output only. The time at which the DeploymentEvent was deployed. This would be the min of all ArtifactDeployment deploy_times. */
+  deployTime?: string | undefined;
+  /** Output only. The time at which the DeploymentEvent was undeployed, all artifacts are considered undeployed once this time is set. This would be the max of all ArtifactDeployment undeploy_times. If any ArtifactDeployment is still active (i.e. does not have an undeploy_time), this field will be empty. */
+  undeployTime?: string | undefined;
+  /** Output only. The state of the DeploymentEvent. */
+  state?: DeploymentEventStateEnum | undefined;
+  /** Output only. The runtime assigned URI of the DeploymentEvent. For GKE, this is the fully qualified replica set uri. e.g. container.googleapis.com/projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/apps/replicasets/{replica-set-id} For Cloud Run, this is the revision name. */
+  runtimeDeploymentUri?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAccountConnectorsRequest {
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Required. Parent value for ListAccountConnectorsRequest */
   parent: string;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
 }
 export type AccountConnectorList = Array<AccountConnector>;
 /** Message for response to listing AccountConnectors */
@@ -1197,16 +1197,16 @@ export interface ListAccountConnectorsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAccountConnectorsUsersRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Required. Parent value for ListUsersRequest */
   parent: string;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. */
-  pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. */
+  pageToken?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type UserList = Array<User>;
 /** Message for response to listing Users */
@@ -1219,82 +1219,82 @@ export interface ListUsersResponse {
   users?: UserList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
+  /** Required. Parent value for ListConnectionsRequest */
+  parent: string;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
-  /** Required. Parent value for ListConnectionsRequest */
-  parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type ConnectionList = Array<Connection>;
 /** Message for response to listing Connections */
 export interface ListConnectionsResponse {
-  /** The list of Connections. */
-  connections?: ConnectionList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of Connections. */
+  connections?: ConnectionList | undefined;
 }
 export interface ListProjectsLocationsConnectionsGitRepositoryLinksRequest {
-  /** Optional. Hint for how to order the results. */
-  orderBy?: string | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
-  /** Required. Parent value for ListGitRepositoryLinksRequest. */
-  parent: string;
   /** Optional. Filtering results. */
   filter?: string | undefined;
   /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Hint for how to order the results. */
+  orderBy?: string | undefined;
+  /** Required. Parent value for ListGitRepositoryLinksRequest. */
+  parent: string;
 }
 export type GitRepositoryLinkList = Array<GitRepositoryLink>;
 /** Message for response to listing GitRepositoryLinks */
 export interface ListGitRepositoryLinksResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of GitRepositoryLinks. */
   gitRepositoryLinks?: GitRepositoryLinkList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInsightsConfigsRequest {
-  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. Parent value for ListInsightsConfigsRequest. */
-  parent: string;
   /** Optional. Filtering results. See https://google.aip.dev/160 for more details. Filter string, adhering to the rules in https://google.aip.dev/160. List only InsightsConfigs matching the filter. If filter is empty, all InsightsConfigs are listed. */
   filter?: string | undefined;
+  /** Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. A token identifying a page of results the server should return. */
   pageToken?: string | undefined;
   /** Optional. Hint for how to order the results. */
   orderBy?: string | undefined;
+  /** Required. Parent value for ListInsightsConfigsRequest. */
+  parent: string;
 }
 export type InsightsConfigList = Array<InsightsConfig>;
 /** Request for response to listing InsightsConfigs. */
 export interface ListInsightsConfigsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
   /** The list of InsightsConfigs. */
   insightsConfigs?: InsightsConfigList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInsightsConfigsDeploymentEventsRequest {
-  /** Required. The parent insights config that owns this collection of deployment events. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config} */
-  parent: string;
-  /** Optional. Filter expression that matches a subset of the DeploymentEvents. https://google.aip.dev/160. */
-  filter?: string | undefined;
   /** Optional. The maximum number of deployment events to return. The service may return fewer than this value. If unspecified, at most 50 deployment events will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. Field to use to order the list of DeploymentEvents. Expects AIP-132 format "field_name asc" or "field_name desc", e.g. "deploy_time desc" Supported fields for ordering are: deploy_time, update_time. Currently, only sorting by a single field is supported. If this field is not provided, the list will be sorted by "deploy_time desc". For more details on the ordering syntax, see https://google.aip.dev/132#ordering. */
-  orderBy?: string | undefined;
   /** Optional. A page token, received from a previous `ListDeploymentEvents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDeploymentEvents` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Filter expression that matches a subset of the DeploymentEvents. https://google.aip.dev/160. */
+  filter?: string | undefined;
+  /** Optional. Field to use to order the list of DeploymentEvents. Expects AIP-132 format "field_name asc" or "field_name desc", e.g. "deploy_time desc" Supported fields for ordering are: deploy_time, update_time. Currently, only sorting by a single field is supported. If this field is not provided, the list will be sorted by "deploy_time desc". For more details on the ordering syntax, see https://google.aip.dev/132#ordering. */
+  orderBy?: string | undefined;
+  /** Required. The parent insights config that owns this collection of deployment events. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config} */
+  parent: string;
 }
 export type DeploymentEventList = Array<DeploymentEvent>;
 /** Response to listing DeploymentEvents. */
@@ -1305,26 +1305,26 @@ export interface ListDeploymentEventsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export type ModifyGitRepositoryLinkPullRequestRequestStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1332,16 +1332,16 @@ export type ModifyGitRepositoryLinkPullRequestRequestStateEnum =
   | "CLOSED";
 /** Message for modifying SCM Pull Request. */
 export interface ModifyGitRepositoryLinkPullRequestRequest {
+  /** Optional. The body description of the Pull Request. */
+  body?: string | undefined;
   /** Required. The SCM-specific pull request identifier (for example, "45"). */
   pullRequestId?: string | undefined;
-  /** Optional. The title of the Pull Request. */
-  title?: string | undefined;
   /** Optional. The target branch to merge into. */
   baseRef?: string | undefined;
   /** Optional. The state of the Pull Request. */
   state?: ModifyGitRepositoryLinkPullRequestRequestStateEnum | (string & {}) | undefined;
-  /** Optional. The body description of the Pull Request. */
-  body?: string | undefined;
+  /** Optional. The title of the Pull Request. */
+  title?: string | undefined;
 }
 export interface ModifyPullRequestProjectsLocationsConnectionsGitRepositoryLinksRequest extends ModifyGitRepositoryLinkPullRequestRequest {
   /** Required. The GitRepositoryLink resource name in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*`. */
@@ -1360,36 +1360,36 @@ export interface PatchProjectsLocationsAccountConnectorsRequest extends Omit<
   AccountConnector,
   "name"
 > {
+  /** Optional. The list of fields to be updated. */
+  updateMask?: string | undefined;
   /** Optional. If set to true, and the accountConnector is not found a new accountConnector will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input accountConnector has all the necessary */
   allowMissing?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set, validate the request, but do not actually post it. */
-  validateOnly?: boolean | undefined;
-  /** Optional. The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the accountConnector, in the format `projects/{project}/locations/{location}/accountConnectors/{account_connector_id}`. */
   name: string;
+  /** Optional. If set, validate the request, but do not actually post it. */
+  validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
   /** Optional. If set to true, and the connection is not found a new connection will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input connection has all the necessary information (e.g a github_config with both user_oauth_token and installation_id properties). */
   allowMissing?: boolean | undefined;
-  /** Optional. If set, validate the request, but do not actually post it. */
-  validateOnly?: boolean | undefined;
   /** Identifier. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
   name: string;
-  /** Required. Field mask is used to specify the fields to be overwritten in the Connection resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
+  /** Optional. If set, validate the request, but do not actually post it. */
+  validateOnly?: boolean | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the Connection resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsInsightsConfigsRequest extends Omit<InsightsConfig, "name"> {
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Identifier. The name of the InsightsConfig. Format: projects/{project}/locations/{location}/insightsConfigs/{insightsConfig} */
-  name: string;
   /** Optional. If set to true, and the insightsConfig is not found a new insightsConfig will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input insightsConfig has all the necessary information (e.g a github_config with both user_oauth_token and installation_id properties). */
   allowMissing?: boolean | undefined;
+  /** Identifier. The name of the InsightsConfig. Format: projects/{project}/locations/{location}/insightsConfigs/{insightsConfig} */
+  name: string;
   /** Optional. If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
 }
@@ -1452,16 +1452,16 @@ export type StartOAuthResponseSystemProviderIdEnum =
   | "BITBUCKET_CLOUD";
 /** Message for responding to starting an OAuth flow. */
 export interface StartOAuthResponse {
-  /** The ID of the system provider. */
-  systemProviderId?: StartOAuthResponseSystemProviderIdEnum | undefined;
+  /** Please refer to https://datatracker.ietf.org/doc/html/rfc7636#section-4.2 */
+  codeChallengeMethod?: string | undefined;
   /** The ticket to be used for post processing the callback from the service provider. */
   ticket?: string | undefined;
   /** Please refer to https://datatracker.ietf.org/doc/html/rfc7636#section-4.1 */
   codeChallenge?: string | undefined;
+  /** The ID of the system provider. */
+  systemProviderId?: StartOAuthResponseSystemProviderIdEnum | undefined;
   /** The authorization server URL to the OAuth flow of the service provider. */
   authUri?: string | undefined;
-  /** Please refer to https://datatracker.ietf.org/doc/html/rfc7636#section-4.2 */
-  codeChallengeMethod?: string | undefined;
   /** The list of scopes requested by the application. */
   scopes?: StringList | undefined;
   /** The client ID to the OAuth App of the service provider. */
@@ -2805,9 +2805,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(39, __c2, 7),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             insightsConfigId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2824,41 +2824,41 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          apphubService: S.optional(S.String),
-          criticality: S.optional(S.String),
-          environment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppHubService" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           serviceUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRun" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          environment: S.optional(S.String),
+          workload: S.optional(S.String),
+          criticality: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppHubWorkload" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deployment: S.optional(S.String),
           cluster: S.optional(S.String),
+          deployment: S.optional(S.String),
         }),
       ).annotate({ identifier: "GKEWorkload" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          workload: S.optional(S.String),
-          criticality: S.optional(S.String),
           environment: S.optional(S.String),
+          apphubService: S.optional(S.String),
+          criticality: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AppHubWorkload" });
+      ).annotate({ identifier: "AppHubService" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          appHubService: S.optional(__S(16, __c1, 0)),
-          state: S.optional(S.String),
-          googleCloudRun: S.optional(__S(17, __c1, 1)),
-          gkeWorkload: S.optional(__S(18, __c1, 2)),
-          appHubWorkload: S.optional(__S(19, __c1, 3)),
           uri: S.optional(S.String),
+          googleCloudRun: S.optional(__S(16, __c1, 0)),
+          state: S.optional(S.String),
+          appHubWorkload: S.optional(__S(17, __c1, 1)),
+          gkeWorkload: S.optional(__S(18, __c1, 2)),
+          appHubService: S.optional(__S(19, __c1, 3)),
         }),
       ).annotate({ identifier: "RuntimeConfig" });
   }
@@ -2868,13 +2868,13 @@ function __c2(j: number): any {
     case 0:
       return S.Array(__S(1088, __c68, 0));
     case 1:
-      return S.Array(__S(20, __c1, 4));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           projectIds: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "Projects" });
+    case 2:
+      return S.Array(__S(20, __c1, 4));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2892,8 +2892,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           googleArtifactAnalysis: S.optional(__S(35, __c2, 3)),
-          uri: S.optional(S.String),
           googleArtifactRegistry: S.optional(__S(36, __c2, 4)),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArtifactConfig" });
     case 6:
@@ -2901,18 +2901,18 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          appHubApplication: S.optional(S.String),
+          annotations: S.optional(__S(1136, __c71, 0)),
+          errors: S.optional(__S(32, __c2, 0)),
           state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          projects: S.optional(__S(33, __c2, 1)),
+          labels: S.optional(__S(1136, __c71, 0)),
+          name: S.optional(S.String),
+          runtimeConfigs: S.optional(__S(34, __c2, 2)),
+          appHubApplication: S.optional(S.String),
+          artifactConfigs: S.optional(__S(38, __c2, 6)),
           reconciling: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          errors: S.optional(__S(32, __c2, 0)),
-          name: S.optional(S.String),
-          runtimeConfigs: S.optional(__S(33, __c2, 1)),
-          projects: S.optional(__S(34, __c2, 2)),
-          annotations: S.optional(__S(1136, __c71, 0)),
-          labels: S.optional(__S(1136, __c71, 0)),
-          artifactConfigs: S.optional(__S(38, __c2, 6)),
         }),
       ).annotate({ identifier: "InsightsConfig" });
   }
@@ -2922,11 +2922,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2942,9 +2942,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2961,10 +2961,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2980,10 +2980,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2999,10 +2999,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          requestId: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3050,10 +3050,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pathFilters: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           baseSha: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           headSha: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pathFilters: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3075,8 +3075,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(S.String),
           status: S.optional(S.String),
+          patch: S.optional(S.String),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileDiff" });
@@ -3102,10 +3102,10 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          exchangeError: S.optional(__S(208, __c13, 0)),
           expirationTime: S.optional(S.String),
           scopes: S.optional(__S(1024, __c64, 0)),
+          exchangeError: S.optional(__S(208, __c13, 0)),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "FetchAccessTokenResponse" });
   }
@@ -3126,11 +3126,11 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          ref: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3146,8 +3146,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           commits: S.optional(__S(225, __c14, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchGitRepositoryLinkCommitListResponse" });
   }
@@ -3157,12 +3157,12 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          authorEmail: S.optional(S.String),
-          commitTime: S.optional(S.String),
           sha: S.optional(S.String),
-          message: S.optional(S.String),
           author: S.optional(S.String),
+          url: S.optional(S.String),
+          message: S.optional(S.String),
+          commitTime: S.optional(S.String),
+          authorEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "SCMCommit" });
   }
@@ -3172,10 +3172,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          commitSha: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           pathFilters: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          commitSha: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3189,8 +3189,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(177, __c11, 1)),
           commit: S.optional(__S(240, __c15, 0)),
+          files: S.optional(__S(177, __c11, 1)),
         }),
       ).annotate({ identifier: "FetchGitRepositoryLinkCommitResponse" });
   }
@@ -3200,11 +3200,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          firstLine: S.optional(S.Number.pipe(T.Query())),
           lastLine: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           path: S.optional(S.String.pipe(T.Query())),
           ref: S.optional(S.String.pipe(T.Query())),
+          firstLine: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3218,9 +3218,9 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          firstLine: S.optional(S.Number),
           lastLine: S.optional(S.Number),
           commit: S.optional(__S(240, __c15, 0)),
+          firstLine: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BlameRange" });
     case 2:
@@ -3250,9 +3250,9 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Installation" });
     case 2:
@@ -3271,8 +3271,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           refType: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           gitRepositoryLink: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3287,8 +3287,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          refNames: S.optional(__S(1024, __c64, 0)),
           nextPageToken: S.optional(S.String),
+          refNames: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "FetchGitRefsResponse" });
   }
@@ -3298,9 +3298,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           connection: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3331,10 +3331,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3350,8 +3350,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           pullRequests: S.optional(__S(337, __c21, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchGitRepositoryLinkPullRequestListResponse" });
   }
@@ -3361,20 +3361,20 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          body: S.optional(S.String),
-          id: S.optional(S.String),
-          baseRef: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          title: S.optional(S.String),
-          mergeTime: S.optional(S.String),
-          headRef: S.optional(S.String),
-          mergeability: S.optional(S.String),
-          htmlUrl: S.optional(S.String),
-          declineTime: S.optional(S.String),
           closeTime: S.optional(S.String),
-          author: S.optional(S.String),
+          htmlUrl: S.optional(S.String),
+          body: S.optional(S.String),
+          headRef: S.optional(S.String),
+          mergeTime: S.optional(S.String),
+          title: S.optional(S.String),
+          createTime: S.optional(S.String),
           state: S.optional(S.String),
+          baseRef: S.optional(S.String),
+          declineTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          mergeability: S.optional(S.String),
+          author: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullRequest" });
   }
@@ -3384,8 +3384,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pullRequestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pullRequestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3418,9 +3418,9 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gitUsername: S.optional(S.String),
-          expirationTime: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expirationTime: S.optional(S.String),
+          gitUsername: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchReadTokenResponse" });
   }
@@ -3445,8 +3445,8 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gitUsername: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          gitUsername: S.optional(S.String),
           expirationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchReadWriteTokenResponse" });
@@ -3473,10 +3473,10 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastTokenRequestTime: S.optional(S.String),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          lastTokenRequestTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
   }
@@ -3486,10 +3486,10 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          accountConnector: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          accountConnector: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          repository: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3501,8 +3501,8 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
           gitProxyUri: S.optional(S.String),
+          displayName: S.optional(S.String),
           cloneUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRepository" });
@@ -3522,12 +3522,12 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "googleOauthParams.ticket": S.optional(S.String.pipe(T.Query())),
           accountConnector: S.String.pipe(T.Label()),
           "googleOauthParams.scopes": S.optional(__S(1024, __c64, 0).pipe(T.Query())),
-          "oauthParams.ticket": S.optional(S.String.pipe(T.Query())),
-          "googleOauthParams.versionInfo": S.optional(S.String.pipe(T.Query())),
           "oauthParams.code": S.optional(S.String.pipe(T.Query())),
+          "googleOauthParams.versionInfo": S.optional(S.String.pipe(T.Query())),
+          "googleOauthParams.ticket": S.optional(S.String.pipe(T.Query())),
+          "oauthParams.ticket": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3565,11 +3565,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          name: S.optional(S.String),
           metadata: S.optional(__S(1072, __c67, 0)),
+          name: S.optional(S.String),
+          locationId: S.optional(S.String),
           labels: S.optional(__S(1136, __c71, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -3659,14 +3659,14 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          artifactAlias: S.optional(S.String),
-          artifactReference: S.optional(S.String),
           containerStatusSummary: S.optional(S.String),
+          artifactAlias: S.optional(S.String),
+          sourceCodeUris: S.optional(__S(1024, __c64, 0)),
           deployTime: S.optional(S.String),
           sourceCommitUris: S.optional(__S(1024, __c64, 0)),
           undeployTime: S.optional(S.String),
-          sourceCodeUris: S.optional(__S(1024, __c64, 0)),
           id: S.optional(S.String),
+          artifactReference: S.optional(S.String),
         }),
       ).annotate({ identifier: "ArtifactDeployment" });
     case 1:
@@ -3674,15 +3674,15 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          deployTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          runtimeConfig: S.optional(__S(20, __c1, 4)),
           name: S.optional(S.String),
-          runtimeDeploymentUri: S.optional(S.String),
-          undeployTime: S.optional(S.String),
+          runtimeConfig: S.optional(__S(20, __c1, 4)),
           artifactDeployments: S.optional(__S(593, __c37, 1)),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          deployTime: S.optional(S.String),
+          undeployTime: S.optional(S.String),
+          state: S.optional(S.String),
+          runtimeDeploymentUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentEvent" });
   }
@@ -3708,11 +3708,11 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           id: S.optional(S.String),
           author: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          body: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullRequestComment" });
     case 1:
@@ -3746,11 +3746,11 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3764,8 +3764,8 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(641, __c40, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(641, __c40, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3775,11 +3775,11 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3805,11 +3805,11 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3835,11 +3835,11 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3853,9 +3853,9 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connections: S.optional(__S(689, __c43, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1024, __c64, 0)),
+          connections: S.optional(__S(689, __c43, 1)),
         }),
       ).annotate({ identifier: "ListConnectionsResponse" });
   }
@@ -3865,11 +3865,11 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3883,9 +3883,9 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1024, __c64, 0)),
           gitRepositoryLinks: S.optional(__S(705, __c44, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "ListGitRepositoryLinksResponse" });
   }
@@ -3895,11 +3895,11 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3913,9 +3913,9 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1024, __c64, 0)),
           nextPageToken: S.optional(S.String),
           insightsConfigs: S.optional(__S(721, __c45, 1)),
+          unreachable: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "ListInsightsConfigsResponse" });
   }
@@ -3925,11 +3925,11 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3954,11 +3954,11 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3973,8 +3973,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(753, __c47, 1)),
-          unreachable: S.optional(__S(1024, __c64, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3984,11 +3984,11 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          body: S.optional(S.String),
           pullRequestId: S.optional(S.String),
-          title: S.optional(S.String),
           baseRef: S.optional(S.String),
           state: S.optional(S.String),
-          body: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyGitRepositoryLinkPullRequestRequest" });
     case 1:
@@ -4042,23 +4042,23 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.String),
-          createTime: S.optional(S.String),
-          side: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          commitId: S.optional(S.String),
           lastLine: S.optional(S.Number),
           firstLine: S.optional(S.Number),
-          id: S.optional(S.String),
+          updateTime: S.optional(S.String),
           path: S.optional(S.String),
+          createTime: S.optional(S.String),
+          body: S.optional(S.String),
+          id: S.optional(S.String),
           author: S.optional(S.String),
+          commitId: S.optional(S.String),
+          side: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullRequestReviewComment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitId: S.optional(S.String),
           comment: S.optional(__S(800, __c50, 0)),
+          commitId: S.optional(S.String),
           pullRequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddGitRepositoryLinkPullRequestReviewCommentRequest" });
@@ -4089,11 +4089,11 @@ function __c51(j: number): any {
         S.Extend(
           __S(1042, __c65, 2),
           S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4113,10 +4113,10 @@ function __c52(j: number): any {
           __S(1182, __c73, 14),
           S.Struct({
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4136,8 +4136,8 @@ function __c53(j: number): any {
           __S(39, __c2, 7),
           S.Struct({
             requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -4293,11 +4293,11 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          systemProviderId: S.optional(S.String),
+          codeChallengeMethod: S.optional(S.String),
           ticket: S.optional(S.String),
           codeChallenge: S.optional(S.String),
+          systemProviderId: S.optional(S.String),
           authUri: S.optional(S.String),
-          codeChallengeMethod: S.optional(S.String),
           scopes: S.optional(__S(1024, __c64, 0)),
           clientId: S.optional(S.String),
         }),
@@ -4336,8 +4336,8 @@ function __c63(j: number): any {
           S.Struct({
             parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             accountConnectorId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4360,40 +4360,40 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          systemProviderId: S.optional(S.String),
+          tokenUri: S.optional(S.String),
+          hostUri: S.optional(S.String),
+          sslCaCertificate: S.optional(S.String),
           scopes: S.optional(__S(1024, __c64, 0)),
+          serviceDirectoryConfig: S.optional(__S(1057, __c66, 1)),
+          scmProvider: S.optional(S.String),
+          clientId: S.optional(S.String),
+          serverVersion: S.optional(S.String),
+          pkceDisabled: S.optional(S.Boolean),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          authUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProviderOAuthConfig" });
+      ).annotate({ identifier: "CustomOAuthConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hostUri: S.optional(S.String),
-          sslCaCertificate: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1056, __c66, 0)),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authUri: S.optional(S.String),
-          clientId: S.optional(S.String),
-          scmProvider: S.optional(S.String),
-          tokenUri: S.optional(S.String),
           scopes: S.optional(__S(1024, __c64, 0)),
-          pkceDisabled: S.optional(S.Boolean),
-          serverVersion: S.optional(S.String),
+          systemProviderId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomOAuthConfig" });
+      ).annotate({ identifier: "ProviderOAuthConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(1136, __c71, 0)),
+          proxyConfig: S.optional(__S(1056, __c66, 0)),
+          customOauthConfig: S.optional(__S(1040, __c65, 0)),
+          uid: S.optional(S.String),
+          providerOauthConfig: S.optional(__S(1041, __c65, 1)),
+          etag: S.optional(S.String),
+          oauthStartUri: S.optional(S.String),
+          labels: S.optional(__S(1136, __c71, 0)),
+          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          providerOauthConfig: S.optional(__S(1040, __c65, 0)),
-          customOauthConfig: S.optional(__S(1041, __c65, 1)),
-          etag: S.optional(S.String),
-          proxyConfig: S.optional(__S(1057, __c66, 1)),
-          oauthStartUri: S.optional(S.String),
-          uid: S.optional(S.String),
-          labels: S.optional(__S(1136, __c71, 0)),
+          annotations: S.optional(__S(1136, __c71, 0)),
         }),
       ).annotate({ identifier: "AccountConnector" });
   }
@@ -4403,16 +4403,16 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceDirectoryConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           httpProxyBaseUri: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProxyConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceDirectoryConfig" });
   }
 }
 function __c67(j: number): any {
@@ -4427,8 +4427,8 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(1104, __c69, 0)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -4444,9 +4444,9 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1072, __c67, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          metadata: S.optional(__S(1072, __c67, 0)),
           error: S.optional(__S(1088, __c68, 0)),
           response: S.optional(__S(1072, __c67, 0)),
         }),
@@ -4466,9 +4466,9 @@ function __c72(j: number): any {
         S.Extend(
           __S(1182, __c73, 14),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             connectionId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -4486,150 +4486,150 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userTokenSecretVersion: S.optional(S.String),
           username: S.optional(S.String),
+          oauthTokenSecretVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserCredential" });
+      ).annotate({ identifier: "OAuthCredential" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          webhookSecretSecretVersion: S.optional(S.String),
           authorizerCredential: S.optional(__S(1168, __c73, 0)),
-          readAuthorizerCredential: S.optional(__S(1168, __c73, 0)),
-          workspace: S.optional(S.String),
+          installationUri: S.optional(S.String),
+          githubApp: S.optional(S.String),
+          appInstallationId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BitbucketCloudConfig" });
+      ).annotate({ identifier: "GitHubConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sslCaCertificate: S.optional(S.String),
-          appInstallationId: S.optional(S.String),
-          webhookSecretSecretVersion: S.optional(S.String),
-          privateKeySecretVersion: S.optional(S.String),
-          hostUri: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1056, __c66, 0)),
-          appId: S.optional(S.String),
-          serverVersion: S.optional(S.String),
-          organization: S.optional(S.String),
-          installationUri: S.optional(S.String),
-          appSlug: S.optional(S.String),
+          username: S.optional(S.String),
+          userTokenSecretVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GitHubEnterpriseConfig" });
+      ).annotate({ identifier: "UserCredential" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          serviceDirectoryConfig: S.optional(__S(1056, __c66, 0)),
-          hostUri: S.optional(S.String),
-          authorizerCredential: S.optional(__S(1168, __c73, 0)),
-          sslCaCertificate: S.optional(S.String),
           webhookSecretSecretVersion: S.optional(S.String),
-          readAuthorizerCredential: S.optional(__S(1168, __c73, 0)),
-          serverVersion: S.optional(S.String),
+          readAuthorizerCredential: S.optional(__S(1170, __c73, 2)),
+          authorizerCredential: S.optional(__S(1170, __c73, 2)),
         }),
-      ).annotate({ identifier: "GitLabEnterpriseConfig" });
+      ).annotate({ identifier: "GitLabConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          passwordSecretVersion: S.optional(S.String),
-          username: S.optional(S.String),
+          webhookSecretSecretVersion: S.optional(S.String),
+          serverVersion: S.optional(S.String),
+          serviceDirectoryConfig: S.optional(__S(1057, __c66, 1)),
+          authorizerCredential: S.optional(__S(1170, __c73, 2)),
+          readAuthorizerCredential: S.optional(__S(1170, __c73, 2)),
+          hostUri: S.optional(S.String),
+          sslCaCertificate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BasicAuthentication" });
+      ).annotate({ identifier: "BitbucketDataCenterConfig" });
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          readAuthorizerCredential: S.optional(__S(1170, __c73, 2)),
+          hostUri: S.optional(S.String),
+          sslCaCertificate: S.optional(S.String),
+          authorizerCredential: S.optional(__S(1170, __c73, 2)),
+          serviceDirectoryConfig: S.optional(__S(1057, __c66, 1)),
+          serverVersion: S.optional(S.String),
+          webhookSecretSecretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GitLabEnterpriseConfig" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           tokenSecretVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "BearerTokenAuthentication" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
+          username: S.optional(S.String),
+          passwordSecretVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BasicAuthentication" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          serviceDirectoryConfig: S.optional(__S(1057, __c66, 1)),
+          bearerTokenAuthentication: S.optional(__S(1174, __c73, 6)),
+          basicAuthentication: S.optional(__S(1175, __c73, 7)),
           hostUri: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1056, __c66, 0)),
-          basicAuthentication: S.optional(__S(1172, __c73, 4)),
           sslCaCertificate: S.optional(S.String),
-          bearerTokenAuthentication: S.optional(__S(1173, __c73, 5)),
         }),
       ).annotate({ identifier: "GenericHTTPEndpointConfig" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           instance: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecureSourceManagerInstanceConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          oauthTokenSecretVersion: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OAuthCredential" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          installationUri: S.optional(S.String),
-          appInstallationId: S.optional(S.String),
-          githubApp: S.optional(S.String),
-          authorizerCredential: S.optional(__S(1176, __c73, 8)),
-        }),
-      ).annotate({ identifier: "GitHubConfig" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          actionUri: S.optional(S.String),
-          stage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstallationState" });
-    case 11:
       return S.suspend(() =>
         S.Struct({
           keyReference: S.optional(S.String),
         }),
       ).annotate({ identifier: "CryptoKeyConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          stage: S.optional(S.String),
+          actionUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstallationState" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          authorizerCredential: S.optional(__S(1168, __c73, 0)),
-          serverVersion: S.optional(S.String),
-          readAuthorizerCredential: S.optional(__S(1168, __c73, 0)),
-          hostUri: S.optional(S.String),
           webhookSecretSecretVersion: S.optional(S.String),
-          sslCaCertificate: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(1056, __c66, 0)),
+          workspace: S.optional(S.String),
+          readAuthorizerCredential: S.optional(__S(1170, __c73, 2)),
+          authorizerCredential: S.optional(__S(1170, __c73, 2)),
         }),
-      ).annotate({ identifier: "BitbucketDataCenterConfig" });
+      ).annotate({ identifier: "BitbucketCloudConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          authorizerCredential: S.optional(__S(1168, __c73, 0)),
-          readAuthorizerCredential: S.optional(__S(1168, __c73, 0)),
+          privateKeySecretVersion: S.optional(S.String),
           webhookSecretSecretVersion: S.optional(S.String),
+          serviceDirectoryConfig: S.optional(__S(1057, __c66, 1)),
+          appId: S.optional(S.String),
+          appInstallationId: S.optional(S.String),
+          organization: S.optional(S.String),
+          installationUri: S.optional(S.String),
+          hostUri: S.optional(S.String),
+          sslCaCertificate: S.optional(S.String),
+          appSlug: S.optional(S.String),
+          serverVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GitLabConfig" });
+      ).annotate({ identifier: "GitHubEnterpriseConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          deleteTime: S.optional(S.String),
-          bitbucketCloudConfig: S.optional(__S(1169, __c73, 1)),
-          githubEnterpriseConfig: S.optional(__S(1170, __c73, 2)),
-          disabled: S.optional(S.Boolean),
-          gitlabEnterpriseConfig: S.optional(__S(1171, __c73, 3)),
-          name: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          httpConfig: S.optional(__S(1174, __c73, 6)),
-          secureSourceManagerInstanceConfig: S.optional(__S(1175, __c73, 7)),
-          githubConfig: S.optional(__S(1177, __c73, 9)),
+          gitProxyConfig: S.optional(__S(1056, __c66, 0)),
+          githubConfig: S.optional(__S(1169, __c73, 1)),
           annotations: S.optional(__S(1136, __c71, 0)),
-          installationState: S.optional(__S(1178, __c73, 10)),
-          uid: S.optional(S.String),
-          cryptoKeyConfig: S.optional(__S(1179, __c73, 11)),
-          labels: S.optional(__S(1136, __c71, 0)),
-          bitbucketDataCenterConfig: S.optional(__S(1180, __c73, 12)),
+          name: S.optional(S.String),
+          gitlabConfig: S.optional(__S(1171, __c73, 3)),
+          bitbucketDataCenterConfig: S.optional(__S(1172, __c73, 4)),
+          disabled: S.optional(S.Boolean),
           createTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          gitProxyConfig: S.optional(__S(1057, __c66, 1)),
           updateTime: S.optional(S.String),
-          gitlabConfig: S.optional(__S(1181, __c73, 13)),
+          gitlabEnterpriseConfig: S.optional(__S(1173, __c73, 5)),
+          httpConfig: S.optional(__S(1176, __c73, 8)),
+          etag: S.optional(S.String),
+          secureSourceManagerInstanceConfig: S.optional(__S(1177, __c73, 9)),
+          cryptoKeyConfig: S.optional(__S(1178, __c73, 10)),
+          installationState: S.optional(__S(1179, __c73, 11)),
+          bitbucketCloudConfig: S.optional(__S(1180, __c73, 12)),
+          deleteTime: S.optional(S.String),
+          labels: S.optional(__S(1136, __c71, 0)),
+          uid: S.optional(S.String),
+          githubEnterpriseConfig: S.optional(__S(1181, __c73, 13)),
+          reconciling: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Connection" });
   }
@@ -4642,9 +4642,9 @@ function __c74(j: number): any {
           __S(1200, __c75, 0),
           S.Struct({
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            gitRepositoryLinkId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            gitRepositoryLinkId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4661,17 +4661,17 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhookId: S.optional(S.String),
-          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          deleteTime: S.optional(S.String),
           annotations: S.optional(__S(1136, __c71, 0)),
           cloneUri: S.optional(S.String),
-          labels: S.optional(__S(1136, __c71, 0)),
-          deleteTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          webhookId: S.optional(S.String),
+          createTime: S.optional(S.String),
           gitProxyUri: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          uid: S.optional(S.String),
+          labels: S.optional(__S(1136, __c71, 0)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "GitRepositoryLink" });
