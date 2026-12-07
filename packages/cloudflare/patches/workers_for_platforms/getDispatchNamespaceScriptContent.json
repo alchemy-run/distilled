@@ -15,6 +15,15 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptContent/input/target",
       "value": "com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptContentRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptContent/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceScriptNotFound"
+        }
+      ]
     }
   ]
 }
