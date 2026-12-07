@@ -169,10 +169,19 @@ export interface RecommendedActionCheckoutChangePreview {
   /** The checkout with the change. */
   treatment: RecommendedActionCheckoutPreviewSide;
 }
-/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. New shapes can be added, so skip a preview you do not recognize. */
+export interface RecommendedActionEmailPreview {
+  /** The email's HTML, as rendered for one of the account's members when the action was written. */
+  html: string;
+  /** The line an inbox shows after the subject. `null` when the email has none. */
+  preheader: string | null;
+  /** The email's subject line, as rendered for one of the account's members. */
+  subject: string;
+}
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
   | RecommendedActionWebsitePreview
-  | RecommendedActionCheckoutChangePreview;
+  | RecommendedActionCheckoutChangePreview
+  | RecommendedActionEmailPreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
   | "preparing"
@@ -199,6 +208,7 @@ export type RecommendedActionTargetStatsList = Array<RecommendedActionStat>;
 export type RecommendedActionType =
   | "add_cancel_offer"
   | "create_message_automation"
+  | "create_email_automation"
   | "improve_landing_page"
   | "fix_broken_website"
   | "clone_and_ab_test_site"
