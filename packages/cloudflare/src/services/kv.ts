@@ -144,6 +144,17 @@ export class TitleRequired
     [{ code: 10019 }],
   ) {}
 
+export class TitleTooLong
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TitleTooLong>()("TitleTooLong", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10010, message: { includes: "title is too long" } }],
+  ) {}
+
 export type NamespacesBulkDeleteRequestBodyList = Array<string>;
 export interface BulkDeleteNamespacesRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
@@ -513,8 +524,8 @@ export const bulkDeleteNamespaces: API.OperationMethod<
   BulkDeleteNamespacesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<BulkDeleteNamespacesRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<BulkDeleteNamespacesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteNamespacesRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<BulkDeleteNamespacesResponse>,
   errors: [NamespaceNotFound, InvalidRequestBody, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -536,8 +547,8 @@ export const bulkGetNamespaces: API.OperationMethod<
   BulkGetNamespacesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BulkGetNamespacesRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<BulkGetNamespacesResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<BulkGetNamespacesRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<BulkGetNamespacesResponse>,
   errors: [InvalidRequestBody, MinimumKeysRequired, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -558,8 +569,8 @@ export const bulkPutNamespaces: API.OperationMethod<
   BulkPutNamespacesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<BulkPutNamespacesRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<BulkPutNamespacesResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<BulkPutNamespacesRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<BulkPutNamespacesResponse>,
   errors: [InvalidRequestBody, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -570,6 +581,7 @@ export const bulkPutNamespaces: API.OperationMethod<
 
 export type CreateNamespaceError =
   | TitleRequired
+  | TitleTooLong
   | InvalidObjectIdentifier
   | NamespaceTitleAlreadyExists
   | CloudflareOpError;
@@ -580,9 +592,9 @@ export const createNamespace: API.OperationMethod<
   CreateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<CreateNamespaceResponse>,
-  errors: [TitleRequired, InvalidObjectIdentifier, NamespaceTitleAlreadyExists],
+  input: __S(24, __c6, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<CreateNamespaceResponse>,
+  errors: [TitleRequired, TitleTooLong, InvalidObjectIdentifier, NamespaceTitleAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -602,8 +614,8 @@ export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeleteNamespaceResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<DeleteNamespaceRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteNamespaceResponse>,
   errors: [MethodNotAllowed, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -623,8 +635,8 @@ export const deleteNamespaceValue: API.OperationMethod<
   DeleteNamespaceValueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteNamespaceValueRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeleteNamespaceValueResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteNamespaceValueRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteNamespaceValueResponse>,
   errors: [NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -641,8 +653,8 @@ export const getNamespace: API.OperationMethod<
   GetNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetNamespaceRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetNamespaceResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetNamespaceRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<GetNamespaceResponse>,
   errors: [NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -663,8 +675,8 @@ export const getNamespaceMetadata: API.OperationMethod<
   GetNamespaceMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetNamespaceMetadataRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<GetNamespaceMetadataResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetNamespaceMetadataRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<GetNamespaceMetadataResponse>,
   errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -685,8 +697,8 @@ export const getNamespaceValue: API.OperationMethod<
   GetNamespaceValueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetNamespaceValueRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<GetNamespaceValueResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetNamespaceValueRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<GetNamespaceValueResponse>,
   errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -705,8 +717,8 @@ export const listNamespaceKeys: API.PaginatedOperationMethod<
   NamespacesKeysListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<ListNamespaceKeysRequest>,
-    output: __S(47, __c11, 3) as any as S.Schema<ListNamespaceKeysResponse>,
+    input: __S(56, __c14, 0) as any as S.Schema<ListNamespaceKeysRequest>,
+    output: __S(59, __c14, 3) as any as S.Schema<ListNamespaceKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -734,8 +746,8 @@ export const listNamespaces: API.PaginatedOperationMethod<
   NamespacesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c12, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(51, __c12, 3) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(60, __c15, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(63, __c15, 3) as any as S.Schema<ListNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -765,8 +777,8 @@ export const namespacesKeysBulkDelete: API.OperationMethod<
   NamespacesKeysBulkDeleteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<NamespacesKeysBulkDeleteRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<NamespacesKeysBulkDeleteResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<NamespacesKeysBulkDeleteRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<NamespacesKeysBulkDeleteResponse>,
   errors: [NamespaceNotFound, InvalidRequestBody, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -788,8 +800,8 @@ export const namespacesKeysBulkGet: API.OperationMethod<
   NamespacesKeysBulkGetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<NamespacesKeysBulkGetRequest>,
-  output: __S(58, __c14, 2) as any as S.Schema<NamespacesKeysBulkGetResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<NamespacesKeysBulkGetRequest>,
+  output: __S(70, __c17, 2) as any as S.Schema<NamespacesKeysBulkGetResponse>,
   errors: [InvalidRequestBody, MinimumKeysRequired, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -810,8 +822,8 @@ export const namespacesKeysBulkUpdate: API.OperationMethod<
   NamespacesKeysBulkUpdateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<NamespacesKeysBulkUpdateRequest>,
-  output: __S(80, __c20, 0) as any as S.Schema<NamespacesKeysBulkUpdateResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<NamespacesKeysBulkUpdateRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<NamespacesKeysBulkUpdateResponse>,
   errors: [InvalidRequestBody, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -832,8 +844,8 @@ export const putNamespaceValue: API.OperationMethod<
   PutNamespaceValueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<PutNamespaceValueRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<PutNamespaceValueResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<PutNamespaceValueRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<PutNamespaceValueResponse>,
   errors: [NamespaceNotFound, InvalidObjectIdentifier, InvalidExpirationTtl],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -855,8 +867,8 @@ export const updateNamespace: API.OperationMethod<
   UpdateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<UpdateNamespaceRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<UpdateNamespaceResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<UpdateNamespaceRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<UpdateNamespaceResponse>,
   errors: [NamespaceNotFound, TitleRequired, InvalidObjectIdentifier, NamespaceTitleAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -891,7 +903,44 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keys: __S(76, __c19, 0),
+          body: __S(4, __c1, 0).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/delete",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteNamespacesRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          successfulKeyCount: S.optional(S.NullOr(S.Number).pipe(T.Body("successful_key_count"))),
+          unsuccessfulKeys: S.optional(S.NullOr(__S(4, __c1, 0)).pipe(T.Body("unsuccessful_keys"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteNamespacesResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespaceId: S.String.pipe(T.Label("namespace_id")),
+          keys: __S(4, __c1, 0),
           type: S.optional(S.String),
           withMetadata: S.optional(S.Boolean),
         })
@@ -908,18 +957,18 @@ function __c0(j: number): any {
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["values"], ["values"]]));
     case 2:
       return S.suspend(() =>
-        __S(1, __c0, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(13, __c3, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkGetNamespacesResponse" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(9, __c2, 1).pipe(T.HttpBody()),
+          body: __S(21, __c5, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -932,7 +981,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "BulkPutNamespacesRequest" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -946,10 +995,10 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "NamespacesBulkUpdateRequestBodyItem" });
     case 1:
-      return S.Array(__S(8, __c2, 0));
+      return S.Array(__S(20, __c5, 0));
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -970,7 +1019,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateNamespaceRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -986,7 +1035,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateNamespaceResponse" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1005,7 +1054,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -1013,7 +1062,7 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1033,7 +1082,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceValueRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1052,7 +1101,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetNamespaceRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1076,7 +1125,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetNamespaceMetadataResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1104,7 +1153,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetNamespaceValueResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1133,17 +1182,17 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "NamespacesKeysListResultItem" });
     case 2:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(57, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(46, __c11, 2).pipe(T.EnvelopePayload()),
+          result: __S(58, __c14, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespaceKeysResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1176,24 +1225,24 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "NamespacesListResultItem" });
     case 2:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(61, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(50, __c12, 2).pipe(T.EnvelopePayload()),
+          result: __S(62, __c15, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(76, __c19, 0).pipe(T.HttpBody()),
+          body: __S(4, __c1, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1206,14 +1255,14 @@ function __c13(j: number): any {
       ).annotate({ identifier: "NamespacesKeysBulkDeleteRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keys: __S(76, __c19, 0),
+          keys: __S(4, __c1, 0),
           type: S.optional(S.String),
           withMetadata: S.optional(S.Boolean),
         })
@@ -1230,18 +1279,18 @@ function __c14(j: number): any {
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["values"], ["values"]]));
     case 2:
       return S.suspend(() =>
-        __S(57, __c14, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(69, __c17, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "NamespacesKeysBulkGetResponse" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(9, __c2, 1).pipe(T.HttpBody()),
+          body: __S(21, __c5, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1254,7 +1303,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "NamespacesKeysBulkUpdateRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1279,7 +1328,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PutNamespaceValueRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1297,45 +1346,6 @@ function __c17(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateNamespaceRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(76, __c19, 0).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/delete",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkDeleteNamespacesRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          successfulKeyCount: S.optional(S.NullOr(S.Number).pipe(T.Body("successful_key_count"))),
-          unsuccessfulKeys: S.optional(
-            S.NullOr(__S(76, __c19, 0)).pipe(T.Body("unsuccessful_keys")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkDeleteNamespacesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
