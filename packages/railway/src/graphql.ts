@@ -427,7 +427,6 @@ export type ActivePlatformFlag =
   | "X_AGENT_BUILDS";
 
 export type ActiveProjectFeatureFlag =
-  | "HA_ETCD_ROOT_PASSWORD"
   | "LEGACY_CONFIG_AS_CODE"
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
@@ -1652,7 +1651,6 @@ export interface ProjectCreateRepo {
 
 export interface ProjectFeatureFlagToggleInput {
   readonly flag:
-    | "HA_ETCD_ROOT_PASSWORD"
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
@@ -4380,7 +4378,6 @@ export interface Project {
   readonly environments: ReadonlyArray<Environment>;
   readonly expiredAt: string | null;
   readonly featureFlags: ReadonlyArray<
-    | "HA_ETCD_ROOT_PASSWORD"
     | "LEGACY_CONFIG_AS_CODE"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
